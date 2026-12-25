@@ -17,6 +17,7 @@
 package com.google.cloud.backupdr.v1.samples;
 
 // [START backupdr_v1_generated_BackupDR_DeleteBackupPlanAssociation_sync]
+import com.google.cloud.backupdr.v1.AutoProtectionPolicyBindingName;
 import com.google.cloud.backupdr.v1.BackupDRClient;
 import com.google.cloud.backupdr.v1.BackupPlanAssociationName;
 import com.google.cloud.backupdr.v1.DeleteBackupPlanAssociationRequest;
@@ -33,7 +34,7 @@ public class SyncDeleteBackupPlanAssociation {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (BackupDRClient backupDRClient = BackupDRClient.create()) {
       DeleteBackupPlanAssociationRequest request =
           DeleteBackupPlanAssociationRequest.newBuilder()
@@ -42,6 +43,10 @@ public class SyncDeleteBackupPlanAssociation {
                           "[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
                       .toString())
               .setRequestId("requestId693933066")
+              .setAutoProtectionPolicyBinding(
+                  AutoProtectionPolicyBindingName.of(
+                          "[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]", "[BINDING]")
+                      .toString())
               .build();
       backupDRClient.deleteBackupPlanAssociationAsync(request).get();
     }

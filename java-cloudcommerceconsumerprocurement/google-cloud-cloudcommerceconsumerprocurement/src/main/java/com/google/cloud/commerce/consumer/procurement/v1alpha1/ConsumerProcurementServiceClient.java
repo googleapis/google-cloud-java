@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
  *     ConsumerProcurementServiceClient.create()) {
  *   String name = "name3373707";
@@ -134,8 +135,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ConsumerProcurementServiceSettings to create(). For example:
@@ -147,13 +149,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConsumerProcurementServiceSettings consumerProcurementServiceSettings =
  *     ConsumerProcurementServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConsumerProcurementServiceClient consumerProcurementServiceClient =
  *     ConsumerProcurementServiceClient.create(consumerProcurementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * consumerProcurementServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -163,11 +168,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConsumerProcurementServiceSettings consumerProcurementServiceSettings =
  *     ConsumerProcurementServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConsumerProcurementServiceClient consumerProcurementServiceClient =
  *     ConsumerProcurementServiceClient.create(consumerProcurementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * consumerProcurementServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -178,11 +186,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConsumerProcurementServiceSettings consumerProcurementServiceSettings =
  *     ConsumerProcurementServiceSettings.newHttpJsonBuilder().build();
  * ConsumerProcurementServiceClient consumerProcurementServiceClient =
  *     ConsumerProcurementServiceClient.create(consumerProcurementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * consumerProcurementServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -191,7 +201,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ConsumerProcurementServiceClient implements BackgroundResource {
-  private final ConsumerProcurementServiceSettings settings;
+  private final @Nullable ConsumerProcurementServiceSettings settings;
   private final ConsumerProcurementServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -241,7 +251,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ConsumerProcurementServiceSettings getSettings() {
+  public final @Nullable ConsumerProcurementServiceSettings getSettings() {
     return settings;
   }
 
@@ -278,6 +288,16 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * [OrderState.ORDER_STATE_ACTIVE][google.cloud.commerce.consumer.procurement.v1alpha1.OrderState.ORDER_STATE_ACTIVE].
    * In case of failure, the order resource will be removed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -285,7 +305,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   PlaceOrderRequest request =
@@ -300,7 +320,6 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, PlaceOrderMetadata> placeOrderAsync(
       PlaceOrderRequest request) {
@@ -309,7 +328,16 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code placeOrderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConsumerProcurementServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order].
    *
    * <p>This API only supports GCP spend-based committed use discounts specified by GCP
    * documentation.
@@ -326,7 +354,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   PlaceOrderRequest request =
@@ -350,7 +378,15 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code placeOrderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConsumerProcurementServiceSettings}.
+   *
+   * <p>Creates a new [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order].
    *
    * <p>This API only supports GCP spend-based committed use discounts specified by GCP
    * documentation.
@@ -367,7 +403,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   PlaceOrderRequest request =
@@ -400,7 +436,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   String name = "name3373707";
@@ -428,7 +464,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   GetOrderRequest request = GetOrderRequest.newBuilder().setName("name3373707").build();
@@ -445,7 +481,13 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrder(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ConsumerProcurementServiceSettings}.
+   *
+   * <p>Returns the requested [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order]
    * resource.
    *
    * <p>Sample code:
@@ -455,7 +497,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   GetOrderRequest request = GetOrderRequest.newBuilder().setName("name3373707").build();
@@ -482,7 +524,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   String parent = "parent-995424086";
@@ -513,7 +555,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   ListOrdersRequest request =
@@ -548,7 +590,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   ListOrdersRequest request =
@@ -573,7 +615,14 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order] resources that the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConsumerProcurementServiceSettings}.
+   *
+   * <p>Lists [Order][google.cloud.commerce.consumer.procurement.v1alpha1.Order] resources that the
    * user has access to, within the scope of the parent resource.
    *
    * <p>Sample code:
@@ -583,7 +632,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConsumerProcurementServiceClient consumerProcurementServiceClient =
    *     ConsumerProcurementServiceClient.create()) {
    *   ListOrdersRequest request =
@@ -669,8 +718,8 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
       extends AbstractPage<ListOrdersRequest, ListOrdersResponse, Order, ListOrdersPage> {
 
     private ListOrdersPage(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
-        ListOrdersResponse response) {
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable ListOrdersResponse response) {
       super(context, response);
     }
 
@@ -680,14 +729,14 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
 
     @Override
     protected ListOrdersPage createPage(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
-        ListOrdersResponse response) {
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable ListOrdersResponse response) {
       return new ListOrdersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOrdersPage> createPageAsync(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
         ApiFuture<ListOrdersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -701,7 +750,8 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
           ListOrdersPage,
           ListOrdersFixedSizeCollection> {
 
-    private ListOrdersFixedSizeCollection(List<ListOrdersPage> pages, int collectionSize) {
+    private ListOrdersFixedSizeCollection(
+        @Nullable List<ListOrdersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -711,7 +761,7 @@ public class ConsumerProcurementServiceClient implements BackgroundResource {
 
     @Override
     protected ListOrdersFixedSizeCollection createCollection(
-        List<ListOrdersPage> pages, int collectionSize) {
+        @Nullable List<ListOrdersPage> pages, int collectionSize) {
       return new ListOrdersFixedSizeCollection(pages, collectionSize);
     }
   }

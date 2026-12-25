@@ -21,6 +21,7 @@ import com.google.api.core.ApiFuture;
 import com.google.cloud.dataform.v1beta1.DataformClient;
 import com.google.cloud.dataform.v1beta1.InstallNpmPackagesRequest;
 import com.google.cloud.dataform.v1beta1.InstallNpmPackagesResponse;
+import com.google.cloud.dataform.v1beta1.PipelineConfig;
 import com.google.cloud.dataform.v1beta1.WorkspaceName;
 
 public class AsyncInstallNpmPackages {
@@ -34,13 +35,14 @@ public class AsyncInstallNpmPackages {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DataformClient dataformClient = DataformClient.create()) {
       InstallNpmPackagesRequest request =
           InstallNpmPackagesRequest.newBuilder()
               .setWorkspace(
                   WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
                       .toString())
+              .setPipelineConfig(PipelineConfig.newBuilder().build())
               .build();
       ApiFuture<InstallNpmPackagesResponse> future =
           dataformClient.installNpmPackagesCallable().futureCall(request);

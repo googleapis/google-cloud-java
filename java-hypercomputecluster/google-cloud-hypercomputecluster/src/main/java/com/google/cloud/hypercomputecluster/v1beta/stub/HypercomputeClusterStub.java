@@ -18,6 +18,7 @@ package com.google.cloud.hypercomputecluster.v1beta.stub;
 
 import static com.google.cloud.hypercomputecluster.v1beta.HypercomputeClusterClient.ListClustersPagedResponse;
 import static com.google.cloud.hypercomputecluster.v1beta.HypercomputeClusterClient.ListLocationsPagedResponse;
+import static com.google.cloud.hypercomputecluster.v1beta.HypercomputeClusterClient.ListNodesPagedResponse;
 
 import com.google.api.core.BetaApi;
 import com.google.api.gax.core.BackgroundResource;
@@ -29,6 +30,8 @@ import com.google.cloud.hypercomputecluster.v1beta.DeleteClusterRequest;
 import com.google.cloud.hypercomputecluster.v1beta.GetClusterRequest;
 import com.google.cloud.hypercomputecluster.v1beta.ListClustersRequest;
 import com.google.cloud.hypercomputecluster.v1beta.ListClustersResponse;
+import com.google.cloud.hypercomputecluster.v1beta.ListNodesRequest;
+import com.google.cloud.hypercomputecluster.v1beta.ListNodesResponse;
 import com.google.cloud.hypercomputecluster.v1beta.OperationMetadata;
 import com.google.cloud.hypercomputecluster.v1beta.UpdateClusterRequest;
 import com.google.cloud.location.GetLocationRequest;
@@ -40,6 +43,7 @@ import com.google.longrunning.stub.OperationsStub;
 import com.google.protobuf.Empty;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,11 +56,12 @@ import org.jspecify.annotations.NullMarked;
 @Generated("by gapic-generator-java")
 public abstract class HypercomputeClusterStub implements BackgroundResource {
 
-  public OperationsStub getOperationsStub() {
+  public @Nullable OperationsStub getOperationsStub() {
     return null;
   }
 
-  public com.google.api.gax.httpjson.longrunning.stub.OperationsStub getHttpJsonOperationsStub() {
+  public com.google.api.gax.httpjson.longrunning.stub.@Nullable OperationsStub
+      getHttpJsonOperationsStub() {
     return null;
   }
 
@@ -97,6 +102,14 @@ public abstract class HypercomputeClusterStub implements BackgroundResource {
 
   public UnaryCallable<DeleteClusterRequest, Operation> deleteClusterCallable() {
     throw new UnsupportedOperationException("Not implemented: deleteClusterCallable()");
+  }
+
+  public UnaryCallable<ListNodesRequest, ListNodesPagedResponse> listNodesPagedCallable() {
+    throw new UnsupportedOperationException("Not implemented: listNodesPagedCallable()");
+  }
+
+  public UnaryCallable<ListNodesRequest, ListNodesResponse> listNodesCallable() {
+    throw new UnsupportedOperationException("Not implemented: listNodesCallable()");
   }
 
   public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>

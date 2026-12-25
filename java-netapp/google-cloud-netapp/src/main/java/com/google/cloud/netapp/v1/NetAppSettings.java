@@ -17,6 +17,7 @@
 package com.google.cloud.netapp.v1;
 
 import static com.google.cloud.netapp.v1.NetAppClient.ListActiveDirectoriesPagedResponse;
+import static com.google.cloud.netapp.v1.NetAppClient.ListBackupConfigsPagedResponse;
 import static com.google.cloud.netapp.v1.NetAppClient.ListBackupPoliciesPagedResponse;
 import static com.google.cloud.netapp.v1.NetAppClient.ListBackupVaultsPagedResponse;
 import static com.google.cloud.netapp.v1.NetAppClient.ListBackupsPagedResponse;
@@ -53,6 +54,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -69,8 +71,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getStoragePool:
  *
  * <pre>{@code
@@ -78,7 +80,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NetAppSettings.Builder netAppSettingsBuilder = NetAppSettings.newBuilder();
  * netAppSettingsBuilder
  *     .getStoragePoolSettings()
@@ -99,20 +101,22 @@ import org.jspecify.annotations.NullMarked;
  * NetAppSettings netAppSettings = netAppSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createStoragePool:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createStoragePool:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NetAppSettings.Builder netAppSettingsBuilder = NetAppSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -254,6 +258,22 @@ public class NetAppSettings extends ClientSettings<NetAppSettings> {
   public OperationCallSettings<RevertVolumeRequest, Volume, OperationMetadata>
       revertVolumeOperationSettings() {
     return ((NetAppStubSettings) getStubSettings()).revertVolumeOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to startSplit. */
+  public UnaryCallSettings<StartSplitRequest, Operation> startSplitSettings() {
+    return ((NetAppStubSettings) getStubSettings()).startSplitSettings();
+  }
+
+  /** Returns the object with the settings used for calls to startSplit. */
+  public OperationCallSettings<StartSplitRequest, Volume, OperationMetadata>
+      startSplitOperationSettings() {
+    return ((NetAppStubSettings) getStubSettings()).startSplitOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getSplitStatus. */
+  public UnaryCallSettings<GetSplitStatusRequest, SplitStatus> getSplitStatusSettings() {
+    return ((NetAppStubSettings) getStubSettings()).getSplitStatusSettings();
   }
 
   /** Returns the object with the settings used for calls to establishVolumePeering. */
@@ -786,6 +806,36 @@ public class NetAppSettings extends ClientSettings<NetAppSettings> {
     return ((NetAppStubSettings) getStubSettings()).executeOntapPatchSettings();
   }
 
+  /** Returns the object with the settings used for calls to restoreVolume. */
+  public UnaryCallSettings<RestoreVolumeRequest, Operation> restoreVolumeSettings() {
+    return ((NetAppStubSettings) getStubSettings()).restoreVolumeSettings();
+  }
+
+  /** Returns the object with the settings used for calls to restoreVolume. */
+  public OperationCallSettings<RestoreVolumeRequest, RestoreVolumeResponse, OperationMetadata>
+      restoreVolumeOperationSettings() {
+    return ((NetAppStubSettings) getStubSettings()).restoreVolumeOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listBackupConfigs. */
+  public PagedCallSettings<
+          ListBackupConfigsRequest, ListBackupConfigsResponse, ListBackupConfigsPagedResponse>
+      listBackupConfigsSettings() {
+    return ((NetAppStubSettings) getStubSettings()).listBackupConfigsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateBackupConfig. */
+  public UnaryCallSettings<UpdateBackupConfigRequest, Operation> updateBackupConfigSettings() {
+    return ((NetAppStubSettings) getStubSettings()).updateBackupConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateBackupConfig. */
+  public OperationCallSettings<
+          UpdateBackupConfigRequest, UpdateBackupConfigResponse, OperationMetadata>
+      updateBackupConfigOperationSettings() {
+    return ((NetAppStubSettings) getStubSettings()).updateBackupConfigOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -852,7 +902,7 @@ public class NetAppSettings extends ClientSettings<NetAppSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -872,7 +922,7 @@ public class NetAppSettings extends ClientSettings<NetAppSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(NetAppStubSettings.newBuilder(clientContext));
     }
 
@@ -1035,6 +1085,22 @@ public class NetAppSettings extends ClientSettings<NetAppSettings> {
     public OperationCallSettings.Builder<RevertVolumeRequest, Volume, OperationMetadata>
         revertVolumeOperationSettings() {
       return getStubSettingsBuilder().revertVolumeOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to startSplit. */
+    public UnaryCallSettings.Builder<StartSplitRequest, Operation> startSplitSettings() {
+      return getStubSettingsBuilder().startSplitSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to startSplit. */
+    public OperationCallSettings.Builder<StartSplitRequest, Volume, OperationMetadata>
+        startSplitOperationSettings() {
+      return getStubSettingsBuilder().startSplitOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getSplitStatus. */
+    public UnaryCallSettings.Builder<GetSplitStatusRequest, SplitStatus> getSplitStatusSettings() {
+      return getStubSettingsBuilder().getSplitStatusSettings();
     }
 
     /** Returns the builder for the settings used for calls to establishVolumePeering. */
@@ -1583,6 +1649,38 @@ public class NetAppSettings extends ClientSettings<NetAppSettings> {
     public UnaryCallSettings.Builder<ExecuteOntapPatchRequest, ExecuteOntapPatchResponse>
         executeOntapPatchSettings() {
       return getStubSettingsBuilder().executeOntapPatchSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to restoreVolume. */
+    public UnaryCallSettings.Builder<RestoreVolumeRequest, Operation> restoreVolumeSettings() {
+      return getStubSettingsBuilder().restoreVolumeSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to restoreVolume. */
+    public OperationCallSettings.Builder<
+            RestoreVolumeRequest, RestoreVolumeResponse, OperationMetadata>
+        restoreVolumeOperationSettings() {
+      return getStubSettingsBuilder().restoreVolumeOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listBackupConfigs. */
+    public PagedCallSettings.Builder<
+            ListBackupConfigsRequest, ListBackupConfigsResponse, ListBackupConfigsPagedResponse>
+        listBackupConfigsSettings() {
+      return getStubSettingsBuilder().listBackupConfigsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateBackupConfig. */
+    public UnaryCallSettings.Builder<UpdateBackupConfigRequest, Operation>
+        updateBackupConfigSettings() {
+      return getStubSettingsBuilder().updateBackupConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateBackupConfig. */
+    public OperationCallSettings.Builder<
+            UpdateBackupConfigRequest, UpdateBackupConfigResponse, OperationMetadata>
+        updateBackupConfigOperationSettings() {
+      return getStubSettingsBuilder().updateBackupConfigOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

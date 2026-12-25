@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
  *   OptimizeToursRequest request =
  *       OptimizeToursRequest.newBuilder()
@@ -125,8 +126,7 @@ import org.jspecify.annotations.NullMarked;
  *    <tr>
  *      <td><p> OptimizeToursLongRunning</td>
  *      <td><p> This is a variant of the [OptimizeTours][google.maps.routeoptimization.v1.RouteOptimization.OptimizeTours] method designed for optimizations with large timeout values. It should be preferred over the `OptimizeTours` method for optimizations that take longer than a few minutes.
- * <p>  The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type is [OptimizeToursLongRunningMetadata][google.maps.routeoptimization.v1.OptimizeToursLongRunningMetadata]. The [response][google.longrunning.Operation.response] field type is [OptimizeToursResponse][google.maps.routeoptimization.v1.OptimizeToursResponse], if successful.
- * <p>  Experimental: See https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for more details.</td>
+ * <p>  The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type is [OptimizeToursLongRunningMetadata][google.maps.routeoptimization.v1.OptimizeToursLongRunningMetadata]. The [response][google.longrunning.Operation.response] field type is [OptimizeToursResponse][google.maps.routeoptimization.v1.OptimizeToursResponse], if successful.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -144,8 +144,7 @@ import org.jspecify.annotations.NullMarked;
  *      <td><p> This is a variant of the [OptimizeToursLongRunning][google.maps.routeoptimization.v1.RouteOptimization.OptimizeToursLongRunning] method designed for optimizations with large timeout values and large input/output sizes.
  * <p>  The client specifies the URI of the `OptimizeToursRequest` stored in Google Cloud Storage and the server writes the `OptimizeToursResponse` to a client-specified Google Cloud Storage URI.
  * <p>  This method should be preferred over the `OptimizeTours` method for optimizations that take longer than a few minutes and input/output sizes that are larger than 8MB, though it can be used for shorter and smaller optimizations as well.
- * <p>  The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type is [OptimizeToursLongRunningMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata]. The [response][google.longrunning.Operation.response] field type is [OptimizeToursUriResponse][google.maps.routeoptimization.v1.OptimizeToursUriResponse], if successful.
- * <p>  Experimental: See https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for more details.</td>
+ * <p>  The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type is [OptimizeToursUriMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata]. The [response][google.longrunning.Operation.response] field type is [OptimizeToursUriResponse][google.maps.routeoptimization.v1.OptimizeToursUriResponse], if successful.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -163,8 +162,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RouteOptimizationSettings to
  * create(). For example:
@@ -176,13 +176,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RouteOptimizationSettings routeOptimizationSettings =
  *     RouteOptimizationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RouteOptimizationClient routeOptimizationClient =
  *     RouteOptimizationClient.create(routeOptimizationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * routeOptimizationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -192,11 +195,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RouteOptimizationSettings routeOptimizationSettings =
  *     RouteOptimizationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RouteOptimizationClient routeOptimizationClient =
  *     RouteOptimizationClient.create(routeOptimizationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * routeOptimizationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -207,11 +213,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RouteOptimizationSettings routeOptimizationSettings =
  *     RouteOptimizationSettings.newHttpJsonBuilder().build();
  * RouteOptimizationClient routeOptimizationClient =
  *     RouteOptimizationClient.create(routeOptimizationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * routeOptimizationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -219,7 +227,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RouteOptimizationClient implements BackgroundResource {
-  private final RouteOptimizationSettings settings;
+  private final @Nullable RouteOptimizationSettings settings;
   private final RouteOptimizationStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -267,7 +275,7 @@ public class RouteOptimizationClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final RouteOptimizationSettings getSettings() {
+  public final @Nullable RouteOptimizationSettings getSettings() {
     return settings;
   }
 
@@ -314,7 +322,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursRequest request =
    *       OptimizeToursRequest.newBuilder()
@@ -347,7 +355,13 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sends an `OptimizeToursRequest` containing a `ShipmentModel` and returns an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code optimizeTours(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RouteOptimizationSettings}.
+   *
+   * <p>Sends an `OptimizeToursRequest` containing a `ShipmentModel` and returns an
    * `OptimizeToursResponse` containing `ShipmentRoute`s, which are a set of routes to be performed
    * by vehicles minimizing the overall cost.
    *
@@ -367,7 +381,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursRequest request =
    *       OptimizeToursRequest.newBuilder()
@@ -419,6 +433,16 @@ public class RouteOptimizationClient implements BackgroundResource {
    * will not have their results available in Cloud Storage. If the LRO's `error` field is set, then
    * it contains the error from one of the failed requests.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -426,7 +450,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   BatchOptimizeToursRequest request =
    *       BatchOptimizeToursRequest.newBuilder()
@@ -439,7 +463,6 @@ public class RouteOptimizationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchOptimizeToursResponse, BatchOptimizeToursMetadata>
       batchOptimizeToursAsync(BatchOptimizeToursRequest request) {
@@ -448,7 +471,16 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Optimizes vehicle tours for one or more `OptimizeToursRequest` messages as a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchOptimizeToursAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RouteOptimizationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Optimizes vehicle tours for one or more `OptimizeToursRequest` messages as a batch.
    *
    * <p>This method is a Long Running Operation (LRO). The inputs for optimization
    * (`OptimizeToursRequest` messages) and outputs (`OptimizeToursResponse` messages) are read from
@@ -474,7 +506,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   BatchOptimizeToursRequest request =
    *       BatchOptimizeToursRequest.newBuilder()
@@ -496,7 +528,15 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Optimizes vehicle tours for one or more `OptimizeToursRequest` messages as a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchOptimizeToursAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RouteOptimizationSettings}.
+   *
+   * <p>Optimizes vehicle tours for one or more `OptimizeToursRequest` messages as a batch.
    *
    * <p>This method is a Long Running Operation (LRO). The inputs for optimization
    * (`OptimizeToursRequest` messages) and outputs (`OptimizeToursResponse` messages) are read from
@@ -522,7 +562,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   BatchOptimizeToursRequest request =
    *       BatchOptimizeToursRequest.newBuilder()
@@ -555,9 +595,15 @@ public class RouteOptimizationClient implements BackgroundResource {
    * The [response][google.longrunning.Operation.response] field type is
    * [OptimizeToursResponse][google.maps.routeoptimization.v1.OptimizeToursResponse], if successful.
    *
-   * <p>Experimental: See
-   * https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for
-   * more details.
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -566,7 +612,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursRequest request =
    *       OptimizeToursRequest.newBuilder()
@@ -592,7 +638,6 @@ public class RouteOptimizationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OptimizeToursResponse, OptimizeToursLongRunningMetadata>
       optimizeToursLongRunningAsync(OptimizeToursRequest request) {
@@ -601,7 +646,16 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This is a variant of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code optimizeToursLongRunningAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RouteOptimizationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>This is a variant of the
    * [OptimizeTours][google.maps.routeoptimization.v1.RouteOptimization.OptimizeTours] method
    * designed for optimizations with large timeout values. It should be preferred over the
    * `OptimizeTours` method for optimizations that take longer than a few minutes.
@@ -614,10 +668,6 @@ public class RouteOptimizationClient implements BackgroundResource {
    * The [response][google.longrunning.Operation.response] field type is
    * [OptimizeToursResponse][google.maps.routeoptimization.v1.OptimizeToursResponse], if successful.
    *
-   * <p>Experimental: See
-   * https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for
-   * more details.
-   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -625,7 +675,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursRequest request =
    *       OptimizeToursRequest.newBuilder()
@@ -660,7 +710,16 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This is a variant of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code optimizeToursLongRunningAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RouteOptimizationSettings}.
+   *
+   * <p>This is a variant of the
    * [OptimizeTours][google.maps.routeoptimization.v1.RouteOptimization.OptimizeTours] method
    * designed for optimizations with large timeout values. It should be preferred over the
    * `OptimizeTours` method for optimizations that take longer than a few minutes.
@@ -673,10 +732,6 @@ public class RouteOptimizationClient implements BackgroundResource {
    * The [response][google.longrunning.Operation.response] field type is
    * [OptimizeToursResponse][google.maps.routeoptimization.v1.OptimizeToursResponse], if successful.
    *
-   * <p>Experimental: See
-   * https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for
-   * more details.
-   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -684,7 +739,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursRequest request =
    *       OptimizeToursRequest.newBuilder()
@@ -732,15 +787,20 @@ public class RouteOptimizationClient implements BackgroundResource {
    * <p>The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name
    * of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track
    * progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type
-   * is
-   * [OptimizeToursLongRunningMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata].
-   * The [response][google.longrunning.Operation.response] field type is
+   * is [OptimizeToursUriMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata]. The
+   * [response][google.longrunning.Operation.response] field type is
    * [OptimizeToursUriResponse][google.maps.routeoptimization.v1.OptimizeToursUriResponse], if
    * successful.
    *
-   * <p>Experimental: See
-   * https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for
-   * more details.
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -749,7 +809,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursUriRequest request =
    *       OptimizeToursUriRequest.newBuilder()
@@ -763,7 +823,6 @@ public class RouteOptimizationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OptimizeToursUriResponse, OptimizeToursUriMetadata>
       optimizeToursUriAsync(OptimizeToursUriRequest request) {
@@ -772,7 +831,16 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This is a variant of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code optimizeToursUriAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RouteOptimizationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>This is a variant of the
    * [OptimizeToursLongRunning][google.maps.routeoptimization.v1.RouteOptimization.OptimizeToursLongRunning]
    * method designed for optimizations with large timeout values and large input/output sizes.
    *
@@ -787,15 +855,10 @@ public class RouteOptimizationClient implements BackgroundResource {
    * <p>The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name
    * of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track
    * progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type
-   * is
-   * [OptimizeToursLongRunningMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata].
-   * The [response][google.longrunning.Operation.response] field type is
+   * is [OptimizeToursUriMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata]. The
+   * [response][google.longrunning.Operation.response] field type is
    * [OptimizeToursUriResponse][google.maps.routeoptimization.v1.OptimizeToursUriResponse], if
    * successful.
-   *
-   * <p>Experimental: See
-   * https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for
-   * more details.
    *
    * <p>Sample code:
    *
@@ -804,7 +867,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursUriRequest request =
    *       OptimizeToursUriRequest.newBuilder()
@@ -827,7 +890,15 @@ public class RouteOptimizationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This is a variant of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code optimizeToursUriAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RouteOptimizationSettings}.
+   *
+   * <p>This is a variant of the
    * [OptimizeToursLongRunning][google.maps.routeoptimization.v1.RouteOptimization.OptimizeToursLongRunning]
    * method designed for optimizations with large timeout values and large input/output sizes.
    *
@@ -842,15 +913,10 @@ public class RouteOptimizationClient implements BackgroundResource {
    * <p>The returned [long-running operation][google.longrunning.Operation] (LRO) will have a name
    * of the format `&lt;parent&gt;/operations/&lt;operation_id&gt;` and can be used to track
    * progress of the computation. The [metadata][google.longrunning.Operation.metadata] field type
-   * is
-   * [OptimizeToursLongRunningMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata].
-   * The [response][google.longrunning.Operation.response] field type is
+   * is [OptimizeToursUriMetadata][google.maps.routeoptimization.v1.OptimizeToursUriMetadata]. The
+   * [response][google.longrunning.Operation.response] field type is
    * [OptimizeToursUriResponse][google.maps.routeoptimization.v1.OptimizeToursUriResponse], if
    * successful.
-   *
-   * <p>Experimental: See
-   * https://developers.google.com/maps/tt/route-optimization/experimental/otlr/make-request for
-   * more details.
    *
    * <p>Sample code:
    *
@@ -859,7 +925,7 @@ public class RouteOptimizationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RouteOptimizationClient routeOptimizationClient = RouteOptimizationClient.create()) {
    *   OptimizeToursUriRequest request =
    *       OptimizeToursUriRequest.newBuilder()

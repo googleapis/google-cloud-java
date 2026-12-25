@@ -61,7 +61,7 @@ class SpannerImpl extends BaseService<SpannerOptions> implements Spanner {
       new TraceWrapper(
           Tracing.getTracer(),
           getOptions()
-              .getOpenTelemetry()
+              .getTracingOpenTelemetry()
               .getTracer(
                   MetricRegistryConstants.INSTRUMENTATION_SCOPE,
                   GaxProperties.getLibraryVersion(this.getOptions().getClass())),
@@ -174,6 +174,11 @@ class SpannerImpl extends BaseService<SpannerOptions> implements Spanner {
             + options.isEnableExtendedTracing()
             + "\nEnd to end tracing enabled: "
             + options.isEndToEndTracingEnabled()
+            + "\nBuilt-in tracing enabled: "
+            + options.isEnableBuiltInTracing()
+            + (options.isEnableBuiltInTracing()
+                ? "\nBuilt-in tracing sampling rate: " + options.getBuiltInTracingSamplingRate()
+                : "")
             + "\nBuilt-in metrics enabled: "
             + options.isEnableBuiltInMetrics());
     if (options.getSessionPoolOptions() != null) {
@@ -298,7 +303,8 @@ class SpannerImpl extends BaseService<SpannerOptions> implements Spanner {
       checkClosed();
       String clientId = null;
       if (dbClients.containsKey(db) && !dbClients.get(db).isValid()) {
-        // Close the invalidated client and remove it.
+        // Close the invalidated client and remove it. Closing it unregisters its multiplexed
+        // session source from the dynamic channel pool primer.
         dbClients.get(db).closeAsync(new ClosedException());
         clientId = dbClients.get(db).clientId;
         dbClients.remove(db);
@@ -353,6 +359,8 @@ class SpannerImpl extends BaseService<SpannerOptions> implements Spanner {
   }
 
   void close(long timeout, TimeUnit unit) {
+    final long deadlineNanos =
+        timeout == Long.MAX_VALUE ? 0L : System.nanoTime() + unit.toNanos(Math.max(0L, timeout));
     List<ListenableFuture<Void>> closureFutures;
     synchronized (this) {
       checkClosed();
@@ -360,8 +368,8 @@ class SpannerImpl extends BaseService<SpannerOptions> implements Spanner {
     }
     try {
       closureFutures = new ArrayList<>();
-      for (DatabaseClientImpl dbClient : dbClients.values()) {
-        closureFutures.add(dbClient.closeAsync(closedException));
+      for (Map.Entry<DatabaseId, DatabaseClientImpl> dbClient : dbClients.entrySet()) {
+        closureFutures.add(dbClient.getValue().closeAsync(closedException));
       }
       dbClients.clear();
       Futures.successfulAsList(closureFutures).get(timeout, unit);
@@ -382,6 +390,17 @@ class SpannerImpl extends BaseService<SpannerOptions> implements Spanner {
       } catch (RuntimeException e) {
         logger.log(Level.WARNING, "Failed to close channels", e);
       }
+      try {
+        if (timeout == Long.MAX_VALUE) {
+          getOptions().closeBuiltInMetrics();
+        } else {
+          long remainingNanos = Math.max(0L, deadlineNanos - System.nanoTime());
+          getOptions().closeBuiltInMetrics(remainingNanos, TimeUnit.NANOSECONDS);
+        }
+      } catch (RuntimeException e) {
+        logger.log(Level.WARNING, "Failed to close built-in metrics", e);
+      }
+      getOptions().closeBuiltInTracing();
     }
   }
 

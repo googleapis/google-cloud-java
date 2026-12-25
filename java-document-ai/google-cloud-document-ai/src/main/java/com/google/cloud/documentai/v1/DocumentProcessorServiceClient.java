@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -59,7 +60,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DocumentProcessorServiceClient documentProcessorServiceClient =
  *     DocumentProcessorServiceClient.create()) {
  *   ResourceName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -105,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> batchProcessDocumentsAsync(BatchProcessRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchProcessDocumentsAsync(ResourceName name)
  *           <li><p> batchProcessDocumentsAsync(String name)
@@ -222,7 +223,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> trainProcessorVersionAsync(TrainProcessorVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> trainProcessorVersionAsync(ProcessorName parent, ProcessorVersion processorVersion)
  *           <li><p> trainProcessorVersionAsync(String parent, ProcessorVersion processorVersion)
@@ -281,7 +282,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteProcessorVersionAsync(DeleteProcessorVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProcessorVersionAsync(ProcessorVersionName name)
  *           <li><p> deleteProcessorVersionAsync(String name)
@@ -301,7 +302,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deployProcessorVersionAsync(DeployProcessorVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deployProcessorVersionAsync(ProcessorVersionName name)
  *           <li><p> deployProcessorVersionAsync(String name)
@@ -321,7 +322,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> undeployProcessorVersionAsync(UndeployProcessorVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeployProcessorVersionAsync(ProcessorVersionName name)
  *           <li><p> undeployProcessorVersionAsync(String name)
@@ -360,7 +361,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteProcessorAsync(DeleteProcessorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProcessorAsync(ProcessorName name)
  *           <li><p> deleteProcessorAsync(String name)
@@ -425,7 +426,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> reviewDocumentAsync(ReviewDocumentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> reviewDocumentAsync(HumanReviewConfigName humanReviewConfig)
  *           <li><p> reviewDocumentAsync(String humanReviewConfig)
@@ -445,7 +446,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> evaluateProcessorVersionAsync(EvaluateProcessorVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> evaluateProcessorVersionAsync(ProcessorVersionName processorVersion)
  *           <li><p> evaluateProcessorVersionAsync(String processorVersion)
@@ -530,8 +531,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DocumentProcessorServiceSettings to create(). For example:
@@ -543,13 +545,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DocumentProcessorServiceSettings documentProcessorServiceSettings =
  *     DocumentProcessorServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DocumentProcessorServiceClient documentProcessorServiceClient =
  *     DocumentProcessorServiceClient.create(documentProcessorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentProcessorServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -559,11 +564,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DocumentProcessorServiceSettings documentProcessorServiceSettings =
  *     DocumentProcessorServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DocumentProcessorServiceClient documentProcessorServiceClient =
  *     DocumentProcessorServiceClient.create(documentProcessorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentProcessorServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -574,11 +582,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DocumentProcessorServiceSettings documentProcessorServiceSettings =
  *     DocumentProcessorServiceSettings.newHttpJsonBuilder().build();
  * DocumentProcessorServiceClient documentProcessorServiceClient =
  *     DocumentProcessorServiceClient.create(documentProcessorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentProcessorServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -586,7 +596,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DocumentProcessorServiceClient implements BackgroundResource {
-  private final DocumentProcessorServiceSettings settings;
+  private final @Nullable DocumentProcessorServiceSettings settings;
   private final DocumentProcessorServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -636,7 +646,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final DocumentProcessorServiceSettings getSettings() {
+  public final @Nullable DocumentProcessorServiceSettings getSettings() {
     return settings;
   }
 
@@ -672,7 +682,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ResourceName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -689,7 +699,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ProcessResponse processDocument(ResourceName name) {
+  public final ProcessResponse processDocument(@Nullable ResourceName name) {
     ProcessRequest request =
         ProcessRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return processDocument(request);
@@ -706,7 +716,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -742,7 +752,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessRequest request =
@@ -767,7 +777,13 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Processes a single document.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code processDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Processes a single document.
    *
    * <p>Sample code:
    *
@@ -776,7 +792,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessRequest request =
@@ -804,6 +820,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in
    * the [Document] format.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -811,7 +837,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ResourceName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -824,10 +850,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     [ProcessorVersion][google.cloud.documentai.v1.ProcessorVersion]. Format:
    *     `projects/{project}/locations/{location}/processors/{processor}`, or
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchProcessResponse, BatchProcessMetadata>
-      batchProcessDocumentsAsync(ResourceName name) {
+      batchProcessDocumentsAsync(@Nullable ResourceName name) {
     BatchProcessRequest request =
         BatchProcessRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return batchProcessDocumentsAsync(request);
@@ -838,6 +863,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in
    * the [Document] format.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -845,7 +880,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -861,7 +896,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     [ProcessorVersion][google.cloud.documentai.v1.ProcessorVersion]. Format:
    *     `projects/{project}/locations/{location}/processors/{processor}`, or
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchProcessResponse, BatchProcessMetadata>
       batchProcessDocumentsAsync(String name) {
@@ -874,6 +908,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in
    * the [Document] format.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -881,7 +925,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   BatchProcessRequest request =
@@ -899,7 +943,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchProcessResponse, BatchProcessMetadata>
       batchProcessDocumentsAsync(BatchProcessRequest request) {
@@ -908,8 +951,17 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in
-   * the [Document] format.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchProcessDocumentsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON
+   * in the [Document] format.
    *
    * <p>Sample code:
    *
@@ -918,7 +970,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   BatchProcessRequest request =
@@ -946,8 +998,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in
-   * the [Document] format.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchProcessDocumentsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON
+   * in the [Document] format.
    *
    * <p>Sample code:
    *
@@ -956,7 +1016,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   BatchProcessRequest request =
@@ -992,7 +1052,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1005,7 +1065,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FetchProcessorTypesResponse fetchProcessorTypes(LocationName parent) {
+  public final FetchProcessorTypesResponse fetchProcessorTypes(@Nullable LocationName parent) {
     FetchProcessorTypesRequest request =
         FetchProcessorTypesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1026,7 +1086,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1058,7 +1118,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   FetchProcessorTypesRequest request =
@@ -1079,7 +1139,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches processor types. Note that we don't use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchProcessorTypes(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Fetches processor types. Note that we don't use
    * [ListProcessorTypes][google.cloud.documentai.v1.DocumentProcessorService.ListProcessorTypes]
    * here, because it isn't paginated.
    *
@@ -1090,7 +1157,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   FetchProcessorTypesRequest request =
@@ -1120,7 +1187,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1135,7 +1202,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProcessorTypesPagedResponse listProcessorTypes(LocationName parent) {
+  public final ListProcessorTypesPagedResponse listProcessorTypes(@Nullable LocationName parent) {
     ListProcessorTypesRequest request =
         ListProcessorTypesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1154,7 +1221,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1186,7 +1253,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorTypesRequest request =
@@ -1221,7 +1288,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorTypesRequest request =
@@ -1246,7 +1313,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the processor types that exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProcessorTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Lists the processor types that exist.
    *
    * <p>Sample code:
    *
@@ -1255,7 +1329,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorTypesRequest request =
@@ -1296,7 +1370,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorTypeName name = ProcessorTypeName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR_TYPE]");
@@ -1307,7 +1381,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param name Required. The processor type resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ProcessorType getProcessorType(ProcessorTypeName name) {
+  public final ProcessorType getProcessorType(@Nullable ProcessorTypeName name) {
     GetProcessorTypeRequest request =
         GetProcessorTypeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProcessorType(request);
@@ -1324,7 +1398,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name = ProcessorTypeName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR_TYPE]").toString();
@@ -1351,7 +1425,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetProcessorTypeRequest request =
@@ -1372,7 +1446,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a processor type detail.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProcessorType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Gets a processor type detail.
    *
    * <p>Sample code:
    *
@@ -1381,7 +1462,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetProcessorTypeRequest request =
@@ -1411,7 +1492,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1425,7 +1506,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     Processors. Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProcessorsPagedResponse listProcessors(LocationName parent) {
+  public final ListProcessorsPagedResponse listProcessors(@Nullable LocationName parent) {
     ListProcessorsRequest request =
         ListProcessorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1444,7 +1525,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1474,7 +1555,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorsRequest request =
@@ -1508,7 +1589,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorsRequest request =
@@ -1533,7 +1614,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all processors which belong to this project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProcessors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Lists all processors which belong to this project.
    *
    * <p>Sample code:
    *
@@ -1542,7 +1630,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorsRequest request =
@@ -1583,7 +1671,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -1594,7 +1682,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param name Required. The processor resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Processor getProcessor(ProcessorName name) {
+  public final Processor getProcessor(@Nullable ProcessorName name) {
     GetProcessorRequest request =
         GetProcessorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProcessor(request);
@@ -1611,7 +1699,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]").toString();
@@ -1638,7 +1726,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetProcessorRequest request =
@@ -1658,7 +1746,13 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a processor detail.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProcessor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Gets a processor detail.
    *
    * <p>Sample code:
    *
@@ -1667,7 +1761,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetProcessorRequest request =
@@ -1690,6 +1784,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Trains a new processor version. Operation metadata is returned as
    * [TrainProcessorVersionMetadata][google.cloud.documentai.v1.TrainProcessorVersionMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1697,7 +1801,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorName parent = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -1710,10 +1814,10 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param parent Required. The parent (project, location and processor) to create the new version
    *     for. Format: `projects/{project}/locations/{location}/processors/{processor}`.
    * @param processorVersion Required. The processor version to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrainProcessorVersionResponse, TrainProcessorVersionMetadata>
-      trainProcessorVersionAsync(ProcessorName parent, ProcessorVersion processorVersion) {
+      trainProcessorVersionAsync(
+          @Nullable ProcessorName parent, ProcessorVersion processorVersion) {
     TrainProcessorVersionRequest request =
         TrainProcessorVersionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1727,6 +1831,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Trains a new processor version. Operation metadata is returned as
    * [TrainProcessorVersionMetadata][google.cloud.documentai.v1.TrainProcessorVersionMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1734,7 +1848,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]").toString();
@@ -1747,7 +1861,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param parent Required. The parent (project, location and processor) to create the new version
    *     for. Format: `projects/{project}/locations/{location}/processors/{processor}`.
    * @param processorVersion Required. The processor version to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrainProcessorVersionResponse, TrainProcessorVersionMetadata>
       trainProcessorVersionAsync(String parent, ProcessorVersion processorVersion) {
@@ -1764,6 +1877,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Trains a new processor version. Operation metadata is returned as
    * [TrainProcessorVersionMetadata][google.cloud.documentai.v1.TrainProcessorVersionMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1771,7 +1894,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   TrainProcessorVersionRequest request =
@@ -1788,7 +1911,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrainProcessorVersionResponse, TrainProcessorVersionMetadata>
       trainProcessorVersionAsync(TrainProcessorVersionRequest request) {
@@ -1797,7 +1919,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Trains a new processor version. Operation metadata is returned as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code trainProcessorVersionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Trains a new processor version. Operation metadata is returned as
    * [TrainProcessorVersionMetadata][google.cloud.documentai.v1.TrainProcessorVersionMetadata].
    *
    * <p>Sample code:
@@ -1807,7 +1938,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   TrainProcessorVersionRequest request =
@@ -1837,7 +1968,15 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Trains a new processor version. Operation metadata is returned as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code trainProcessorVersionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Trains a new processor version. Operation metadata is returned as
    * [TrainProcessorVersionMetadata][google.cloud.documentai.v1.TrainProcessorVersionMetadata].
    *
    * <p>Sample code:
@@ -1847,7 +1986,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   TrainProcessorVersionRequest request =
@@ -1881,7 +2020,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorVersionName name =
@@ -1893,7 +2032,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param name Required. The processor resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ProcessorVersion getProcessorVersion(ProcessorVersionName name) {
+  public final ProcessorVersion getProcessorVersion(@Nullable ProcessorVersionName name) {
     GetProcessorVersionRequest request =
         GetProcessorVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1912,7 +2051,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -1942,7 +2081,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetProcessorVersionRequest request =
@@ -1965,7 +2104,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a processor version detail.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProcessorVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Gets a processor version detail.
    *
    * <p>Sample code:
    *
@@ -1974,7 +2120,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetProcessorVersionRequest request =
@@ -2007,7 +2153,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorName parent = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -2022,7 +2168,8 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}/processors/{processor}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProcessorVersionsPagedResponse listProcessorVersions(ProcessorName parent) {
+  public final ListProcessorVersionsPagedResponse listProcessorVersions(
+      @Nullable ProcessorName parent) {
     ListProcessorVersionsRequest request =
         ListProcessorVersionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2041,7 +2188,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]").toString();
@@ -2073,7 +2220,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorVersionsRequest request =
@@ -2108,7 +2255,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorVersionsRequest request =
@@ -2133,7 +2280,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all versions of a processor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProcessorVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Lists all versions of a processor.
    *
    * <p>Sample code:
    *
@@ -2142,7 +2296,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListProcessorVersionsRequest request =
@@ -2176,6 +2330,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Deletes the processor version, all artifacts under the processor version will be deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2183,7 +2347,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorVersionName name =
@@ -2193,10 +2357,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor version resource name to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteProcessorVersionMetadata> deleteProcessorVersionAsync(
-      ProcessorVersionName name) {
+      @Nullable ProcessorVersionName name) {
     DeleteProcessorVersionRequest request =
         DeleteProcessorVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2208,6 +2371,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Deletes the processor version, all artifacts under the processor version will be deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2215,7 +2388,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -2226,7 +2399,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor version resource name to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteProcessorVersionMetadata> deleteProcessorVersionAsync(
       String name) {
@@ -2239,6 +2411,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Deletes the processor version, all artifacts under the processor version will be deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2246,7 +2428,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeleteProcessorVersionRequest request =
@@ -2261,7 +2443,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteProcessorVersionMetadata> deleteProcessorVersionAsync(
       DeleteProcessorVersionRequest request) {
@@ -2270,7 +2451,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the processor version, all artifacts under the processor version will be deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteProcessorVersionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the processor version, all artifacts under the processor version will be deleted.
    *
    * <p>Sample code:
    *
@@ -2279,7 +2469,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeleteProcessorVersionRequest request =
@@ -2306,7 +2496,15 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the processor version, all artifacts under the processor version will be deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteProcessorVersionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Deletes the processor version, all artifacts under the processor version will be deleted.
    *
    * <p>Sample code:
    *
@@ -2315,7 +2513,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeleteProcessorVersionRequest request =
@@ -2341,6 +2539,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Deploys the processor version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2348,7 +2556,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorVersionName name =
@@ -2359,10 +2567,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor version resource name to be deployed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployProcessorVersionResponse, DeployProcessorVersionMetadata>
-      deployProcessorVersionAsync(ProcessorVersionName name) {
+      deployProcessorVersionAsync(@Nullable ProcessorVersionName name) {
     DeployProcessorVersionRequest request =
         DeployProcessorVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2374,6 +2581,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Deploys the processor version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2381,7 +2598,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -2393,7 +2610,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor version resource name to be deployed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployProcessorVersionResponse, DeployProcessorVersionMetadata>
       deployProcessorVersionAsync(String name) {
@@ -2406,6 +2622,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Deploys the processor version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2413,7 +2639,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeployProcessorVersionRequest request =
@@ -2429,7 +2655,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployProcessorVersionResponse, DeployProcessorVersionMetadata>
       deployProcessorVersionAsync(DeployProcessorVersionRequest request) {
@@ -2438,7 +2663,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys the processor version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deployProcessorVersionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deploys the processor version.
    *
    * <p>Sample code:
    *
@@ -2447,7 +2681,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeployProcessorVersionRequest request =
@@ -2476,7 +2710,15 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys the processor version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deployProcessorVersionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Deploys the processor version.
    *
    * <p>Sample code:
    *
@@ -2485,7 +2727,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeployProcessorVersionRequest request =
@@ -2511,6 +2753,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Undeploys the processor version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2518,7 +2770,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorVersionName name =
@@ -2529,10 +2781,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor version resource name to be undeployed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployProcessorVersionResponse, UndeployProcessorVersionMetadata>
-      undeployProcessorVersionAsync(ProcessorVersionName name) {
+      undeployProcessorVersionAsync(@Nullable ProcessorVersionName name) {
     UndeployProcessorVersionRequest request =
         UndeployProcessorVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2544,6 +2795,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Undeploys the processor version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2551,7 +2812,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -2563,7 +2824,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor version resource name to be undeployed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployProcessorVersionResponse, UndeployProcessorVersionMetadata>
       undeployProcessorVersionAsync(String name) {
@@ -2576,6 +2836,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Undeploys the processor version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2583,7 +2853,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   UndeployProcessorVersionRequest request =
@@ -2599,7 +2869,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployProcessorVersionResponse, UndeployProcessorVersionMetadata>
       undeployProcessorVersionAsync(UndeployProcessorVersionRequest request) {
@@ -2608,7 +2877,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploys the processor version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeployProcessorVersionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeploys the processor version.
    *
    * <p>Sample code:
    *
@@ -2617,7 +2895,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   UndeployProcessorVersionRequest request =
@@ -2646,7 +2924,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploys the processor version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeployProcessorVersionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Undeploys the processor version.
    *
    * <p>Sample code:
    *
@@ -2655,7 +2942,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   UndeployProcessorVersionRequest request =
@@ -2692,7 +2979,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2710,7 +2997,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     must be set if the processor is under CMEK.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Processor createProcessor(LocationName parent, Processor processor) {
+  public final Processor createProcessor(@Nullable LocationName parent, Processor processor) {
     CreateProcessorRequest request =
         CreateProcessorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2734,7 +3021,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2773,7 +3060,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   CreateProcessorRequest request =
@@ -2794,7 +3081,13 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a processor from the [ProcessorType][google.cloud.documentai.v1.ProcessorType]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createProcessor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Creates a processor from the [ProcessorType][google.cloud.documentai.v1.ProcessorType]
    * provided. The processor will be at `ENABLED` state by default after its creation. Note that
    * this method requires the `documentai.processors.create` permission on the project, which is
    * highly privileged. A user or service account with this permission can create new processors
@@ -2807,7 +3100,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   CreateProcessorRequest request =
@@ -2831,6 +3124,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Deletes the processor, unloads all deployed model artifacts if it was enabled and then deletes
    * all artifacts associated with this processor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2838,7 +3141,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorName name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]");
@@ -2847,10 +3150,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor resource name to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteProcessorMetadata> deleteProcessorAsync(
-      ProcessorName name) {
+      @Nullable ProcessorName name) {
     DeleteProcessorRequest request =
         DeleteProcessorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteProcessorAsync(request);
@@ -2861,6 +3163,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Deletes the processor, unloads all deployed model artifacts if it was enabled and then deletes
    * all artifacts associated with this processor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2868,7 +3180,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name = ProcessorName.of("[PROJECT]", "[LOCATION]", "[PROCESSOR]").toString();
@@ -2877,7 +3189,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The processor resource name to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteProcessorMetadata> deleteProcessorAsync(String name) {
     DeleteProcessorRequest request = DeleteProcessorRequest.newBuilder().setName(name).build();
@@ -2889,6 +3200,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Deletes the processor, unloads all deployed model artifacts if it was enabled and then deletes
    * all artifacts associated with this processor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2896,7 +3217,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeleteProcessorRequest request =
@@ -2908,7 +3229,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteProcessorMetadata> deleteProcessorAsync(
       DeleteProcessorRequest request) {
@@ -2917,8 +3237,17 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the processor, unloads all deployed model artifacts if it was enabled and then deletes
-   * all artifacts associated with this processor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteProcessorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the processor, unloads all deployed model artifacts if it was enabled and then
+   * deletes all artifacts associated with this processor.
    *
    * <p>Sample code:
    *
@@ -2927,7 +3256,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeleteProcessorRequest request =
@@ -2948,8 +3277,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the processor, unloads all deployed model artifacts if it was enabled and then deletes
-   * all artifacts associated with this processor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteProcessorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Deletes the processor, unloads all deployed model artifacts if it was enabled and then
+   * deletes all artifacts associated with this processor.
    *
    * <p>Sample code:
    *
@@ -2958,7 +3295,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DeleteProcessorRequest request =
@@ -2980,6 +3317,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Enables a processor
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2987,7 +3334,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EnableProcessorRequest request =
@@ -3000,7 +3347,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnableProcessorResponse, EnableProcessorMetadata>
       enableProcessorAsync(EnableProcessorRequest request) {
@@ -3009,7 +3355,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a processor
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableProcessorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables a processor
    *
    * <p>Sample code:
    *
@@ -3018,7 +3373,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EnableProcessorRequest request =
@@ -3040,7 +3395,15 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a processor
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableProcessorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Enables a processor
    *
    * <p>Sample code:
    *
@@ -3049,7 +3412,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EnableProcessorRequest request =
@@ -3071,6 +3434,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Disables a processor
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3078,7 +3451,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DisableProcessorRequest request =
@@ -3091,7 +3464,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DisableProcessorResponse, DisableProcessorMetadata>
       disableProcessorAsync(DisableProcessorRequest request) {
@@ -3100,7 +3472,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a processor
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableProcessorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables a processor
    *
    * <p>Sample code:
    *
@@ -3109,7 +3490,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DisableProcessorRequest request =
@@ -3131,7 +3512,15 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a processor
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableProcessorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Disables a processor
    *
    * <p>Sample code:
    *
@@ -3140,7 +3529,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   DisableProcessorRequest request =
@@ -3165,6 +3554,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * [ProcessDocument][google.cloud.documentai.v1.DocumentProcessorService.ProcessDocument] and
    * [BatchProcessDocuments][google.cloud.documentai.v1.DocumentProcessorService.BatchProcessDocuments].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3172,7 +3571,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   SetDefaultProcessorVersionRequest request =
@@ -3189,7 +3588,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           SetDefaultProcessorVersionResponse, SetDefaultProcessorVersionMetadata>
@@ -3199,7 +3597,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Set the default (active) version of a [Processor][google.cloud.documentai.v1.Processor] that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setDefaultProcessorVersionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Set the default (active) version of a [Processor][google.cloud.documentai.v1.Processor] that
    * will be used in
    * [ProcessDocument][google.cloud.documentai.v1.DocumentProcessorService.ProcessDocument] and
    * [BatchProcessDocuments][google.cloud.documentai.v1.DocumentProcessorService.BatchProcessDocuments].
@@ -3211,7 +3618,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   SetDefaultProcessorVersionRequest request =
@@ -3242,7 +3649,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Set the default (active) version of a [Processor][google.cloud.documentai.v1.Processor] that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setDefaultProcessorVersionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Set the default (active) version of a [Processor][google.cloud.documentai.v1.Processor] that
    * will be used in
    * [ProcessDocument][google.cloud.documentai.v1.DocumentProcessorService.ProcessDocument] and
    * [BatchProcessDocuments][google.cloud.documentai.v1.DocumentProcessorService.BatchProcessDocuments].
@@ -3254,7 +3670,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   SetDefaultProcessorVersionRequest request =
@@ -3282,6 +3698,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Send a document for Human Review. The input document should be processed by the specified
    * processor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3289,7 +3715,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   HumanReviewConfigName humanReviewConfig =
@@ -3302,10 +3728,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param humanReviewConfig Required. The resource name of the
    *     [HumanReviewConfig][google.cloud.documentai.v1.HumanReviewConfig] that the document will be
    *     reviewed with.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReviewDocumentResponse, ReviewDocumentOperationMetadata>
-      reviewDocumentAsync(HumanReviewConfigName humanReviewConfig) {
+      reviewDocumentAsync(@Nullable HumanReviewConfigName humanReviewConfig) {
     ReviewDocumentRequest request =
         ReviewDocumentRequest.newBuilder()
             .setHumanReviewConfig(humanReviewConfig == null ? null : humanReviewConfig.toString())
@@ -3318,6 +3743,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Send a document for Human Review. The input document should be processed by the specified
    * processor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3325,7 +3760,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String humanReviewConfig =
@@ -3338,7 +3773,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param humanReviewConfig Required. The resource name of the
    *     [HumanReviewConfig][google.cloud.documentai.v1.HumanReviewConfig] that the document will be
    *     reviewed with.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReviewDocumentResponse, ReviewDocumentOperationMetadata>
       reviewDocumentAsync(String humanReviewConfig) {
@@ -3352,6 +3786,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * Send a document for Human Review. The input document should be processed by the specified
    * processor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3359,7 +3803,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ReviewDocumentRequest request =
@@ -3375,7 +3819,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReviewDocumentResponse, ReviewDocumentOperationMetadata>
       reviewDocumentAsync(ReviewDocumentRequest request) {
@@ -3384,7 +3827,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Send a document for Human Review. The input document should be processed by the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code reviewDocumentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Send a document for Human Review. The input document should be processed by the specified
    * processor.
    *
    * <p>Sample code:
@@ -3394,7 +3846,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ReviewDocumentRequest request =
@@ -3419,7 +3871,15 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Send a document for Human Review. The input document should be processed by the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code reviewDocumentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Send a document for Human Review. The input document should be processed by the specified
    * processor.
    *
    * <p>Sample code:
@@ -3429,7 +3889,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ReviewDocumentRequest request =
@@ -3454,6 +3914,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3461,7 +3931,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorVersionName processorVersion =
@@ -3474,10 +3944,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param processorVersion Required. The resource name of the
    *     [ProcessorVersion][google.cloud.documentai.v1.ProcessorVersion] to evaluate.
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EvaluateProcessorVersionResponse, EvaluateProcessorVersionMetadata>
-      evaluateProcessorVersionAsync(ProcessorVersionName processorVersion) {
+      evaluateProcessorVersionAsync(@Nullable ProcessorVersionName processorVersion) {
     EvaluateProcessorVersionRequest request =
         EvaluateProcessorVersionRequest.newBuilder()
             .setProcessorVersion(processorVersion == null ? null : processorVersion.toString())
@@ -3489,6 +3958,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3496,7 +3975,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String processorVersion =
@@ -3510,7 +3989,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * @param processorVersion Required. The resource name of the
    *     [ProcessorVersion][google.cloud.documentai.v1.ProcessorVersion] to evaluate.
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EvaluateProcessorVersionResponse, EvaluateProcessorVersionMetadata>
       evaluateProcessorVersionAsync(String processorVersion) {
@@ -3523,6 +4001,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
   /**
    * Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3530,7 +4018,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EvaluateProcessorVersionRequest request =
@@ -3547,7 +4035,6 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EvaluateProcessorVersionResponse, EvaluateProcessorVersionMetadata>
       evaluateProcessorVersionAsync(EvaluateProcessorVersionRequest request) {
@@ -3556,7 +4043,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code evaluateProcessorVersionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
    *
    * <p>Sample code:
    *
@@ -3565,7 +4061,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EvaluateProcessorVersionRequest request =
@@ -3595,7 +4091,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code evaluateProcessorVersionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentProcessorServiceSettings}.
+   *
+   * <p>Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
    *
    * <p>Sample code:
    *
@@ -3604,7 +4109,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EvaluateProcessorVersionRequest request =
@@ -3638,7 +4143,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   EvaluationName name =
@@ -3653,7 +4158,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}/evaluations/{evaluation}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Evaluation getEvaluation(EvaluationName name) {
+  public final Evaluation getEvaluation(@Nullable EvaluationName name) {
     GetEvaluationRequest request =
         GetEvaluationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEvaluation(request);
@@ -3670,7 +4175,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String name =
@@ -3702,7 +4207,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetEvaluationRequest request =
@@ -3729,7 +4234,13 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a specific evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEvaluation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Retrieves a specific evaluation.
    *
    * <p>Sample code:
    *
@@ -3738,7 +4249,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetEvaluationRequest request =
@@ -3774,7 +4285,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ProcessorVersionName parent =
@@ -3791,7 +4302,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/processors/{processor}/processorVersions/{processorVersion}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEvaluationsPagedResponse listEvaluations(ProcessorVersionName parent) {
+  public final ListEvaluationsPagedResponse listEvaluations(@Nullable ProcessorVersionName parent) {
     ListEvaluationsRequest request =
         ListEvaluationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3810,7 +4321,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   String parent =
@@ -3844,7 +4355,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListEvaluationsRequest request =
@@ -3881,7 +4392,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListEvaluationsRequest request =
@@ -3909,7 +4420,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a set of evaluations for a given processor version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvaluations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Retrieves a set of evaluations for a given processor version.
    *
    * <p>Sample code:
    *
@@ -3918,7 +4436,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListEvaluationsRequest request =
@@ -3962,7 +4480,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3996,7 +4514,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4022,7 +4540,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -4031,7 +4556,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4072,7 +4597,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4089,7 +4614,13 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentProcessorServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4098,7 +4629,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentProcessorServiceClient documentProcessorServiceClient =
    *     DocumentProcessorServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4175,8 +4706,9 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListProcessorTypesPage> {
 
     private ListProcessorTypesPage(
-        PageContext<ListProcessorTypesRequest, ListProcessorTypesResponse, ProcessorType> context,
-        ListProcessorTypesResponse response) {
+        @Nullable PageContext<ListProcessorTypesRequest, ListProcessorTypesResponse, ProcessorType>
+            context,
+        @Nullable ListProcessorTypesResponse response) {
       super(context, response);
     }
 
@@ -4186,14 +4718,16 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListProcessorTypesPage createPage(
-        PageContext<ListProcessorTypesRequest, ListProcessorTypesResponse, ProcessorType> context,
-        ListProcessorTypesResponse response) {
+        @Nullable PageContext<ListProcessorTypesRequest, ListProcessorTypesResponse, ProcessorType>
+            context,
+        @Nullable ListProcessorTypesResponse response) {
       return new ListProcessorTypesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProcessorTypesPage> createPageAsync(
-        PageContext<ListProcessorTypesRequest, ListProcessorTypesResponse, ProcessorType> context,
+        @Nullable PageContext<ListProcessorTypesRequest, ListProcessorTypesResponse, ProcessorType>
+            context,
         ApiFuture<ListProcessorTypesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4208,7 +4742,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListProcessorTypesFixedSizeCollection> {
 
     private ListProcessorTypesFixedSizeCollection(
-        List<ListProcessorTypesPage> pages, int collectionSize) {
+        @Nullable List<ListProcessorTypesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4218,7 +4752,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListProcessorTypesFixedSizeCollection createCollection(
-        List<ListProcessorTypesPage> pages, int collectionSize) {
+        @Nullable List<ListProcessorTypesPage> pages, int collectionSize) {
       return new ListProcessorTypesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4252,8 +4786,8 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListProcessorsRequest, ListProcessorsResponse, Processor, ListProcessorsPage> {
 
     private ListProcessorsPage(
-        PageContext<ListProcessorsRequest, ListProcessorsResponse, Processor> context,
-        ListProcessorsResponse response) {
+        @Nullable PageContext<ListProcessorsRequest, ListProcessorsResponse, Processor> context,
+        @Nullable ListProcessorsResponse response) {
       super(context, response);
     }
 
@@ -4263,14 +4797,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListProcessorsPage createPage(
-        PageContext<ListProcessorsRequest, ListProcessorsResponse, Processor> context,
-        ListProcessorsResponse response) {
+        @Nullable PageContext<ListProcessorsRequest, ListProcessorsResponse, Processor> context,
+        @Nullable ListProcessorsResponse response) {
       return new ListProcessorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProcessorsPage> createPageAsync(
-        PageContext<ListProcessorsRequest, ListProcessorsResponse, Processor> context,
+        @Nullable PageContext<ListProcessorsRequest, ListProcessorsResponse, Processor> context,
         ApiFuture<ListProcessorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4284,7 +4818,8 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListProcessorsPage,
           ListProcessorsFixedSizeCollection> {
 
-    private ListProcessorsFixedSizeCollection(List<ListProcessorsPage> pages, int collectionSize) {
+    private ListProcessorsFixedSizeCollection(
+        @Nullable List<ListProcessorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4294,7 +4829,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListProcessorsFixedSizeCollection createCollection(
-        List<ListProcessorsPage> pages, int collectionSize) {
+        @Nullable List<ListProcessorsPage> pages, int collectionSize) {
       return new ListProcessorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4332,9 +4867,11 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListProcessorVersionsPage> {
 
     private ListProcessorVersionsPage(
-        PageContext<ListProcessorVersionsRequest, ListProcessorVersionsResponse, ProcessorVersion>
+        @Nullable
+            PageContext<
+                ListProcessorVersionsRequest, ListProcessorVersionsResponse, ProcessorVersion>
             context,
-        ListProcessorVersionsResponse response) {
+        @Nullable ListProcessorVersionsResponse response) {
       super(context, response);
     }
 
@@ -4344,15 +4881,19 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListProcessorVersionsPage createPage(
-        PageContext<ListProcessorVersionsRequest, ListProcessorVersionsResponse, ProcessorVersion>
+        @Nullable
+            PageContext<
+                ListProcessorVersionsRequest, ListProcessorVersionsResponse, ProcessorVersion>
             context,
-        ListProcessorVersionsResponse response) {
+        @Nullable ListProcessorVersionsResponse response) {
       return new ListProcessorVersionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProcessorVersionsPage> createPageAsync(
-        PageContext<ListProcessorVersionsRequest, ListProcessorVersionsResponse, ProcessorVersion>
+        @Nullable
+            PageContext<
+                ListProcessorVersionsRequest, ListProcessorVersionsResponse, ProcessorVersion>
             context,
         ApiFuture<ListProcessorVersionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -4368,7 +4909,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListProcessorVersionsFixedSizeCollection> {
 
     private ListProcessorVersionsFixedSizeCollection(
-        List<ListProcessorVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListProcessorVersionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4378,7 +4919,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListProcessorVersionsFixedSizeCollection createCollection(
-        List<ListProcessorVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListProcessorVersionsPage> pages, int collectionSize) {
       return new ListProcessorVersionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4412,8 +4953,8 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListEvaluationsRequest, ListEvaluationsResponse, Evaluation, ListEvaluationsPage> {
 
     private ListEvaluationsPage(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
-        ListEvaluationsResponse response) {
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable ListEvaluationsResponse response) {
       super(context, response);
     }
 
@@ -4423,14 +4964,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationsPage createPage(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
-        ListEvaluationsResponse response) {
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable ListEvaluationsResponse response) {
       return new ListEvaluationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEvaluationsPage> createPageAsync(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
         ApiFuture<ListEvaluationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4445,7 +4986,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListEvaluationsFixedSizeCollection> {
 
     private ListEvaluationsFixedSizeCollection(
-        List<ListEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4455,7 +4996,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationsFixedSizeCollection createCollection(
-        List<ListEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationsPage> pages, int collectionSize) {
       return new ListEvaluationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4489,8 +5030,8 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -4500,14 +5041,14 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4521,7 +5062,8 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4531,7 +5073,7 @@ public class DocumentProcessorServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

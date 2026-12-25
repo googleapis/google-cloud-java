@@ -16,10 +16,14 @@
 
 package com.google.cloud.memorystore.v1;
 
+import static com.google.cloud.memorystore.v1.MemorystoreClient.ListAclPoliciesPagedResponse;
+import static com.google.cloud.memorystore.v1.MemorystoreClient.ListAclPolicyRevisionsPagedResponse;
+import static com.google.cloud.memorystore.v1.MemorystoreClient.ListAuthTokensPagedResponse;
 import static com.google.cloud.memorystore.v1.MemorystoreClient.ListBackupCollectionsPagedResponse;
 import static com.google.cloud.memorystore.v1.MemorystoreClient.ListBackupsPagedResponse;
 import static com.google.cloud.memorystore.v1.MemorystoreClient.ListInstancesPagedResponse;
 import static com.google.cloud.memorystore.v1.MemorystoreClient.ListLocationsPagedResponse;
+import static com.google.cloud.memorystore.v1.MemorystoreClient.ListTokenAuthUsersPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.BetaApi;
@@ -45,6 +49,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,22 +66,22 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
- * of getInstance:
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of getAclPolicy:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MemorystoreSettings.Builder memorystoreSettingsBuilder = MemorystoreSettings.newBuilder();
  * memorystoreSettingsBuilder
- *     .getInstanceSettings()
+ *     .getAclPolicySettings()
  *     .setRetrySettings(
  *         memorystoreSettingsBuilder
- *             .getInstanceSettings()
+ *             .getAclPolicySettings()
  *             .getRetrySettings()
  *             .toBuilder()
  *             .setInitialRetryDelayDuration(Duration.ofSeconds(1))
@@ -91,20 +96,22 @@ import org.jspecify.annotations.NullMarked;
  * MemorystoreSettings memorystoreSettings = memorystoreSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createInstance:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createInstance:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MemorystoreSettings.Builder memorystoreSettingsBuilder = MemorystoreSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -124,15 +131,32 @@ import org.jspecify.annotations.NullMarked;
 @Generated("by gapic-generator-java")
 public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
 
+  /** Returns the object with the settings used for calls to listAclPolicies. */
+  public PagedCallSettings<
+          ListAclPoliciesRequest, ListAclPoliciesResponse, ListAclPoliciesPagedResponse>
+      listAclPoliciesSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).listAclPoliciesSettings();
+  }
+
   /** Returns the object with the settings used for calls to listInstances. */
   public PagedCallSettings<ListInstancesRequest, ListInstancesResponse, ListInstancesPagedResponse>
       listInstancesSettings() {
     return ((MemorystoreStubSettings) getStubSettings()).listInstancesSettings();
   }
 
+  /** Returns the object with the settings used for calls to getAclPolicy. */
+  public UnaryCallSettings<GetAclPolicyRequest, AclPolicy> getAclPolicySettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).getAclPolicySettings();
+  }
+
   /** Returns the object with the settings used for calls to getInstance. */
   public UnaryCallSettings<GetInstanceRequest, Instance> getInstanceSettings() {
     return ((MemorystoreStubSettings) getStubSettings()).getInstanceSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createAclPolicy. */
+  public UnaryCallSettings<CreateAclPolicyRequest, AclPolicy> createAclPolicySettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).createAclPolicySettings();
   }
 
   /** Returns the object with the settings used for calls to createInstance. */
@@ -146,6 +170,17 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
     return ((MemorystoreStubSettings) getStubSettings()).createInstanceOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateAclPolicy. */
+  public UnaryCallSettings<UpdateAclPolicyRequest, Operation> updateAclPolicySettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).updateAclPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateAclPolicy. */
+  public OperationCallSettings<UpdateAclPolicyRequest, AclPolicy, OperationMetadata>
+      updateAclPolicyOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).updateAclPolicyOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to updateInstance. */
   public UnaryCallSettings<UpdateInstanceRequest, Operation> updateInstanceSettings() {
     return ((MemorystoreStubSettings) getStubSettings()).updateInstanceSettings();
@@ -155,6 +190,32 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
   public OperationCallSettings<UpdateInstanceRequest, Instance, OperationMetadata>
       updateInstanceOperationSettings() {
     return ((MemorystoreStubSettings) getStubSettings()).updateInstanceOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAclPolicy. */
+  public UnaryCallSettings<DeleteAclPolicyRequest, Operation> deleteAclPolicySettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).deleteAclPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAclPolicy. */
+  public OperationCallSettings<DeleteAclPolicyRequest, Empty, OperationMetadata>
+      deleteAclPolicyOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).deleteAclPolicyOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAclPolicyRevision. */
+  public UnaryCallSettings<GetAclPolicyRevisionRequest, AclPolicyRevision>
+      getAclPolicyRevisionSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).getAclPolicyRevisionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listAclPolicyRevisions. */
+  public PagedCallSettings<
+          ListAclPolicyRevisionsRequest,
+          ListAclPolicyRevisionsResponse,
+          ListAclPolicyRevisionsPagedResponse>
+      listAclPolicyRevisionsSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).listAclPolicyRevisionsSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteInstance. */
@@ -255,6 +316,96 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
     return ((MemorystoreStubSettings) getStubSettings()).backupInstanceOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to startMigration. */
+  public UnaryCallSettings<StartMigrationRequest, Operation> startMigrationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).startMigrationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to startMigration. */
+  public OperationCallSettings<StartMigrationRequest, Instance, OperationMetadata>
+      startMigrationOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).startMigrationOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to finishMigration. */
+  public UnaryCallSettings<FinishMigrationRequest, Operation> finishMigrationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).finishMigrationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to finishMigration. */
+  public OperationCallSettings<FinishMigrationRequest, Instance, OperationMetadata>
+      finishMigrationOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).finishMigrationOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listTokenAuthUsers. */
+  public PagedCallSettings<
+          ListTokenAuthUsersRequest, ListTokenAuthUsersResponse, ListTokenAuthUsersPagedResponse>
+      listTokenAuthUsersSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).listTokenAuthUsersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getTokenAuthUser. */
+  public UnaryCallSettings<GetTokenAuthUserRequest, TokenAuthUser> getTokenAuthUserSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).getTokenAuthUserSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listAuthTokens. */
+  public PagedCallSettings<
+          ListAuthTokensRequest, ListAuthTokensResponse, ListAuthTokensPagedResponse>
+      listAuthTokensSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).listAuthTokensSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAuthToken. */
+  public UnaryCallSettings<GetAuthTokenRequest, AuthToken> getAuthTokenSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).getAuthTokenSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addTokenAuthUser. */
+  public UnaryCallSettings<AddTokenAuthUserRequest, Operation> addTokenAuthUserSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).addTokenAuthUserSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addTokenAuthUser. */
+  public OperationCallSettings<AddTokenAuthUserRequest, Instance, OperationMetadata>
+      addTokenAuthUserOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).addTokenAuthUserOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteTokenAuthUser. */
+  public UnaryCallSettings<DeleteTokenAuthUserRequest, Operation> deleteTokenAuthUserSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).deleteTokenAuthUserSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteTokenAuthUser. */
+  public OperationCallSettings<DeleteTokenAuthUserRequest, Empty, OperationMetadata>
+      deleteTokenAuthUserOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).deleteTokenAuthUserOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addAuthToken. */
+  public UnaryCallSettings<AddAuthTokenRequest, Operation> addAuthTokenSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).addAuthTokenSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addAuthToken. */
+  public OperationCallSettings<AddAuthTokenRequest, TokenAuthUser, OperationMetadata>
+      addAuthTokenOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).addAuthTokenOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAuthToken. */
+  public UnaryCallSettings<DeleteAuthTokenRequest, Operation> deleteAuthTokenSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).deleteAuthTokenSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAuthToken. */
+  public OperationCallSettings<DeleteAuthTokenRequest, Empty, OperationMetadata>
+      deleteAuthTokenOperationSettings() {
+    return ((MemorystoreStubSettings) getStubSettings()).deleteAuthTokenOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -321,7 +472,7 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -341,7 +492,7 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(MemorystoreStubSettings.newBuilder(clientContext));
     }
 
@@ -377,6 +528,13 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
       return this;
     }
 
+    /** Returns the builder for the settings used for calls to listAclPolicies. */
+    public PagedCallSettings.Builder<
+            ListAclPoliciesRequest, ListAclPoliciesResponse, ListAclPoliciesPagedResponse>
+        listAclPoliciesSettings() {
+      return getStubSettingsBuilder().listAclPoliciesSettings();
+    }
+
     /** Returns the builder for the settings used for calls to listInstances. */
     public PagedCallSettings.Builder<
             ListInstancesRequest, ListInstancesResponse, ListInstancesPagedResponse>
@@ -384,9 +542,19 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
       return getStubSettingsBuilder().listInstancesSettings();
     }
 
+    /** Returns the builder for the settings used for calls to getAclPolicy. */
+    public UnaryCallSettings.Builder<GetAclPolicyRequest, AclPolicy> getAclPolicySettings() {
+      return getStubSettingsBuilder().getAclPolicySettings();
+    }
+
     /** Returns the builder for the settings used for calls to getInstance. */
     public UnaryCallSettings.Builder<GetInstanceRequest, Instance> getInstanceSettings() {
       return getStubSettingsBuilder().getInstanceSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createAclPolicy. */
+    public UnaryCallSettings.Builder<CreateAclPolicyRequest, AclPolicy> createAclPolicySettings() {
+      return getStubSettingsBuilder().createAclPolicySettings();
     }
 
     /** Returns the builder for the settings used for calls to createInstance. */
@@ -400,6 +568,17 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
       return getStubSettingsBuilder().createInstanceOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateAclPolicy. */
+    public UnaryCallSettings.Builder<UpdateAclPolicyRequest, Operation> updateAclPolicySettings() {
+      return getStubSettingsBuilder().updateAclPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateAclPolicy. */
+    public OperationCallSettings.Builder<UpdateAclPolicyRequest, AclPolicy, OperationMetadata>
+        updateAclPolicyOperationSettings() {
+      return getStubSettingsBuilder().updateAclPolicyOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to updateInstance. */
     public UnaryCallSettings.Builder<UpdateInstanceRequest, Operation> updateInstanceSettings() {
       return getStubSettingsBuilder().updateInstanceSettings();
@@ -409,6 +588,32 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
     public OperationCallSettings.Builder<UpdateInstanceRequest, Instance, OperationMetadata>
         updateInstanceOperationSettings() {
       return getStubSettingsBuilder().updateInstanceOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAclPolicy. */
+    public UnaryCallSettings.Builder<DeleteAclPolicyRequest, Operation> deleteAclPolicySettings() {
+      return getStubSettingsBuilder().deleteAclPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAclPolicy. */
+    public OperationCallSettings.Builder<DeleteAclPolicyRequest, Empty, OperationMetadata>
+        deleteAclPolicyOperationSettings() {
+      return getStubSettingsBuilder().deleteAclPolicyOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAclPolicyRevision. */
+    public UnaryCallSettings.Builder<GetAclPolicyRevisionRequest, AclPolicyRevision>
+        getAclPolicyRevisionSettings() {
+      return getStubSettingsBuilder().getAclPolicyRevisionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listAclPolicyRevisions. */
+    public PagedCallSettings.Builder<
+            ListAclPolicyRevisionsRequest,
+            ListAclPolicyRevisionsResponse,
+            ListAclPolicyRevisionsPagedResponse>
+        listAclPolicyRevisionsSettings() {
+      return getStubSettingsBuilder().listAclPolicyRevisionsSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteInstance. */
@@ -507,6 +712,99 @@ public class MemorystoreSettings extends ClientSettings<MemorystoreSettings> {
     public OperationCallSettings.Builder<BackupInstanceRequest, Instance, OperationMetadata>
         backupInstanceOperationSettings() {
       return getStubSettingsBuilder().backupInstanceOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to startMigration. */
+    public UnaryCallSettings.Builder<StartMigrationRequest, Operation> startMigrationSettings() {
+      return getStubSettingsBuilder().startMigrationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to startMigration. */
+    public OperationCallSettings.Builder<StartMigrationRequest, Instance, OperationMetadata>
+        startMigrationOperationSettings() {
+      return getStubSettingsBuilder().startMigrationOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to finishMigration. */
+    public UnaryCallSettings.Builder<FinishMigrationRequest, Operation> finishMigrationSettings() {
+      return getStubSettingsBuilder().finishMigrationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to finishMigration. */
+    public OperationCallSettings.Builder<FinishMigrationRequest, Instance, OperationMetadata>
+        finishMigrationOperationSettings() {
+      return getStubSettingsBuilder().finishMigrationOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listTokenAuthUsers. */
+    public PagedCallSettings.Builder<
+            ListTokenAuthUsersRequest, ListTokenAuthUsersResponse, ListTokenAuthUsersPagedResponse>
+        listTokenAuthUsersSettings() {
+      return getStubSettingsBuilder().listTokenAuthUsersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getTokenAuthUser. */
+    public UnaryCallSettings.Builder<GetTokenAuthUserRequest, TokenAuthUser>
+        getTokenAuthUserSettings() {
+      return getStubSettingsBuilder().getTokenAuthUserSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listAuthTokens. */
+    public PagedCallSettings.Builder<
+            ListAuthTokensRequest, ListAuthTokensResponse, ListAuthTokensPagedResponse>
+        listAuthTokensSettings() {
+      return getStubSettingsBuilder().listAuthTokensSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAuthToken. */
+    public UnaryCallSettings.Builder<GetAuthTokenRequest, AuthToken> getAuthTokenSettings() {
+      return getStubSettingsBuilder().getAuthTokenSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addTokenAuthUser. */
+    public UnaryCallSettings.Builder<AddTokenAuthUserRequest, Operation>
+        addTokenAuthUserSettings() {
+      return getStubSettingsBuilder().addTokenAuthUserSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addTokenAuthUser. */
+    public OperationCallSettings.Builder<AddTokenAuthUserRequest, Instance, OperationMetadata>
+        addTokenAuthUserOperationSettings() {
+      return getStubSettingsBuilder().addTokenAuthUserOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteTokenAuthUser. */
+    public UnaryCallSettings.Builder<DeleteTokenAuthUserRequest, Operation>
+        deleteTokenAuthUserSettings() {
+      return getStubSettingsBuilder().deleteTokenAuthUserSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteTokenAuthUser. */
+    public OperationCallSettings.Builder<DeleteTokenAuthUserRequest, Empty, OperationMetadata>
+        deleteTokenAuthUserOperationSettings() {
+      return getStubSettingsBuilder().deleteTokenAuthUserOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addAuthToken. */
+    public UnaryCallSettings.Builder<AddAuthTokenRequest, Operation> addAuthTokenSettings() {
+      return getStubSettingsBuilder().addAuthTokenSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addAuthToken. */
+    public OperationCallSettings.Builder<AddAuthTokenRequest, TokenAuthUser, OperationMetadata>
+        addAuthTokenOperationSettings() {
+      return getStubSettingsBuilder().addAuthTokenOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAuthToken. */
+    public UnaryCallSettings.Builder<DeleteAuthTokenRequest, Operation> deleteAuthTokenSettings() {
+      return getStubSettingsBuilder().deleteAuthTokenSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAuthToken. */
+    public OperationCallSettings.Builder<DeleteAuthTokenRequest, Empty, OperationMetadata>
+        deleteAuthTokenOperationSettings() {
+      return getStubSettingsBuilder().deleteAuthTokenOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

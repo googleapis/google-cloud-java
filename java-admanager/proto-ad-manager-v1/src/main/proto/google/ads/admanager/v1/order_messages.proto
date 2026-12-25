@@ -44,10 +44,6 @@ message Order {
   // Format: `networks/{network_code}/orders/{order_id}`
   string name = 1 [(google.api.field_behavior) = IDENTIFIER];
 
-  // Output only. Deprecated: Order ID.
-  optional int64 order_id = 4
-      [deprecated = true, (google.api.field_behavior) = OUTPUT_ONLY];
-
   // Required. The display name of the Order.  This value has a maximum length
   // of 255 characters.
   optional string display_name = 2 [(google.api.field_behavior) = REQUIRED];
@@ -141,7 +137,7 @@ message Order {
       [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Indicates whether or not this Order has an end time.
-  optional bool unlimited_end_time = 45
+  optional bool end_time_unlimited = 82
       [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Optional. An arbitrary ID to associate to the Order, which can be used as a
@@ -211,4 +207,20 @@ message Order {
   // Optional. The set of custom field values to this order.
   repeated CustomFieldValue custom_field_values = 38
       [(google.api.field_behavior) = OPTIONAL];
+
+  // Output only. The total number of impressions delivered for Line items in
+  // this order.
+  optional int64 impressions_delivered = 41
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Total clicks delivered for all Line items of this `Order`.
+  // This value is calculated from the associated `LineItem` values.
+  optional int64 total_clicks_delivered = 53
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Total viewable impressions delivered for all Line items of
+  // this `Order`. This value is calculated from the associated `LineItem`
+  // values.
+  optional int64 total_viewable_impressions_delivered = 54
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }

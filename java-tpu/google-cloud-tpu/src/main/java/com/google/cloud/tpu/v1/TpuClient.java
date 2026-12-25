@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -55,7 +56,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TpuClient tpuClient = TpuClient.create()) {
  *   NodeName name = NodeName.of("[PROJECT]", "[LOCATION]", "[NODE]");
  *   Node response = tpuClient.getNode(name);
@@ -119,7 +120,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createNodeAsync(CreateNodeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNodeAsync(LocationName parent, Node node, String nodeId)
  *           <li><p> createNodeAsync(String parent, Node node, String nodeId)
@@ -139,7 +140,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteNodeAsync(DeleteNodeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNodeAsync(NodeName name)
  *           <li><p> deleteNodeAsync(String name)
@@ -308,8 +309,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TpuSettings to create(). For
  * example:
@@ -321,12 +323,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TpuSettings tpuSettings =
  *     TpuSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TpuClient tpuClient = TpuClient.create(tpuSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tpuClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -336,9 +341,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TpuSettings tpuSettings = TpuSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TpuClient tpuClient = TpuClient.create(tpuSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tpuClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -346,7 +354,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TpuClient implements BackgroundResource {
-  private final TpuSettings settings;
+  private final @Nullable TpuSettings settings;
   private final TpuStub stub;
   private final OperationsClient operationsClient;
 
@@ -387,7 +395,7 @@ public class TpuClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final TpuSettings getSettings() {
+  public final @Nullable TpuSettings getSettings() {
     return settings;
   }
 
@@ -414,7 +422,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Node element : tpuClient.listNodes(parent).iterateAll()) {
@@ -426,7 +434,7 @@ public class TpuClient implements BackgroundResource {
    * @param parent Required. The parent resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNodesPagedResponse listNodes(LocationName parent) {
+  public final ListNodesPagedResponse listNodes(@Nullable LocationName parent) {
     ListNodesRequest request =
         ListNodesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listNodes(request);
@@ -443,7 +451,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Node element : tpuClient.listNodes(parent).iterateAll()) {
@@ -471,7 +479,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -503,7 +511,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -525,7 +533,14 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists nodes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNodes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TpuSettings}.
+   *
+   * <p>Lists nodes.
    *
    * <p>Sample code:
    *
@@ -534,7 +549,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -572,7 +587,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   NodeName name = NodeName.of("[PROJECT]", "[LOCATION]", "[NODE]");
    *   Node response = tpuClient.getNode(name);
@@ -582,7 +597,7 @@ public class TpuClient implements BackgroundResource {
    * @param name Required. The resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Node getNode(NodeName name) {
+  public final Node getNode(@Nullable NodeName name) {
     GetNodeRequest request =
         GetNodeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNode(request);
@@ -599,7 +614,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String name = NodeName.of("[PROJECT]", "[LOCATION]", "[NODE]").toString();
    *   Node response = tpuClient.getNode(name);
@@ -625,7 +640,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetNodeRequest request =
    *       GetNodeRequest.newBuilder()
@@ -644,7 +659,13 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNode(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link TpuSettings}.
+   *
+   * <p>Gets the details of a node.
    *
    * <p>Sample code:
    *
@@ -653,7 +674,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetNodeRequest request =
    *       GetNodeRequest.newBuilder()
@@ -673,6 +694,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Creates a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -680,7 +711,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Node node = Node.newBuilder().build();
@@ -692,10 +723,9 @@ public class TpuClient implements BackgroundResource {
    * @param parent Required. The parent resource name.
    * @param node Required. The node.
    * @param nodeId The unqualified resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> createNodeAsync(
-      LocationName parent, Node node, String nodeId) {
+      @Nullable LocationName parent, Node node, String nodeId) {
     CreateNodeRequest request =
         CreateNodeRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -709,6 +739,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Creates a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -716,7 +756,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Node node = Node.newBuilder().build();
@@ -728,7 +768,6 @@ public class TpuClient implements BackgroundResource {
    * @param parent Required. The parent resource name.
    * @param node Required. The node.
    * @param nodeId The unqualified resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> createNodeAsync(
       String parent, Node node, String nodeId) {
@@ -741,6 +780,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Creates a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -748,7 +797,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   CreateNodeRequest request =
    *       CreateNodeRequest.newBuilder()
@@ -761,7 +810,6 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> createNodeAsync(CreateNodeRequest request) {
     return createNodeOperationCallable().futureCall(request);
@@ -769,7 +817,16 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createNodeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a node.
    *
    * <p>Sample code:
    *
@@ -778,7 +835,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   CreateNodeRequest request =
    *       CreateNodeRequest.newBuilder()
@@ -800,7 +857,15 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createNodeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}.
+   *
+   * <p>Creates a node.
    *
    * <p>Sample code:
    *
@@ -809,7 +874,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   CreateNodeRequest request =
    *       CreateNodeRequest.newBuilder()
@@ -831,6 +896,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Deletes a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -838,7 +913,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   NodeName name = NodeName.of("[PROJECT]", "[LOCATION]", "[NODE]");
    *   Node response = tpuClient.deleteNodeAsync(name).get();
@@ -846,9 +921,8 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Node, OperationMetadata> deleteNodeAsync(NodeName name) {
+  public final OperationFuture<Node, OperationMetadata> deleteNodeAsync(@Nullable NodeName name) {
     DeleteNodeRequest request =
         DeleteNodeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteNodeAsync(request);
@@ -858,6 +932,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Deletes a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -865,7 +949,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String name = NodeName.of("[PROJECT]", "[LOCATION]", "[NODE]").toString();
    *   Node response = tpuClient.deleteNodeAsync(name).get();
@@ -873,7 +957,6 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> deleteNodeAsync(String name) {
     DeleteNodeRequest request = DeleteNodeRequest.newBuilder().setName(name).build();
@@ -884,6 +967,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Deletes a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -891,7 +984,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   DeleteNodeRequest request =
    *       DeleteNodeRequest.newBuilder()
@@ -902,7 +995,6 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> deleteNodeAsync(DeleteNodeRequest request) {
     return deleteNodeOperationCallable().futureCall(request);
@@ -910,7 +1002,16 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteNodeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a node.
    *
    * <p>Sample code:
    *
@@ -919,7 +1020,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   DeleteNodeRequest request =
    *       DeleteNodeRequest.newBuilder()
@@ -939,7 +1040,15 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteNodeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}.
+   *
+   * <p>Deletes a node.
    *
    * <p>Sample code:
    *
@@ -948,7 +1057,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   DeleteNodeRequest request =
    *       DeleteNodeRequest.newBuilder()
@@ -968,6 +1077,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Reimages a node's OS.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -975,7 +1094,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ReimageNodeRequest request =
    *       ReimageNodeRequest.newBuilder()
@@ -987,7 +1106,6 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> reimageNodeAsync(
       ReimageNodeRequest request) {
@@ -996,7 +1114,16 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reimages a node's OS.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code reimageNodeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Reimages a node's OS.
    *
    * <p>Sample code:
    *
@@ -1005,7 +1132,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ReimageNodeRequest request =
    *       ReimageNodeRequest.newBuilder()
@@ -1026,7 +1153,15 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reimages a node's OS.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code reimageNodeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}.
+   *
+   * <p>Reimages a node's OS.
    *
    * <p>Sample code:
    *
@@ -1035,7 +1170,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ReimageNodeRequest request =
    *       ReimageNodeRequest.newBuilder()
@@ -1056,6 +1191,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Stops a node, this operation is only available with single TPU nodes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1063,7 +1208,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   StopNodeRequest request = StopNodeRequest.newBuilder().setName("name3373707").build();
    *   Node response = tpuClient.stopNodeAsync(request).get();
@@ -1071,7 +1216,6 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> stopNodeAsync(StopNodeRequest request) {
     return stopNodeOperationCallable().futureCall(request);
@@ -1079,7 +1223,16 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops a node, this operation is only available with single TPU nodes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopNodeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stops a node, this operation is only available with single TPU nodes.
    *
    * <p>Sample code:
    *
@@ -1088,7 +1241,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   StopNodeRequest request = StopNodeRequest.newBuilder().setName("name3373707").build();
    *   OperationFuture<Node, OperationMetadata> future =
@@ -1105,7 +1258,15 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops a node, this operation is only available with single TPU nodes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopNodeAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}.
+   *
+   * <p>Stops a node, this operation is only available with single TPU nodes.
    *
    * <p>Sample code:
    *
@@ -1114,7 +1275,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   StopNodeRequest request = StopNodeRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Operation> future = tpuClient.stopNodeCallable().futureCall(request);
@@ -1131,6 +1292,16 @@ public class TpuClient implements BackgroundResource {
   /**
    * Starts a node.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1138,7 +1309,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   StartNodeRequest request = StartNodeRequest.newBuilder().setName("name3373707").build();
    *   Node response = tpuClient.startNodeAsync(request).get();
@@ -1146,7 +1317,6 @@ public class TpuClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Node, OperationMetadata> startNodeAsync(StartNodeRequest request) {
     return startNodeOperationCallable().futureCall(request);
@@ -1154,7 +1324,16 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startNodeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts a node.
    *
    * <p>Sample code:
    *
@@ -1163,7 +1342,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   StartNodeRequest request = StartNodeRequest.newBuilder().setName("name3373707").build();
    *   OperationFuture<Node, OperationMetadata> future =
@@ -1180,7 +1359,15 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startNodeAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TpuSettings}.
+   *
+   * <p>Starts a node.
    *
    * <p>Sample code:
    *
@@ -1189,7 +1376,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   StartNodeRequest request = StartNodeRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Operation> future = tpuClient.startNodeCallable().futureCall(request);
@@ -1213,7 +1400,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   TensorFlowVersionName parent =
    *       TensorFlowVersionName.of("[PROJECT]", "[LOCATION]", "[TENSOR_FLOW_VERSION]");
@@ -1227,7 +1414,7 @@ public class TpuClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListTensorFlowVersionsPagedResponse listTensorFlowVersions(
-      TensorFlowVersionName parent) {
+      @Nullable TensorFlowVersionName parent) {
     ListTensorFlowVersionsRequest request =
         ListTensorFlowVersionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1246,7 +1433,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String parent =
    *       TensorFlowVersionName.of("[PROJECT]", "[LOCATION]", "[TENSOR_FLOW_VERSION]").toString();
@@ -1276,7 +1463,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListTensorFlowVersionsRequest request =
    *       ListTensorFlowVersionsRequest.newBuilder()
@@ -1313,7 +1500,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListTensorFlowVersionsRequest request =
    *       ListTensorFlowVersionsRequest.newBuilder()
@@ -1341,7 +1528,14 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List TensorFlow versions supported by this API.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTensorFlowVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TpuSettings}.
+   *
+   * <p>List TensorFlow versions supported by this API.
    *
    * <p>Sample code:
    *
@@ -1350,7 +1544,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListTensorFlowVersionsRequest request =
    *       ListTensorFlowVersionsRequest.newBuilder()
@@ -1394,7 +1588,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   TensorFlowVersionName name =
    *       TensorFlowVersionName.of("[PROJECT]", "[LOCATION]", "[TENSOR_FLOW_VERSION]");
@@ -1405,7 +1599,7 @@ public class TpuClient implements BackgroundResource {
    * @param name Required. The resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final TensorFlowVersion getTensorFlowVersion(TensorFlowVersionName name) {
+  public final TensorFlowVersion getTensorFlowVersion(@Nullable TensorFlowVersionName name) {
     GetTensorFlowVersionRequest request =
         GetTensorFlowVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1424,7 +1618,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String name =
    *       TensorFlowVersionName.of("[PROJECT]", "[LOCATION]", "[TENSOR_FLOW_VERSION]").toString();
@@ -1452,7 +1646,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetTensorFlowVersionRequest request =
    *       GetTensorFlowVersionRequest.newBuilder()
@@ -1473,7 +1667,14 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets TensorFlow Version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTensorFlowVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TpuSettings}.
+   *
+   * <p>Gets TensorFlow Version.
    *
    * <p>Sample code:
    *
@@ -1482,7 +1683,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetTensorFlowVersionRequest request =
    *       GetTensorFlowVersionRequest.newBuilder()
@@ -1513,7 +1714,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   AcceleratorTypeName parent =
    *       AcceleratorTypeName.of("[PROJECT]", "[LOCATION]", "[ACCELERATOR_TYPE]");
@@ -1526,7 +1727,8 @@ public class TpuClient implements BackgroundResource {
    * @param parent Required. The parent resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAcceleratorTypesPagedResponse listAcceleratorTypes(AcceleratorTypeName parent) {
+  public final ListAcceleratorTypesPagedResponse listAcceleratorTypes(
+      @Nullable AcceleratorTypeName parent) {
     ListAcceleratorTypesRequest request =
         ListAcceleratorTypesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1545,7 +1747,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String parent =
    *       AcceleratorTypeName.of("[PROJECT]", "[LOCATION]", "[ACCELERATOR_TYPE]").toString();
@@ -1575,7 +1777,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListAcceleratorTypesRequest request =
    *       ListAcceleratorTypesRequest.newBuilder()
@@ -1612,7 +1814,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListAcceleratorTypesRequest request =
    *       ListAcceleratorTypesRequest.newBuilder()
@@ -1640,7 +1842,14 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists accelerator types supported by this API.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAcceleratorTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TpuSettings}.
+   *
+   * <p>Lists accelerator types supported by this API.
    *
    * <p>Sample code:
    *
@@ -1649,7 +1858,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListAcceleratorTypesRequest request =
    *       ListAcceleratorTypesRequest.newBuilder()
@@ -1693,7 +1902,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   AcceleratorTypeName name =
    *       AcceleratorTypeName.of("[PROJECT]", "[LOCATION]", "[ACCELERATOR_TYPE]");
@@ -1704,7 +1913,7 @@ public class TpuClient implements BackgroundResource {
    * @param name Required. The resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AcceleratorType getAcceleratorType(AcceleratorTypeName name) {
+  public final AcceleratorType getAcceleratorType(@Nullable AcceleratorTypeName name) {
     GetAcceleratorTypeRequest request =
         GetAcceleratorTypeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1723,7 +1932,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   String name =
    *       AcceleratorTypeName.of("[PROJECT]", "[LOCATION]", "[ACCELERATOR_TYPE]").toString();
@@ -1751,7 +1960,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetAcceleratorTypeRequest request =
    *       GetAcceleratorTypeRequest.newBuilder()
@@ -1772,7 +1981,14 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets AcceleratorType.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAcceleratorType(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TpuSettings}.
+   *
+   * <p>Gets AcceleratorType.
    *
    * <p>Sample code:
    *
@@ -1781,7 +1997,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetAcceleratorTypeRequest request =
    *       GetAcceleratorTypeRequest.newBuilder()
@@ -1812,7 +2028,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1845,7 +2061,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1869,7 +2085,14 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TpuSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1878,7 +2101,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1917,7 +2140,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = tpuClient.getLocation(request);
@@ -1933,7 +2156,13 @@ public class TpuClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TpuSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1942,7 +2171,7 @@ public class TpuClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TpuClient tpuClient = TpuClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = tpuClient.getLocationCallable().futureCall(request);
@@ -2007,8 +2236,8 @@ public class TpuClient implements BackgroundResource {
       extends AbstractPage<ListNodesRequest, ListNodesResponse, Node, ListNodesPage> {
 
     private ListNodesPage(
-        PageContext<ListNodesRequest, ListNodesResponse, Node> context,
-        ListNodesResponse response) {
+        @Nullable PageContext<ListNodesRequest, ListNodesResponse, Node> context,
+        @Nullable ListNodesResponse response) {
       super(context, response);
     }
 
@@ -2018,14 +2247,14 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListNodesPage createPage(
-        PageContext<ListNodesRequest, ListNodesResponse, Node> context,
-        ListNodesResponse response) {
+        @Nullable PageContext<ListNodesRequest, ListNodesResponse, Node> context,
+        @Nullable ListNodesResponse response) {
       return new ListNodesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNodesPage> createPageAsync(
-        PageContext<ListNodesRequest, ListNodesResponse, Node> context,
+        @Nullable PageContext<ListNodesRequest, ListNodesResponse, Node> context,
         ApiFuture<ListNodesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2035,7 +2264,7 @@ public class TpuClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListNodesRequest, ListNodesResponse, Node, ListNodesPage, ListNodesFixedSizeCollection> {
 
-    private ListNodesFixedSizeCollection(List<ListNodesPage> pages, int collectionSize) {
+    private ListNodesFixedSizeCollection(@Nullable List<ListNodesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2045,7 +2274,7 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListNodesFixedSizeCollection createCollection(
-        List<ListNodesPage> pages, int collectionSize) {
+        @Nullable List<ListNodesPage> pages, int collectionSize) {
       return new ListNodesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2084,10 +2313,11 @@ public class TpuClient implements BackgroundResource {
           ListTensorFlowVersionsPage> {
 
     private ListTensorFlowVersionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListTensorFlowVersionsRequest, ListTensorFlowVersionsResponse, TensorFlowVersion>
             context,
-        ListTensorFlowVersionsResponse response) {
+        @Nullable ListTensorFlowVersionsResponse response) {
       super(context, response);
     }
 
@@ -2097,16 +2327,18 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListTensorFlowVersionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListTensorFlowVersionsRequest, ListTensorFlowVersionsResponse, TensorFlowVersion>
             context,
-        ListTensorFlowVersionsResponse response) {
+        @Nullable ListTensorFlowVersionsResponse response) {
       return new ListTensorFlowVersionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTensorFlowVersionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListTensorFlowVersionsRequest, ListTensorFlowVersionsResponse, TensorFlowVersion>
             context,
         ApiFuture<ListTensorFlowVersionsResponse> futureResponse) {
@@ -2123,7 +2355,7 @@ public class TpuClient implements BackgroundResource {
           ListTensorFlowVersionsFixedSizeCollection> {
 
     private ListTensorFlowVersionsFixedSizeCollection(
-        List<ListTensorFlowVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListTensorFlowVersionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2133,7 +2365,7 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListTensorFlowVersionsFixedSizeCollection createCollection(
-        List<ListTensorFlowVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListTensorFlowVersionsPage> pages, int collectionSize) {
       return new ListTensorFlowVersionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2171,9 +2403,10 @@ public class TpuClient implements BackgroundResource {
           ListAcceleratorTypesPage> {
 
     private ListAcceleratorTypesPage(
-        PageContext<ListAcceleratorTypesRequest, ListAcceleratorTypesResponse, AcceleratorType>
+        @Nullable
+            PageContext<ListAcceleratorTypesRequest, ListAcceleratorTypesResponse, AcceleratorType>
             context,
-        ListAcceleratorTypesResponse response) {
+        @Nullable ListAcceleratorTypesResponse response) {
       super(context, response);
     }
 
@@ -2183,15 +2416,17 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListAcceleratorTypesPage createPage(
-        PageContext<ListAcceleratorTypesRequest, ListAcceleratorTypesResponse, AcceleratorType>
+        @Nullable
+            PageContext<ListAcceleratorTypesRequest, ListAcceleratorTypesResponse, AcceleratorType>
             context,
-        ListAcceleratorTypesResponse response) {
+        @Nullable ListAcceleratorTypesResponse response) {
       return new ListAcceleratorTypesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAcceleratorTypesPage> createPageAsync(
-        PageContext<ListAcceleratorTypesRequest, ListAcceleratorTypesResponse, AcceleratorType>
+        @Nullable
+            PageContext<ListAcceleratorTypesRequest, ListAcceleratorTypesResponse, AcceleratorType>
             context,
         ApiFuture<ListAcceleratorTypesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2207,7 +2442,7 @@ public class TpuClient implements BackgroundResource {
           ListAcceleratorTypesFixedSizeCollection> {
 
     private ListAcceleratorTypesFixedSizeCollection(
-        List<ListAcceleratorTypesPage> pages, int collectionSize) {
+        @Nullable List<ListAcceleratorTypesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2217,7 +2452,7 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListAcceleratorTypesFixedSizeCollection createCollection(
-        List<ListAcceleratorTypesPage> pages, int collectionSize) {
+        @Nullable List<ListAcceleratorTypesPage> pages, int collectionSize) {
       return new ListAcceleratorTypesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2251,8 +2486,8 @@ public class TpuClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2262,14 +2497,14 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2283,7 +2518,8 @@ public class TpuClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2293,7 +2529,7 @@ public class TpuClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -29,13 +29,14 @@
  */
 package com.google.api.gax.batching;
 
-import com.google.api.gax.batching.FlowController.FlowControlException;
 import com.google.api.gax.batching.FlowController.LimitExceededBehavior;
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Preconditions;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /** Settings for {@link FlowController}. */
+@NullMarked
 @AutoValue
 public abstract class FlowControlSettings {
   public static FlowControlSettings getDefaultInstance() {
@@ -43,12 +44,10 @@ public abstract class FlowControlSettings {
   }
 
   /** Maximum number of outstanding elements to keep in memory before enforcing flow control. */
-  @Nullable
-  public abstract Long getMaxOutstandingElementCount();
+  public abstract @Nullable Long getMaxOutstandingElementCount();
 
   /** Maximum number of outstanding bytes to keep in memory before enforcing flow control. */
-  @Nullable
-  public abstract Long getMaxOutstandingRequestBytes();
+  public abstract @Nullable Long getMaxOutstandingRequestBytes();
 
   /**
    * The behavior of {@link FlowController} when the specified limits are exceeded. Defaults to
@@ -57,8 +56,8 @@ public abstract class FlowControlSettings {
    * <p>The expected behavior for each of these values is:
    *
    * <ul>
-   *   <li>ThrowException: the FlowController will throw a {@link FlowControlException} if any of
-   *       the limits are exceeded.
+   *   <li>ThrowException: the FlowController will throw a {@link
+   *       FlowController.FlowControlException} if any of the limits are exceeded.
    *   <li>Block: the reserve() method of FlowController will block until the quote is available to
    *       be reserved.
    *   <li>Ignore: all flow control limits will be ignored; the FlowController is disabled.
@@ -88,11 +87,13 @@ public abstract class FlowControlSettings {
       Preconditions.checkArgument(
           settings.getMaxOutstandingElementCount() == null
               || settings.getMaxOutstandingElementCount() > 0,
-          "maxOutstandingElementCount limit is disabled by default, but if set it must be set to a value greater than 0.");
+          "maxOutstandingElementCount limit is disabled by default, but if set it must be set to a"
+              + " value greater than 0.");
       Preconditions.checkArgument(
           settings.getMaxOutstandingRequestBytes() == null
               || settings.getMaxOutstandingRequestBytes() > 0,
-          "maxOutstandingRequestBytes limit is disabled by default, but if set it must be set to a value greater than 0.");
+          "maxOutstandingRequestBytes limit is disabled by default, but if set it must be set to a"
+              + " value greater than 0.");
       return settings;
     }
   }

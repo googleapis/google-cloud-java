@@ -23,7 +23,15 @@ import com.google.api.core.ApiFutures;
 import com.google.api.core.InternalApi;
 import com.google.cloud.firestore.FirestoreOptions;
 import com.google.common.base.Throwables;
+import io.grpc.CallOptions;
+import io.grpc.Channel;
+import io.grpc.ClientCall;
+import io.grpc.ClientInterceptor;
+import io.grpc.ForwardingClientCall.SimpleForwardingClientCall;
+import io.grpc.ForwardingClientCallListener.SimpleForwardingClientCallListener;
 import io.grpc.ManagedChannelBuilder;
+import io.grpc.Metadata;
+import io.grpc.MethodDescriptor;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.Attributes;
@@ -35,6 +43,7 @@ import io.opentelemetry.api.trace.Tracer;
 import io.opentelemetry.api.trace.TracerProvider;
 import io.opentelemetry.instrumentation.grpc.v1_6.GrpcTelemetry;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
@@ -59,7 +68,7 @@ public class EnabledTraceUtil implements TraceUtil {
     this.firestoreOptions = firestoreOptions;
     this.openTelemetry = openTelemetry;
     Package pkg = this.getClass().getPackage();
-    if (pkg != null) {
+    if (pkg != null && pkg.getImplementationVersion() != null) {
       // TODO(tracing): OpenTelemetry is currently missing the API for adding scope attributes in
       //  Java. We should add `gcp.client.service` as scope attributes once
       //  https://github.com/open-telemetry/opentelemetry-java/issues/4695 is resolved.
@@ -79,8 +88,65 @@ public class EnabledTraceUtil implements TraceUtil {
     @Override
     public ManagedChannelBuilder apply(ManagedChannelBuilder managedChannelBuilder) {
       GrpcTelemetry grpcTelemetry = GrpcTelemetry.create(getOpenTelemetry());
-      return managedChannelBuilder.intercept(grpcTelemetry.newClientInterceptor());
+      return managedChannelBuilder.intercept(
+          wrapWithClientSpanContext(grpcTelemetry.createClientInterceptor()));
     }
+  }
+
+  /**
+   * Wraps the OpenTelemetry gRPC client interceptor so that {@code onMessage} callbacks execute
+   * with the gRPC client span context active.
+   */
+  private ClientInterceptor wrapWithClientSpanContext(ClientInterceptor delegate) {
+    return new ClientInterceptor() {
+      @Override
+      public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+          MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
+        // Capture the gRPC client span context created by the OpenTelemetry interceptor when it
+        // invokes next.newCall(...) inside context.makeCurrent().
+        AtomicReference<TraceUtil.Context> clientSpanContext = new AtomicReference<>();
+        Channel capturingChannel =
+            new Channel() {
+              @Override
+              public <R, S> ClientCall<R, S> newCall(
+                  MethodDescriptor<R, S> methodDescriptor, CallOptions opts) {
+                clientSpanContext.set(currentContext());
+                return next.newCall(methodDescriptor, opts);
+              }
+
+              @Override
+              public String authority() {
+                return next.authority();
+              }
+            };
+
+        ClientCall<ReqT, RespT> interceptedCall =
+            delegate.interceptCall(method, callOptions, capturingChannel);
+        return new SimpleForwardingClientCall<ReqT, RespT>(interceptedCall) {
+          @Override
+          public void start(Listener<RespT> responseListener, Metadata headers) {
+            super.start(
+                new SimpleForwardingClientCallListener<RespT>(responseListener) {
+                  @Override
+                  public void onMessage(RespT message) {
+                    // Activate the gRPC client span context so streaming response callbacks
+                    // calling currentSpan() (such as FirestoreImpl.getAll) attach events to the
+                    // RPC span even when no outer Firestore span is active.
+                    TraceUtil.Context rpcContext = clientSpanContext.get();
+                    if (rpcContext != null) {
+                      try (TraceUtil.Scope ignored = rpcContext.makeCurrent()) {
+                        super.onMessage(message);
+                      }
+                    } else {
+                      super.onMessage(message);
+                    }
+                  }
+                },
+                headers);
+          }
+        };
+      }
+    };
   }
 
   @Override

@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
  *     TaxonomyCategoryServiceClient.create()) {
  *   TaxonomyCategoryName name = TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]");
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetTaxonomyCategory</td>
- *      <td><p> API to retrieve a `TaxonomyCategory` object.</td>
+ *      <td><p> Retrieves a `TaxonomyCategory` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListTaxonomyCategories</td>
- *      <td><p> API to retrieve a list of `TaxonomyCategory` objects.</td>
+ *      <td><p> Lists `TaxonomyCategory` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -108,8 +109,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * TaxonomyCategoryServiceSettings to create(). For example:
@@ -121,13 +123,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TaxonomyCategoryServiceSettings taxonomyCategoryServiceSettings =
  *     TaxonomyCategoryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
  *     TaxonomyCategoryServiceClient.create(taxonomyCategoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * taxonomyCategoryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +142,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TaxonomyCategoryServiceSettings taxonomyCategoryServiceSettings =
  *     TaxonomyCategoryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
  *     TaxonomyCategoryServiceClient.create(taxonomyCategoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * taxonomyCategoryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -149,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TaxonomyCategoryServiceClient implements BackgroundResource {
-  private final TaxonomyCategoryServiceSettings settings;
+  private final @Nullable TaxonomyCategoryServiceSettings settings;
   private final TaxonomyCategoryServiceStub stub;
 
   /** Constructs an instance of TaxonomyCategoryServiceClient with default settings. */
@@ -190,7 +198,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TaxonomyCategoryServiceSettings getSettings() {
+  public final @Nullable TaxonomyCategoryServiceSettings getSettings() {
     return settings;
   }
 
@@ -200,7 +208,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `TaxonomyCategory` object.
+   * Retrieves a `TaxonomyCategory` object.
    *
    * <p>Sample code:
    *
@@ -209,7 +217,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   TaxonomyCategoryName name = TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]");
@@ -221,7 +229,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    *     `networks/{network_code}/taxonomyCategories/{taxonomy_category_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final TaxonomyCategory getTaxonomyCategory(TaxonomyCategoryName name) {
+  public final TaxonomyCategory getTaxonomyCategory(@Nullable TaxonomyCategoryName name) {
     GetTaxonomyCategoryRequest request =
         GetTaxonomyCategoryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -231,7 +239,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `TaxonomyCategory` object.
+   * Retrieves a `TaxonomyCategory` object.
    *
    * <p>Sample code:
    *
@@ -240,7 +248,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   String name = TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]").toString();
@@ -260,7 +268,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `TaxonomyCategory` object.
+   * Retrieves a `TaxonomyCategory` object.
    *
    * <p>Sample code:
    *
@@ -269,7 +277,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   GetTaxonomyCategoryRequest request =
@@ -289,7 +297,14 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `TaxonomyCategory` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTaxonomyCategory(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TaxonomyCategoryServiceSettings}.
+   *
+   * <p>Retrieves a `TaxonomyCategory` object.
    *
    * <p>Sample code:
    *
@@ -298,7 +313,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   GetTaxonomyCategoryRequest request =
@@ -319,7 +334,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `TaxonomyCategory` objects.
+   * Lists `TaxonomyCategory` objects.
    *
    * <p>Sample code:
    *
@@ -328,7 +343,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -343,7 +358,8 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTaxonomyCategoriesPagedResponse listTaxonomyCategories(NetworkName parent) {
+  public final ListTaxonomyCategoriesPagedResponse listTaxonomyCategories(
+      @Nullable NetworkName parent) {
     ListTaxonomyCategoriesRequest request =
         ListTaxonomyCategoriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -353,7 +369,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `TaxonomyCategory` objects.
+   * Lists `TaxonomyCategory` objects.
    *
    * <p>Sample code:
    *
@@ -362,7 +378,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -385,7 +401,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `TaxonomyCategory` objects.
+   * Lists `TaxonomyCategory` objects.
    *
    * <p>Sample code:
    *
@@ -394,7 +410,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   ListTaxonomyCategoriesRequest request =
@@ -423,7 +439,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `TaxonomyCategory` objects.
+   * Lists `TaxonomyCategory` objects.
    *
    * <p>Sample code:
    *
@@ -432,7 +448,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   ListTaxonomyCategoriesRequest request =
@@ -460,7 +476,14 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `TaxonomyCategory` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTaxonomyCategories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TaxonomyCategoryServiceSettings}.
+   *
+   * <p>Lists `TaxonomyCategory` objects.
    *
    * <p>Sample code:
    *
@@ -469,7 +492,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
    *     TaxonomyCategoryServiceClient.create()) {
    *   ListTaxonomyCategoriesRequest request =
@@ -565,9 +588,11 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
           ListTaxonomyCategoriesPage> {
 
     private ListTaxonomyCategoriesPage(
-        PageContext<ListTaxonomyCategoriesRequest, ListTaxonomyCategoriesResponse, TaxonomyCategory>
+        @Nullable
+            PageContext<
+                ListTaxonomyCategoriesRequest, ListTaxonomyCategoriesResponse, TaxonomyCategory>
             context,
-        ListTaxonomyCategoriesResponse response) {
+        @Nullable ListTaxonomyCategoriesResponse response) {
       super(context, response);
     }
 
@@ -577,15 +602,19 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
     @Override
     protected ListTaxonomyCategoriesPage createPage(
-        PageContext<ListTaxonomyCategoriesRequest, ListTaxonomyCategoriesResponse, TaxonomyCategory>
+        @Nullable
+            PageContext<
+                ListTaxonomyCategoriesRequest, ListTaxonomyCategoriesResponse, TaxonomyCategory>
             context,
-        ListTaxonomyCategoriesResponse response) {
+        @Nullable ListTaxonomyCategoriesResponse response) {
       return new ListTaxonomyCategoriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTaxonomyCategoriesPage> createPageAsync(
-        PageContext<ListTaxonomyCategoriesRequest, ListTaxonomyCategoriesResponse, TaxonomyCategory>
+        @Nullable
+            PageContext<
+                ListTaxonomyCategoriesRequest, ListTaxonomyCategoriesResponse, TaxonomyCategory>
             context,
         ApiFuture<ListTaxonomyCategoriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -601,7 +630,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
           ListTaxonomyCategoriesFixedSizeCollection> {
 
     private ListTaxonomyCategoriesFixedSizeCollection(
-        List<ListTaxonomyCategoriesPage> pages, int collectionSize) {
+        @Nullable List<ListTaxonomyCategoriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -611,7 +640,7 @@ public class TaxonomyCategoryServiceClient implements BackgroundResource {
 
     @Override
     protected ListTaxonomyCategoriesFixedSizeCollection createCollection(
-        List<ListTaxonomyCategoriesPage> pages, int collectionSize) {
+        @Nullable List<ListTaxonomyCategoriesPage> pages, int collectionSize) {
       return new ListTaxonomyCategoriesFixedSizeCollection(pages, collectionSize);
     }
   }

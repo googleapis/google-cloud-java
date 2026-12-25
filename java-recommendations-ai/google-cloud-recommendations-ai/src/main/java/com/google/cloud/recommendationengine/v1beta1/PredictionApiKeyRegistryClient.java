@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
  *     PredictionApiKeyRegistryClient.create()) {
  *   EventStoreName parent =
@@ -137,8 +138,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PredictionApiKeyRegistrySettings to create(). For example:
@@ -150,13 +152,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PredictionApiKeyRegistrySettings predictionApiKeyRegistrySettings =
  *     PredictionApiKeyRegistrySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
  *     PredictionApiKeyRegistryClient.create(predictionApiKeyRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * predictionApiKeyRegistryClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -166,11 +171,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PredictionApiKeyRegistrySettings predictionApiKeyRegistrySettings =
  *     PredictionApiKeyRegistrySettings.newBuilder().setEndpoint(myEndpoint).build();
  * PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
  *     PredictionApiKeyRegistryClient.create(predictionApiKeyRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * predictionApiKeyRegistryClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -181,11 +189,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PredictionApiKeyRegistrySettings predictionApiKeyRegistrySettings =
  *     PredictionApiKeyRegistrySettings.newHttpJsonBuilder().build();
  * PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
  *     PredictionApiKeyRegistryClient.create(predictionApiKeyRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * predictionApiKeyRegistryClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -194,7 +204,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class PredictionApiKeyRegistryClient implements BackgroundResource {
-  private final PredictionApiKeyRegistrySettings settings;
+  private final @Nullable PredictionApiKeyRegistrySettings settings;
   private final PredictionApiKeyRegistryStub stub;
 
   /** Constructs an instance of PredictionApiKeyRegistryClient with default settings. */
@@ -236,7 +246,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PredictionApiKeyRegistrySettings getSettings() {
+  public final @Nullable PredictionApiKeyRegistrySettings getSettings() {
     return settings;
   }
 
@@ -255,7 +265,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   EventStoreName parent =
@@ -274,7 +284,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final PredictionApiKeyRegistration createPredictionApiKeyRegistration(
-      EventStoreName parent, PredictionApiKeyRegistration predictionApiKeyRegistration) {
+      @Nullable EventStoreName parent, PredictionApiKeyRegistration predictionApiKeyRegistration) {
     CreatePredictionApiKeyRegistrationRequest request =
         CreatePredictionApiKeyRegistrationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -294,7 +304,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   String parent =
@@ -333,7 +343,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   CreatePredictionApiKeyRegistrationRequest request =
@@ -358,7 +368,14 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register an API key for use with predict method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createPredictionApiKeyRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionApiKeyRegistrySettings}.
+   *
+   * <p>Register an API key for use with predict method.
    *
    * <p>Sample code:
    *
@@ -367,7 +384,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   CreatePredictionApiKeyRegistrationRequest request =
@@ -403,7 +420,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   EventStoreName parent =
@@ -420,7 +437,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListPredictionApiKeyRegistrationsPagedResponse listPredictionApiKeyRegistrations(
-      EventStoreName parent) {
+      @Nullable EventStoreName parent) {
     ListPredictionApiKeyRegistrationsRequest request =
         ListPredictionApiKeyRegistrationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -439,7 +456,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   String parent =
@@ -473,7 +490,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   ListPredictionApiKeyRegistrationsRequest request =
@@ -510,7 +527,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   ListPredictionApiKeyRegistrationsRequest request =
@@ -540,7 +557,14 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the registered apiKeys for use with predict method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPredictionApiKeyRegistrations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionApiKeyRegistrySettings}.
+   *
+   * <p>List the registered apiKeys for use with predict method.
    *
    * <p>Sample code:
    *
@@ -549,7 +573,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   ListPredictionApiKeyRegistrationsRequest request =
@@ -596,7 +620,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   PredictionApiKeyRegistrationName name =
@@ -614,7 +638,8 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    *     `projects/&#42;/locations/global/catalogs/default_catalog/eventStores/default_event_store/predictionApiKeyRegistrations/&lt;YOUR_API_KEY&gt;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deletePredictionApiKeyRegistration(PredictionApiKeyRegistrationName name) {
+  public final void deletePredictionApiKeyRegistration(
+      @Nullable PredictionApiKeyRegistrationName name) {
     DeletePredictionApiKeyRegistrationRequest request =
         DeletePredictionApiKeyRegistrationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -633,7 +658,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   String name =
@@ -669,7 +694,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   DeletePredictionApiKeyRegistrationRequest request =
@@ -697,7 +722,14 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unregister an apiKey from using for predict method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deletePredictionApiKeyRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionApiKeyRegistrySettings}.
+   *
+   * <p>Unregister an apiKey from using for predict method.
    *
    * <p>Sample code:
    *
@@ -706,7 +738,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionApiKeyRegistryClient predictionApiKeyRegistryClient =
    *     PredictionApiKeyRegistryClient.create()) {
    *   DeletePredictionApiKeyRegistrationRequest request =
@@ -802,12 +834,13 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
           ListPredictionApiKeyRegistrationsPage> {
 
     private ListPredictionApiKeyRegistrationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPredictionApiKeyRegistrationsRequest,
                 ListPredictionApiKeyRegistrationsResponse,
                 PredictionApiKeyRegistration>
             context,
-        ListPredictionApiKeyRegistrationsResponse response) {
+        @Nullable ListPredictionApiKeyRegistrationsResponse response) {
       super(context, response);
     }
 
@@ -817,18 +850,20 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
     @Override
     protected ListPredictionApiKeyRegistrationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPredictionApiKeyRegistrationsRequest,
                 ListPredictionApiKeyRegistrationsResponse,
                 PredictionApiKeyRegistration>
             context,
-        ListPredictionApiKeyRegistrationsResponse response) {
+        @Nullable ListPredictionApiKeyRegistrationsResponse response) {
       return new ListPredictionApiKeyRegistrationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPredictionApiKeyRegistrationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPredictionApiKeyRegistrationsRequest,
                 ListPredictionApiKeyRegistrationsResponse,
                 PredictionApiKeyRegistration>
@@ -847,7 +882,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
           ListPredictionApiKeyRegistrationsFixedSizeCollection> {
 
     private ListPredictionApiKeyRegistrationsFixedSizeCollection(
-        List<ListPredictionApiKeyRegistrationsPage> pages, int collectionSize) {
+        @Nullable List<ListPredictionApiKeyRegistrationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -857,7 +892,7 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
     @Override
     protected ListPredictionApiKeyRegistrationsFixedSizeCollection createCollection(
-        List<ListPredictionApiKeyRegistrationsPage> pages, int collectionSize) {
+        @Nullable List<ListPredictionApiKeyRegistrationsPage> pages, int collectionSize) {
       return new ListPredictionApiKeyRegistrationsFixedSizeCollection(pages, collectionSize);
     }
   }

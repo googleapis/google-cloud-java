@@ -16,10 +16,14 @@
 
 package com.google.cloud.redis.cluster.v1;
 
+import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListAclPoliciesPagedResponse;
+import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListAclPolicyRevisionsPagedResponse;
+import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListAuthTokensPagedResponse;
 import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListBackupCollectionsPagedResponse;
 import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListBackupsPagedResponse;
 import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListClustersPagedResponse;
 import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListLocationsPagedResponse;
+import static com.google.cloud.redis.cluster.v1.CloudRedisClusterClient.ListTokenAuthUsersPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.BetaApi;
@@ -46,6 +50,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -62,8 +67,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getCluster:
  *
  * <pre>{@code
@@ -71,7 +76,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudRedisClusterSettings.Builder cloudRedisClusterSettingsBuilder =
  *     CloudRedisClusterSettings.newBuilder();
  * cloudRedisClusterSettingsBuilder
@@ -93,20 +98,22 @@ import org.jspecify.annotations.NullMarked;
  * CloudRedisClusterSettings cloudRedisClusterSettings = cloudRedisClusterSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for updateCluster:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * updateCluster:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudRedisClusterSettings.Builder cloudRedisClusterSettingsBuilder =
  *     CloudRedisClusterSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -133,9 +140,21 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
     return ((CloudRedisClusterStubSettings) getStubSettings()).listClustersSettings();
   }
 
+  /** Returns the object with the settings used for calls to listAclPolicies. */
+  public PagedCallSettings<
+          ListAclPoliciesRequest, ListAclPoliciesResponse, ListAclPoliciesPagedResponse>
+      listAclPoliciesSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).listAclPoliciesSettings();
+  }
+
   /** Returns the object with the settings used for calls to getCluster. */
   public UnaryCallSettings<GetClusterRequest, Cluster> getClusterSettings() {
     return ((CloudRedisClusterStubSettings) getStubSettings()).getClusterSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAclPolicy. */
+  public UnaryCallSettings<GetAclPolicyRequest, AclPolicy> getAclPolicySettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).getAclPolicySettings();
   }
 
   /** Returns the object with the settings used for calls to updateCluster. */
@@ -149,6 +168,17 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
     return ((CloudRedisClusterStubSettings) getStubSettings()).updateClusterOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateAclPolicy. */
+  public UnaryCallSettings<UpdateAclPolicyRequest, Operation> updateAclPolicySettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).updateAclPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateAclPolicy. */
+  public OperationCallSettings<UpdateAclPolicyRequest, AclPolicy, OperationMetadata>
+      updateAclPolicyOperationSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).updateAclPolicyOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to deleteCluster. */
   public UnaryCallSettings<DeleteClusterRequest, Operation> deleteClusterSettings() {
     return ((CloudRedisClusterStubSettings) getStubSettings()).deleteClusterSettings();
@@ -157,6 +187,32 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
   /** Returns the object with the settings used for calls to deleteCluster. */
   public OperationCallSettings<DeleteClusterRequest, Empty, Any> deleteClusterOperationSettings() {
     return ((CloudRedisClusterStubSettings) getStubSettings()).deleteClusterOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAclPolicy. */
+  public UnaryCallSettings<DeleteAclPolicyRequest, Operation> deleteAclPolicySettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).deleteAclPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAclPolicy. */
+  public OperationCallSettings<DeleteAclPolicyRequest, Empty, OperationMetadata>
+      deleteAclPolicyOperationSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).deleteAclPolicyOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAclPolicyRevision. */
+  public UnaryCallSettings<GetAclPolicyRevisionRequest, AclPolicyRevision>
+      getAclPolicyRevisionSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).getAclPolicyRevisionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listAclPolicyRevisions. */
+  public PagedCallSettings<
+          ListAclPolicyRevisionsRequest,
+          ListAclPolicyRevisionsResponse,
+          ListAclPolicyRevisionsPagedResponse>
+      listAclPolicyRevisionsSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).listAclPolicyRevisionsSettings();
   }
 
   /** Returns the object with the settings used for calls to createCluster. */
@@ -168,6 +224,11 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
   public OperationCallSettings<CreateClusterRequest, Cluster, Any>
       createClusterOperationSettings() {
     return ((CloudRedisClusterStubSettings) getStubSettings()).createClusterOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createAclPolicy. */
+  public UnaryCallSettings<CreateAclPolicyRequest, AclPolicy> createAclPolicySettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).createAclPolicySettings();
   }
 
   /** Returns the object with the settings used for calls to getClusterCertificateAuthority. */
@@ -258,6 +319,75 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
     return ((CloudRedisClusterStubSettings) getStubSettings()).backupClusterOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to listTokenAuthUsers. */
+  public PagedCallSettings<
+          ListTokenAuthUsersRequest, ListTokenAuthUsersResponse, ListTokenAuthUsersPagedResponse>
+      listTokenAuthUsersSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).listTokenAuthUsersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getTokenAuthUser. */
+  public UnaryCallSettings<GetTokenAuthUserRequest, TokenAuthUser> getTokenAuthUserSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).getTokenAuthUserSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listAuthTokens. */
+  public PagedCallSettings<
+          ListAuthTokensRequest, ListAuthTokensResponse, ListAuthTokensPagedResponse>
+      listAuthTokensSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).listAuthTokensSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAuthToken. */
+  public UnaryCallSettings<GetAuthTokenRequest, AuthToken> getAuthTokenSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).getAuthTokenSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addTokenAuthUser. */
+  public UnaryCallSettings<AddTokenAuthUserRequest, Operation> addTokenAuthUserSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).addTokenAuthUserSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addTokenAuthUser. */
+  public OperationCallSettings<AddTokenAuthUserRequest, Cluster, OperationMetadata>
+      addTokenAuthUserOperationSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).addTokenAuthUserOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteTokenAuthUser. */
+  public UnaryCallSettings<DeleteTokenAuthUserRequest, Operation> deleteTokenAuthUserSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).deleteTokenAuthUserSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteTokenAuthUser. */
+  public OperationCallSettings<DeleteTokenAuthUserRequest, Empty, OperationMetadata>
+      deleteTokenAuthUserOperationSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings())
+        .deleteTokenAuthUserOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addAuthToken. */
+  public UnaryCallSettings<AddAuthTokenRequest, Operation> addAuthTokenSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).addAuthTokenSettings();
+  }
+
+  /** Returns the object with the settings used for calls to addAuthToken. */
+  public OperationCallSettings<AddAuthTokenRequest, TokenAuthUser, OperationMetadata>
+      addAuthTokenOperationSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).addAuthTokenOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAuthToken. */
+  public UnaryCallSettings<DeleteAuthTokenRequest, Operation> deleteAuthTokenSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).deleteAuthTokenSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteAuthToken. */
+  public OperationCallSettings<DeleteAuthTokenRequest, Empty, OperationMetadata>
+      deleteAuthTokenOperationSettings() {
+    return ((CloudRedisClusterStubSettings) getStubSettings()).deleteAuthTokenOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -325,7 +455,7 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -345,7 +475,7 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(CloudRedisClusterStubSettings.newBuilder(clientContext));
     }
 
@@ -388,9 +518,21 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
       return getStubSettingsBuilder().listClustersSettings();
     }
 
+    /** Returns the builder for the settings used for calls to listAclPolicies. */
+    public PagedCallSettings.Builder<
+            ListAclPoliciesRequest, ListAclPoliciesResponse, ListAclPoliciesPagedResponse>
+        listAclPoliciesSettings() {
+      return getStubSettingsBuilder().listAclPoliciesSettings();
+    }
+
     /** Returns the builder for the settings used for calls to getCluster. */
     public UnaryCallSettings.Builder<GetClusterRequest, Cluster> getClusterSettings() {
       return getStubSettingsBuilder().getClusterSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAclPolicy. */
+    public UnaryCallSettings.Builder<GetAclPolicyRequest, AclPolicy> getAclPolicySettings() {
+      return getStubSettingsBuilder().getAclPolicySettings();
     }
 
     /** Returns the builder for the settings used for calls to updateCluster. */
@@ -404,6 +546,17 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
       return getStubSettingsBuilder().updateClusterOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateAclPolicy. */
+    public UnaryCallSettings.Builder<UpdateAclPolicyRequest, Operation> updateAclPolicySettings() {
+      return getStubSettingsBuilder().updateAclPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateAclPolicy. */
+    public OperationCallSettings.Builder<UpdateAclPolicyRequest, AclPolicy, OperationMetadata>
+        updateAclPolicyOperationSettings() {
+      return getStubSettingsBuilder().updateAclPolicyOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to deleteCluster. */
     public UnaryCallSettings.Builder<DeleteClusterRequest, Operation> deleteClusterSettings() {
       return getStubSettingsBuilder().deleteClusterSettings();
@@ -415,6 +568,32 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
       return getStubSettingsBuilder().deleteClusterOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to deleteAclPolicy. */
+    public UnaryCallSettings.Builder<DeleteAclPolicyRequest, Operation> deleteAclPolicySettings() {
+      return getStubSettingsBuilder().deleteAclPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAclPolicy. */
+    public OperationCallSettings.Builder<DeleteAclPolicyRequest, Empty, OperationMetadata>
+        deleteAclPolicyOperationSettings() {
+      return getStubSettingsBuilder().deleteAclPolicyOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAclPolicyRevision. */
+    public UnaryCallSettings.Builder<GetAclPolicyRevisionRequest, AclPolicyRevision>
+        getAclPolicyRevisionSettings() {
+      return getStubSettingsBuilder().getAclPolicyRevisionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listAclPolicyRevisions. */
+    public PagedCallSettings.Builder<
+            ListAclPolicyRevisionsRequest,
+            ListAclPolicyRevisionsResponse,
+            ListAclPolicyRevisionsPagedResponse>
+        listAclPolicyRevisionsSettings() {
+      return getStubSettingsBuilder().listAclPolicyRevisionsSettings();
+    }
+
     /** Returns the builder for the settings used for calls to createCluster. */
     public UnaryCallSettings.Builder<CreateClusterRequest, Operation> createClusterSettings() {
       return getStubSettingsBuilder().createClusterSettings();
@@ -424,6 +603,11 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
     public OperationCallSettings.Builder<CreateClusterRequest, Cluster, Any>
         createClusterOperationSettings() {
       return getStubSettingsBuilder().createClusterOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createAclPolicy. */
+    public UnaryCallSettings.Builder<CreateAclPolicyRequest, AclPolicy> createAclPolicySettings() {
+      return getStubSettingsBuilder().createAclPolicySettings();
     }
 
     /** Returns the builder for the settings used for calls to getClusterCertificateAuthority. */
@@ -511,6 +695,77 @@ public class CloudRedisClusterSettings extends ClientSettings<CloudRedisClusterS
     public OperationCallSettings.Builder<BackupClusterRequest, Cluster, Any>
         backupClusterOperationSettings() {
       return getStubSettingsBuilder().backupClusterOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listTokenAuthUsers. */
+    public PagedCallSettings.Builder<
+            ListTokenAuthUsersRequest, ListTokenAuthUsersResponse, ListTokenAuthUsersPagedResponse>
+        listTokenAuthUsersSettings() {
+      return getStubSettingsBuilder().listTokenAuthUsersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getTokenAuthUser. */
+    public UnaryCallSettings.Builder<GetTokenAuthUserRequest, TokenAuthUser>
+        getTokenAuthUserSettings() {
+      return getStubSettingsBuilder().getTokenAuthUserSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listAuthTokens. */
+    public PagedCallSettings.Builder<
+            ListAuthTokensRequest, ListAuthTokensResponse, ListAuthTokensPagedResponse>
+        listAuthTokensSettings() {
+      return getStubSettingsBuilder().listAuthTokensSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAuthToken. */
+    public UnaryCallSettings.Builder<GetAuthTokenRequest, AuthToken> getAuthTokenSettings() {
+      return getStubSettingsBuilder().getAuthTokenSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addTokenAuthUser. */
+    public UnaryCallSettings.Builder<AddTokenAuthUserRequest, Operation>
+        addTokenAuthUserSettings() {
+      return getStubSettingsBuilder().addTokenAuthUserSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addTokenAuthUser. */
+    public OperationCallSettings.Builder<AddTokenAuthUserRequest, Cluster, OperationMetadata>
+        addTokenAuthUserOperationSettings() {
+      return getStubSettingsBuilder().addTokenAuthUserOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteTokenAuthUser. */
+    public UnaryCallSettings.Builder<DeleteTokenAuthUserRequest, Operation>
+        deleteTokenAuthUserSettings() {
+      return getStubSettingsBuilder().deleteTokenAuthUserSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteTokenAuthUser. */
+    public OperationCallSettings.Builder<DeleteTokenAuthUserRequest, Empty, OperationMetadata>
+        deleteTokenAuthUserOperationSettings() {
+      return getStubSettingsBuilder().deleteTokenAuthUserOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addAuthToken. */
+    public UnaryCallSettings.Builder<AddAuthTokenRequest, Operation> addAuthTokenSettings() {
+      return getStubSettingsBuilder().addAuthTokenSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to addAuthToken. */
+    public OperationCallSettings.Builder<AddAuthTokenRequest, TokenAuthUser, OperationMetadata>
+        addAuthTokenOperationSettings() {
+      return getStubSettingsBuilder().addAuthTokenOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAuthToken. */
+    public UnaryCallSettings.Builder<DeleteAuthTokenRequest, Operation> deleteAuthTokenSettings() {
+      return getStubSettingsBuilder().deleteAuthTokenSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteAuthToken. */
+    public OperationCallSettings.Builder<DeleteAuthTokenRequest, Empty, OperationMetadata>
+        deleteAuthTokenOperationSettings() {
+      return getStubSettingsBuilder().deleteAuthTokenOperationSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

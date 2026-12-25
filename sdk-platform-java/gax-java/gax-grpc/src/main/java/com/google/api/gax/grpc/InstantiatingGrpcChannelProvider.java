@@ -46,7 +46,6 @@ import com.google.api.gax.rpc.mtls.CertificateBasedAccess;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.mtls.CertificateSourceUnavailableException;
-import com.google.auth.mtls.DefaultMtlsProviderFactory;
 import com.google.auth.mtls.MtlsProvider;
 import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.SecureSessionAgent;
@@ -82,21 +81,22 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.annotation.Nullable;
 import javax.net.ssl.KeyManagerFactory;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
- * InstantiatingGrpcChannelProvider is a TransportChannelProvider which constructs a gRPC
- * ManagedChannel with a number of configured inputs every time getChannel(...) is called. These
- * inputs include a port, a service address, and credentials.
+ * InstantiatingGrpcChannelProvider is a {@link TransportChannelProvider} which constructs a gRPC
+ * {@link TransportChannel} backed by a channel pool with a number of configured inputs every time
+ * {@link #getTransportChannel()} is called. These inputs include an endpoint ({@code host:port}),
+ * headers, optional executor, channel pooling settings, interceptors, and optional transport
+ * credentials (for example, for DirectPath or mTLS).
  *
- * <p>The credentials can either be supplied directly (by providing a FixedCredentialsProvider to
- * Builder.setCredentialsProvider()) or acquired implicitly from Application Default Credentials (by
- * providing a GoogleCredentialsProvider to Builder.setCredentialsProvider()).
- *
- * <p>The client lib header and generator header values are used to form a value that goes into the
- * http header of requests to the service.
+ * <p>Configure instances via {@link #newBuilder()} (or {@link #toBuilder()}), and pass the
+ * resulting provider to {@link
+ * com.google.api.gax.rpc.ClientSettings.Builder#setTransportChannelProvider(TransportChannelProvider)}.
  */
+@NullMarked
 public final class InstantiatingGrpcChannelProvider implements TransportChannelProvider {
 
   private static String systemProductName;
@@ -109,17 +109,21 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
   @VisibleForTesting
   static final String DIRECT_PATH_ENV_ENABLE_XDS = "GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS";
 
+  @VisibleForTesting
+  static final String DIRECT_PATH_ENV_ENABLE_XDS_OVER_INTERCONNECT =
+      "GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS_OVER_INTERCONNECT";
+
+  private static final String DIRECT_PATH_INTERCONNECT_INFIX = "-direct.";
+
   // The public portion of the mTLS MDS root certificate is stored for performing
   // cert verification when establishing an mTLS connection with the MDS. See
-  // {@link <a
-  // href="https://cloud.google.com/compute/docs/metadata/overview#https-mds-root-certs">this</a>
-  // for more information.}
+  // https://docs.cloud.google.com/compute/docs/metadata/overview#https-mds-root-certs
+  // for more information.
   private static final String MTLS_MDS_ROOT_PATH = "/run/google-mds-mtls/root.crt";
   // The mTLS MDS credentials are formatted as the concatenation of a PEM-encoded certificate chain
   // followed by a PEM-encoded private key. See
-  // {@link <a
-  // href="https://cloud.google.com/compute/docs/metadata/overview#https-mds-client-certs">this</a>
-  // for more information.}
+  // https://docs.cloud.google.com/compute/docs/metadata/overview#https-mds-client-certs
+  // for more information.
   private static final String MTLS_MDS_CERT_CHAIN_AND_KEY_PATH = "/run/google-mds-mtls/client.key";
 
   static final long DIRECT_PATH_KEEP_ALIVE_TIME_SECONDS = 3600;
@@ -129,7 +133,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
 
   private final int processorCount;
   private final Executor executor;
-  @Nullable private final ScheduledExecutorService backgroundExecutor;
+  private final @Nullable ScheduledExecutorService backgroundExecutor;
   private final HeaderProvider headerProvider;
   private final boolean useS2A;
   private final String endpoint;
@@ -138,33 +142,34 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
   // during initial rollout for DirectPath. This provider will be removed once the DirectPath
   // environment is not used.
   private final EnvironmentProvider envProvider;
-  @Nullable private final GrpcInterceptorProvider interceptorProvider;
-  @Nullable private final Integer maxInboundMessageSize;
-  @Nullable private final Integer maxInboundMetadataSize;
-  @Nullable private final java.time.Duration keepAliveTime;
-  @Nullable private final java.time.Duration keepAliveTimeout;
-  @Nullable private final Boolean keepAliveWithoutCalls;
+  private final @Nullable GrpcInterceptorProvider interceptorProvider;
+  private final @Nullable Integer maxInboundMessageSize;
+  private final @Nullable Integer maxInboundMetadataSize;
+  private final java.time.@Nullable Duration keepAliveTime;
+  private final java.time.@Nullable Duration keepAliveTimeout;
+  private final @Nullable Boolean keepAliveWithoutCalls;
   private final ChannelPoolSettings channelPoolSettings;
-  @Nullable private final Credentials credentials;
-  @Nullable private final CallCredentials altsCallCredentials;
-  @Nullable private final CallCredentials mtlsS2ACallCredentials;
-  @Nullable private final ChannelPrimer channelPrimer;
-  @Nullable private final Boolean attemptDirectPath;
-  @Nullable private final Boolean attemptDirectPathXds;
-  @Nullable private final Boolean allowNonDefaultServiceAccount;
+  private final @Nullable Credentials credentials;
+  private final @Nullable CallCredentials altsCallCredentials;
+  private final @Nullable CallCredentials mtlsS2ACallCredentials;
+  private final @Nullable ChannelPrimer channelPrimer;
+  private final @Nullable Boolean attemptDirectPath;
+  private final @Nullable Boolean attemptDirectPathXds;
+  private final @Nullable Boolean attemptDirectPathXdsOverInterconnect;
+  private final @Nullable Boolean allowNonDefaultServiceAccount;
   @VisibleForTesting final ImmutableMap<String, ?> directPathServiceConfig;
-  @Nullable private final MtlsProvider mtlsProvider;
+  private final @Nullable MtlsProvider mtlsProvider;
   private final CertificateBasedAccess certificateBasedAccess;
-  @Nullable private final SecureSessionAgent s2aConfigProvider;
+  private final @Nullable SecureSessionAgent s2aConfigProvider;
   private final List<HardBoundTokenTypes> allowedHardBoundTokenTypes;
   @VisibleForTesting final Map<String, String> headersWithDuplicatesRemoved = new HashMap<>();
 
-  @Nullable
-  private final ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> channelConfigurator;
+  private final @Nullable ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder>
+      channelConfigurator;
 
   // This is initialized once for the lifetime of the application. This enables re-using
   // channels to S2A.
-  private static volatile ChannelCredentials s2aChannelCredentials;
+  private static volatile @Nullable ChannelCredentials s2aChannelCredentials;
 
   /**
    * Resets the s2aChannelCredentials of the {@link InstantiatingGrpcChannelProvider} class for
@@ -234,6 +239,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     this.channelPrimer = builder.channelPrimer;
     this.attemptDirectPath = builder.attemptDirectPath;
     this.attemptDirectPathXds = builder.attemptDirectPathXds;
+    this.attemptDirectPathXdsOverInterconnect = builder.attemptDirectPathXdsOverInterconnect;
     this.allowNonDefaultServiceAccount = builder.allowNonDefaultServiceAccount;
     this.directPathServiceConfig =
         builder.directPathServiceConfig == null
@@ -264,9 +270,8 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     return executor == null;
   }
 
-  @Nullable
   @Override
-  public Executor getExecutor() {
+  public @Nullable Executor getExecutor() {
     return executor;
   }
 
@@ -336,7 +341,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
    *
    * <p>The value of {@code mtlsEndpoint} must be of the form {@code host:port}.
    *
-   * @param mtlsEndpoint The mtTLS endpoint to connect to
+   * @param mtlsEndpoint The mTLS endpoint to connect to
    * @return A new {@link InstantiatingGrpcChannelProvider} with the specified mTLS endpoint
    *     configured
    */
@@ -350,7 +355,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
   /**
    * Specify whether or not to use S2A.
    *
-   * @param useS2A
+   * @param useS2A whether to use S2A for establishing mTLS connections
    * @return A new {@link InstantiatingGrpcChannelProvider} with useS2A set.
    */
   @Override
@@ -399,12 +404,22 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
   }
 
   private TransportChannel createChannel() throws IOException {
+    // Only track the workload certificate for rotation when the pool's channels actually present
+    // it, mirroring the credential selection in createChannelBuilder(): DirectPath channels use
+    // createDirectPathChannelCredentials() (ALTS, or TLS over Interconnect) rather than the client
+    // certificate, and without an mtlsProvider there is no client certificate KeyStore (S2A or
+    // plain TLS is used instead).
+    String workloadCertPath =
+        !this.canUseDirectPath() && mtlsProvider != null
+            ? certificateBasedAccess.getWorkloadCertPath()
+            : null;
     return GrpcTransportChannel.newBuilder()
         .setManagedChannel(
             ChannelPool.create(
                 channelPoolSettings,
                 InstantiatingGrpcChannelProvider.this::createSingleChannel,
-                backgroundExecutor))
+                backgroundExecutor,
+                workloadCertPath))
         .setDirectPath(this.canUseDirectPath())
         .build();
   }
@@ -431,30 +446,45 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     return Boolean.parseBoolean(directPathXdsEnv);
   }
 
+  private boolean isAttemptDirectPathXdsOverInterconnect() {
+    String directPathInterconnectEnv =
+        envProvider.getenv(DIRECT_PATH_ENV_ENABLE_XDS_OVER_INTERCONNECT);
+    if (directPathInterconnectEnv != null) {
+      String trimmed = directPathInterconnectEnv.trim();
+      if ("true".equalsIgnoreCase(trimmed)) {
+        return true;
+      }
+      if ("false".equalsIgnoreCase(trimmed)) {
+        return false;
+      }
+    }
+    return Boolean.TRUE.equals(attemptDirectPathXdsOverInterconnect);
+  }
+
   /**
-   * This method tells if Direct Path xDS was enabled. There are two ways of enabling it: via
-   * environment variable (by setting GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS=true) or when building
-   * this channel provider (via the {@link Builder#setAttemptDirectPathXds()} method).
+   * This method tells if Direct Path xDS was enabled. It can be enabled via environment variables
+   * ({@code GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS=true} or {@code
+   * GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS_OVER_INTERCONNECT=true}) or when building this channel
+   * provider (via {@link InstantiatingGrpcChannelProvider.Builder#setAttemptDirectPathXds()} or
+   * {@link
+   * InstantiatingGrpcChannelProvider.Builder#setAttemptDirectPathXdsOverInterconnect(boolean)}).
    *
    * @return true if Direct Path xDS was either enabled via env var or via builder option
    */
   @InternalApi
   public boolean isDirectPathXdsEnabled() {
-    return isDirectPathXdsEnabledViaEnv() || isDirectPathXdsEnabledViaBuilderOption();
+    return isDirectPathXdsEnabledViaEnv()
+        || isDirectPathXdsEnabledViaBuilderOption()
+        || isAttemptDirectPathXdsOverInterconnect();
   }
 
   // This method should be called once per client initialization, hence can not be called in the
   // builder or createSingleChannel, only in getTransportChannel which creates the first channel
   // for a client.
   private void logDirectPathMisconfig() {
-    if (!isDirectPathXdsEnabled()) {
-      return;
-    }
-
     Level level = isOnComputeEngine() ? Level.WARNING : Level.FINE;
 
     if (!isDirectPathEnabled()) {
-      // This misconfiguration occurs when Direct Path xDS is enabled, but Direct Path is not
       // Direct Path xDS can be enabled two ways: via environment variable or via builder.
       // Case 1: Direct Path is only enabled via xDS env var. We will _warn_ the user that this is
       // a misconfiguration if they intended to set the env var.
@@ -463,8 +493,9 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
             level,
             "Env var "
                 + DIRECT_PATH_ENV_ENABLE_XDS
-                + " was found and set to TRUE, but DirectPath was not enabled for this client. If this is intended for "
-                + "this client, please note that this is a misconfiguration and set the attemptDirectPath option as well.");
+                + " was found and set to TRUE, but DirectPath was not enabled for this client. If"
+                + " this is intended for this client, please note that this is a misconfiguration"
+                + " and set the attemptDirectPath option as well.");
       }
       // Case 2: Direct Path xDS was enabled via Builder. Direct Path Traffic Director must be set
       // (enabled with `setAttemptDirectPath(true)`) along with xDS.
@@ -472,19 +503,34 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
       else if (isDirectPathXdsEnabledViaBuilderOption()) {
         LOG.log(
             level,
-            "DirectPath is misconfigured. The DirectPath XDS option was set, but the attemptDirectPath option was not. Please set both the attemptDirectPath and attemptDirectPathXds options.");
+            "DirectPath is misconfigured. The DirectPath XDS option was set, but the"
+                + " attemptDirectPath option was not. Please set both the attemptDirectPath and"
+                + " attemptDirectPathXds options.");
       }
     } else {
-      // Case 3: credential is not correctly set
-      if (!isCredentialDirectPathCompatible()) {
+      // Case 3: DirectPath is enabled, but xDS is not.
+      if (!isDirectPathXdsEnabled()) {
+        LOG.log(
+            level,
+            "DirectPath is enabled, but DirectPath xDS is not. Please note that DirectPath will"
+                + " soon require xDS to be enabled. Please set the attemptDirectPathXds option.");
+      }
+      // Case 4: credential is not correctly set
+      if (isAttemptDirectPathXdsOverInterconnect() && needsCredentials()) {
+        // Always a warning: Interconnect is meant to run off GCE, where `level` is FINE.
+        LOG.log(
+            Level.WARNING,
+            "DirectPath over Interconnect is misconfigured. Credentials are required; without them"
+                + " the channel falls back to CloudPath.");
+      } else if (!isCredentialDirectPathCompatible()) {
         LOG.log(
             level,
             "DirectPath is misconfigured. Please make sure the credential is an instance of "
                 + ComputeEngineCredentials.class.getName()
                 + " .");
       }
-      // Case 4: not running on GCE
-      if (!isOnComputeEngine()) {
+      // Case 5: not running on GCE
+      if (!isOnComputeEngine() && !isAttemptDirectPathXdsOverInterconnect()) {
         LOG.log(
             level,
             "DirectPath is misconfigured. DirectPath is only available in a GCE environment.");
@@ -497,6 +543,10 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     // DirectPath requires a call credential during gRPC channel construction.
     if (needsCredentials()) {
       return false;
+    }
+    // xDS over Interconnect is designed to work on-premise using arbitrary service credentials.
+    if (isAttemptDirectPathXdsOverInterconnect()) {
+      return true;
     }
     if (allowNonDefaultServiceAccount != null && allowNonDefaultServiceAccount) {
       return true;
@@ -540,7 +590,8 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
   }
 
   @VisibleForTesting
-  ChannelCredentials createMtlsChannelCredentials() throws IOException, GeneralSecurityException {
+  @Nullable ChannelCredentials createMtlsChannelCredentials()
+      throws IOException, GeneralSecurityException {
     if (mtlsProvider == null) {
       return null;
     }
@@ -565,7 +616,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
    * @param s2aChannelCredentials the credentials to be used when connecting to the S2A.
    * @return {@code ChannelCredentials} instance.
    */
-  ChannelCredentials buildS2AChannelCredentials(
+  @Nullable ChannelCredentials buildS2AChannelCredentials(
       String s2aAddress, ChannelCredentials s2aChannelCredentials) {
     try {
       // Load the S2A API.
@@ -595,19 +646,19 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
 
   /**
    * This method creates {@link TlsChannelCredentials} to be used by the client to establish an mTLS
-   * connection to S2A. Returns null if any of {@param trustBundle}, {@param privateKey} or {@param
+   * connection to S2A. Returns null if any of {@code trustBundle}, {@code privateKey} or {@code
    * certChain} are missing.
    *
-   * @param trustBundle the trust bundle to be used to establish the client -> S2A mTLS connection
-   * @param privateKey the client's private key to be used to establish the client -> S2A mtls
+   * @param trustBundle the trust bundle to be used to establish the client-to-S2A mTLS connection
+   * @param privateKey the client's private key to be used to establish the client-to-S2A mTLS
    *     connection
-   * @param certChain the client's cert chain to be used to establish the client -> S2A mtls
+   * @param certChain the client's cert chain to be used to establish the client-to-S2A mTLS
    *     connection
-   * @return {@link ChannelCredentials} to use to create an mtls connection between client and S2A
+   * @return {@link ChannelCredentials} to use to create an mTLS connection between client and S2A
    * @throws IOException on error
    */
   @VisibleForTesting
-  ChannelCredentials createMtlsToS2AChannelCredentials(
+  @Nullable ChannelCredentials createMtlsToS2AChannelCredentials(
       File trustBundle, File privateKey, File certChain) throws IOException {
     if (trustBundle == null || privateKey == null || certChain == null) {
       return null;
@@ -620,13 +671,13 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
 
   /**
    * This method creates {@link ChannelCredentials} to be used by client to establish a plaintext
-   * connection to S2A. if {@param plaintextAddress} is not present, returns null.
+   * connection to S2A. If {@code plaintextAddress} is not present, returns null.
    *
    * @param plaintextAddress the address to reach S2A which accepts plaintext connections
    * @return {@link ChannelCredentials} to use to create a plaintext connection between client and
    *     S2A
    */
-  ChannelCredentials createPlaintextToS2AChannelCredentials(String plaintextAddress) {
+  @Nullable ChannelCredentials createPlaintextToS2AChannelCredentials(String plaintextAddress) {
     if (Strings.isNullOrEmpty(plaintextAddress)) {
       return null;
     }
@@ -634,15 +685,15 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
   }
 
   /**
-   * This method creates gRPC {@link ChannelCredentials} configured to use S2A to estbalish a mTLS
-   * connection. First, the address of S2A is discovered by using the {@link S2A} utility to learn
-   * the {@code mtlsAddress} to reach S2A and the {@code plaintextAddress} to reach S2A. Prefer to
-   * use the {@code mtlsAddress} address to reach S2A if it is non-empty and the MTLS-MDS
-   * credentials can successfully be discovered and used to create {@link TlsChannelCredentials}. If
-   * there is any failure using mTLS-to-S2A, fallback to using a plaintext connection to S2A using
-   * the {@code plaintextAddress}. If {@code plaintextAddress} is not available, this function
-   * returns null; in this case S2A will not be used, and a TLS connection to the service will be
-   * established.
+   * This method creates gRPC {@link ChannelCredentials} configured to use S2A to establish an mTLS
+   * connection. First, the address of S2A is discovered by using the {@link SecureSessionAgent}
+   * utility to learn the {@code mtlsAddress} to reach S2A and the {@code plaintextAddress} to reach
+   * S2A. Prefer to use the {@code mtlsAddress} address to reach S2A if it is non-empty and the
+   * MTLS-MDS credentials can successfully be discovered and used to create {@link
+   * TlsChannelCredentials}. If there is any failure using mTLS-to-S2A, fallback to using a
+   * plaintext connection to S2A using the {@code plaintextAddress}. If {@code plaintextAddress} is
+   * not available, this function returns null; in this case S2A will not be used, and a TLS
+   * connection to the service will be established.
    *
    * @return {@link ChannelCredentials} configured to use S2A to create mTLS connection.
    */
@@ -662,7 +713,8 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
           // Fallback to plaintext connection to S2A.
           LOG.log(
               Level.INFO,
-              "Cannot establish an mTLS connection to S2A because autoconfig endpoint did not return a mtls address to reach S2A.");
+              "Cannot establish an mTLS connection to S2A because autoconfig endpoint did not"
+                  + " return a mtls address to reach S2A.");
           s2aChannelCredentials = createPlaintextToS2AChannelCredentials(plaintextAddress);
           return s2aChannelCredentials;
         }
@@ -681,7 +733,9 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
             // Fallback to plaintext-to-S2A connection on error.
             LOG.log(
                 Level.WARNING,
-                "Cannot establish an mTLS connection to S2A due to error creating MTLS to MDS TlsChannelCredentials credentials, falling back to plaintext connection to S2A: "
+                "Cannot establish an mTLS connection to S2A due to error creating MTLS to MDS"
+                    + " TlsChannelCredentials credentials, falling back to plaintext connection to"
+                    + " S2A: "
                     + ignore.getMessage());
             s2aChannelCredentials = createPlaintextToS2AChannelCredentials(plaintextAddress);
             return s2aChannelCredentials;
@@ -703,6 +757,36 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     return s2aChannelCredentials;
   }
 
+  /**
+   * Returns the channel credentials for a DirectPath channel.
+   *
+   * <p>Over Interconnect every subchannel negotiates TLS. {@link GoogleDefaultChannelCredentials}
+   * would select ALTS for every xDS cluster it does not recognize as a CFE ({@code google_cfe_})
+   * cluster, which includes the regional Interconnect clusters, and ALTS is unavailable outside
+   * Google Cloud. The call credentials are attached to the channel credentials because those are
+   * the only credentials the RLS control channel inherits from the parent channel. ALTS hard-bound
+   * tokens ({@code altsCallCredentials}) are not requested because they require an ALTS connection.
+   */
+  @VisibleForTesting
+  ChannelCredentials createDirectPathChannelCredentials() {
+    if (isAttemptDirectPathXdsOverInterconnect()) {
+      return CompositeChannelCredentials.create(
+          TlsChannelCredentials.create(),
+          MoreCallCredentials.from(
+              Preconditions.checkNotNull(
+                  credentials, "DirectPath over Interconnect requires credentials")));
+    }
+    GoogleDefaultChannelCredentials.Builder credsBuilder =
+        GoogleDefaultChannelCredentials.newBuilder();
+    if (credentials != null) {
+      credsBuilder.callCredentials(MoreCallCredentials.from(credentials));
+    }
+    if (altsCallCredentials != null) {
+      credsBuilder.altsCallCredentials(altsCallCredentials);
+    }
+    return credsBuilder.build();
+  }
+
   @InternalApi("For internal use by google-cloud-java clients only")
   public ManagedChannelBuilder<?> createChannelBuilder() throws IOException {
     int colon = endpoint.lastIndexOf(':');
@@ -717,21 +801,22 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     // Check DirectPath traffic.
     boolean useDirectPathXds = false;
     if (canUseDirectPath()) {
-      CallCredentials callCreds = MoreCallCredentials.from(credentials);
-      // altsCallCredentials may be null and GoogleDefaultChannelCredentials
-      // will solely use callCreds. Otherwise it uses altsCallCredentials
-      // for DirectPath connections and callCreds for CloudPath fallbacks.
-      ChannelCredentials channelCreds =
-          GoogleDefaultChannelCredentials.newBuilder()
-              .callCredentials(callCreds)
-              .altsCallCredentials(altsCallCredentials)
-              .build();
+      ChannelCredentials channelCreds = createDirectPathChannelCredentials();
       useDirectPathXds = isDirectPathXdsEnabled();
       if (useDirectPathXds) {
         // google-c2p: CloudToProd(C2P) Directpath. This scheme is defined in
         // io.grpc.googleapis.GoogleCloudToProdNameResolverProvider.
         // This resolver target must not have a port number.
-        builder = Grpc.newChannelBuilder("google-c2p:///" + serviceAddress, channelCreds);
+        String target = "google-c2p:///" + serviceAddress;
+        if (isAttemptDirectPathXdsOverInterconnect()) {
+          // DirectPath over Interconnect traffic is identified by the -direct hostname in the RPC
+          // :authority, which GoogleCloudToProdNameResolver natively derives from the target URI
+          // without needing overrideAuthority. Wildcard TLS certificates (*.googleapis.com)
+          // already match <service>-direct.googleapis.com.
+          target =
+              "google-c2p:///" + rewriteDirectPathInterconnectHost(serviceAddress) + "?force-xds";
+        }
+        builder = Grpc.newChannelBuilder(target, channelCreds);
       } else {
         builder = Grpc.newChannelBuilderForAddress(serviceAddress, port, channelCreds);
         builder.defaultServiceConfig(directPathServiceConfig);
@@ -751,6 +836,8 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
       if (channelCredentials != null) {
         // Create the channel using channel credentials created via DCA.
         builder = Grpc.newChannelBuilder(endpoint, channelCredentials);
+      } else if (mtlsProvider != null && certificateBasedAccess.useMtlsClientCertificate()) {
+        throw new IOException("Failed to initialize mTLS channel credentials");
       } else {
         // Could not create channel credentials via DCA. In accordance with
         // https://google.aip.dev/auth/4115, if credentials not available through
@@ -862,13 +949,19 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
    * settings and a few other configurations/settings must also be valid for the request to go
    * through DirectPath.
    *
-   * <p>Checks: 1. Credentials are compatible 2.Running on Compute Engine 3. Universe Domain is
-   * configured to for the Google Default Universe
+   * <p>Checks: 1. Credentials are compatible 2. Running on Compute Engine (bypassed if
+   * attemptDirectPathXdsOverInterconnect is enabled) 3. Universe Domain is configured for the
+   * Google Default Universe
    *
    * @return if DirectPath is enabled for the client AND if the configurations are valid
    */
   @InternalApi
   public boolean canUseDirectPath() {
+    if (isAttemptDirectPathXdsOverInterconnect()) {
+      return isDirectPathEnabled()
+          && isCredentialDirectPathCompatible()
+          && canUseDirectPathWithUniverseDomain();
+    }
     return isDirectPathEnabled()
         && isCredentialDirectPathCompatible()
         && isOnComputeEngine()
@@ -948,24 +1041,25 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     private boolean useS2A;
     private EnvironmentProvider envProvider;
     private SecureSessionAgent s2aConfigProvider = SecureSessionAgent.create();
-    @Nullable private MtlsProvider mtlsProvider;
+    private @Nullable MtlsProvider mtlsProvider;
     private CertificateBasedAccess certificateBasedAccess;
-    @Nullable private GrpcInterceptorProvider interceptorProvider;
-    @Nullable private Integer maxInboundMessageSize;
-    @Nullable private Integer maxInboundMetadataSize;
-    @Nullable private java.time.Duration keepAliveTime;
-    @Nullable private java.time.Duration keepAliveTimeout;
-    @Nullable private Boolean keepAliveWithoutCalls;
-    @Nullable private ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> channelConfigurator;
-    @Nullable private Credentials credentials;
-    @Nullable private CallCredentials altsCallCredentials;
-    @Nullable private CallCredentials mtlsS2ACallCredentials;
-    @Nullable private ChannelPrimer channelPrimer;
+    private @Nullable GrpcInterceptorProvider interceptorProvider;
+    private @Nullable Integer maxInboundMessageSize;
+    private @Nullable Integer maxInboundMetadataSize;
+    private java.time.@Nullable Duration keepAliveTime;
+    private java.time.@Nullable Duration keepAliveTimeout;
+    private @Nullable Boolean keepAliveWithoutCalls;
+    private @Nullable ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> channelConfigurator;
+    private @Nullable Credentials credentials;
+    private @Nullable CallCredentials altsCallCredentials;
+    private @Nullable CallCredentials mtlsS2ACallCredentials;
+    private @Nullable ChannelPrimer channelPrimer;
     private ChannelPoolSettings channelPoolSettings;
-    @Nullable private Boolean attemptDirectPath;
-    @Nullable private Boolean attemptDirectPathXds;
-    @Nullable private Boolean allowNonDefaultServiceAccount;
-    @Nullable private ImmutableMap<String, ?> directPathServiceConfig;
+    private @Nullable Boolean attemptDirectPath;
+    private @Nullable Boolean attemptDirectPathXds;
+    private @Nullable Boolean attemptDirectPathXdsOverInterconnect;
+    private @Nullable Boolean allowNonDefaultServiceAccount;
+    private @Nullable ImmutableMap<String, ?> directPathServiceConfig;
     private List<HardBoundTokenTypes> allowedHardBoundTokenTypes;
 
     private Builder() {
@@ -997,6 +1091,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
       this.channelPoolSettings = provider.channelPoolSettings;
       this.attemptDirectPath = provider.attemptDirectPath;
       this.attemptDirectPathXds = provider.attemptDirectPathXds;
+      this.attemptDirectPathXdsOverInterconnect = provider.attemptDirectPathXdsOverInterconnect;
       this.allowNonDefaultServiceAccount = provider.allowNonDefaultServiceAccount;
       this.allowedHardBoundTokenTypes = provider.allowedHardBoundTokenTypes;
       this.directPathServiceConfig = provider.directPathServiceConfig;
@@ -1018,12 +1113,10 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     }
 
     /**
-     * Sets the Executor for this TransportChannelProvider.
+     * Sets the {@link Executor} for this {@link TransportChannelProvider}.
      *
-     * <p>This is optional; if it is not provided, needsExecutor() will return true, meaning that an
-     * Executor must be provided when getChannel is called on the constructed
-     * TransportChannelProvider instance. Note: GrpcTransportProvider will automatically provide its
-     * own Executor in this circumstance when it calls getChannel.
+     * <p>This is optional; if it is not provided, gRPC's default executor is used when {@link
+     * InstantiatingGrpcChannelProvider#getTransportChannel()} creates channels.
      */
     public Builder setExecutor(Executor executor) {
       this.executor = executor;
@@ -1048,11 +1141,12 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     }
 
     /**
-     * Sets the HeaderProvider for this TransportChannelProvider.
+     * Sets the {@link HeaderProvider} for this {@link TransportChannelProvider}.
      *
-     * <p>This is optional; if it is not provided, needsHeaders() will return true, meaning that
-     * headers must be provided when getChannel is called on the constructed
-     * TransportChannelProvider instance.
+     * <p>This is optional; if it is not provided, {@link
+     * InstantiatingGrpcChannelProvider#needsHeaders()} will return true, meaning that headers must
+     * be provided via {@link InstantiatingGrpcChannelProvider#withHeaders(Map)} before calling
+     * {@link InstantiatingGrpcChannelProvider#getTransportChannel()}.
      */
     public Builder setHeaderProvider(HeaderProvider headerProvider) {
       this.headerProvider = headerProvider;
@@ -1269,12 +1363,13 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     }
 
     /**
-     * By setting a channelPrimer, the ChannelPool created by the provider will be refreshing
-     * ChannelPool. channelPrimer will be invoked periodically when the channels are refreshed
+     * Sets a {@link ChannelPrimer} invoked to prime newly created channels (including channels
+     * created during periodic refresh when enabled via {@link
+     * ChannelPoolSettings#isPreemptiveRefreshEnabled()}).
      *
      * <p>This is public only for technical reasons, for advanced usage.
      *
-     * @param channelPrimer invoked when the channels are refreshed
+     * @param channelPrimer invoked to prime newly created channels
      * @return builder for the provider
      */
     @InternalApi("For internal use by google-cloud-java clients only")
@@ -1301,6 +1396,26 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
     @InternalApi("For internal use by google-cloud-java clients only")
     public Builder setAttemptDirectPathXds() {
       this.attemptDirectPathXds = true;
+      return this;
+    }
+
+    /**
+     * Use DirectPath xDS over Interconnect. Bypasses GCP GCE environment checks.
+     *
+     * <p>DirectPath must also be enabled with {@link #setAttemptDirectPath(boolean)}; otherwise the
+     * channel uses CloudPath. Credentials are required, as for standard DirectPath; without them
+     * the channel falls back to CloudPath. The channel negotiates TLS rather than ALTS, which is
+     * unavailable outside Google Cloud. Application Default Credentials must also be available,
+     * because the google-c2p name resolver uses them for its connection to the control plane.
+     *
+     * <p>This can also be enabled or disabled via the {@code
+     * GOOGLE_CLOUD_ENABLE_DIRECT_PATH_XDS_OVER_INTERCONNECT} environment variable ({@code "true"}
+     * or {@code "false"}), which takes precedence over this builder option.
+     */
+    @InternalApi("For internal use by google-cloud-java clients only")
+    public Builder setAttemptDirectPathXdsOverInterconnect(
+        boolean attemptDirectPathXdsOverInterconnect) {
+      this.attemptDirectPathXdsOverInterconnect = attemptDirectPathXdsOverInterconnect;
       return this;
     }
 
@@ -1361,7 +1476,7 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
 
     CallCredentials createHardBoundTokensCallCredentials(
         ComputeEngineCredentials.GoogleAuthTransport googleAuthTransport,
-        ComputeEngineCredentials.BindingEnforcement bindingEnforcement) {
+        ComputeEngineCredentials.@Nullable BindingEnforcement bindingEnforcement) {
       ComputeEngineCredentials.Builder credsBuilder =
           ((ComputeEngineCredentials) credentials).toBuilder();
       // We only set scopes and HTTP transport factory from the original credentials because
@@ -1389,17 +1504,23 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
         if (mtlsProvider == null) {
           // Attempt to create default MtlsProvider from environment.
           try {
-            mtlsProvider = DefaultMtlsProviderFactory.create();
+            mtlsProvider = certificateBasedAccess.createDefaultMtlsProvider();
           } catch (CertificateSourceUnavailableException e) {
             // This is okay. Leave mtlsProvider as null so that we will not auto-upgrade
             // to mTLS endpoints. See https://google.aip.dev/auth/4114.
           } catch (IOException e) {
-            LOG.log(
-                Level.WARNING,
-                "DefaultMtlsProviderFactory encountered unexpected IOException: " + e.getMessage());
-            LOG.log(
-                Level.WARNING,
-                "mTLS configuration was detected on the device, but mTLS failed to initialize. Falling back to non-mTLS channel.");
+            mtlsProvider =
+                new MtlsProvider() {
+                  @Override
+                  public boolean isAvailable() throws IOException {
+                    throw e;
+                  }
+
+                  @Override
+                  public KeyStore getKeyStore() throws IOException {
+                    throw e;
+                  }
+                };
           }
         }
       }
@@ -1437,8 +1558,8 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
       return this;
     }
 
-    @Nullable
-    public ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> getChannelConfigurator() {
+    public @Nullable ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder>
+        getChannelConfigurator() {
       return channelConfigurator;
     }
   }
@@ -1455,6 +1576,18 @@ public final class InstantiatingGrpcChannelProvider implements TransportChannelP
 
     return ImmutableMap.<String, Object>of(
         "loadBalancingConfig", ImmutableList.of(pickFirstStrategy));
+  }
+
+  private static String rewriteDirectPathInterconnectHost(String serviceAddress) {
+    if (!serviceAddress.contains(DIRECT_PATH_INTERCONNECT_INFIX)) {
+      int dotIndex = serviceAddress.indexOf('.');
+      if (dotIndex > 0) {
+        return serviceAddress.substring(0, dotIndex)
+            + DIRECT_PATH_INTERCONNECT_INFIX
+            + serviceAddress.substring(dotIndex + 1);
+      }
+    }
+    return serviceAddress;
   }
 
   private static void validateEndpoint(String endpoint) {

@@ -39,8 +39,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import com.google.auth.oauth2.Slf4jUtils.LoggerFactoryProvider;
+import java.util.Collections;
+import java.util.Map;
 import java.util.logging.Level;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,8 +87,10 @@ class Slf4jUtilsTest {
     testEnvironmentProvider.setEnv(LoggingUtils.GOOGLE_SDK_JAVA_LOGGING, "true");
     LoggingUtils.setEnvironmentProvider(testEnvironmentProvider);
     // Create a mock LoggerFactoryProvider
-    LoggerFactoryProvider mockLoggerFactoryProvider = mock(LoggerFactoryProvider.class);
-    ILoggerFactory mockLoggerFactory = mock(ILoggerFactory.class);
+    LoggerFactoryProvider mockLoggerFactoryProvider =
+        mock(LoggerFactoryProvider.class, withSettings().withoutAnnotations());
+    ILoggerFactory mockLoggerFactory =
+        mock(ILoggerFactory.class, withSettings().withoutAnnotations());
     when(mockLoggerFactoryProvider.getLoggerFactory()).thenReturn(mockLoggerFactory);
     when(mockLoggerFactory.getLogger(anyString()))
         .thenReturn(org.slf4j.helpers.NOPLogger.NOP_LOGGER);
@@ -115,5 +120,16 @@ class Slf4jUtilsTest {
         org.slf4j.event.Level.DEBUG, Slf4jLoggingHelpers.matchUtilLevelToSLF4JLevel(Level.FINE));
     assertEquals(
         org.slf4j.event.Level.TRACE, Slf4jLoggingHelpers.matchUtilLevelToSLF4JLevel(Level.FINER));
+  }
+
+  @Test
+  void parseGenericData_masksLocationHeader() {
+    String redirectTarget = "https://target.example/redirected?token=location-secret";
+    Map<String, Object> masked =
+        Slf4jLoggingHelpers.parseGenericData(Collections.singletonMap("Location", redirectTarget));
+    String loggedValue = String.valueOf(masked.get("Location"));
+    assertNotEquals(redirectTarget, loggedValue);
+    assertFalse(loggedValue.contains("location-secret"));
+    assertEquals(64, loggedValue.length());
   }
 }

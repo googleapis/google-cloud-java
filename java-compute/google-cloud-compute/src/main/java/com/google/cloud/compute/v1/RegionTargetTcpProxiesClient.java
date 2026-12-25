@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionTargetTcpProxies API.
+ *
+ * <p>This client uses RegionTargetTcpProxies version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
  *     RegionTargetTcpProxiesClient.create()) {
  *   String project = "project-309310695";
@@ -76,7 +79,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionTargetTcpProxyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String targetTcpProxy)
  *      </ul>
@@ -113,7 +116,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionTargetTcpProxyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, TargetTcpProxy targetTcpProxyResource)
  *      </ul>
@@ -148,8 +151,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionTargetTcpProxiesSettings
  * to create(). For example:
@@ -161,13 +165,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionTargetTcpProxiesSettings regionTargetTcpProxiesSettings =
  *     RegionTargetTcpProxiesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
  *     RegionTargetTcpProxiesClient.create(regionTargetTcpProxiesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionTargetTcpProxiesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -177,11 +184,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionTargetTcpProxiesSettings regionTargetTcpProxiesSettings =
  *     RegionTargetTcpProxiesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
  *     RegionTargetTcpProxiesClient.create(regionTargetTcpProxiesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionTargetTcpProxiesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -189,7 +199,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionTargetTcpProxiesClient implements BackgroundResource {
-  private final RegionTargetTcpProxiesSettings settings;
+  private final @Nullable RegionTargetTcpProxiesSettings settings;
   private final RegionTargetTcpProxiesStub stub;
 
   /** Constructs an instance of RegionTargetTcpProxiesClient with default settings. */
@@ -230,7 +240,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionTargetTcpProxiesSettings getSettings() {
+  public final @Nullable RegionTargetTcpProxiesSettings getSettings() {
     return settings;
   }
 
@@ -242,6 +252,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
   /**
    * Deletes the specified TargetTcpProxy resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -249,7 +269,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   String project = "project-309310695";
@@ -263,7 +283,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param targetTcpProxy Name of the TargetTcpProxy resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String targetTcpProxy) {
@@ -280,6 +299,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
   /**
    * Deletes the specified TargetTcpProxy resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -287,7 +316,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   DeleteRegionTargetTcpProxyRequest request =
@@ -302,7 +331,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionTargetTcpProxyRequest request) {
@@ -311,7 +339,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified TargetTcpProxy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionTargetTcpProxiesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified TargetTcpProxy resource.
    *
    * <p>Sample code:
    *
@@ -320,7 +357,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   DeleteRegionTargetTcpProxyRequest request =
@@ -344,7 +381,15 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified TargetTcpProxy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionTargetTcpProxiesSettings}.
+   *
+   * <p>Deletes the specified TargetTcpProxy resource.
    *
    * <p>Sample code:
    *
@@ -353,7 +398,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   DeleteRegionTargetTcpProxyRequest request =
@@ -385,7 +430,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   String project = "project-309310695";
@@ -421,7 +466,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   GetRegionTargetTcpProxyRequest request =
@@ -443,7 +488,13 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified TargetTcpProxy resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionTargetTcpProxiesSettings}.
+   *
+   * <p>Returns the specified TargetTcpProxy resource.
    *
    * <p>Sample code:
    *
@@ -452,7 +503,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   GetRegionTargetTcpProxyRequest request =
@@ -477,6 +528,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * Creates a TargetTcpProxy resource in the specified project and region using the data included
    * in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -484,7 +545,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   String project = "project-309310695";
@@ -498,7 +559,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param targetTcpProxyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, TargetTcpProxy targetTcpProxyResource) {
@@ -516,6 +576,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * Creates a TargetTcpProxy resource in the specified project and region using the data included
    * in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -523,7 +593,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   InsertRegionTargetTcpProxyRequest request =
@@ -538,7 +608,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionTargetTcpProxyRequest request) {
@@ -547,8 +616,17 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TargetTcpProxy resource in the specified project and region using the data included
-   * in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionTargetTcpProxiesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a TargetTcpProxy resource in the specified project and region using the data
+   * included in the request.
    *
    * <p>Sample code:
    *
@@ -557,7 +635,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   InsertRegionTargetTcpProxyRequest request =
@@ -581,8 +659,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TargetTcpProxy resource in the specified project and region using the data included
-   * in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionTargetTcpProxiesSettings}.
+   *
+   * <p>Creates a TargetTcpProxy resource in the specified project and region using the data
+   * included in the request.
    *
    * <p>Sample code:
    *
@@ -591,7 +677,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   InsertRegionTargetTcpProxyRequest request =
@@ -624,7 +710,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   String project = "project-309310695";
@@ -661,7 +747,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   ListRegionTargetTcpProxiesRequest request =
@@ -672,7 +758,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (TargetTcpProxy element : regionTargetTcpProxiesClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -699,7 +784,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   ListRegionTargetTcpProxiesRequest request =
@@ -710,7 +795,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<TargetTcpProxy> future =
    *       regionTargetTcpProxiesClient.listPagedCallable().futureCall(request);
@@ -728,7 +812,14 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of TargetTcpProxy resources available to the specified project in a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionTargetTcpProxiesSettings}.
+   *
+   * <p>Retrieves a list of TargetTcpProxy resources available to the specified project in a given
    * region.
    *
    * <p>Sample code:
@@ -738,7 +829,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionTargetTcpProxiesClient regionTargetTcpProxiesClient =
    *     RegionTargetTcpProxiesClient.create()) {
    *   ListRegionTargetTcpProxiesRequest request =
@@ -749,7 +840,6 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     TargetTcpProxyList response = regionTargetTcpProxiesClient.listCallable().call(request);
@@ -827,8 +917,9 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
           ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy, ListPage> {
 
     private ListPage(
-        PageContext<ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy> context,
-        TargetTcpProxyList response) {
+        @Nullable PageContext<ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy>
+            context,
+        @Nullable TargetTcpProxyList response) {
       super(context, response);
     }
 
@@ -838,14 +929,16 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy> context,
-        TargetTcpProxyList response) {
+        @Nullable PageContext<ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy>
+            context,
+        @Nullable TargetTcpProxyList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy> context,
+        @Nullable PageContext<ListRegionTargetTcpProxiesRequest, TargetTcpProxyList, TargetTcpProxy>
+            context,
         ApiFuture<TargetTcpProxyList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -859,7 +952,7 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -868,7 +961,8 @@ public class RegionTargetTcpProxiesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

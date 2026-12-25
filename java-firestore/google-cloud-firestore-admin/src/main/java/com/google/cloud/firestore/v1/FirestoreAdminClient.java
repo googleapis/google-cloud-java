@@ -104,6 +104,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -142,7 +143,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
  *   IndexName name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]");
  *   Index response = firestoreAdminClient.getIndex(name);
@@ -167,7 +168,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createIndexAsync(CreateIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIndexAsync(CollectionGroupName parent, Index index)
  *           <li><p> createIndexAsync(String parent, Index index)
@@ -266,7 +267,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFieldAsync(UpdateFieldRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFieldAsync(Field field)
  *      </ul>
@@ -307,7 +308,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> exportDocumentsAsync(ExportDocumentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportDocumentsAsync(DatabaseName name)
  *           <li><p> exportDocumentsAsync(String name)
@@ -327,7 +328,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> importDocumentsAsync(ImportDocumentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importDocumentsAsync(DatabaseName name)
  *           <li><p> importDocumentsAsync(String name)
@@ -348,7 +349,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> bulkDeleteDocumentsAsync(BulkDeleteDocumentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkDeleteDocumentsAsync(DatabaseName name)
  *           <li><p> bulkDeleteDocumentsAsync(String name)
@@ -368,7 +369,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDatabaseAsync(CreateDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatabaseAsync(ProjectName parent, Database database, String databaseId)
  *           <li><p> createDatabaseAsync(String parent, Database database, String databaseId)
@@ -426,7 +427,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDatabaseAsync(UpdateDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDatabaseAsync(Database database, FieldMask updateMask)
  *      </ul>
@@ -445,7 +446,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDatabaseAsync(DeleteDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatabaseAsync(DatabaseName name)
  *           <li><p> deleteDatabaseAsync(String name)
@@ -780,8 +781,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FirestoreAdminSettings to
  * create(). For example:
@@ -793,12 +795,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FirestoreAdminSettings firestoreAdminSettings =
  *     FirestoreAdminSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create(firestoreAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreAdminClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -808,10 +813,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FirestoreAdminSettings firestoreAdminSettings =
  *     FirestoreAdminSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create(firestoreAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreAdminClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -822,10 +830,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FirestoreAdminSettings firestoreAdminSettings =
  *     FirestoreAdminSettings.newHttpJsonBuilder().build();
  * FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create(firestoreAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreAdminClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -833,7 +843,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class FirestoreAdminClient implements BackgroundResource {
-  private final FirestoreAdminSettings settings;
+  private final @Nullable FirestoreAdminSettings settings;
   private final FirestoreAdminStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -881,7 +891,7 @@ public class FirestoreAdminClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final FirestoreAdminSettings getSettings() {
+  public final @Nullable FirestoreAdminSettings getSettings() {
     return settings;
   }
 
@@ -913,6 +923,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * status of the creation. The metadata for the operation will be the type
    * [IndexOperationMetadata][google.firestore.admin.v1.IndexOperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -920,7 +940,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CollectionGroupName parent =
    *       CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]");
@@ -932,10 +952,9 @@ public class FirestoreAdminClient implements BackgroundResource {
    * @param parent Required. A parent name of the form
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}`
    * @param index Required. The composite index to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, IndexOperationMetadata> createIndexAsync(
-      CollectionGroupName parent, Index index) {
+      @Nullable CollectionGroupName parent, Index index) {
     CreateIndexRequest request =
         CreateIndexRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -951,6 +970,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * status of the creation. The metadata for the operation will be the type
    * [IndexOperationMetadata][google.firestore.admin.v1.IndexOperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -958,7 +987,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]").toString();
    *   Index index = Index.newBuilder().build();
@@ -969,7 +998,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * @param parent Required. A parent name of the form
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}`
    * @param index Required. The composite index to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, IndexOperationMetadata> createIndexAsync(
       String parent, Index index) {
@@ -985,6 +1013,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * status of the creation. The metadata for the operation will be the type
    * [IndexOperationMetadata][google.firestore.admin.v1.IndexOperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -992,7 +1030,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -1005,7 +1043,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, IndexOperationMetadata> createIndexAsync(
       CreateIndexRequest request) {
@@ -1014,7 +1051,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a composite index. This returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createIndexAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a composite index. This returns a
    * [google.longrunning.Operation][google.longrunning.Operation] which may be used to track the
    * status of the creation. The metadata for the operation will be the type
    * [IndexOperationMetadata][google.firestore.admin.v1.IndexOperationMetadata].
@@ -1026,7 +1072,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -1048,7 +1094,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a composite index. This returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createIndexAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Creates a composite index. This returns a
    * [google.longrunning.Operation][google.longrunning.Operation] which may be used to track the
    * status of the creation. The metadata for the operation will be the type
    * [IndexOperationMetadata][google.firestore.admin.v1.IndexOperationMetadata].
@@ -1060,7 +1114,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -1089,7 +1143,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CollectionGroupName parent =
    *       CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]");
@@ -1103,7 +1157,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListIndexesPagedResponse listIndexes(CollectionGroupName parent) {
+  public final ListIndexesPagedResponse listIndexes(@Nullable CollectionGroupName parent) {
     ListIndexesRequest request =
         ListIndexesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1122,7 +1176,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]").toString();
    *   for (Index element : firestoreAdminClient.listIndexes(parent).iterateAll()) {
@@ -1151,7 +1205,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -1185,7 +1239,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -1210,7 +1264,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists composite indexes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIndexes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Lists composite indexes.
    *
    * <p>Sample code:
    *
@@ -1219,7 +1280,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -1259,7 +1320,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]");
    *   Index response = firestoreAdminClient.getIndex(name);
@@ -1270,7 +1331,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Index getIndex(IndexName name) {
+  public final Index getIndex(@Nullable IndexName name) {
     GetIndexRequest request =
         GetIndexRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getIndex(request);
@@ -1287,7 +1348,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]").toString();
    *   Index response = firestoreAdminClient.getIndex(name);
@@ -1314,7 +1375,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -1334,7 +1395,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a composite index.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIndex(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Gets a composite index.
    *
    * <p>Sample code:
    *
@@ -1343,7 +1410,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -1371,7 +1438,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]");
    *   firestoreAdminClient.deleteIndex(name);
@@ -1382,7 +1449,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/indexes/{index_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteIndex(IndexName name) {
+  public final void deleteIndex(@Nullable IndexName name) {
     DeleteIndexRequest request =
         DeleteIndexRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteIndex(request);
@@ -1399,7 +1466,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]").toString();
    *   firestoreAdminClient.deleteIndex(name);
@@ -1426,7 +1493,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -1446,7 +1513,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a composite index.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteIndex(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Deletes a composite index.
    *
    * <p>Sample code:
    *
@@ -1455,7 +1528,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -1483,7 +1556,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   FieldName name = FieldName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[FIELD]");
    *   Field response = firestoreAdminClient.getField(name);
@@ -1494,7 +1567,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}/fields/{field_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Field getField(FieldName name) {
+  public final Field getField(@Nullable FieldName name) {
     GetFieldRequest request =
         GetFieldRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getField(request);
@@ -1511,7 +1584,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = FieldName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[FIELD]").toString();
    *   Field response = firestoreAdminClient.getField(name);
@@ -1538,7 +1611,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetFieldRequest request =
    *       GetFieldRequest.newBuilder()
@@ -1558,7 +1631,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the metadata and configuration for a Field.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getField(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Gets the metadata and configuration for a Field.
    *
    * <p>Sample code:
    *
@@ -1567,7 +1646,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetFieldRequest request =
    *       GetFieldRequest.newBuilder()
@@ -1600,6 +1679,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * resource name:
    * `projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/&#42;`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1607,7 +1696,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   Field field = Field.newBuilder().build();
    *   Field response = firestoreAdminClient.updateFieldAsync(field).get();
@@ -1615,7 +1704,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param field Required. The field to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Field, FieldOperationMetadata> updateFieldAsync(Field field) {
     UpdateFieldRequest request = UpdateFieldRequest.newBuilder().setField(field).build();
@@ -1638,6 +1726,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * resource name:
    * `projects/{project_id}/databases/{database_id}/collectionGroups/__default__/fields/&#42;`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1645,7 +1743,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateFieldRequest request =
    *       UpdateFieldRequest.newBuilder()
@@ -1657,7 +1755,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Field, FieldOperationMetadata> updateFieldAsync(
       UpdateFieldRequest request) {
@@ -1666,7 +1763,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a field configuration. Currently, field updates apply only to single field index
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFieldAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a field configuration. Currently, field updates apply only to single field index
    * configuration. However, calls to
    * [FirestoreAdmin.UpdateField][google.firestore.admin.v1.FirestoreAdmin.UpdateField] should
    * provide a field mask to avoid changing any configuration that the caller isn't aware of. The
@@ -1687,7 +1793,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateFieldRequest request =
    *       UpdateFieldRequest.newBuilder()
@@ -1708,7 +1814,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a field configuration. Currently, field updates apply only to single field index
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFieldAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Updates a field configuration. Currently, field updates apply only to single field index
    * configuration. However, calls to
    * [FirestoreAdmin.UpdateField][google.firestore.admin.v1.FirestoreAdmin.UpdateField] should
    * provide a field mask to avoid changing any configuration that the caller isn't aware of. The
@@ -1729,7 +1843,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateFieldRequest request =
    *       UpdateFieldRequest.newBuilder()
@@ -1762,7 +1876,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CollectionGroupName parent =
    *       CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]");
@@ -1776,7 +1890,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/collectionGroups/{collection_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFieldsPagedResponse listFields(CollectionGroupName parent) {
+  public final ListFieldsPagedResponse listFields(@Nullable CollectionGroupName parent) {
     ListFieldsRequest request =
         ListFieldsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listFields(request);
@@ -1798,7 +1912,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]").toString();
    *   for (Field element : firestoreAdminClient.listFields(parent).iterateAll()) {
@@ -1832,7 +1946,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListFieldsRequest request =
    *       ListFieldsRequest.newBuilder()
@@ -1871,7 +1985,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListFieldsRequest request =
    *       ListFieldsRequest.newBuilder()
@@ -1895,7 +2009,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the field configuration and metadata for this database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFields(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Lists the field configuration and metadata for this database.
    *
    * <p>Currently, [FirestoreAdmin.ListFields][google.firestore.admin.v1.FirestoreAdmin.ListFields]
    * only supports listing fields that have been explicitly overridden. To issue this query, call
@@ -1909,7 +2030,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListFieldsRequest request =
    *       ListFieldsRequest.newBuilder()
@@ -1950,6 +2071,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * <p>For more details on export behavior and output format, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/export-import
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1957,7 +2088,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   ExportDocumentsResponse response = firestoreAdminClient.exportDocumentsAsync(name).get();
@@ -1966,10 +2097,9 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param name Required. Database to export. Should be of the form:
    *     `projects/{project_id}/databases/{database_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportDocumentsResponse, ExportDocumentsMetadata>
-      exportDocumentsAsync(DatabaseName name) {
+      exportDocumentsAsync(@Nullable DatabaseName name) {
     ExportDocumentsRequest request =
         ExportDocumentsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return exportDocumentsAsync(request);
@@ -1987,6 +2117,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * <p>For more details on export behavior and output format, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/export-import
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1994,7 +2134,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   ExportDocumentsResponse response = firestoreAdminClient.exportDocumentsAsync(name).get();
@@ -2003,7 +2143,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param name Required. Database to export. Should be of the form:
    *     `projects/{project_id}/databases/{database_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportDocumentsResponse, ExportDocumentsMetadata>
       exportDocumentsAsync(String name) {
@@ -2023,6 +2162,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * <p>For more details on export behavior and output format, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/export-import
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2030,7 +2179,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ExportDocumentsRequest request =
    *       ExportDocumentsRequest.newBuilder()
@@ -2045,7 +2194,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportDocumentsResponse, ExportDocumentsMetadata>
       exportDocumentsAsync(ExportDocumentsRequest request) {
@@ -2054,12 +2202,21 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports a copy of all or a subset of documents from Google Cloud Firestore to another storage
-   * system, such as Google Cloud Storage. Recent updates to documents may not be reflected in the
-   * export. The export occurs in the background and its progress can be monitored and managed via
-   * the Operation resource that is created. The output of an export may only be used once the
-   * associated operation is done. If an export operation is cancelled before completion it may
-   * leave partial data behind in Google Cloud Storage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportDocumentsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports a copy of all or a subset of documents from Google Cloud Firestore to another
+   * storage system, such as Google Cloud Storage. Recent updates to documents may not be reflected
+   * in the export. The export occurs in the background and its progress can be monitored and
+   * managed via the Operation resource that is created. The output of an export may only be used
+   * once the associated operation is done. If an export operation is cancelled before completion it
+   * may leave partial data behind in Google Cloud Storage.
    *
    * <p>For more details on export behavior and output format, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/export-import
@@ -2071,7 +2228,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ExportDocumentsRequest request =
    *       ExportDocumentsRequest.newBuilder()
@@ -2096,12 +2253,20 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports a copy of all or a subset of documents from Google Cloud Firestore to another storage
-   * system, such as Google Cloud Storage. Recent updates to documents may not be reflected in the
-   * export. The export occurs in the background and its progress can be monitored and managed via
-   * the Operation resource that is created. The output of an export may only be used once the
-   * associated operation is done. If an export operation is cancelled before completion it may
-   * leave partial data behind in Google Cloud Storage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportDocumentsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Exports a copy of all or a subset of documents from Google Cloud Firestore to another
+   * storage system, such as Google Cloud Storage. Recent updates to documents may not be reflected
+   * in the export. The export occurs in the background and its progress can be monitored and
+   * managed via the Operation resource that is created. The output of an export may only be used
+   * once the associated operation is done. If an export operation is cancelled before completion it
+   * may leave partial data behind in Google Cloud Storage.
    *
    * <p>For more details on export behavior and output format, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/export-import
@@ -2113,7 +2278,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ExportDocumentsRequest request =
    *       ExportDocumentsRequest.newBuilder()
@@ -2141,6 +2306,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is
    * possible that a subset of the data has already been imported to Cloud Firestore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2148,7 +2323,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   firestoreAdminClient.importDocumentsAsync(name).get();
@@ -2157,10 +2332,9 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param name Required. Database to import into. Should be of the form:
    *     `projects/{project_id}/databases/{database_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ImportDocumentsMetadata> importDocumentsAsync(
-      DatabaseName name) {
+      @Nullable DatabaseName name) {
     ImportDocumentsRequest request =
         ImportDocumentsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return importDocumentsAsync(request);
@@ -2173,6 +2347,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is
    * possible that a subset of the data has already been imported to Cloud Firestore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2180,7 +2364,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   firestoreAdminClient.importDocumentsAsync(name).get();
@@ -2189,7 +2373,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param name Required. Database to import into. Should be of the form:
    *     `projects/{project_id}/databases/{database_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ImportDocumentsMetadata> importDocumentsAsync(String name) {
     ImportDocumentsRequest request = ImportDocumentsRequest.newBuilder().setName(name).build();
@@ -2203,6 +2386,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is
    * possible that a subset of the data has already been imported to Cloud Firestore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2210,7 +2403,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -2224,7 +2417,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ImportDocumentsMetadata> importDocumentsAsync(
       ImportDocumentsRequest request) {
@@ -2233,7 +2425,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports documents into Google Cloud Firestore. Existing documents with the same name are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importDocumentsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports documents into Google Cloud Firestore. Existing documents with the same name are
    * overwritten. The import occurs in the background and its progress can be monitored and managed
    * via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is
    * possible that a subset of the data has already been imported to Cloud Firestore.
@@ -2245,7 +2446,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -2268,7 +2469,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports documents into Google Cloud Firestore. Existing documents with the same name are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importDocumentsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Imports documents into Google Cloud Firestore. Existing documents with the same name are
    * overwritten. The import occurs in the background and its progress can be monitored and managed
    * via the Operation resource that is created. If an ImportDocuments operation is cancelled, it is
    * possible that a subset of the data has already been imported to Cloud Firestore.
@@ -2280,7 +2489,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -2310,6 +2519,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * <p>For more details on bulk delete behavior, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/bulk-delete
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2317,7 +2536,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   BulkDeleteDocumentsResponse response =
@@ -2327,10 +2546,9 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param name Required. Database to operate. Should be of the form:
    *     `projects/{project_id}/databases/{database_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkDeleteDocumentsResponse, BulkDeleteDocumentsMetadata>
-      bulkDeleteDocumentsAsync(DatabaseName name) {
+      bulkDeleteDocumentsAsync(@Nullable DatabaseName name) {
     BulkDeleteDocumentsRequest request =
         BulkDeleteDocumentsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2348,6 +2566,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * <p>For more details on bulk delete behavior, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/bulk-delete
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2355,7 +2583,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   BulkDeleteDocumentsResponse response =
@@ -2365,7 +2593,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param name Required. Database to operate. Should be of the form:
    *     `projects/{project_id}/databases/{database_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkDeleteDocumentsResponse, BulkDeleteDocumentsMetadata>
       bulkDeleteDocumentsAsync(String name) {
@@ -2384,6 +2611,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * <p>For more details on bulk delete behavior, refer to:
    * https://cloud.google.com/firestore/docs/manage-data/bulk-delete
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2391,7 +2628,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BulkDeleteDocumentsRequest request =
    *       BulkDeleteDocumentsRequest.newBuilder()
@@ -2405,7 +2642,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkDeleteDocumentsResponse, BulkDeleteDocumentsMetadata>
       bulkDeleteDocumentsAsync(BulkDeleteDocumentsRequest request) {
@@ -2414,7 +2650,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkDeleteDocumentsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated
    * after the underlying system starts to process the request will not be deleted. The bulk delete
    * occurs in the background and its progress can be monitored and managed via the Operation
    * resource that is created.
@@ -2429,7 +2674,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BulkDeleteDocumentsRequest request =
    *       BulkDeleteDocumentsRequest.newBuilder()
@@ -2452,7 +2697,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkDeleteDocumentsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Bulk deletes a subset of documents from Google Cloud Firestore. Documents created or updated
    * after the underlying system starts to process the request will not be deleted. The bulk delete
    * occurs in the background and its progress can be monitored and managed via the Operation
    * resource that is created.
@@ -2467,7 +2720,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BulkDeleteDocumentsRequest request =
    *       BulkDeleteDocumentsRequest.newBuilder()
@@ -2490,6 +2743,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Create a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2497,7 +2760,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Database database = Database.newBuilder().build();
@@ -2515,10 +2778,9 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     character a letter and the last a letter or a number. Must not be UUID-like
    *     /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/.
    *     <p>"(default)" database ID is also valid if the database is Standard edition.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CreateDatabaseMetadata> createDatabaseAsync(
-      ProjectName parent, Database database, String databaseId) {
+      @Nullable ProjectName parent, Database database, String databaseId) {
     CreateDatabaseRequest request =
         CreateDatabaseRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2532,6 +2794,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Create a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2539,7 +2811,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Database database = Database.newBuilder().build();
@@ -2557,7 +2829,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     character a letter and the last a letter or a number. Must not be UUID-like
    *     /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/.
    *     <p>"(default)" database ID is also valid if the database is Standard edition.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CreateDatabaseMetadata> createDatabaseAsync(
       String parent, Database database, String databaseId) {
@@ -2574,6 +2845,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Create a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2581,7 +2862,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -2594,7 +2875,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CreateDatabaseMetadata> createDatabaseAsync(
       CreateDatabaseRequest request) {
@@ -2603,7 +2883,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a database.
    *
    * <p>Sample code:
    *
@@ -2612,7 +2901,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -2634,7 +2923,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Create a database.
    *
    * <p>Sample code:
    *
@@ -2643,7 +2940,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -2673,7 +2970,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   Database response = firestoreAdminClient.getDatabase(name);
@@ -2683,7 +2980,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * @param name Required. A name of the form `projects/{project_id}/databases/{database_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Database getDatabase(DatabaseName name) {
+  public final Database getDatabase(@Nullable DatabaseName name) {
     GetDatabaseRequest request =
         GetDatabaseRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDatabase(request);
@@ -2700,7 +2997,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   Database response = firestoreAdminClient.getDatabase(name);
@@ -2726,7 +3023,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -2745,7 +3042,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDatabase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Gets information about a database.
    *
    * <p>Sample code:
    *
@@ -2754,7 +3057,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -2781,7 +3084,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   ListDatabasesResponse response = firestoreAdminClient.listDatabases(parent);
@@ -2791,7 +3094,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * @param parent Required. A parent name of the form `projects/{project_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDatabasesResponse listDatabases(ProjectName parent) {
+  public final ListDatabasesResponse listDatabases(@Nullable ProjectName parent) {
     ListDatabasesRequest request =
         ListDatabasesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2810,7 +3113,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   ListDatabasesResponse response = firestoreAdminClient.listDatabases(parent);
@@ -2836,7 +3139,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -2856,7 +3159,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all the databases in the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listDatabases(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>List all the databases in the project.
    *
    * <p>Sample code:
    *
@@ -2865,7 +3174,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -2887,6 +3196,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Updates a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2894,7 +3213,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   Database database = Database.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2904,7 +3223,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    *
    * @param database Required. The database to update.
    * @param updateMask The list of fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, UpdateDatabaseMetadata> updateDatabaseAsync(
       Database database, FieldMask updateMask) {
@@ -2917,6 +3235,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Updates a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2924,7 +3252,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -2936,7 +3264,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, UpdateDatabaseMetadata> updateDatabaseAsync(
       UpdateDatabaseRequest request) {
@@ -2945,7 +3272,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a database.
    *
    * <p>Sample code:
    *
@@ -2954,7 +3290,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -2975,7 +3311,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Updates a database.
    *
    * <p>Sample code:
    *
@@ -2984,7 +3328,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -3006,6 +3350,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Deletes a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3013,7 +3367,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   Database response = firestoreAdminClient.deleteDatabaseAsync(name).get();
@@ -3021,10 +3375,9 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. A name of the form `projects/{project_id}/databases/{database_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, DeleteDatabaseMetadata> deleteDatabaseAsync(
-      DatabaseName name) {
+      @Nullable DatabaseName name) {
     DeleteDatabaseRequest request =
         DeleteDatabaseRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteDatabaseAsync(request);
@@ -3034,6 +3387,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Deletes a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3041,7 +3404,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   Database response = firestoreAdminClient.deleteDatabaseAsync(name).get();
@@ -3049,7 +3412,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. A name of the form `projects/{project_id}/databases/{database_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, DeleteDatabaseMetadata> deleteDatabaseAsync(String name) {
     DeleteDatabaseRequest request = DeleteDatabaseRequest.newBuilder().setName(name).build();
@@ -3060,6 +3422,16 @@ public class FirestoreAdminClient implements BackgroundResource {
   /**
    * Deletes a database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3067,7 +3439,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -3079,7 +3451,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, DeleteDatabaseMetadata> deleteDatabaseAsync(
       DeleteDatabaseRequest request) {
@@ -3088,7 +3459,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a database.
    *
    * <p>Sample code:
    *
@@ -3097,7 +3477,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -3118,7 +3498,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Deletes a database.
    *
    * <p>Sample code:
    *
@@ -3127,7 +3515,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -3156,7 +3544,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   UserCreds userCreds = UserCreds.newBuilder().build();
@@ -3176,7 +3564,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UserCreds createUserCreds(
-      DatabaseName parent, UserCreds userCreds, String userCredsId) {
+      @Nullable DatabaseName parent, UserCreds userCreds, String userCredsId) {
     CreateUserCredsRequest request =
         CreateUserCredsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3197,7 +3585,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   UserCreds userCreds = UserCreds.newBuilder().build();
@@ -3237,7 +3625,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateUserCredsRequest request =
    *       CreateUserCredsRequest.newBuilder()
@@ -3258,7 +3646,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a user creds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUserCreds(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Create a user creds.
    *
    * <p>Sample code:
    *
@@ -3267,7 +3661,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateUserCredsRequest request =
    *       CreateUserCredsRequest.newBuilder()
@@ -3298,7 +3692,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.getUserCreds(name);
@@ -3309,7 +3703,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserCreds getUserCreds(UserCredsName name) {
+  public final UserCreds getUserCreds(@Nullable UserCredsName name) {
     GetUserCredsRequest request =
         GetUserCredsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getUserCreds(request);
@@ -3327,7 +3721,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.getUserCreds(name);
@@ -3355,7 +3749,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetUserCredsRequest request =
    *       GetUserCredsRequest.newBuilder()
@@ -3374,8 +3768,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a user creds resource. Note that the returned resource does not contain the secret value
-   * itself.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUserCreds(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Gets a user creds resource. Note that the returned resource does not contain the secret
+   * value itself.
    *
    * <p>Sample code:
    *
@@ -3384,7 +3784,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetUserCredsRequest request =
    *       GetUserCredsRequest.newBuilder()
@@ -3412,7 +3812,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   ListUserCredsResponse response = firestoreAdminClient.listUserCreds(parent);
@@ -3423,7 +3823,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUserCredsResponse listUserCreds(DatabaseName parent) {
+  public final ListUserCredsResponse listUserCreds(@Nullable DatabaseName parent) {
     ListUserCredsRequest request =
         ListUserCredsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3443,7 +3843,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   ListUserCredsResponse response = firestoreAdminClient.listUserCreds(parent);
@@ -3471,7 +3871,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListUserCredsRequest request =
    *       ListUserCredsRequest.newBuilder()
@@ -3490,7 +3890,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all user creds in the database. Note that the returned resource does not contain the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listUserCreds(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>List all user creds in the database. Note that the returned resource does not contain the
    * secret value itself.
    *
    * <p>Sample code:
@@ -3500,7 +3906,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListUserCredsRequest request =
    *       ListUserCredsRequest.newBuilder()
@@ -3528,7 +3934,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.enableUserCreds(name);
@@ -3539,7 +3945,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserCreds enableUserCreds(UserCredsName name) {
+  public final UserCreds enableUserCreds(@Nullable UserCredsName name) {
     EnableUserCredsRequest request =
         EnableUserCredsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return enableUserCreds(request);
@@ -3556,7 +3962,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.enableUserCreds(name);
@@ -3583,7 +3989,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   EnableUserCredsRequest request =
    *       EnableUserCredsRequest.newBuilder()
@@ -3602,7 +4008,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a user creds. No-op if the user creds are already enabled.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableUserCreds(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Enables a user creds. No-op if the user creds are already enabled.
    *
    * <p>Sample code:
    *
@@ -3611,7 +4023,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   EnableUserCredsRequest request =
    *       EnableUserCredsRequest.newBuilder()
@@ -3639,7 +4051,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.disableUserCreds(name);
@@ -3650,7 +4062,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserCreds disableUserCreds(UserCredsName name) {
+  public final UserCreds disableUserCreds(@Nullable UserCredsName name) {
     DisableUserCredsRequest request =
         DisableUserCredsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return disableUserCreds(request);
@@ -3667,7 +4079,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.disableUserCreds(name);
@@ -3694,7 +4106,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DisableUserCredsRequest request =
    *       DisableUserCredsRequest.newBuilder()
@@ -3713,7 +4125,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a user creds. No-op if the user creds are already disabled.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableUserCreds(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Disables a user creds. No-op if the user creds are already disabled.
    *
    * <p>Sample code:
    *
@@ -3722,7 +4141,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DisableUserCredsRequest request =
    *       DisableUserCredsRequest.newBuilder()
@@ -3750,7 +4169,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.resetUserPassword(name);
@@ -3761,7 +4180,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserCreds resetUserPassword(UserCredsName name) {
+  public final UserCreds resetUserPassword(@Nullable UserCredsName name) {
     ResetUserPasswordRequest request =
         ResetUserPasswordRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3780,7 +4199,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.resetUserPassword(name);
@@ -3807,7 +4226,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ResetUserPasswordRequest request =
    *       ResetUserPasswordRequest.newBuilder()
@@ -3826,7 +4245,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets the password of a user creds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resetUserPassword(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Resets the password of a user creds.
    *
    * <p>Sample code:
    *
@@ -3835,7 +4261,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ResetUserPasswordRequest request =
    *       ResetUserPasswordRequest.newBuilder()
@@ -3863,7 +4289,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   firestoreAdminClient.deleteUserCreds(name);
@@ -3874,7 +4300,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     `projects/{project_id}/databases/{database_id}/userCreds/{user_creds_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteUserCreds(UserCredsName name) {
+  public final void deleteUserCreds(@Nullable UserCredsName name) {
     DeleteUserCredsRequest request =
         DeleteUserCredsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteUserCreds(request);
@@ -3891,7 +4317,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   firestoreAdminClient.deleteUserCreds(name);
@@ -3918,7 +4344,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteUserCredsRequest request =
    *       DeleteUserCredsRequest.newBuilder()
@@ -3937,7 +4363,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a user creds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUserCreds(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Deletes a user creds.
    *
    * <p>Sample code:
    *
@@ -3946,7 +4378,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteUserCredsRequest request =
    *       DeleteUserCredsRequest.newBuilder()
@@ -3973,7 +4405,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]");
    *   Backup response = firestoreAdminClient.getBackup(name);
@@ -3984,7 +4416,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     <p>Format is `projects/{project}/locations/{location}/backups/{backup}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Backup getBackup(BackupName name) {
+  public final Backup getBackup(@Nullable BackupName name) {
     GetBackupRequest request =
         GetBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackup(request);
@@ -4001,7 +4433,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]").toString();
    *   Backup response = firestoreAdminClient.getBackup(name);
@@ -4028,7 +4460,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -4047,7 +4479,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Gets information about a backup.
    *
    * <p>Sample code:
    *
@@ -4056,7 +4494,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -4083,7 +4521,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ListBackupsResponse response = firestoreAdminClient.listBackups(parent);
@@ -4096,7 +4534,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     location or from all locations.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupsResponse listBackups(LocationName parent) {
+  public final ListBackupsResponse listBackups(@Nullable LocationName parent) {
     ListBackupsRequest request =
         ListBackupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4115,7 +4553,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ListBackupsResponse response = firestoreAdminClient.listBackups(parent);
@@ -4144,7 +4582,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -4164,7 +4602,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the backups.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBackups(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Lists all the backups.
    *
    * <p>Sample code:
    *
@@ -4173,7 +4617,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -4202,7 +4646,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]");
    *   firestoreAdminClient.deleteBackup(name);
@@ -4213,7 +4657,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     <p>format is `projects/{project}/locations/{location}/backups/{backup}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteBackup(BackupName name) {
+  public final void deleteBackup(@Nullable BackupName name) {
     DeleteBackupRequest request =
         DeleteBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteBackup(request);
@@ -4230,7 +4674,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]").toString();
    *   firestoreAdminClient.deleteBackup(name);
@@ -4257,7 +4701,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4276,7 +4720,13 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreAdminSettings}.
+   *
+   * <p>Deletes a backup.
    *
    * <p>Sample code:
    *
@@ -4285,7 +4735,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4318,6 +4768,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * [Database][google.firestore.admin.v1.Database] if the restore was successful. The new database
    * is not readable or writeable until the LRO has completed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4325,7 +4785,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   RestoreDatabaseRequest request =
    *       RestoreDatabaseRequest.newBuilder()
@@ -4340,7 +4800,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, RestoreDatabaseMetadata> restoreDatabaseAsync(
       RestoreDatabaseRequest request) {
@@ -4349,7 +4808,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new database by restoring from an existing backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new database by restoring from an existing backup.
    *
    * <p>The new database must be in the same cloud region or multi-region location as the existing
    * backup. This behaves similar to
@@ -4371,7 +4839,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   RestoreDatabaseRequest request =
    *       RestoreDatabaseRequest.newBuilder()
@@ -4395,7 +4863,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new database by restoring from an existing backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Creates a new database by restoring from an existing backup.
    *
    * <p>The new database must be in the same cloud region or multi-region location as the existing
    * backup. This behaves similar to
@@ -4417,7 +4893,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   RestoreDatabaseRequest request =
    *       RestoreDatabaseRequest.newBuilder()
@@ -4450,7 +4926,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   BackupSchedule backupSchedule = BackupSchedule.newBuilder().build();
@@ -4464,7 +4940,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BackupSchedule createBackupSchedule(
-      DatabaseName parent, BackupSchedule backupSchedule) {
+      @Nullable DatabaseName parent, BackupSchedule backupSchedule) {
     CreateBackupScheduleRequest request =
         CreateBackupScheduleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4485,7 +4961,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   BackupSchedule backupSchedule = BackupSchedule.newBuilder().build();
@@ -4519,7 +4995,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateBackupScheduleRequest request =
    *       CreateBackupScheduleRequest.newBuilder()
@@ -4539,7 +5015,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a backup schedule on a database. At most two backup schedules can be configured on a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Creates a backup schedule on a database. At most two backup schedules can be configured on a
    * database, one daily backup schedule and one weekly backup schedule.
    *
    * <p>Sample code:
@@ -4549,7 +5032,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateBackupScheduleRequest request =
    *       CreateBackupScheduleRequest.newBuilder()
@@ -4579,7 +5062,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupScheduleName name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]");
@@ -4591,7 +5074,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     <p>Format `projects/{project}/databases/{database}/backupSchedules/{backup_schedule}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BackupSchedule getBackupSchedule(BackupScheduleName name) {
+  public final BackupSchedule getBackupSchedule(@Nullable BackupScheduleName name) {
     GetBackupScheduleRequest request =
         GetBackupScheduleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4610,7 +5093,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]").toString();
@@ -4638,7 +5121,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupScheduleRequest request =
    *       GetBackupScheduleRequest.newBuilder()
@@ -4658,7 +5141,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a backup schedule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Gets information about a backup schedule.
    *
    * <p>Sample code:
    *
@@ -4667,7 +5157,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupScheduleRequest request =
    *       GetBackupScheduleRequest.newBuilder()
@@ -4696,7 +5186,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   ListBackupSchedulesResponse response = firestoreAdminClient.listBackupSchedules(parent);
@@ -4707,7 +5197,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     <p>Format is `projects/{project}/databases/{database}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupSchedulesResponse listBackupSchedules(DatabaseName parent) {
+  public final ListBackupSchedulesResponse listBackupSchedules(@Nullable DatabaseName parent) {
     ListBackupSchedulesRequest request =
         ListBackupSchedulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4726,7 +5216,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   ListBackupSchedulesResponse response = firestoreAdminClient.listBackupSchedules(parent);
@@ -4754,7 +5244,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupSchedulesRequest request =
    *       ListBackupSchedulesRequest.newBuilder()
@@ -4773,7 +5263,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List backup schedules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBackupSchedules(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>List backup schedules.
    *
    * <p>Sample code:
    *
@@ -4782,7 +5279,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupSchedulesRequest request =
    *       ListBackupSchedulesRequest.newBuilder()
@@ -4811,7 +5308,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupSchedule backupSchedule = BackupSchedule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4845,7 +5342,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateBackupScheduleRequest request =
    *       UpdateBackupScheduleRequest.newBuilder()
@@ -4865,7 +5362,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a backup schedule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Updates a backup schedule.
    *
    * <p>Sample code:
    *
@@ -4874,7 +5378,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateBackupScheduleRequest request =
    *       UpdateBackupScheduleRequest.newBuilder()
@@ -4904,7 +5408,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupScheduleName name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]");
@@ -4916,7 +5420,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    *     <p>Format `projects/{project}/databases/{database}/backupSchedules/{backup_schedule}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteBackupSchedule(BackupScheduleName name) {
+  public final void deleteBackupSchedule(@Nullable BackupScheduleName name) {
     DeleteBackupScheduleRequest request =
         DeleteBackupScheduleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4935,7 +5439,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]").toString();
@@ -4964,7 +5468,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupScheduleRequest request =
    *       DeleteBackupScheduleRequest.newBuilder()
@@ -4984,7 +5488,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a backup schedule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBackupSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreAdminSettings}.
+   *
+   * <p>Deletes a backup schedule.
    *
    * <p>Sample code:
    *
@@ -4993,7 +5504,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupScheduleRequest request =
    *       DeleteBackupScheduleRequest.newBuilder()
@@ -5028,6 +5539,16 @@ public class FirestoreAdminClient implements BackgroundResource {
    * [Database][google.firestore.admin.v1.Database] if the clone was successful. The new database is
    * not readable or writeable until the LRO has completed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5035,7 +5556,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CloneDatabaseRequest request =
    *       CloneDatabaseRequest.newBuilder()
@@ -5050,7 +5571,6 @@ public class FirestoreAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Database, CloneDatabaseMetadata> cloneDatabaseAsync(
       CloneDatabaseRequest request) {
@@ -5059,7 +5579,16 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new database by cloning an existing one.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cloneDatabaseAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new database by cloning an existing one.
    *
    * <p>The new database must be in the same cloud region or multi-region location as the existing
    * database. This behaves similar to
@@ -5081,7 +5610,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CloneDatabaseRequest request =
    *       CloneDatabaseRequest.newBuilder()
@@ -5105,7 +5634,15 @@ public class FirestoreAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new database by cloning an existing one.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cloneDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FirestoreAdminSettings}.
+   *
+   * <p>Creates a new database by cloning an existing one.
    *
    * <p>The new database must be in the same cloud region or multi-region location as the existing
    * database. This behaves similar to
@@ -5127,7 +5664,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CloneDatabaseRequest request =
    *       CloneDatabaseRequest.newBuilder()
@@ -5204,8 +5741,8 @@ public class FirestoreAdminClient implements BackgroundResource {
       extends AbstractPage<ListIndexesRequest, ListIndexesResponse, Index, ListIndexesPage> {
 
     private ListIndexesPage(
-        PageContext<ListIndexesRequest, ListIndexesResponse, Index> context,
-        ListIndexesResponse response) {
+        @Nullable PageContext<ListIndexesRequest, ListIndexesResponse, Index> context,
+        @Nullable ListIndexesResponse response) {
       super(context, response);
     }
 
@@ -5215,14 +5752,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
     @Override
     protected ListIndexesPage createPage(
-        PageContext<ListIndexesRequest, ListIndexesResponse, Index> context,
-        ListIndexesResponse response) {
+        @Nullable PageContext<ListIndexesRequest, ListIndexesResponse, Index> context,
+        @Nullable ListIndexesResponse response) {
       return new ListIndexesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIndexesPage> createPageAsync(
-        PageContext<ListIndexesRequest, ListIndexesResponse, Index> context,
+        @Nullable PageContext<ListIndexesRequest, ListIndexesResponse, Index> context,
         ApiFuture<ListIndexesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5236,7 +5773,8 @@ public class FirestoreAdminClient implements BackgroundResource {
           ListIndexesPage,
           ListIndexesFixedSizeCollection> {
 
-    private ListIndexesFixedSizeCollection(List<ListIndexesPage> pages, int collectionSize) {
+    private ListIndexesFixedSizeCollection(
+        @Nullable List<ListIndexesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5246,7 +5784,7 @@ public class FirestoreAdminClient implements BackgroundResource {
 
     @Override
     protected ListIndexesFixedSizeCollection createCollection(
-        List<ListIndexesPage> pages, int collectionSize) {
+        @Nullable List<ListIndexesPage> pages, int collectionSize) {
       return new ListIndexesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5277,8 +5815,8 @@ public class FirestoreAdminClient implements BackgroundResource {
       extends AbstractPage<ListFieldsRequest, ListFieldsResponse, Field, ListFieldsPage> {
 
     private ListFieldsPage(
-        PageContext<ListFieldsRequest, ListFieldsResponse, Field> context,
-        ListFieldsResponse response) {
+        @Nullable PageContext<ListFieldsRequest, ListFieldsResponse, Field> context,
+        @Nullable ListFieldsResponse response) {
       super(context, response);
     }
 
@@ -5288,14 +5826,14 @@ public class FirestoreAdminClient implements BackgroundResource {
 
     @Override
     protected ListFieldsPage createPage(
-        PageContext<ListFieldsRequest, ListFieldsResponse, Field> context,
-        ListFieldsResponse response) {
+        @Nullable PageContext<ListFieldsRequest, ListFieldsResponse, Field> context,
+        @Nullable ListFieldsResponse response) {
       return new ListFieldsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFieldsPage> createPageAsync(
-        PageContext<ListFieldsRequest, ListFieldsResponse, Field> context,
+        @Nullable PageContext<ListFieldsRequest, ListFieldsResponse, Field> context,
         ApiFuture<ListFieldsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5309,7 +5847,8 @@ public class FirestoreAdminClient implements BackgroundResource {
           ListFieldsPage,
           ListFieldsFixedSizeCollection> {
 
-    private ListFieldsFixedSizeCollection(List<ListFieldsPage> pages, int collectionSize) {
+    private ListFieldsFixedSizeCollection(
+        @Nullable List<ListFieldsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5319,7 +5858,7 @@ public class FirestoreAdminClient implements BackgroundResource {
 
     @Override
     protected ListFieldsFixedSizeCollection createCollection(
-        List<ListFieldsPage> pages, int collectionSize) {
+        @Nullable List<ListFieldsPage> pages, int collectionSize) {
       return new ListFieldsFixedSizeCollection(pages, collectionSize);
     }
   }

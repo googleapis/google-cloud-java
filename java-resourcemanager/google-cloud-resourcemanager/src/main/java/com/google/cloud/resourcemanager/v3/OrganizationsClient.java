@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -51,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
  *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
  *   Organization response = organizationsClient.getOrganization(name);
@@ -172,8 +173,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OrganizationsSettings to
  * create(). For example:
@@ -185,12 +187,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrganizationsSettings organizationsSettings =
  *     OrganizationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrganizationsClient organizationsClient = OrganizationsClient.create(organizationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -200,10 +205,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrganizationsSettings organizationsSettings =
  *     OrganizationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrganizationsClient organizationsClient = OrganizationsClient.create(organizationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -214,10 +222,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OrganizationsSettings organizationsSettings =
  *     OrganizationsSettings.newHttpJsonBuilder().build();
  * OrganizationsClient organizationsClient = OrganizationsClient.create(organizationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -225,7 +235,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OrganizationsClient implements BackgroundResource {
-  private final OrganizationsSettings settings;
+  private final @Nullable OrganizationsSettings settings;
   private final OrganizationsStub stub;
 
   /** Constructs an instance of OrganizationsClient with default settings. */
@@ -265,7 +275,7 @@ public class OrganizationsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OrganizationsSettings getSettings() {
+  public final @Nullable OrganizationsSettings getSettings() {
     return settings;
   }
 
@@ -284,7 +294,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   Organization response = organizationsClient.getOrganization(name);
@@ -296,7 +306,7 @@ public class OrganizationsClient implements BackgroundResource {
    *     example, "organizations/1234".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Organization getOrganization(OrganizationName name) {
+  public final Organization getOrganization(@Nullable OrganizationName name) {
     GetOrganizationRequest request =
         GetOrganizationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getOrganization(request);
@@ -313,7 +323,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   String name = OrganizationName.of("[ORGANIZATION]").toString();
    *   Organization response = organizationsClient.getOrganization(name);
@@ -341,7 +351,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   GetOrganizationRequest request =
    *       GetOrganizationRequest.newBuilder()
@@ -360,7 +370,13 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches an organization resource identified by the specified resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrganization(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationsSettings}.
+   *
+   * <p>Fetches an organization resource identified by the specified resource name.
    *
    * <p>Sample code:
    *
@@ -369,7 +385,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   GetOrganizationRequest request =
    *       GetOrganizationRequest.newBuilder()
@@ -402,7 +418,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   String query = "query107944136";
    *   for (Organization element : organizationsClient.searchOrganizations(query).iterateAll()) {
@@ -450,7 +466,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   SearchOrganizationsRequest request =
    *       SearchOrganizationsRequest.newBuilder()
@@ -488,7 +504,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   SearchOrganizationsRequest request =
    *       SearchOrganizationsRequest.newBuilder()
@@ -512,9 +528,16 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches organization resources that are visible to the user and satisfy the specified filter.
-   * This method returns organizations in an unspecified order. New organizations do not necessarily
-   * appear at the end of the results, and may take a small amount of time to appear.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchOrganizations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationsSettings}.
+   *
+   * <p>Searches organization resources that are visible to the user and satisfy the specified
+   * filter. This method returns organizations in an unspecified order. New organizations do not
+   * necessarily appear at the end of the results, and may take a small amount of time to appear.
    *
    * <p>Search will only return organizations on which the user has the permission
    * `resourcemanager.organizations.get`
@@ -526,7 +549,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   SearchOrganizationsRequest request =
    *       SearchOrganizationsRequest.newBuilder()
@@ -571,7 +594,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   ResourceName resource = OrganizationName.of("[ORGANIZATION]");
    *   Policy response = organizationsClient.getIamPolicy(resource);
@@ -582,7 +605,7 @@ public class OrganizationsClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -606,7 +629,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy response = organizationsClient.getIamPolicy(resource);
@@ -638,7 +661,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -658,9 +681,15 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for an organization resource. The policy may be empty if no such
-   * policy or resource exists. The `resource` field should be the organization's resource name, for
-   * example: "organizations/123".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationsSettings}.
+   *
+   * <p>Gets the access control policy for an organization resource. The policy may be empty if no
+   * such policy or resource exists. The `resource` field should be the organization's resource
+   * name, for example: "organizations/123".
    *
    * <p>Authorization requires the IAM permission `resourcemanager.organizations.getIamPolicy` on
    * the specified organization.
@@ -672,7 +701,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -704,7 +733,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   ResourceName resource = OrganizationName.of("[ORGANIZATION]");
    *   Policy response = organizationsClient.setIamPolicy(resource);
@@ -715,7 +744,7 @@ public class OrganizationsClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -738,7 +767,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy response = organizationsClient.setIamPolicy(resource);
@@ -769,7 +798,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -790,8 +819,15 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on an organization resource. Replaces any existing policy. The
-   * `resource` field should be the organization's resource name, for example: "organizations/123".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationsSettings}.
+   *
+   * <p>Sets the access control policy on an organization resource. Replaces any existing policy.
+   * The `resource` field should be the organization's resource name, for example:
+   * "organizations/123".
    *
    * <p>Authorization requires the IAM permission `resourcemanager.organizations.setIamPolicy` on
    * the specified organization.
@@ -803,7 +839,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -835,7 +871,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   ResourceName resource = OrganizationName.of("[ORGANIZATION]");
    *   List<String> permissions = new ArrayList<>();
@@ -852,7 +888,7 @@ public class OrganizationsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TestIamPermissionsResponse testIamPermissions(
-      ResourceName resource, List<String> permissions) {
+      @Nullable ResourceName resource, List<String> permissions) {
     TestIamPermissionsRequest request =
         TestIamPermissionsRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -875,7 +911,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -915,7 +951,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -935,8 +971,15 @@ public class OrganizationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the permissions that a caller has on the specified organization. The `resource` field
-   * should be the organization's resource name, for example: "organizations/123".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationsSettings}.
+   *
+   * <p>Returns the permissions that a caller has on the specified organization. The `resource`
+   * field should be the organization's resource name, for example: "organizations/123".
    *
    * <p>There are no permissions required for making this API call.
    *
@@ -947,7 +990,7 @@ public class OrganizationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationsClient organizationsClient = OrganizationsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1028,8 +1071,9 @@ public class OrganizationsClient implements BackgroundResource {
           SearchOrganizationsPage> {
 
     private SearchOrganizationsPage(
-        PageContext<SearchOrganizationsRequest, SearchOrganizationsResponse, Organization> context,
-        SearchOrganizationsResponse response) {
+        @Nullable PageContext<SearchOrganizationsRequest, SearchOrganizationsResponse, Organization>
+            context,
+        @Nullable SearchOrganizationsResponse response) {
       super(context, response);
     }
 
@@ -1039,14 +1083,16 @@ public class OrganizationsClient implements BackgroundResource {
 
     @Override
     protected SearchOrganizationsPage createPage(
-        PageContext<SearchOrganizationsRequest, SearchOrganizationsResponse, Organization> context,
-        SearchOrganizationsResponse response) {
+        @Nullable PageContext<SearchOrganizationsRequest, SearchOrganizationsResponse, Organization>
+            context,
+        @Nullable SearchOrganizationsResponse response) {
       return new SearchOrganizationsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchOrganizationsPage> createPageAsync(
-        PageContext<SearchOrganizationsRequest, SearchOrganizationsResponse, Organization> context,
+        @Nullable PageContext<SearchOrganizationsRequest, SearchOrganizationsResponse, Organization>
+            context,
         ApiFuture<SearchOrganizationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1061,7 +1107,7 @@ public class OrganizationsClient implements BackgroundResource {
           SearchOrganizationsFixedSizeCollection> {
 
     private SearchOrganizationsFixedSizeCollection(
-        List<SearchOrganizationsPage> pages, int collectionSize) {
+        @Nullable List<SearchOrganizationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1071,7 +1117,7 @@ public class OrganizationsClient implements BackgroundResource {
 
     @Override
     protected SearchOrganizationsFixedSizeCollection createCollection(
-        List<SearchOrganizationsPage> pages, int collectionSize) {
+        @Nullable List<SearchOrganizationsPage> pages, int collectionSize) {
       return new SearchOrganizationsFixedSizeCollection(pages, collectionSize);
     }
   }

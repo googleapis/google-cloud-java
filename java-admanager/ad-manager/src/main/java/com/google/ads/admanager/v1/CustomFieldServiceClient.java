@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
  *   CustomFieldName name = CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]");
  *   CustomField response = customFieldServiceClient.getCustomField(name);
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetCustomField</td>
- *      <td><p> API to retrieve a `CustomField` object.</td>
+ *      <td><p> Retrieves a `CustomField` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListCustomFields</td>
- *      <td><p> API to retrieve a list of `CustomField` objects.</td>
+ *      <td><p> Lists `CustomField` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -105,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateCustomField</td>
- *      <td><p> API to create a `CustomField` object.</td>
+ *      <td><p> Creates a `CustomField` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -124,7 +125,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateCustomFields</td>
- *      <td><p> API to batch create `CustomField` objects.</td>
+ *      <td><p> Creates `CustomField` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateCustomField</td>
- *      <td><p> API to update a `CustomField` object.</td>
+ *      <td><p> Updates a `CustomField` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -158,7 +159,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateCustomFields</td>
- *      <td><p> API to batch update `CustomField` objects.</td>
+ *      <td><p> Batch updates `CustomField` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -215,8 +216,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CustomFieldServiceSettings to
  * create(). For example:
@@ -228,13 +230,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CustomFieldServiceSettings customFieldServiceSettings =
  *     CustomFieldServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CustomFieldServiceClient customFieldServiceClient =
  *     CustomFieldServiceClient.create(customFieldServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * customFieldServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -244,11 +249,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CustomFieldServiceSettings customFieldServiceSettings =
  *     CustomFieldServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CustomFieldServiceClient customFieldServiceClient =
  *     CustomFieldServiceClient.create(customFieldServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * customFieldServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -256,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CustomFieldServiceClient implements BackgroundResource {
-  private final CustomFieldServiceSettings settings;
+  private final @Nullable CustomFieldServiceSettings settings;
   private final CustomFieldServiceStub stub;
 
   /** Constructs an instance of CustomFieldServiceClient with default settings. */
@@ -296,7 +304,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CustomFieldServiceSettings getSettings() {
+  public final @Nullable CustomFieldServiceSettings getSettings() {
     return settings;
   }
 
@@ -306,7 +314,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomField` object.
+   * Retrieves a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -315,7 +323,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   CustomFieldName name = CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]");
    *   CustomField response = customFieldServiceClient.getCustomField(name);
@@ -326,7 +334,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    *     `networks/{network_code}/customFields/{custom_field_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomField getCustomField(CustomFieldName name) {
+  public final CustomField getCustomField(@Nullable CustomFieldName name) {
     GetCustomFieldRequest request =
         GetCustomFieldRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomField(request);
@@ -334,7 +342,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomField` object.
+   * Retrieves a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -343,7 +351,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String name = CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]").toString();
    *   CustomField response = customFieldServiceClient.getCustomField(name);
@@ -361,7 +369,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomField` object.
+   * Retrieves a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -370,7 +378,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   GetCustomFieldRequest request =
    *       GetCustomFieldRequest.newBuilder()
@@ -389,7 +397,13 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomField` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomField(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CustomFieldServiceSettings}.
+   *
+   * <p>Retrieves a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -398,7 +412,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   GetCustomFieldRequest request =
    *       GetCustomFieldRequest.newBuilder()
@@ -417,7 +431,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomField` objects.
+   * Lists `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -426,7 +440,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (CustomField element : customFieldServiceClient.listCustomFields(parent).iterateAll()) {
@@ -439,7 +453,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomFieldsPagedResponse listCustomFields(NetworkName parent) {
+  public final ListCustomFieldsPagedResponse listCustomFields(@Nullable NetworkName parent) {
     ListCustomFieldsRequest request =
         ListCustomFieldsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -449,7 +463,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomField` objects.
+   * Lists `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -458,7 +472,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (CustomField element : customFieldServiceClient.listCustomFields(parent).iterateAll()) {
@@ -479,7 +493,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomField` objects.
+   * Lists `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -488,7 +502,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   ListCustomFieldsRequest request =
    *       ListCustomFieldsRequest.newBuilder()
@@ -514,7 +528,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomField` objects.
+   * Lists `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -523,7 +537,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   ListCustomFieldsRequest request =
    *       ListCustomFieldsRequest.newBuilder()
@@ -550,7 +564,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomField` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomFields(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Lists `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -559,7 +580,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   ListCustomFieldsRequest request =
    *       ListCustomFieldsRequest.newBuilder()
@@ -593,7 +614,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomField` object.
+   * Creates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -602,7 +623,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   CustomField customField = CustomField.newBuilder().build();
@@ -615,7 +636,8 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * @param customField Required. The `CustomField` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomField createCustomField(NetworkName parent, CustomField customField) {
+  public final CustomField createCustomField(
+      @Nullable NetworkName parent, CustomField customField) {
     CreateCustomFieldRequest request =
         CreateCustomFieldRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -626,7 +648,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomField` object.
+   * Creates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -635,7 +657,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   CustomField customField = CustomField.newBuilder().build();
@@ -656,7 +678,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomField` object.
+   * Creates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -665,7 +687,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   CreateCustomFieldRequest request =
    *       CreateCustomFieldRequest.newBuilder()
@@ -685,7 +707,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomField` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomField(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Creates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -694,7 +723,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   CreateCustomFieldRequest request =
    *       CreateCustomFieldRequest.newBuilder()
@@ -714,7 +743,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomField` objects.
+   * Creates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -723,7 +752,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateCustomFieldRequest> requests = new ArrayList<>();
@@ -740,7 +769,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateCustomFieldsResponse batchCreateCustomFields(
-      NetworkName parent, List<CreateCustomFieldRequest> requests) {
+      @Nullable NetworkName parent, List<CreateCustomFieldRequest> requests) {
     BatchCreateCustomFieldsRequest request =
         BatchCreateCustomFieldsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -751,7 +780,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomField` objects.
+   * Creates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -760,7 +789,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateCustomFieldRequest> requests = new ArrayList<>();
@@ -788,7 +817,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomField` objects.
+   * Creates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -797,7 +826,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchCreateCustomFieldsRequest request =
    *       BatchCreateCustomFieldsRequest.newBuilder()
@@ -819,7 +848,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomField` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateCustomFields(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Creates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -828,7 +864,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchCreateCustomFieldsRequest request =
    *       BatchCreateCustomFieldsRequest.newBuilder()
@@ -849,7 +885,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `CustomField` object.
+   * Updates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -858,7 +894,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   CustomField customField = CustomField.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -882,7 +918,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `CustomField` object.
+   * Updates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -891,7 +927,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   UpdateCustomFieldRequest request =
    *       UpdateCustomFieldRequest.newBuilder()
@@ -911,7 +947,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `CustomField` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomField(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Updates a `CustomField` object.
    *
    * <p>Sample code:
    *
@@ -920,7 +963,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   UpdateCustomFieldRequest request =
    *       UpdateCustomFieldRequest.newBuilder()
@@ -940,7 +983,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomField` objects.
+   * Batch updates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -949,7 +992,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateCustomFieldRequest> requests = new ArrayList<>();
@@ -966,7 +1009,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateCustomFieldsResponse batchUpdateCustomFields(
-      NetworkName parent, List<UpdateCustomFieldRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateCustomFieldRequest> requests) {
     BatchUpdateCustomFieldsRequest request =
         BatchUpdateCustomFieldsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -977,7 +1020,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomField` objects.
+   * Batch updates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -986,7 +1029,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateCustomFieldRequest> requests = new ArrayList<>();
@@ -1014,7 +1057,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomField` objects.
+   * Batch updates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -1023,7 +1066,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchUpdateCustomFieldsRequest request =
    *       BatchUpdateCustomFieldsRequest.newBuilder()
@@ -1045,7 +1088,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomField` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateCustomFields(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Batch updates `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -1054,7 +1104,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchUpdateCustomFieldsRequest request =
    *       BatchUpdateCustomFieldsRequest.newBuilder()
@@ -1084,7 +1134,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1099,7 +1149,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateCustomFieldsResponse batchActivateCustomFields(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchActivateCustomFieldsRequest request =
         BatchActivateCustomFieldsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1119,7 +1169,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1151,7 +1201,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchActivateCustomFieldsRequest request =
    *       BatchActivateCustomFieldsRequest.newBuilder()
@@ -1173,7 +1223,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `CustomField` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateCustomFields(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Activates a list of `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -1182,7 +1239,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchActivateCustomFieldsRequest request =
    *       BatchActivateCustomFieldsRequest.newBuilder()
@@ -1212,7 +1269,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1227,7 +1284,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateCustomFieldsResponse batchDeactivateCustomFields(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchDeactivateCustomFieldsRequest request =
         BatchDeactivateCustomFieldsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1247,7 +1304,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1282,7 +1339,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchDeactivateCustomFieldsRequest request =
    *       BatchDeactivateCustomFieldsRequest.newBuilder()
@@ -1304,7 +1361,14 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `CustomField` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCustomFields(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomFieldServiceSettings}.
+   *
+   * <p>Deactivates a list of `CustomField` objects.
    *
    * <p>Sample code:
    *
@@ -1313,7 +1377,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
    *   BatchDeactivateCustomFieldsRequest request =
    *       BatchDeactivateCustomFieldsRequest.newBuilder()
@@ -1392,8 +1456,9 @@ public class CustomFieldServiceClient implements BackgroundResource {
           ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField, ListCustomFieldsPage> {
 
     private ListCustomFieldsPage(
-        PageContext<ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField> context,
-        ListCustomFieldsResponse response) {
+        @Nullable PageContext<ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField>
+            context,
+        @Nullable ListCustomFieldsResponse response) {
       super(context, response);
     }
 
@@ -1403,14 +1468,16 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomFieldsPage createPage(
-        PageContext<ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField> context,
-        ListCustomFieldsResponse response) {
+        @Nullable PageContext<ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField>
+            context,
+        @Nullable ListCustomFieldsResponse response) {
       return new ListCustomFieldsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomFieldsPage> createPageAsync(
-        PageContext<ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField> context,
+        @Nullable PageContext<ListCustomFieldsRequest, ListCustomFieldsResponse, CustomField>
+            context,
         ApiFuture<ListCustomFieldsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1425,7 +1492,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
           ListCustomFieldsFixedSizeCollection> {
 
     private ListCustomFieldsFixedSizeCollection(
-        List<ListCustomFieldsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomFieldsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1435,7 +1502,7 @@ public class CustomFieldServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomFieldsFixedSizeCollection createCollection(
-        List<ListCustomFieldsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomFieldsPage> pages, int collectionSize) {
       return new ListCustomFieldsFixedSizeCollection(pages, collectionSize);
     }
   }

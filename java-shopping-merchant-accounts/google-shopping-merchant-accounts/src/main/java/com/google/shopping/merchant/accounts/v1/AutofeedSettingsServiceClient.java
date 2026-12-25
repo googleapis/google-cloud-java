@@ -25,11 +25,15 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support
  * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+ *
+ * <p>For more information, see [Configure Autofeed
+ * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -39,7 +43,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
  *     AutofeedSettingsServiceClient.create()) {
  *   AutofeedSettingsName name = AutofeedSettingsName.of("[ACCOUNT]");
@@ -100,8 +104,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AutofeedSettingsServiceSettings to create(). For example:
@@ -113,13 +118,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AutofeedSettingsServiceSettings autofeedSettingsServiceSettings =
  *     AutofeedSettingsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AutofeedSettingsServiceClient autofeedSettingsServiceClient =
  *     AutofeedSettingsServiceClient.create(autofeedSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * autofeedSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -129,11 +137,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AutofeedSettingsServiceSettings autofeedSettingsServiceSettings =
  *     AutofeedSettingsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AutofeedSettingsServiceClient autofeedSettingsServiceClient =
  *     AutofeedSettingsServiceClient.create(autofeedSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * autofeedSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -144,11 +155,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AutofeedSettingsServiceSettings autofeedSettingsServiceSettings =
  *     AutofeedSettingsServiceSettings.newHttpJsonBuilder().build();
  * AutofeedSettingsServiceClient autofeedSettingsServiceClient =
  *     AutofeedSettingsServiceClient.create(autofeedSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * autofeedSettingsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -156,7 +169,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AutofeedSettingsServiceClient implements BackgroundResource {
-  private final AutofeedSettingsServiceSettings settings;
+  private final @Nullable AutofeedSettingsServiceSettings settings;
   private final AutofeedSettingsServiceStub stub;
 
   /** Constructs an instance of AutofeedSettingsServiceClient with default settings. */
@@ -197,7 +210,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AutofeedSettingsServiceSettings getSettings() {
+  public final @Nullable AutofeedSettingsServiceSettings getSettings() {
     return settings;
   }
 
@@ -216,7 +229,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   AutofeedSettingsName name = AutofeedSettingsName.of("[ACCOUNT]");
@@ -228,7 +241,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    *     `accounts/{account}/autofeedSettings`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AutofeedSettings getAutofeedSettings(AutofeedSettingsName name) {
+  public final AutofeedSettings getAutofeedSettings(@Nullable AutofeedSettingsName name) {
     GetAutofeedSettingsRequest request =
         GetAutofeedSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -247,7 +260,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   String name = AutofeedSettingsName.of("[ACCOUNT]").toString();
@@ -276,7 +289,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   GetAutofeedSettingsRequest request =
@@ -296,7 +309,14 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the autofeed settings of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAutofeedSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutofeedSettingsServiceSettings}.
+   *
+   * <p>Retrieves the autofeed settings of an account.
    *
    * <p>Sample code:
    *
@@ -305,7 +325,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   GetAutofeedSettingsRequest request =
@@ -335,7 +355,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   AutofeedSettings autofeedSettings = AutofeedSettings.newBuilder().build();
@@ -370,7 +390,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   UpdateAutofeedSettingsRequest request =
@@ -391,7 +411,14 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the autofeed settings of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAutofeedSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutofeedSettingsServiceSettings}.
+   *
+   * <p>Updates the autofeed settings of an account.
    *
    * <p>Sample code:
    *
@@ -400,7 +427,7 @@ public class AutofeedSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
    *     AutofeedSettingsServiceClient.create()) {
    *   UpdateAutofeedSettingsRequest request =

@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
  *   ProtectedResourcesSummaryName name =
  *       ProtectedResourcesSummaryName.ofProjectLocationKeyRingCryptoKeyName(
@@ -116,8 +117,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of KeyTrackingServiceSettings to
  * create(). For example:
@@ -129,13 +131,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * KeyTrackingServiceSettings keyTrackingServiceSettings =
  *     KeyTrackingServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * KeyTrackingServiceClient keyTrackingServiceClient =
  *     KeyTrackingServiceClient.create(keyTrackingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * keyTrackingServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -145,11 +150,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * KeyTrackingServiceSettings keyTrackingServiceSettings =
  *     KeyTrackingServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * KeyTrackingServiceClient keyTrackingServiceClient =
  *     KeyTrackingServiceClient.create(keyTrackingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * keyTrackingServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -160,11 +168,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * KeyTrackingServiceSettings keyTrackingServiceSettings =
  *     KeyTrackingServiceSettings.newHttpJsonBuilder().build();
  * KeyTrackingServiceClient keyTrackingServiceClient =
  *     KeyTrackingServiceClient.create(keyTrackingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * keyTrackingServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -172,7 +182,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class KeyTrackingServiceClient implements BackgroundResource {
-  private final KeyTrackingServiceSettings settings;
+  private final @Nullable KeyTrackingServiceSettings settings;
   private final KeyTrackingServiceStub stub;
 
   /** Constructs an instance of KeyTrackingServiceClient with default settings. */
@@ -212,7 +222,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final KeyTrackingServiceSettings getSettings() {
+  public final @Nullable KeyTrackingServiceSettings getSettings() {
     return settings;
   }
 
@@ -239,7 +249,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   ProtectedResourcesSummaryName name =
    *       ProtectedResourcesSummaryName.ofProjectLocationKeyRingCryptoKeyName(
@@ -253,7 +263,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ProtectedResourcesSummary getProtectedResourcesSummary(
-      ProtectedResourcesSummaryName name) {
+      @Nullable ProtectedResourcesSummaryName name) {
     GetProtectedResourcesSummaryRequest request =
         GetProtectedResourcesSummaryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -280,7 +290,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   String name =
    *       ProtectedResourcesSummaryName.ofProjectLocationKeyRingCryptoKeyName(
@@ -319,7 +329,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   GetProtectedResourcesSummaryRequest request =
    *       GetProtectedResourcesSummaryRequest.newBuilder()
@@ -344,7 +354,14 @@ public class KeyTrackingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns aggregate information about the resources protected by the given Cloud KMS
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getProtectedResourcesSummary(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyTrackingServiceSettings}.
+   *
+   * <p>Returns aggregate information about the resources protected by the given Cloud KMS
    * [CryptoKey][google.cloud.kms.v1.CryptoKey]. By default, summary of resources within the same
    * Cloud organization as the key will be returned, which requires the KMS organization service
    * account to be configured(refer
@@ -361,7 +378,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   GetProtectedResourcesSummaryRequest request =
    *       GetProtectedResourcesSummaryRequest.newBuilder()
@@ -395,7 +412,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   OrganizationName scope = OrganizationName.of("[ORGANIZATION]");
    *   ResourceName cryptoKey = OrganizationName.of("[ORGANIZATION]");
@@ -419,7 +436,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchProtectedResourcesPagedResponse searchProtectedResources(
-      OrganizationName scope, ResourceName cryptoKey) {
+      @Nullable OrganizationName scope, @Nullable ResourceName cryptoKey) {
     SearchProtectedResourcesRequest request =
         SearchProtectedResourcesRequest.newBuilder()
             .setScope(scope == null ? null : scope.toString())
@@ -440,7 +457,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   OrganizationName scope = OrganizationName.of("[ORGANIZATION]");
    *   String cryptoKey = OrganizationName.of("[ORGANIZATION]").toString();
@@ -464,7 +481,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchProtectedResourcesPagedResponse searchProtectedResources(
-      OrganizationName scope, String cryptoKey) {
+      @Nullable OrganizationName scope, String cryptoKey) {
     SearchProtectedResourcesRequest request =
         SearchProtectedResourcesRequest.newBuilder()
             .setScope(scope == null ? null : scope.toString())
@@ -485,7 +502,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   ProjectName scope = ProjectName.of("[PROJECT]");
    *   ResourceName cryptoKey = OrganizationName.of("[ORGANIZATION]");
@@ -509,7 +526,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchProtectedResourcesPagedResponse searchProtectedResources(
-      ProjectName scope, ResourceName cryptoKey) {
+      @Nullable ProjectName scope, @Nullable ResourceName cryptoKey) {
     SearchProtectedResourcesRequest request =
         SearchProtectedResourcesRequest.newBuilder()
             .setScope(scope == null ? null : scope.toString())
@@ -530,7 +547,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   ProjectName scope = ProjectName.of("[PROJECT]");
    *   String cryptoKey = OrganizationName.of("[ORGANIZATION]").toString();
@@ -554,7 +571,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchProtectedResourcesPagedResponse searchProtectedResources(
-      ProjectName scope, String cryptoKey) {
+      @Nullable ProjectName scope, String cryptoKey) {
     SearchProtectedResourcesRequest request =
         SearchProtectedResourcesRequest.newBuilder()
             .setScope(scope == null ? null : scope.toString())
@@ -575,7 +592,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   String scope = OrganizationName.of("[ORGANIZATION]").toString();
    *   ResourceName cryptoKey = OrganizationName.of("[ORGANIZATION]");
@@ -599,7 +616,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchProtectedResourcesPagedResponse searchProtectedResources(
-      String scope, ResourceName cryptoKey) {
+      String scope, @Nullable ResourceName cryptoKey) {
     SearchProtectedResourcesRequest request =
         SearchProtectedResourcesRequest.newBuilder()
             .setScope(scope)
@@ -620,7 +637,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   String scope = OrganizationName.of("[ORGANIZATION]").toString();
    *   String cryptoKey = OrganizationName.of("[ORGANIZATION]").toString();
@@ -665,7 +682,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   SearchProtectedResourcesRequest request =
    *       SearchProtectedResourcesRequest.newBuilder()
@@ -702,7 +719,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   SearchProtectedResourcesRequest request =
    *       SearchProtectedResourcesRequest.newBuilder()
@@ -728,7 +745,14 @@ public class KeyTrackingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata about the resources protected by the given Cloud KMS
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchProtectedResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyTrackingServiceSettings}.
+   *
+   * <p>Returns metadata about the resources protected by the given Cloud KMS
    * [CryptoKey][google.cloud.kms.v1.CryptoKey] in the given Cloud organization/project.
    *
    * <p>Sample code:
@@ -738,7 +762,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (KeyTrackingServiceClient keyTrackingServiceClient = KeyTrackingServiceClient.create()) {
    *   SearchProtectedResourcesRequest request =
    *       SearchProtectedResourcesRequest.newBuilder()
@@ -835,12 +859,13 @@ public class KeyTrackingServiceClient implements BackgroundResource {
           SearchProtectedResourcesPage> {
 
     private SearchProtectedResourcesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchProtectedResourcesRequest,
                 SearchProtectedResourcesResponse,
                 ProtectedResource>
             context,
-        SearchProtectedResourcesResponse response) {
+        @Nullable SearchProtectedResourcesResponse response) {
       super(context, response);
     }
 
@@ -850,18 +875,20 @@ public class KeyTrackingServiceClient implements BackgroundResource {
 
     @Override
     protected SearchProtectedResourcesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchProtectedResourcesRequest,
                 SearchProtectedResourcesResponse,
                 ProtectedResource>
             context,
-        SearchProtectedResourcesResponse response) {
+        @Nullable SearchProtectedResourcesResponse response) {
       return new SearchProtectedResourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchProtectedResourcesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchProtectedResourcesRequest,
                 SearchProtectedResourcesResponse,
                 ProtectedResource>
@@ -880,7 +907,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
           SearchProtectedResourcesFixedSizeCollection> {
 
     private SearchProtectedResourcesFixedSizeCollection(
-        List<SearchProtectedResourcesPage> pages, int collectionSize) {
+        @Nullable List<SearchProtectedResourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -890,7 +917,7 @@ public class KeyTrackingServiceClient implements BackgroundResource {
 
     @Override
     protected SearchProtectedResourcesFixedSizeCollection createCollection(
-        List<SearchProtectedResourcesPage> pages, int collectionSize) {
+        @Nullable List<SearchProtectedResourcesPage> pages, int collectionSize) {
       return new SearchProtectedResourcesFixedSizeCollection(pages, collectionSize);
     }
   }

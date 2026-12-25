@@ -33,10 +33,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The MachineTypes API.
+ *
+ * <p>This client uses MachineTypes version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -46,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -127,8 +130,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MachineTypesSettings to
  * create(). For example:
@@ -140,12 +144,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MachineTypesSettings machineTypesSettings =
  *     MachineTypesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MachineTypesClient machineTypesClient = MachineTypesClient.create(machineTypesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * machineTypesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -155,10 +162,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MachineTypesSettings machineTypesSettings =
  *     MachineTypesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MachineTypesClient machineTypesClient = MachineTypesClient.create(machineTypesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * machineTypesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -166,7 +176,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MachineTypesClient implements BackgroundResource {
-  private final MachineTypesSettings settings;
+  private final @Nullable MachineTypesSettings settings;
   private final MachineTypesStub stub;
 
   /** Constructs an instance of MachineTypesClient with default settings. */
@@ -205,7 +215,7 @@ public class MachineTypesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MachineTypesSettings getSettings() {
+  public final @Nullable MachineTypesSettings getSettings() {
     return settings;
   }
 
@@ -227,7 +237,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, MachineTypesScopedList> element :
@@ -260,7 +270,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   AggregatedListMachineTypesRequest request =
    *       AggregatedListMachineTypesRequest.newBuilder()
@@ -270,7 +280,6 @@ public class MachineTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, MachineTypesScopedList> element :
@@ -302,7 +311,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   AggregatedListMachineTypesRequest request =
    *       AggregatedListMachineTypesRequest.newBuilder()
@@ -312,7 +321,6 @@ public class MachineTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, MachineTypesScopedList>> future =
@@ -331,7 +339,14 @@ public class MachineTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of machine types.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MachineTypesSettings}.
+   *
+   * <p>Retrieves an aggregated list of machine types.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -343,7 +358,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   AggregatedListMachineTypesRequest request =
    *       AggregatedListMachineTypesRequest.newBuilder()
@@ -353,7 +368,6 @@ public class MachineTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -388,7 +402,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -423,7 +437,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   GetMachineTypeRequest request =
    *       GetMachineTypeRequest.newBuilder()
@@ -444,7 +458,13 @@ public class MachineTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified machine type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link MachineTypesSettings}.
+   *
+   * <p>Returns the specified machine type.
    *
    * <p>Sample code:
    *
@@ -453,7 +473,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   GetMachineTypeRequest request =
    *       GetMachineTypeRequest.newBuilder()
@@ -482,7 +502,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -513,7 +533,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   ListMachineTypesRequest request =
    *       ListMachineTypesRequest.newBuilder()
@@ -522,7 +542,6 @@ public class MachineTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   for (MachineType element : machineTypesClient.list(request).iterateAll()) {
@@ -549,7 +568,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   ListMachineTypesRequest request =
    *       ListMachineTypesRequest.newBuilder()
@@ -558,7 +577,6 @@ public class MachineTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   ApiFuture<MachineType> future = machineTypesClient.listPagedCallable().futureCall(request);
@@ -575,7 +593,14 @@ public class MachineTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of machine types available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MachineTypesSettings}.
+   *
+   * <p>Retrieves a list of machine types available to the specified project.
    *
    * <p>Sample code:
    *
@@ -584,7 +609,7 @@ public class MachineTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MachineTypesClient machineTypesClient = MachineTypesClient.create()) {
    *   ListMachineTypesRequest request =
    *       ListMachineTypesRequest.newBuilder()
@@ -593,7 +618,6 @@ public class MachineTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   while (true) {
@@ -681,12 +705,13 @@ public class MachineTypesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListMachineTypesRequest,
                 MachineTypeAggregatedList,
                 Map.Entry<String, MachineTypesScopedList>>
             context,
-        MachineTypeAggregatedList response) {
+        @Nullable MachineTypeAggregatedList response) {
       super(context, response);
     }
 
@@ -696,18 +721,20 @@ public class MachineTypesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListMachineTypesRequest,
                 MachineTypeAggregatedList,
                 Map.Entry<String, MachineTypesScopedList>>
             context,
-        MachineTypeAggregatedList response) {
+        @Nullable MachineTypeAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListMachineTypesRequest,
                 MachineTypeAggregatedList,
                 Map.Entry<String, MachineTypesScopedList>>
@@ -725,7 +752,8 @@ public class MachineTypesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -735,7 +763,7 @@ public class MachineTypesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -766,8 +794,8 @@ public class MachineTypesClient implements BackgroundResource {
       extends AbstractPage<ListMachineTypesRequest, MachineTypeList, MachineType, ListPage> {
 
     private ListPage(
-        PageContext<ListMachineTypesRequest, MachineTypeList, MachineType> context,
-        MachineTypeList response) {
+        @Nullable PageContext<ListMachineTypesRequest, MachineTypeList, MachineType> context,
+        @Nullable MachineTypeList response) {
       super(context, response);
     }
 
@@ -777,14 +805,14 @@ public class MachineTypesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListMachineTypesRequest, MachineTypeList, MachineType> context,
-        MachineTypeList response) {
+        @Nullable PageContext<ListMachineTypesRequest, MachineTypeList, MachineType> context,
+        @Nullable MachineTypeList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListMachineTypesRequest, MachineTypeList, MachineType> context,
+        @Nullable PageContext<ListMachineTypesRequest, MachineTypeList, MachineType> context,
         ApiFuture<MachineTypeList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -798,7 +826,7 @@ public class MachineTypesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -807,7 +835,8 @@ public class MachineTypesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

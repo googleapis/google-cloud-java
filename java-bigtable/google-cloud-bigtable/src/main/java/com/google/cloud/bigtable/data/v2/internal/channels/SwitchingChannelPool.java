@@ -30,6 +30,7 @@ import io.grpc.CallOptions;
 import io.grpc.ClientInterceptor;
 import io.grpc.ManagedChannel;
 import io.grpc.MethodDescriptor;
+import io.grpc.Status;
 import java.time.Duration;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.Supplier;
@@ -69,19 +70,11 @@ public class SwitchingChannelPool implements ChannelPool {
     currentConfiguration =
         configManager.getClientConfiguration().getSessionConfiguration().getChannelConfiguration();
 
-    if (channelProvider.getFallback().isPresent()) {
-      fallbackAvailable = true;
-      delegate = createChannelPoolForCurrentMode();
-    } else {
-      // Depending on whether DirectAccess is avaialbe, the channelProvider
-      // is either a DirectAccess with fallback to Cloudpath
-      // or a basic Cloudpath.
-      // If it's a basic cloudpath we can't do any fallback,
-      // and we can't do directaccess without fallback.
-      // Essentially, fallback configuration is not applicable here.
-      fallbackAvailable = false;
-      delegate = newChannelPoolFromProvider(channelProvider);
-    }
+    // Depending on whether DirectAccess is available, the channelProvider is either a DirectAccess
+    // with fallback to Cloudpath or a basic Cloudpath. If it's a basic cloudpath we can't do any
+    // fallback, and we can't do directaccess without fallback.
+    fallbackAvailable = channelProvider.getFallback().isPresent();
+    delegate = createDelegate();
 
     // Subscribe to config changes.
     configListener =
@@ -95,16 +88,34 @@ public class SwitchingChannelPool implements ChannelPool {
       return;
     }
 
-    if (fallbackAvailable && currentConfiguration.getModeCase() != newConfig.getModeCase()) {
-      // Mode has changed and we can change modes.
+    boolean wasDisabled = isDisabled(currentConfiguration);
+    boolean nowDisabled = isDisabled(newConfig);
+    if (wasDisabled != nowDisabled
+        || (!nowDisabled
+            && fallbackAvailable
+            && currentConfiguration.getModeCase() != newConfig.getModeCase())) {
       currentConfiguration = newConfig;
-      ChannelPool cp = createChannelPoolForCurrentMode();
+      ChannelPool cp = createDelegate();
       replaceChannelPool(cp);
       return;
     }
 
     currentConfiguration = newConfig;
     delegate.updateConfig(currentConfiguration);
+  }
+
+  private static boolean isDisabled(ChannelPoolConfiguration config) {
+    return config.equals(ChannelPoolConfiguration.getDefaultInstance());
+  }
+
+  private ChannelPool createDelegate() {
+    if (isDisabled(currentConfiguration)) {
+      return NoopChannelPool.INSTANCE;
+    }
+    if (fallbackAvailable) {
+      return createChannelPoolForCurrentMode();
+    }
+    return newChannelPoolFromProvider(channelProvider);
   }
 
   private ChannelPool createChannelPoolForCurrentMode() {
@@ -116,13 +127,16 @@ public class SwitchingChannelPool implements ChannelPool {
       case DIRECT_ACCESS_ONLY:
         return newChannelPoolFromProvider(channelProvider);
       case DIRECT_ACCESS_WITH_FALLBACK:
-        ChannelPool primaryChannelPool =
-            newChannelPoolFromProvider(
-                channelProvider,
-                "primary",
-                new DirectpathEnforcer(
-                    "Non-directpath connections are not allowed in the directpath channel "
-                        + "pool when a fallback channel pool is available."));
+        // TODO: temporarily NOT installing the DirectpathEnforcer.
+        // The enforcer rejects any non-ALTS connection on the directpath pool by throwing out of
+        // onHeaders; grpc turns that into CANCELLED "Failed to read headers", killing every session
+        // in state STARTING. On a VM whose directpath structurally negotiates a non-ALTS (CFE/TLS)
+        // connection, recovery depends entirely on FallbackChannelPool switching to cloudpath, and
+        // that error-rate switch can fail to fire, wedging the VM indefinitely. Until that switch
+        // is hardened, drop the enforcer so such a connection is used (grpc's own directpath->CFE
+        // fallback) instead of hard-failing. Restore the enforcer once FallbackChannelPool is
+        // fixed.
+        ChannelPool primaryChannelPool = newChannelPoolFromProvider(channelProvider, "primary");
         ChannelPool fallbackChannelPool =
             newChannelPoolFromProvider(channelProvider.getFallback().get(), "fallback");
         FallbackConfiguration fallbackConfiguration =
@@ -214,5 +228,25 @@ public class SwitchingChannelPool implements ChannelPool {
   private Supplier<ManagedChannel> channelSupplier(
       ChannelProvider channelProvider, ClientInterceptor... interceptors) {
     return () -> channelProvider.newChannelBuilder().intercept(interceptors).build();
+  }
+
+  private static class NoopChannelPool implements ChannelPool {
+    private static final NoopChannelPool INSTANCE = new NoopChannelPool();
+
+    @Override
+    public SessionStream newStream(
+        MethodDescriptor<SessionRequest, SessionResponse> desc, CallOptions callOptions) {
+      return new FailingSessionStream(
+          Status.UNAVAILABLE.withDescription("ChannelPool is disabled"));
+    }
+
+    @Override
+    public void start() {}
+
+    @Override
+    public void updateConfig(ChannelPoolConfiguration config) {}
+
+    @Override
+    public void close() {}
   }
 }

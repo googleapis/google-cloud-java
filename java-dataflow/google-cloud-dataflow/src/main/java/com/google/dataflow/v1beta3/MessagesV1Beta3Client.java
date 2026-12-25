@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MessagesV1Beta3Client messagesV1Beta3Client = MessagesV1Beta3Client.create()) {
  *   ListJobMessagesRequest request =
  *       ListJobMessagesRequest.newBuilder()
@@ -97,8 +98,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MessagesV1Beta3Settings to
  * create(). For example:
@@ -110,13 +112,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MessagesV1Beta3Settings messagesV1Beta3Settings =
  *     MessagesV1Beta3Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MessagesV1Beta3Client messagesV1Beta3Client =
  *     MessagesV1Beta3Client.create(messagesV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * messagesV1Beta3Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -126,11 +131,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MessagesV1Beta3Settings messagesV1Beta3Settings =
  *     MessagesV1Beta3Settings.newBuilder().setEndpoint(myEndpoint).build();
  * MessagesV1Beta3Client messagesV1Beta3Client =
  *     MessagesV1Beta3Client.create(messagesV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * messagesV1Beta3Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -141,11 +149,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MessagesV1Beta3Settings messagesV1Beta3Settings =
  *     MessagesV1Beta3Settings.newHttpJsonBuilder().build();
  * MessagesV1Beta3Client messagesV1Beta3Client =
  *     MessagesV1Beta3Client.create(messagesV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * messagesV1Beta3Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -154,7 +164,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class MessagesV1Beta3Client implements BackgroundResource {
-  private final MessagesV1Beta3Settings settings;
+  private final @Nullable MessagesV1Beta3Settings settings;
   private final MessagesV1Beta3Stub stub;
 
   /** Constructs an instance of MessagesV1Beta3Client with default settings. */
@@ -194,7 +204,7 @@ public class MessagesV1Beta3Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MessagesV1Beta3Settings getSettings() {
+  public final @Nullable MessagesV1Beta3Settings getSettings() {
     return settings;
   }
 
@@ -219,7 +229,7 @@ public class MessagesV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MessagesV1Beta3Client messagesV1Beta3Client = MessagesV1Beta3Client.create()) {
    *   ListJobMessagesRequest request =
    *       ListJobMessagesRequest.newBuilder()
@@ -262,7 +272,7 @@ public class MessagesV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MessagesV1Beta3Client messagesV1Beta3Client = MessagesV1Beta3Client.create()) {
    *   ListJobMessagesRequest request =
    *       ListJobMessagesRequest.newBuilder()
@@ -291,7 +301,14 @@ public class MessagesV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request the job status.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobMessages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MessagesV1Beta3Settings}.
+   *
+   * <p>Request the job status.
    *
    * <p>To request the status of a job, we recommend using `projects.locations.jobs.messages.list`
    * with a [regional endpoint]
@@ -306,7 +323,7 @@ public class MessagesV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MessagesV1Beta3Client messagesV1Beta3Client = MessagesV1Beta3Client.create()) {
    *   ListJobMessagesRequest request =
    *       ListJobMessagesRequest.newBuilder()
@@ -399,8 +416,8 @@ public class MessagesV1Beta3Client implements BackgroundResource {
           ListJobMessagesRequest, ListJobMessagesResponse, JobMessage, ListJobMessagesPage> {
 
     private ListJobMessagesPage(
-        PageContext<ListJobMessagesRequest, ListJobMessagesResponse, JobMessage> context,
-        ListJobMessagesResponse response) {
+        @Nullable PageContext<ListJobMessagesRequest, ListJobMessagesResponse, JobMessage> context,
+        @Nullable ListJobMessagesResponse response) {
       super(context, response);
     }
 
@@ -410,14 +427,14 @@ public class MessagesV1Beta3Client implements BackgroundResource {
 
     @Override
     protected ListJobMessagesPage createPage(
-        PageContext<ListJobMessagesRequest, ListJobMessagesResponse, JobMessage> context,
-        ListJobMessagesResponse response) {
+        @Nullable PageContext<ListJobMessagesRequest, ListJobMessagesResponse, JobMessage> context,
+        @Nullable ListJobMessagesResponse response) {
       return new ListJobMessagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListJobMessagesPage> createPageAsync(
-        PageContext<ListJobMessagesRequest, ListJobMessagesResponse, JobMessage> context,
+        @Nullable PageContext<ListJobMessagesRequest, ListJobMessagesResponse, JobMessage> context,
         ApiFuture<ListJobMessagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -432,7 +449,7 @@ public class MessagesV1Beta3Client implements BackgroundResource {
           ListJobMessagesFixedSizeCollection> {
 
     private ListJobMessagesFixedSizeCollection(
-        List<ListJobMessagesPage> pages, int collectionSize) {
+        @Nullable List<ListJobMessagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -442,7 +459,7 @@ public class MessagesV1Beta3Client implements BackgroundResource {
 
     @Override
     protected ListJobMessagesFixedSizeCollection createCollection(
-        List<ListJobMessagesPage> pages, int collectionSize) {
+        @Nullable List<ListJobMessagesPage> pages, int collectionSize) {
       return new ListJobMessagesFixedSizeCollection(pages, collectionSize);
     }
   }

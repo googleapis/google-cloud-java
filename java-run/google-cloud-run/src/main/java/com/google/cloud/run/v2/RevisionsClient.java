@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
  *   RevisionName name = RevisionName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[REVISION]");
  *   Revision response = revisionsClient.getRevision(name);
@@ -114,7 +115,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRevisionAsync(DeleteRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRevisionAsync(RevisionName name)
  *           <li><p> deleteRevisionAsync(String name)
@@ -131,8 +132,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RevisionsSettings to create().
  * For example:
@@ -144,12 +146,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RevisionsSettings revisionsSettings =
  *     RevisionsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RevisionsClient revisionsClient = RevisionsClient.create(revisionsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * revisionsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -159,10 +164,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RevisionsSettings revisionsSettings =
  *     RevisionsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RevisionsClient revisionsClient = RevisionsClient.create(revisionsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * revisionsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -173,9 +181,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RevisionsSettings revisionsSettings = RevisionsSettings.newHttpJsonBuilder().build();
  * RevisionsClient revisionsClient = RevisionsClient.create(revisionsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * revisionsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -183,7 +193,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RevisionsClient implements BackgroundResource {
-  private final RevisionsSettings settings;
+  private final @Nullable RevisionsSettings settings;
   private final RevisionsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -229,7 +239,7 @@ public class RevisionsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final RevisionsSettings getSettings() {
+  public final @Nullable RevisionsSettings getSettings() {
     return settings;
   }
 
@@ -265,7 +275,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   RevisionName name = RevisionName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[REVISION]");
    *   Revision response = revisionsClient.getRevision(name);
@@ -276,7 +286,7 @@ public class RevisionsClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/services/{service}/revisions/{revision}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Revision getRevision(RevisionName name) {
+  public final Revision getRevision(@Nullable RevisionName name) {
     GetRevisionRequest request =
         GetRevisionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRevision(request);
@@ -293,7 +303,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   String name =
    *       RevisionName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[REVISION]").toString();
@@ -321,7 +331,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   GetRevisionRequest request =
    *       GetRevisionRequest.newBuilder()
@@ -341,7 +351,13 @@ public class RevisionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a Revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRevision(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RevisionsSettings}.
+   *
+   * <p>Gets information about a Revision.
    *
    * <p>Sample code:
    *
@@ -350,7 +366,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   GetRevisionRequest request =
    *       GetRevisionRequest.newBuilder()
@@ -379,7 +395,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   ServiceName parent = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]");
    *   for (Revision element : revisionsClient.listRevisions(parent).iterateAll()) {
@@ -393,7 +409,7 @@ public class RevisionsClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/services/{service}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRevisionsPagedResponse listRevisions(ServiceName parent) {
+  public final ListRevisionsPagedResponse listRevisions(@Nullable ServiceName parent) {
     ListRevisionsRequest request =
         ListRevisionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -413,7 +429,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   String parent = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]").toString();
    *   for (Revision element : revisionsClient.listRevisions(parent).iterateAll()) {
@@ -444,7 +460,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   ListRevisionsRequest request =
    *       ListRevisionsRequest.newBuilder()
@@ -478,7 +494,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   ListRevisionsRequest request =
    *       ListRevisionsRequest.newBuilder()
@@ -502,8 +518,15 @@ public class RevisionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Revisions from a given Service, or from a given location. Results are sorted by creation
-   * time, descending.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RevisionsSettings}.
+   *
+   * <p>Lists Revisions from a given Service, or from a given location. Results are sorted by
+   * creation time, descending.
    *
    * <p>Sample code:
    *
@@ -512,7 +535,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   ListRevisionsRequest request =
    *       ListRevisionsRequest.newBuilder()
@@ -544,6 +567,16 @@ public class RevisionsClient implements BackgroundResource {
   /**
    * Deletes a Revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -551,7 +584,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   RevisionName name = RevisionName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[REVISION]");
    *   Revision response = revisionsClient.deleteRevisionAsync(name).get();
@@ -560,9 +593,9 @@ public class RevisionsClient implements BackgroundResource {
    *
    * @param name Required. The name of the Revision to delete. Format:
    *     projects/{project}/locations/{location}/services/{service}/revisions/{revision}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Revision, Revision> deleteRevisionAsync(RevisionName name) {
+  public final OperationFuture<Revision, Revision> deleteRevisionAsync(
+      @Nullable RevisionName name) {
     DeleteRevisionRequest request =
         DeleteRevisionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRevisionAsync(request);
@@ -572,6 +605,16 @@ public class RevisionsClient implements BackgroundResource {
   /**
    * Deletes a Revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -579,7 +622,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   String name =
    *       RevisionName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[REVISION]").toString();
@@ -589,7 +632,6 @@ public class RevisionsClient implements BackgroundResource {
    *
    * @param name Required. The name of the Revision to delete. Format:
    *     projects/{project}/locations/{location}/services/{service}/revisions/{revision}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Revision, Revision> deleteRevisionAsync(String name) {
     DeleteRevisionRequest request = DeleteRevisionRequest.newBuilder().setName(name).build();
@@ -600,6 +642,16 @@ public class RevisionsClient implements BackgroundResource {
   /**
    * Deletes a Revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -607,7 +659,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   DeleteRevisionRequest request =
    *       DeleteRevisionRequest.newBuilder()
@@ -621,7 +673,6 @@ public class RevisionsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Revision, Revision> deleteRevisionAsync(
       DeleteRevisionRequest request) {
@@ -630,7 +681,16 @@ public class RevisionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRevisionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RevisionsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Revision.
    *
    * <p>Sample code:
    *
@@ -639,7 +699,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   DeleteRevisionRequest request =
    *       DeleteRevisionRequest.newBuilder()
@@ -662,7 +722,15 @@ public class RevisionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRevisionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RevisionsSettings}.
+   *
+   * <p>Deletes a Revision.
    *
    * <p>Sample code:
    *
@@ -671,7 +739,7 @@ public class RevisionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RevisionsClient revisionsClient = RevisionsClient.create()) {
    *   DeleteRevisionRequest request =
    *       DeleteRevisionRequest.newBuilder()
@@ -749,8 +817,8 @@ public class RevisionsClient implements BackgroundResource {
           ListRevisionsRequest, ListRevisionsResponse, Revision, ListRevisionsPage> {
 
     private ListRevisionsPage(
-        PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
-        ListRevisionsResponse response) {
+        @Nullable PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
+        @Nullable ListRevisionsResponse response) {
       super(context, response);
     }
 
@@ -760,14 +828,14 @@ public class RevisionsClient implements BackgroundResource {
 
     @Override
     protected ListRevisionsPage createPage(
-        PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
-        ListRevisionsResponse response) {
+        @Nullable PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
+        @Nullable ListRevisionsResponse response) {
       return new ListRevisionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRevisionsPage> createPageAsync(
-        PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
+        @Nullable PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
         ApiFuture<ListRevisionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -781,7 +849,8 @@ public class RevisionsClient implements BackgroundResource {
           ListRevisionsPage,
           ListRevisionsFixedSizeCollection> {
 
-    private ListRevisionsFixedSizeCollection(List<ListRevisionsPage> pages, int collectionSize) {
+    private ListRevisionsFixedSizeCollection(
+        @Nullable List<ListRevisionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -791,7 +860,7 @@ public class RevisionsClient implements BackgroundResource {
 
     @Override
     protected ListRevisionsFixedSizeCollection createCollection(
-        List<ListRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListRevisionsPage> pages, int collectionSize) {
       return new ListRevisionsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The ResourcePolicies API.
+ *
+ * <p>This client uses ResourcePolicies version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -96,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteResourcePolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String resourcePolicy)
  *      </ul>
@@ -151,7 +154,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertResourcePolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, ResourcePolicy resourcePolicyResource)
  *      </ul>
@@ -189,7 +192,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchResourcePolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String resourcePolicy, ResourcePolicy resourcePolicyResource)
  *      </ul>
@@ -241,8 +244,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ResourcePoliciesSettings to
  * create(). For example:
@@ -254,13 +258,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ResourcePoliciesSettings resourcePoliciesSettings =
  *     ResourcePoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ResourcePoliciesClient resourcePoliciesClient =
  *     ResourcePoliciesClient.create(resourcePoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * resourcePoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -270,11 +277,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ResourcePoliciesSettings resourcePoliciesSettings =
  *     ResourcePoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ResourcePoliciesClient resourcePoliciesClient =
  *     ResourcePoliciesClient.create(resourcePoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * resourcePoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -282,7 +292,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ResourcePoliciesClient implements BackgroundResource {
-  private final ResourcePoliciesSettings settings;
+  private final @Nullable ResourcePoliciesSettings settings;
   private final ResourcePoliciesStub stub;
 
   /** Constructs an instance of ResourcePoliciesClient with default settings. */
@@ -322,7 +332,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ResourcePoliciesSettings getSettings() {
+  public final @Nullable ResourcePoliciesSettings getSettings() {
     return settings;
   }
 
@@ -344,7 +354,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, ResourcePoliciesScopedList> element :
@@ -377,7 +387,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   AggregatedListResourcePoliciesRequest request =
    *       AggregatedListResourcePoliciesRequest.newBuilder()
@@ -387,7 +397,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, ResourcePoliciesScopedList> element :
@@ -419,7 +428,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   AggregatedListResourcePoliciesRequest request =
    *       AggregatedListResourcePoliciesRequest.newBuilder()
@@ -429,7 +438,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, ResourcePoliciesScopedList>> future =
@@ -448,7 +456,14 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of resource policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ResourcePoliciesSettings}.
+   *
+   * <p>Retrieves an aggregated list of resource policies.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -460,7 +475,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   AggregatedListResourcePoliciesRequest request =
    *       AggregatedListResourcePoliciesRequest.newBuilder()
@@ -470,7 +485,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -498,6 +512,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
   /**
    * Deletes the specified resource policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -505,7 +529,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -518,7 +542,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param resourcePolicy Name of the resource policy to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String resourcePolicy) {
@@ -535,6 +558,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
   /**
    * Deletes the specified resource policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -542,7 +575,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   DeleteResourcePolicyRequest request =
    *       DeleteResourcePolicyRequest.newBuilder()
@@ -556,7 +589,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteResourcePolicyRequest request) {
@@ -565,7 +597,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ResourcePoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified resource policy.
    *
    * <p>Sample code:
    *
@@ -574,7 +615,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   DeleteResourcePolicyRequest request =
    *       DeleteResourcePolicyRequest.newBuilder()
@@ -597,7 +638,15 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ResourcePoliciesSettings}.
+   *
+   * <p>Deletes the specified resource policy.
    *
    * <p>Sample code:
    *
@@ -606,7 +655,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   DeleteResourcePolicyRequest request =
    *       DeleteResourcePolicyRequest.newBuilder()
@@ -636,7 +685,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -671,7 +720,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   GetResourcePolicyRequest request =
    *       GetResourcePolicyRequest.newBuilder()
@@ -692,7 +741,13 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves all information of the specified resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ResourcePoliciesSettings}.
+   *
+   * <p>Retrieves all information of the specified resource policy.
    *
    * <p>Sample code:
    *
@@ -701,7 +756,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   GetResourcePolicyRequest request =
    *       GetResourcePolicyRequest.newBuilder()
@@ -731,7 +786,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -767,7 +822,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   GetIamPolicyResourcePolicyRequest request =
    *       GetIamPolicyResourcePolicyRequest.newBuilder()
@@ -789,7 +844,13 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ResourcePoliciesSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -799,7 +860,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   GetIamPolicyResourcePolicyRequest request =
    *       GetIamPolicyResourcePolicyRequest.newBuilder()
@@ -822,6 +883,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
   /**
    * Creates a new resource policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -829,7 +900,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -842,7 +913,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param resourcePolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, ResourcePolicy resourcePolicyResource) {
@@ -859,6 +929,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
   /**
    * Creates a new resource policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -866,7 +946,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   InsertResourcePolicyRequest request =
    *       InsertResourcePolicyRequest.newBuilder()
@@ -880,7 +960,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertResourcePolicyRequest request) {
@@ -889,7 +968,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ResourcePoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new resource policy.
    *
    * <p>Sample code:
    *
@@ -898,7 +986,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   InsertResourcePolicyRequest request =
    *       InsertResourcePolicyRequest.newBuilder()
@@ -921,7 +1009,15 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ResourcePoliciesSettings}.
+   *
+   * <p>Creates a new resource policy.
    *
    * <p>Sample code:
    *
@@ -930,7 +1026,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   InsertResourcePolicyRequest request =
    *       InsertResourcePolicyRequest.newBuilder()
@@ -961,7 +1057,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -993,7 +1089,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   ListResourcePoliciesRequest request =
    *       ListResourcePoliciesRequest.newBuilder()
@@ -1003,7 +1099,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (ResourcePolicy element : resourcePoliciesClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1030,7 +1125,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   ListResourcePoliciesRequest request =
    *       ListResourcePoliciesRequest.newBuilder()
@@ -1040,7 +1135,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<ResourcePolicy> future =
    *       resourcePoliciesClient.listPagedCallable().futureCall(request);
@@ -1057,7 +1151,14 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * A list all the resource policies that have been configured for the specified project in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ResourcePoliciesSettings}.
+   *
+   * <p>A list all the resource policies that have been configured for the specified project in
    * specified region.
    *
    * <p>Sample code:
@@ -1067,7 +1168,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   ListResourcePoliciesRequest request =
    *       ListResourcePoliciesRequest.newBuilder()
@@ -1077,7 +1178,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     ResourcePolicyList response = resourcePoliciesClient.listCallable().call(request);
@@ -1102,6 +1202,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
   /**
    * Modify the specified resource policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1109,7 +1219,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1126,7 +1236,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * @param region Name of the region for this request.
    * @param resourcePolicy Id of the resource policy to patch.
    * @param resourcePolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project, String region, String resourcePolicy, ResourcePolicy resourcePolicyResource) {
@@ -1144,6 +1253,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
   /**
    * Modify the specified resource policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1151,7 +1270,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   PatchResourcePolicyRequest request =
    *       PatchResourcePolicyRequest.newBuilder()
@@ -1167,7 +1286,6 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchResourcePolicyRequest request) {
@@ -1176,7 +1294,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modify the specified resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ResourcePoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modify the specified resource policy.
    *
    * <p>Sample code:
    *
@@ -1185,7 +1312,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   PatchResourcePolicyRequest request =
    *       PatchResourcePolicyRequest.newBuilder()
@@ -1210,7 +1337,15 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modify the specified resource policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ResourcePoliciesSettings}.
+   *
+   * <p>Modify the specified resource policy.
    *
    * <p>Sample code:
    *
@@ -1219,7 +1354,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   PatchResourcePolicyRequest request =
    *       PatchResourcePolicyRequest.newBuilder()
@@ -1251,7 +1386,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1296,7 +1431,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   SetIamPolicyResourcePolicyRequest request =
    *       SetIamPolicyResourcePolicyRequest.newBuilder()
@@ -1318,7 +1453,13 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ResourcePoliciesSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1327,7 +1468,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   SetIamPolicyResourcePolicyRequest request =
    *       SetIamPolicyResourcePolicyRequest.newBuilder()
@@ -1357,7 +1498,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1402,7 +1543,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   TestIamPermissionsResourcePolicyRequest request =
    *       TestIamPermissionsResourcePolicyRequest.newBuilder()
@@ -1425,7 +1566,14 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ResourcePoliciesSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1434,7 +1582,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ResourcePoliciesClient resourcePoliciesClient = ResourcePoliciesClient.create()) {
    *   TestIamPermissionsResourcePolicyRequest request =
    *       TestIamPermissionsResourcePolicyRequest.newBuilder()
@@ -1521,12 +1669,13 @@ public class ResourcePoliciesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListResourcePoliciesRequest,
                 ResourcePolicyAggregatedList,
                 Map.Entry<String, ResourcePoliciesScopedList>>
             context,
-        ResourcePolicyAggregatedList response) {
+        @Nullable ResourcePolicyAggregatedList response) {
       super(context, response);
     }
 
@@ -1536,18 +1685,20 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListResourcePoliciesRequest,
                 ResourcePolicyAggregatedList,
                 Map.Entry<String, ResourcePoliciesScopedList>>
             context,
-        ResourcePolicyAggregatedList response) {
+        @Nullable ResourcePolicyAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListResourcePoliciesRequest,
                 ResourcePolicyAggregatedList,
                 Map.Entry<String, ResourcePoliciesScopedList>>
@@ -1565,7 +1716,8 @@ public class ResourcePoliciesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1575,7 +1727,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1607,8 +1759,9 @@ public class ResourcePoliciesClient implements BackgroundResource {
           ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy, ListPage> {
 
     private ListPage(
-        PageContext<ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy> context,
-        ResourcePolicyList response) {
+        @Nullable PageContext<ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy>
+            context,
+        @Nullable ResourcePolicyList response) {
       super(context, response);
     }
 
@@ -1618,14 +1771,16 @@ public class ResourcePoliciesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy> context,
-        ResourcePolicyList response) {
+        @Nullable PageContext<ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy>
+            context,
+        @Nullable ResourcePolicyList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy> context,
+        @Nullable PageContext<ListResourcePoliciesRequest, ResourcePolicyList, ResourcePolicy>
+            context,
         ApiFuture<ResourcePolicyList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1639,7 +1794,7 @@ public class ResourcePoliciesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1648,7 +1803,8 @@ public class ResourcePoliciesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

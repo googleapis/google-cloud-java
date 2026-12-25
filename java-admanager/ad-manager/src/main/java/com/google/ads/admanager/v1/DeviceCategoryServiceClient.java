@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
  *     DeviceCategoryServiceClient.create()) {
  *   DeviceCategoryName name = DeviceCategoryName.of("[NETWORK_CODE]", "[DEVICE_CATEGORY]");
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetDeviceCategory</td>
- *      <td><p> API to retrieve a `DeviceCategory` object.</td>
+ *      <td><p> Retrieves a `DeviceCategory` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListDeviceCategories</td>
- *      <td><p> API to retrieve a list of `DeviceCategory` objects.</td>
+ *      <td><p> Lists `DeviceCategory` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -108,8 +109,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DeviceCategoryServiceSettings
  * to create(). For example:
@@ -121,13 +123,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeviceCategoryServiceSettings deviceCategoryServiceSettings =
  *     DeviceCategoryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeviceCategoryServiceClient deviceCategoryServiceClient =
  *     DeviceCategoryServiceClient.create(deviceCategoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceCategoryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +142,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeviceCategoryServiceSettings deviceCategoryServiceSettings =
  *     DeviceCategoryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeviceCategoryServiceClient deviceCategoryServiceClient =
  *     DeviceCategoryServiceClient.create(deviceCategoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceCategoryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -149,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DeviceCategoryServiceClient implements BackgroundResource {
-  private final DeviceCategoryServiceSettings settings;
+  private final @Nullable DeviceCategoryServiceSettings settings;
   private final DeviceCategoryServiceStub stub;
 
   /** Constructs an instance of DeviceCategoryServiceClient with default settings. */
@@ -189,7 +197,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DeviceCategoryServiceSettings getSettings() {
+  public final @Nullable DeviceCategoryServiceSettings getSettings() {
     return settings;
   }
 
@@ -199,7 +207,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceCategory` object.
+   * Retrieves a `DeviceCategory` object.
    *
    * <p>Sample code:
    *
@@ -208,7 +216,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   DeviceCategoryName name = DeviceCategoryName.of("[NETWORK_CODE]", "[DEVICE_CATEGORY]");
@@ -220,7 +228,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    *     `networks/{network_code}/deviceCategories/{device_category_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeviceCategory getDeviceCategory(DeviceCategoryName name) {
+  public final DeviceCategory getDeviceCategory(@Nullable DeviceCategoryName name) {
     GetDeviceCategoryRequest request =
         GetDeviceCategoryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -230,7 +238,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceCategory` object.
+   * Retrieves a `DeviceCategory` object.
    *
    * <p>Sample code:
    *
@@ -239,7 +247,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   String name = DeviceCategoryName.of("[NETWORK_CODE]", "[DEVICE_CATEGORY]").toString();
@@ -258,7 +266,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceCategory` object.
+   * Retrieves a `DeviceCategory` object.
    *
    * <p>Sample code:
    *
@@ -267,7 +275,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   GetDeviceCategoryRequest request =
@@ -287,7 +295,14 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceCategory` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeviceCategory(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceCategoryServiceSettings}.
+   *
+   * <p>Retrieves a `DeviceCategory` object.
    *
    * <p>Sample code:
    *
@@ -296,7 +311,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   GetDeviceCategoryRequest request =
@@ -316,7 +331,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceCategory` objects.
+   * Lists `DeviceCategory` objects.
    *
    * <p>Sample code:
    *
@@ -325,7 +340,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -340,7 +355,8 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeviceCategoriesPagedResponse listDeviceCategories(NetworkName parent) {
+  public final ListDeviceCategoriesPagedResponse listDeviceCategories(
+      @Nullable NetworkName parent) {
     ListDeviceCategoriesRequest request =
         ListDeviceCategoriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -350,7 +366,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceCategory` objects.
+   * Lists `DeviceCategory` objects.
    *
    * <p>Sample code:
    *
@@ -359,7 +375,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -382,7 +398,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceCategory` objects.
+   * Lists `DeviceCategory` objects.
    *
    * <p>Sample code:
    *
@@ -391,7 +407,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   ListDeviceCategoriesRequest request =
@@ -420,7 +436,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceCategory` objects.
+   * Lists `DeviceCategory` objects.
    *
    * <p>Sample code:
    *
@@ -429,7 +445,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   ListDeviceCategoriesRequest request =
@@ -457,7 +473,14 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceCategory` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeviceCategories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceCategoryServiceSettings}.
+   *
+   * <p>Lists `DeviceCategory` objects.
    *
    * <p>Sample code:
    *
@@ -466,7 +489,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
    *     DeviceCategoryServiceClient.create()) {
    *   ListDeviceCategoriesRequest request =
@@ -562,9 +585,10 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
           ListDeviceCategoriesPage> {
 
     private ListDeviceCategoriesPage(
-        PageContext<ListDeviceCategoriesRequest, ListDeviceCategoriesResponse, DeviceCategory>
+        @Nullable
+            PageContext<ListDeviceCategoriesRequest, ListDeviceCategoriesResponse, DeviceCategory>
             context,
-        ListDeviceCategoriesResponse response) {
+        @Nullable ListDeviceCategoriesResponse response) {
       super(context, response);
     }
 
@@ -574,15 +598,17 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeviceCategoriesPage createPage(
-        PageContext<ListDeviceCategoriesRequest, ListDeviceCategoriesResponse, DeviceCategory>
+        @Nullable
+            PageContext<ListDeviceCategoriesRequest, ListDeviceCategoriesResponse, DeviceCategory>
             context,
-        ListDeviceCategoriesResponse response) {
+        @Nullable ListDeviceCategoriesResponse response) {
       return new ListDeviceCategoriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeviceCategoriesPage> createPageAsync(
-        PageContext<ListDeviceCategoriesRequest, ListDeviceCategoriesResponse, DeviceCategory>
+        @Nullable
+            PageContext<ListDeviceCategoriesRequest, ListDeviceCategoriesResponse, DeviceCategory>
             context,
         ApiFuture<ListDeviceCategoriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -598,7 +624,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
           ListDeviceCategoriesFixedSizeCollection> {
 
     private ListDeviceCategoriesFixedSizeCollection(
-        List<ListDeviceCategoriesPage> pages, int collectionSize) {
+        @Nullable List<ListDeviceCategoriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -608,7 +634,7 @@ public class DeviceCategoryServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeviceCategoriesFixedSizeCollection createCollection(
-        List<ListDeviceCategoriesPage> pages, int collectionSize) {
+        @Nullable List<ListDeviceCategoriesPage> pages, int collectionSize) {
       return new ListDeviceCategoriesFixedSizeCollection(pages, collectionSize);
     }
   }

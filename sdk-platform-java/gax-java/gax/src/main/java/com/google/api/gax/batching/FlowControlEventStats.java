@@ -29,14 +29,13 @@
  */
 package com.google.api.gax.batching;
 
-import static com.google.api.gax.batching.FlowController.LimitExceededBehavior;
-
 import com.google.api.core.InternalApi;
 import com.google.api.gax.batching.FlowController.FlowControlException;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import java.util.concurrent.TimeUnit;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Record the statistics of flow control events.
@@ -59,6 +58,7 @@ import javax.annotation.Nullable;
  * }
  * }</pre>
  */
+@NullMarked
 @InternalApi("For google-cloud-java client use only")
 public class FlowControlEventStats {
 
@@ -77,9 +77,9 @@ public class FlowControlEventStats {
   }
 
   /**
-   * A flow control event. Record throttled time if {@link LimitExceededBehavior} is {@link
-   * LimitExceededBehavior#Block}, or the exception if the behavior is {@link
-   * LimitExceededBehavior#ThrowException}.
+   * A flow control event. Record throttled time if {@link FlowController.LimitExceededBehavior} is
+   * {@link FlowController.LimitExceededBehavior#Block}, or the exception if the behavior is {@link
+   * FlowController.LimitExceededBehavior#ThrowException}.
    */
   public static class FlowControlEvent implements Comparable<FlowControlEvent> {
     static FlowControlEvent createReserveDelayed(long throttledTimeInMs) {
@@ -124,13 +124,11 @@ public class FlowControlEventStats {
       return timestampMs;
     }
 
-    @Nullable
-    public FlowControlException getException() {
+    public @Nullable FlowControlException getException() {
       return exception;
     }
 
-    @Nullable
-    public Long getThrottledTime(TimeUnit timeUnit) {
+    public @Nullable Long getThrottledTime(TimeUnit timeUnit) {
       return throttledTimeMs == null
           ? null
           : timeUnit.convert(throttledTimeMs, TimeUnit.MILLISECONDS);

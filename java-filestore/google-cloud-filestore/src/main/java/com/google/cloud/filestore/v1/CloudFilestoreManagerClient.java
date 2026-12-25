@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -77,7 +78,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
  *     CloudFilestoreManagerClient.create()) {
  *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -143,7 +144,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInstanceAsync(CreateInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInstanceAsync(LocationName parent, Instance instance, String instanceId)
  *           <li><p> createInstanceAsync(String parent, Instance instance, String instanceId)
@@ -163,7 +164,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInstanceAsync(UpdateInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInstanceAsync(Instance instance, FieldMask updateMask)
  *      </ul>
@@ -213,7 +214,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInstanceAsync(DeleteInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInstanceAsync(InstanceName name)
  *           <li><p> deleteInstanceAsync(String name)
@@ -272,7 +273,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSnapshotAsync(CreateSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSnapshotAsync(InstanceName parent, Snapshot snapshot, String snapshotId)
  *           <li><p> createSnapshotAsync(String parent, Snapshot snapshot, String snapshotId)
@@ -292,7 +293,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSnapshotAsync(DeleteSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSnapshotAsync(SnapshotName name)
  *           <li><p> deleteSnapshotAsync(String name)
@@ -312,7 +313,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSnapshotAsync(UpdateSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSnapshotAsync(Snapshot snapshot, FieldMask updateMask)
  *      </ul>
@@ -370,7 +371,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupAsync(CreateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupAsync(LocationName parent, Backup backup, String backupId)
  *           <li><p> createBackupAsync(String parent, Backup backup, String backupId)
@@ -390,7 +391,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -410,7 +411,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupAsync(UpdateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupAsync(Backup backup, FieldMask updateMask)
  *      </ul>
@@ -441,8 +442,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudFilestoreManagerSettings
  * to create(). For example:
@@ -454,13 +456,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudFilestoreManagerSettings cloudFilestoreManagerSettings =
  *     CloudFilestoreManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudFilestoreManagerClient cloudFilestoreManagerClient =
  *     CloudFilestoreManagerClient.create(cloudFilestoreManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudFilestoreManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -470,11 +475,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudFilestoreManagerSettings cloudFilestoreManagerSettings =
  *     CloudFilestoreManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudFilestoreManagerClient cloudFilestoreManagerClient =
  *     CloudFilestoreManagerClient.create(cloudFilestoreManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudFilestoreManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -485,11 +493,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudFilestoreManagerSettings cloudFilestoreManagerSettings =
  *     CloudFilestoreManagerSettings.newHttpJsonBuilder().build();
  * CloudFilestoreManagerClient cloudFilestoreManagerClient =
  *     CloudFilestoreManagerClient.create(cloudFilestoreManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudFilestoreManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -497,7 +507,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CloudFilestoreManagerClient implements BackgroundResource {
-  private final CloudFilestoreManagerSettings settings;
+  private final @Nullable CloudFilestoreManagerSettings settings;
   private final CloudFilestoreManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -545,7 +555,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final CloudFilestoreManagerSettings getSettings() {
+  public final @Nullable CloudFilestoreManagerSettings getSettings() {
     return settings;
   }
 
@@ -581,7 +591,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -601,7 +611,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListInstancesPagedResponse listInstances(LocationName parent) {
+  public final ListInstancesPagedResponse listInstances(@Nullable LocationName parent) {
     ListInstancesRequest request =
         ListInstancesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -620,7 +630,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -656,7 +666,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListInstancesRequest request =
@@ -691,7 +701,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListInstancesRequest request =
@@ -718,7 +728,14 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all instances in a project for either a specified location or for all locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudFilestoreManagerSettings}.
+   *
+   * <p>Lists all instances in a project for either a specified location or for all locations.
    *
    * <p>Sample code:
    *
@@ -727,7 +744,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListInstancesRequest request =
@@ -769,7 +786,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -781,7 +798,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Instance getInstance(InstanceName name) {
+  public final Instance getInstance(@Nullable InstanceName name) {
     GetInstanceRequest request =
         GetInstanceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getInstance(request);
@@ -798,7 +815,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -826,7 +843,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   GetInstanceRequest request =
@@ -846,7 +863,13 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstance(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudFilestoreManagerSettings}.
+   *
+   * <p>Gets the details of a specific instance.
    *
    * <p>Sample code:
    *
@@ -855,7 +878,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   GetInstanceRequest request =
@@ -879,6 +902,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * equal to or larger than the capacity of the backup (and also equal to or larger than the
    * minimum capacity of the tier).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -886,7 +919,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -903,10 +936,9 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * @param instance Required. An [instance resource][google.cloud.filestore.v1.Instance]
    * @param instanceId Required. The name of the instance to create. The name must be unique for the
    *     specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> createInstanceAsync(
-      LocationName parent, Instance instance, String instanceId) {
+      @Nullable LocationName parent, Instance instance, String instanceId) {
     CreateInstanceRequest request =
         CreateInstanceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -922,6 +954,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * equal to or larger than the capacity of the backup (and also equal to or larger than the
    * minimum capacity of the tier).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -929,7 +971,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -946,7 +988,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * @param instance Required. An [instance resource][google.cloud.filestore.v1.Instance]
    * @param instanceId Required. The name of the instance to create. The name must be unique for the
    *     specified project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> createInstanceAsync(
       String parent, Instance instance, String instanceId) {
@@ -965,6 +1006,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * equal to or larger than the capacity of the backup (and also equal to or larger than the
    * minimum capacity of the tier).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -972,7 +1023,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateInstanceRequest request =
@@ -986,7 +1037,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> createInstanceAsync(
       CreateInstanceRequest request) {
@@ -995,8 +1045,17 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance. When creating from a backup, the capacity of the new instance needs to be
-   * equal to or larger than the capacity of the backup (and also equal to or larger than the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an instance. When creating from a backup, the capacity of the new instance needs to
+   * be equal to or larger than the capacity of the backup (and also equal to or larger than the
    * minimum capacity of the tier).
    *
    * <p>Sample code:
@@ -1006,7 +1065,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateInstanceRequest request =
@@ -1029,8 +1088,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance. When creating from a backup, the capacity of the new instance needs to be
-   * equal to or larger than the capacity of the backup (and also equal to or larger than the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Creates an instance. When creating from a backup, the capacity of the new instance needs to
+   * be equal to or larger than the capacity of the backup (and also equal to or larger than the
    * minimum capacity of the tier).
    *
    * <p>Sample code:
@@ -1040,7 +1107,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateInstanceRequest request =
@@ -1064,6 +1131,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Updates the settings of a specific instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1071,7 +1148,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   Instance instance = Instance.newBuilder().build();
@@ -1092,8 +1169,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *       <li>"deletion_protection_enabled"
    *       <li>"deletion_protection_reason"
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> updateInstanceAsync(
       Instance instance, FieldMask updateMask) {
@@ -1106,6 +1181,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Updates the settings of a specific instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1113,7 +1198,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateInstanceRequest request =
@@ -1126,7 +1211,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> updateInstanceAsync(
       UpdateInstanceRequest request) {
@@ -1135,7 +1219,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a specific instance.
    *
    * <p>Sample code:
    *
@@ -1144,7 +1237,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateInstanceRequest request =
@@ -1166,7 +1259,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Updates the settings of a specific instance.
    *
    * <p>Sample code:
    *
@@ -1175,7 +1276,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateInstanceRequest request =
@@ -1201,6 +1302,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * <p>The capacity of the instance needs to be equal to or larger than the capacity of the backup
    * (and also equal to or larger than the minimum capacity of the tier).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1208,7 +1319,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   RestoreInstanceRequest request =
@@ -1221,7 +1332,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> restoreInstanceAsync(
       RestoreInstanceRequest request) {
@@ -1230,7 +1340,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores an existing instance's file share from a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restores an existing instance's file share from a backup.
    *
    * <p>The capacity of the instance needs to be equal to or larger than the capacity of the backup
    * (and also equal to or larger than the minimum capacity of the tier).
@@ -1242,7 +1361,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   RestoreInstanceRequest request =
@@ -1264,7 +1383,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores an existing instance's file share from a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Restores an existing instance's file share from a backup.
    *
    * <p>The capacity of the instance needs to be equal to or larger than the capacity of the backup
    * (and also equal to or larger than the minimum capacity of the tier).
@@ -1276,7 +1403,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   RestoreInstanceRequest request =
@@ -1299,6 +1426,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Revert an existing instance's file system to a specified snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1306,7 +1443,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   RevertInstanceRequest request =
@@ -1319,7 +1456,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> revertInstanceAsync(
       RevertInstanceRequest request) {
@@ -1328,7 +1464,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revert an existing instance's file system to a specified snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code revertInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Revert an existing instance's file system to a specified snapshot.
    *
    * <p>Sample code:
    *
@@ -1337,7 +1482,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   RevertInstanceRequest request =
@@ -1359,7 +1504,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revert an existing instance's file system to a specified snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code revertInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Revert an existing instance's file system to a specified snapshot.
    *
    * <p>Sample code:
    *
@@ -1368,7 +1521,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   RevertInstanceRequest request =
@@ -1391,6 +1544,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes an instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1398,7 +1561,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1408,9 +1571,9 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @param name Required. The instance resource name, in the format
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(InstanceName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(
+      @Nullable InstanceName name) {
     DeleteInstanceRequest request =
         DeleteInstanceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteInstanceAsync(request);
@@ -1420,6 +1583,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes an instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1427,7 +1600,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1437,7 +1610,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @param name Required. The instance resource name, in the format
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(String name) {
     DeleteInstanceRequest request = DeleteInstanceRequest.newBuilder().setName(name).build();
@@ -1448,6 +1620,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes an instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1455,7 +1637,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteInstanceRequest request =
@@ -1468,7 +1650,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(
       DeleteInstanceRequest request) {
@@ -1477,7 +1658,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an instance.
    *
    * <p>Sample code:
    *
@@ -1486,7 +1676,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteInstanceRequest request =
@@ -1508,7 +1698,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Deletes an instance.
    *
    * <p>Sample code:
    *
@@ -1517,7 +1715,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteInstanceRequest request =
@@ -1547,7 +1745,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1561,7 +1759,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSnapshotsPagedResponse listSnapshots(InstanceName parent) {
+  public final ListSnapshotsPagedResponse listSnapshots(@Nullable InstanceName parent) {
     ListSnapshotsRequest request =
         ListSnapshotsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1580,7 +1778,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1610,7 +1808,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListSnapshotsRequest request =
@@ -1646,7 +1844,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListSnapshotsRequest request =
@@ -1674,7 +1872,14 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all snapshots in a project for either a specified location or for all locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSnapshots(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudFilestoreManagerSettings}.
+   *
+   * <p>Lists all snapshots in a project for either a specified location or for all locations.
    *
    * <p>Sample code:
    *
@@ -1683,7 +1888,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListSnapshotsRequest request =
@@ -1726,7 +1931,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   SnapshotName name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[SNAPSHOT]");
@@ -1738,7 +1943,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}/snapshots/{snapshot_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Snapshot getSnapshot(SnapshotName name) {
+  public final Snapshot getSnapshot(@Nullable SnapshotName name) {
     GetSnapshotRequest request =
         GetSnapshotRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSnapshot(request);
@@ -1755,7 +1960,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String name =
@@ -1784,7 +1989,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   GetSnapshotRequest request =
@@ -1805,7 +2010,13 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSnapshot(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudFilestoreManagerSettings}.
+   *
+   * <p>Gets the details of a specific snapshot.
    *
    * <p>Sample code:
    *
@@ -1814,7 +2025,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   GetSnapshotRequest request =
@@ -1837,6 +2048,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Creates a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1844,7 +2065,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1862,10 +2083,9 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     specified instance.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> createSnapshotAsync(
-      InstanceName parent, Snapshot snapshot, String snapshotId) {
+      @Nullable InstanceName parent, Snapshot snapshot, String snapshotId) {
     CreateSnapshotRequest request =
         CreateSnapshotRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1879,6 +2099,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Creates a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1886,7 +2116,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1904,7 +2134,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     specified instance.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> createSnapshotAsync(
       String parent, Snapshot snapshot, String snapshotId) {
@@ -1921,6 +2150,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Creates a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1928,7 +2167,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateSnapshotRequest request =
@@ -1942,7 +2181,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> createSnapshotAsync(
       CreateSnapshotRequest request) {
@@ -1951,7 +2189,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSnapshotAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a snapshot.
    *
    * <p>Sample code:
    *
@@ -1960,7 +2207,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateSnapshotRequest request =
@@ -1983,7 +2230,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSnapshotAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Creates a snapshot.
    *
    * <p>Sample code:
    *
@@ -1992,7 +2247,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateSnapshotRequest request =
@@ -2016,6 +2271,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2023,7 +2288,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   SnapshotName name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[SNAPSHOT]");
@@ -2033,9 +2298,9 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @param name Required. The snapshot resource name, in the format
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}/snapshots/{snapshot_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(SnapshotName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(
+      @Nullable SnapshotName name) {
     DeleteSnapshotRequest request =
         DeleteSnapshotRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSnapshotAsync(request);
@@ -2045,6 +2310,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2052,7 +2327,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String name =
@@ -2063,7 +2338,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @param name Required. The snapshot resource name, in the format
    *     `projects/{project_id}/locations/{location}/instances/{instance_id}/snapshots/{snapshot_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(String name) {
     DeleteSnapshotRequest request = DeleteSnapshotRequest.newBuilder().setName(name).build();
@@ -2074,6 +2348,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2081,7 +2365,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteSnapshotRequest request =
@@ -2094,7 +2378,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(
       DeleteSnapshotRequest request) {
@@ -2103,7 +2386,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSnapshotAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a snapshot.
    *
    * <p>Sample code:
    *
@@ -2112,7 +2404,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteSnapshotRequest request =
@@ -2134,7 +2426,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSnapshotAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Deletes a snapshot.
    *
    * <p>Sample code:
    *
@@ -2143,7 +2443,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteSnapshotRequest request =
@@ -2166,6 +2466,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Updates the settings of a specific snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2173,7 +2483,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   Snapshot snapshot = Snapshot.newBuilder().build();
@@ -2186,7 +2496,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * @param snapshot Required. A snapshot resource.
    * @param updateMask Required. Mask of fields to update. At least one path must be supplied in
    *     this field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> updateSnapshotAsync(
       Snapshot snapshot, FieldMask updateMask) {
@@ -2199,6 +2508,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Updates the settings of a specific snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2206,7 +2525,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateSnapshotRequest request =
@@ -2219,7 +2538,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> updateSnapshotAsync(
       UpdateSnapshotRequest request) {
@@ -2228,7 +2546,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSnapshotAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a specific snapshot.
    *
    * <p>Sample code:
    *
@@ -2237,7 +2564,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateSnapshotRequest request =
@@ -2259,7 +2586,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSnapshotAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Updates the settings of a specific snapshot.
    *
    * <p>Sample code:
    *
@@ -2268,7 +2603,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateSnapshotRequest request =
@@ -2298,7 +2633,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2314,7 +2649,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     information for all locations, use "-" for the `{location}` value.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupsPagedResponse listBackups(LocationName parent) {
+  public final ListBackupsPagedResponse listBackups(@Nullable LocationName parent) {
     ListBackupsRequest request =
         ListBackupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2333,7 +2668,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2365,7 +2700,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListBackupsRequest request =
@@ -2400,7 +2735,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListBackupsRequest request =
@@ -2427,7 +2762,14 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all backups in a project for either a specified location or for all locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudFilestoreManagerSettings}.
+   *
+   * <p>Lists all backups in a project for either a specified location or for all locations.
    *
    * <p>Sample code:
    *
@@ -2436,7 +2778,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   ListBackupsRequest request =
@@ -2478,7 +2820,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]");
@@ -2490,7 +2832,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/backups/{backup_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Backup getBackup(BackupName name) {
+  public final Backup getBackup(@Nullable BackupName name) {
     GetBackupRequest request =
         GetBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackup(request);
@@ -2507,7 +2849,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]").toString();
@@ -2535,7 +2877,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   GetBackupRequest request =
@@ -2555,7 +2897,13 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudFilestoreManagerSettings}.
+   *
+   * <p>Gets the details of a specific backup.
    *
    * <p>Sample code:
    *
@@ -2564,7 +2912,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   GetBackupRequest request =
@@ -2586,6 +2934,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Creates a backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2593,7 +2951,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2613,10 +2971,9 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen. Values that do not match this pattern
    *     will trigger an INVALID_ARGUMENT error.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
-      LocationName parent, Backup backup, String backupId) {
+      @Nullable LocationName parent, Backup backup, String backupId) {
     CreateBackupRequest request =
         CreateBackupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2630,6 +2987,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Creates a backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2637,7 +3004,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2657,7 +3024,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, or hyphens, and cannot end with a hyphen. Values that do not match this pattern
    *     will trigger an INVALID_ARGUMENT error.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
       String parent, Backup backup, String backupId) {
@@ -2674,6 +3040,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Creates a backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2681,7 +3057,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateBackupRequest request =
@@ -2695,7 +3071,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
       CreateBackupRequest request) {
@@ -2704,7 +3079,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a backup.
    *
    * <p>Sample code:
    *
@@ -2713,7 +3097,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateBackupRequest request =
@@ -2736,7 +3120,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Creates a backup.
    *
    * <p>Sample code:
    *
@@ -2745,7 +3137,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   CreateBackupRequest request =
@@ -2769,6 +3161,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes a backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2776,7 +3178,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]");
@@ -2786,9 +3188,9 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @param name Required. The backup resource name, in the format
    *     `projects/{project_number}/locations/{location}/backups/{backup_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(BackupName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(
+      @Nullable BackupName name) {
     DeleteBackupRequest request =
         DeleteBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteBackupAsync(request);
@@ -2798,6 +3200,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes a backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2805,7 +3217,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   String name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]").toString();
@@ -2815,7 +3227,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    *
    * @param name Required. The backup resource name, in the format
    *     `projects/{project_number}/locations/{location}/backups/{backup_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(String name) {
     DeleteBackupRequest request = DeleteBackupRequest.newBuilder().setName(name).build();
@@ -2826,6 +3237,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Deletes a backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2833,7 +3254,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteBackupRequest request =
@@ -2845,7 +3266,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(
       DeleteBackupRequest request) {
@@ -2854,7 +3274,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a backup.
    *
    * <p>Sample code:
    *
@@ -2863,7 +3292,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteBackupRequest request =
@@ -2884,7 +3313,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Deletes a backup.
    *
    * <p>Sample code:
    *
@@ -2893,7 +3330,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   DeleteBackupRequest request =
@@ -2915,6 +3352,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Updates the settings of a specific backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2922,7 +3369,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   Backup backup = Backup.newBuilder().build();
@@ -2934,7 +3381,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * @param backup Required. A [backup resource][google.cloud.filestore.v1.Backup]
    * @param updateMask Required. Mask of fields to update. At least one path must be supplied in
    *     this field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       Backup backup, FieldMask updateMask) {
@@ -2947,6 +3393,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Updates the settings of a specific backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2954,7 +3410,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateBackupRequest request =
@@ -2967,7 +3423,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       UpdateBackupRequest request) {
@@ -2976,7 +3431,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a specific backup.
    *
    * <p>Sample code:
    *
@@ -2985,7 +3449,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateBackupRequest request =
@@ -3007,7 +3471,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Updates the settings of a specific backup.
    *
    * <p>Sample code:
    *
@@ -3016,7 +3488,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   UpdateBackupRequest request =
@@ -3039,6 +3511,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
   /**
    * Promote the standby instance (replica).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3046,7 +3528,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   PromoteReplicaRequest request =
@@ -3059,7 +3541,6 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> promoteReplicaAsync(
       PromoteReplicaRequest request) {
@@ -3068,7 +3549,16 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Promote the standby instance (replica).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code promoteReplicaAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Promote the standby instance (replica).
    *
    * <p>Sample code:
    *
@@ -3077,7 +3567,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   PromoteReplicaRequest request =
@@ -3099,7 +3589,15 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Promote the standby instance (replica).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code promoteReplicaAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudFilestoreManagerSettings}.
+   *
+   * <p>Promote the standby instance (replica).
    *
    * <p>Sample code:
    *
@@ -3108,7 +3606,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudFilestoreManagerClient cloudFilestoreManagerClient =
    *     CloudFilestoreManagerClient.create()) {
    *   PromoteReplicaRequest request =
@@ -3186,8 +3684,8 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
           ListInstancesRequest, ListInstancesResponse, Instance, ListInstancesPage> {
 
     private ListInstancesPage(
-        PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
-        ListInstancesResponse response) {
+        @Nullable PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
+        @Nullable ListInstancesResponse response) {
       super(context, response);
     }
 
@@ -3197,14 +3695,14 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
     @Override
     protected ListInstancesPage createPage(
-        PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
-        ListInstancesResponse response) {
+        @Nullable PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
+        @Nullable ListInstancesResponse response) {
       return new ListInstancesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInstancesPage> createPageAsync(
-        PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
+        @Nullable PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
         ApiFuture<ListInstancesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3218,7 +3716,8 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
           ListInstancesPage,
           ListInstancesFixedSizeCollection> {
 
-    private ListInstancesFixedSizeCollection(List<ListInstancesPage> pages, int collectionSize) {
+    private ListInstancesFixedSizeCollection(
+        @Nullable List<ListInstancesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3228,7 +3727,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
     @Override
     protected ListInstancesFixedSizeCollection createCollection(
-        List<ListInstancesPage> pages, int collectionSize) {
+        @Nullable List<ListInstancesPage> pages, int collectionSize) {
       return new ListInstancesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3262,8 +3761,8 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
           ListSnapshotsRequest, ListSnapshotsResponse, Snapshot, ListSnapshotsPage> {
 
     private ListSnapshotsPage(
-        PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
-        ListSnapshotsResponse response) {
+        @Nullable PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
+        @Nullable ListSnapshotsResponse response) {
       super(context, response);
     }
 
@@ -3273,14 +3772,14 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
     @Override
     protected ListSnapshotsPage createPage(
-        PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
-        ListSnapshotsResponse response) {
+        @Nullable PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
+        @Nullable ListSnapshotsResponse response) {
       return new ListSnapshotsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSnapshotsPage> createPageAsync(
-        PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
+        @Nullable PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
         ApiFuture<ListSnapshotsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3294,7 +3793,8 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
           ListSnapshotsPage,
           ListSnapshotsFixedSizeCollection> {
 
-    private ListSnapshotsFixedSizeCollection(List<ListSnapshotsPage> pages, int collectionSize) {
+    private ListSnapshotsFixedSizeCollection(
+        @Nullable List<ListSnapshotsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3304,7 +3804,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
     @Override
     protected ListSnapshotsFixedSizeCollection createCollection(
-        List<ListSnapshotsPage> pages, int collectionSize) {
+        @Nullable List<ListSnapshotsPage> pages, int collectionSize) {
       return new ListSnapshotsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3335,8 +3835,8 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
       extends AbstractPage<ListBackupsRequest, ListBackupsResponse, Backup, ListBackupsPage> {
 
     private ListBackupsPage(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
-        ListBackupsResponse response) {
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable ListBackupsResponse response) {
       super(context, response);
     }
 
@@ -3346,14 +3846,14 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
     @Override
     protected ListBackupsPage createPage(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
-        ListBackupsResponse response) {
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable ListBackupsResponse response) {
       return new ListBackupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupsPage> createPageAsync(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
         ApiFuture<ListBackupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3367,7 +3867,8 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
           ListBackupsPage,
           ListBackupsFixedSizeCollection> {
 
-    private ListBackupsFixedSizeCollection(List<ListBackupsPage> pages, int collectionSize) {
+    private ListBackupsFixedSizeCollection(
+        @Nullable List<ListBackupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3377,7 +3878,7 @@ public class CloudFilestoreManagerClient implements BackgroundResource {
 
     @Override
     protected ListBackupsFixedSizeCollection createCollection(
-        List<ListBackupsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupsPage> pages, int collectionSize) {
       return new ListBackupsFixedSizeCollection(pages, collectionSize);
     }
   }

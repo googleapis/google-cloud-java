@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
  *   for (Service element : cloudCatalogClient.listServices().iterateAll()) {
  *     // doThingsWith(element);
@@ -108,8 +109,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudCatalogSettings to
  * create(). For example:
@@ -121,12 +123,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudCatalogSettings cloudCatalogSettings =
  *     CloudCatalogSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create(cloudCatalogSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudCatalogClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -136,10 +141,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudCatalogSettings cloudCatalogSettings =
  *     CloudCatalogSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create(cloudCatalogSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudCatalogClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -150,9 +158,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudCatalogSettings cloudCatalogSettings = CloudCatalogSettings.newHttpJsonBuilder().build();
  * CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create(cloudCatalogSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudCatalogClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -160,7 +170,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CloudCatalogClient implements BackgroundResource {
-  private final CloudCatalogSettings settings;
+  private final @Nullable CloudCatalogSettings settings;
   private final CloudCatalogStub stub;
 
   /** Constructs an instance of CloudCatalogClient with default settings. */
@@ -199,7 +209,7 @@ public class CloudCatalogClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CloudCatalogSettings getSettings() {
+  public final @Nullable CloudCatalogSettings getSettings() {
     return settings;
   }
 
@@ -218,7 +228,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   for (Service element : cloudCatalogClient.listServices().iterateAll()) {
    *     // doThingsWith(element);
@@ -245,7 +255,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -276,7 +286,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -299,7 +309,14 @@ public class CloudCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all public cloud services.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudCatalogSettings}.
+   *
+   * <p>Lists all public cloud services.
    *
    * <p>Sample code:
    *
@@ -308,7 +325,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -345,7 +362,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ServiceName parent = ServiceName.of("[SERVICE]");
    *   for (Sku element : cloudCatalogClient.listSkus(parent).iterateAll()) {
@@ -357,7 +374,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * @param parent Required. The name of the service. Example: "services/6F81-5844-456A"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSkusPagedResponse listSkus(ServiceName parent) {
+  public final ListSkusPagedResponse listSkus(@Nullable ServiceName parent) {
     ListSkusRequest request =
         ListSkusRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSkus(request);
@@ -374,7 +391,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   String parent = ServiceName.of("[SERVICE]").toString();
    *   for (Sku element : cloudCatalogClient.listSkus(parent).iterateAll()) {
@@ -402,7 +419,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -437,7 +454,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -462,7 +479,14 @@ public class CloudCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all publicly available SKUs for a given cloud service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudCatalogSettings}.
+   *
+   * <p>Lists all publicly available SKUs for a given cloud service.
    *
    * <p>Sample code:
    *
@@ -471,7 +495,7 @@ public class CloudCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudCatalogClient cloudCatalogClient = CloudCatalogClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -559,8 +583,8 @@ public class CloudCatalogClient implements BackgroundResource {
       extends AbstractPage<ListServicesRequest, ListServicesResponse, Service, ListServicesPage> {
 
     private ListServicesPage(
-        PageContext<ListServicesRequest, ListServicesResponse, Service> context,
-        ListServicesResponse response) {
+        @Nullable PageContext<ListServicesRequest, ListServicesResponse, Service> context,
+        @Nullable ListServicesResponse response) {
       super(context, response);
     }
 
@@ -570,14 +594,14 @@ public class CloudCatalogClient implements BackgroundResource {
 
     @Override
     protected ListServicesPage createPage(
-        PageContext<ListServicesRequest, ListServicesResponse, Service> context,
-        ListServicesResponse response) {
+        @Nullable PageContext<ListServicesRequest, ListServicesResponse, Service> context,
+        @Nullable ListServicesResponse response) {
       return new ListServicesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServicesPage> createPageAsync(
-        PageContext<ListServicesRequest, ListServicesResponse, Service> context,
+        @Nullable PageContext<ListServicesRequest, ListServicesResponse, Service> context,
         ApiFuture<ListServicesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -591,7 +615,8 @@ public class CloudCatalogClient implements BackgroundResource {
           ListServicesPage,
           ListServicesFixedSizeCollection> {
 
-    private ListServicesFixedSizeCollection(List<ListServicesPage> pages, int collectionSize) {
+    private ListServicesFixedSizeCollection(
+        @Nullable List<ListServicesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -601,7 +626,7 @@ public class CloudCatalogClient implements BackgroundResource {
 
     @Override
     protected ListServicesFixedSizeCollection createCollection(
-        List<ListServicesPage> pages, int collectionSize) {
+        @Nullable List<ListServicesPage> pages, int collectionSize) {
       return new ListServicesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -628,7 +653,8 @@ public class CloudCatalogClient implements BackgroundResource {
       extends AbstractPage<ListSkusRequest, ListSkusResponse, Sku, ListSkusPage> {
 
     private ListSkusPage(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context, ListSkusResponse response) {
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable ListSkusResponse response) {
       super(context, response);
     }
 
@@ -638,13 +664,14 @@ public class CloudCatalogClient implements BackgroundResource {
 
     @Override
     protected ListSkusPage createPage(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context, ListSkusResponse response) {
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable ListSkusResponse response) {
       return new ListSkusPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSkusPage> createPageAsync(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
         ApiFuture<ListSkusResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -654,7 +681,7 @@ public class CloudCatalogClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSkusRequest, ListSkusResponse, Sku, ListSkusPage, ListSkusFixedSizeCollection> {
 
-    private ListSkusFixedSizeCollection(List<ListSkusPage> pages, int collectionSize) {
+    private ListSkusFixedSizeCollection(@Nullable List<ListSkusPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -664,7 +691,7 @@ public class CloudCatalogClient implements BackgroundResource {
 
     @Override
     protected ListSkusFixedSizeCollection createCollection(
-        List<ListSkusPage> pages, int collectionSize) {
+        @Nullable List<ListSkusPage> pages, int collectionSize) {
       return new ListSkusFixedSizeCollection(pages, collectionSize);
     }
   }

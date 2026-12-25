@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
  *     OnlineEvaluatorServiceClient.create()) {
  *   OnlineEvaluatorName name =
@@ -89,7 +90,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createOnlineEvaluatorAsync(CreateOnlineEvaluatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOnlineEvaluatorAsync(LocationName parent, OnlineEvaluator onlineEvaluator)
  *           <li><p> createOnlineEvaluatorAsync(String parent, OnlineEvaluator onlineEvaluator)
@@ -128,7 +129,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateOnlineEvaluatorAsync(UpdateOnlineEvaluatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOnlineEvaluatorAsync(OnlineEvaluator onlineEvaluator, FieldMask updateMask)
  *      </ul>
@@ -147,7 +148,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteOnlineEvaluatorAsync(DeleteOnlineEvaluatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOnlineEvaluatorAsync(OnlineEvaluatorName name)
  *           <li><p> deleteOnlineEvaluatorAsync(String name)
@@ -187,7 +188,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> activateOnlineEvaluatorAsync(ActivateOnlineEvaluatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> activateOnlineEvaluatorAsync(OnlineEvaluatorName name)
  *           <li><p> activateOnlineEvaluatorAsync(String name)
@@ -207,7 +208,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> suspendOnlineEvaluatorAsync(SuspendOnlineEvaluatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> suspendOnlineEvaluatorAsync(OnlineEvaluatorName name)
  *           <li><p> suspendOnlineEvaluatorAsync(String name)
@@ -297,8 +298,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OnlineEvaluatorServiceSettings
  * to create(). For example:
@@ -310,13 +312,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OnlineEvaluatorServiceSettings onlineEvaluatorServiceSettings =
  *     OnlineEvaluatorServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
  *     OnlineEvaluatorServiceClient.create(onlineEvaluatorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * onlineEvaluatorServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -326,11 +331,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OnlineEvaluatorServiceSettings onlineEvaluatorServiceSettings =
  *     OnlineEvaluatorServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
  *     OnlineEvaluatorServiceClient.create(onlineEvaluatorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * onlineEvaluatorServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -339,7 +347,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class OnlineEvaluatorServiceClient implements BackgroundResource {
-  private final OnlineEvaluatorServiceSettings settings;
+  private final @Nullable OnlineEvaluatorServiceSettings settings;
   private final OnlineEvaluatorServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -383,7 +391,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final OnlineEvaluatorServiceSettings getSettings() {
+  public final @Nullable OnlineEvaluatorServiceSettings getSettings() {
     return settings;
   }
 
@@ -403,6 +411,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Creates an OnlineEvaluator in the given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -410,7 +428,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -423,10 +441,9 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource where the OnlineEvaluator will be created. Format:
    *     projects/{project}/locations/{location}.
    * @param onlineEvaluator Required. The OnlineEvaluator to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, CreateOnlineEvaluatorOperationMetadata>
-      createOnlineEvaluatorAsync(LocationName parent, OnlineEvaluator onlineEvaluator) {
+      createOnlineEvaluatorAsync(@Nullable LocationName parent, OnlineEvaluator onlineEvaluator) {
     CreateOnlineEvaluatorRequest request =
         CreateOnlineEvaluatorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -439,6 +456,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Creates an OnlineEvaluator in the given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -446,7 +473,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -459,7 +486,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource where the OnlineEvaluator will be created. Format:
    *     projects/{project}/locations/{location}.
    * @param onlineEvaluator Required. The OnlineEvaluator to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, CreateOnlineEvaluatorOperationMetadata>
       createOnlineEvaluatorAsync(String parent, OnlineEvaluator onlineEvaluator) {
@@ -475,6 +501,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Creates an OnlineEvaluator in the given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -482,7 +518,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   CreateOnlineEvaluatorRequest request =
@@ -496,7 +532,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, CreateOnlineEvaluatorOperationMetadata>
       createOnlineEvaluatorAsync(CreateOnlineEvaluatorRequest request) {
@@ -505,7 +540,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an OnlineEvaluator in the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOnlineEvaluatorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an OnlineEvaluator in the given project and location.
    *
    * <p>Sample code:
    *
@@ -514,7 +558,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   CreateOnlineEvaluatorRequest request =
@@ -537,7 +581,15 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an OnlineEvaluator in the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOnlineEvaluatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Creates an OnlineEvaluator in the given project and location.
    *
    * <p>Sample code:
    *
@@ -546,7 +598,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   CreateOnlineEvaluatorRequest request =
@@ -577,7 +629,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   OnlineEvaluatorName name =
@@ -590,7 +642,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OnlineEvaluator getOnlineEvaluator(OnlineEvaluatorName name) {
+  public final OnlineEvaluator getOnlineEvaluator(@Nullable OnlineEvaluatorName name) {
     GetOnlineEvaluatorRequest request =
         GetOnlineEvaluatorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -609,7 +661,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   String name =
@@ -639,7 +691,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   GetOnlineEvaluatorRequest request =
@@ -661,7 +713,14 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOnlineEvaluator(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Gets details of an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -670,7 +729,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   GetOnlineEvaluatorRequest request =
@@ -695,6 +754,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Updates the fields of an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -702,7 +771,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   OnlineEvaluator onlineEvaluator = OnlineEvaluator.newBuilder().build();
@@ -718,7 +787,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
    * @param updateMask Optional. Field mask is used to control which fields get updated. If the mask
    *     is not present, all fields will be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, UpdateOnlineEvaluatorOperationMetadata>
       updateOnlineEvaluatorAsync(OnlineEvaluator onlineEvaluator, FieldMask updateMask) {
@@ -734,6 +802,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Updates the fields of an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -741,7 +819,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   UpdateOnlineEvaluatorRequest request =
@@ -755,7 +833,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, UpdateOnlineEvaluatorOperationMetadata>
       updateOnlineEvaluatorAsync(UpdateOnlineEvaluatorRequest request) {
@@ -764,7 +841,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the fields of an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateOnlineEvaluatorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the fields of an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -773,7 +859,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   UpdateOnlineEvaluatorRequest request =
@@ -796,7 +882,15 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the fields of an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateOnlineEvaluatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Updates the fields of an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -805,7 +899,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   UpdateOnlineEvaluatorRequest request =
@@ -829,6 +923,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Deletes an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -836,7 +940,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   OnlineEvaluatorName name =
@@ -847,10 +951,9 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the OnlineEvaluator to delete. Format:
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOnlineEvaluatorOperationMetadata>
-      deleteOnlineEvaluatorAsync(OnlineEvaluatorName name) {
+      deleteOnlineEvaluatorAsync(@Nullable OnlineEvaluatorName name) {
     DeleteOnlineEvaluatorRequest request =
         DeleteOnlineEvaluatorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -862,6 +965,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Deletes an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -869,7 +982,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   String name =
@@ -880,7 +993,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the OnlineEvaluator to delete. Format:
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOnlineEvaluatorOperationMetadata>
       deleteOnlineEvaluatorAsync(String name) {
@@ -893,6 +1005,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Deletes an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -900,7 +1022,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   DeleteOnlineEvaluatorRequest request =
@@ -914,7 +1036,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOnlineEvaluatorOperationMetadata>
       deleteOnlineEvaluatorAsync(DeleteOnlineEvaluatorRequest request) {
@@ -923,7 +1044,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOnlineEvaluatorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -932,7 +1062,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   DeleteOnlineEvaluatorRequest request =
@@ -956,7 +1086,15 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOnlineEvaluatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Deletes an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -965,7 +1103,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   DeleteOnlineEvaluatorRequest request =
@@ -997,7 +1135,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1012,7 +1150,8 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOnlineEvaluatorsPagedResponse listOnlineEvaluators(LocationName parent) {
+  public final ListOnlineEvaluatorsPagedResponse listOnlineEvaluators(
+      @Nullable LocationName parent) {
     ListOnlineEvaluatorsRequest request =
         ListOnlineEvaluatorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1031,7 +1170,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1063,7 +1202,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ListOnlineEvaluatorsRequest request =
@@ -1100,7 +1239,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ListOnlineEvaluatorsRequest request =
@@ -1127,7 +1266,14 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the OnlineEvaluators for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOnlineEvaluators(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Lists the OnlineEvaluators for the given project and location.
    *
    * <p>Sample code:
    *
@@ -1136,7 +1282,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ListOnlineEvaluatorsRequest request =
@@ -1172,6 +1318,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Activates an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1179,7 +1335,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   OnlineEvaluatorName name =
@@ -1191,10 +1347,9 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the OnlineEvaluator to activate. Format:
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, ActivateOnlineEvaluatorOperationMetadata>
-      activateOnlineEvaluatorAsync(OnlineEvaluatorName name) {
+      activateOnlineEvaluatorAsync(@Nullable OnlineEvaluatorName name) {
     ActivateOnlineEvaluatorRequest request =
         ActivateOnlineEvaluatorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1206,6 +1361,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Activates an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1213,7 +1378,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   String name =
@@ -1225,7 +1390,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the OnlineEvaluator to activate. Format:
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, ActivateOnlineEvaluatorOperationMetadata>
       activateOnlineEvaluatorAsync(String name) {
@@ -1238,6 +1402,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
   /**
    * Activates an OnlineEvaluator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1245,7 +1419,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ActivateOnlineEvaluatorRequest request =
@@ -1260,7 +1434,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, ActivateOnlineEvaluatorOperationMetadata>
       activateOnlineEvaluatorAsync(ActivateOnlineEvaluatorRequest request) {
@@ -1269,7 +1442,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code activateOnlineEvaluatorAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Activates an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -1278,7 +1460,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ActivateOnlineEvaluatorRequest request =
@@ -1304,7 +1486,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates an OnlineEvaluator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code activateOnlineEvaluatorAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Activates an OnlineEvaluator.
    *
    * <p>Sample code:
    *
@@ -1313,7 +1504,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ActivateOnlineEvaluatorRequest request =
@@ -1339,6 +1530,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any evaluations
    * until it is activated again.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1346,7 +1547,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   OnlineEvaluatorName name =
@@ -1358,10 +1559,9 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the OnlineEvaluator to suspend. Format:
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, SuspendOnlineEvaluatorOperationMetadata>
-      suspendOnlineEvaluatorAsync(OnlineEvaluatorName name) {
+      suspendOnlineEvaluatorAsync(@Nullable OnlineEvaluatorName name) {
     SuspendOnlineEvaluatorRequest request =
         SuspendOnlineEvaluatorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1374,6 +1574,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any evaluations
    * until it is activated again.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1381,7 +1591,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   String name =
@@ -1393,7 +1603,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the OnlineEvaluator to suspend. Format:
    *     projects/{project}/locations/{location}/onlineEvaluators/{id}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, SuspendOnlineEvaluatorOperationMetadata>
       suspendOnlineEvaluatorAsync(String name) {
@@ -1407,6 +1616,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any evaluations
    * until it is activated again.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1414,7 +1633,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   SuspendOnlineEvaluatorRequest request =
@@ -1429,7 +1648,6 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OnlineEvaluator, SuspendOnlineEvaluatorOperationMetadata>
       suspendOnlineEvaluatorAsync(SuspendOnlineEvaluatorRequest request) {
@@ -1438,8 +1656,17 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any evaluations
-   * until it is activated again.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code suspendOnlineEvaluatorAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any
+   * evaluations until it is activated again.
    *
    * <p>Sample code:
    *
@@ -1448,7 +1675,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   SuspendOnlineEvaluatorRequest request =
@@ -1474,8 +1701,16 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any evaluations
-   * until it is activated again.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code suspendOnlineEvaluatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Suspends an OnlineEvaluator. When an OnlineEvaluator is suspended, it won't run any
+   * evaluations until it is activated again.
    *
    * <p>Sample code:
    *
@@ -1484,7 +1719,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   SuspendOnlineEvaluatorRequest request =
@@ -1516,7 +1751,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1550,7 +1785,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1576,7 +1811,14 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1585,7 +1827,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1626,7 +1868,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1643,7 +1885,13 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1652,7 +1900,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1680,7 +1928,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1705,7 +1953,13 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1716,7 +1970,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1751,7 +2005,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1775,7 +2029,13 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1785,7 +2045,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1823,7 +2083,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1848,8 +2108,15 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineEvaluatorServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1862,7 +2129,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineEvaluatorServiceClient onlineEvaluatorServiceClient =
    *     OnlineEvaluatorServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1948,9 +2215,10 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
           ListOnlineEvaluatorsPage> {
 
     private ListOnlineEvaluatorsPage(
-        PageContext<ListOnlineEvaluatorsRequest, ListOnlineEvaluatorsResponse, OnlineEvaluator>
+        @Nullable
+            PageContext<ListOnlineEvaluatorsRequest, ListOnlineEvaluatorsResponse, OnlineEvaluator>
             context,
-        ListOnlineEvaluatorsResponse response) {
+        @Nullable ListOnlineEvaluatorsResponse response) {
       super(context, response);
     }
 
@@ -1960,15 +2228,17 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
     @Override
     protected ListOnlineEvaluatorsPage createPage(
-        PageContext<ListOnlineEvaluatorsRequest, ListOnlineEvaluatorsResponse, OnlineEvaluator>
+        @Nullable
+            PageContext<ListOnlineEvaluatorsRequest, ListOnlineEvaluatorsResponse, OnlineEvaluator>
             context,
-        ListOnlineEvaluatorsResponse response) {
+        @Nullable ListOnlineEvaluatorsResponse response) {
       return new ListOnlineEvaluatorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOnlineEvaluatorsPage> createPageAsync(
-        PageContext<ListOnlineEvaluatorsRequest, ListOnlineEvaluatorsResponse, OnlineEvaluator>
+        @Nullable
+            PageContext<ListOnlineEvaluatorsRequest, ListOnlineEvaluatorsResponse, OnlineEvaluator>
             context,
         ApiFuture<ListOnlineEvaluatorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1984,7 +2254,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
           ListOnlineEvaluatorsFixedSizeCollection> {
 
     private ListOnlineEvaluatorsFixedSizeCollection(
-        List<ListOnlineEvaluatorsPage> pages, int collectionSize) {
+        @Nullable List<ListOnlineEvaluatorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1994,7 +2264,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
     @Override
     protected ListOnlineEvaluatorsFixedSizeCollection createCollection(
-        List<ListOnlineEvaluatorsPage> pages, int collectionSize) {
+        @Nullable List<ListOnlineEvaluatorsPage> pages, int collectionSize) {
       return new ListOnlineEvaluatorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2028,8 +2298,8 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2039,14 +2309,14 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2060,7 +2330,8 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2070,7 +2341,7 @@ public class OnlineEvaluatorServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

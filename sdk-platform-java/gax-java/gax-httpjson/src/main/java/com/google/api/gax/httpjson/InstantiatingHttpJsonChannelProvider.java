@@ -31,6 +31,7 @@ package com.google.api.gax.httpjson;
 
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.javanet.NetHttpTransport;
+import com.google.api.client.util.SslUtils;
 import com.google.api.core.InternalExtensionOnly;
 import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.rpc.FixedHeaderProvider;
@@ -39,31 +40,33 @@ import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.mtls.CertificateBasedAccess;
 import com.google.auth.Credentials;
 import com.google.auth.mtls.CertificateSourceUnavailableException;
-import com.google.auth.mtls.DefaultMtlsProviderFactory;
 import com.google.auth.mtls.MtlsProvider;
 import com.google.common.annotations.VisibleForTesting;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
+import java.security.Provider;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.logging.Level;
+import java.util.function.Supplier;
 import java.util.logging.Logger;
-import javax.annotation.Nullable;
+import javax.net.ssl.KeyManagerFactory;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManagerFactory;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
- * InstantiatingHttpJsonChannelProvider is a TransportChannelProvider which constructs a {@link
- * ManagedHttpJsonChannel} with a number of configured inputs every time getChannel(...) is called.
- * These inputs include a port, a service address, and credentials.
+ * InstantiatingHttpJsonChannelProvider is a {@link TransportChannelProvider} which constructs a
+ * {@link HttpJsonTransportChannel} backed by a {@link ManagedHttpJsonChannel} every time {@link
+ * #getTransportChannel()} is called.
  *
- * <p>The credentials can either be supplied directly (by providing a FixedCredentialsProvider to
- * Builder.setCredentialsProvider()) or acquired implicitly from Application Default Credentials (by
- * providing a GoogleCredentialsProvider to Builder.setCredentialsProvider()).
- *
- * <p>The client lib header and generator header values are used to form a value that goes into the
- * http header of requests to the service.
+ * <p>Configure instances via {@link #newBuilder()} (or {@link #toBuilder()}) with an endpoint,
+ * headers, optional {@link HttpTransport}, optional {@link Executor}, and optional {@link
+ * HttpJsonInterceptorProvider}.
  */
+@NullMarked
 @InternalExtensionOnly
 public final class InstantiatingHttpJsonChannelProvider implements TransportChannelProvider {
 
@@ -75,7 +78,7 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
   private final HttpJsonInterceptorProvider interceptorProvider;
   private final String endpoint;
   private final HttpTransport httpTransport;
-  @Nullable private final MtlsProvider mtlsProvider;
+  private final @Nullable MtlsProvider mtlsProvider;
   private final CertificateBasedAccess certificateBasedAccess;
 
   private InstantiatingHttpJsonChannelProvider(
@@ -105,9 +108,8 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
     return executor == null;
   }
 
-  @Nullable
   @Override
-  public Executor getExecutor() {
+  public @Nullable Executor getExecutor() {
     return executor;
   }
 
@@ -191,45 +193,137 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
   }
 
   HttpTransport createHttpTransport() throws IOException, GeneralSecurityException {
-    if (mtlsProvider == null) {
-      return null;
+    NetHttpTransport.Builder builder = new NetHttpTransport.Builder();
+    configureMtls(builder);
+    HttpJsonConscryptUtils.configureConscryptSecurityProvider(builder);
+    return builder.build();
+  }
+
+  private NetHttpTransport.Builder configureMtls(NetHttpTransport.Builder builder)
+      throws IOException, GeneralSecurityException {
+    if (mtlsProvider == null || !certificateBasedAccess.useMtlsClientCertificate()) {
+      return builder;
     }
-    if (certificateBasedAccess.useMtlsClientCertificate()) {
-      KeyStore mtlsKeyStore = mtlsProvider.getKeyStore();
-      if (mtlsKeyStore != null) {
-        return new NetHttpTransport.Builder().trustCertificates(null, mtlsKeyStore, "").build();
-      }
+    KeyStore mtlsKeyStore = mtlsProvider.getKeyStore();
+    if (mtlsKeyStore == null) {
+      return builder;
     }
-    return null;
+    builder.trustCertificates(null, mtlsKeyStore, "");
+    Provider conscryptProvider = HttpJsonConscryptUtils.getConscryptProvider();
+    if (conscryptProvider == null) {
+      // Fall back to standard JDK JSSE if Conscrypt provider is unavailable
+      return builder;
+    }
+    // NetHttpTransport.Builder.trustCertificates() in google-http-client initializes with the
+    // default SunX509 KeyManagerFactory (via SslUtils.getDefaultKeyManagerFactory()), which is not
+    // supported by Conscrypt. Explicitly initialize SSLContext with the Conscrypt provider so that
+    // the client certificate key managers and trust manager factory (TMF) are bound to Conscrypt's
+    // TLS implementation (supporting PQC key exchange).
+    SSLContext sslContext = SSLContext.getInstance("TLS", conscryptProvider);
+    // The TrustManagerFactory must come from the same provider as the SSLContext. On TLS 1.3,
+    // Conscrypt passes authType "GENERIC" to the trust manager, which the JDK (SunJSSE) PKIX
+    // trust manager rejects for CA-issued server certificates that carry a KeyUsage extension
+    // (e.g. Google front ends), failing the handshake with "Unknown authType: GENERIC".
+    // Conscrypt's trust manager loads the same default trust store as the JDK.
+    // The KeyManagerFactory must also come from Conscrypt: since JDK 26 (JDK-8359956) the JDK's
+    // SunX509 key manager applies algorithm constraints to the client certificate, and when called
+    // from a Conscrypt handshake it rejects valid certificates (e.g. SHA256withRSA), so no client
+    // certificate is sent.
+    SslUtils.initSslContext(
+        sslContext,
+        null,
+        TrustManagerFactory.getInstance("PKIX", conscryptProvider),
+        mtlsKeyStore,
+        "",
+        KeyManagerFactory.getInstance("PKIX", conscryptProvider));
+    builder.setSslSocketFactory(sslContext.getSocketFactory());
+    return builder;
+  }
+
+  private HttpTransport createChannelHttpTransport() throws IOException, GeneralSecurityException {
+    HttpTransport transport = createHttpTransport();
+    if (mtlsProvider != null
+        && certificateBasedAccess.useMtlsClientCertificate()
+        && !((NetHttpTransport) transport).isMtls()) {
+      // mTLS is enabled but the provider returned no client certificate. Fail instead of silently
+      // using a transport without the certificate, matching InstantiatingGrpcChannelProvider.
+      // During certificate rotation, this makes RefreshingHttpJsonChannel keep the current
+      // authenticated transport instead of swapping in one without a client certificate.
+      throw new IOException("Failed to initialize mTLS HttpTransport");
+    }
+    return transport;
+  }
+
+  private ManagedHttpJsonChannel createSingleManagedChannel()
+      throws IOException, GeneralSecurityException {
+    return buildManagedChannel(
+        httpTransport != null ? httpTransport : createChannelHttpTransport());
+  }
+
+  private ManagedHttpJsonChannel buildManagedChannel(HttpTransport httpTransportToUse) {
+    return ManagedHttpJsonChannel.newBuilder()
+        .setEndpoint(endpoint)
+        .setExecutor(executor)
+        .setHttpTransport(httpTransportToUse)
+        .setManageHttpTransport(httpTransport == null)
+        .build();
   }
 
   private HttpJsonTransportChannel createChannel() throws IOException, GeneralSecurityException {
-    HttpTransport httpTransportToUse = httpTransport;
-    if (httpTransportToUse == null) {
-      httpTransportToUse = createHttpTransport();
-    }
+    boolean isMtlsActive =
+        httpTransport == null
+            && mtlsProvider != null
+            && certificateBasedAccess.useMtlsClientCertificate();
+    String workloadCertPath = isMtlsActive ? certificateBasedAccess.getWorkloadCertPath() : null;
 
-    // Pass the executor to the ManagedChannel. If no executor was provided (or null),
-    // the channel will use a default executor for the calls.
-    ManagedHttpJsonChannel channel =
-        ManagedHttpJsonChannel.newBuilder()
-            .setEndpoint(endpoint)
-            .setExecutor(executor)
-            .setHttpTransport(httpTransportToUse)
-            .build();
-
-    HttpJsonClientInterceptor headerInterceptor =
-        new HttpJsonHeaderInterceptor(headerProvider.getHeaders());
-
-    channel = new ManagedHttpJsonInterceptorChannel(channel, new HttpJsonLoggingInterceptor());
-    channel = new ManagedHttpJsonInterceptorChannel(channel, headerInterceptor);
-    if (interceptorProvider != null && interceptorProvider.getInterceptors() != null) {
-      for (HttpJsonClientInterceptor interceptor : interceptorProvider.getInterceptors()) {
-        channel = new ManagedHttpJsonInterceptorChannel(channel, interceptor);
+    ManagedHttpJsonChannel baseChannel;
+    if (workloadCertPath != null) {
+      Supplier<HttpTransport> transportFactory =
+          () -> {
+            try {
+              return createChannelHttpTransport();
+            } catch (IOException | GeneralSecurityException e) {
+              throw new RuntimeException("Failed to create mTLS HttpTransport", e);
+            }
+          };
+      // RefreshingHttpJsonChannel records the baseline certificate fingerprint before creating the
+      // initial transport, so a rotation during startup is detected on the next auth failure.
+      try {
+        baseChannel =
+            new RefreshingHttpJsonChannel(
+                transportFactory, this::buildManagedChannel, workloadCertPath);
+      } catch (RuntimeException e) {
+        if (e.getCause() instanceof IOException) {
+          throw (IOException) e.getCause();
+        }
+        if (e.getCause() instanceof GeneralSecurityException) {
+          throw (GeneralSecurityException) e.getCause();
+        }
+        throw e;
       }
+    } else {
+      baseChannel = createSingleManagedChannel();
     }
 
-    return HttpJsonTransportChannel.newBuilder().setManagedChannel(channel).build();
+    try {
+      ManagedHttpJsonChannel channel = baseChannel;
+
+      HttpJsonClientInterceptor headerInterceptor =
+          new HttpJsonHeaderInterceptor(headerProvider.getHeaders());
+
+      channel = new ManagedHttpJsonInterceptorChannel(channel, new HttpJsonLoggingInterceptor());
+      channel = new ManagedHttpJsonInterceptorChannel(channel, headerInterceptor);
+      if (interceptorProvider != null && interceptorProvider.getInterceptors() != null) {
+        for (HttpJsonClientInterceptor interceptor : interceptorProvider.getInterceptors()) {
+          channel = new ManagedHttpJsonInterceptorChannel(channel, interceptor);
+        }
+      }
+
+      return HttpJsonTransportChannel.newBuilder().setManagedChannel(channel).build();
+    } catch (Throwable t) {
+      baseChannel.shutdownNow();
+      throw t;
+    }
   }
 
   /** The endpoint to be used for the channel. */
@@ -274,12 +368,11 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
     }
 
     /**
-     * Sets the Executor for this TransportChannelProvider.
+     * Sets the {@link Executor} for this {@link TransportChannelProvider}.
      *
-     * <p>This is optional; if it is not provided, needsExecutor() will return true, meaning that an
-     * Executor must be provided when getChannel is called on the constructed
-     * TransportChannelProvider instance. Note: InstantiatingHttpJsonChannelProvider will
-     * automatically provide its own Executor in this circumstance when it calls getChannel.
+     * <p>This is optional; if it is not provided, {@link ManagedHttpJsonChannel} uses its default
+     * executor when {@link InstantiatingHttpJsonChannelProvider#getTransportChannel()} creates
+     * channels.
      */
     public Builder setExecutor(Executor executor) {
       this.executor = executor;
@@ -295,11 +388,12 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
     }
 
     /**
-     * Sets the HeaderProvider for this TransportChannelProvider.
+     * Sets the {@link HeaderProvider} for this {@link TransportChannelProvider}.
      *
-     * <p>This is optional; if it is not provided, needsHeaders() will return true, meaning that
-     * headers must be provided when getChannel is called on the constructed
-     * TransportChannelProvider instance.
+     * <p>This is optional; if it is not provided, {@link
+     * InstantiatingHttpJsonChannelProvider#needsHeaders()} will return true, meaning that headers
+     * must be provided via {@link InstantiatingHttpJsonChannelProvider#withHeaders(Map)} before
+     * calling {@link InstantiatingHttpJsonChannelProvider#getTransportChannel()}.
      */
     public Builder setHeaderProvider(HeaderProvider headerProvider) {
       this.headerProvider = headerProvider;
@@ -307,11 +401,11 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
     }
 
     /**
-     * Sets the GrpcInterceptorProvider for this TransportChannelProvider.
+     * Sets the {@link HttpJsonInterceptorProvider} for this {@link TransportChannelProvider}.
      *
-     * <p>The provider will be called once for each underlying gRPC ManagedChannel that is created.
-     * It is recommended to return a new list of new interceptors on each call so that interceptors
-     * are not shared among channels, but this is not required.
+     * <p>The provider will be called once for each underlying {@link ManagedHttpJsonChannel} that
+     * is created. It is recommended to return a new list of new interceptors on each call so that
+     * interceptors are not shared among channels, but this is not required.
      */
     public Builder setInterceptorProvider(HttpJsonInterceptorProvider interceptorProvider) {
       this.interceptorProvider = interceptorProvider;
@@ -354,17 +448,23 @@ public final class InstantiatingHttpJsonChannelProvider implements TransportChan
         if (mtlsProvider == null) {
           // Attempt to create default MtlsProvider from environment.
           try {
-            mtlsProvider = DefaultMtlsProviderFactory.create();
+            mtlsProvider = certificateBasedAccess.createDefaultMtlsProvider();
           } catch (CertificateSourceUnavailableException e) {
             // This is okay. Leave mtlsProvider as null so that we will not auto-upgrade
             // to mTLS endpoints. See https://google.aip.dev/auth/4114.
           } catch (IOException e) {
-            LOG.log(
-                Level.WARNING,
-                "DefaultMtlsProviderFactory encountered unexpected IOException: " + e.getMessage());
-            LOG.log(
-                Level.WARNING,
-                "mTLS configuration was detected on the device, but mTLS failed to initialize. Falling back to non-mTLS channel.");
+            mtlsProvider =
+                new MtlsProvider() {
+                  @Override
+                  public boolean isAvailable() throws IOException {
+                    throw e;
+                  }
+
+                  @Override
+                  public KeyStore getKeyStore() throws IOException {
+                    throw e;
+                  }
+                };
           }
         }
       }

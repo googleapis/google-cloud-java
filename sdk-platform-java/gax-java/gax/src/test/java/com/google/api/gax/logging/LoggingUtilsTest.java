@@ -71,7 +71,8 @@ class LoggingUtilsTest {
 
   @Test
   void testExecuteWithTryCatch_WithException() throws Throwable {
-    ThrowingRunnable action = Mockito.mock(ThrowingRunnable.class);
+    ThrowingRunnable action =
+        mock(ThrowingRunnable.class, Mockito.withSettings().withoutAnnotations());
     Mockito.doThrow(new RuntimeException("Test Exception")).when(action).run();
     assertDoesNotThrow(() -> LoggingUtils.executeWithTryCatch(action));
     // Verify that the action was executed (despite the exception)
@@ -80,7 +81,8 @@ class LoggingUtilsTest {
 
   @Test
   void testExecuteWithTryCatch_WithNoSuchMethodError() throws Throwable {
-    ThrowingRunnable action = Mockito.mock(ThrowingRunnable.class);
+    ThrowingRunnable action =
+        mock(ThrowingRunnable.class, Mockito.withSettings().withoutAnnotations());
     Mockito.doThrow(new NoSuchMethodError("Test Error")).when(action).run();
     assertDoesNotThrow(() -> LoggingUtils.executeWithTryCatch(action));
     // Verify that the action was executed (despite the error)
@@ -95,10 +97,14 @@ class LoggingUtilsTest {
   @Test
   void testLogActionableError_loggingDisabled() {
     LoggingUtils.setLoggingEnabled(false);
-    LoggerProvider loggerProvider = mock(LoggerProvider.class);
+    LoggerProvider loggerProvider =
+        mock(LoggerProvider.class, Mockito.withSettings().withoutAnnotations());
 
     LoggingUtils.logActionableError(
-        Collections.<String, Object>emptyMap(), loggerProvider, "message");
+        Collections.<String, Object>emptyMap(),
+        loggerProvider,
+        "message",
+        org.slf4j.event.Level.DEBUG);
 
     verify(loggerProvider, never()).getLogger();
   }
@@ -106,8 +112,9 @@ class LoggingUtilsTest {
   @Test
   void testLogActionableError_success() {
     LoggingUtils.setLoggingEnabled(true);
-    LoggerProvider loggerProvider = mock(LoggerProvider.class);
-    Logger logger = mock(Logger.class);
+    LoggerProvider loggerProvider =
+        mock(LoggerProvider.class, Mockito.withSettings().withoutAnnotations());
+    Logger logger = mock(Logger.class, Mockito.withSettings().withoutAnnotations());
     when(loggerProvider.getLogger()).thenReturn(logger);
 
     org.slf4j.spi.LoggingEventBuilder eventBuilder = mock(org.slf4j.spi.LoggingEventBuilder.class);
@@ -115,8 +122,29 @@ class LoggingUtilsTest {
     when(eventBuilder.addKeyValue(anyString(), any())).thenReturn(eventBuilder);
 
     Map<String, Object> context = Collections.singletonMap("key", "value");
-    LoggingUtils.logActionableError(context, loggerProvider, "message");
+    LoggingUtils.logActionableError(
+        context, loggerProvider, "message", org.slf4j.event.Level.DEBUG);
 
     verify(loggerProvider).getLogger();
+  }
+
+  @Test
+  void testLogActionableError_withLevel_success() {
+    LoggingUtils.setLoggingEnabled(true);
+    LoggerProvider loggerProvider =
+        mock(LoggerProvider.class, Mockito.withSettings().withoutAnnotations());
+    Logger logger = mock(Logger.class, Mockito.withSettings().withoutAnnotations());
+    when(loggerProvider.getLogger()).thenReturn(logger);
+
+    org.slf4j.spi.LoggingEventBuilder eventBuilder = mock(org.slf4j.spi.LoggingEventBuilder.class);
+    when(logger.atError()).thenReturn(eventBuilder);
+    when(eventBuilder.addKeyValue(anyString(), any())).thenReturn(eventBuilder);
+
+    Map<String, Object> context = Collections.singletonMap("key", "value");
+    LoggingUtils.logActionableError(
+        context, loggerProvider, "message", org.slf4j.event.Level.ERROR);
+
+    verify(loggerProvider).getLogger();
+    verify(logger).atError();
   }
 }

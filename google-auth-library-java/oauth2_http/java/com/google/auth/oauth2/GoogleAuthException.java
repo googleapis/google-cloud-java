@@ -34,11 +34,14 @@ package com.google.auth.oauth2;
 import com.google.api.client.http.HttpResponseException;
 import com.google.auth.Retryable;
 import java.io.IOException;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Base class for the standard Auth error response. It extends a default exception while keeping
  * Json response format
  */
+@NullMarked
 class GoogleAuthException extends IOException implements Retryable {
 
   private final boolean isRetryable;
@@ -110,14 +113,14 @@ class GoogleAuthException extends IOException implements Retryable {
    * Creates an instance of the exception based on {@link HttpResponseException} and a custom error
    * message.
    *
-   * @see #createWithTokenEndpointResponseException(HttpResponseException, String)
+   * @see #createWithTokenEndpointResponseException(HttpResponseException)
    * @param responseException an instance of {@link HttpResponseException}
    * @param message The detail message (which is saved for later retrieval by the {@link
    *     #getMessage()} method)
    * @return new instance of {@link GoogleAuthException}
    */
   static GoogleAuthException createWithTokenEndpointResponseException(
-      HttpResponseException responseException, String message) {
+      HttpResponseException responseException, @Nullable String message) {
     int responseStatus = responseException.getStatusCode();
     boolean isRetryable =
         OAuth2Utils.TOKEN_ENDPOINT_RETRYABLE_STATUS_CODES.contains(responseStatus);
@@ -153,7 +156,7 @@ class GoogleAuthException extends IOException implements Retryable {
    * @return new instance of {@link GoogleAuthException}
    */
   static GoogleAuthException createWithTokenEndpointIOException(
-      IOException ioException, String message) {
+      IOException ioException, @Nullable String message) {
 
     if (message == null) {
       return new GoogleAuthException(true, OAuth2Utils.DEFAULT_NUMBER_OF_RETRIES, ioException);
@@ -164,11 +167,11 @@ class GoogleAuthException extends IOException implements Retryable {
   }
 
   /**
-   * Creates an instance of the exception based on {@link IOException} returned by Google token
-   * endpoint. It uses response status code information to populate the {@code #isRetryable}
-   * property and a number of performed attempts to populate the {@code #retryCount} property
+   * Creates an instance of the exception based on an {@link IOException} thrown while calling the
+   * Google token endpoint. Marks the exception as retryable ({@link #isRetryable()} returns {@code
+   * true}) and sets {@link #getRetryCount()} to the default token endpoint retry count.
    *
-   * @see #createWithTokenEndpointIOException(IOException)
+   * @see #createWithTokenEndpointIOException(IOException, String)
    * @param ioException an instance of {@link IOException}
    * @return new instance of {@link GoogleAuthException}
    */
@@ -182,7 +185,7 @@ class GoogleAuthException extends IOException implements Retryable {
     return isRetryable;
   }
 
-  /** Returns number of reties performed for the related HTTP request */
+  /** Returns number of retries performed for the related HTTP request */
   @Override
   public int getRetryCount() {
     return retryCount;

@@ -16,6 +16,7 @@
 
 package com.google.cloud.securesourcemanager.v1;
 
+import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.FetchRefsPagedResponse;
 import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.FetchTreePagedResponse;
 import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.ListBranchRulesPagedResponse;
 import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.ListHooksPagedResponse;
@@ -220,6 +221,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setHostConfig(Instance.HostConfig.newBuilder().build())
             .setWorkforceIdentityFederationConfig(
                 Instance.WorkforceIdentityFederationConfig.newBuilder().build())
+            .setSatisfiesPzi(true)
+            .setSatisfiesPzs(true)
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -272,6 +275,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setHostConfig(Instance.HostConfig.newBuilder().build())
             .setWorkforceIdentityFederationConfig(
                 Instance.WorkforceIdentityFederationConfig.newBuilder().build())
+            .setSatisfiesPzi(true)
+            .setSatisfiesPzs(true)
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -324,6 +329,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setHostConfig(Instance.HostConfig.newBuilder().build())
             .setWorkforceIdentityFederationConfig(
                 Instance.WorkforceIdentityFederationConfig.newBuilder().build())
+            .setSatisfiesPzi(true)
+            .setSatisfiesPzs(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -385,6 +392,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setHostConfig(Instance.HostConfig.newBuilder().build())
             .setWorkforceIdentityFederationConfig(
                 Instance.WorkforceIdentityFederationConfig.newBuilder().build())
+            .setSatisfiesPzi(true)
+            .setSatisfiesPzs(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -636,6 +645,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setEtag("etag3123477")
             .setUris(Repository.URIs.newBuilder().build())
             .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+            .setServiceAccount("serviceAccount1079137720")
+            .setScanConfig(Repository.ScanConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -688,6 +699,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setEtag("etag3123477")
             .setUris(Repository.URIs.newBuilder().build())
             .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+            .setServiceAccount("serviceAccount1079137720")
+            .setScanConfig(Repository.ScanConfig.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -740,6 +753,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setEtag("etag3123477")
             .setUris(Repository.URIs.newBuilder().build())
             .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+            .setServiceAccount("serviceAccount1079137720")
+            .setScanConfig(Repository.ScanConfig.newBuilder().build())
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -802,6 +817,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setEtag("etag3123477")
             .setUris(Repository.URIs.newBuilder().build())
             .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+            .setServiceAccount("serviceAccount1079137720")
+            .setScanConfig(Repository.ScanConfig.newBuilder().build())
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -864,6 +881,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setEtag("etag3123477")
             .setUris(Repository.URIs.newBuilder().build())
             .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+            .setServiceAccount("serviceAccount1079137720")
+            .setScanConfig(Repository.ScanConfig.newBuilder().build())
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -884,6 +903,8 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setEtag("etag3123477")
             .setUris(Repository.URIs.newBuilder().build())
             .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+            .setServiceAccount("serviceAccount1079137720")
+            .setScanConfig(Repository.ScanConfig.newBuilder().build())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -924,6 +945,8 @@ public class SecureSourceManagerClientHttpJsonTest {
               .setEtag("etag3123477")
               .setUris(Repository.URIs.newBuilder().build())
               .setInitialConfig(Repository.InitialConfig.newBuilder().build())
+              .setServiceAccount("serviceAccount1079137720")
+              .setScanConfig(Repository.ScanConfig.newBuilder().build())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateRepositoryAsync(repository, updateMask).get();
@@ -1135,6 +1158,7 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setUid("uid115792")
             .setPushOption(Hook.PushOption.newBuilder().build())
             .setSensitiveQueryString("sensitiveQueryString-690213245")
+            .setServiceAccountAuth(true)
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1187,6 +1211,7 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setUid("uid115792")
             .setPushOption(Hook.PushOption.newBuilder().build())
             .setSensitiveQueryString("sensitiveQueryString-690213245")
+            .setServiceAccountAuth(true)
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -1241,6 +1266,7 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setUid("uid115792")
             .setPushOption(Hook.PushOption.newBuilder().build())
             .setSensitiveQueryString("sensitiveQueryString-690213245")
+            .setServiceAccountAuth(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -1302,6 +1328,7 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setUid("uid115792")
             .setPushOption(Hook.PushOption.newBuilder().build())
             .setSensitiveQueryString("sensitiveQueryString-690213245")
+            .setServiceAccountAuth(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -1363,6 +1390,7 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setUid("uid115792")
             .setPushOption(Hook.PushOption.newBuilder().build())
             .setSensitiveQueryString("sensitiveQueryString-690213245")
+            .setServiceAccountAuth(true)
             .build();
     Operation resultOperation =
         Operation.newBuilder()
@@ -1383,6 +1411,7 @@ public class SecureSourceManagerClientHttpJsonTest {
             .setUid("uid115792")
             .setPushOption(Hook.PushOption.newBuilder().build())
             .setSensitiveQueryString("sensitiveQueryString-690213245")
+            .setServiceAccountAuth(true)
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -1423,6 +1452,7 @@ public class SecureSourceManagerClientHttpJsonTest {
               .setUid("uid115792")
               .setPushOption(Hook.PushOption.newBuilder().build())
               .setSensitiveQueryString("sensitiveQueryString-690213245")
+              .setServiceAccountAuth(true)
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateHookAsync(hook, updateMask).get();
@@ -3356,6 +3386,67 @@ public class SecureSourceManagerClientHttpJsonTest {
               .setSha("sha113836")
               .build();
       client.fetchBlob(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchRefsTest() throws Exception {
+    Ref responsesElement = Ref.newBuilder().build();
+    FetchRefsResponse expectedResponse =
+        FetchRefsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllRefs(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    FetchRefsRequest request =
+        FetchRefsRequest.newBuilder()
+            .setRepository(RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+            .setPageSize(883849137)
+            .setPageToken("pageToken873572522")
+            .build();
+
+    FetchRefsPagedResponse pagedListResponse = client.fetchRefs(request);
+
+    List<Ref> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getRefsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void fetchRefsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      FetchRefsRequest request =
+          FetchRefsRequest.newBuilder()
+              .setRepository(
+                  RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+              .setPageSize(883849137)
+              .setPageToken("pageToken873572522")
+              .build();
+      client.fetchRefs(request);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

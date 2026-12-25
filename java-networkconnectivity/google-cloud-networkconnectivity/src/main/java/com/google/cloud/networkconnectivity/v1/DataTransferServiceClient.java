@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
  *   MulticloudDataTransferConfigName name =
  *       MulticloudDataTransferConfigName.of(
@@ -128,7 +129,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMulticloudDataTransferConfigAsync(CreateMulticloudDataTransferConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMulticloudDataTransferConfigAsync(LocationName parent, MulticloudDataTransferConfig multicloudDataTransferConfig, String multicloudDataTransferConfigId)
  *           <li><p> createMulticloudDataTransferConfigAsync(String parent, MulticloudDataTransferConfig multicloudDataTransferConfig, String multicloudDataTransferConfigId)
@@ -148,7 +149,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateMulticloudDataTransferConfigAsync(UpdateMulticloudDataTransferConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMulticloudDataTransferConfigAsync(MulticloudDataTransferConfig multicloudDataTransferConfig, FieldMask updateMask)
  *      </ul>
@@ -167,7 +168,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMulticloudDataTransferConfigAsync(DeleteMulticloudDataTransferConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMulticloudDataTransferConfigAsync(MulticloudDataTransferConfigName name)
  *           <li><p> deleteMulticloudDataTransferConfigAsync(String name)
@@ -226,7 +227,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDestinationAsync(CreateDestinationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDestinationAsync(MulticloudDataTransferConfigName parent, Destination destination, String destinationId)
  *           <li><p> createDestinationAsync(String parent, Destination destination, String destinationId)
@@ -246,7 +247,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDestinationAsync(UpdateDestinationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDestinationAsync(Destination destination, FieldMask updateMask)
  *      </ul>
@@ -265,7 +266,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDestinationAsync(DeleteDestinationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDestinationAsync(DestinationName name)
  *           <li><p> deleteDestinationAsync(String name)
@@ -394,8 +395,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataTransferServiceSettings to
  * create(). For example:
@@ -407,13 +409,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataTransferServiceSettings dataTransferServiceSettings =
  *     DataTransferServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataTransferServiceClient dataTransferServiceClient =
  *     DataTransferServiceClient.create(dataTransferServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataTransferServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -423,11 +428,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataTransferServiceSettings dataTransferServiceSettings =
  *     DataTransferServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataTransferServiceClient dataTransferServiceClient =
  *     DataTransferServiceClient.create(dataTransferServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataTransferServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -435,7 +443,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DataTransferServiceClient implements BackgroundResource {
-  private final DataTransferServiceSettings settings;
+  private final @Nullable DataTransferServiceSettings settings;
   private final DataTransferServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -478,7 +486,7 @@ public class DataTransferServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final DataTransferServiceSettings getSettings() {
+  public final @Nullable DataTransferServiceSettings getSettings() {
     return settings;
   }
 
@@ -505,7 +513,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (MulticloudDataTransferConfig element :
@@ -519,7 +527,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMulticloudDataTransferConfigsPagedResponse listMulticloudDataTransferConfigs(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListMulticloudDataTransferConfigsRequest request =
         ListMulticloudDataTransferConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -538,7 +546,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (MulticloudDataTransferConfig element :
@@ -569,7 +577,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListMulticloudDataTransferConfigsRequest request =
    *       ListMulticloudDataTransferConfigsRequest.newBuilder()
@@ -606,7 +614,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListMulticloudDataTransferConfigsRequest request =
    *       ListMulticloudDataTransferConfigsRequest.newBuilder()
@@ -636,7 +644,14 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `MulticloudDataTransferConfig` resources in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMulticloudDataTransferConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Lists the `MulticloudDataTransferConfig` resources in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -645,7 +660,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListMulticloudDataTransferConfigsRequest request =
    *       ListMulticloudDataTransferConfigsRequest.newBuilder()
@@ -690,7 +705,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   MulticloudDataTransferConfigName name =
    *       MulticloudDataTransferConfigName.of(
@@ -704,7 +719,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MulticloudDataTransferConfig getMulticloudDataTransferConfig(
-      MulticloudDataTransferConfigName name) {
+      @Nullable MulticloudDataTransferConfigName name) {
     GetMulticloudDataTransferConfigRequest request =
         GetMulticloudDataTransferConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -723,7 +738,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String name =
    *       MulticloudDataTransferConfigName.of(
@@ -754,7 +769,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetMulticloudDataTransferConfigRequest request =
    *       GetMulticloudDataTransferConfigRequest.newBuilder()
@@ -778,7 +793,14 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a `MulticloudDataTransferConfig` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getMulticloudDataTransferConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Gets the details of a `MulticloudDataTransferConfig` resource.
    *
    * <p>Sample code:
    *
@@ -787,7 +809,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetMulticloudDataTransferConfigRequest request =
    *       GetMulticloudDataTransferConfigRequest.newBuilder()
@@ -812,6 +834,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -819,7 +851,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   MulticloudDataTransferConfig multicloudDataTransferConfig =
@@ -839,11 +871,10 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @param multicloudDataTransferConfigId Required. The ID to use for the
    *     `MulticloudDataTransferConfig` resource, which becomes the final component of the
    *     `MulticloudDataTransferConfig` resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MulticloudDataTransferConfig, OperationMetadata>
       createMulticloudDataTransferConfigAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           MulticloudDataTransferConfig multicloudDataTransferConfig,
           String multicloudDataTransferConfigId) {
     CreateMulticloudDataTransferConfigRequest request =
@@ -859,6 +890,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -866,7 +907,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   MulticloudDataTransferConfig multicloudDataTransferConfig =
@@ -886,7 +927,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @param multicloudDataTransferConfigId Required. The ID to use for the
    *     `MulticloudDataTransferConfig` resource, which becomes the final component of the
    *     `MulticloudDataTransferConfig` resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MulticloudDataTransferConfig, OperationMetadata>
       createMulticloudDataTransferConfigAsync(
@@ -906,6 +946,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -913,7 +963,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   CreateMulticloudDataTransferConfigRequest request =
    *       CreateMulticloudDataTransferConfigRequest.newBuilder()
@@ -928,7 +978,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MulticloudDataTransferConfig, OperationMetadata>
       createMulticloudDataTransferConfigAsync(CreateMulticloudDataTransferConfigRequest request) {
@@ -937,7 +986,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMulticloudDataTransferConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -946,7 +1004,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   CreateMulticloudDataTransferConfigRequest request =
    *       CreateMulticloudDataTransferConfigRequest.newBuilder()
@@ -974,7 +1032,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMulticloudDataTransferConfigAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}.
+   *
+   * <p>Creates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -983,7 +1050,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   CreateMulticloudDataTransferConfigRequest request =
    *       CreateMulticloudDataTransferConfigRequest.newBuilder()
@@ -1010,6 +1077,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Updates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1017,7 +1094,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   MulticloudDataTransferConfig multicloudDataTransferConfig =
    *       MulticloudDataTransferConfig.newBuilder().build();
@@ -1035,7 +1112,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    *     `MulticloudDataTransferConfig` resource to be overwritten by the update. The fields
    *     specified in `update_mask` are relative to the resource, not the full request. A field is
    *     overwritten if it is in the mask. If you don't specify a mask, all fields are overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MulticloudDataTransferConfig, OperationMetadata>
       updateMulticloudDataTransferConfigAsync(
@@ -1052,6 +1128,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Updates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1059,7 +1145,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   UpdateMulticloudDataTransferConfigRequest request =
    *       UpdateMulticloudDataTransferConfigRequest.newBuilder()
@@ -1073,7 +1159,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MulticloudDataTransferConfig, OperationMetadata>
       updateMulticloudDataTransferConfigAsync(UpdateMulticloudDataTransferConfigRequest request) {
@@ -1082,7 +1167,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `MulticloudDataTransferConfig` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateMulticloudDataTransferConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1091,7 +1185,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   UpdateMulticloudDataTransferConfigRequest request =
    *       UpdateMulticloudDataTransferConfigRequest.newBuilder()
@@ -1118,7 +1212,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `MulticloudDataTransferConfig` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateMulticloudDataTransferConfigAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}.
+   *
+   * <p>Updates a `MulticloudDataTransferConfig` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1127,7 +1230,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   UpdateMulticloudDataTransferConfigRequest request =
    *       UpdateMulticloudDataTransferConfigRequest.newBuilder()
@@ -1153,6 +1256,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Deletes a `MulticloudDataTransferConfig` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1160,7 +1273,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   MulticloudDataTransferConfigName name =
    *       MulticloudDataTransferConfigName.of(
@@ -1170,10 +1283,9 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the `MulticloudDataTransferConfig` resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMulticloudDataTransferConfigAsync(
-      MulticloudDataTransferConfigName name) {
+      @Nullable MulticloudDataTransferConfigName name) {
     DeleteMulticloudDataTransferConfigRequest request =
         DeleteMulticloudDataTransferConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1185,6 +1297,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Deletes a `MulticloudDataTransferConfig` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1192,7 +1314,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String name =
    *       MulticloudDataTransferConfigName.of(
@@ -1203,7 +1325,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the `MulticloudDataTransferConfig` resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMulticloudDataTransferConfigAsync(
       String name) {
@@ -1216,6 +1337,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Deletes a `MulticloudDataTransferConfig` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1223,7 +1354,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DeleteMulticloudDataTransferConfigRequest request =
    *       DeleteMulticloudDataTransferConfigRequest.newBuilder()
@@ -1239,7 +1370,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMulticloudDataTransferConfigAsync(
       DeleteMulticloudDataTransferConfigRequest request) {
@@ -1248,7 +1378,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `MulticloudDataTransferConfig` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMulticloudDataTransferConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `MulticloudDataTransferConfig` resource.
    *
    * <p>Sample code:
    *
@@ -1257,7 +1396,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DeleteMulticloudDataTransferConfigRequest request =
    *       DeleteMulticloudDataTransferConfigRequest.newBuilder()
@@ -1285,7 +1424,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `MulticloudDataTransferConfig` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMulticloudDataTransferConfigAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}.
+   *
+   * <p>Deletes a `MulticloudDataTransferConfig` resource.
    *
    * <p>Sample code:
    *
@@ -1294,7 +1442,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DeleteMulticloudDataTransferConfigRequest request =
    *       DeleteMulticloudDataTransferConfigRequest.newBuilder()
@@ -1330,7 +1478,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   MulticloudDataTransferConfigName parent =
    *       MulticloudDataTransferConfigName.of(
@@ -1345,7 +1493,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDestinationsPagedResponse listDestinations(
-      MulticloudDataTransferConfigName parent) {
+      @Nullable MulticloudDataTransferConfigName parent) {
     ListDestinationsRequest request =
         ListDestinationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1364,7 +1512,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String parent =
    *       MulticloudDataTransferConfigName.of(
@@ -1396,7 +1544,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListDestinationsRequest request =
    *       ListDestinationsRequest.newBuilder()
@@ -1434,7 +1582,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListDestinationsRequest request =
    *       ListDestinationsRequest.newBuilder()
@@ -1464,7 +1612,14 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `Destination` resources in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDestinations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Lists the `Destination` resources in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1473,7 +1628,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListDestinationsRequest request =
    *       ListDestinationsRequest.newBuilder()
@@ -1519,7 +1674,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DestinationName name =
    *       DestinationName.of(
@@ -1531,7 +1686,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @param name Required. The name of the `Destination` resource to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Destination getDestination(DestinationName name) {
+  public final Destination getDestination(@Nullable DestinationName name) {
     GetDestinationRequest request =
         GetDestinationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDestination(request);
@@ -1548,7 +1703,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String name =
    *       DestinationName.of(
@@ -1577,7 +1732,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetDestinationRequest request =
    *       GetDestinationRequest.newBuilder()
@@ -1602,7 +1757,13 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a `Destination` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDestination(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTransferServiceSettings}.
+   *
+   * <p>Gets the details of a `Destination` resource.
    *
    * <p>Sample code:
    *
@@ -1611,7 +1772,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetDestinationRequest request =
    *       GetDestinationRequest.newBuilder()
@@ -1638,6 +1799,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Creates a `Destination` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1645,7 +1816,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   MulticloudDataTransferConfigName parent =
    *       MulticloudDataTransferConfigName.of(
@@ -1663,10 +1834,11 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @param destination Required. The `Destination` resource to create.
    * @param destinationId Required. The ID to use for the `Destination` resource, which becomes the
    *     final component of the `Destination` resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Destination, OperationMetadata> createDestinationAsync(
-      MulticloudDataTransferConfigName parent, Destination destination, String destinationId) {
+      @Nullable MulticloudDataTransferConfigName parent,
+      Destination destination,
+      String destinationId) {
     CreateDestinationRequest request =
         CreateDestinationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1680,6 +1852,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Creates a `Destination` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1687,7 +1869,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String parent =
    *       MulticloudDataTransferConfigName.of(
@@ -1706,7 +1888,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @param destination Required. The `Destination` resource to create.
    * @param destinationId Required. The ID to use for the `Destination` resource, which becomes the
    *     final component of the `Destination` resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Destination, OperationMetadata> createDestinationAsync(
       String parent, Destination destination, String destinationId) {
@@ -1723,6 +1904,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Creates a `Destination` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1730,7 +1921,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   CreateDestinationRequest request =
    *       CreateDestinationRequest.newBuilder()
@@ -1747,7 +1938,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Destination, OperationMetadata> createDestinationAsync(
       CreateDestinationRequest request) {
@@ -1756,7 +1946,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `Destination` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDestinationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a `Destination` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1765,7 +1964,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   CreateDestinationRequest request =
    *       CreateDestinationRequest.newBuilder()
@@ -1791,7 +1990,15 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `Destination` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDestinationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}.
+   *
+   * <p>Creates a `Destination` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1800,7 +2007,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   CreateDestinationRequest request =
    *       CreateDestinationRequest.newBuilder()
@@ -1827,6 +2034,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Updates a `Destination` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1834,7 +2051,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   Destination destination = Destination.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1848,7 +2065,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    *     `Destination` resource by the update. The fields specified in `update_mask` are relative to
    *     the resource, not the full request. A field is overwritten if it is in the mask. If you
    *     don't specify a mask, all fields are overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Destination, OperationMetadata> updateDestinationAsync(
       Destination destination, FieldMask updateMask) {
@@ -1864,6 +2080,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Updates a `Destination` resource in a specified project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1871,7 +2097,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   UpdateDestinationRequest request =
    *       UpdateDestinationRequest.newBuilder()
@@ -1884,7 +2110,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Destination, OperationMetadata> updateDestinationAsync(
       UpdateDestinationRequest request) {
@@ -1893,7 +2118,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Destination` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDestinationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `Destination` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1902,7 +2136,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   UpdateDestinationRequest request =
    *       UpdateDestinationRequest.newBuilder()
@@ -1924,7 +2158,15 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Destination` resource in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDestinationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}.
+   *
+   * <p>Updates a `Destination` resource in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -1933,7 +2175,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   UpdateDestinationRequest request =
    *       UpdateDestinationRequest.newBuilder()
@@ -1956,6 +2198,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Deletes a `Destination` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1963,7 +2215,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DestinationName name =
    *       DestinationName.of(
@@ -1973,10 +2225,9 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the `Destination` resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDestinationAsync(
-      DestinationName name) {
+      @Nullable DestinationName name) {
     DeleteDestinationRequest request =
         DeleteDestinationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1988,6 +2239,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Deletes a `Destination` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1995,7 +2256,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String name =
    *       DestinationName.of(
@@ -2006,7 +2267,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the `Destination` resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDestinationAsync(String name) {
     DeleteDestinationRequest request = DeleteDestinationRequest.newBuilder().setName(name).build();
@@ -2017,6 +2277,16 @@ public class DataTransferServiceClient implements BackgroundResource {
   /**
    * Deletes a `Destination` resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2024,7 +2294,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DeleteDestinationRequest request =
    *       DeleteDestinationRequest.newBuilder()
@@ -2043,7 +2313,6 @@ public class DataTransferServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDestinationAsync(
       DeleteDestinationRequest request) {
@@ -2052,7 +2321,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `Destination` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDestinationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `Destination` resource.
    *
    * <p>Sample code:
    *
@@ -2061,7 +2339,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DeleteDestinationRequest request =
    *       DeleteDestinationRequest.newBuilder()
@@ -2089,7 +2367,15 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `Destination` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDestinationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataTransferServiceSettings}.
+   *
+   * <p>Deletes a `Destination` resource.
    *
    * <p>Sample code:
    *
@@ -2098,7 +2384,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   DeleteDestinationRequest request =
    *       DeleteDestinationRequest.newBuilder()
@@ -2134,7 +2420,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   MulticloudDataTransferSupportedServiceName name =
    *       MulticloudDataTransferSupportedServiceName.of(
@@ -2148,7 +2434,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MulticloudDataTransferSupportedService getMulticloudDataTransferSupportedService(
-      MulticloudDataTransferSupportedServiceName name) {
+      @Nullable MulticloudDataTransferSupportedServiceName name) {
     GetMulticloudDataTransferSupportedServiceRequest request =
         GetMulticloudDataTransferSupportedServiceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2167,7 +2453,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String name =
    *       MulticloudDataTransferSupportedServiceName.of(
@@ -2199,7 +2485,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetMulticloudDataTransferSupportedServiceRequest request =
    *       GetMulticloudDataTransferSupportedServiceRequest.newBuilder()
@@ -2223,7 +2509,14 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a service that is supported for Data Transfer Essentials.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getMulticloudDataTransferSupportedService(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Gets the details of a service that is supported for Data Transfer Essentials.
    *
    * <p>Sample code:
    *
@@ -2232,7 +2525,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetMulticloudDataTransferSupportedServiceRequest request =
    *       GetMulticloudDataTransferSupportedServiceRequest.newBuilder()
@@ -2267,7 +2560,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (MulticloudDataTransferSupportedService element :
@@ -2283,7 +2576,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMulticloudDataTransferSupportedServicesPagedResponse
-      listMulticloudDataTransferSupportedServices(LocationName parent) {
+      listMulticloudDataTransferSupportedServices(@Nullable LocationName parent) {
     ListMulticloudDataTransferSupportedServicesRequest request =
         ListMulticloudDataTransferSupportedServicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2302,7 +2595,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (MulticloudDataTransferSupportedService element :
@@ -2335,7 +2628,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListMulticloudDataTransferSupportedServicesRequest request =
    *       ListMulticloudDataTransferSupportedServicesRequest.newBuilder()
@@ -2372,7 +2665,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListMulticloudDataTransferSupportedServicesRequest request =
    *       ListMulticloudDataTransferSupportedServicesRequest.newBuilder()
@@ -2400,7 +2693,15 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the services in the project for a region that are supported for Data Transfer Essentials.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMulticloudDataTransferSupportedServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Lists the services in the project for a region that are supported for Data Transfer
+   * Essentials.
    *
    * <p>Sample code:
    *
@@ -2409,7 +2710,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListMulticloudDataTransferSupportedServicesRequest request =
    *       ListMulticloudDataTransferSupportedServicesRequest.newBuilder()
@@ -2454,7 +2755,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2487,7 +2788,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2512,7 +2813,14 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2521,7 +2829,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2561,7 +2869,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataTransferServiceClient.getLocation(request);
@@ -2577,7 +2885,13 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTransferServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2586,7 +2900,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -2613,7 +2927,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2634,7 +2948,13 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTransferServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -2645,7 +2965,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2676,7 +2996,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2696,7 +3016,13 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTransferServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -2706,7 +3032,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2740,7 +3066,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2760,8 +3086,15 @@ public class DataTransferServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTransferServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -2774,7 +3107,7 @@ public class DataTransferServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTransferServiceClient dataTransferServiceClient = DataTransferServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2861,12 +3194,13 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListMulticloudDataTransferConfigsPage> {
 
     private ListMulticloudDataTransferConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMulticloudDataTransferConfigsRequest,
                 ListMulticloudDataTransferConfigsResponse,
                 MulticloudDataTransferConfig>
             context,
-        ListMulticloudDataTransferConfigsResponse response) {
+        @Nullable ListMulticloudDataTransferConfigsResponse response) {
       super(context, response);
     }
 
@@ -2876,18 +3210,20 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListMulticloudDataTransferConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMulticloudDataTransferConfigsRequest,
                 ListMulticloudDataTransferConfigsResponse,
                 MulticloudDataTransferConfig>
             context,
-        ListMulticloudDataTransferConfigsResponse response) {
+        @Nullable ListMulticloudDataTransferConfigsResponse response) {
       return new ListMulticloudDataTransferConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMulticloudDataTransferConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMulticloudDataTransferConfigsRequest,
                 ListMulticloudDataTransferConfigsResponse,
                 MulticloudDataTransferConfig>
@@ -2906,7 +3242,7 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListMulticloudDataTransferConfigsFixedSizeCollection> {
 
     private ListMulticloudDataTransferConfigsFixedSizeCollection(
-        List<ListMulticloudDataTransferConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListMulticloudDataTransferConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2916,7 +3252,7 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListMulticloudDataTransferConfigsFixedSizeCollection createCollection(
-        List<ListMulticloudDataTransferConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListMulticloudDataTransferConfigsPage> pages, int collectionSize) {
       return new ListMulticloudDataTransferConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2950,8 +3286,9 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListDestinationsRequest, ListDestinationsResponse, Destination, ListDestinationsPage> {
 
     private ListDestinationsPage(
-        PageContext<ListDestinationsRequest, ListDestinationsResponse, Destination> context,
-        ListDestinationsResponse response) {
+        @Nullable PageContext<ListDestinationsRequest, ListDestinationsResponse, Destination>
+            context,
+        @Nullable ListDestinationsResponse response) {
       super(context, response);
     }
 
@@ -2961,14 +3298,16 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListDestinationsPage createPage(
-        PageContext<ListDestinationsRequest, ListDestinationsResponse, Destination> context,
-        ListDestinationsResponse response) {
+        @Nullable PageContext<ListDestinationsRequest, ListDestinationsResponse, Destination>
+            context,
+        @Nullable ListDestinationsResponse response) {
       return new ListDestinationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDestinationsPage> createPageAsync(
-        PageContext<ListDestinationsRequest, ListDestinationsResponse, Destination> context,
+        @Nullable PageContext<ListDestinationsRequest, ListDestinationsResponse, Destination>
+            context,
         ApiFuture<ListDestinationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2983,7 +3322,7 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListDestinationsFixedSizeCollection> {
 
     private ListDestinationsFixedSizeCollection(
-        List<ListDestinationsPage> pages, int collectionSize) {
+        @Nullable List<ListDestinationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2993,7 +3332,7 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListDestinationsFixedSizeCollection createCollection(
-        List<ListDestinationsPage> pages, int collectionSize) {
+        @Nullable List<ListDestinationsPage> pages, int collectionSize) {
       return new ListDestinationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3038,12 +3377,13 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListMulticloudDataTransferSupportedServicesPage> {
 
     private ListMulticloudDataTransferSupportedServicesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMulticloudDataTransferSupportedServicesRequest,
                 ListMulticloudDataTransferSupportedServicesResponse,
                 MulticloudDataTransferSupportedService>
             context,
-        ListMulticloudDataTransferSupportedServicesResponse response) {
+        @Nullable ListMulticloudDataTransferSupportedServicesResponse response) {
       super(context, response);
     }
 
@@ -3053,18 +3393,20 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListMulticloudDataTransferSupportedServicesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMulticloudDataTransferSupportedServicesRequest,
                 ListMulticloudDataTransferSupportedServicesResponse,
                 MulticloudDataTransferSupportedService>
             context,
-        ListMulticloudDataTransferSupportedServicesResponse response) {
+        @Nullable ListMulticloudDataTransferSupportedServicesResponse response) {
       return new ListMulticloudDataTransferSupportedServicesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMulticloudDataTransferSupportedServicesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMulticloudDataTransferSupportedServicesRequest,
                 ListMulticloudDataTransferSupportedServicesResponse,
                 MulticloudDataTransferSupportedService>
@@ -3083,7 +3425,7 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListMulticloudDataTransferSupportedServicesFixedSizeCollection> {
 
     private ListMulticloudDataTransferSupportedServicesFixedSizeCollection(
-        List<ListMulticloudDataTransferSupportedServicesPage> pages, int collectionSize) {
+        @Nullable List<ListMulticloudDataTransferSupportedServicesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3094,7 +3436,7 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListMulticloudDataTransferSupportedServicesFixedSizeCollection createCollection(
-        List<ListMulticloudDataTransferSupportedServicesPage> pages, int collectionSize) {
+        @Nullable List<ListMulticloudDataTransferSupportedServicesPage> pages, int collectionSize) {
       return new ListMulticloudDataTransferSupportedServicesFixedSizeCollection(
           pages, collectionSize);
     }
@@ -3129,8 +3471,8 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3140,14 +3482,14 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3161,7 +3503,8 @@ public class DataTransferServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3171,7 +3514,7 @@ public class DataTransferServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

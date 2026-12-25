@@ -32,10 +32,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The Regions API.
+ *
+ * <p>This client uses Regions version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -45,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionsClient regionsClient = RegionsClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -109,8 +112,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionsSettings to create().
  * For example:
@@ -122,12 +126,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionsSettings regionsSettings =
  *     RegionsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionsClient regionsClient = RegionsClient.create(regionsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,9 +144,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionsSettings regionsSettings = RegionsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionsClient regionsClient = RegionsClient.create(regionsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -147,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionsClient implements BackgroundResource {
-  private final RegionsSettings settings;
+  private final @Nullable RegionsSettings settings;
   private final RegionsStub stub;
 
   /** Constructs an instance of RegionsClient with default settings. */
@@ -185,7 +195,7 @@ public class RegionsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionsSettings getSettings() {
+  public final @Nullable RegionsSettings getSettings() {
     return settings;
   }
 
@@ -217,7 +227,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -259,7 +269,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   GetRegionRequest request =
    *       GetRegionRequest.newBuilder()
@@ -279,7 +289,13 @@ public class RegionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified Region resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionsSettings}.
+   *
+   * <p>Returns the specified Region resource.
    *
    * <p>To decrease latency for this method, you can optionally omit any unneeded information from
    * the response by using a field mask. This practice is especially recommended for unused quota
@@ -301,7 +317,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   GetRegionRequest request =
    *       GetRegionRequest.newBuilder()
@@ -342,7 +358,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   String project = "project-309310695";
    *   for (Region element : regionsClient.list(project).iterateAll()) {
@@ -383,7 +399,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   ListRegionsRequest request =
    *       ListRegionsRequest.newBuilder()
@@ -392,7 +408,6 @@ public class RegionsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (Region element : regionsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -431,7 +446,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   ListRegionsRequest request =
    *       ListRegionsRequest.newBuilder()
@@ -440,7 +455,6 @@ public class RegionsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<Region> future = regionsClient.listPagedCallable().futureCall(request);
    *   // Do something.
@@ -456,7 +470,14 @@ public class RegionsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of region resources available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsSettings}.
+   *
+   * <p>Retrieves the list of region resources available to the specified project.
    *
    * <p>To decrease latency for this method, you can optionally omit any unneeded information from
    * the response by using a field mask. This practice is especially recommended for unused quota
@@ -478,7 +499,7 @@ public class RegionsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsClient regionsClient = RegionsClient.create()) {
    *   ListRegionsRequest request =
    *       ListRegionsRequest.newBuilder()
@@ -487,7 +508,6 @@ public class RegionsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     RegionList response = regionsClient.listCallable().call(request);
@@ -560,7 +580,8 @@ public class RegionsClient implements BackgroundResource {
       extends AbstractPage<ListRegionsRequest, RegionList, Region, ListPage> {
 
     private ListPage(
-        PageContext<ListRegionsRequest, RegionList, Region> context, RegionList response) {
+        @Nullable PageContext<ListRegionsRequest, RegionList, Region> context,
+        @Nullable RegionList response) {
       super(context, response);
     }
 
@@ -570,13 +591,14 @@ public class RegionsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListRegionsRequest, RegionList, Region> context, RegionList response) {
+        @Nullable PageContext<ListRegionsRequest, RegionList, Region> context,
+        @Nullable RegionList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListRegionsRequest, RegionList, Region> context,
+        @Nullable PageContext<ListRegionsRequest, RegionList, Region> context,
         ApiFuture<RegionList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -586,7 +608,7 @@ public class RegionsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListRegionsRequest, RegionList, Region, ListPage, ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -595,7 +617,8 @@ public class RegionsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

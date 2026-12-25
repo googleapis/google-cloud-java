@@ -18,10 +18,14 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.NetworkServiceClient.ListNetworksPagedResponse;
 
+import com.google.ads.admanager.v1.DefaultThirdPartyDataDeclaration;
+import com.google.ads.admanager.v1.GetDefaultThirdPartyDataDeclarationRequest;
 import com.google.ads.admanager.v1.GetNetworkRequest;
 import com.google.ads.admanager.v1.ListNetworksRequest;
 import com.google.ads.admanager.v1.ListNetworksResponse;
 import com.google.ads.admanager.v1.Network;
+import com.google.ads.admanager.v1.ProvisionTestNetworkRequest;
+import com.google.ads.admanager.v1.UpdateNetworkRequest;
 import com.google.api.core.ApiFunction;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ObsoleteApi;
@@ -53,6 +57,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -69,8 +74,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getNetwork:
  *
  * <pre>{@code
@@ -78,7 +83,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NetworkServiceStubSettings.Builder networkServiceSettingsBuilder =
  *     NetworkServiceStubSettings.newBuilder();
  * networkServiceSettingsBuilder
@@ -100,9 +105,8 @@ import org.jspecify.annotations.NullMarked;
  * NetworkServiceStubSettings networkServiceSettings = networkServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -119,6 +123,12 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
   private final PagedCallSettings<
           ListNetworksRequest, ListNetworksResponse, ListNetworksPagedResponse>
       listNetworksSettings;
+  private final UnaryCallSettings<UpdateNetworkRequest, Network> updateNetworkSettings;
+  private final UnaryCallSettings<ProvisionTestNetworkRequest, Network>
+      provisionTestNetworkSettings;
+  private final UnaryCallSettings<
+          GetDefaultThirdPartyDataDeclarationRequest, DefaultThirdPartyDataDeclaration>
+      getDefaultThirdPartyDataDeclarationSettings;
 
   private static final PagedListDescriptor<ListNetworksRequest, ListNetworksResponse, Network>
       LIST_NETWORKS_PAGE_STR_DESC =
@@ -180,6 +190,23 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
   public PagedCallSettings<ListNetworksRequest, ListNetworksResponse, ListNetworksPagedResponse>
       listNetworksSettings() {
     return listNetworksSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateNetwork. */
+  public UnaryCallSettings<UpdateNetworkRequest, Network> updateNetworkSettings() {
+    return updateNetworkSettings;
+  }
+
+  /** Returns the object with the settings used for calls to provisionTestNetwork. */
+  public UnaryCallSettings<ProvisionTestNetworkRequest, Network> provisionTestNetworkSettings() {
+    return provisionTestNetworkSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getDefaultThirdPartyDataDeclaration. */
+  public UnaryCallSettings<
+          GetDefaultThirdPartyDataDeclarationRequest, DefaultThirdPartyDataDeclaration>
+      getDefaultThirdPartyDataDeclarationSettings() {
+    return getDefaultThirdPartyDataDeclarationSettings;
   }
 
   public NetworkServiceStub createStub() throws IOException {
@@ -252,7 +279,7 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -266,6 +293,10 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
 
     getNetworkSettings = settingsBuilder.getNetworkSettings().build();
     listNetworksSettings = settingsBuilder.listNetworksSettings().build();
+    updateNetworkSettings = settingsBuilder.updateNetworkSettings().build();
+    provisionTestNetworkSettings = settingsBuilder.provisionTestNetworkSettings().build();
+    getDefaultThirdPartyDataDeclarationSettings =
+        settingsBuilder.getDefaultThirdPartyDataDeclarationSettings().build();
   }
 
   @Override
@@ -284,6 +315,12 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
     private final PagedCallSettings.Builder<
             ListNetworksRequest, ListNetworksResponse, ListNetworksPagedResponse>
         listNetworksSettings;
+    private final UnaryCallSettings.Builder<UpdateNetworkRequest, Network> updateNetworkSettings;
+    private final UnaryCallSettings.Builder<ProvisionTestNetworkRequest, Network>
+        provisionTestNetworkSettings;
+    private final UnaryCallSettings.Builder<
+            GetDefaultThirdPartyDataDeclarationRequest, DefaultThirdPartyDataDeclaration>
+        getDefaultThirdPartyDataDeclarationSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -308,15 +345,22 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       getNetworkSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listNetworksSettings = PagedCallSettings.newBuilder(LIST_NETWORKS_PAGE_STR_FACT);
+      updateNetworkSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      provisionTestNetworkSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getDefaultThirdPartyDataDeclarationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getNetworkSettings, listNetworksSettings);
+              getNetworkSettings,
+              listNetworksSettings,
+              updateNetworkSettings,
+              provisionTestNetworkSettings,
+              getDefaultThirdPartyDataDeclarationSettings);
       initDefaults(this);
     }
 
@@ -325,10 +369,18 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
 
       getNetworkSettings = settings.getNetworkSettings.toBuilder();
       listNetworksSettings = settings.listNetworksSettings.toBuilder();
+      updateNetworkSettings = settings.updateNetworkSettings.toBuilder();
+      provisionTestNetworkSettings = settings.provisionTestNetworkSettings.toBuilder();
+      getDefaultThirdPartyDataDeclarationSettings =
+          settings.getDefaultThirdPartyDataDeclarationSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getNetworkSettings, listNetworksSettings);
+              getNetworkSettings,
+              listNetworksSettings,
+              updateNetworkSettings,
+              provisionTestNetworkSettings,
+              getDefaultThirdPartyDataDeclarationSettings);
     }
 
     private static Builder createDefault() {
@@ -351,6 +403,21 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
 
       builder
           .listNetworksSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateNetworkSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .provisionTestNetworkSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getDefaultThirdPartyDataDeclarationSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -382,6 +449,26 @@ public class NetworkServiceStubSettings extends StubSettings<NetworkServiceStubS
             ListNetworksRequest, ListNetworksResponse, ListNetworksPagedResponse>
         listNetworksSettings() {
       return listNetworksSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateNetwork. */
+    public UnaryCallSettings.Builder<UpdateNetworkRequest, Network> updateNetworkSettings() {
+      return updateNetworkSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to provisionTestNetwork. */
+    public UnaryCallSettings.Builder<ProvisionTestNetworkRequest, Network>
+        provisionTestNetworkSettings() {
+      return provisionTestNetworkSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to getDefaultThirdPartyDataDeclaration.
+     */
+    public UnaryCallSettings.Builder<
+            GetDefaultThirdPartyDataDeclarationRequest, DefaultThirdPartyDataDeclaration>
+        getDefaultThirdPartyDataDeclarationSettings() {
+      return getDefaultThirdPartyDataDeclarationSettings;
     }
 
     @Override

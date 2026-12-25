@@ -60,6 +60,11 @@ import com.google.cloud.geminidataanalytics.v1.ListAccessibleDataAgentsResponse;
 import com.google.cloud.geminidataanalytics.v1.ListDataAgentsRequest;
 import com.google.cloud.geminidataanalytics.v1.ListDataAgentsResponse;
 import com.google.cloud.geminidataanalytics.v1.OperationMetadata;
+import com.google.cloud.geminidataanalytics.v1.RetrieveAgentOpsObservabilityRequest;
+import com.google.cloud.geminidataanalytics.v1.RetrieveAgentOpsObservabilityResponse;
+import com.google.cloud.geminidataanalytics.v1.SetAgentOpsObservabilityMetadata;
+import com.google.cloud.geminidataanalytics.v1.SetAgentOpsObservabilityRequest;
+import com.google.cloud.geminidataanalytics.v1.SetAgentOpsObservabilityResponse;
 import com.google.cloud.geminidataanalytics.v1.UpdateDataAgentRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
@@ -79,6 +84,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -96,8 +102,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getDataAgent:
  *
  * <pre>{@code
@@ -105,7 +111,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataAgentServiceStubSettings.Builder dataAgentServiceSettingsBuilder =
  *     DataAgentServiceStubSettings.newBuilder();
  * dataAgentServiceSettingsBuilder
@@ -127,20 +133,22 @@ import org.jspecify.annotations.NullMarked;
  * DataAgentServiceStubSettings dataAgentServiceSettings = dataAgentServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createDataAgent:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createDataAgent:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataAgentServiceStubSettings.Builder dataAgentServiceSettingsBuilder =
  *     DataAgentServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -188,6 +196,16 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
   private final UnaryCallSettings<DeleteDataAgentRequest, Empty> deleteDataAgentSyncSettings;
   private final UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings;
   private final UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings;
+  private final UnaryCallSettings<SetAgentOpsObservabilityRequest, Operation>
+      setAgentOpsObservabilitySettings;
+  private final OperationCallSettings<
+          SetAgentOpsObservabilityRequest,
+          SetAgentOpsObservabilityResponse,
+          SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityOperationSettings;
+  private final UnaryCallSettings<
+          RetrieveAgentOpsObservabilityRequest, RetrieveAgentOpsObservabilityResponse>
+      retrieveAgentOpsObservabilitySettings;
   private final PagedCallSettings<
           ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings;
@@ -442,6 +460,28 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
     return setIamPolicySettings;
   }
 
+  /** Returns the object with the settings used for calls to setAgentOpsObservability. */
+  public UnaryCallSettings<SetAgentOpsObservabilityRequest, Operation>
+      setAgentOpsObservabilitySettings() {
+    return setAgentOpsObservabilitySettings;
+  }
+
+  /** Returns the object with the settings used for calls to setAgentOpsObservability. */
+  public OperationCallSettings<
+          SetAgentOpsObservabilityRequest,
+          SetAgentOpsObservabilityResponse,
+          SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityOperationSettings() {
+    return setAgentOpsObservabilityOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to retrieveAgentOpsObservability. */
+  public UnaryCallSettings<
+          RetrieveAgentOpsObservabilityRequest, RetrieveAgentOpsObservabilityResponse>
+      retrieveAgentOpsObservabilitySettings() {
+    return retrieveAgentOpsObservabilitySettings;
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -552,7 +592,7 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -578,6 +618,11 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
     deleteDataAgentSyncSettings = settingsBuilder.deleteDataAgentSyncSettings().build();
     getIamPolicySettings = settingsBuilder.getIamPolicySettings().build();
     setIamPolicySettings = settingsBuilder.setIamPolicySettings().build();
+    setAgentOpsObservabilitySettings = settingsBuilder.setAgentOpsObservabilitySettings().build();
+    setAgentOpsObservabilityOperationSettings =
+        settingsBuilder.setAgentOpsObservabilityOperationSettings().build();
+    retrieveAgentOpsObservabilitySettings =
+        settingsBuilder.retrieveAgentOpsObservabilitySettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
@@ -625,6 +670,16 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
         deleteDataAgentSyncSettings;
     private final UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings;
     private final UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings;
+    private final UnaryCallSettings.Builder<SetAgentOpsObservabilityRequest, Operation>
+        setAgentOpsObservabilitySettings;
+    private final OperationCallSettings.Builder<
+            SetAgentOpsObservabilityRequest,
+            SetAgentOpsObservabilityResponse,
+            SetAgentOpsObservabilityMetadata>
+        setAgentOpsObservabilityOperationSettings;
+    private final UnaryCallSettings.Builder<
+            RetrieveAgentOpsObservabilityRequest, RetrieveAgentOpsObservabilityResponse>
+        retrieveAgentOpsObservabilitySettings;
     private final PagedCallSettings.Builder<
             ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
         listLocationsSettings;
@@ -651,10 +706,10 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
               .setInitialRetryDelayDuration(Duration.ofMillis(1000L))
               .setRetryDelayMultiplier(1.3)
               .setMaxRetryDelayDuration(Duration.ofMillis(10000L))
-              .setInitialRpcTimeoutDuration(Duration.ofMillis(600000L))
+              .setInitialRpcTimeoutDuration(Duration.ofMillis(1800000L))
               .setRpcTimeoutMultiplier(1.0)
-              .setMaxRpcTimeoutDuration(Duration.ofMillis(600000L))
-              .setTotalTimeoutDuration(Duration.ofMillis(600000L))
+              .setMaxRpcTimeoutDuration(Duration.ofMillis(1800000L))
+              .setTotalTimeoutDuration(Duration.ofMillis(1800000L))
               .build();
       definitions.put("retry_policy_0_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
@@ -664,7 +719,7 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listDataAgentsSettings = PagedCallSettings.newBuilder(LIST_DATA_AGENTS_PAGE_STR_FACT);
@@ -682,6 +737,9 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
       deleteDataAgentSyncSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       setIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      setAgentOpsObservabilitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      setAgentOpsObservabilityOperationSettings = OperationCallSettings.newBuilder();
+      retrieveAgentOpsObservabilitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -698,6 +756,8 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
               deleteDataAgentSyncSettings,
               getIamPolicySettings,
               setIamPolicySettings,
+              setAgentOpsObservabilitySettings,
+              retrieveAgentOpsObservabilitySettings,
               listLocationsSettings,
               getLocationSettings);
       initDefaults(this);
@@ -720,6 +780,11 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
       deleteDataAgentSyncSettings = settings.deleteDataAgentSyncSettings.toBuilder();
       getIamPolicySettings = settings.getIamPolicySettings.toBuilder();
       setIamPolicySettings = settings.setIamPolicySettings.toBuilder();
+      setAgentOpsObservabilitySettings = settings.setAgentOpsObservabilitySettings.toBuilder();
+      setAgentOpsObservabilityOperationSettings =
+          settings.setAgentOpsObservabilityOperationSettings.toBuilder();
+      retrieveAgentOpsObservabilitySettings =
+          settings.retrieveAgentOpsObservabilitySettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
 
@@ -736,6 +801,8 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
               deleteDataAgentSyncSettings,
               getIamPolicySettings,
               setIamPolicySettings,
+              setAgentOpsObservabilitySettings,
+              retrieveAgentOpsObservabilitySettings,
               listLocationsSettings,
               getLocationSettings);
     }
@@ -821,6 +888,16 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
+          .setAgentOpsObservabilitySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .retrieveAgentOpsObservabilitySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
           .listLocationsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
@@ -890,6 +967,32 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
               ProtoOperationTransformers.ResponseTransformer.create(Empty.class))
           .setMetadataTransformer(
               ProtoOperationTransformers.MetadataTransformer.create(OperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .setAgentOpsObservabilityOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<SetAgentOpsObservabilityRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(
+                  SetAgentOpsObservabilityResponse.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  SetAgentOpsObservabilityMetadata.class))
           .setPollingAlgorithm(
               OperationTimedPollAlgorithm.create(
                   RetrySettings.newBuilder()
@@ -999,6 +1102,28 @@ public class DataAgentServiceStubSettings extends StubSettings<DataAgentServiceS
     /** Returns the builder for the settings used for calls to setIamPolicy. */
     public UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings() {
       return setIamPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setAgentOpsObservability. */
+    public UnaryCallSettings.Builder<SetAgentOpsObservabilityRequest, Operation>
+        setAgentOpsObservabilitySettings() {
+      return setAgentOpsObservabilitySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setAgentOpsObservability. */
+    public OperationCallSettings.Builder<
+            SetAgentOpsObservabilityRequest,
+            SetAgentOpsObservabilityResponse,
+            SetAgentOpsObservabilityMetadata>
+        setAgentOpsObservabilityOperationSettings() {
+      return setAgentOpsObservabilityOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to retrieveAgentOpsObservability. */
+    public UnaryCallSettings.Builder<
+            RetrieveAgentOpsObservabilityRequest, RetrieveAgentOpsObservabilityResponse>
+        retrieveAgentOpsObservabilitySettings() {
+      return retrieveAgentOpsObservabilitySettings;
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

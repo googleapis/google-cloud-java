@@ -35,6 +35,8 @@ import java.net.URI;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Credentials class for calling Google APIs using an API key.
@@ -45,10 +47,25 @@ import java.util.Map;
  * GoogleCredentials/OAuth2Credentials, as it does not provide an access token and is not considered
  * an OAuth2 credential.
  *
+ * <p><b>WARNING:</b> API keys do not carry universe domain metadata and <b>cannot be validated</b>
+ * against a client's configured universe domain or endpoint. When no universe domain is configured
+ * on the client, requests default to {@code googleapis.com}. <b>Callers are solely responsible for
+ * ensuring the API key matches the client's configured universe domain</b>, as the client will not
+ * prevent sending an API key to an unintended universe domain.
+ *
+ * <p><b>Quota project:</b> {@code ApiKeyCredentials} does not support overriding the quota project
+ * ID. The Google Cloud project associated with the API key is used as the quota and billing
+ * project. Setting a quota project ID on the client sends {@code x-goog-user-project}, which is
+ * ignored for resource-based APIs and rejected for client-based APIs because standard API keys do
+ * not identify an IAM principal. See <a
+ * href="https://docs.cloud.google.com/docs/quotas/set-quota-project#set-project-credentials">Set
+ * the quota project</a> for details.
+ *
  * <pre><code>
  * Credentials credentials = ApiKeyCredentials.create("your api key");
  * </code></pre>
  */
+@NullMarked
 public class ApiKeyCredentials extends Credentials {
   static final String API_KEY_HEADER_KEY = "x-goog-api-key";
   private final String apiKey;
@@ -57,6 +74,19 @@ public class ApiKeyCredentials extends Credentials {
     this.apiKey = apiKey;
   }
 
+  /**
+   * Creates an {@link ApiKeyCredentials} instance for the given API key.
+   *
+   * <p><b>WARNING:</b> API keys do not carry universe domain metadata and <b>cannot be
+   * validated</b> against a client's configured universe domain or endpoint. <b>Callers are solely
+   * responsible for ensuring the API key matches the client's configured universe domain</b> (which
+   * defaults to {@code googleapis.com}), as the client will not prevent sending an API key to an
+   * unintended universe domain.
+   *
+   * @param apiKey the API key string
+   * @return the credentials instance
+   * @throws IllegalArgumentException if {@code apiKey} is null or empty
+   */
   public static ApiKeyCredentials create(String apiKey) {
     if (apiKey == null || apiKey.isEmpty()) {
       throw new IllegalArgumentException("API key cannot be null or blank");
@@ -70,7 +100,7 @@ public class ApiKeyCredentials extends Credentials {
   }
 
   @Override
-  public Map<String, List<String>> getRequestMetadata(URI uri) throws IOException {
+  public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
     return Collections.singletonMap(API_KEY_HEADER_KEY, Collections.singletonList(apiKey));
   }
 
@@ -84,7 +114,7 @@ public class ApiKeyCredentials extends Credentials {
     return true;
   }
 
-  /** There is no concept of refreshing an API tokens, this method is a no-op. */
+  /** There is no concept of refreshing an API key, so this method is a no-op. */
   @Override
   public void refresh() throws IOException {}
 }

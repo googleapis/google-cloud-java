@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
  *   QueueName name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
  *   Queue response = cloudTasksClient.getQueue(name);
@@ -553,8 +554,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudTasksSettings to
  * create(). For example:
@@ -566,12 +568,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudTasksSettings cloudTasksSettings =
  *     CloudTasksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudTasksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -581,10 +586,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudTasksSettings cloudTasksSettings =
  *     CloudTasksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudTasksClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -595,9 +603,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudTasksSettings cloudTasksSettings = CloudTasksSettings.newHttpJsonBuilder().build();
  * CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudTasksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -606,7 +616,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class CloudTasksClient implements BackgroundResource {
-  private final CloudTasksSettings settings;
+  private final @Nullable CloudTasksSettings settings;
   private final CloudTasksStub stub;
 
   /** Constructs an instance of CloudTasksClient with default settings. */
@@ -644,7 +654,7 @@ public class CloudTasksClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CloudTasksSettings getSettings() {
+  public final @Nullable CloudTasksSettings getSettings() {
     return settings;
   }
 
@@ -665,7 +675,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Queue element : cloudTasksClient.listQueues(parent).iterateAll()) {
@@ -678,7 +688,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListQueuesPagedResponse listQueues(LocationName parent) {
+  public final ListQueuesPagedResponse listQueues(@Nullable LocationName parent) {
     ListQueuesRequest request =
         ListQueuesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listQueues(request);
@@ -697,7 +707,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Queue element : cloudTasksClient.listQueues(parent).iterateAll()) {
@@ -728,7 +738,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListQueuesRequest request =
    *       ListQueuesRequest.newBuilder()
@@ -764,7 +774,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListQueuesRequest request =
    *       ListQueuesRequest.newBuilder()
@@ -788,7 +798,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists queues.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQueues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Lists queues.
    *
    * <p>Queues are returned in lexicographical order.
    *
@@ -799,7 +816,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListQueuesRequest request =
    *       ListQueuesRequest.newBuilder()
@@ -839,7 +856,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Queue response = cloudTasksClient.getQueue(name);
@@ -850,7 +867,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Queue getQueue(QueueName name) {
+  public final Queue getQueue(@Nullable QueueName name) {
     GetQueueRequest request =
         GetQueueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getQueue(request);
@@ -867,7 +884,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   Queue response = cloudTasksClient.getQueue(name);
@@ -894,7 +911,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetQueueRequest request =
    *       GetQueueRequest.newBuilder()
@@ -914,7 +931,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQueue(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets a queue.
    *
    * <p>Sample code:
    *
@@ -923,7 +946,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetQueueRequest request =
    *       GetQueueRequest.newBuilder()
@@ -958,7 +981,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Queue queue = Queue.newBuilder().build();
@@ -975,7 +998,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     queue.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Queue createQueue(LocationName parent, Queue queue) {
+  public final Queue createQueue(@Nullable LocationName parent, Queue queue) {
     CreateQueueRequest request =
         CreateQueueRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1002,7 +1025,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Queue queue = Queue.newBuilder().build();
@@ -1043,7 +1066,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   CreateQueueRequest request =
    *       CreateQueueRequest.newBuilder()
@@ -1063,7 +1086,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Creates a queue.
    *
    * <p>Queues created with this method allow tasks to live for a maximum of 31 days. After a task
    * is 31 days old, the task will be deleted regardless of whether it was dispatched or not.
@@ -1079,7 +1108,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   CreateQueueRequest request =
    *       CreateQueueRequest.newBuilder()
@@ -1116,7 +1145,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   Queue queue = Queue.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1159,7 +1188,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   UpdateQueueRequest request =
    *       UpdateQueueRequest.newBuilder()
@@ -1179,7 +1208,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Updates a queue.
    *
    * <p>This method creates the queue if it does not exist and updates the queue if it does exist.
    *
@@ -1197,7 +1232,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   UpdateQueueRequest request =
    *       UpdateQueueRequest.newBuilder()
@@ -1233,7 +1268,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   cloudTasksClient.deleteQueue(name);
@@ -1244,7 +1279,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteQueue(QueueName name) {
+  public final void deleteQueue(@Nullable QueueName name) {
     DeleteQueueRequest request =
         DeleteQueueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteQueue(request);
@@ -1269,7 +1304,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   cloudTasksClient.deleteQueue(name);
@@ -1304,7 +1339,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   DeleteQueueRequest request =
    *       DeleteQueueRequest.newBuilder()
@@ -1323,7 +1358,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Deletes a queue.
    *
    * <p>This command will delete the queue even if it has tasks in it.
    *
@@ -1340,7 +1381,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   DeleteQueueRequest request =
    *       DeleteQueueRequest.newBuilder()
@@ -1372,7 +1413,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Queue response = cloudTasksClient.purgeQueue(name);
@@ -1383,7 +1424,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Queue purgeQueue(QueueName name) {
+  public final Queue purgeQueue(@Nullable QueueName name) {
     PurgeQueueRequest request =
         PurgeQueueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return purgeQueue(request);
@@ -1405,7 +1446,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   Queue response = cloudTasksClient.purgeQueue(name);
@@ -1437,7 +1478,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   PurgeQueueRequest request =
    *       PurgeQueueRequest.newBuilder()
@@ -1456,7 +1497,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Purges a queue by deleting all of its tasks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code purgeQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Purges a queue by deleting all of its tasks.
    *
    * <p>All tasks created before this method is called are permanently deleted.
    *
@@ -1470,7 +1517,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   PurgeQueueRequest request =
    *       PurgeQueueRequest.newBuilder()
@@ -1503,7 +1550,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Queue response = cloudTasksClient.pauseQueue(name);
@@ -1514,7 +1561,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Queue pauseQueue(QueueName name) {
+  public final Queue pauseQueue(@Nullable QueueName name) {
     PauseQueueRequest request =
         PauseQueueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return pauseQueue(request);
@@ -1537,7 +1584,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   Queue response = cloudTasksClient.pauseQueue(name);
@@ -1570,7 +1617,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   PauseQueueRequest request =
    *       PauseQueueRequest.newBuilder()
@@ -1589,7 +1636,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses the queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pauseQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Pauses the queue.
    *
    * <p>If a queue is paused then the system will stop dispatching tasks until the queue is resumed
    * via [ResumeQueue][google.cloud.tasks.v2beta2.CloudTasks.ResumeQueue]. Tasks can still be added
@@ -1604,7 +1657,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   PauseQueueRequest request =
    *       PauseQueueRequest.newBuilder()
@@ -1641,7 +1694,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Queue response = cloudTasksClient.resumeQueue(name);
@@ -1652,7 +1705,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/location/LOCATION_ID/queues/QUEUE_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Queue resumeQueue(QueueName name) {
+  public final Queue resumeQueue(@Nullable QueueName name) {
     ResumeQueueRequest request =
         ResumeQueueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return resumeQueue(request);
@@ -1679,7 +1732,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   Queue response = cloudTasksClient.resumeQueue(name);
@@ -1716,7 +1769,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ResumeQueueRequest request =
    *       ResumeQueueRequest.newBuilder()
@@ -1735,7 +1788,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resume a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumeQueue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Resume a queue.
    *
    * <p>This method resumes a queue after it has been
    * [PAUSED][google.cloud.tasks.v2beta2.Queue.State.PAUSED] or
@@ -1754,7 +1813,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ResumeQueueRequest request =
    *       ResumeQueueRequest.newBuilder()
@@ -1785,7 +1844,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   UploadQueueYamlRequest request =
    *       UploadQueueYamlRequest.newBuilder()
@@ -1805,7 +1864,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update queue list by uploading a queue.yaml file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadQueueYaml(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Update queue list by uploading a queue.yaml file.
    *
    * <p>The queue.yaml file is supplied in the request body as a YAML encoded string. This method
    * was added to support gcloud clients versions before 322.0.0. New clients should use CreateQueue
@@ -1818,7 +1883,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   UploadQueueYamlRequest request =
    *       UploadQueueYamlRequest.newBuilder()
@@ -1854,7 +1919,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ResourceName resource = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Policy response = cloudTasksClient.getIamPolicy(resource);
@@ -1865,7 +1930,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -1892,7 +1957,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = cloudTasksClient.getIamPolicy(resource);
@@ -1927,7 +1992,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1951,7 +2016,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a [Queue][google.cloud.tasks.v2beta2.Queue]. Returns an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets the access control policy for a [Queue][google.cloud.tasks.v2beta2.Queue]. Returns an
    * empty policy if the resource exists and does not have a policy set.
    *
    * <p>Authorization requires the following [Google IAM](https://cloud.google.com/iam) permission
@@ -1968,7 +2039,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2007,7 +2078,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ResourceName resource = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Policy policy = Policy.newBuilder().build();
@@ -2022,7 +2093,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     Platform services (such as Projects) might reject them.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource, Policy policy) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2053,7 +2124,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -2096,7 +2167,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2121,7 +2192,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy for a [Queue][google.cloud.tasks.v2beta2.Queue]. Replaces any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Sets the access control policy for a [Queue][google.cloud.tasks.v2beta2.Queue]. Replaces any
    * existing policy.
    *
    * <p>Note: The Cloud Console does not check queue-level IAM permissions yet. Project-level
@@ -2141,7 +2218,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2176,7 +2253,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ResourceName resource = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   List<String> permissions = new ArrayList<>();
@@ -2193,7 +2270,7 @@ public class CloudTasksClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TestIamPermissionsResponse testIamPermissions(
-      ResourceName resource, List<String> permissions) {
+      @Nullable ResourceName resource, List<String> permissions) {
     TestIamPermissionsRequest request =
         TestIamPermissionsRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2219,7 +2296,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -2262,7 +2339,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2287,7 +2364,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on a [Queue][google.cloud.tasks.v2beta2.Queue]. If the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Returns permissions that a caller has on a [Queue][google.cloud.tasks.v2beta2.Queue]. If the
    * resource does not exist, this will return an empty set of permissions, not a
    * [NOT_FOUND][google.rpc.Code.NOT_FOUND] error.
    *
@@ -2302,7 +2386,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2339,7 +2423,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName parent = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   for (Task element : cloudTasksClient.listTasks(parent).iterateAll()) {
@@ -2352,7 +2436,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTasksPagedResponse listTasks(QueueName parent) {
+  public final ListTasksPagedResponse listTasks(@Nullable QueueName parent) {
     ListTasksRequest request =
         ListTasksRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listTasks(request);
@@ -2376,7 +2460,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String parent = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   for (Task element : cloudTasksClient.listTasks(parent).iterateAll()) {
@@ -2412,7 +2496,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListTasksRequest request =
    *       ListTasksRequest.newBuilder()
@@ -2451,7 +2535,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListTasksRequest request =
    *       ListTasksRequest.newBuilder()
@@ -2473,7 +2557,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the tasks in a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTasks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Lists the tasks in a queue.
    *
    * <p>By default, only the [BASIC][google.cloud.tasks.v2beta2.Task.View.BASIC] view is retrieved
    * due to performance considerations;
@@ -2489,7 +2580,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListTasksRequest request =
    *       ListTasksRequest.newBuilder()
@@ -2527,7 +2618,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TaskName name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]");
    *   Task response = cloudTasksClient.getTask(name);
@@ -2538,7 +2629,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Task getTask(TaskName name) {
+  public final Task getTask(@Nullable TaskName name) {
     GetTaskRequest request =
         GetTaskRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTask(request);
@@ -2555,7 +2646,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]").toString();
    *   Task response = cloudTasksClient.getTask(name);
@@ -2582,7 +2673,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetTaskRequest request =
    *       GetTaskRequest.newBuilder()
@@ -2601,7 +2692,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTask(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets a task.
    *
    * <p>Sample code:
    *
@@ -2610,7 +2707,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetTaskRequest request =
    *       GetTaskRequest.newBuilder()
@@ -2645,7 +2742,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName parent = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Task task = Task.newBuilder().build();
@@ -2681,7 +2778,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     serve tasks efficiently.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Task createTask(QueueName parent, Task task) {
+  public final Task createTask(@Nullable QueueName parent, Task task) {
     CreateTaskRequest request =
         CreateTaskRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2709,7 +2806,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String parent = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   Task task = Task.newBuilder().build();
@@ -2770,7 +2867,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   CreateTaskRequest request =
    *       CreateTaskRequest.newBuilder()
@@ -2790,7 +2887,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a task and adds it to a queue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Creates a task and adds it to a queue.
    *
    * <p>Tasks cannot be updated after creation; there is no UpdateTask command.
    *
@@ -2807,7 +2910,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   CreateTaskRequest request =
    *       CreateTaskRequest.newBuilder()
@@ -2838,7 +2941,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TaskName name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]");
    *   cloudTasksClient.deleteTask(name);
@@ -2849,7 +2952,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteTask(TaskName name) {
+  public final void deleteTask(@Nullable TaskName name) {
     DeleteTaskRequest request =
         DeleteTaskRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteTask(request);
@@ -2869,7 +2972,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]").toString();
    *   cloudTasksClient.deleteTask(name);
@@ -2899,7 +3002,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   DeleteTaskRequest request =
    *       DeleteTaskRequest.newBuilder()
@@ -2918,7 +3021,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Deletes a task.
    *
    * <p>A task can be deleted if it is scheduled or dispatched. A task cannot be deleted if it has
    * completed successfully or permanently failed.
@@ -2930,7 +3039,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   DeleteTaskRequest request =
    *       DeleteTaskRequest.newBuilder()
@@ -2975,7 +3084,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   QueueName parent = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]");
    *   Duration leaseDuration = Duration.newBuilder().build();
@@ -3002,7 +3111,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     second.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LeaseTasksResponse leaseTasks(QueueName parent, Duration leaseDuration) {
+  public final LeaseTasksResponse leaseTasks(@Nullable QueueName parent, Duration leaseDuration) {
     LeaseTasksRequest request =
         LeaseTasksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3040,7 +3149,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String parent = QueueName.of("[PROJECT]", "[LOCATION]", "[QUEUE]").toString();
    *   Duration leaseDuration = Duration.newBuilder().build();
@@ -3102,7 +3211,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   LeaseTasksRequest request =
    *       LeaseTasksRequest.newBuilder()
@@ -3124,7 +3233,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Leases tasks from a pull queue for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code leaseTasks(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Leases tasks from a pull queue for
    * [lease_duration][google.cloud.tasks.v2beta2.LeaseTasksRequest.lease_duration].
    *
    * <p>This method is invoked by the worker to obtain a lease. The worker must acknowledge the task
@@ -3151,7 +3266,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   LeaseTasksRequest request =
    *       LeaseTasksRequest.newBuilder()
@@ -3194,7 +3309,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TaskName name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]");
    *   Timestamp scheduleTime = Timestamp.newBuilder().build();
@@ -3211,7 +3326,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     is to ensure that your worker currently holds the lease.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void acknowledgeTask(TaskName name, Timestamp scheduleTime) {
+  public final void acknowledgeTask(@Nullable TaskName name, Timestamp scheduleTime) {
     AcknowledgeTaskRequest request =
         AcknowledgeTaskRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3243,7 +3358,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]").toString();
    *   Timestamp scheduleTime = Timestamp.newBuilder().build();
@@ -3289,7 +3404,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   AcknowledgeTaskRequest request =
    *       AcknowledgeTaskRequest.newBuilder()
@@ -3309,7 +3424,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Acknowledges a pull task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code acknowledgeTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Acknowledges a pull task.
    *
    * <p>The worker, that is, the entity that
    * [leased][google.cloud.tasks.v2beta2.CloudTasks.LeaseTasks] this task must call this method to
@@ -3330,7 +3451,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   AcknowledgeTaskRequest request =
    *       AcknowledgeTaskRequest.newBuilder()
@@ -3362,7 +3483,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TaskName name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]");
    *   Timestamp scheduleTime = Timestamp.newBuilder().build();
@@ -3383,7 +3504,8 @@ public class CloudTasksClient implements BackgroundResource {
    *     second.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Task renewLease(TaskName name, Timestamp scheduleTime, Duration leaseDuration) {
+  public final Task renewLease(
+      @Nullable TaskName name, Timestamp scheduleTime, Duration leaseDuration) {
     RenewLeaseRequest request =
         RenewLeaseRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3408,7 +3530,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]").toString();
    *   Timestamp scheduleTime = Timestamp.newBuilder().build();
@@ -3454,7 +3576,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   RenewLeaseRequest request =
    *       RenewLeaseRequest.newBuilder()
@@ -3475,7 +3597,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Renew the current lease of a pull task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code renewLease(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Renew the current lease of a pull task.
    *
    * <p>The worker can use this method to extend the lease by a new duration, starting from now. The
    * new task lease will be returned in the task's
@@ -3488,7 +3616,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   RenewLeaseRequest request =
    *       RenewLeaseRequest.newBuilder()
@@ -3522,7 +3650,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TaskName name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]");
    *   Timestamp scheduleTime = Timestamp.newBuilder().build();
@@ -3539,7 +3667,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     is to ensure that your worker currently holds the lease.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Task cancelLease(TaskName name, Timestamp scheduleTime) {
+  public final Task cancelLease(@Nullable TaskName name, Timestamp scheduleTime) {
     CancelLeaseRequest request =
         CancelLeaseRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3564,7 +3692,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]").toString();
    *   Timestamp scheduleTime = Timestamp.newBuilder().build();
@@ -3603,7 +3731,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   CancelLeaseRequest request =
    *       CancelLeaseRequest.newBuilder()
@@ -3623,7 +3751,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancel a pull task's lease.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelLease(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Cancel a pull task's lease.
    *
    * <p>The worker can use this method to cancel a task's lease by setting its
    * [schedule_time][google.cloud.tasks.v2beta2.Task.schedule_time] to now. This will make the task
@@ -3637,7 +3771,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   CancelLeaseRequest request =
    *       CancelLeaseRequest.newBuilder()
@@ -3690,7 +3824,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   TaskName name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]");
    *   Task response = cloudTasksClient.runTask(name);
@@ -3701,7 +3835,7 @@ public class CloudTasksClient implements BackgroundResource {
    *     `projects/PROJECT_ID/locations/LOCATION_ID/queues/QUEUE_ID/tasks/TASK_ID`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Task runTask(TaskName name) {
+  public final Task runTask(@Nullable TaskName name) {
     RunTaskRequest request =
         RunTaskRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return runTask(request);
@@ -3743,7 +3877,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   String name = TaskName.of("[PROJECT]", "[LOCATION]", "[QUEUE]", "[TASK]").toString();
    *   Task response = cloudTasksClient.runTask(name);
@@ -3795,7 +3929,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   RunTaskRequest request =
    *       RunTaskRequest.newBuilder()
@@ -3814,7 +3948,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Forces a task to run now.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runTask(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Forces a task to run now.
    *
    * <p>When this method is called, Cloud Tasks will dispatch the task, even if the task is already
    * running, the queue has reached its [RateLimits][google.cloud.tasks.v2beta2.RateLimits] or is
@@ -3848,7 +3988,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   RunTaskRequest request =
    *       RunTaskRequest.newBuilder()
@@ -3875,7 +4015,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3908,7 +4048,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3933,7 +4073,14 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudTasksSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -3942,7 +4089,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3981,7 +4128,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = cloudTasksClient.getLocation(request);
@@ -3997,7 +4144,13 @@ public class CloudTasksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudTasksSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4006,7 +4159,7 @@ public class CloudTasksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudTasksClient cloudTasksClient = CloudTasksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = cloudTasksClient.getLocationCallable().futureCall(request);
@@ -4075,8 +4228,8 @@ public class CloudTasksClient implements BackgroundResource {
       extends AbstractPage<ListQueuesRequest, ListQueuesResponse, Queue, ListQueuesPage> {
 
     private ListQueuesPage(
-        PageContext<ListQueuesRequest, ListQueuesResponse, Queue> context,
-        ListQueuesResponse response) {
+        @Nullable PageContext<ListQueuesRequest, ListQueuesResponse, Queue> context,
+        @Nullable ListQueuesResponse response) {
       super(context, response);
     }
 
@@ -4086,14 +4239,14 @@ public class CloudTasksClient implements BackgroundResource {
 
     @Override
     protected ListQueuesPage createPage(
-        PageContext<ListQueuesRequest, ListQueuesResponse, Queue> context,
-        ListQueuesResponse response) {
+        @Nullable PageContext<ListQueuesRequest, ListQueuesResponse, Queue> context,
+        @Nullable ListQueuesResponse response) {
       return new ListQueuesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListQueuesPage> createPageAsync(
-        PageContext<ListQueuesRequest, ListQueuesResponse, Queue> context,
+        @Nullable PageContext<ListQueuesRequest, ListQueuesResponse, Queue> context,
         ApiFuture<ListQueuesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4107,7 +4260,8 @@ public class CloudTasksClient implements BackgroundResource {
           ListQueuesPage,
           ListQueuesFixedSizeCollection> {
 
-    private ListQueuesFixedSizeCollection(List<ListQueuesPage> pages, int collectionSize) {
+    private ListQueuesFixedSizeCollection(
+        @Nullable List<ListQueuesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4117,7 +4271,7 @@ public class CloudTasksClient implements BackgroundResource {
 
     @Override
     protected ListQueuesFixedSizeCollection createCollection(
-        List<ListQueuesPage> pages, int collectionSize) {
+        @Nullable List<ListQueuesPage> pages, int collectionSize) {
       return new ListQueuesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4144,8 +4298,8 @@ public class CloudTasksClient implements BackgroundResource {
       extends AbstractPage<ListTasksRequest, ListTasksResponse, Task, ListTasksPage> {
 
     private ListTasksPage(
-        PageContext<ListTasksRequest, ListTasksResponse, Task> context,
-        ListTasksResponse response) {
+        @Nullable PageContext<ListTasksRequest, ListTasksResponse, Task> context,
+        @Nullable ListTasksResponse response) {
       super(context, response);
     }
 
@@ -4155,14 +4309,14 @@ public class CloudTasksClient implements BackgroundResource {
 
     @Override
     protected ListTasksPage createPage(
-        PageContext<ListTasksRequest, ListTasksResponse, Task> context,
-        ListTasksResponse response) {
+        @Nullable PageContext<ListTasksRequest, ListTasksResponse, Task> context,
+        @Nullable ListTasksResponse response) {
       return new ListTasksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTasksPage> createPageAsync(
-        PageContext<ListTasksRequest, ListTasksResponse, Task> context,
+        @Nullable PageContext<ListTasksRequest, ListTasksResponse, Task> context,
         ApiFuture<ListTasksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4172,7 +4326,7 @@ public class CloudTasksClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListTasksRequest, ListTasksResponse, Task, ListTasksPage, ListTasksFixedSizeCollection> {
 
-    private ListTasksFixedSizeCollection(List<ListTasksPage> pages, int collectionSize) {
+    private ListTasksFixedSizeCollection(@Nullable List<ListTasksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4182,7 +4336,7 @@ public class CloudTasksClient implements BackgroundResource {
 
     @Override
     protected ListTasksFixedSizeCollection createCollection(
-        List<ListTasksPage> pages, int collectionSize) {
+        @Nullable List<ListTasksPage> pages, int collectionSize) {
       return new ListTasksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4216,8 +4370,8 @@ public class CloudTasksClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -4227,14 +4381,14 @@ public class CloudTasksClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4248,7 +4402,8 @@ public class CloudTasksClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4258,7 +4413,7 @@ public class CloudTasksClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

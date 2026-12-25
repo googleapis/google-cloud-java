@@ -44,16 +44,19 @@ import com.google.auth.http.HttpTransportFactory;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Internal provider for retrieving AWS security credentials for {@link AwsCredentials} to exchange
  * for GCP access tokens. The credentials are retrieved either via environment variables or metadata
  * endpoints.
  */
+@NullMarked
 class InternalAwsSecurityCredentialsSupplier implements AwsSecurityCredentialsSupplier {
   private static final long serialVersionUID = 4438370785261365013L;
 
@@ -71,6 +74,7 @@ class InternalAwsSecurityCredentialsSupplier implements AwsSecurityCredentialsSu
   private final AwsCredentialSource awsCredentialSource;
   private EnvironmentProvider environmentProvider;
   private transient HttpTransportFactory transportFactory;
+  private final String transportFactoryClassName;
 
   /**
    * Constructor for InternalAwsSecurityCredentialsProvider
@@ -81,11 +85,25 @@ class InternalAwsSecurityCredentialsSupplier implements AwsSecurityCredentialsSu
    */
   InternalAwsSecurityCredentialsSupplier(
       AwsCredentialSource awsCredentialSource,
-      EnvironmentProvider environmentProvider,
-      HttpTransportFactory transportFactory) {
-    this.environmentProvider = environmentProvider;
+      @Nullable EnvironmentProvider environmentProvider,
+      @Nullable HttpTransportFactory transportFactory) {
+    this.environmentProvider =
+        environmentProvider == null ? SystemEnvironmentProvider.getInstance() : environmentProvider;
     this.awsCredentialSource = awsCredentialSource;
-    this.transportFactory = transportFactory;
+    this.transportFactory =
+        transportFactory != null ? transportFactory : OAuth2Utils.HTTP_TRANSPORT_FACTORY;
+    this.transportFactoryClassName = this.transportFactory.getClass().getName();
+  }
+
+  @SuppressWarnings("unused")
+  private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
+    input.defaultReadObject();
+    transportFactory = OAuth2Credentials.newInstance(transportFactoryClassName);
+  }
+
+  @VisibleForTesting
+  HttpTransportFactory getTransportFactory() {
+    return transportFactory;
   }
 
   @Override
@@ -204,6 +222,7 @@ class InternalAwsSecurityCredentialsSupplier implements AwsSecurityCredentialsSu
       HttpRequestFactory requestFactory = transportFactory.create().createRequestFactory();
       HttpRequest request =
           requestFactory.buildRequest(requestMethod, new GenericUrl(url), content);
+      request.setFollowRedirects(false);
 
       // Disable automatic logging by google-http-java-client to prevent leakage of sensitive
       // metadata responses.

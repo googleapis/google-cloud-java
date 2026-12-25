@@ -23,7 +23,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
+@NullMarked
 @AutoValue
 public abstract class JavaDocComment implements Comment {
   @Override
@@ -48,11 +51,11 @@ public abstract class JavaDocComment implements Comment {
     static final String PARAM_INDENT = "       ";
 
     // The lack of a getter for these local variables in the external class is WAI.
-    String throwsType = null;
-    String throwsDescription = null;
-    String deprecated = null;
-    String internalOnly = null;
-    String returnDescription = null;
+    @Nullable String throwsType = null;
+    @Nullable String throwsDescription = null;
+    @Nullable String deprecated = null;
+    @Nullable String internalOnly = null;
+    @Nullable String returnDescription = null;
     List<String> paramsList = new ArrayList<>();
     List<String> componentsList = new ArrayList<>();
 
@@ -87,11 +90,31 @@ public abstract class JavaDocComment implements Comment {
       return this;
     }
 
+    /**
+     * Appends {@code comment} without passing it through {@link HtmlEscaper}, preserving characters
+     * such as {@code <}, {@code >}, {@code &}, {@code *}, and {@code @}. Use this when {@code
+     * comment} intentionally contains Javadoc inline tags (such as {@code @link}) or HTML markup
+     * (such as {@code <p>} or {@code <a>} tags). Callers must ensure any interpolated text does not
+     * require escaping.
+     *
+     * <p>Control characters and backslashes are still escaped by {@link MetacharEscaper} in {@link
+     * #build()}.
+     *
+     * @param comment raw Javadoc text to append without HTML escaping
+     * @return this builder
+     */
     public Builder addUnescapedComment(String comment) {
       componentsList.add(comment);
       return this;
     }
 
+    /**
+     * Escapes {@code comment} with {@link HtmlEscaper} (escaping {@code <}, {@code >}, {@code &},
+     * {@code *}, and {@code @}) and appends it directly without a {@code <p>} paragraph tag.
+     *
+     * @param comment plain text to HTML-escape and append
+     * @return this builder
+     */
     public Builder addComment(String comment) {
       componentsList.add(HtmlEscaper.process(comment));
       return this;
@@ -111,6 +134,14 @@ public abstract class JavaDocComment implements Comment {
       return this;
     }
 
+    /**
+     * Escapes {@code paragraph} with {@link HtmlEscaper} (escaping {@code <}, {@code >}, {@code &},
+     * {@code *}, and {@code @}) and appends it prefixed with {@code <p> } to start a new Javadoc
+     * paragraph.
+     *
+     * @param paragraph plain text to HTML-escape and append as a new paragraph
+     * @return this builder
+     */
     public Builder addParagraph(String paragraph) {
       componentsList.add(String.format("<p> %s", HtmlEscaper.process(paragraph)));
       return this;
@@ -154,18 +185,17 @@ public abstract class JavaDocComment implements Comment {
         componentsList.add(
             String.format("<p> <b>Warning: </b>%s", HtmlEscaper.process(internalOnly)));
       }
-      // @param, @throws, @return and @deprecated should always get printed at the
-      // end.
+      // Emit block tags in Google Java Style order: @param, @return, @throws, @deprecated.
       componentsList.addAll(paramsList);
+      if (!Strings.isNullOrEmpty(returnDescription)) {
+        componentsList.add(String.format("@return %s", returnDescription));
+      }
       if (!Strings.isNullOrEmpty(throwsType)) {
         componentsList.add(
             String.format("@throws %s %s", throwsType, HtmlEscaper.process(throwsDescription)));
       }
       if (!Strings.isNullOrEmpty(deprecated)) {
         componentsList.add(String.format("@deprecated %s", deprecated));
-      }
-      if (!Strings.isNullOrEmpty(returnDescription)) {
-        componentsList.add(String.format("@return %s", returnDescription));
       }
       // Escape component in list one by one, because we will join the components by `\n`
       // `\n` will be taken as escape character by the comment escaper.

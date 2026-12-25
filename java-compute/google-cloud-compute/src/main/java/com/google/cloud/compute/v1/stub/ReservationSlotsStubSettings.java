@@ -45,6 +45,7 @@ import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.compute.v1.GetHealthReservationSlotRequest;
 import com.google.cloud.compute.v1.GetReservationSlotRequest;
 import com.google.cloud.compute.v1.GetVersionReservationSlotRequest;
 import com.google.cloud.compute.v1.ListReservationSlotsRequest;
@@ -62,6 +63,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -78,8 +80,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of get:
  *
  * <pre>{@code
@@ -87,7 +89,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ReservationSlotsStubSettings.Builder reservationSlotsSettingsBuilder =
  *     ReservationSlotsStubSettings.newBuilder();
  * reservationSlotsSettingsBuilder
@@ -109,20 +111,22 @@ import org.jspecify.annotations.NullMarked;
  * ReservationSlotsStubSettings reservationSlotsSettings = reservationSlotsSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for getVersion:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * getHealth:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ReservationSlotsStubSettings.Builder reservationSlotsSettingsBuilder =
  *     ReservationSlotsStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -152,6 +156,9 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
 
   private final UnaryCallSettings<GetReservationSlotRequest, ReservationSlotsGetResponse>
       getSettings;
+  private final UnaryCallSettings<GetHealthReservationSlotRequest, Operation> getHealthSettings;
+  private final OperationCallSettings<GetHealthReservationSlotRequest, Operation, Operation>
+      getHealthOperationSettings;
   private final UnaryCallSettings<GetVersionReservationSlotRequest, Operation> getVersionSettings;
   private final OperationCallSettings<GetVersionReservationSlotRequest, Operation, Operation>
       getVersionOperationSettings;
@@ -224,6 +231,17 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
   /** Returns the object with the settings used for calls to get. */
   public UnaryCallSettings<GetReservationSlotRequest, ReservationSlotsGetResponse> getSettings() {
     return getSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getHealth. */
+  public UnaryCallSettings<GetHealthReservationSlotRequest, Operation> getHealthSettings() {
+    return getHealthSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getHealth. */
+  public OperationCallSettings<GetHealthReservationSlotRequest, Operation, Operation>
+      getHealthOperationSettings() {
+    return getHealthOperationSettings;
   }
 
   /** Returns the object with the settings used for calls to getVersion. */
@@ -316,7 +334,8 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
             "gapic", GaxProperties.getLibraryVersion(ReservationSlotsStubSettings.class))
         .setTransportToken(
             GaxHttpJsonProperties.getHttpJsonTokenName(),
-            GaxHttpJsonProperties.getHttpJsonVersion());
+            GaxHttpJsonProperties.getHttpJsonVersion())
+        .setApiVersionToken("2026-11-01");
   }
 
   /** Returns a new builder for this class. */
@@ -325,7 +344,7 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -338,6 +357,8 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
     super(settingsBuilder);
 
     getSettings = settingsBuilder.getSettings().build();
+    getHealthSettings = settingsBuilder.getHealthSettings().build();
+    getHealthOperationSettings = settingsBuilder.getHealthOperationSettings().build();
     getVersionSettings = settingsBuilder.getVersionSettings().build();
     getVersionOperationSettings = settingsBuilder.getVersionOperationSettings().build();
     listSettings = settingsBuilder.listSettings().build();
@@ -359,6 +380,11 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
     private final ImmutableList<UnaryCallSettings.Builder<?, ?>> unaryMethodSettingsBuilders;
     private final UnaryCallSettings.Builder<GetReservationSlotRequest, ReservationSlotsGetResponse>
         getSettings;
+    private final UnaryCallSettings.Builder<GetHealthReservationSlotRequest, Operation>
+        getHealthSettings;
+    private final OperationCallSettings.Builder<
+            GetHealthReservationSlotRequest, Operation, Operation>
+        getHealthOperationSettings;
     private final UnaryCallSettings.Builder<GetVersionReservationSlotRequest, Operation>
         getVersionSettings;
     private final OperationCallSettings.Builder<
@@ -417,10 +443,12 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       getSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getHealthSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getHealthOperationSettings = OperationCallSettings.newBuilder();
       getVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getVersionOperationSettings = OperationCallSettings.newBuilder();
       listSettings = PagedCallSettings.newBuilder(LIST_PAGE_STR_FACT);
@@ -429,7 +457,7 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getSettings, getVersionSettings, listSettings, updateSettings);
+              getSettings, getHealthSettings, getVersionSettings, listSettings, updateSettings);
       initDefaults(this);
     }
 
@@ -437,6 +465,8 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
       super(settings);
 
       getSettings = settings.getSettings.toBuilder();
+      getHealthSettings = settings.getHealthSettings.toBuilder();
+      getHealthOperationSettings = settings.getHealthOperationSettings.toBuilder();
       getVersionSettings = settings.getVersionSettings.toBuilder();
       getVersionOperationSettings = settings.getVersionOperationSettings.toBuilder();
       listSettings = settings.listSettings.toBuilder();
@@ -445,7 +475,7 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getSettings, getVersionSettings, listSettings, updateSettings);
+              getSettings, getHealthSettings, getVersionSettings, listSettings, updateSettings);
     }
 
     private static Builder createDefault() {
@@ -467,6 +497,11 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
+          .getHealthSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
           .getVersionSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
@@ -480,6 +515,30 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
           .updateSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
+          .getHealthOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<GetHealthReservationSlotRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Operation.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(Operation.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(500L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(20000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(600000L))
+                      .build()));
 
       builder
           .getVersionOperationSettings()
@@ -552,6 +611,18 @@ public class ReservationSlotsStubSettings extends StubSettings<ReservationSlotsS
     public UnaryCallSettings.Builder<GetReservationSlotRequest, ReservationSlotsGetResponse>
         getSettings() {
       return getSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getHealth. */
+    public UnaryCallSettings.Builder<GetHealthReservationSlotRequest, Operation>
+        getHealthSettings() {
+      return getHealthSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getHealth. */
+    public OperationCallSettings.Builder<GetHealthReservationSlotRequest, Operation, Operation>
+        getHealthOperationSettings() {
+      return getHealthOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to getVersion. */

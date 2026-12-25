@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -48,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
  *     WebRiskServiceV1Beta1Client.create()) {
  *   ThreatType threatType = ThreatType.forNumber(0);
@@ -130,8 +131,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WebRiskServiceV1Beta1Settings
  * to create(). For example:
@@ -143,13 +145,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WebRiskServiceV1Beta1Settings webRiskServiceV1Beta1Settings =
  *     WebRiskServiceV1Beta1Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
  *     WebRiskServiceV1Beta1Client.create(webRiskServiceV1Beta1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceV1Beta1Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -159,11 +164,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WebRiskServiceV1Beta1Settings webRiskServiceV1Beta1Settings =
  *     WebRiskServiceV1Beta1Settings.newBuilder().setEndpoint(myEndpoint).build();
  * WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
  *     WebRiskServiceV1Beta1Client.create(webRiskServiceV1Beta1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceV1Beta1Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -174,11 +182,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WebRiskServiceV1Beta1Settings webRiskServiceV1Beta1Settings =
  *     WebRiskServiceV1Beta1Settings.newHttpJsonBuilder().build();
  * WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
  *     WebRiskServiceV1Beta1Client.create(webRiskServiceV1Beta1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceV1Beta1Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -187,7 +197,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class WebRiskServiceV1Beta1Client implements BackgroundResource {
-  private final WebRiskServiceV1Beta1Settings settings;
+  private final @Nullable WebRiskServiceV1Beta1Settings settings;
   private final WebRiskServiceV1Beta1Stub stub;
 
   /** Constructs an instance of WebRiskServiceV1Beta1Client with default settings. */
@@ -227,7 +237,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final WebRiskServiceV1Beta1Settings getSettings() {
+  public final @Nullable WebRiskServiceV1Beta1Settings getSettings() {
     return settings;
   }
 
@@ -246,7 +256,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   ThreatType threatType = ThreatType.forNumber(0);
@@ -288,7 +298,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   ComputeThreatListDiffRequest request =
@@ -312,7 +322,14 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the most recent threat list diffs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code computeThreatListDiff(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebRiskServiceV1Beta1Settings}.
+   *
+   * <p>Gets the most recent threat list diffs.
    *
    * <p>Sample code:
    *
@@ -321,7 +338,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   ComputeThreatListDiffRequest request =
@@ -353,7 +370,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   String uri = "uri116076";
@@ -383,7 +400,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   SearchUrisRequest request =
@@ -404,7 +421,13 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method is used to check whether a URI is on a given threatList.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchUris(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebRiskServiceV1Beta1Settings}.
+   *
+   * <p>This method is used to check whether a URI is on a given threatList.
    *
    * <p>Sample code:
    *
@@ -413,7 +436,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   SearchUrisRequest request =
@@ -446,7 +469,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   ByteString hashPrefix = ByteString.EMPTY;
@@ -485,7 +508,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   SearchHashesRequest request =
@@ -506,10 +529,16 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the full hashes that match the requested hash prefix. This is used after a hash prefix is
-   * looked up in a threatList and there is a match. The client side threatList only holds partial
-   * hashes so the client must query this method to determine if there is a full hash match of a
-   * threat.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchHashes(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebRiskServiceV1Beta1Settings}.
+   *
+   * <p>Gets the full hashes that match the requested hash prefix. This is used after a hash prefix
+   * is looked up in a threatList and there is a match. The client side threatList only holds
+   * partial hashes so the client must query this method to determine if there is a full hash match
+   * of a threat.
    *
    * <p>Sample code:
    *
@@ -518,7 +547,7 @@ public class WebRiskServiceV1Beta1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceV1Beta1Client webRiskServiceV1Beta1Client =
    *     WebRiskServiceV1Beta1Client.create()) {
    *   SearchHashesRequest request =

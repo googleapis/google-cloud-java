@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The ServiceAttachments API.
+ *
+ * <p>This client uses ServiceAttachments version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -96,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteServiceAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String serviceAttachment)
  *      </ul>
@@ -151,7 +154,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertServiceAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, ServiceAttachment serviceAttachmentResource)
  *      </ul>
@@ -189,7 +192,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchServiceAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String serviceAttachment, ServiceAttachment serviceAttachmentResource)
  *      </ul>
@@ -241,8 +244,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ServiceAttachmentsSettings to
  * create(). For example:
@@ -254,13 +258,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ServiceAttachmentsSettings serviceAttachmentsSettings =
  *     ServiceAttachmentsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ServiceAttachmentsClient serviceAttachmentsClient =
  *     ServiceAttachmentsClient.create(serviceAttachmentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceAttachmentsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -270,11 +277,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ServiceAttachmentsSettings serviceAttachmentsSettings =
  *     ServiceAttachmentsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ServiceAttachmentsClient serviceAttachmentsClient =
  *     ServiceAttachmentsClient.create(serviceAttachmentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceAttachmentsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -282,7 +292,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ServiceAttachmentsClient implements BackgroundResource {
-  private final ServiceAttachmentsSettings settings;
+  private final @Nullable ServiceAttachmentsSettings settings;
   private final ServiceAttachmentsStub stub;
 
   /** Constructs an instance of ServiceAttachmentsClient with default settings. */
@@ -322,7 +332,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ServiceAttachmentsSettings getSettings() {
+  public final @Nullable ServiceAttachmentsSettings getSettings() {
     return settings;
   }
 
@@ -345,7 +355,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, ServiceAttachmentsScopedList> element :
@@ -379,7 +389,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   AggregatedListServiceAttachmentsRequest request =
    *       AggregatedListServiceAttachmentsRequest.newBuilder()
@@ -389,7 +399,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, ServiceAttachmentsScopedList> element :
@@ -422,7 +431,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   AggregatedListServiceAttachmentsRequest request =
    *       AggregatedListServiceAttachmentsRequest.newBuilder()
@@ -432,7 +441,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, ServiceAttachmentsScopedList>> future =
@@ -451,7 +459,14 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all ServiceAttachment resources, regional and global, available to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceAttachmentsSettings}.
+   *
+   * <p>Retrieves the list of all ServiceAttachment resources, regional and global, available to the
    * specified project.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
@@ -464,7 +479,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   AggregatedListServiceAttachmentsRequest request =
    *       AggregatedListServiceAttachmentsRequest.newBuilder()
@@ -474,7 +489,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -503,6 +517,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
   /**
    * Deletes the specified ServiceAttachment in the given scope
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -510,7 +534,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -523,7 +547,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region of this request.
    * @param serviceAttachment Name of the ServiceAttachment resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String serviceAttachment) {
@@ -540,6 +563,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
   /**
    * Deletes the specified ServiceAttachment in the given scope
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -547,7 +580,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   DeleteServiceAttachmentRequest request =
    *       DeleteServiceAttachmentRequest.newBuilder()
@@ -561,7 +594,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteServiceAttachmentRequest request) {
@@ -570,7 +602,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified ServiceAttachment in the given scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceAttachmentsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified ServiceAttachment in the given scope
    *
    * <p>Sample code:
    *
@@ -579,7 +620,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   DeleteServiceAttachmentRequest request =
    *       DeleteServiceAttachmentRequest.newBuilder()
@@ -602,7 +643,15 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified ServiceAttachment in the given scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceAttachmentsSettings}.
+   *
+   * <p>Deletes the specified ServiceAttachment in the given scope
    *
    * <p>Sample code:
    *
@@ -611,7 +660,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   DeleteServiceAttachmentRequest request =
    *       DeleteServiceAttachmentRequest.newBuilder()
@@ -641,7 +690,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -676,7 +725,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   GetServiceAttachmentRequest request =
    *       GetServiceAttachmentRequest.newBuilder()
@@ -698,7 +747,13 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified ServiceAttachment resource in the given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ServiceAttachmentsSettings}.
+   *
+   * <p>Returns the specified ServiceAttachment resource in the given scope.
    *
    * <p>Sample code:
    *
@@ -707,7 +762,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   GetServiceAttachmentRequest request =
    *       GetServiceAttachmentRequest.newBuilder()
@@ -739,7 +794,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -775,7 +830,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   GetIamPolicyServiceAttachmentRequest request =
    *       GetIamPolicyServiceAttachmentRequest.newBuilder()
@@ -797,7 +852,13 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ServiceAttachmentsSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -807,7 +868,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   GetIamPolicyServiceAttachmentRequest request =
    *       GetIamPolicyServiceAttachmentRequest.newBuilder()
@@ -832,6 +893,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * Creates a ServiceAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -839,7 +910,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -852,7 +923,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region of this request.
    * @param serviceAttachmentResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, ServiceAttachment serviceAttachmentResource) {
@@ -870,6 +940,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * Creates a ServiceAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -877,7 +957,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   InsertServiceAttachmentRequest request =
    *       InsertServiceAttachmentRequest.newBuilder()
@@ -891,7 +971,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertServiceAttachmentRequest request) {
@@ -900,7 +979,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ServiceAttachment in the specified project in the given scope using the parameters
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceAttachmentsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a ServiceAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
    * <p>Sample code:
@@ -910,7 +998,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   InsertServiceAttachmentRequest request =
    *       InsertServiceAttachmentRequest.newBuilder()
@@ -933,7 +1021,15 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ServiceAttachment in the specified project in the given scope using the parameters
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceAttachmentsSettings}.
+   *
+   * <p>Creates a ServiceAttachment in the specified project in the given scope using the parameters
    * that are included in the request.
    *
    * <p>Sample code:
@@ -943,7 +1039,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   InsertServiceAttachmentRequest request =
    *       InsertServiceAttachmentRequest.newBuilder()
@@ -973,7 +1069,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1005,7 +1101,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   ListServiceAttachmentsRequest request =
    *       ListServiceAttachmentsRequest.newBuilder()
@@ -1015,7 +1111,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (ServiceAttachment element : serviceAttachmentsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1041,7 +1136,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   ListServiceAttachmentsRequest request =
    *       ListServiceAttachmentsRequest.newBuilder()
@@ -1051,7 +1146,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<ServiceAttachment> future =
    *       serviceAttachmentsClient.listPagedCallable().futureCall(request);
@@ -1068,7 +1162,14 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the ServiceAttachments for a project in the given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceAttachmentsSettings}.
+   *
+   * <p>Lists the ServiceAttachments for a project in the given scope.
    *
    * <p>Sample code:
    *
@@ -1077,7 +1178,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   ListServiceAttachmentsRequest request =
    *       ListServiceAttachmentsRequest.newBuilder()
@@ -1087,7 +1188,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     ServiceAttachmentList response = serviceAttachmentsClient.listCallable().call(request);
@@ -1113,6 +1213,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * Patches the specified ServiceAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1120,7 +1230,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1138,7 +1248,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * @param serviceAttachment The resource id of the ServiceAttachment to patch. It should conform
    *     to RFC1035 resource name or be a string form on an unsigned long number.
    * @param serviceAttachmentResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1160,6 +1269,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * Patches the specified ServiceAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1167,7 +1286,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   PatchServiceAttachmentRequest request =
    *       PatchServiceAttachmentRequest.newBuilder()
@@ -1182,7 +1301,6 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchServiceAttachmentRequest request) {
@@ -1191,7 +1309,16 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified ServiceAttachment resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceAttachmentsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified ServiceAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1201,7 +1328,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   PatchServiceAttachmentRequest request =
    *       PatchServiceAttachmentRequest.newBuilder()
@@ -1225,7 +1352,15 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified ServiceAttachment resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ServiceAttachmentsSettings}.
+   *
+   * <p>Patches the specified ServiceAttachment resource with the data included in the request. This
    * method supports PATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1235,7 +1370,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   PatchServiceAttachmentRequest request =
    *       PatchServiceAttachmentRequest.newBuilder()
@@ -1266,7 +1401,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1311,7 +1446,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   SetIamPolicyServiceAttachmentRequest request =
    *       SetIamPolicyServiceAttachmentRequest.newBuilder()
@@ -1333,7 +1468,13 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ServiceAttachmentsSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1342,7 +1483,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   SetIamPolicyServiceAttachmentRequest request =
    *       SetIamPolicyServiceAttachmentRequest.newBuilder()
@@ -1373,7 +1514,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1418,7 +1559,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   TestIamPermissionsServiceAttachmentRequest request =
    *       TestIamPermissionsServiceAttachmentRequest.newBuilder()
@@ -1441,7 +1582,14 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServiceAttachmentsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1450,7 +1598,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceAttachmentsClient serviceAttachmentsClient = ServiceAttachmentsClient.create()) {
    *   TestIamPermissionsServiceAttachmentRequest request =
    *       TestIamPermissionsServiceAttachmentRequest.newBuilder()
@@ -1537,12 +1685,13 @@ public class ServiceAttachmentsClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListServiceAttachmentsRequest,
                 ServiceAttachmentAggregatedList,
                 Map.Entry<String, ServiceAttachmentsScopedList>>
             context,
-        ServiceAttachmentAggregatedList response) {
+        @Nullable ServiceAttachmentAggregatedList response) {
       super(context, response);
     }
 
@@ -1552,18 +1701,20 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListServiceAttachmentsRequest,
                 ServiceAttachmentAggregatedList,
                 Map.Entry<String, ServiceAttachmentsScopedList>>
             context,
-        ServiceAttachmentAggregatedList response) {
+        @Nullable ServiceAttachmentAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListServiceAttachmentsRequest,
                 ServiceAttachmentAggregatedList,
                 Map.Entry<String, ServiceAttachmentsScopedList>>
@@ -1581,7 +1732,8 @@ public class ServiceAttachmentsClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1591,7 +1743,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1624,9 +1776,10 @@ public class ServiceAttachmentsClient implements BackgroundResource {
           ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment, ListPage> {
 
     private ListPage(
-        PageContext<ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment>
+        @Nullable
+            PageContext<ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment>
             context,
-        ServiceAttachmentList response) {
+        @Nullable ServiceAttachmentList response) {
       super(context, response);
     }
 
@@ -1636,15 +1789,17 @@ public class ServiceAttachmentsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment>
+        @Nullable
+            PageContext<ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment>
             context,
-        ServiceAttachmentList response) {
+        @Nullable ServiceAttachmentList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment>
+        @Nullable
+            PageContext<ListServiceAttachmentsRequest, ServiceAttachmentList, ServiceAttachment>
             context,
         ApiFuture<ServiceAttachmentList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1659,7 +1814,7 @@ public class ServiceAttachmentsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1668,7 +1823,8 @@ public class ServiceAttachmentsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

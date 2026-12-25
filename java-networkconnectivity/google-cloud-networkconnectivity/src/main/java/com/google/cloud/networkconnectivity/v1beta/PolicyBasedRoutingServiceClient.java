@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
  *     PolicyBasedRoutingServiceClient.create()) {
  *   PolicyBasedRouteName name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]");
@@ -127,7 +128,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPolicyBasedRouteAsync(CreatePolicyBasedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPolicyBasedRouteAsync(LocationName parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId)
  *           <li><p> createPolicyBasedRouteAsync(String parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId)
@@ -147,7 +148,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePolicyBasedRouteAsync(DeletePolicyBasedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePolicyBasedRouteAsync(PolicyBasedRouteName name)
  *           <li><p> deletePolicyBasedRouteAsync(String name)
@@ -161,8 +162,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.This method can be called in two ways:
- * <p> &#42;   &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;   &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or other locations specifically visibleto the project.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -238,8 +240,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PolicyBasedRoutingServiceSettings to create(). For example:
@@ -251,13 +254,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PolicyBasedRoutingServiceSettings policyBasedRoutingServiceSettings =
  *     PolicyBasedRoutingServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
  *     PolicyBasedRoutingServiceClient.create(policyBasedRoutingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBasedRoutingServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -267,11 +273,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PolicyBasedRoutingServiceSettings policyBasedRoutingServiceSettings =
  *     PolicyBasedRoutingServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
  *     PolicyBasedRoutingServiceClient.create(policyBasedRoutingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBasedRoutingServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -280,7 +289,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class PolicyBasedRoutingServiceClient implements BackgroundResource {
-  private final PolicyBasedRoutingServiceSettings settings;
+  private final @Nullable PolicyBasedRoutingServiceSettings settings;
   private final PolicyBasedRoutingServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -325,7 +334,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final PolicyBasedRoutingServiceSettings getSettings() {
+  public final @Nullable PolicyBasedRoutingServiceSettings getSettings() {
     return settings;
   }
 
@@ -352,7 +361,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -366,7 +375,8 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource's name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPolicyBasedRoutesPagedResponse listPolicyBasedRoutes(LocationName parent) {
+  public final ListPolicyBasedRoutesPagedResponse listPolicyBasedRoutes(
+      @Nullable LocationName parent) {
     ListPolicyBasedRoutesRequest request =
         ListPolicyBasedRoutesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -385,7 +395,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -416,7 +426,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListPolicyBasedRoutesRequest request =
@@ -453,7 +463,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListPolicyBasedRoutesRequest request =
@@ -480,7 +490,14 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists policy-based routes in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPolicyBasedRoutes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Lists policy-based routes in a given project and location.
    *
    * <p>Sample code:
    *
@@ -489,7 +506,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListPolicyBasedRoutesRequest request =
@@ -532,7 +549,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   PolicyBasedRouteName name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]");
@@ -543,7 +560,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * @param name Required. Name of the PolicyBasedRoute resource to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PolicyBasedRoute getPolicyBasedRoute(PolicyBasedRouteName name) {
+  public final PolicyBasedRoute getPolicyBasedRoute(@Nullable PolicyBasedRouteName name) {
     GetPolicyBasedRouteRequest request =
         GetPolicyBasedRouteRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -562,7 +579,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]").toString();
@@ -590,7 +607,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetPolicyBasedRouteRequest request =
@@ -610,7 +627,14 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single policy-based route.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicyBasedRoute(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Gets details of a single policy-based route.
    *
    * <p>Sample code:
    *
@@ -619,7 +643,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetPolicyBasedRouteRequest request =
@@ -642,6 +666,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
   /**
    * Creates a new policy-based route in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -649,7 +683,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -671,10 +705,9 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    *     character must be a lowercase letter, and all following characters (except for the last
    *     character) must be a dash, lowercase letter, or digit. The last character must be a
    *     lowercase letter or digit.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBasedRoute, OperationMetadata> createPolicyBasedRouteAsync(
-      LocationName parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId) {
+      @Nullable LocationName parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId) {
     CreatePolicyBasedRouteRequest request =
         CreatePolicyBasedRouteRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -688,6 +721,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
   /**
    * Creates a new policy-based route in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -695,7 +738,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -717,7 +760,6 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    *     character must be a lowercase letter, and all following characters (except for the last
    *     character) must be a dash, lowercase letter, or digit. The last character must be a
    *     lowercase letter or digit.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBasedRoute, OperationMetadata> createPolicyBasedRouteAsync(
       String parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId) {
@@ -734,6 +776,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
   /**
    * Creates a new policy-based route in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -741,7 +793,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   CreatePolicyBasedRouteRequest request =
@@ -757,7 +809,6 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBasedRoute, OperationMetadata> createPolicyBasedRouteAsync(
       CreatePolicyBasedRouteRequest request) {
@@ -766,7 +817,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new policy-based route in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPolicyBasedRouteAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBasedRoutingServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new policy-based route in a given project and location.
    *
    * <p>Sample code:
    *
@@ -775,7 +835,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   CreatePolicyBasedRouteRequest request =
@@ -801,7 +861,15 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new policy-based route in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPolicyBasedRouteAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Creates a new policy-based route in a given project and location.
    *
    * <p>Sample code:
    *
@@ -810,7 +878,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   CreatePolicyBasedRouteRequest request =
@@ -836,6 +904,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
   /**
    * Deletes a single policy-based route.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -843,7 +921,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   PolicyBasedRouteName name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]");
@@ -852,10 +930,9 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the policy-based route resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBasedRouteAsync(
-      PolicyBasedRouteName name) {
+      @Nullable PolicyBasedRouteName name) {
     DeletePolicyBasedRouteRequest request =
         DeletePolicyBasedRouteRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -867,6 +944,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
   /**
    * Deletes a single policy-based route.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -874,7 +961,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]").toString();
@@ -883,7 +970,6 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the policy-based route resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBasedRouteAsync(String name) {
     DeletePolicyBasedRouteRequest request =
@@ -895,6 +981,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
   /**
    * Deletes a single policy-based route.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -902,7 +998,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   DeletePolicyBasedRouteRequest request =
@@ -915,7 +1011,6 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBasedRouteAsync(
       DeletePolicyBasedRouteRequest request) {
@@ -924,7 +1019,16 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single policy-based route.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePolicyBasedRouteAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBasedRoutingServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single policy-based route.
    *
    * <p>Sample code:
    *
@@ -933,7 +1037,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   DeletePolicyBasedRouteRequest request =
@@ -957,7 +1061,15 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single policy-based route.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePolicyBasedRouteAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Deletes a single policy-based route.
    *
    * <p>Sample code:
    *
@@ -966,7 +1078,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   DeletePolicyBasedRouteRequest request =
@@ -988,13 +1100,19 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Lists information about the supported locations for this service.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1003,7 +1121,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1028,13 +1146,19 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Lists information about the supported locations for this service.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1043,7 +1167,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1069,13 +1193,26 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBasedRoutingServiceSettings}.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1084,7 +1221,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1125,7 +1262,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1142,7 +1279,13 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1151,7 +1294,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1179,7 +1322,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1201,7 +1344,13 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1212,7 +1361,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1244,7 +1393,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1265,7 +1414,13 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1275,7 +1430,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1310,7 +1465,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1332,8 +1487,15 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBasedRoutingServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1346,7 +1508,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1429,9 +1591,11 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
           ListPolicyBasedRoutesPage> {
 
     private ListPolicyBasedRoutesPage(
-        PageContext<ListPolicyBasedRoutesRequest, ListPolicyBasedRoutesResponse, PolicyBasedRoute>
+        @Nullable
+            PageContext<
+                ListPolicyBasedRoutesRequest, ListPolicyBasedRoutesResponse, PolicyBasedRoute>
             context,
-        ListPolicyBasedRoutesResponse response) {
+        @Nullable ListPolicyBasedRoutesResponse response) {
       super(context, response);
     }
 
@@ -1441,15 +1605,19 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
     @Override
     protected ListPolicyBasedRoutesPage createPage(
-        PageContext<ListPolicyBasedRoutesRequest, ListPolicyBasedRoutesResponse, PolicyBasedRoute>
+        @Nullable
+            PageContext<
+                ListPolicyBasedRoutesRequest, ListPolicyBasedRoutesResponse, PolicyBasedRoute>
             context,
-        ListPolicyBasedRoutesResponse response) {
+        @Nullable ListPolicyBasedRoutesResponse response) {
       return new ListPolicyBasedRoutesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPolicyBasedRoutesPage> createPageAsync(
-        PageContext<ListPolicyBasedRoutesRequest, ListPolicyBasedRoutesResponse, PolicyBasedRoute>
+        @Nullable
+            PageContext<
+                ListPolicyBasedRoutesRequest, ListPolicyBasedRoutesResponse, PolicyBasedRoute>
             context,
         ApiFuture<ListPolicyBasedRoutesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1465,7 +1633,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
           ListPolicyBasedRoutesFixedSizeCollection> {
 
     private ListPolicyBasedRoutesFixedSizeCollection(
-        List<ListPolicyBasedRoutesPage> pages, int collectionSize) {
+        @Nullable List<ListPolicyBasedRoutesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1475,7 +1643,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
     @Override
     protected ListPolicyBasedRoutesFixedSizeCollection createCollection(
-        List<ListPolicyBasedRoutesPage> pages, int collectionSize) {
+        @Nullable List<ListPolicyBasedRoutesPage> pages, int collectionSize) {
       return new ListPolicyBasedRoutesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1509,8 +1677,8 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1520,14 +1688,14 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1541,7 +1709,8 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1551,7 +1720,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

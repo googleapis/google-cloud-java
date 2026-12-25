@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
  *   ContentName name = ContentName.of("[NETWORK_CODE]", "[CONTENT]");
  *   Content response = contentServiceClient.getContent(name);
@@ -64,7 +65,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetContent</td>
- *      <td><p> API to retrieve a `Content` object.</td>
+ *      <td><p> Retrieves a `Content` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -83,7 +84,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListContent</td>
- *      <td><p> API to retrieve a list of `Content` objects.</td>
+ *      <td><p> Lists `Content` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -106,8 +107,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContentServiceSettings to
  * create(). For example:
@@ -119,12 +121,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContentServiceSettings contentServiceSettings =
  *     ContentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContentServiceClient contentServiceClient = ContentServiceClient.create(contentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -134,10 +139,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContentServiceSettings contentServiceSettings =
  *     ContentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContentServiceClient contentServiceClient = ContentServiceClient.create(contentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -145,7 +153,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ContentServiceClient implements BackgroundResource {
-  private final ContentServiceSettings settings;
+  private final @Nullable ContentServiceSettings settings;
   private final ContentServiceStub stub;
 
   /** Constructs an instance of ContentServiceClient with default settings. */
@@ -185,7 +193,7 @@ public class ContentServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ContentServiceSettings getSettings() {
+  public final @Nullable ContentServiceSettings getSettings() {
     return settings;
   }
 
@@ -195,7 +203,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Content` object.
+   * Retrieves a `Content` object.
    *
    * <p>Sample code:
    *
@@ -204,7 +212,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   ContentName name = ContentName.of("[NETWORK_CODE]", "[CONTENT]");
    *   Content response = contentServiceClient.getContent(name);
@@ -215,7 +223,7 @@ public class ContentServiceClient implements BackgroundResource {
    *     `networks/{network_code}/content/{content_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Content getContent(ContentName name) {
+  public final Content getContent(@Nullable ContentName name) {
     GetContentRequest request =
         GetContentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getContent(request);
@@ -223,7 +231,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Content` object.
+   * Retrieves a `Content` object.
    *
    * <p>Sample code:
    *
@@ -232,7 +240,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   String name = ContentName.of("[NETWORK_CODE]", "[CONTENT]").toString();
    *   Content response = contentServiceClient.getContent(name);
@@ -250,7 +258,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Content` object.
+   * Retrieves a `Content` object.
    *
    * <p>Sample code:
    *
@@ -259,7 +267,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   GetContentRequest request =
    *       GetContentRequest.newBuilder()
@@ -278,7 +286,13 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Content` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContentServiceSettings}.
+   *
+   * <p>Retrieves a `Content` object.
    *
    * <p>Sample code:
    *
@@ -287,7 +301,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   GetContentRequest request =
    *       GetContentRequest.newBuilder()
@@ -305,7 +319,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Content` objects.
+   * Lists `Content` objects.
    *
    * <p>Sample code:
    *
@@ -314,7 +328,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Content element : contentServiceClient.listContent(parent).iterateAll()) {
@@ -327,7 +341,7 @@ public class ContentServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListContentPagedResponse listContent(NetworkName parent) {
+  public final ListContentPagedResponse listContent(@Nullable NetworkName parent) {
     ListContentRequest request =
         ListContentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -337,7 +351,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Content` objects.
+   * Lists `Content` objects.
    *
    * <p>Sample code:
    *
@@ -346,7 +360,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Content element : contentServiceClient.listContent(parent).iterateAll()) {
@@ -366,7 +380,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Content` objects.
+   * Lists `Content` objects.
    *
    * <p>Sample code:
    *
@@ -375,7 +389,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   ListContentRequest request =
    *       ListContentRequest.newBuilder()
@@ -401,7 +415,7 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Content` objects.
+   * Lists `Content` objects.
    *
    * <p>Sample code:
    *
@@ -410,7 +424,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   ListContentRequest request =
    *       ListContentRequest.newBuilder()
@@ -437,7 +451,14 @@ public class ContentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Content` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContent(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContentServiceSettings}.
+   *
+   * <p>Lists `Content` objects.
    *
    * <p>Sample code:
    *
@@ -446,7 +467,7 @@ public class ContentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
    *   ListContentRequest request =
    *       ListContentRequest.newBuilder()
@@ -532,8 +553,8 @@ public class ContentServiceClient implements BackgroundResource {
       extends AbstractPage<ListContentRequest, ListContentResponse, Content, ListContentPage> {
 
     private ListContentPage(
-        PageContext<ListContentRequest, ListContentResponse, Content> context,
-        ListContentResponse response) {
+        @Nullable PageContext<ListContentRequest, ListContentResponse, Content> context,
+        @Nullable ListContentResponse response) {
       super(context, response);
     }
 
@@ -543,14 +564,14 @@ public class ContentServiceClient implements BackgroundResource {
 
     @Override
     protected ListContentPage createPage(
-        PageContext<ListContentRequest, ListContentResponse, Content> context,
-        ListContentResponse response) {
+        @Nullable PageContext<ListContentRequest, ListContentResponse, Content> context,
+        @Nullable ListContentResponse response) {
       return new ListContentPage(context, response);
     }
 
     @Override
     public ApiFuture<ListContentPage> createPageAsync(
-        PageContext<ListContentRequest, ListContentResponse, Content> context,
+        @Nullable PageContext<ListContentRequest, ListContentResponse, Content> context,
         ApiFuture<ListContentResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -564,7 +585,8 @@ public class ContentServiceClient implements BackgroundResource {
           ListContentPage,
           ListContentFixedSizeCollection> {
 
-    private ListContentFixedSizeCollection(List<ListContentPage> pages, int collectionSize) {
+    private ListContentFixedSizeCollection(
+        @Nullable List<ListContentPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -574,7 +596,7 @@ public class ContentServiceClient implements BackgroundResource {
 
     @Override
     protected ListContentFixedSizeCollection createCollection(
-        List<ListContentPage> pages, int collectionSize) {
+        @Nullable List<ListContentPage> pages, int collectionSize) {
       return new ListContentFixedSizeCollection(pages, collectionSize);
     }
   }

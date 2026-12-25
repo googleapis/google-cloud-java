@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
  *   ContactName name = ContactName.of("[NETWORK_CODE]", "[CONTACT]");
  *   Contact response = contactServiceClient.getContact(name);
@@ -65,7 +66,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetContact</td>
- *      <td><p> API to retrieve a `Contact` object.</td>
+ *      <td><p> Retrieves a `Contact` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -84,7 +85,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListContacts</td>
- *      <td><p> API to retrieve a list of `Contact` objects.</td>
+ *      <td><p> Lists `Contact` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -104,7 +105,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateContact</td>
- *      <td><p> API to create a `Contact` object.</td>
+ *      <td><p> Creates a `Contact` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -123,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateContacts</td>
- *      <td><p> API to batch create `Contact` objects.</td>
+ *      <td><p> Creates `Contact` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -139,7 +140,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateContact</td>
- *      <td><p> API to update a `Contact` object.</td>
+ *      <td><p> Updates a `Contact` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -157,7 +158,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateContacts</td>
- *      <td><p> API to batch update `Contact` objects.</td>
+ *      <td><p> Batch updates `Contact` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -176,8 +177,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContactServiceSettings to
  * create(). For example:
@@ -189,12 +191,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContactServiceSettings contactServiceSettings =
  *     ContactServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContactServiceClient contactServiceClient = ContactServiceClient.create(contactServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -204,10 +209,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContactServiceSettings contactServiceSettings =
  *     ContactServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContactServiceClient contactServiceClient = ContactServiceClient.create(contactServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -215,7 +223,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ContactServiceClient implements BackgroundResource {
-  private final ContactServiceSettings settings;
+  private final @Nullable ContactServiceSettings settings;
   private final ContactServiceStub stub;
 
   /** Constructs an instance of ContactServiceClient with default settings. */
@@ -255,7 +263,7 @@ public class ContactServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ContactServiceSettings getSettings() {
+  public final @Nullable ContactServiceSettings getSettings() {
     return settings;
   }
 
@@ -265,7 +273,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Contact` object.
+   * Retrieves a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -274,7 +282,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ContactName name = ContactName.of("[NETWORK_CODE]", "[CONTACT]");
    *   Contact response = contactServiceClient.getContact(name);
@@ -285,7 +293,7 @@ public class ContactServiceClient implements BackgroundResource {
    *     `networks/{network_code}/contacts/{contact_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Contact getContact(ContactName name) {
+  public final Contact getContact(@Nullable ContactName name) {
     GetContactRequest request =
         GetContactRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getContact(request);
@@ -293,7 +301,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Contact` object.
+   * Retrieves a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -302,7 +310,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String name = ContactName.of("[NETWORK_CODE]", "[CONTACT]").toString();
    *   Contact response = contactServiceClient.getContact(name);
@@ -320,7 +328,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Contact` object.
+   * Retrieves a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -329,7 +337,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   GetContactRequest request =
    *       GetContactRequest.newBuilder()
@@ -348,7 +356,13 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Contact` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactServiceSettings}.
+   *
+   * <p>Retrieves a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -357,7 +371,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   GetContactRequest request =
    *       GetContactRequest.newBuilder()
@@ -375,7 +389,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Contact` objects.
+   * Lists `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -384,7 +398,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Contact element : contactServiceClient.listContacts(parent).iterateAll()) {
@@ -397,7 +411,7 @@ public class ContactServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListContactsPagedResponse listContacts(NetworkName parent) {
+  public final ListContactsPagedResponse listContacts(@Nullable NetworkName parent) {
     ListContactsRequest request =
         ListContactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -407,7 +421,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Contact` objects.
+   * Lists `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -416,7 +430,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Contact element : contactServiceClient.listContacts(parent).iterateAll()) {
@@ -436,7 +450,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Contact` objects.
+   * Lists `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -445,7 +459,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ListContactsRequest request =
    *       ListContactsRequest.newBuilder()
@@ -471,7 +485,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Contact` objects.
+   * Lists `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -480,7 +494,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ListContactsRequest request =
    *       ListContactsRequest.newBuilder()
@@ -507,7 +521,14 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Contact` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContacts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactServiceSettings}.
+   *
+   * <p>Lists `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -516,7 +537,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ListContactsRequest request =
    *       ListContactsRequest.newBuilder()
@@ -548,7 +569,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Contact` object.
+   * Creates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -557,7 +578,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Contact contact = Contact.newBuilder().build();
@@ -570,7 +591,7 @@ public class ContactServiceClient implements BackgroundResource {
    * @param contact Required. The `Contact` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Contact createContact(NetworkName parent, Contact contact) {
+  public final Contact createContact(@Nullable NetworkName parent, Contact contact) {
     CreateContactRequest request =
         CreateContactRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -581,7 +602,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Contact` object.
+   * Creates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -590,7 +611,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Contact contact = Contact.newBuilder().build();
@@ -611,7 +632,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Contact` object.
+   * Creates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -620,7 +641,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   CreateContactRequest request =
    *       CreateContactRequest.newBuilder()
@@ -640,7 +661,13 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Contact` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactServiceSettings}.
+   *
+   * <p>Creates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -649,7 +676,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   CreateContactRequest request =
    *       CreateContactRequest.newBuilder()
@@ -668,7 +695,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Contact` objects.
+   * Creates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -677,7 +704,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateContactRequest> requests = new ArrayList<>();
@@ -694,7 +721,7 @@ public class ContactServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateContactsResponse batchCreateContacts(
-      NetworkName parent, List<CreateContactRequest> requests) {
+      @Nullable NetworkName parent, List<CreateContactRequest> requests) {
     BatchCreateContactsRequest request =
         BatchCreateContactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -705,7 +732,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Contact` objects.
+   * Creates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -714,7 +741,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateContactRequest> requests = new ArrayList<>();
@@ -739,7 +766,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Contact` objects.
+   * Creates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -748,7 +775,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchCreateContactsRequest request =
    *       BatchCreateContactsRequest.newBuilder()
@@ -768,7 +795,14 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Contact` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateContacts(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactServiceSettings}.
+   *
+   * <p>Creates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -777,7 +811,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchCreateContactsRequest request =
    *       BatchCreateContactsRequest.newBuilder()
@@ -798,7 +832,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Contact` object.
+   * Updates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -807,7 +841,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   Contact contact = Contact.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -828,7 +862,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Contact` object.
+   * Updates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -837,7 +871,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   UpdateContactRequest request =
    *       UpdateContactRequest.newBuilder()
@@ -857,7 +891,13 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Contact` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactServiceSettings}.
+   *
+   * <p>Updates a `Contact` object.
    *
    * <p>Sample code:
    *
@@ -866,7 +906,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   UpdateContactRequest request =
    *       UpdateContactRequest.newBuilder()
@@ -885,7 +925,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Contact` objects.
+   * Batch updates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -894,7 +934,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateContactRequest> requests = new ArrayList<>();
@@ -911,7 +951,7 @@ public class ContactServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateContactsResponse batchUpdateContacts(
-      NetworkName parent, List<UpdateContactRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateContactRequest> requests) {
     BatchUpdateContactsRequest request =
         BatchUpdateContactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -922,7 +962,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Contact` objects.
+   * Batch updates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -931,7 +971,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateContactRequest> requests = new ArrayList<>();
@@ -956,7 +996,7 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Contact` objects.
+   * Batch updates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -965,7 +1005,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchUpdateContactsRequest request =
    *       BatchUpdateContactsRequest.newBuilder()
@@ -985,7 +1025,14 @@ public class ContactServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Contact` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateContacts(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactServiceSettings}.
+   *
+   * <p>Batch updates `Contact` objects.
    *
    * <p>Sample code:
    *
@@ -994,7 +1041,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchUpdateContactsRequest request =
    *       BatchUpdateContactsRequest.newBuilder()
@@ -1071,8 +1118,8 @@ public class ContactServiceClient implements BackgroundResource {
       extends AbstractPage<ListContactsRequest, ListContactsResponse, Contact, ListContactsPage> {
 
     private ListContactsPage(
-        PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
-        ListContactsResponse response) {
+        @Nullable PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
+        @Nullable ListContactsResponse response) {
       super(context, response);
     }
 
@@ -1082,14 +1129,14 @@ public class ContactServiceClient implements BackgroundResource {
 
     @Override
     protected ListContactsPage createPage(
-        PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
-        ListContactsResponse response) {
+        @Nullable PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
+        @Nullable ListContactsResponse response) {
       return new ListContactsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListContactsPage> createPageAsync(
-        PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
+        @Nullable PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
         ApiFuture<ListContactsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1103,7 +1150,8 @@ public class ContactServiceClient implements BackgroundResource {
           ListContactsPage,
           ListContactsFixedSizeCollection> {
 
-    private ListContactsFixedSizeCollection(List<ListContactsPage> pages, int collectionSize) {
+    private ListContactsFixedSizeCollection(
+        @Nullable List<ListContactsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1113,7 +1161,7 @@ public class ContactServiceClient implements BackgroundResource {
 
     @Override
     protected ListContactsFixedSizeCollection createCollection(
-        List<ListContactsPage> pages, int collectionSize) {
+        @Nullable List<ListContactsPage> pages, int collectionSize) {
       return new ListContactsFixedSizeCollection(pages, collectionSize);
     }
   }

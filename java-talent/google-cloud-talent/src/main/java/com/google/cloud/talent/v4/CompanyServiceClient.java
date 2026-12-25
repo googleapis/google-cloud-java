@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
  *   TenantName parent = TenantName.of("[PROJECT]", "[TENANT]");
  *   Company company = Company.newBuilder().build();
@@ -165,8 +166,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CompanyServiceSettings to
  * create(). For example:
@@ -178,12 +180,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CompanyServiceSettings companyServiceSettings =
  *     CompanyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CompanyServiceClient companyServiceClient = CompanyServiceClient.create(companyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * companyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -193,10 +198,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CompanyServiceSettings companyServiceSettings =
  *     CompanyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CompanyServiceClient companyServiceClient = CompanyServiceClient.create(companyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * companyServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -207,10 +215,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CompanyServiceSettings companyServiceSettings =
  *     CompanyServiceSettings.newHttpJsonBuilder().build();
  * CompanyServiceClient companyServiceClient = CompanyServiceClient.create(companyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * companyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -218,7 +228,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CompanyServiceClient implements BackgroundResource {
-  private final CompanyServiceSettings settings;
+  private final @Nullable CompanyServiceSettings settings;
   private final CompanyServiceStub stub;
 
   /** Constructs an instance of CompanyServiceClient with default settings. */
@@ -258,7 +268,7 @@ public class CompanyServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CompanyServiceSettings getSettings() {
+  public final @Nullable CompanyServiceSettings getSettings() {
     return settings;
   }
 
@@ -277,7 +287,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   TenantName parent = TenantName.of("[PROJECT]", "[TENANT]");
    *   Company company = Company.newBuilder().build();
@@ -291,7 +301,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * @param company Required. The company to be created.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Company createCompany(TenantName parent, Company company) {
+  public final Company createCompany(@Nullable TenantName parent, Company company) {
     CreateCompanyRequest request =
         CreateCompanyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -311,7 +321,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   String parent = TenantName.of("[PROJECT]", "[TENANT]").toString();
    *   Company company = Company.newBuilder().build();
@@ -342,7 +352,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   CreateCompanyRequest request =
    *       CreateCompanyRequest.newBuilder()
@@ -362,7 +372,13 @@ public class CompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new company entity.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCompany(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CompanyServiceSettings}.
+   *
+   * <p>Creates a new company entity.
    *
    * <p>Sample code:
    *
@@ -371,7 +387,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   CreateCompanyRequest request =
    *       CreateCompanyRequest.newBuilder()
@@ -399,7 +415,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   CompanyName name = CompanyName.of("[PROJECT]", "[TENANT]", "[COMPANY]");
    *   Company response = companyServiceClient.getCompany(name);
@@ -411,7 +427,7 @@ public class CompanyServiceClient implements BackgroundResource {
    *     example, "projects/api-test-project/tenants/foo/companies/bar".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Company getCompany(CompanyName name) {
+  public final Company getCompany(@Nullable CompanyName name) {
     GetCompanyRequest request =
         GetCompanyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCompany(request);
@@ -428,7 +444,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   String name = CompanyName.of("[PROJECT]", "[TENANT]", "[COMPANY]").toString();
    *   Company response = companyServiceClient.getCompany(name);
@@ -456,7 +472,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   GetCompanyRequest request =
    *       GetCompanyRequest.newBuilder()
@@ -475,7 +491,13 @@ public class CompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves specified company.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCompany(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CompanyServiceSettings}.
+   *
+   * <p>Retrieves specified company.
    *
    * <p>Sample code:
    *
@@ -484,7 +506,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   GetCompanyRequest request =
    *       GetCompanyRequest.newBuilder()
@@ -511,7 +533,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   Company company = Company.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -545,7 +567,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   UpdateCompanyRequest request =
    *       UpdateCompanyRequest.newBuilder()
@@ -565,7 +587,13 @@ public class CompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates specified company.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCompany(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CompanyServiceSettings}.
+   *
+   * <p>Updates specified company.
    *
    * <p>Sample code:
    *
@@ -574,7 +602,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   UpdateCompanyRequest request =
    *       UpdateCompanyRequest.newBuilder()
@@ -602,7 +630,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   CompanyName name = CompanyName.of("[PROJECT]", "[TENANT]", "[COMPANY]");
    *   companyServiceClient.deleteCompany(name);
@@ -614,7 +642,7 @@ public class CompanyServiceClient implements BackgroundResource {
    *     example, "projects/foo/tenants/bar/companies/baz".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCompany(CompanyName name) {
+  public final void deleteCompany(@Nullable CompanyName name) {
     DeleteCompanyRequest request =
         DeleteCompanyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteCompany(request);
@@ -631,7 +659,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   String name = CompanyName.of("[PROJECT]", "[TENANT]", "[COMPANY]").toString();
    *   companyServiceClient.deleteCompany(name);
@@ -659,7 +687,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   DeleteCompanyRequest request =
    *       DeleteCompanyRequest.newBuilder()
@@ -678,7 +706,13 @@ public class CompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes specified company. Prerequisite: The company has no jobs associated with it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCompany(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CompanyServiceSettings}.
+   *
+   * <p>Deletes specified company. Prerequisite: The company has no jobs associated with it.
    *
    * <p>Sample code:
    *
@@ -687,7 +721,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   DeleteCompanyRequest request =
    *       DeleteCompanyRequest.newBuilder()
@@ -714,7 +748,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   TenantName parent = TenantName.of("[PROJECT]", "[TENANT]");
    *   for (Company element : companyServiceClient.listCompanies(parent).iterateAll()) {
@@ -728,7 +762,7 @@ public class CompanyServiceClient implements BackgroundResource {
    *     "projects/foo/tenants/bar".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCompaniesPagedResponse listCompanies(TenantName parent) {
+  public final ListCompaniesPagedResponse listCompanies(@Nullable TenantName parent) {
     ListCompaniesRequest request =
         ListCompaniesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -747,7 +781,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   String parent = TenantName.of("[PROJECT]", "[TENANT]").toString();
    *   for (Company element : companyServiceClient.listCompanies(parent).iterateAll()) {
@@ -777,7 +811,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   ListCompaniesRequest request =
    *       ListCompaniesRequest.newBuilder()
@@ -810,7 +844,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   ListCompaniesRequest request =
    *       ListCompaniesRequest.newBuilder()
@@ -835,7 +869,14 @@ public class CompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all companies associated with the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCompanies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CompanyServiceSettings}.
+   *
+   * <p>Lists all companies associated with the project.
    *
    * <p>Sample code:
    *
@@ -844,7 +885,7 @@ public class CompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
    *   ListCompaniesRequest request =
    *       ListCompaniesRequest.newBuilder()
@@ -931,8 +972,8 @@ public class CompanyServiceClient implements BackgroundResource {
           ListCompaniesRequest, ListCompaniesResponse, Company, ListCompaniesPage> {
 
     private ListCompaniesPage(
-        PageContext<ListCompaniesRequest, ListCompaniesResponse, Company> context,
-        ListCompaniesResponse response) {
+        @Nullable PageContext<ListCompaniesRequest, ListCompaniesResponse, Company> context,
+        @Nullable ListCompaniesResponse response) {
       super(context, response);
     }
 
@@ -942,14 +983,14 @@ public class CompanyServiceClient implements BackgroundResource {
 
     @Override
     protected ListCompaniesPage createPage(
-        PageContext<ListCompaniesRequest, ListCompaniesResponse, Company> context,
-        ListCompaniesResponse response) {
+        @Nullable PageContext<ListCompaniesRequest, ListCompaniesResponse, Company> context,
+        @Nullable ListCompaniesResponse response) {
       return new ListCompaniesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCompaniesPage> createPageAsync(
-        PageContext<ListCompaniesRequest, ListCompaniesResponse, Company> context,
+        @Nullable PageContext<ListCompaniesRequest, ListCompaniesResponse, Company> context,
         ApiFuture<ListCompaniesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -963,7 +1004,8 @@ public class CompanyServiceClient implements BackgroundResource {
           ListCompaniesPage,
           ListCompaniesFixedSizeCollection> {
 
-    private ListCompaniesFixedSizeCollection(List<ListCompaniesPage> pages, int collectionSize) {
+    private ListCompaniesFixedSizeCollection(
+        @Nullable List<ListCompaniesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -973,7 +1015,7 @@ public class CompanyServiceClient implements BackgroundResource {
 
     @Override
     protected ListCompaniesFixedSizeCollection createCollection(
-        List<ListCompaniesPage> pages, int collectionSize) {
+        @Nullable List<ListCompaniesPage> pages, int collectionSize) {
       return new ListCompaniesFixedSizeCollection(pages, collectionSize);
     }
   }

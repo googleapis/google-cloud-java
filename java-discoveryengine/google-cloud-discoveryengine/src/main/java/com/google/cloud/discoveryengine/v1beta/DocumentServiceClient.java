@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
  *   DocumentName name =
  *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -225,8 +226,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DocumentServiceSettings to
  * create(). For example:
@@ -238,13 +240,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DocumentServiceSettings documentServiceSettings =
  *     DocumentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DocumentServiceClient documentServiceClient =
  *     DocumentServiceClient.create(documentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -254,11 +259,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DocumentServiceSettings documentServiceSettings =
  *     DocumentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DocumentServiceClient documentServiceClient =
  *     DocumentServiceClient.create(documentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -269,11 +277,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DocumentServiceSettings documentServiceSettings =
  *     DocumentServiceSettings.newHttpJsonBuilder().build();
  * DocumentServiceClient documentServiceClient =
  *     DocumentServiceClient.create(documentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * documentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -282,7 +292,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class DocumentServiceClient implements BackgroundResource {
-  private final DocumentServiceSettings settings;
+  private final @Nullable DocumentServiceSettings settings;
   private final DocumentServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -330,7 +340,7 @@ public class DocumentServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final DocumentServiceSettings getSettings() {
+  public final @Nullable DocumentServiceSettings getSettings() {
     return settings;
   }
 
@@ -366,7 +376,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   DocumentName name =
    *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -385,7 +395,7 @@ public class DocumentServiceClient implements BackgroundResource {
    *     exist, a `NOT_FOUND` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Document getDocument(DocumentName name) {
+  public final Document getDocument(@Nullable DocumentName name) {
     GetDocumentRequest request =
         GetDocumentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDocument(request);
@@ -402,7 +412,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   String name =
    *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -438,7 +448,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   GetDocumentRequest request =
    *       GetDocumentRequest.newBuilder()
@@ -460,7 +470,13 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [Document][google.cloud.discoveryengine.v1beta.Document].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentServiceSettings}.
+   *
+   * <p>Gets a [Document][google.cloud.discoveryengine.v1beta.Document].
    *
    * <p>Sample code:
    *
@@ -469,7 +485,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   GetDocumentRequest request =
    *       GetDocumentRequest.newBuilder()
@@ -499,7 +515,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   BranchName parent =
    *       BranchName.ofProjectLocationDataStoreBranchName(
@@ -518,7 +534,7 @@ public class DocumentServiceClient implements BackgroundResource {
    *     whether or not this branch exists, a `PERMISSION_DENIED` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDocumentsPagedResponse listDocuments(BranchName parent) {
+  public final ListDocumentsPagedResponse listDocuments(@Nullable BranchName parent) {
     ListDocumentsRequest request =
         ListDocumentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -537,7 +553,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   String parent =
    *       BranchName.ofProjectLocationDataStoreBranchName(
@@ -573,7 +589,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   ListDocumentsRequest request =
    *       ListDocumentsRequest.newBuilder()
@@ -608,7 +624,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   ListDocumentsRequest request =
    *       ListDocumentsRequest.newBuilder()
@@ -635,7 +651,14 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [Document][google.cloud.discoveryengine.v1beta.Document]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDocuments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentServiceSettings}.
+   *
+   * <p>Gets a list of [Document][google.cloud.discoveryengine.v1beta.Document]s.
    *
    * <p>Sample code:
    *
@@ -644,7 +667,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   ListDocumentsRequest request =
    *       ListDocumentsRequest.newBuilder()
@@ -686,7 +709,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   BranchName parent =
    *       BranchName.ofProjectLocationDataStoreBranchName(
@@ -715,7 +738,8 @@ public class DocumentServiceClient implements BackgroundResource {
    *     a length limit of 128 characters. Otherwise, an `INVALID_ARGUMENT` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Document createDocument(BranchName parent, Document document, String documentId) {
+  public final Document createDocument(
+      @Nullable BranchName parent, Document document, String documentId) {
     CreateDocumentRequest request =
         CreateDocumentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -736,7 +760,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   String parent =
    *       BranchName.ofProjectLocationDataStoreBranchName(
@@ -787,7 +811,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   CreateDocumentRequest request =
    *       CreateDocumentRequest.newBuilder()
@@ -811,7 +835,13 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Document][google.cloud.discoveryengine.v1beta.Document].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentServiceSettings}.
+   *
+   * <p>Creates a [Document][google.cloud.discoveryengine.v1beta.Document].
    *
    * <p>Sample code:
    *
@@ -820,7 +850,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   CreateDocumentRequest request =
    *       CreateDocumentRequest.newBuilder()
@@ -853,7 +883,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   Document document = Document.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -890,7 +920,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   UpdateDocumentRequest request =
    *       UpdateDocumentRequest.newBuilder()
@@ -911,7 +941,13 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [Document][google.cloud.discoveryengine.v1beta.Document].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentServiceSettings}.
+   *
+   * <p>Updates a [Document][google.cloud.discoveryengine.v1beta.Document].
    *
    * <p>Sample code:
    *
@@ -920,7 +956,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   UpdateDocumentRequest request =
    *       UpdateDocumentRequest.newBuilder()
@@ -950,7 +986,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   DocumentName name =
    *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -969,7 +1005,7 @@ public class DocumentServiceClient implements BackgroundResource {
    *     exist, a `NOT_FOUND` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDocument(DocumentName name) {
+  public final void deleteDocument(@Nullable DocumentName name) {
     DeleteDocumentRequest request =
         DeleteDocumentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDocument(request);
@@ -986,7 +1022,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   String name =
    *       DocumentName.ofProjectLocationDataStoreBranchDocumentName(
@@ -1022,7 +1058,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   DeleteDocumentRequest request =
    *       DeleteDocumentRequest.newBuilder()
@@ -1044,7 +1080,13 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Document][google.cloud.discoveryengine.v1beta.Document].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DocumentServiceSettings}.
+   *
+   * <p>Deletes a [Document][google.cloud.discoveryengine.v1beta.Document].
    *
    * <p>Sample code:
    *
@@ -1053,7 +1095,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   DeleteDocumentRequest request =
    *       DeleteDocumentRequest.newBuilder()
@@ -1080,6 +1122,16 @@ public class DocumentServiceClient implements BackgroundResource {
    * <p>Note: It is possible for a subset of the
    * [Document][google.cloud.discoveryengine.v1beta.Document]s to be successfully updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1087,7 +1139,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -1106,7 +1158,6 @@ public class DocumentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportDocumentsResponse, ImportDocumentsMetadata>
       importDocumentsAsync(ImportDocumentsRequest request) {
@@ -1115,7 +1166,16 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple [Document][google.cloud.discoveryengine.v1beta.Document]s. Request
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importDocumentsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Bulk import of multiple [Document][google.cloud.discoveryengine.v1beta.Document]s. Request
    * processing may be synchronous. Non-existing items are created.
    *
    * <p>Note: It is possible for a subset of the
@@ -1128,7 +1188,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -1157,7 +1217,15 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple [Document][google.cloud.discoveryengine.v1beta.Document]s. Request
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importDocumentsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentServiceSettings}.
+   *
+   * <p>Bulk import of multiple [Document][google.cloud.discoveryengine.v1beta.Document]s. Request
    * processing may be synchronous. Non-existing items are created.
    *
    * <p>Note: It is possible for a subset of the
@@ -1170,7 +1238,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -1213,6 +1281,16 @@ public class DocumentServiceClient implements BackgroundResource {
    * [PurgeDocumentsRequest.force][google.cloud.discoveryengine.v1beta.PurgeDocumentsRequest.force]
    * to false.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1220,7 +1298,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   PurgeDocumentsRequest request =
    *       PurgeDocumentsRequest.newBuilder()
@@ -1237,7 +1315,6 @@ public class DocumentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PurgeDocumentsResponse, PurgeDocumentsMetadata> purgeDocumentsAsync(
       PurgeDocumentsRequest request) {
@@ -1246,8 +1323,17 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Permanently deletes all selected [Document][google.cloud.discoveryengine.v1beta.Document]s in a
-   * branch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code purgeDocumentsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Permanently deletes all selected [Document][google.cloud.discoveryengine.v1beta.Document]s
+   * in a branch.
    *
    * <p>This process is asynchronous. Depending on the number of
    * [Document][google.cloud.discoveryengine.v1beta.Document]s to be deleted, this operation can
@@ -1269,7 +1355,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   PurgeDocumentsRequest request =
    *       PurgeDocumentsRequest.newBuilder()
@@ -1296,8 +1382,16 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Permanently deletes all selected [Document][google.cloud.discoveryengine.v1beta.Document]s in a
-   * branch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code purgeDocumentsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DocumentServiceSettings}.
+   *
+   * <p>Permanently deletes all selected [Document][google.cloud.discoveryengine.v1beta.Document]s
+   * in a branch.
    *
    * <p>This process is asynchronous. Depending on the number of
    * [Document][google.cloud.discoveryengine.v1beta.Document]s to be deleted, this operation can
@@ -1319,7 +1413,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   PurgeDocumentsRequest request =
    *       PurgeDocumentsRequest.newBuilder()
@@ -1354,7 +1448,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   BranchName parent =
    *       BranchName.ofProjectLocationDataStoreBranchName(
@@ -1368,7 +1462,8 @@ public class DocumentServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/branches/{branch}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BatchGetDocumentsMetadataResponse batchGetDocumentsMetadata(BranchName parent) {
+  public final BatchGetDocumentsMetadataResponse batchGetDocumentsMetadata(
+      @Nullable BranchName parent) {
     BatchGetDocumentsMetadataRequest request =
         BatchGetDocumentsMetadataRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1388,7 +1483,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   String parent =
    *       BranchName.ofProjectLocationDataStoreBranchName(
@@ -1421,7 +1516,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   BatchGetDocumentsMetadataRequest request =
    *       BatchGetDocumentsMetadataRequest.newBuilder()
@@ -1446,7 +1541,14 @@ public class DocumentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets index freshness metadata for [Document][google.cloud.discoveryengine.v1beta.Document]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchGetDocumentsMetadata(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DocumentServiceSettings}.
+   *
+   * <p>Gets index freshness metadata for [Document][google.cloud.discoveryengine.v1beta.Document]s.
    * Supported for website search only.
    *
    * <p>Sample code:
@@ -1456,7 +1558,7 @@ public class DocumentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DocumentServiceClient documentServiceClient = DocumentServiceClient.create()) {
    *   BatchGetDocumentsMetadataRequest request =
    *       BatchGetDocumentsMetadataRequest.newBuilder()
@@ -1537,8 +1639,8 @@ public class DocumentServiceClient implements BackgroundResource {
           ListDocumentsRequest, ListDocumentsResponse, Document, ListDocumentsPage> {
 
     private ListDocumentsPage(
-        PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
-        ListDocumentsResponse response) {
+        @Nullable PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
+        @Nullable ListDocumentsResponse response) {
       super(context, response);
     }
 
@@ -1548,14 +1650,14 @@ public class DocumentServiceClient implements BackgroundResource {
 
     @Override
     protected ListDocumentsPage createPage(
-        PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
-        ListDocumentsResponse response) {
+        @Nullable PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
+        @Nullable ListDocumentsResponse response) {
       return new ListDocumentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDocumentsPage> createPageAsync(
-        PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
+        @Nullable PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
         ApiFuture<ListDocumentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1569,7 +1671,8 @@ public class DocumentServiceClient implements BackgroundResource {
           ListDocumentsPage,
           ListDocumentsFixedSizeCollection> {
 
-    private ListDocumentsFixedSizeCollection(List<ListDocumentsPage> pages, int collectionSize) {
+    private ListDocumentsFixedSizeCollection(
+        @Nullable List<ListDocumentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1579,7 +1682,7 @@ public class DocumentServiceClient implements BackgroundResource {
 
     @Override
     protected ListDocumentsFixedSizeCollection createCollection(
-        List<ListDocumentsPage> pages, int collectionSize) {
+        @Nullable List<ListDocumentsPage> pages, int collectionSize) {
       return new ListDocumentsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -17,6 +17,8 @@
 package com.google.cloud.developerconnect.v1;
 
 import static com.google.cloud.developerconnect.v1.DeveloperConnectClient.FetchGitRefsPagedResponse;
+import static com.google.cloud.developerconnect.v1.DeveloperConnectClient.FetchGitRepositoryLinkCommitListPagedResponse;
+import static com.google.cloud.developerconnect.v1.DeveloperConnectClient.FetchGitRepositoryLinkPullRequestListPagedResponse;
 import static com.google.cloud.developerconnect.v1.DeveloperConnectClient.FetchLinkableGitRepositoriesPagedResponse;
 import static com.google.cloud.developerconnect.v1.DeveloperConnectClient.ListAccountConnectorsPagedResponse;
 import static com.google.cloud.developerconnect.v1.DeveloperConnectClient.ListConnectionsPagedResponse;
@@ -48,6 +50,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -65,8 +68,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getConnection:
  *
  * <pre>{@code
@@ -74,7 +77,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DeveloperConnectSettings.Builder developerConnectSettingsBuilder =
  *     DeveloperConnectSettings.newBuilder();
  * developerConnectSettingsBuilder
@@ -96,20 +99,22 @@ import org.jspecify.annotations.NullMarked;
  * DeveloperConnectSettings developerConnectSettings = developerConnectSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createConnection:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createConnection:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DeveloperConnectSettings.Builder developerConnectSettingsBuilder =
  *     DeveloperConnectSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -227,6 +232,13 @@ public class DeveloperConnectSettings extends ClientSettings<DeveloperConnectSet
     return ((DeveloperConnectStubSettings) getStubSettings()).fetchReadTokenSettings();
   }
 
+  /** Returns the object with the settings used for calls to openGitRepositoryLinkPullRequest. */
+  public UnaryCallSettings<OpenGitRepositoryLinkPullRequestRequest, PullRequest>
+      openGitRepositoryLinkPullRequestSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .openGitRepositoryLinkPullRequestSettings();
+  }
+
   /** Returns the object with the settings used for calls to fetchLinkableGitRepositories. */
   public PagedCallSettings<
           FetchLinkableGitRepositoriesRequest,
@@ -247,6 +259,84 @@ public class DeveloperConnectSettings extends ClientSettings<DeveloperConnectSet
   public PagedCallSettings<FetchGitRefsRequest, FetchGitRefsResponse, FetchGitRefsPagedResponse>
       fetchGitRefsSettings() {
     return ((DeveloperConnectStubSettings) getStubSettings()).fetchGitRefsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to diffGitRepositoryLinkCommit. */
+  public UnaryCallSettings<DiffGitRepositoryLinkCommitRequest, DiffGitRepositoryLinkCommitResponse>
+      diffGitRepositoryLinkCommitSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings()).diffGitRepositoryLinkCommitSettings();
+  }
+
+  /** Returns the object with the settings used for calls to fetchGitRepositoryLinkCommit. */
+  public UnaryCallSettings<
+          FetchGitRepositoryLinkCommitRequest, FetchGitRepositoryLinkCommitResponse>
+      fetchGitRepositoryLinkCommitSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .fetchGitRepositoryLinkCommitSettings();
+  }
+
+  /** Returns the object with the settings used for calls to fetchGitRepositoryLinkCommitList. */
+  public PagedCallSettings<
+          FetchGitRepositoryLinkCommitListRequest,
+          FetchGitRepositoryLinkCommitListResponse,
+          FetchGitRepositoryLinkCommitListPagedResponse>
+      fetchGitRepositoryLinkCommitListSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .fetchGitRepositoryLinkCommitListSettings();
+  }
+
+  /** Returns the object with the settings used for calls to fetchGitRepositoryLinkFileBlame. */
+  public UnaryCallSettings<
+          FetchGitRepositoryLinkFileBlameRequest, FetchGitRepositoryLinkFileBlameResponse>
+      fetchGitRepositoryLinkFileBlameSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .fetchGitRepositoryLinkFileBlameSettings();
+  }
+
+  /** Returns the object with the settings used for calls to fetchGitRepositoryLinkPullRequest. */
+  public UnaryCallSettings<FetchGitRepositoryLinkPullRequestRequest, PullRequest>
+      fetchGitRepositoryLinkPullRequestSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .fetchGitRepositoryLinkPullRequestSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to addGitRepositoryLinkPullRequestComment.
+   */
+  public UnaryCallSettings<AddGitRepositoryLinkPullRequestCommentRequest, PullRequestComment>
+      addGitRepositoryLinkPullRequestCommentSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .addGitRepositoryLinkPullRequestCommentSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * addGitRepositoryLinkPullRequestReviewComment.
+   */
+  public UnaryCallSettings<
+          AddGitRepositoryLinkPullRequestReviewCommentRequest, PullRequestReviewComment>
+      addGitRepositoryLinkPullRequestReviewCommentSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .addGitRepositoryLinkPullRequestReviewCommentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to modifyGitRepositoryLinkPullRequest. */
+  public UnaryCallSettings<ModifyGitRepositoryLinkPullRequestRequest, PullRequest>
+      modifyGitRepositoryLinkPullRequestSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .modifyGitRepositoryLinkPullRequestSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to fetchGitRepositoryLinkPullRequestList.
+   */
+  public PagedCallSettings<
+          FetchGitRepositoryLinkPullRequestListRequest,
+          FetchGitRepositoryLinkPullRequestListResponse,
+          FetchGitRepositoryLinkPullRequestListPagedResponse>
+      fetchGitRepositoryLinkPullRequestListSettings() {
+    return ((DeveloperConnectStubSettings) getStubSettings())
+        .fetchGitRepositoryLinkPullRequestListSettings();
   }
 
   /** Returns the object with the settings used for calls to listAccountConnectors. */
@@ -419,7 +509,7 @@ public class DeveloperConnectSettings extends ClientSettings<DeveloperConnectSet
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -439,7 +529,7 @@ public class DeveloperConnectSettings extends ClientSettings<DeveloperConnectSet
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(DeveloperConnectStubSettings.newBuilder(clientContext));
     }
 
@@ -575,6 +665,12 @@ public class DeveloperConnectSettings extends ClientSettings<DeveloperConnectSet
       return getStubSettingsBuilder().fetchReadTokenSettings();
     }
 
+    /** Returns the builder for the settings used for calls to openGitRepositoryLinkPullRequest. */
+    public UnaryCallSettings.Builder<OpenGitRepositoryLinkPullRequestRequest, PullRequest>
+        openGitRepositoryLinkPullRequestSettings() {
+      return getStubSettingsBuilder().openGitRepositoryLinkPullRequestSettings();
+    }
+
     /** Returns the builder for the settings used for calls to fetchLinkableGitRepositories. */
     public PagedCallSettings.Builder<
             FetchLinkableGitRepositoriesRequest,
@@ -596,6 +692,81 @@ public class DeveloperConnectSettings extends ClientSettings<DeveloperConnectSet
             FetchGitRefsRequest, FetchGitRefsResponse, FetchGitRefsPagedResponse>
         fetchGitRefsSettings() {
       return getStubSettingsBuilder().fetchGitRefsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to diffGitRepositoryLinkCommit. */
+    public UnaryCallSettings.Builder<
+            DiffGitRepositoryLinkCommitRequest, DiffGitRepositoryLinkCommitResponse>
+        diffGitRepositoryLinkCommitSettings() {
+      return getStubSettingsBuilder().diffGitRepositoryLinkCommitSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to fetchGitRepositoryLinkCommit. */
+    public UnaryCallSettings.Builder<
+            FetchGitRepositoryLinkCommitRequest, FetchGitRepositoryLinkCommitResponse>
+        fetchGitRepositoryLinkCommitSettings() {
+      return getStubSettingsBuilder().fetchGitRepositoryLinkCommitSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to fetchGitRepositoryLinkCommitList. */
+    public PagedCallSettings.Builder<
+            FetchGitRepositoryLinkCommitListRequest,
+            FetchGitRepositoryLinkCommitListResponse,
+            FetchGitRepositoryLinkCommitListPagedResponse>
+        fetchGitRepositoryLinkCommitListSettings() {
+      return getStubSettingsBuilder().fetchGitRepositoryLinkCommitListSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to fetchGitRepositoryLinkFileBlame. */
+    public UnaryCallSettings.Builder<
+            FetchGitRepositoryLinkFileBlameRequest, FetchGitRepositoryLinkFileBlameResponse>
+        fetchGitRepositoryLinkFileBlameSettings() {
+      return getStubSettingsBuilder().fetchGitRepositoryLinkFileBlameSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to fetchGitRepositoryLinkPullRequest. */
+    public UnaryCallSettings.Builder<FetchGitRepositoryLinkPullRequestRequest, PullRequest>
+        fetchGitRepositoryLinkPullRequestSettings() {
+      return getStubSettingsBuilder().fetchGitRepositoryLinkPullRequestSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * addGitRepositoryLinkPullRequestComment.
+     */
+    public UnaryCallSettings.Builder<
+            AddGitRepositoryLinkPullRequestCommentRequest, PullRequestComment>
+        addGitRepositoryLinkPullRequestCommentSettings() {
+      return getStubSettingsBuilder().addGitRepositoryLinkPullRequestCommentSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * addGitRepositoryLinkPullRequestReviewComment.
+     */
+    public UnaryCallSettings.Builder<
+            AddGitRepositoryLinkPullRequestReviewCommentRequest, PullRequestReviewComment>
+        addGitRepositoryLinkPullRequestReviewCommentSettings() {
+      return getStubSettingsBuilder().addGitRepositoryLinkPullRequestReviewCommentSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to modifyGitRepositoryLinkPullRequest.
+     */
+    public UnaryCallSettings.Builder<ModifyGitRepositoryLinkPullRequestRequest, PullRequest>
+        modifyGitRepositoryLinkPullRequestSettings() {
+      return getStubSettingsBuilder().modifyGitRepositoryLinkPullRequestSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to fetchGitRepositoryLinkPullRequestList.
+     */
+    public PagedCallSettings.Builder<
+            FetchGitRepositoryLinkPullRequestListRequest,
+            FetchGitRepositoryLinkPullRequestListResponse,
+            FetchGitRepositoryLinkPullRequestListPagedResponse>
+        fetchGitRepositoryLinkPullRequestListSettings() {
+      return getStubSettingsBuilder().fetchGitRepositoryLinkPullRequestListSettings();
     }
 
     /** Returns the builder for the settings used for calls to listAccountConnectors. */

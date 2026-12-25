@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
  *   CaseName name = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
  *   Case response = caseServiceClient.getCase(name);
@@ -209,8 +210,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CaseServiceSettings to
  * create(). For example:
@@ -222,12 +224,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CaseServiceSettings caseServiceSettings =
  *     CaseServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CaseServiceClient caseServiceClient = CaseServiceClient.create(caseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * caseServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -237,10 +242,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CaseServiceSettings caseServiceSettings =
  *     CaseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CaseServiceClient caseServiceClient = CaseServiceClient.create(caseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * caseServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -251,9 +259,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CaseServiceSettings caseServiceSettings = CaseServiceSettings.newHttpJsonBuilder().build();
  * CaseServiceClient caseServiceClient = CaseServiceClient.create(caseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * caseServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -261,7 +271,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CaseServiceClient implements BackgroundResource {
-  private final CaseServiceSettings settings;
+  private final @Nullable CaseServiceSettings settings;
   private final CaseServiceStub stub;
 
   /** Constructs an instance of CaseServiceClient with default settings. */
@@ -300,7 +310,7 @@ public class CaseServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CaseServiceSettings getSettings() {
+  public final @Nullable CaseServiceSettings getSettings() {
     return settings;
   }
 
@@ -319,7 +329,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CaseName name = CaseName.ofProjectCaseName("[PROJECT]", "[CASE]");
    *   Case response = caseServiceClient.getCase(name);
@@ -329,7 +339,7 @@ public class CaseServiceClient implements BackgroundResource {
    * @param name Required. The full name of a case to be retrieved.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Case getCase(CaseName name) {
+  public final Case getCase(@Nullable CaseName name) {
     GetCaseRequest request =
         GetCaseRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCase(request);
@@ -346,7 +356,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   String name = CaseName.ofOrganizationCaseName("[ORGANIZATION]", "[CASE]").toString();
    *   Case response = caseServiceClient.getCase(name);
@@ -372,7 +382,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   GetCaseRequest request =
    *       GetCaseRequest.newBuilder()
@@ -391,7 +401,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCase(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Retrieve a case.
    *
    * <p>Sample code:
    *
@@ -400,7 +416,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   GetCaseRequest request =
    *       GetCaseRequest.newBuilder()
@@ -431,7 +447,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (Case element : caseServiceClient.listCases(parent).iterateAll()) {
@@ -443,7 +459,7 @@ public class CaseServiceClient implements BackgroundResource {
    * @param parent Required. The name of a parent to list cases under.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCasesPagedResponse listCases(OrganizationName parent) {
+  public final ListCasesPagedResponse listCases(@Nullable OrganizationName parent) {
     ListCasesRequest request =
         ListCasesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listCases(request);
@@ -464,7 +480,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Case element : caseServiceClient.listCases(parent).iterateAll()) {
@@ -476,7 +492,7 @@ public class CaseServiceClient implements BackgroundResource {
    * @param parent Required. The name of a parent to list cases under.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCasesPagedResponse listCases(ProjectName parent) {
+  public final ListCasesPagedResponse listCases(@Nullable ProjectName parent) {
     ListCasesRequest request =
         ListCasesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listCases(request);
@@ -497,7 +513,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   for (Case element : caseServiceClient.listCases(parent).iterateAll()) {
@@ -529,7 +545,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ListCasesRequest request =
    *       ListCasesRequest.newBuilder()
@@ -566,7 +582,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ListCasesRequest request =
    *       ListCasesRequest.newBuilder()
@@ -589,7 +605,14 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve all cases under a parent, but not its children.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CaseServiceSettings}.
+   *
+   * <p>Retrieve all cases under a parent, but not its children.
    *
    * <p>For example, listing cases under an organization only returns the cases that are directly
    * parented by that organization. To retrieve cases under an organization and its projects, use
@@ -602,7 +625,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ListCasesRequest request =
    *       ListCasesRequest.newBuilder()
@@ -641,7 +664,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCasesRequest request =
    *       SearchCasesRequest.newBuilder()
@@ -674,7 +697,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCasesRequest request =
    *       SearchCasesRequest.newBuilder()
@@ -698,7 +721,14 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search for cases using a query.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CaseServiceSettings}.
+   *
+   * <p>Search for cases using a query.
    *
    * <p>Sample code:
    *
@@ -707,7 +737,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCasesRequest request =
    *       SearchCasesRequest.newBuilder()
@@ -750,7 +780,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   Case case_ = Case.newBuilder().build();
@@ -762,7 +792,7 @@ public class CaseServiceClient implements BackgroundResource {
    * @param case_ Required. The case to be created.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Case createCase(OrganizationName parent, Case case_) {
+  public final Case createCase(@Nullable OrganizationName parent, Case case_) {
     CreateCaseRequest request =
         CreateCaseRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -786,7 +816,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Case case_ = Case.newBuilder().build();
@@ -798,7 +828,7 @@ public class CaseServiceClient implements BackgroundResource {
    * @param case_ Required. The case to be created.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Case createCase(ProjectName parent, Case case_) {
+  public final Case createCase(@Nullable ProjectName parent, Case case_) {
     CreateCaseRequest request =
         CreateCaseRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -822,7 +852,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
    *   Case case_ = Case.newBuilder().build();
@@ -855,7 +885,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CreateCaseRequest request =
    *       CreateCaseRequest.newBuilder()
@@ -875,7 +905,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new case and associate it with a parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Create a new case and associate it with a parent.
    *
    * <p>It must have the following fields set: `display_name`, `description`, `classification`, and
    * `priority`. If you're just testing the API and don't want to route your case to an agent, set
@@ -888,7 +924,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CreateCaseRequest request =
    *       CreateCaseRequest.newBuilder()
@@ -916,7 +952,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   Case case_ = Case.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -950,7 +986,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   UpdateCaseRequest request =
    *       UpdateCaseRequest.newBuilder()
@@ -970,7 +1006,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a case. Only some fields can be updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Update a case. Only some fields can be updated.
    *
    * <p>Sample code:
    *
@@ -979,7 +1021,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   UpdateCaseRequest request =
    *       UpdateCaseRequest.newBuilder()
@@ -1011,7 +1053,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   EscalateCaseRequest request =
    *       EscalateCaseRequest.newBuilder()
@@ -1031,7 +1073,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Escalate a case, starting the Google Cloud Support escalation management process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code escalateCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Escalate a case, starting the Google Cloud Support escalation management process.
    *
    * <p>This operation is only available for some support services. Go to
    * https://cloud.google.com/support and look for 'Technical support escalations' in the feature
@@ -1044,7 +1092,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   EscalateCaseRequest request =
    *       EscalateCaseRequest.newBuilder()
@@ -1072,7 +1120,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CloseCaseRequest request =
    *       CloseCaseRequest.newBuilder()
@@ -1091,7 +1139,13 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Close a case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code closeCase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CaseServiceSettings}.
+   *
+   * <p>Close a case.
    *
    * <p>Sample code:
    *
@@ -1100,7 +1154,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   CloseCaseRequest request =
    *       CloseCaseRequest.newBuilder()
@@ -1135,7 +1189,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCaseClassificationsRequest request =
    *       SearchCaseClassificationsRequest.newBuilder()
@@ -1177,7 +1231,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCaseClassificationsRequest request =
    *       SearchCaseClassificationsRequest.newBuilder()
@@ -1202,7 +1256,14 @@ public class CaseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve valid classifications to use when creating a support case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCaseClassifications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CaseServiceSettings}.
+   *
+   * <p>Retrieve valid classifications to use when creating a support case.
    *
    * <p>Classifications are hierarchical. Each classification is a string containing all levels of
    * the hierarchy separated by `" &gt; "`. For example, `"Technical Issue &gt; Compute &gt; Compute
@@ -1219,7 +1280,7 @@ public class CaseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CaseServiceClient caseServiceClient = CaseServiceClient.create()) {
    *   SearchCaseClassificationsRequest request =
    *       SearchCaseClassificationsRequest.newBuilder()
@@ -1300,8 +1361,8 @@ public class CaseServiceClient implements BackgroundResource {
       extends AbstractPage<ListCasesRequest, ListCasesResponse, Case, ListCasesPage> {
 
     private ListCasesPage(
-        PageContext<ListCasesRequest, ListCasesResponse, Case> context,
-        ListCasesResponse response) {
+        @Nullable PageContext<ListCasesRequest, ListCasesResponse, Case> context,
+        @Nullable ListCasesResponse response) {
       super(context, response);
     }
 
@@ -1311,14 +1372,14 @@ public class CaseServiceClient implements BackgroundResource {
 
     @Override
     protected ListCasesPage createPage(
-        PageContext<ListCasesRequest, ListCasesResponse, Case> context,
-        ListCasesResponse response) {
+        @Nullable PageContext<ListCasesRequest, ListCasesResponse, Case> context,
+        @Nullable ListCasesResponse response) {
       return new ListCasesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCasesPage> createPageAsync(
-        PageContext<ListCasesRequest, ListCasesResponse, Case> context,
+        @Nullable PageContext<ListCasesRequest, ListCasesResponse, Case> context,
         ApiFuture<ListCasesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1328,7 +1389,7 @@ public class CaseServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListCasesRequest, ListCasesResponse, Case, ListCasesPage, ListCasesFixedSizeCollection> {
 
-    private ListCasesFixedSizeCollection(List<ListCasesPage> pages, int collectionSize) {
+    private ListCasesFixedSizeCollection(@Nullable List<ListCasesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1338,7 +1399,7 @@ public class CaseServiceClient implements BackgroundResource {
 
     @Override
     protected ListCasesFixedSizeCollection createCollection(
-        List<ListCasesPage> pages, int collectionSize) {
+        @Nullable List<ListCasesPage> pages, int collectionSize) {
       return new ListCasesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1369,8 +1430,8 @@ public class CaseServiceClient implements BackgroundResource {
       extends AbstractPage<SearchCasesRequest, SearchCasesResponse, Case, SearchCasesPage> {
 
     private SearchCasesPage(
-        PageContext<SearchCasesRequest, SearchCasesResponse, Case> context,
-        SearchCasesResponse response) {
+        @Nullable PageContext<SearchCasesRequest, SearchCasesResponse, Case> context,
+        @Nullable SearchCasesResponse response) {
       super(context, response);
     }
 
@@ -1380,14 +1441,14 @@ public class CaseServiceClient implements BackgroundResource {
 
     @Override
     protected SearchCasesPage createPage(
-        PageContext<SearchCasesRequest, SearchCasesResponse, Case> context,
-        SearchCasesResponse response) {
+        @Nullable PageContext<SearchCasesRequest, SearchCasesResponse, Case> context,
+        @Nullable SearchCasesResponse response) {
       return new SearchCasesPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchCasesPage> createPageAsync(
-        PageContext<SearchCasesRequest, SearchCasesResponse, Case> context,
+        @Nullable PageContext<SearchCasesRequest, SearchCasesResponse, Case> context,
         ApiFuture<SearchCasesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1401,7 +1462,8 @@ public class CaseServiceClient implements BackgroundResource {
           SearchCasesPage,
           SearchCasesFixedSizeCollection> {
 
-    private SearchCasesFixedSizeCollection(List<SearchCasesPage> pages, int collectionSize) {
+    private SearchCasesFixedSizeCollection(
+        @Nullable List<SearchCasesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1411,7 +1473,7 @@ public class CaseServiceClient implements BackgroundResource {
 
     @Override
     protected SearchCasesFixedSizeCollection createCollection(
-        List<SearchCasesPage> pages, int collectionSize) {
+        @Nullable List<SearchCasesPage> pages, int collectionSize) {
       return new SearchCasesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1452,12 +1514,13 @@ public class CaseServiceClient implements BackgroundResource {
           SearchCaseClassificationsPage> {
 
     private SearchCaseClassificationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchCaseClassificationsRequest,
                 SearchCaseClassificationsResponse,
                 CaseClassification>
             context,
-        SearchCaseClassificationsResponse response) {
+        @Nullable SearchCaseClassificationsResponse response) {
       super(context, response);
     }
 
@@ -1467,18 +1530,20 @@ public class CaseServiceClient implements BackgroundResource {
 
     @Override
     protected SearchCaseClassificationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchCaseClassificationsRequest,
                 SearchCaseClassificationsResponse,
                 CaseClassification>
             context,
-        SearchCaseClassificationsResponse response) {
+        @Nullable SearchCaseClassificationsResponse response) {
       return new SearchCaseClassificationsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchCaseClassificationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchCaseClassificationsRequest,
                 SearchCaseClassificationsResponse,
                 CaseClassification>
@@ -1497,7 +1562,7 @@ public class CaseServiceClient implements BackgroundResource {
           SearchCaseClassificationsFixedSizeCollection> {
 
     private SearchCaseClassificationsFixedSizeCollection(
-        List<SearchCaseClassificationsPage> pages, int collectionSize) {
+        @Nullable List<SearchCaseClassificationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1507,7 +1572,7 @@ public class CaseServiceClient implements BackgroundResource {
 
     @Override
     protected SearchCaseClassificationsFixedSizeCollection createCollection(
-        List<SearchCaseClassificationsPage> pages, int collectionSize) {
+        @Nullable List<SearchCaseClassificationsPage> pages, int collectionSize) {
       return new SearchCaseClassificationsFixedSizeCollection(pages, collectionSize);
     }
   }

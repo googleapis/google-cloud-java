@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
  *   AggregateIssueStatsRequest request =
  *       AggregateIssueStatsRequest.newBuilder()
@@ -167,8 +168,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DatabaseCenterSettings to
  * create(). For example:
@@ -180,12 +182,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DatabaseCenterSettings databaseCenterSettings =
  *     DatabaseCenterSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create(databaseCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * databaseCenterClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -195,10 +200,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DatabaseCenterSettings databaseCenterSettings =
  *     DatabaseCenterSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create(databaseCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * databaseCenterClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -209,10 +217,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DatabaseCenterSettings databaseCenterSettings =
  *     DatabaseCenterSettings.newHttpJsonBuilder().build();
  * DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create(databaseCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * databaseCenterClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -221,7 +231,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class DatabaseCenterClient implements BackgroundResource {
-  private final DatabaseCenterSettings settings;
+  private final @Nullable DatabaseCenterSettings settings;
   private final DatabaseCenterStub stub;
 
   /** Constructs an instance of DatabaseCenterClient with default settings. */
@@ -261,7 +271,7 @@ public class DatabaseCenterClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DatabaseCenterSettings getSettings() {
+  public final @Nullable DatabaseCenterSettings getSettings() {
     return settings;
   }
 
@@ -281,7 +291,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryProductsRequest request =
    *       QueryProductsRequest.newBuilder()
@@ -314,7 +324,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryProductsRequest request =
    *       QueryProductsRequest.newBuilder()
@@ -338,7 +348,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * QueryProducts provides a list of all possible products which can be used to filter database
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>QueryProducts provides a list of all possible products which can be used to filter database
    * resources.
    *
    * <p>Sample code:
@@ -348,7 +365,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryProductsRequest request =
    *       QueryProductsRequest.newBuilder()
@@ -386,7 +403,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateFleetRequest request =
    *       AggregateFleetRequest.newBuilder()
@@ -422,7 +439,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateFleetRequest request =
    *       AggregateFleetRequest.newBuilder()
@@ -450,7 +467,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * AggregateFleet provides statistics about the fleet grouped by various fields.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregateFleet(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>AggregateFleet provides statistics about the fleet grouped by various fields.
    *
    * <p>Sample code:
    *
@@ -459,7 +483,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateFleetRequest request =
    *       AggregateFleetRequest.newBuilder()
@@ -503,7 +527,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryDatabaseResourceGroupsRequest request =
    *       QueryDatabaseResourceGroupsRequest.newBuilder()
@@ -541,7 +565,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryDatabaseResourceGroupsRequest request =
    *       QueryDatabaseResourceGroupsRequest.newBuilder()
@@ -570,7 +594,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * QueryDatabaseResourceGroups returns paginated results of database groups.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryDatabaseResourceGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>QueryDatabaseResourceGroups returns paginated results of database groups.
    *
    * <p>Sample code:
    *
@@ -579,7 +610,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryDatabaseResourceGroupsRequest request =
    *       QueryDatabaseResourceGroupsRequest.newBuilder()
@@ -624,7 +655,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateIssueStatsRequest request =
    *       AggregateIssueStatsRequest.newBuilder()
@@ -646,7 +677,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * AggregateIssueStats provides database resource issues statistics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code aggregateIssueStats(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>AggregateIssueStats provides database resource issues statistics.
    *
    * <p>Sample code:
    *
@@ -655,7 +693,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateIssueStatsRequest request =
    *       AggregateIssueStatsRequest.newBuilder()
@@ -687,7 +725,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateQueryStatsRequest request =
    *       AggregateQueryStatsRequest.newBuilder()
@@ -723,7 +761,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateQueryStatsRequest request =
    *       AggregateQueryStatsRequest.newBuilder()
@@ -749,7 +787,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * AggregateQueryStats provides database resource query execution statistics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregateQueryStats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>AggregateQueryStats provides database resource query execution statistics.
    *
    * <p>Sample code:
    *
@@ -758,7 +803,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   AggregateQueryStatsRequest request =
    *       AggregateQueryStatsRequest.newBuilder()
@@ -801,7 +846,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   String parent = "parent-995424086";
    *   for (DatabaseResourceIssue element : databaseCenterClient.queryIssues(parent).iterateAll()) {
@@ -839,7 +884,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryIssuesRequest request =
    *       QueryIssuesRequest.newBuilder()
@@ -875,7 +920,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryIssuesRequest request =
    *       QueryIssuesRequest.newBuilder()
@@ -902,7 +947,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * QueryIssues provides a list of issues and recommendations that a user has access to and that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryIssues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DatabaseCenterSettings}.
+   *
+   * <p>QueryIssues provides a list of issues and recommendations that a user has access to and that
    * are within the requested scope.
    *
    * <p>Sample code:
@@ -912,7 +964,7 @@ public class DatabaseCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DatabaseCenterClient databaseCenterClient = DatabaseCenterClient.create()) {
    *   QueryIssuesRequest request =
    *       QueryIssuesRequest.newBuilder()
@@ -1001,8 +1053,8 @@ public class DatabaseCenterClient implements BackgroundResource {
           QueryProductsRequest, QueryProductsResponse, Product, QueryProductsPage> {
 
     private QueryProductsPage(
-        PageContext<QueryProductsRequest, QueryProductsResponse, Product> context,
-        QueryProductsResponse response) {
+        @Nullable PageContext<QueryProductsRequest, QueryProductsResponse, Product> context,
+        @Nullable QueryProductsResponse response) {
       super(context, response);
     }
 
@@ -1012,14 +1064,14 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected QueryProductsPage createPage(
-        PageContext<QueryProductsRequest, QueryProductsResponse, Product> context,
-        QueryProductsResponse response) {
+        @Nullable PageContext<QueryProductsRequest, QueryProductsResponse, Product> context,
+        @Nullable QueryProductsResponse response) {
       return new QueryProductsPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryProductsPage> createPageAsync(
-        PageContext<QueryProductsRequest, QueryProductsResponse, Product> context,
+        @Nullable PageContext<QueryProductsRequest, QueryProductsResponse, Product> context,
         ApiFuture<QueryProductsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1033,7 +1085,8 @@ public class DatabaseCenterClient implements BackgroundResource {
           QueryProductsPage,
           QueryProductsFixedSizeCollection> {
 
-    private QueryProductsFixedSizeCollection(List<QueryProductsPage> pages, int collectionSize) {
+    private QueryProductsFixedSizeCollection(
+        @Nullable List<QueryProductsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1043,7 +1096,7 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected QueryProductsFixedSizeCollection createCollection(
-        List<QueryProductsPage> pages, int collectionSize) {
+        @Nullable List<QueryProductsPage> pages, int collectionSize) {
       return new QueryProductsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1077,8 +1130,9 @@ public class DatabaseCenterClient implements BackgroundResource {
           AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow, AggregateFleetPage> {
 
     private AggregateFleetPage(
-        PageContext<AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow> context,
-        AggregateFleetResponse response) {
+        @Nullable PageContext<AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow>
+            context,
+        @Nullable AggregateFleetResponse response) {
       super(context, response);
     }
 
@@ -1088,14 +1142,16 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected AggregateFleetPage createPage(
-        PageContext<AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow> context,
-        AggregateFleetResponse response) {
+        @Nullable PageContext<AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow>
+            context,
+        @Nullable AggregateFleetResponse response) {
       return new AggregateFleetPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregateFleetPage> createPageAsync(
-        PageContext<AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow> context,
+        @Nullable PageContext<AggregateFleetRequest, AggregateFleetResponse, AggregateFleetRow>
+            context,
         ApiFuture<AggregateFleetResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1109,7 +1165,8 @@ public class DatabaseCenterClient implements BackgroundResource {
           AggregateFleetPage,
           AggregateFleetFixedSizeCollection> {
 
-    private AggregateFleetFixedSizeCollection(List<AggregateFleetPage> pages, int collectionSize) {
+    private AggregateFleetFixedSizeCollection(
+        @Nullable List<AggregateFleetPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1119,7 +1176,7 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected AggregateFleetFixedSizeCollection createCollection(
-        List<AggregateFleetPage> pages, int collectionSize) {
+        @Nullable List<AggregateFleetPage> pages, int collectionSize) {
       return new AggregateFleetFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1161,12 +1218,13 @@ public class DatabaseCenterClient implements BackgroundResource {
           QueryDatabaseResourceGroupsPage> {
 
     private QueryDatabaseResourceGroupsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 QueryDatabaseResourceGroupsRequest,
                 QueryDatabaseResourceGroupsResponse,
                 DatabaseResourceGroup>
             context,
-        QueryDatabaseResourceGroupsResponse response) {
+        @Nullable QueryDatabaseResourceGroupsResponse response) {
       super(context, response);
     }
 
@@ -1176,18 +1234,20 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected QueryDatabaseResourceGroupsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 QueryDatabaseResourceGroupsRequest,
                 QueryDatabaseResourceGroupsResponse,
                 DatabaseResourceGroup>
             context,
-        QueryDatabaseResourceGroupsResponse response) {
+        @Nullable QueryDatabaseResourceGroupsResponse response) {
       return new QueryDatabaseResourceGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryDatabaseResourceGroupsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 QueryDatabaseResourceGroupsRequest,
                 QueryDatabaseResourceGroupsResponse,
                 DatabaseResourceGroup>
@@ -1206,7 +1266,7 @@ public class DatabaseCenterClient implements BackgroundResource {
           QueryDatabaseResourceGroupsFixedSizeCollection> {
 
     private QueryDatabaseResourceGroupsFixedSizeCollection(
-        List<QueryDatabaseResourceGroupsPage> pages, int collectionSize) {
+        @Nullable List<QueryDatabaseResourceGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1216,7 +1276,7 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected QueryDatabaseResourceGroupsFixedSizeCollection createCollection(
-        List<QueryDatabaseResourceGroupsPage> pages, int collectionSize) {
+        @Nullable List<QueryDatabaseResourceGroupsPage> pages, int collectionSize) {
       return new QueryDatabaseResourceGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1254,9 +1314,10 @@ public class DatabaseCenterClient implements BackgroundResource {
           AggregateQueryStatsPage> {
 
     private AggregateQueryStatsPage(
-        PageContext<AggregateQueryStatsRequest, AggregateQueryStatsResponse, QueryStatsInfo>
+        @Nullable
+            PageContext<AggregateQueryStatsRequest, AggregateQueryStatsResponse, QueryStatsInfo>
             context,
-        AggregateQueryStatsResponse response) {
+        @Nullable AggregateQueryStatsResponse response) {
       super(context, response);
     }
 
@@ -1266,15 +1327,17 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected AggregateQueryStatsPage createPage(
-        PageContext<AggregateQueryStatsRequest, AggregateQueryStatsResponse, QueryStatsInfo>
+        @Nullable
+            PageContext<AggregateQueryStatsRequest, AggregateQueryStatsResponse, QueryStatsInfo>
             context,
-        AggregateQueryStatsResponse response) {
+        @Nullable AggregateQueryStatsResponse response) {
       return new AggregateQueryStatsPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregateQueryStatsPage> createPageAsync(
-        PageContext<AggregateQueryStatsRequest, AggregateQueryStatsResponse, QueryStatsInfo>
+        @Nullable
+            PageContext<AggregateQueryStatsRequest, AggregateQueryStatsResponse, QueryStatsInfo>
             context,
         ApiFuture<AggregateQueryStatsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1290,7 +1353,7 @@ public class DatabaseCenterClient implements BackgroundResource {
           AggregateQueryStatsFixedSizeCollection> {
 
     private AggregateQueryStatsFixedSizeCollection(
-        List<AggregateQueryStatsPage> pages, int collectionSize) {
+        @Nullable List<AggregateQueryStatsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1300,7 +1363,7 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected AggregateQueryStatsFixedSizeCollection createCollection(
-        List<AggregateQueryStatsPage> pages, int collectionSize) {
+        @Nullable List<AggregateQueryStatsPage> pages, int collectionSize) {
       return new AggregateQueryStatsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1332,8 +1395,9 @@ public class DatabaseCenterClient implements BackgroundResource {
           QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue, QueryIssuesPage> {
 
     private QueryIssuesPage(
-        PageContext<QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue> context,
-        QueryIssuesResponse response) {
+        @Nullable PageContext<QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue>
+            context,
+        @Nullable QueryIssuesResponse response) {
       super(context, response);
     }
 
@@ -1343,14 +1407,16 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected QueryIssuesPage createPage(
-        PageContext<QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue> context,
-        QueryIssuesResponse response) {
+        @Nullable PageContext<QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue>
+            context,
+        @Nullable QueryIssuesResponse response) {
       return new QueryIssuesPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryIssuesPage> createPageAsync(
-        PageContext<QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue> context,
+        @Nullable PageContext<QueryIssuesRequest, QueryIssuesResponse, DatabaseResourceIssue>
+            context,
         ApiFuture<QueryIssuesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1364,7 +1430,8 @@ public class DatabaseCenterClient implements BackgroundResource {
           QueryIssuesPage,
           QueryIssuesFixedSizeCollection> {
 
-    private QueryIssuesFixedSizeCollection(List<QueryIssuesPage> pages, int collectionSize) {
+    private QueryIssuesFixedSizeCollection(
+        @Nullable List<QueryIssuesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1374,7 +1441,7 @@ public class DatabaseCenterClient implements BackgroundResource {
 
     @Override
     protected QueryIssuesFixedSizeCollection createCollection(
-        List<QueryIssuesPage> pages, int collectionSize) {
+        @Nullable List<QueryIssuesPage> pages, int collectionSize) {
       return new QueryIssuesFixedSizeCollection(pages, collectionSize);
     }
   }

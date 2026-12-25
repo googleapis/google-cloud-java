@@ -33,6 +33,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
 import com.google.api.client.http.HttpHeaders;
@@ -70,14 +71,16 @@ import org.mockito.Mockito;
 class RetryingTest {
 
   @SuppressWarnings("unchecked")
-  private final UnaryCallable<Integer, Integer> callInt = Mockito.mock(UnaryCallable.class);
+  private final UnaryCallable<Integer, Integer> callInt =
+      Mockito.mock(UnaryCallable.class, Mockito.withSettings().withoutAnnotations());
 
   private final ApiMethodDescriptor<Integer, Integer> FAKE_METHOD_DESCRIPTOR_FOR_REQUEST_MUTATOR =
       ApiMethodDescriptor.newBuilder()
           .setFullMethodName("google.cloud.v1.Fake/FakeMethodForRequestMutator")
           .setHttpMethod(HttpMethods.POST)
           .setRequestFormatter(createMockRequestFormatter())
-          .setResponseParser(Mockito.mock(HttpResponseParser.class))
+          .setResponseParser(
+              mock(HttpResponseParser.class, Mockito.withSettings().withoutAnnotations()))
           .build();
 
   private final Integer initialRequest = 1;
@@ -115,7 +118,8 @@ class RetryingTest {
           .build();
 
   private HttpRequestFormatter createMockRequestFormatter() {
-    HttpRequestFormatter formatter = Mockito.mock(HttpRequestFormatter.class);
+    HttpRequestFormatter formatter =
+        mock(HttpRequestFormatter.class, Mockito.withSettings().withoutAnnotations());
     PathTemplate template = PathTemplate.create("/test/path/template");
     Mockito.when(formatter.getPathTemplate()).thenReturn(template);
     return formatter;
@@ -255,11 +259,7 @@ class RetryingTest {
   void retryOnStatusUnknown() {
     ImmutableSet<StatusCode.Code> retryable = ImmutableSet.of(Code.UNKNOWN);
     HttpResponseException throwable =
-        new HttpResponseException.Builder(
-                HttpStatusCodes.STATUS_CODE_TEMPORARY_REDIRECT,
-                "temporary redirect",
-                new HttpHeaders())
-            .build();
+        new HttpResponseException.Builder(600, "unknown status", new HttpHeaders()).build();
     Mockito.when(callInt.futureCall((Integer) any(), (ApiCallContext) any()))
         .thenReturn(ApiFutures.<Integer>immediateFailedFuture(throwable))
         .thenReturn(ApiFutures.<Integer>immediateFailedFuture(throwable))
@@ -278,6 +278,29 @@ class RetryingTest {
     ArgumentCaptor<Integer> argumentCaptor = ArgumentCaptor.forClass(Integer.class);
     verify(callInt, atLeastOnce()).futureCall(argumentCaptor.capture(), any(ApiCallContext.class));
     assertThat(argumentCaptor.getAllValues()).containsExactly(0, 0, 0, 0).inOrder();
+  }
+
+  @Test
+  void noRetryOnRedirectEvenWhenStatusUnknownIsRetryable() {
+    ImmutableSet<StatusCode.Code> retryable = ImmutableSet.of(Code.UNKNOWN);
+    HttpResponseException throwable =
+        new HttpResponseException.Builder(
+                HttpStatusCodes.STATUS_CODE_TEMPORARY_REDIRECT,
+                "temporary redirect",
+                new HttpHeaders())
+            .build();
+    Mockito.when(callInt.futureCall((Integer) any(), (ApiCallContext) any()))
+        .thenReturn(ApiFutures.<Integer>immediateFailedFuture(throwable));
+    UnaryCallSettings<Integer, Integer> callSettings =
+        createSettings(retryable, FAST_RETRY_SETTINGS);
+    UnaryCallable<Integer, Integer> callable =
+        HttpJsonCallableFactory.createUnaryCallable(
+            callInt, callSettings, httpJsonCallSettings, clientContext);
+    ApiException exception = assertThrows(ApiException.class, () -> callable.call(initialRequest));
+    assertThat(exception.isRetryable()).isFalse();
+    assertThat(exception).hasCauseThat().isSameInstanceAs(throwable);
+    assertThat(tracerFactory.getInstance().getAttemptsStarted().get()).isEqualTo(1);
+    assertThat(tracerFactory.getInstance().getAttemptsFailed().get()).isEqualTo(0);
   }
 
   @Test

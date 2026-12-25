@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -55,7 +56,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
  *   String projectId = "projectId-894832108";
  *   String traceId = "traceId-1067401920";
@@ -133,8 +134,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TraceServiceSettings to
  * create(). For example:
@@ -146,12 +148,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TraceServiceSettings traceServiceSettings =
  *     TraceServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TraceServiceClient traceServiceClient = TraceServiceClient.create(traceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * traceServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -161,10 +166,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TraceServiceSettings traceServiceSettings =
  *     TraceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TraceServiceClient traceServiceClient = TraceServiceClient.create(traceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * traceServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -175,9 +183,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TraceServiceSettings traceServiceSettings = TraceServiceSettings.newHttpJsonBuilder().build();
  * TraceServiceClient traceServiceClient = TraceServiceClient.create(traceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * traceServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -185,7 +195,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TraceServiceClient implements BackgroundResource {
-  private final TraceServiceSettings settings;
+  private final @Nullable TraceServiceSettings settings;
   private final TraceServiceStub stub;
 
   /** Constructs an instance of TraceServiceClient with default settings. */
@@ -224,7 +234,7 @@ public class TraceServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TraceServiceSettings getSettings() {
+  public final @Nullable TraceServiceSettings getSettings() {
     return settings;
   }
 
@@ -243,7 +253,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   String projectId = "projectId-894832108";
    *   for (Trace element : traceServiceClient.listTraces(projectId).iterateAll()) {
@@ -271,7 +281,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   ListTracesRequest request =
    *       ListTracesRequest.newBuilder()
@@ -307,7 +317,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   ListTracesRequest request =
    *       ListTracesRequest.newBuilder()
@@ -333,7 +343,14 @@ public class TraceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns of a list of traces that match the specified filter conditions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTraces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TraceServiceSettings}.
+   *
+   * <p>Returns of a list of traces that match the specified filter conditions.
    *
    * <p>Sample code:
    *
@@ -342,7 +359,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   ListTracesRequest request =
    *       ListTracesRequest.newBuilder()
@@ -384,7 +401,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String traceId = "traceId-1067401920";
@@ -413,7 +430,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   GetTraceRequest request =
    *       GetTraceRequest.newBuilder()
@@ -433,7 +450,13 @@ public class TraceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single trace by its ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTrace(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link TraceServiceSettings}.
+   *
+   * <p>Gets a single trace by its ID.
    *
    * <p>Sample code:
    *
@@ -442,7 +465,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   GetTraceRequest request =
    *       GetTraceRequest.newBuilder()
@@ -473,7 +496,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   String projectId = "projectId-894832108";
    *   Traces traces = Traces.newBuilder().build();
@@ -505,7 +528,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   PatchTracesRequest request =
    *       PatchTracesRequest.newBuilder()
@@ -525,8 +548,14 @@ public class TraceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sends new traces to Stackdriver Trace or updates existing traces. If the ID of a trace that you
-   * send matches that of an existing trace, any fields in the existing trace and its spans are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code patchTraces(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TraceServiceSettings}.
+   *
+   * <p>Sends new traces to Stackdriver Trace or updates existing traces. If the ID of a trace that
+   * you send matches that of an existing trace, any fields in the existing trace and its spans are
    * overwritten by the provided values, and any new fields provided are merged with the existing
    * trace data. If the ID does not match, a new trace is created.
    *
@@ -537,7 +566,7 @@ public class TraceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TraceServiceClient traceServiceClient = TraceServiceClient.create()) {
    *   PatchTracesRequest request =
    *       PatchTracesRequest.newBuilder()
@@ -610,8 +639,8 @@ public class TraceServiceClient implements BackgroundResource {
       extends AbstractPage<ListTracesRequest, ListTracesResponse, Trace, ListTracesPage> {
 
     private ListTracesPage(
-        PageContext<ListTracesRequest, ListTracesResponse, Trace> context,
-        ListTracesResponse response) {
+        @Nullable PageContext<ListTracesRequest, ListTracesResponse, Trace> context,
+        @Nullable ListTracesResponse response) {
       super(context, response);
     }
 
@@ -621,14 +650,14 @@ public class TraceServiceClient implements BackgroundResource {
 
     @Override
     protected ListTracesPage createPage(
-        PageContext<ListTracesRequest, ListTracesResponse, Trace> context,
-        ListTracesResponse response) {
+        @Nullable PageContext<ListTracesRequest, ListTracesResponse, Trace> context,
+        @Nullable ListTracesResponse response) {
       return new ListTracesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTracesPage> createPageAsync(
-        PageContext<ListTracesRequest, ListTracesResponse, Trace> context,
+        @Nullable PageContext<ListTracesRequest, ListTracesResponse, Trace> context,
         ApiFuture<ListTracesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -642,7 +671,8 @@ public class TraceServiceClient implements BackgroundResource {
           ListTracesPage,
           ListTracesFixedSizeCollection> {
 
-    private ListTracesFixedSizeCollection(List<ListTracesPage> pages, int collectionSize) {
+    private ListTracesFixedSizeCollection(
+        @Nullable List<ListTracesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -652,7 +682,7 @@ public class TraceServiceClient implements BackgroundResource {
 
     @Override
     protected ListTracesFixedSizeCollection createCollection(
-        List<ListTracesPage> pages, int collectionSize) {
+        @Nullable List<ListTracesPage> pages, int collectionSize) {
       return new ListTracesFixedSizeCollection(pages, collectionSize);
     }
   }

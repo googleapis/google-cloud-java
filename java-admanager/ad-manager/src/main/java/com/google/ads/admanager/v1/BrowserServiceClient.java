@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
  *   BrowserName name = BrowserName.of("[NETWORK_CODE]", "[BROWSER]");
  *   Browser response = browserServiceClient.getBrowser(name);
@@ -64,7 +65,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetBrowser</td>
- *      <td><p> API to retrieve a `Browser` object.</td>
+ *      <td><p> Retrieves a `Browser` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -83,7 +84,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListBrowsers</td>
- *      <td><p> API to retrieve a list of `Browser` objects.</td>
+ *      <td><p> Lists `Browser` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -106,8 +107,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BrowserServiceSettings to
  * create(). For example:
@@ -119,12 +121,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BrowserServiceSettings browserServiceSettings =
  *     BrowserServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BrowserServiceClient browserServiceClient = BrowserServiceClient.create(browserServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * browserServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -134,10 +139,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BrowserServiceSettings browserServiceSettings =
  *     BrowserServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BrowserServiceClient browserServiceClient = BrowserServiceClient.create(browserServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * browserServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -145,7 +153,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BrowserServiceClient implements BackgroundResource {
-  private final BrowserServiceSettings settings;
+  private final @Nullable BrowserServiceSettings settings;
   private final BrowserServiceStub stub;
 
   /** Constructs an instance of BrowserServiceClient with default settings. */
@@ -185,7 +193,7 @@ public class BrowserServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BrowserServiceSettings getSettings() {
+  public final @Nullable BrowserServiceSettings getSettings() {
     return settings;
   }
 
@@ -195,7 +203,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Browser` object.
+   * Retrieves a `Browser` object.
    *
    * <p>Sample code:
    *
@@ -204,7 +212,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   BrowserName name = BrowserName.of("[NETWORK_CODE]", "[BROWSER]");
    *   Browser response = browserServiceClient.getBrowser(name);
@@ -215,7 +223,7 @@ public class BrowserServiceClient implements BackgroundResource {
    *     `networks/{network_code}/browsers/{browser_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Browser getBrowser(BrowserName name) {
+  public final Browser getBrowser(@Nullable BrowserName name) {
     GetBrowserRequest request =
         GetBrowserRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBrowser(request);
@@ -223,7 +231,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Browser` object.
+   * Retrieves a `Browser` object.
    *
    * <p>Sample code:
    *
@@ -232,7 +240,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   String name = BrowserName.of("[NETWORK_CODE]", "[BROWSER]").toString();
    *   Browser response = browserServiceClient.getBrowser(name);
@@ -250,7 +258,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Browser` object.
+   * Retrieves a `Browser` object.
    *
    * <p>Sample code:
    *
@@ -259,7 +267,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   GetBrowserRequest request =
    *       GetBrowserRequest.newBuilder()
@@ -278,7 +286,13 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Browser` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBrowser(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BrowserServiceSettings}.
+   *
+   * <p>Retrieves a `Browser` object.
    *
    * <p>Sample code:
    *
@@ -287,7 +301,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   GetBrowserRequest request =
    *       GetBrowserRequest.newBuilder()
@@ -305,7 +319,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Browser` objects.
+   * Lists `Browser` objects.
    *
    * <p>Sample code:
    *
@@ -314,7 +328,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Browser element : browserServiceClient.listBrowsers(parent).iterateAll()) {
@@ -327,7 +341,7 @@ public class BrowserServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBrowsersPagedResponse listBrowsers(NetworkName parent) {
+  public final ListBrowsersPagedResponse listBrowsers(@Nullable NetworkName parent) {
     ListBrowsersRequest request =
         ListBrowsersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -337,7 +351,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Browser` objects.
+   * Lists `Browser` objects.
    *
    * <p>Sample code:
    *
@@ -346,7 +360,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Browser element : browserServiceClient.listBrowsers(parent).iterateAll()) {
@@ -366,7 +380,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Browser` objects.
+   * Lists `Browser` objects.
    *
    * <p>Sample code:
    *
@@ -375,7 +389,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   ListBrowsersRequest request =
    *       ListBrowsersRequest.newBuilder()
@@ -401,7 +415,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Browser` objects.
+   * Lists `Browser` objects.
    *
    * <p>Sample code:
    *
@@ -410,7 +424,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   ListBrowsersRequest request =
    *       ListBrowsersRequest.newBuilder()
@@ -437,7 +451,14 @@ public class BrowserServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Browser` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBrowsers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BrowserServiceSettings}.
+   *
+   * <p>Lists `Browser` objects.
    *
    * <p>Sample code:
    *
@@ -446,7 +467,7 @@ public class BrowserServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
    *   ListBrowsersRequest request =
    *       ListBrowsersRequest.newBuilder()
@@ -534,8 +555,8 @@ public class BrowserServiceClient implements BackgroundResource {
       extends AbstractPage<ListBrowsersRequest, ListBrowsersResponse, Browser, ListBrowsersPage> {
 
     private ListBrowsersPage(
-        PageContext<ListBrowsersRequest, ListBrowsersResponse, Browser> context,
-        ListBrowsersResponse response) {
+        @Nullable PageContext<ListBrowsersRequest, ListBrowsersResponse, Browser> context,
+        @Nullable ListBrowsersResponse response) {
       super(context, response);
     }
 
@@ -545,14 +566,14 @@ public class BrowserServiceClient implements BackgroundResource {
 
     @Override
     protected ListBrowsersPage createPage(
-        PageContext<ListBrowsersRequest, ListBrowsersResponse, Browser> context,
-        ListBrowsersResponse response) {
+        @Nullable PageContext<ListBrowsersRequest, ListBrowsersResponse, Browser> context,
+        @Nullable ListBrowsersResponse response) {
       return new ListBrowsersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBrowsersPage> createPageAsync(
-        PageContext<ListBrowsersRequest, ListBrowsersResponse, Browser> context,
+        @Nullable PageContext<ListBrowsersRequest, ListBrowsersResponse, Browser> context,
         ApiFuture<ListBrowsersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -566,7 +587,8 @@ public class BrowserServiceClient implements BackgroundResource {
           ListBrowsersPage,
           ListBrowsersFixedSizeCollection> {
 
-    private ListBrowsersFixedSizeCollection(List<ListBrowsersPage> pages, int collectionSize) {
+    private ListBrowsersFixedSizeCollection(
+        @Nullable List<ListBrowsersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -576,7 +598,7 @@ public class BrowserServiceClient implements BackgroundResource {
 
     @Override
     protected ListBrowsersFixedSizeCollection createCollection(
-        List<ListBrowsersPage> pages, int collectionSize) {
+        @Nullable List<ListBrowsersPage> pages, int collectionSize) {
       return new ListBrowsersFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -30,6 +30,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -43,7 +44,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
  *     MerchantCenterAccountLinkServiceClient.create()) {
  *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
@@ -90,7 +91,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMerchantCenterAccountLinkAsync(CreateMerchantCenterAccountLinkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMerchantCenterAccountLinkAsync(CatalogName parent, MerchantCenterAccountLink merchantCenterAccountLink)
  *           <li><p> createMerchantCenterAccountLinkAsync(String parent, MerchantCenterAccountLink merchantCenterAccountLink)
@@ -126,8 +127,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * MerchantCenterAccountLinkServiceSettings to create(). For example:
@@ -139,13 +141,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MerchantCenterAccountLinkServiceSettings merchantCenterAccountLinkServiceSettings =
  *     MerchantCenterAccountLinkServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
  *     MerchantCenterAccountLinkServiceClient.create(merchantCenterAccountLinkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * merchantCenterAccountLinkServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -155,11 +160,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MerchantCenterAccountLinkServiceSettings merchantCenterAccountLinkServiceSettings =
  *     MerchantCenterAccountLinkServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
  *     MerchantCenterAccountLinkServiceClient.create(merchantCenterAccountLinkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * merchantCenterAccountLinkServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -170,11 +178,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MerchantCenterAccountLinkServiceSettings merchantCenterAccountLinkServiceSettings =
  *     MerchantCenterAccountLinkServiceSettings.newHttpJsonBuilder().build();
  * MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
  *     MerchantCenterAccountLinkServiceClient.create(merchantCenterAccountLinkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * merchantCenterAccountLinkServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -183,7 +193,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class MerchantCenterAccountLinkServiceClient implements BackgroundResource {
-  private final MerchantCenterAccountLinkServiceSettings settings;
+  private final @Nullable MerchantCenterAccountLinkServiceSettings settings;
   private final MerchantCenterAccountLinkServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -236,7 +246,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final MerchantCenterAccountLinkServiceSettings getSettings() {
+  public final @Nullable MerchantCenterAccountLinkServiceSettings getSettings() {
     return settings;
   }
 
@@ -273,7 +283,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
@@ -287,7 +297,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMerchantCenterAccountLinksResponse listMerchantCenterAccountLinks(
-      CatalogName parent) {
+      @Nullable CatalogName parent) {
     ListMerchantCenterAccountLinksRequest request =
         ListMerchantCenterAccountLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -307,7 +317,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
@@ -339,7 +349,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   ListMerchantCenterAccountLinksRequest request =
@@ -361,8 +371,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink]s
-   * under the specified parent [Catalog][google.cloud.retail.v2alpha.Catalog].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listMerchantCenterAccountLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MerchantCenterAccountLinkServiceSettings}.
+   *
+   * <p>Lists all
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink]s under the
+   * specified parent [Catalog][google.cloud.retail.v2alpha.Catalog].
    *
    * <p>Sample code:
    *
@@ -371,7 +389,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   ListMerchantCenterAccountLinksRequest request =
@@ -397,6 +415,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
   /**
    * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -404,7 +432,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
@@ -425,11 +453,10 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    *     <p>If the caller does not have permission to create the
    *     [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink],
    *     regardless of whether or not it exists, a PERMISSION_DENIED error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MerchantCenterAccountLink, CreateMerchantCenterAccountLinkMetadata>
       createMerchantCenterAccountLinkAsync(
-          CatalogName parent, MerchantCenterAccountLink merchantCenterAccountLink) {
+          @Nullable CatalogName parent, MerchantCenterAccountLink merchantCenterAccountLink) {
     CreateMerchantCenterAccountLinkRequest request =
         CreateMerchantCenterAccountLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -442,6 +469,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
   /**
    * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -449,7 +486,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
@@ -470,7 +507,6 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    *     <p>If the caller does not have permission to create the
    *     [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink],
    *     regardless of whether or not it exists, a PERMISSION_DENIED error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MerchantCenterAccountLink, CreateMerchantCenterAccountLinkMetadata>
       createMerchantCenterAccountLinkAsync(
@@ -487,6 +523,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
   /**
    * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -494,7 +540,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   CreateMerchantCenterAccountLinkRequest request =
@@ -510,7 +556,6 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MerchantCenterAccountLink, CreateMerchantCenterAccountLinkMetadata>
       createMerchantCenterAccountLinkAsync(CreateMerchantCenterAccountLinkRequest request) {
@@ -519,7 +564,18 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMerchantCenterAccountLinkAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MerchantCenterAccountLinkServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
    * <p>Sample code:
    *
@@ -528,7 +584,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   CreateMerchantCenterAccountLinkRequest request =
@@ -555,7 +611,17 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMerchantCenterAccountLinkAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MerchantCenterAccountLinkServiceSettings}.
+   *
+   * <p>Creates a
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
    * <p>Sample code:
    *
@@ -564,7 +630,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   CreateMerchantCenterAccountLinkRequest request =
@@ -599,7 +665,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   MerchantCenterAccountLinkName name =
@@ -613,7 +679,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    *     `projects/{project_number}/locations/{location_id}/catalogs/{catalog_id}/merchantCenterAccountLinks/{merchant_center_account_link_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMerchantCenterAccountLink(MerchantCenterAccountLinkName name) {
+  public final void deleteMerchantCenterAccountLink(@Nullable MerchantCenterAccountLinkName name) {
     DeleteMerchantCenterAccountLinkRequest request =
         DeleteMerchantCenterAccountLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -634,7 +700,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   String name =
@@ -668,7 +734,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   DeleteMerchantCenterAccountLinkRequest request =
@@ -692,9 +758,17 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
-   * If the [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink] to
-   * delete does not exist, a NOT_FOUND error is returned.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteMerchantCenterAccountLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MerchantCenterAccountLinkServiceSettings}.
+   *
+   * <p>Deletes a
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink]. If the
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink] to delete
+   * does not exist, a NOT_FOUND error is returned.
    *
    * <p>Sample code:
    *
@@ -703,7 +777,7 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MerchantCenterAccountLinkServiceClient merchantCenterAccountLinkServiceClient =
    *     MerchantCenterAccountLinkServiceClient.create()) {
    *   DeleteMerchantCenterAccountLinkRequest request =

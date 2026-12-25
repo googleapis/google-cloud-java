@@ -64,6 +64,7 @@ import com.google.cloud.certificatemanager.v1.ListTrustConfigsRequest;
 import com.google.cloud.certificatemanager.v1.ListTrustConfigsResponse;
 import com.google.cloud.certificatemanager.v1.OperationMetadata;
 import com.google.cloud.certificatemanager.v1.TrustConfig;
+import com.google.cloud.certificatemanager.v1.UpdateCertificateIssuanceConfigRequest;
 import com.google.cloud.certificatemanager.v1.UpdateCertificateMapEntryRequest;
 import com.google.cloud.certificatemanager.v1.UpdateCertificateMapRequest;
 import com.google.cloud.certificatemanager.v1.UpdateCertificateRequest;
@@ -78,6 +79,7 @@ import com.google.longrunning.stub.OperationsStub;
 import com.google.protobuf.Empty;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -89,11 +91,12 @@ import org.jspecify.annotations.NullMarked;
 @Generated("by gapic-generator-java")
 public abstract class CertificateManagerStub implements BackgroundResource {
 
-  public OperationsStub getOperationsStub() {
+  public @Nullable OperationsStub getOperationsStub() {
     return null;
   }
 
-  public com.google.api.gax.httpjson.longrunning.stub.OperationsStub getHttpJsonOperationsStub() {
+  public com.google.api.gax.httpjson.longrunning.stub.@Nullable OperationsStub
+      getHttpJsonOperationsStub() {
     return null;
   }
 
@@ -310,6 +313,19 @@ public abstract class CertificateManagerStub implements BackgroundResource {
       createCertificateIssuanceConfigCallable() {
     throw new UnsupportedOperationException(
         "Not implemented: createCertificateIssuanceConfigCallable()");
+  }
+
+  public OperationCallable<
+          UpdateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
+      updateCertificateIssuanceConfigOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: updateCertificateIssuanceConfigOperationCallable()");
+  }
+
+  public UnaryCallable<UpdateCertificateIssuanceConfigRequest, Operation>
+      updateCertificateIssuanceConfigCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: updateCertificateIssuanceConfigCallable()");
   }
 
   public OperationCallable<DeleteCertificateIssuanceConfigRequest, Empty, OperationMetadata>

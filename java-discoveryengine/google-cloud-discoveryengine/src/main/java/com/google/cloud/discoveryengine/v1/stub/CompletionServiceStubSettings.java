@@ -40,6 +40,8 @@ import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.cloud.discoveryengine.v1.AdvancedCompleteQueryRequest;
+import com.google.cloud.discoveryengine.v1.AdvancedCompleteQueryResponse;
 import com.google.cloud.discoveryengine.v1.CompleteQueryRequest;
 import com.google.cloud.discoveryengine.v1.CompleteQueryResponse;
 import com.google.cloud.discoveryengine.v1.ImportCompletionSuggestionsMetadata;
@@ -64,6 +66,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -81,8 +84,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of completeQuery:
  *
  * <pre>{@code
@@ -90,7 +93,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CompletionServiceStubSettings.Builder completionServiceSettingsBuilder =
  *     CompletionServiceStubSettings.newBuilder();
  * completionServiceSettingsBuilder
@@ -113,20 +116,22 @@ import org.jspecify.annotations.NullMarked;
  *     completionServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for importSuggestionDenyListEntries:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * importSuggestionDenyListEntries:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CompletionServiceStubSettings.Builder completionServiceSettingsBuilder =
  *     CompletionServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -149,10 +154,18 @@ import org.jspecify.annotations.NullMarked;
 public class CompletionServiceStubSettings extends StubSettings<CompletionServiceStubSettings> {
   /** The default scopes of the service. */
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
-      ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
+      ImmutableList.<String>builder()
+          .add("https://www.googleapis.com/auth/cloud-platform")
+          .add("https://www.googleapis.com/auth/cloud_search.query")
+          .add("https://www.googleapis.com/auth/discoveryengine.assist.readwrite")
+          .add("https://www.googleapis.com/auth/discoveryengine.readwrite")
+          .add("https://www.googleapis.com/auth/discoveryengine.serving.readwrite")
+          .build();
 
   private final UnaryCallSettings<CompleteQueryRequest, CompleteQueryResponse>
       completeQuerySettings;
+  private final UnaryCallSettings<AdvancedCompleteQueryRequest, AdvancedCompleteQueryResponse>
+      advancedCompleteQuerySettings;
   private final UnaryCallSettings<ImportSuggestionDenyListEntriesRequest, Operation>
       importSuggestionDenyListEntriesSettings;
   private final OperationCallSettings<
@@ -185,6 +198,12 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
   /** Returns the object with the settings used for calls to completeQuery. */
   public UnaryCallSettings<CompleteQueryRequest, CompleteQueryResponse> completeQuerySettings() {
     return completeQuerySettings;
+  }
+
+  /** Returns the object with the settings used for calls to advancedCompleteQuery. */
+  public UnaryCallSettings<AdvancedCompleteQueryRequest, AdvancedCompleteQueryResponse>
+      advancedCompleteQuerySettings() {
+    return advancedCompleteQuerySettings;
   }
 
   /** Returns the object with the settings used for calls to importSuggestionDenyListEntries. */
@@ -346,7 +365,7 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -359,6 +378,7 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
     super(settingsBuilder);
 
     completeQuerySettings = settingsBuilder.completeQuerySettings().build();
+    advancedCompleteQuerySettings = settingsBuilder.advancedCompleteQuerySettings().build();
     importSuggestionDenyListEntriesSettings =
         settingsBuilder.importSuggestionDenyListEntriesSettings().build();
     importSuggestionDenyListEntriesOperationSettings =
@@ -391,6 +411,9 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
     private final ImmutableList<UnaryCallSettings.Builder<?, ?>> unaryMethodSettingsBuilders;
     private final UnaryCallSettings.Builder<CompleteQueryRequest, CompleteQueryResponse>
         completeQuerySettings;
+    private final UnaryCallSettings.Builder<
+            AdvancedCompleteQueryRequest, AdvancedCompleteQueryResponse>
+        advancedCompleteQuerySettings;
     private final UnaryCallSettings.Builder<ImportSuggestionDenyListEntriesRequest, Operation>
         importSuggestionDenyListEntriesSettings;
     private final OperationCallSettings.Builder<
@@ -454,10 +477,11 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       completeQuerySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      advancedCompleteQuerySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       importSuggestionDenyListEntriesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       importSuggestionDenyListEntriesOperationSettings = OperationCallSettings.newBuilder();
       purgeSuggestionDenyListEntriesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -470,6 +494,7 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               completeQuerySettings,
+              advancedCompleteQuerySettings,
               importSuggestionDenyListEntriesSettings,
               purgeSuggestionDenyListEntriesSettings,
               importCompletionSuggestionsSettings,
@@ -481,6 +506,7 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
       super(settings);
 
       completeQuerySettings = settings.completeQuerySettings.toBuilder();
+      advancedCompleteQuerySettings = settings.advancedCompleteQuerySettings.toBuilder();
       importSuggestionDenyListEntriesSettings =
           settings.importSuggestionDenyListEntriesSettings.toBuilder();
       importSuggestionDenyListEntriesOperationSettings =
@@ -500,6 +526,7 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               completeQuerySettings,
+              advancedCompleteQuerySettings,
               importSuggestionDenyListEntriesSettings,
               purgeSuggestionDenyListEntriesSettings,
               importCompletionSuggestionsSettings,
@@ -533,6 +560,11 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
     private static Builder initDefaults(Builder builder) {
       builder
           .completeQuerySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .advancedCompleteQuerySettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -686,6 +718,12 @@ public class CompletionServiceStubSettings extends StubSettings<CompletionServic
     public UnaryCallSettings.Builder<CompleteQueryRequest, CompleteQueryResponse>
         completeQuerySettings() {
       return completeQuerySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to advancedCompleteQuery. */
+    public UnaryCallSettings.Builder<AdvancedCompleteQueryRequest, AdvancedCompleteQueryResponse>
+        advancedCompleteQuerySettings() {
+      return advancedCompleteQuerySettings;
     }
 
     /** Returns the builder for the settings used for calls to importSuggestionDenyListEntries. */

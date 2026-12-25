@@ -16,10 +16,18 @@
 
 package com.google.cloud.spanner.connection;
 
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doCallRealMethod;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.spy;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.cloud.ByteArray;
@@ -27,11 +35,14 @@ import com.google.cloud.Date;
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.AbortedDueToConcurrentModificationException;
 import com.google.cloud.spanner.AbortedException;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.Interval;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.ResultSets;
 import com.google.cloud.spanner.SingerProto.Genre;
 import com.google.cloud.spanner.SingerProto.SingerInfo;
+import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.Struct;
 import com.google.cloud.spanner.Struct.Builder;
@@ -40,9 +51,15 @@ import com.google.cloud.spanner.Type.StructField;
 import com.google.cloud.spanner.Value;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
 import com.google.common.collect.ImmutableList;
+import com.google.protobuf.Value.KindCase;
+import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Callable;
 import org.junit.Test;
@@ -467,23 +484,573 @@ public class ChecksumResultSetTest {
     assertTrue(resultSet.next());
   }
 
-  private ChecksumResultSet createStringValChecksumResultSet(String value) {
-    Type type = Type.struct(StructField.of("stringVal", Type.string()));
-    Struct row = Struct.newBuilder().set("stringVal").to(value).build();
+  @Test
+  public void testUnpairedSurrogatesAndBoundaryCodeUnitsProduceDistinctChecksums() {
+    String[] inputs = {
+      null,
+      "",
+      "\u0000",
+      "\u007F",
+      "\u0080",
+      "\u07FF",
+      "\u0800",
+      "\uD7FF",
+      "\uD800",
+      "\uD801",
+      "\uDBFF",
+      "\uDC00",
+      "\uDFFF",
+      "\uE000",
+      "\uFFFF",
+      "?",
+      "\uFFFD",
+      "a\uD800",
+      "a?",
+      "\uD800a",
+      "a\uDC00b",
+      "\uDC00\uD800",
+      "??",
+      "ää",
+      "ää\uD800",
+      "ää\uD841\uDF0E",
+      "ää\uD841\uDF0F",
+      "\u20AC"
+    };
+    Set<ByteBuffer> seenChecksums = new HashSet<>();
+    for (String input : inputs) {
+      try (ChecksumResultSet first = createStringValChecksumResultSet(input);
+          ChecksumResultSet second = createStringValChecksumResultSet(input)) {
+        assertTrue(first.next());
+        assertTrue(second.next());
+        byte[] checksum = first.getChecksum();
+        assertArrayEquals(
+            "Expected identical checksum for input: " + input, checksum, second.getChecksum());
+        assertTrue(
+            "Expected unique checksum for input: " + input,
+            seenChecksums.add(ByteBuffer.wrap(checksum)));
+      }
+    }
+  }
 
-    ParsedStatement parsedStatement = mock(ParsedStatement.class);
-    Statement statement = Statement.of("select * from foo");
-    when(parsedStatement.getStatement()).thenReturn(statement);
-    ReadWriteTransaction transaction = mock(ReadWriteTransaction.class);
-    when(transaction.runWithRetry(any(Callable.class)))
-        .thenAnswer(invocationOnMock -> ((Callable<?>) invocationOnMock.getArgument(0)).call());
-    when(transaction.getStatementExecutor()).thenReturn(mock(StatementExecutor.class));
+  @Test
+  public void testEncodingMatchesExactBytesAcrossThresholdsAndBufferSizes() throws Exception {
+    // All BMP non-surrogate characters match standard UTF-8 byte-for-byte, independently verifying
+    // the 1-, 2-, and 3-byte thresholds and mid-buffer flushes.
+    String[] bmpInputs = {
+      "\u0000\u007F\u0080\u07FF\u0800\uD7FF\uE000\uFFFF",
+      // 30 chars (< 64 initial buffer) encoding to 90 bytes, forcing a flush inside the 64 B
+      // buffer.
+      repeatChar('\u20AC', 30),
+      // Spans >2 chunks (> 8 KiB) with non-ASCII boundary characters at the end.
+      repeatChar('a', 10_000) + "\u0080\u0800"
+    };
+    for (String input : bmpInputs) {
+      try (ChecksumResultSet resultSet = createStringValChecksumResultSet(input)) {
+        assertTrue(resultSet.next());
+        assertArrayEquals(
+            expectedStringRowsChecksum(input.getBytes(StandardCharsets.UTF_8)),
+            resultSet.getChecksum());
+      }
+    }
 
-    ResultSet queryResult = ResultSets.forRows(type, ImmutableList.of(row));
+    // 4093 ASCII bytes + high surrogate (3 bytes = 4096) splits the surrogate pair \uD841\uDF0E
+    // across the 4096-byte flush boundary.
+    String splitSurrogatePrefix = repeatChar('a', 4093);
+    byte[] surrogatePairBytes =
+        new byte[] {(byte) 0xED, (byte) 0xA1, (byte) 0x81, (byte) 0xED, (byte) 0xBC, (byte) 0x8E};
+    ByteArrayOutputStream splitExpected = new ByteArrayOutputStream();
+    splitExpected.write(splitSurrogatePrefix.getBytes(StandardCharsets.UTF_8));
+    splitExpected.write(surrogatePairBytes);
+    try (ChecksumResultSet resultSet =
+        createStringValChecksumResultSet(splitSurrogatePrefix + "\uD841\uDF0E")) {
+      assertTrue(resultSet.next());
+      assertArrayEquals(
+          expectedStringRowsChecksum(splitExpected.toByteArray()), resultSet.getChecksum());
+    }
+
+    // Verify buffer-size invariance: hashing a 30-char multi-byte string with an already-grown
+    // 4096 B buffer matches the exact unchunked UTF-8 digest.
+    String largeFirstRow = repeatChar('a', 5_000);
+    String multiByteSecondRow = repeatChar('\u20AC', 30);
+    try (ChecksumResultSet resultSet =
+        createStringValChecksumResultSet(largeFirstRow, multiByteSecondRow)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+      assertArrayEquals(
+          expectedStringRowsChecksum(
+              largeFirstRow.getBytes(StandardCharsets.UTF_8),
+              multiByteSecondRow.getBytes(StandardCharsets.UTF_8)),
+          resultSet.getChecksum());
+    }
+  }
+
+  @Test
+  public void testBufferGrowthChunkBoundariesAndReuseAcrossMultipleRows() {
+    String chunkBoundaryPrefix = repeatChar('a', 4095);
+    String[] rows = {
+      "",
+      "short",
+      repeatChar('a', 100),
+      "",
+      repeatChar('\u20AC', 30),
+      repeatChar('a', 4096) + "b",
+      chunkBoundaryPrefix + "ä",
+      repeatChar('a', 4093) + "\uD841\uDF0E",
+      repeatChar('a', 4094) + "\uD841\uDF0E",
+      chunkBoundaryPrefix + "\uD800",
+      repeatChar('a', 10_000)
+    };
+    try (ChecksumResultSet first = createStringValChecksumResultSet(rows);
+        ChecksumResultSet second = createStringValChecksumResultSet(rows)) {
+      byte[] previousChecksum = first.getChecksum();
+      while (first.next()) {
+        assertTrue(second.next());
+        byte[] currentChecksum = first.getChecksum();
+        assertArrayEquals(currentChecksum, second.getChecksum());
+        assertFalse(Arrays.equals(previousChecksum, currentChecksum));
+        previousChecksum = currentChecksum;
+      }
+      assertFalse(second.next());
+    }
+
+    // Verify characters written across the 4 KiB chunk boundary affect the checksum.
+    try (ChecksumResultSet prefixOnly = createStringValChecksumResultSet(chunkBoundaryPrefix);
+        ChecksumResultSet withTwoByte =
+            createStringValChecksumResultSet(chunkBoundaryPrefix + "ä");
+        ChecksumResultSet withHighSurrogate1 =
+            createStringValChecksumResultSet(chunkBoundaryPrefix + "\uD800");
+        ChecksumResultSet withHighSurrogate2 =
+            createStringValChecksumResultSet(chunkBoundaryPrefix + "\uD801")) {
+      assertTrue(prefixOnly.next());
+      assertTrue(withTwoByte.next());
+      assertTrue(withHighSurrogate1.next());
+      assertTrue(withHighSurrogate2.next());
+      assertFalse(Arrays.equals(prefixOnly.getChecksum(), withTwoByte.getChecksum()));
+      assertFalse(Arrays.equals(prefixOnly.getChecksum(), withHighSurrogate1.getChecksum()));
+      assertFalse(
+          Arrays.equals(withHighSurrogate1.getChecksum(), withHighSurrogate2.getChecksum()));
+    }
+  }
+
+  @Test
+  public void testRetryWithUnpairedSurrogatesAndChunkBoundaries() {
+    String longBoundaryValue = repeatChar('a', 4093) + "\uD841\uDF0E";
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("a\uD800", longBoundaryValue));
+    ResultSet matchingRetryResult = spy(createStringResultSet("a\uD800", longBoundaryValue));
+    ResultSet modifiedRetryResult = spy(createStringResultSet("a\uD801", longBoundaryValue));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(matchingRetryResult, modifiedRetryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+
+      resultSet.retry(abortedException);
+      verify(initialResult).close();
+      verify(matchingRetryResult, never()).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(modifiedRetryResult).close();
+    }
+    verify(matchingRetryResult).close();
+  }
+
+  @Test
+  public void testRetryClosesResultSetOnChecksumMismatch() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet retryResult = spy(createStringResultSet("different", "value2"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(retryResult).close();
+    }
+    verify(initialResult).close();
+  }
+
+  @Test
+  public void testRetryClosesResultSetOnFewerRows() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    // Initial consumes 2 rows + EOF; retry returns only 1 row before hitting EOF.
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet retryResult = spy(createStringResultSet("value1"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+      assertFalse(resultSet.next());
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(retryResult).close();
+    }
+    verify(initialResult).close();
+  }
+
+  @Test
+  public void testRetryClosesResultSetOnMoreRowsWithUnreadData() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    // Initial consumes 1 row + EOF; retry returns 3 rows, so retryResult still has an unread 3rd
+    // row when the mismatch is detected.
+    ResultSet initialResult = spy(createStringResultSet("value1"));
+    ResultSet retryResult = spy(createStringResultSet("value1", "value2", "value3"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertFalse(resultSet.next());
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(retryResult).close();
+    }
+    verify(initialResult).close();
+  }
+
+  @Test
+  public void testRetrySucceedsAfterRepeatedNextCallsPastEofOnNonEmptyResultSet() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet firstMatchingRetry = spy(createStringResultSet("value1", "value2"));
+    ResultSet secondMatchingRetry = spy(createStringResultSet("value1", "value2"));
+    ResultSet fewerRowsRetry = spy(createStringResultSet("value1"));
+    ResultSet moreRowsRetry = spy(createStringResultSet("value1", "value2", "value3"));
+    ResultSet modifiedRetry = spy(createStringResultSet("value1", "changed"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(
+            firstMatchingRetry, secondMatchingRetry, fewerRowsRetry, moreRowsRetry, modifiedRetry);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+      assertFalse(resultSet.next());
+      // Calling next() again past EOF should not affect retry matching.
+      assertFalse(resultSet.next());
+
+      resultSet.retry(abortedException);
+      verify(initialResult).close();
+      verify(firstMatchingRetry, never()).close();
+
+      assertFalse(resultSet.next());
+      resultSet.retry(abortedException);
+      verify(firstMatchingRetry).close();
+      verify(secondMatchingRetry, never()).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(fewerRowsRetry).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(moreRowsRetry).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(modifiedRetry).close();
+    }
+    verify(secondMatchingRetry).close();
+  }
+
+  @Test
+  public void testRetrySucceedsAfterRepeatedNextCallsPastEofOnEmptyResultSet() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet());
+    ResultSet matchingRetry = spy(createStringResultSet());
+    ResultSet nonEmptyRetry = spy(createStringResultSet("inserted"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(matchingRetry, nonEmptyRetry);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertFalse(resultSet.next());
+      assertFalse(resultSet.next());
+      assertFalse(resultSet.next());
+
+      resultSet.retry(abortedException);
+      verify(initialResult).close();
+      verify(matchingRetry, never()).close();
+      assertFalse(resultSet.next());
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(nonEmptyRetry).close();
+    }
+    verify(matchingRetry).close();
+  }
+
+  @Test
+  public void testRetrySucceedsAfterRepeatedNextCallsPastEofWhenClosed() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1"));
+    ResultSet retryResult = spy(createStringResultSet("value1"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertFalse(resultSet.next());
+      assertFalse(resultSet.next());
+      resultSet.close();
+      verify(initialResult).close();
+
+      SpannerException closedException = assertThrows(SpannerException.class, resultSet::next);
+      assertEquals(ErrorCode.FAILED_PRECONDITION, closedException.getErrorCode());
+
+      resultSet.retry(abortedException);
+      verify(retryResult).close();
+    }
+  }
+
+  @Test
+  public void testRetryClosesResultSetWhenAlreadyClosed() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1"));
+    ResultSet retryResult = spy(createStringResultSet("value1"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      resultSet.close();
+      verify(initialResult).close();
+
+      resultSet.retry(abortedException);
+      verify(retryResult).close();
+    }
+  }
+
+  @Test
+  public void testRetryClosesResultSetOnMismatchWhenAlreadyClosed() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1"));
+    ResultSet retryResult = spy(createStringResultSet("different"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      resultSet.close();
+      verify(initialResult).close();
+
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(retryResult).close();
+    }
+  }
+
+  @Test
+  public void testRetryReplacesDelegateWhenOpenAndMatching() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet retryResult = spy(createStringResultSet("value1", "value2"));
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      resultSet.retry(abortedException);
+      verify(initialResult).close();
+      verify(retryResult, never()).close();
+
+      assertTrue(resultSet.next());
+      assertEquals("value2", resultSet.getString(0));
+      assertFalse(resultSet.next());
+    }
+    verify(retryResult).close();
+  }
+
+  @Test
+  public void testRetryClosesResultSetOnMidRetrySpannerException() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException abortedException = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet retryResult = spy(createStringResultSet("value1", "value2"));
+    doCallRealMethod()
+        .doThrow(
+            SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "query error"))
+        .when(retryResult)
+        .next();
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+      assertThrows(
+          AbortedDueToConcurrentModificationException.class,
+          () -> resultSet.retry(abortedException));
+      verify(retryResult).close();
+    }
+    verify(initialResult).close();
+  }
+
+  @Test
+  public void testRetryClosesResultSetOnMidRetryAbortedException() {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    AbortedException initialAborted = mock(AbortedException.class);
+    AbortedException retryAborted = mock(AbortedException.class);
+    ResultSet initialResult = spy(createStringResultSet("value1", "value2"));
+    ResultSet retryResult = spy(createStringResultSet("value1", "value2"));
+    doCallRealMethod().doThrow(retryAborted).when(retryResult).next();
+    when(transaction.internalExecuteQuery(parsedStatement, AnalyzeMode.NONE))
+        .thenReturn(retryResult);
+
+    try (ChecksumResultSet resultSet =
+        new ChecksumResultSet(
+            transaction,
+            DirectExecuteResultSet.ofResultSet(initialResult),
+            parsedStatement,
+            AnalyzeMode.NONE)) {
+      assertTrue(resultSet.next());
+      assertTrue(resultSet.next());
+      AbortedException thrown =
+          assertThrows(AbortedException.class, () -> resultSet.retry(initialAborted));
+      assertSame(retryAborted, thrown);
+      verify(retryResult).close();
+    }
+    verify(initialResult).close();
+  }
+
+  private static String repeatChar(char character, int count) {
+    char[] chars = new char[count];
+    Arrays.fill(chars, character);
+    return new String(chars);
+  }
+
+  private static byte[] expectedStringRowsChecksum(byte[]... encodedRows) throws Exception {
+    MessageDigest digest = MessageDigest.getInstance("MD5");
+    digest.update(Type.string().toString().getBytes(StandardCharsets.UTF_8));
+    for (byte[] encodedRow : encodedRows) {
+      digest.update((byte) KindCase.STRING_VALUE.getNumber());
+      digest.update(encodedRow);
+    }
+    return digest.digest();
+  }
+
+  private ChecksumResultSet createStringValChecksumResultSet(String... values) {
+    ParsedStatement parsedStatement = mockParsedStatement();
+    ReadWriteTransaction transaction = mockTransaction();
+    ResultSet queryResult = createStringResultSet(values);
     return new ChecksumResultSet(
         transaction,
         DirectExecuteResultSet.ofResultSet(queryResult),
         parsedStatement,
         AnalyzeMode.NONE);
+  }
+
+  private static ResultSet createStringResultSet(String... values) {
+    Type type = Type.struct(StructField.of("stringVal", Type.string()));
+    ImmutableList.Builder<Struct> rows = ImmutableList.builder();
+    for (String value : values) {
+      rows.add(Struct.newBuilder().set("stringVal").to(value).build());
+    }
+    return ResultSets.forRows(type, rows.build());
+  }
+
+  private static ParsedStatement mockParsedStatement() {
+    ParsedStatement parsedStatement = mock(ParsedStatement.class);
+    Statement statement = Statement.of("select * from foo");
+    when(parsedStatement.getStatement()).thenReturn(statement);
+    return parsedStatement;
+  }
+
+  private static ReadWriteTransaction mockTransaction() {
+    ReadWriteTransaction transaction = mock(ReadWriteTransaction.class);
+    when(transaction.runWithRetry(any(Callable.class)))
+        .thenAnswer(invocationOnMock -> ((Callable<?>) invocationOnMock.getArgument(0)).call());
+    when(transaction.getStatementExecutor()).thenReturn(mock(StatementExecutor.class));
+    return transaction;
   }
 }

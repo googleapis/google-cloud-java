@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -51,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
  *     IdentityMappingStoreServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -120,7 +121,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteIdentityMappingStoreAsync(DeleteIdentityMappingStoreRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIdentityMappingStoreAsync(IdentityMappingStoreName name)
  *           <li><p> deleteIdentityMappingStoreAsync(String name)
@@ -202,8 +203,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * IdentityMappingStoreServiceSettings to create(). For example:
@@ -215,13 +217,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * IdentityMappingStoreServiceSettings identityMappingStoreServiceSettings =
  *     IdentityMappingStoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
  *     IdentityMappingStoreServiceClient.create(identityMappingStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityMappingStoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -231,11 +236,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * IdentityMappingStoreServiceSettings identityMappingStoreServiceSettings =
  *     IdentityMappingStoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
  *     IdentityMappingStoreServiceClient.create(identityMappingStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityMappingStoreServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -246,11 +254,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * IdentityMappingStoreServiceSettings identityMappingStoreServiceSettings =
  *     IdentityMappingStoreServiceSettings.newHttpJsonBuilder().build();
  * IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
  *     IdentityMappingStoreServiceClient.create(identityMappingStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityMappingStoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -258,7 +268,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class IdentityMappingStoreServiceClient implements BackgroundResource {
-  private final IdentityMappingStoreServiceSettings settings;
+  private final @Nullable IdentityMappingStoreServiceSettings settings;
   private final IdentityMappingStoreServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -309,7 +319,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final IdentityMappingStoreServiceSettings getSettings() {
+  public final @Nullable IdentityMappingStoreServiceSettings getSettings() {
     return settings;
   }
 
@@ -345,7 +355,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -366,7 +376,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final IdentityMappingStore createIdentityMappingStore(
-      LocationName parent,
+      @Nullable LocationName parent,
       IdentityMappingStore identityMappingStore,
       String identityMappingStoreId) {
     CreateIdentityMappingStoreRequest request =
@@ -389,7 +399,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -431,7 +441,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   CreateIdentityMappingStoreRequest request =
@@ -455,7 +465,14 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createIdentityMappingStore(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Creates a new Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -464,7 +481,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   CreateIdentityMappingStoreRequest request =
@@ -498,7 +515,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   IdentityMappingStoreName name =
@@ -512,7 +529,8 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final IdentityMappingStore getIdentityMappingStore(IdentityMappingStoreName name) {
+  public final IdentityMappingStore getIdentityMappingStore(
+      @Nullable IdentityMappingStoreName name) {
     GetIdentityMappingStoreRequest request =
         GetIdentityMappingStoreRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -531,7 +549,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   String name =
@@ -563,7 +581,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   GetIdentityMappingStoreRequest request =
@@ -587,7 +605,14 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIdentityMappingStore(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Gets the Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -596,7 +621,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   GetIdentityMappingStoreRequest request =
@@ -621,6 +646,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
   /**
    * Deletes the Identity Mapping Store.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -628,7 +663,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   IdentityMappingStoreName name =
@@ -639,10 +674,9 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the Identity Mapping Store to delete. Format:
    *     `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIdentityMappingStoreMetadata>
-      deleteIdentityMappingStoreAsync(IdentityMappingStoreName name) {
+      deleteIdentityMappingStoreAsync(@Nullable IdentityMappingStoreName name) {
     DeleteIdentityMappingStoreRequest request =
         DeleteIdentityMappingStoreRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -654,6 +688,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
   /**
    * Deletes the Identity Mapping Store.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -661,7 +705,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   String name =
@@ -673,7 +717,6 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the Identity Mapping Store to delete. Format:
    *     `projects/{project}/locations/{location}/identityMappingStores/{identityMappingStore}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIdentityMappingStoreMetadata>
       deleteIdentityMappingStoreAsync(String name) {
@@ -686,6 +729,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
   /**
    * Deletes the Identity Mapping Store.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -693,7 +746,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   DeleteIdentityMappingStoreRequest request =
@@ -707,7 +760,6 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIdentityMappingStoreMetadata>
       deleteIdentityMappingStoreAsync(DeleteIdentityMappingStoreRequest request) {
@@ -716,7 +768,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteIdentityMappingStoreAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * IdentityMappingStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -725,7 +786,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   DeleteIdentityMappingStoreRequest request =
@@ -751,7 +812,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteIdentityMappingStoreAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Deletes the Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -760,7 +830,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   DeleteIdentityMappingStoreRequest request =
@@ -787,6 +857,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
   /**
    * Imports a list of Identity Mapping Entries to an Identity Mapping Store.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -794,7 +874,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ImportIdentityMappingsRequest request =
@@ -809,7 +889,6 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           ImportIdentityMappingsResponse, IdentityMappingEntryOperationMetadata>
@@ -819,7 +898,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports a list of Identity Mapping Entries to an Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importIdentityMappingsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * IdentityMappingStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports a list of Identity Mapping Entries to an Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -828,7 +916,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ImportIdentityMappingsRequest request =
@@ -857,7 +945,15 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports a list of Identity Mapping Entries to an Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importIdentityMappingsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Imports a list of Identity Mapping Entries to an Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -866,7 +962,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ImportIdentityMappingsRequest request =
@@ -891,6 +987,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
   /**
    * Purges specified or all Identity Mapping Entries from an Identity Mapping Store.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -898,7 +1004,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   PurgeIdentityMappingsRequest request =
@@ -914,7 +1020,6 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, IdentityMappingEntryOperationMetadata>
       purgeIdentityMappingsAsync(PurgeIdentityMappingsRequest request) {
@@ -923,7 +1028,16 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Purges specified or all Identity Mapping Entries from an Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code purgeIdentityMappingsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * IdentityMappingStoreServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Purges specified or all Identity Mapping Entries from an Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -932,7 +1046,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   PurgeIdentityMappingsRequest request =
@@ -960,7 +1074,15 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Purges specified or all Identity Mapping Entries from an Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code purgeIdentityMappingsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Purges specified or all Identity Mapping Entries from an Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -969,7 +1091,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   PurgeIdentityMappingsRequest request =
@@ -1003,7 +1125,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ListIdentityMappingsRequest request =
@@ -1040,7 +1162,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ListIdentityMappingsRequest request =
@@ -1067,7 +1189,14 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Identity Mappings in an Identity Mapping Store.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIdentityMappings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Lists Identity Mappings in an Identity Mapping Store.
    *
    * <p>Sample code:
    *
@@ -1076,7 +1205,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ListIdentityMappingsRequest request =
@@ -1119,7 +1248,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1135,7 +1264,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListIdentityMappingStoresPagedResponse listIdentityMappingStores(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListIdentityMappingStoresRequest request =
         ListIdentityMappingStoresRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1154,7 +1283,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1186,7 +1315,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ListIdentityMappingStoresRequest request =
@@ -1221,7 +1350,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ListIdentityMappingStoresRequest request =
@@ -1249,7 +1378,14 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Identity Mapping Stores.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIdentityMappingStores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityMappingStoreServiceSettings}.
+   *
+   * <p>Lists all Identity Mapping Stores.
    *
    * <p>Sample code:
    *
@@ -1258,7 +1394,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityMappingStoreServiceClient identityMappingStoreServiceClient =
    *     IdentityMappingStoreServiceClient.create()) {
    *   ListIdentityMappingStoresRequest request =
@@ -1351,9 +1487,11 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
           ListIdentityMappingsPage> {
 
     private ListIdentityMappingsPage(
-        PageContext<ListIdentityMappingsRequest, ListIdentityMappingsResponse, IdentityMappingEntry>
+        @Nullable
+            PageContext<
+                ListIdentityMappingsRequest, ListIdentityMappingsResponse, IdentityMappingEntry>
             context,
-        ListIdentityMappingsResponse response) {
+        @Nullable ListIdentityMappingsResponse response) {
       super(context, response);
     }
 
@@ -1363,15 +1501,19 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
     @Override
     protected ListIdentityMappingsPage createPage(
-        PageContext<ListIdentityMappingsRequest, ListIdentityMappingsResponse, IdentityMappingEntry>
+        @Nullable
+            PageContext<
+                ListIdentityMappingsRequest, ListIdentityMappingsResponse, IdentityMappingEntry>
             context,
-        ListIdentityMappingsResponse response) {
+        @Nullable ListIdentityMappingsResponse response) {
       return new ListIdentityMappingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIdentityMappingsPage> createPageAsync(
-        PageContext<ListIdentityMappingsRequest, ListIdentityMappingsResponse, IdentityMappingEntry>
+        @Nullable
+            PageContext<
+                ListIdentityMappingsRequest, ListIdentityMappingsResponse, IdentityMappingEntry>
             context,
         ApiFuture<ListIdentityMappingsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1387,7 +1529,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
           ListIdentityMappingsFixedSizeCollection> {
 
     private ListIdentityMappingsFixedSizeCollection(
-        List<ListIdentityMappingsPage> pages, int collectionSize) {
+        @Nullable List<ListIdentityMappingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1397,7 +1539,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
     @Override
     protected ListIdentityMappingsFixedSizeCollection createCollection(
-        List<ListIdentityMappingsPage> pages, int collectionSize) {
+        @Nullable List<ListIdentityMappingsPage> pages, int collectionSize) {
       return new ListIdentityMappingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1438,12 +1580,13 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
           ListIdentityMappingStoresPage> {
 
     private ListIdentityMappingStoresPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListIdentityMappingStoresRequest,
                 ListIdentityMappingStoresResponse,
                 IdentityMappingStore>
             context,
-        ListIdentityMappingStoresResponse response) {
+        @Nullable ListIdentityMappingStoresResponse response) {
       super(context, response);
     }
 
@@ -1453,18 +1596,20 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
     @Override
     protected ListIdentityMappingStoresPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListIdentityMappingStoresRequest,
                 ListIdentityMappingStoresResponse,
                 IdentityMappingStore>
             context,
-        ListIdentityMappingStoresResponse response) {
+        @Nullable ListIdentityMappingStoresResponse response) {
       return new ListIdentityMappingStoresPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIdentityMappingStoresPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListIdentityMappingStoresRequest,
                 ListIdentityMappingStoresResponse,
                 IdentityMappingStore>
@@ -1483,7 +1628,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
           ListIdentityMappingStoresFixedSizeCollection> {
 
     private ListIdentityMappingStoresFixedSizeCollection(
-        List<ListIdentityMappingStoresPage> pages, int collectionSize) {
+        @Nullable List<ListIdentityMappingStoresPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1493,7 +1638,7 @@ public class IdentityMappingStoreServiceClient implements BackgroundResource {
 
     @Override
     protected ListIdentityMappingStoresFixedSizeCollection createCollection(
-        List<ListIdentityMappingStoresPage> pages, int collectionSize) {
+        @Nullable List<ListIdentityMappingStoresPage> pages, int collectionSize) {
       return new ListIdentityMappingStoresFixedSizeCollection(pages, collectionSize);
     }
   }

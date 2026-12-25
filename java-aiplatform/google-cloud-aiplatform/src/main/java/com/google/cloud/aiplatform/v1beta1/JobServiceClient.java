@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   CustomJob customJob = CustomJob.newBuilder().build();
@@ -145,7 +146,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCustomJobAsync(DeleteCustomJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCustomJobAsync(CustomJobName name)
  *           <li><p> deleteCustomJobAsync(String name)
@@ -242,7 +243,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDataLabelingJobAsync(DeleteDataLabelingJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataLabelingJobAsync(DataLabelingJobName name)
  *           <li><p> deleteDataLabelingJobAsync(String name)
@@ -339,7 +340,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteHyperparameterTuningJobAsync(DeleteHyperparameterTuningJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHyperparameterTuningJobAsync(HyperparameterTuningJobName name)
  *           <li><p> deleteHyperparameterTuningJobAsync(String name)
@@ -436,7 +437,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteNasJobAsync(DeleteNasJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNasJobAsync(NasJobName name)
  *           <li><p> deleteNasJobAsync(String name)
@@ -572,7 +573,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBatchPredictionJobAsync(DeleteBatchPredictionJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBatchPredictionJobAsync(BatchPredictionJobName name)
  *           <li><p> deleteBatchPredictionJobAsync(String name)
@@ -690,7 +691,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateModelDeploymentMonitoringJobAsync(UpdateModelDeploymentMonitoringJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateModelDeploymentMonitoringJobAsync(ModelDeploymentMonitoringJob modelDeploymentMonitoringJob, FieldMask updateMask)
  *      </ul>
@@ -709,7 +710,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteModelDeploymentMonitoringJobAsync(DeleteModelDeploymentMonitoringJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteModelDeploymentMonitoringJobAsync(ModelDeploymentMonitoringJobName name)
  *           <li><p> deleteModelDeploymentMonitoringJobAsync(String name)
@@ -837,8 +838,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of JobServiceSettings to
  * create(). For example:
@@ -850,12 +852,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * JobServiceSettings jobServiceSettings =
  *     JobServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * JobServiceClient jobServiceClient = JobServiceClient.create(jobServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * jobServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -865,10 +870,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * JobServiceSettings jobServiceSettings =
  *     JobServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * JobServiceClient jobServiceClient = JobServiceClient.create(jobServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * jobServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -877,7 +885,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class JobServiceClient implements BackgroundResource {
-  private final JobServiceSettings settings;
+  private final @Nullable JobServiceSettings settings;
   private final JobServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -918,7 +926,7 @@ public class JobServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final JobServiceSettings getSettings() {
+  public final @Nullable JobServiceSettings getSettings() {
     return settings;
   }
 
@@ -945,7 +953,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CustomJob customJob = CustomJob.newBuilder().build();
@@ -958,7 +966,7 @@ public class JobServiceClient implements BackgroundResource {
    * @param customJob Required. The CustomJob to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomJob createCustomJob(LocationName parent, CustomJob customJob) {
+  public final CustomJob createCustomJob(@Nullable LocationName parent, CustomJob customJob) {
     CreateCustomJobRequest request =
         CreateCustomJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -978,7 +986,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CustomJob customJob = CustomJob.newBuilder().build();
@@ -1008,7 +1016,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateCustomJobRequest request =
    *       CreateCustomJobRequest.newBuilder()
@@ -1028,7 +1036,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a CustomJob. A created CustomJob right away will be attempted to be run.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Creates a CustomJob. A created CustomJob right away will be attempted to be run.
    *
    * <p>Sample code:
    *
@@ -1037,7 +1051,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateCustomJobRequest request =
    *       CreateCustomJobRequest.newBuilder()
@@ -1065,7 +1079,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CustomJobName name = CustomJobName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_JOB]");
    *   CustomJob response = jobServiceClient.getCustomJob(name);
@@ -1076,7 +1090,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/customJobs/{custom_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomJob getCustomJob(CustomJobName name) {
+  public final CustomJob getCustomJob(@Nullable CustomJobName name) {
     GetCustomJobRequest request =
         GetCustomJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomJob(request);
@@ -1093,7 +1107,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name = CustomJobName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_JOB]").toString();
    *   CustomJob response = jobServiceClient.getCustomJob(name);
@@ -1120,7 +1134,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetCustomJobRequest request =
    *       GetCustomJobRequest.newBuilder()
@@ -1139,7 +1153,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a CustomJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Gets a CustomJob.
    *
    * <p>Sample code:
    *
@@ -1148,7 +1168,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetCustomJobRequest request =
    *       GetCustomJobRequest.newBuilder()
@@ -1175,7 +1195,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CustomJob element : jobServiceClient.listCustomJobs(parent).iterateAll()) {
@@ -1188,7 +1208,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomJobsPagedResponse listCustomJobs(LocationName parent) {
+  public final ListCustomJobsPagedResponse listCustomJobs(@Nullable LocationName parent) {
     ListCustomJobsRequest request =
         ListCustomJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1207,7 +1227,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CustomJob element : jobServiceClient.listCustomJobs(parent).iterateAll()) {
@@ -1236,7 +1256,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListCustomJobsRequest request =
    *       ListCustomJobsRequest.newBuilder()
@@ -1270,7 +1290,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListCustomJobsRequest request =
    *       ListCustomJobsRequest.newBuilder()
@@ -1296,7 +1316,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CustomJobs in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists CustomJobs in a Location.
    *
    * <p>Sample code:
    *
@@ -1305,7 +1332,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListCustomJobsRequest request =
    *       ListCustomJobsRequest.newBuilder()
@@ -1339,6 +1366,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a CustomJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1346,7 +1383,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CustomJobName name = CustomJobName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_JOB]");
    *   jobServiceClient.deleteCustomJobAsync(name).get();
@@ -1355,10 +1392,9 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the CustomJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/customJobs/{custom_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteCustomJobAsync(
-      CustomJobName name) {
+      @Nullable CustomJobName name) {
     DeleteCustomJobRequest request =
         DeleteCustomJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteCustomJobAsync(request);
@@ -1368,6 +1404,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a CustomJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1375,7 +1421,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name = CustomJobName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_JOB]").toString();
    *   jobServiceClient.deleteCustomJobAsync(name).get();
@@ -1384,7 +1430,6 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the CustomJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/customJobs/{custom_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteCustomJobAsync(String name) {
     DeleteCustomJobRequest request = DeleteCustomJobRequest.newBuilder().setName(name).build();
@@ -1395,6 +1440,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a CustomJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1402,7 +1457,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteCustomJobRequest request =
    *       DeleteCustomJobRequest.newBuilder()
@@ -1413,7 +1468,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteCustomJobAsync(
       DeleteCustomJobRequest request) {
@@ -1422,7 +1476,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a CustomJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCustomJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a CustomJob.
    *
    * <p>Sample code:
    *
@@ -1431,7 +1494,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteCustomJobRequest request =
    *       DeleteCustomJobRequest.newBuilder()
@@ -1451,7 +1514,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a CustomJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCustomJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Deletes a CustomJob.
    *
    * <p>Sample code:
    *
@@ -1460,7 +1531,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteCustomJobRequest request =
    *       DeleteCustomJobRequest.newBuilder()
@@ -1494,7 +1565,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CustomJobName name = CustomJobName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_JOB]");
    *   jobServiceClient.cancelCustomJob(name);
@@ -1505,7 +1576,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/customJobs/{custom_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void cancelCustomJob(CustomJobName name) {
+  public final void cancelCustomJob(@Nullable CustomJobName name) {
     CancelCustomJobRequest request =
         CancelCustomJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     cancelCustomJob(request);
@@ -1529,7 +1600,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name = CustomJobName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_JOB]").toString();
    *   jobServiceClient.cancelCustomJob(name);
@@ -1563,7 +1634,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelCustomJobRequest request =
    *       CancelCustomJobRequest.newBuilder()
@@ -1582,8 +1653,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a CustomJob. Starts asynchronous cancellation on the CustomJob. The server makes a best
-   * effort to cancel the job, but success is not guaranteed. Clients can use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelCustomJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Cancels a CustomJob. Starts asynchronous cancellation on the CustomJob. The server makes a
+   * best effort to cancel the job, but success is not guaranteed. Clients can use
    * [JobService.GetCustomJob][google.cloud.aiplatform.v1beta1.JobService.GetCustomJob] or other
    * methods to check whether the cancellation succeeded or whether the job completed despite
    * cancellation. On successful cancellation, the CustomJob is not deleted; instead it becomes a
@@ -1598,7 +1675,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelCustomJobRequest request =
    *       CancelCustomJobRequest.newBuilder()
@@ -1625,7 +1702,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataLabelingJob dataLabelingJob = DataLabelingJob.newBuilder().build();
@@ -1639,7 +1716,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataLabelingJob createDataLabelingJob(
-      LocationName parent, DataLabelingJob dataLabelingJob) {
+      @Nullable LocationName parent, DataLabelingJob dataLabelingJob) {
     CreateDataLabelingJobRequest request =
         CreateDataLabelingJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1659,7 +1736,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataLabelingJob dataLabelingJob = DataLabelingJob.newBuilder().build();
@@ -1693,7 +1770,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateDataLabelingJobRequest request =
    *       CreateDataLabelingJobRequest.newBuilder()
@@ -1713,7 +1790,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DataLabelingJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataLabelingJob(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Creates a DataLabelingJob.
    *
    * <p>Sample code:
    *
@@ -1722,7 +1806,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateDataLabelingJobRequest request =
    *       CreateDataLabelingJobRequest.newBuilder()
@@ -1752,7 +1836,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DataLabelingJobName name =
    *       DataLabelingJobName.of("[PROJECT]", "[LOCATION]", "[DATA_LABELING_JOB]");
@@ -1764,7 +1848,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/dataLabelingJobs/{data_labeling_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataLabelingJob getDataLabelingJob(DataLabelingJobName name) {
+  public final DataLabelingJob getDataLabelingJob(@Nullable DataLabelingJobName name) {
     GetDataLabelingJobRequest request =
         GetDataLabelingJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1783,7 +1867,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       DataLabelingJobName.of("[PROJECT]", "[LOCATION]", "[DATA_LABELING_JOB]").toString();
@@ -1812,7 +1896,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetDataLabelingJobRequest request =
    *       GetDataLabelingJobRequest.newBuilder()
@@ -1833,7 +1917,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DataLabelingJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataLabelingJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Gets a DataLabelingJob.
    *
    * <p>Sample code:
    *
@@ -1842,7 +1933,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetDataLabelingJobRequest request =
    *       GetDataLabelingJobRequest.newBuilder()
@@ -1873,7 +1964,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataLabelingJob element : jobServiceClient.listDataLabelingJobs(parent).iterateAll()) {
@@ -1886,7 +1977,8 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataLabelingJobsPagedResponse listDataLabelingJobs(LocationName parent) {
+  public final ListDataLabelingJobsPagedResponse listDataLabelingJobs(
+      @Nullable LocationName parent) {
     ListDataLabelingJobsRequest request =
         ListDataLabelingJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1905,7 +1997,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataLabelingJob element : jobServiceClient.listDataLabelingJobs(parent).iterateAll()) {
@@ -1935,7 +2027,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListDataLabelingJobsRequest request =
    *       ListDataLabelingJobsRequest.newBuilder()
@@ -1971,7 +2063,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListDataLabelingJobsRequest request =
    *       ListDataLabelingJobsRequest.newBuilder()
@@ -1998,7 +2090,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataLabelingJobs in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataLabelingJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists DataLabelingJobs in a Location.
    *
    * <p>Sample code:
    *
@@ -2007,7 +2106,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListDataLabelingJobsRequest request =
    *       ListDataLabelingJobsRequest.newBuilder()
@@ -2043,6 +2142,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a DataLabelingJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2050,7 +2159,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DataLabelingJobName name =
    *       DataLabelingJobName.of("[PROJECT]", "[LOCATION]", "[DATA_LABELING_JOB]");
@@ -2060,10 +2169,9 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the DataLabelingJob to be deleted. Format:
    *     `projects/{project}/locations/{location}/dataLabelingJobs/{data_labeling_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteDataLabelingJobAsync(
-      DataLabelingJobName name) {
+      @Nullable DataLabelingJobName name) {
     DeleteDataLabelingJobRequest request =
         DeleteDataLabelingJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2075,6 +2183,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a DataLabelingJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2082,7 +2200,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       DataLabelingJobName.of("[PROJECT]", "[LOCATION]", "[DATA_LABELING_JOB]").toString();
@@ -2092,7 +2210,6 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the DataLabelingJob to be deleted. Format:
    *     `projects/{project}/locations/{location}/dataLabelingJobs/{data_labeling_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteDataLabelingJobAsync(
       String name) {
@@ -2105,6 +2222,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a DataLabelingJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2112,7 +2239,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteDataLabelingJobRequest request =
    *       DeleteDataLabelingJobRequest.newBuilder()
@@ -2125,7 +2252,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteDataLabelingJobAsync(
       DeleteDataLabelingJobRequest request) {
@@ -2134,7 +2260,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DataLabelingJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDataLabelingJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a DataLabelingJob.
    *
    * <p>Sample code:
    *
@@ -2143,7 +2278,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteDataLabelingJobRequest request =
    *       DeleteDataLabelingJobRequest.newBuilder()
@@ -2165,7 +2300,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DataLabelingJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDataLabelingJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Deletes a DataLabelingJob.
    *
    * <p>Sample code:
    *
@@ -2174,7 +2317,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteDataLabelingJobRequest request =
    *       DeleteDataLabelingJobRequest.newBuilder()
@@ -2205,7 +2348,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DataLabelingJobName name =
    *       DataLabelingJobName.of("[PROJECT]", "[LOCATION]", "[DATA_LABELING_JOB]");
@@ -2217,7 +2360,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/dataLabelingJobs/{data_labeling_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void cancelDataLabelingJob(DataLabelingJobName name) {
+  public final void cancelDataLabelingJob(@Nullable DataLabelingJobName name) {
     CancelDataLabelingJobRequest request =
         CancelDataLabelingJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2236,7 +2379,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       DataLabelingJobName.of("[PROJECT]", "[LOCATION]", "[DATA_LABELING_JOB]").toString();
@@ -2265,7 +2408,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelDataLabelingJobRequest request =
    *       CancelDataLabelingJobRequest.newBuilder()
@@ -2286,7 +2429,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a DataLabelingJob. Success of cancellation is not guaranteed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelDataLabelingJob(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Cancels a DataLabelingJob. Success of cancellation is not guaranteed.
    *
    * <p>Sample code:
    *
@@ -2295,7 +2445,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelDataLabelingJobRequest request =
    *       CancelDataLabelingJobRequest.newBuilder()
@@ -2325,7 +2475,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   HyperparameterTuningJob hyperparameterTuningJob =
@@ -2341,7 +2491,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final HyperparameterTuningJob createHyperparameterTuningJob(
-      LocationName parent, HyperparameterTuningJob hyperparameterTuningJob) {
+      @Nullable LocationName parent, HyperparameterTuningJob hyperparameterTuningJob) {
     CreateHyperparameterTuningJobRequest request =
         CreateHyperparameterTuningJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2361,7 +2511,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   HyperparameterTuningJob hyperparameterTuningJob =
@@ -2397,7 +2547,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateHyperparameterTuningJobRequest request =
    *       CreateHyperparameterTuningJobRequest.newBuilder()
@@ -2418,7 +2568,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a HyperparameterTuningJob
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createHyperparameterTuningJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Creates a HyperparameterTuningJob
    *
    * <p>Sample code:
    *
@@ -2427,7 +2584,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateHyperparameterTuningJobRequest request =
    *       CreateHyperparameterTuningJobRequest.newBuilder()
@@ -2457,7 +2614,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   HyperparameterTuningJobName name =
    *       HyperparameterTuningJobName.of("[PROJECT]", "[LOCATION]", "[HYPERPARAMETER_TUNING_JOB]");
@@ -2470,7 +2627,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final HyperparameterTuningJob getHyperparameterTuningJob(
-      HyperparameterTuningJobName name) {
+      @Nullable HyperparameterTuningJobName name) {
     GetHyperparameterTuningJobRequest request =
         GetHyperparameterTuningJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2489,7 +2646,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       HyperparameterTuningJobName.of("[PROJECT]", "[LOCATION]", "[HYPERPARAMETER_TUNING_JOB]")
@@ -2519,7 +2676,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetHyperparameterTuningJobRequest request =
    *       GetHyperparameterTuningJobRequest.newBuilder()
@@ -2542,7 +2699,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a HyperparameterTuningJob
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getHyperparameterTuningJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Gets a HyperparameterTuningJob
    *
    * <p>Sample code:
    *
@@ -2551,7 +2715,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetHyperparameterTuningJobRequest request =
    *       GetHyperparameterTuningJobRequest.newBuilder()
@@ -2583,7 +2747,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (HyperparameterTuningJob element :
@@ -2598,7 +2762,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListHyperparameterTuningJobsPagedResponse listHyperparameterTuningJobs(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListHyperparameterTuningJobsRequest request =
         ListHyperparameterTuningJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2617,7 +2781,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (HyperparameterTuningJob element :
@@ -2649,7 +2813,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListHyperparameterTuningJobsRequest request =
    *       ListHyperparameterTuningJobsRequest.newBuilder()
@@ -2685,7 +2849,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListHyperparameterTuningJobsRequest request =
    *       ListHyperparameterTuningJobsRequest.newBuilder()
@@ -2712,7 +2876,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists HyperparameterTuningJobs in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHyperparameterTuningJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists HyperparameterTuningJobs in a Location.
    *
    * <p>Sample code:
    *
@@ -2721,7 +2892,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListHyperparameterTuningJobsRequest request =
    *       ListHyperparameterTuningJobsRequest.newBuilder()
@@ -2757,6 +2928,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a HyperparameterTuningJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2764,7 +2945,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   HyperparameterTuningJobName name =
    *       HyperparameterTuningJobName.of("[PROJECT]", "[LOCATION]", "[HYPERPARAMETER_TUNING_JOB]");
@@ -2774,10 +2955,9 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the HyperparameterTuningJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/hyperparameterTuningJobs/{hyperparameter_tuning_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteHyperparameterTuningJobAsync(
-      HyperparameterTuningJobName name) {
+      @Nullable HyperparameterTuningJobName name) {
     DeleteHyperparameterTuningJobRequest request =
         DeleteHyperparameterTuningJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2789,6 +2969,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a HyperparameterTuningJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2796,7 +2986,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       HyperparameterTuningJobName.of("[PROJECT]", "[LOCATION]", "[HYPERPARAMETER_TUNING_JOB]")
@@ -2807,7 +2997,6 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the HyperparameterTuningJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/hyperparameterTuningJobs/{hyperparameter_tuning_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteHyperparameterTuningJobAsync(
       String name) {
@@ -2820,6 +3009,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a HyperparameterTuningJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2827,7 +3026,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteHyperparameterTuningJobRequest request =
    *       DeleteHyperparameterTuningJobRequest.newBuilder()
@@ -2841,7 +3040,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteHyperparameterTuningJobAsync(
       DeleteHyperparameterTuningJobRequest request) {
@@ -2850,7 +3048,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a HyperparameterTuningJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteHyperparameterTuningJobAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a HyperparameterTuningJob.
    *
    * <p>Sample code:
    *
@@ -2859,7 +3066,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteHyperparameterTuningJobRequest request =
    *       DeleteHyperparameterTuningJobRequest.newBuilder()
@@ -2883,7 +3090,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a HyperparameterTuningJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteHyperparameterTuningJobAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Deletes a HyperparameterTuningJob.
    *
    * <p>Sample code:
    *
@@ -2892,7 +3108,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteHyperparameterTuningJobRequest request =
    *       DeleteHyperparameterTuningJobRequest.newBuilder()
@@ -2935,7 +3151,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   HyperparameterTuningJobName name =
    *       HyperparameterTuningJobName.of("[PROJECT]", "[LOCATION]", "[HYPERPARAMETER_TUNING_JOB]");
@@ -2947,7 +3163,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/hyperparameterTuningJobs/{hyperparameter_tuning_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void cancelHyperparameterTuningJob(HyperparameterTuningJobName name) {
+  public final void cancelHyperparameterTuningJob(@Nullable HyperparameterTuningJobName name) {
     CancelHyperparameterTuningJobRequest request =
         CancelHyperparameterTuningJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2977,7 +3193,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       HyperparameterTuningJobName.of("[PROJECT]", "[LOCATION]", "[HYPERPARAMETER_TUNING_JOB]")
@@ -3018,7 +3234,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelHyperparameterTuningJobRequest request =
    *       CancelHyperparameterTuningJobRequest.newBuilder()
@@ -3040,7 +3256,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a HyperparameterTuningJob. Starts asynchronous cancellation on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * cancelHyperparameterTuningJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Cancels a HyperparameterTuningJob. Starts asynchronous cancellation on the
    * HyperparameterTuningJob. The server makes a best effort to cancel the job, but success is not
    * guaranteed. Clients can use
    * [JobService.GetHyperparameterTuningJob][google.cloud.aiplatform.v1beta1.JobService.GetHyperparameterTuningJob]
@@ -3060,7 +3283,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelHyperparameterTuningJobRequest request =
    *       CancelHyperparameterTuningJobRequest.newBuilder()
@@ -3092,7 +3315,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   NasJob nasJob = NasJob.newBuilder().build();
@@ -3105,7 +3328,7 @@ public class JobServiceClient implements BackgroundResource {
    * @param nasJob Required. The NasJob to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NasJob createNasJob(LocationName parent, NasJob nasJob) {
+  public final NasJob createNasJob(@Nullable LocationName parent, NasJob nasJob) {
     CreateNasJobRequest request =
         CreateNasJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3125,7 +3348,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   NasJob nasJob = NasJob.newBuilder().build();
@@ -3155,7 +3378,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateNasJobRequest request =
    *       CreateNasJobRequest.newBuilder()
@@ -3175,7 +3398,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a NasJob
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createNasJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Creates a NasJob
    *
    * <p>Sample code:
    *
@@ -3184,7 +3413,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateNasJobRequest request =
    *       CreateNasJobRequest.newBuilder()
@@ -3212,7 +3441,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   NasJobName name = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]");
    *   NasJob response = jobServiceClient.getNasJob(name);
@@ -3223,7 +3452,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/nasJobs/{nas_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NasJob getNasJob(NasJobName name) {
+  public final NasJob getNasJob(@Nullable NasJobName name) {
     GetNasJobRequest request =
         GetNasJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNasJob(request);
@@ -3240,7 +3469,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]").toString();
    *   NasJob response = jobServiceClient.getNasJob(name);
@@ -3267,7 +3496,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetNasJobRequest request =
    *       GetNasJobRequest.newBuilder()
@@ -3286,7 +3515,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a NasJob
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNasJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Gets a NasJob
    *
    * <p>Sample code:
    *
@@ -3295,7 +3530,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetNasJobRequest request =
    *       GetNasJobRequest.newBuilder()
@@ -3322,7 +3557,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NasJob element : jobServiceClient.listNasJobs(parent).iterateAll()) {
@@ -3335,7 +3570,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNasJobsPagedResponse listNasJobs(LocationName parent) {
+  public final ListNasJobsPagedResponse listNasJobs(@Nullable LocationName parent) {
     ListNasJobsRequest request =
         ListNasJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3354,7 +3589,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NasJob element : jobServiceClient.listNasJobs(parent).iterateAll()) {
@@ -3383,7 +3618,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListNasJobsRequest request =
    *       ListNasJobsRequest.newBuilder()
@@ -3417,7 +3652,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListNasJobsRequest request =
    *       ListNasJobsRequest.newBuilder()
@@ -3442,7 +3677,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists NasJobs in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNasJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists NasJobs in a Location.
    *
    * <p>Sample code:
    *
@@ -3451,7 +3693,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListNasJobsRequest request =
    *       ListNasJobsRequest.newBuilder()
@@ -3484,6 +3726,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a NasJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3491,7 +3743,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   NasJobName name = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]");
    *   jobServiceClient.deleteNasJobAsync(name).get();
@@ -3500,9 +3752,9 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the NasJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/nasJobs/{nas_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, DeleteOperationMetadata> deleteNasJobAsync(NasJobName name) {
+  public final OperationFuture<Empty, DeleteOperationMetadata> deleteNasJobAsync(
+      @Nullable NasJobName name) {
     DeleteNasJobRequest request =
         DeleteNasJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteNasJobAsync(request);
@@ -3512,6 +3764,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a NasJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3519,7 +3781,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]").toString();
    *   jobServiceClient.deleteNasJobAsync(name).get();
@@ -3528,7 +3790,6 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the NasJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/nasJobs/{nas_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteNasJobAsync(String name) {
     DeleteNasJobRequest request = DeleteNasJobRequest.newBuilder().setName(name).build();
@@ -3539,6 +3800,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a NasJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3546,7 +3817,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteNasJobRequest request =
    *       DeleteNasJobRequest.newBuilder()
@@ -3557,7 +3828,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteNasJobAsync(
       DeleteNasJobRequest request) {
@@ -3566,7 +3836,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a NasJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteNasJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a NasJob.
    *
    * <p>Sample code:
    *
@@ -3575,7 +3854,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteNasJobRequest request =
    *       DeleteNasJobRequest.newBuilder()
@@ -3595,7 +3874,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a NasJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteNasJobAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Deletes a NasJob.
    *
    * <p>Sample code:
    *
@@ -3604,7 +3891,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteNasJobRequest request =
    *       DeleteNasJobRequest.newBuilder()
@@ -3638,7 +3925,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   NasJobName name = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]");
    *   jobServiceClient.cancelNasJob(name);
@@ -3649,7 +3936,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/nasJobs/{nas_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void cancelNasJob(NasJobName name) {
+  public final void cancelNasJob(@Nullable NasJobName name) {
     CancelNasJobRequest request =
         CancelNasJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     cancelNasJob(request);
@@ -3673,7 +3960,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]").toString();
    *   jobServiceClient.cancelNasJob(name);
@@ -3707,7 +3994,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelNasJobRequest request =
    *       CancelNasJobRequest.newBuilder()
@@ -3726,7 +4013,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a NasJob. Starts asynchronous cancellation on the NasJob. The server makes a best
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelNasJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Cancels a NasJob. Starts asynchronous cancellation on the NasJob. The server makes a best
    * effort to cancel the job, but success is not guaranteed. Clients can use
    * [JobService.GetNasJob][google.cloud.aiplatform.v1beta1.JobService.GetNasJob] or other methods
    * to check whether the cancellation succeeded or whether the job completed despite cancellation.
@@ -3742,7 +4035,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelNasJobRequest request =
    *       CancelNasJobRequest.newBuilder()
@@ -3769,7 +4062,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   NasTrialDetailName name =
    *       NasTrialDetailName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]", "[NAS_TRIAL_DETAIL]");
@@ -3781,7 +4074,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/nasJobs/{nas_job}/nasTrialDetails/{nas_trial_detail}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NasTrialDetail getNasTrialDetail(NasTrialDetailName name) {
+  public final NasTrialDetail getNasTrialDetail(@Nullable NasTrialDetailName name) {
     GetNasTrialDetailRequest request =
         GetNasTrialDetailRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3800,7 +4093,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       NasTrialDetailName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]", "[NAS_TRIAL_DETAIL]")
@@ -3829,7 +4122,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetNasTrialDetailRequest request =
    *       GetNasTrialDetailRequest.newBuilder()
@@ -3851,7 +4144,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a NasTrialDetail.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNasTrialDetail(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Gets a NasTrialDetail.
    *
    * <p>Sample code:
    *
@@ -3860,7 +4160,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetNasTrialDetailRequest request =
    *       GetNasTrialDetailRequest.newBuilder()
@@ -3891,7 +4191,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   NasJobName parent = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]");
    *   for (NasTrialDetail element : jobServiceClient.listNasTrialDetails(parent).iterateAll()) {
@@ -3904,7 +4204,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/nasJobs/{nas_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNasTrialDetailsPagedResponse listNasTrialDetails(NasJobName parent) {
+  public final ListNasTrialDetailsPagedResponse listNasTrialDetails(@Nullable NasJobName parent) {
     ListNasTrialDetailsRequest request =
         ListNasTrialDetailsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3923,7 +4223,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = NasJobName.of("[PROJECT]", "[LOCATION]", "[NAS_JOB]").toString();
    *   for (NasTrialDetail element : jobServiceClient.listNasTrialDetails(parent).iterateAll()) {
@@ -3953,7 +4253,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListNasTrialDetailsRequest request =
    *       ListNasTrialDetailsRequest.newBuilder()
@@ -3986,7 +4286,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListNasTrialDetailsRequest request =
    *       ListNasTrialDetailsRequest.newBuilder()
@@ -4010,7 +4310,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List top NasTrialDetails of a NasJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNasTrialDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>List top NasTrialDetails of a NasJob.
    *
    * <p>Sample code:
    *
@@ -4019,7 +4326,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListNasTrialDetailsRequest request =
    *       ListNasTrialDetailsRequest.newBuilder()
@@ -4060,7 +4367,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BatchPredictionJob batchPredictionJob = BatchPredictionJob.newBuilder().build();
@@ -4075,7 +4382,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchPredictionJob createBatchPredictionJob(
-      LocationName parent, BatchPredictionJob batchPredictionJob) {
+      @Nullable LocationName parent, BatchPredictionJob batchPredictionJob) {
     CreateBatchPredictionJobRequest request =
         CreateBatchPredictionJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4096,7 +4403,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BatchPredictionJob batchPredictionJob = BatchPredictionJob.newBuilder().build();
@@ -4132,7 +4439,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateBatchPredictionJobRequest request =
    *       CreateBatchPredictionJobRequest.newBuilder()
@@ -4153,8 +4460,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a BatchPredictionJob. A BatchPredictionJob once created will right away be attempted to
-   * start.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createBatchPredictionJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Creates a BatchPredictionJob. A BatchPredictionJob once created will right away be attempted
+   * to start.
    *
    * <p>Sample code:
    *
@@ -4163,7 +4477,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateBatchPredictionJobRequest request =
    *       CreateBatchPredictionJobRequest.newBuilder()
@@ -4193,7 +4507,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   BatchPredictionJobName name =
    *       BatchPredictionJobName.of("[PROJECT]", "[LOCATION]", "[BATCH_PREDICTION_JOB]");
@@ -4205,7 +4519,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/batchPredictionJobs/{batch_prediction_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BatchPredictionJob getBatchPredictionJob(BatchPredictionJobName name) {
+  public final BatchPredictionJob getBatchPredictionJob(@Nullable BatchPredictionJobName name) {
     GetBatchPredictionJobRequest request =
         GetBatchPredictionJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4224,7 +4538,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       BatchPredictionJobName.of("[PROJECT]", "[LOCATION]", "[BATCH_PREDICTION_JOB]").toString();
@@ -4253,7 +4567,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetBatchPredictionJobRequest request =
    *       GetBatchPredictionJobRequest.newBuilder()
@@ -4274,7 +4588,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a BatchPredictionJob
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBatchPredictionJob(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Gets a BatchPredictionJob
    *
    * <p>Sample code:
    *
@@ -4283,7 +4604,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetBatchPredictionJobRequest request =
    *       GetBatchPredictionJobRequest.newBuilder()
@@ -4314,7 +4635,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BatchPredictionJob element :
@@ -4328,7 +4649,8 @@ public class JobServiceClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBatchPredictionJobsPagedResponse listBatchPredictionJobs(LocationName parent) {
+  public final ListBatchPredictionJobsPagedResponse listBatchPredictionJobs(
+      @Nullable LocationName parent) {
     ListBatchPredictionJobsRequest request =
         ListBatchPredictionJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4347,7 +4669,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BatchPredictionJob element :
@@ -4378,7 +4700,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListBatchPredictionJobsRequest request =
    *       ListBatchPredictionJobsRequest.newBuilder()
@@ -4414,7 +4736,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListBatchPredictionJobsRequest request =
    *       ListBatchPredictionJobsRequest.newBuilder()
@@ -4440,7 +4762,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BatchPredictionJobs in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBatchPredictionJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists BatchPredictionJobs in a Location.
    *
    * <p>Sample code:
    *
@@ -4449,7 +4778,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListBatchPredictionJobsRequest request =
    *       ListBatchPredictionJobsRequest.newBuilder()
@@ -4484,6 +4813,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4491,7 +4830,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   BatchPredictionJobName name =
    *       BatchPredictionJobName.of("[PROJECT]", "[LOCATION]", "[BATCH_PREDICTION_JOB]");
@@ -4501,10 +4840,9 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the BatchPredictionJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/batchPredictionJobs/{batch_prediction_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteBatchPredictionJobAsync(
-      BatchPredictionJobName name) {
+      @Nullable BatchPredictionJobName name) {
     DeleteBatchPredictionJobRequest request =
         DeleteBatchPredictionJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4516,6 +4854,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4523,7 +4871,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       BatchPredictionJobName.of("[PROJECT]", "[LOCATION]", "[BATCH_PREDICTION_JOB]").toString();
@@ -4533,7 +4881,6 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the BatchPredictionJob resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/batchPredictionJobs/{batch_prediction_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteBatchPredictionJobAsync(
       String name) {
@@ -4546,6 +4893,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4553,7 +4910,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteBatchPredictionJobRequest request =
    *       DeleteBatchPredictionJobRequest.newBuilder()
@@ -4566,7 +4923,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteBatchPredictionJobAsync(
       DeleteBatchPredictionJobRequest request) {
@@ -4575,7 +4931,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBatchPredictionJobAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
    *
    * <p>Sample code:
    *
@@ -4584,7 +4949,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteBatchPredictionJobRequest request =
    *       DeleteBatchPredictionJobRequest.newBuilder()
@@ -4606,7 +4971,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBatchPredictionJobAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Deletes a BatchPredictionJob. Can only be called on jobs that already finished.
    *
    * <p>Sample code:
    *
@@ -4615,7 +4989,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteBatchPredictionJobRequest request =
    *       DeleteBatchPredictionJobRequest.newBuilder()
@@ -4655,7 +5029,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   BatchPredictionJobName name =
    *       BatchPredictionJobName.of("[PROJECT]", "[LOCATION]", "[BATCH_PREDICTION_JOB]");
@@ -4667,7 +5041,7 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/batchPredictionJobs/{batch_prediction_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void cancelBatchPredictionJob(BatchPredictionJobName name) {
+  public final void cancelBatchPredictionJob(@Nullable BatchPredictionJobName name) {
     CancelBatchPredictionJobRequest request =
         CancelBatchPredictionJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4695,7 +5069,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       BatchPredictionJobName.of("[PROJECT]", "[LOCATION]", "[BATCH_PREDICTION_JOB]").toString();
@@ -4733,7 +5107,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelBatchPredictionJobRequest request =
    *       CancelBatchPredictionJobRequest.newBuilder()
@@ -4754,7 +5128,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a BatchPredictionJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * cancelBatchPredictionJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Cancels a BatchPredictionJob.
    *
    * <p>Starts asynchronous cancellation on the BatchPredictionJob. The server makes the best effort
    * to cancel the job, but success is not guaranteed. Clients can use
@@ -4772,7 +5153,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CancelBatchPredictionJobRequest request =
    *       CancelBatchPredictionJobRequest.newBuilder()
@@ -4803,7 +5184,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ModelDeploymentMonitoringJob modelDeploymentMonitoringJob =
@@ -4819,7 +5200,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ModelDeploymentMonitoringJob createModelDeploymentMonitoringJob(
-      LocationName parent, ModelDeploymentMonitoringJob modelDeploymentMonitoringJob) {
+      @Nullable LocationName parent, ModelDeploymentMonitoringJob modelDeploymentMonitoringJob) {
     CreateModelDeploymentMonitoringJobRequest request =
         CreateModelDeploymentMonitoringJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4839,7 +5220,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ModelDeploymentMonitoringJob modelDeploymentMonitoringJob =
@@ -4875,7 +5256,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateModelDeploymentMonitoringJobRequest request =
    *       CreateModelDeploymentMonitoringJobRequest.newBuilder()
@@ -4897,7 +5278,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ModelDeploymentMonitoringJob. It will run periodically on a configured interval.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createModelDeploymentMonitoringJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Creates a ModelDeploymentMonitoringJob. It will run periodically on a configured interval.
    *
    * <p>Sample code:
    *
@@ -4906,7 +5294,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   CreateModelDeploymentMonitoringJobRequest request =
    *       CreateModelDeploymentMonitoringJobRequest.newBuilder()
@@ -4937,7 +5325,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ModelDeploymentMonitoringJobName modelDeploymentMonitoringJob =
    *       ModelDeploymentMonitoringJobName.of(
@@ -4962,7 +5350,8 @@ public class JobServiceClient implements BackgroundResource {
    */
   public final SearchModelDeploymentMonitoringStatsAnomaliesPagedResponse
       searchModelDeploymentMonitoringStatsAnomalies(
-          ModelDeploymentMonitoringJobName modelDeploymentMonitoringJob, String deployedModelId) {
+          @Nullable ModelDeploymentMonitoringJobName modelDeploymentMonitoringJob,
+          String deployedModelId) {
     SearchModelDeploymentMonitoringStatsAnomaliesRequest request =
         SearchModelDeploymentMonitoringStatsAnomaliesRequest.newBuilder()
             .setModelDeploymentMonitoringJob(
@@ -4985,7 +5374,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String modelDeploymentMonitoringJob =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5031,7 +5420,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   SearchModelDeploymentMonitoringStatsAnomaliesRequest request =
    *       SearchModelDeploymentMonitoringStatsAnomaliesRequest.newBuilder()
@@ -5077,7 +5466,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   SearchModelDeploymentMonitoringStatsAnomaliesRequest request =
    *       SearchModelDeploymentMonitoringStatsAnomaliesRequest.newBuilder()
@@ -5116,7 +5505,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches Model Monitoring Statistics generated within a given time window.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchModelDeploymentMonitoringStatsAnomalies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Searches Model Monitoring Statistics generated within a given time window.
    *
    * <p>Sample code:
    *
@@ -5125,7 +5521,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   SearchModelDeploymentMonitoringStatsAnomaliesRequest request =
    *       SearchModelDeploymentMonitoringStatsAnomaliesRequest.newBuilder()
@@ -5178,7 +5574,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ModelDeploymentMonitoringJobName name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5193,7 +5589,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ModelDeploymentMonitoringJob getModelDeploymentMonitoringJob(
-      ModelDeploymentMonitoringJobName name) {
+      @Nullable ModelDeploymentMonitoringJobName name) {
     GetModelDeploymentMonitoringJobRequest request =
         GetModelDeploymentMonitoringJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5212,7 +5608,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5244,7 +5640,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetModelDeploymentMonitoringJobRequest request =
    *       GetModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5268,7 +5664,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ModelDeploymentMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getModelDeploymentMonitoringJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Gets a ModelDeploymentMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -5277,7 +5680,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetModelDeploymentMonitoringJobRequest request =
    *       GetModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5309,7 +5712,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ModelDeploymentMonitoringJob element :
@@ -5324,7 +5727,7 @@ public class JobServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListModelDeploymentMonitoringJobsPagedResponse listModelDeploymentMonitoringJobs(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListModelDeploymentMonitoringJobsRequest request =
         ListModelDeploymentMonitoringJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5343,7 +5746,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ModelDeploymentMonitoringJob element :
@@ -5375,7 +5778,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListModelDeploymentMonitoringJobsRequest request =
    *       ListModelDeploymentMonitoringJobsRequest.newBuilder()
@@ -5411,7 +5814,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListModelDeploymentMonitoringJobsRequest request =
    *       ListModelDeploymentMonitoringJobsRequest.newBuilder()
@@ -5438,7 +5841,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ModelDeploymentMonitoringJobs in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listModelDeploymentMonitoringJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists ModelDeploymentMonitoringJobs in a Location.
    *
    * <p>Sample code:
    *
@@ -5447,7 +5857,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListModelDeploymentMonitoringJobsRequest request =
    *       ListModelDeploymentMonitoringJobsRequest.newBuilder()
@@ -5484,6 +5894,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Updates a ModelDeploymentMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5491,7 +5911,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ModelDeploymentMonitoringJob modelDeploymentMonitoringJob =
    *       ModelDeploymentMonitoringJob.newBuilder().build();
@@ -5522,7 +5942,6 @@ public class JobServiceClient implements BackgroundResource {
    *     `model_deployment_monitoring_objective_configs.objective_config.training_prediction_skew_detection_config`
    *     &#42;
    *     `model_deployment_monitoring_objective_configs.objective_config.prediction_drift_detection_config`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           ModelDeploymentMonitoringJob, UpdateModelDeploymentMonitoringJobOperationMetadata>
@@ -5540,6 +5959,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Updates a ModelDeploymentMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5547,7 +5976,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   UpdateModelDeploymentMonitoringJobRequest request =
    *       UpdateModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5560,7 +5989,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           ModelDeploymentMonitoringJob, UpdateModelDeploymentMonitoringJobOperationMetadata>
@@ -5570,7 +5998,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ModelDeploymentMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateModelDeploymentMonitoringJobAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a ModelDeploymentMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -5579,7 +6016,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   UpdateModelDeploymentMonitoringJobRequest request =
    *       UpdateModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5607,7 +6044,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ModelDeploymentMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateModelDeploymentMonitoringJobAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Updates a ModelDeploymentMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -5616,7 +6062,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   UpdateModelDeploymentMonitoringJobRequest request =
    *       UpdateModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5639,6 +6085,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelDeploymentMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5646,7 +6102,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ModelDeploymentMonitoringJobName name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5657,10 +6113,9 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the model monitoring job to delete. Format:
    *     `projects/{project}/locations/{location}/modelDeploymentMonitoringJobs/{model_deployment_monitoring_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata>
-      deleteModelDeploymentMonitoringJobAsync(ModelDeploymentMonitoringJobName name) {
+      deleteModelDeploymentMonitoringJobAsync(@Nullable ModelDeploymentMonitoringJobName name) {
     DeleteModelDeploymentMonitoringJobRequest request =
         DeleteModelDeploymentMonitoringJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5672,6 +6127,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelDeploymentMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5679,7 +6144,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5691,7 +6156,6 @@ public class JobServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the model monitoring job to delete. Format:
    *     `projects/{project}/locations/{location}/modelDeploymentMonitoringJobs/{model_deployment_monitoring_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata>
       deleteModelDeploymentMonitoringJobAsync(String name) {
@@ -5704,6 +6168,16 @@ public class JobServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelDeploymentMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5711,7 +6185,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteModelDeploymentMonitoringJobRequest request =
    *       DeleteModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5725,7 +6199,6 @@ public class JobServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata>
       deleteModelDeploymentMonitoringJobAsync(DeleteModelDeploymentMonitoringJobRequest request) {
@@ -5734,7 +6207,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ModelDeploymentMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteModelDeploymentMonitoringJobAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a ModelDeploymentMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -5743,7 +6225,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteModelDeploymentMonitoringJobRequest request =
    *       DeleteModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5769,7 +6251,16 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ModelDeploymentMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteModelDeploymentMonitoringJobAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * JobServiceSettings}.
+   *
+   * <p>Deletes a ModelDeploymentMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -5778,7 +6269,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   DeleteModelDeploymentMonitoringJobRequest request =
    *       DeleteModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5813,7 +6304,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ModelDeploymentMonitoringJobName name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5826,7 +6317,8 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/modelDeploymentMonitoringJobs/{model_deployment_monitoring_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void pauseModelDeploymentMonitoringJob(ModelDeploymentMonitoringJobName name) {
+  public final void pauseModelDeploymentMonitoringJob(
+      @Nullable ModelDeploymentMonitoringJobName name) {
     PauseModelDeploymentMonitoringJobRequest request =
         PauseModelDeploymentMonitoringJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5848,7 +6340,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5882,7 +6374,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   PauseModelDeploymentMonitoringJobRequest request =
    *       PauseModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5905,8 +6397,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses a ModelDeploymentMonitoringJob. If the job is running, the server makes a best effort to
-   * cancel the job. Will mark
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * pauseModelDeploymentMonitoringJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Pauses a ModelDeploymentMonitoringJob. If the job is running, the server makes a best effort
+   * to cancel the job. Will mark
    * [ModelDeploymentMonitoringJob.state][google.cloud.aiplatform.v1beta1.ModelDeploymentMonitoringJob.state]
    * to 'PAUSED'.
    *
@@ -5917,7 +6416,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   PauseModelDeploymentMonitoringJobRequest request =
    *       PauseModelDeploymentMonitoringJobRequest.newBuilder()
@@ -5950,7 +6449,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ModelDeploymentMonitoringJobName name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -5963,7 +6462,8 @@ public class JobServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/modelDeploymentMonitoringJobs/{model_deployment_monitoring_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void resumeModelDeploymentMonitoringJob(ModelDeploymentMonitoringJobName name) {
+  public final void resumeModelDeploymentMonitoringJob(
+      @Nullable ModelDeploymentMonitoringJobName name) {
     ResumeModelDeploymentMonitoringJobRequest request =
         ResumeModelDeploymentMonitoringJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5983,7 +6483,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   String name =
    *       ModelDeploymentMonitoringJobName.of(
@@ -6015,7 +6515,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ResumeModelDeploymentMonitoringJobRequest request =
    *       ResumeModelDeploymentMonitoringJobRequest.newBuilder()
@@ -6038,8 +6538,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes a paused ModelDeploymentMonitoringJob. It will start to run from next scheduled time. A
-   * deleted ModelDeploymentMonitoringJob can't be resumed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * resumeModelDeploymentMonitoringJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Resumes a paused ModelDeploymentMonitoringJob. It will start to run from next scheduled
+   * time. A deleted ModelDeploymentMonitoringJob can't be resumed.
    *
    * <p>Sample code:
    *
@@ -6048,7 +6555,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ResumeModelDeploymentMonitoringJobRequest request =
    *       ResumeModelDeploymentMonitoringJobRequest.newBuilder()
@@ -6080,7 +6587,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6113,7 +6620,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6138,7 +6645,14 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -6147,7 +6661,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6186,7 +6700,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = jobServiceClient.getLocation(request);
@@ -6202,7 +6716,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -6211,7 +6731,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = jobServiceClient.getLocationCallable().futureCall(request);
@@ -6237,7 +6757,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6261,7 +6781,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -6272,7 +6798,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6305,7 +6831,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -6328,7 +6854,13 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -6338,7 +6870,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -6374,7 +6906,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -6397,8 +6929,15 @@ public class JobServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -6411,7 +6950,7 @@ public class JobServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobServiceClient jobServiceClient = JobServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -6492,8 +7031,8 @@ public class JobServiceClient implements BackgroundResource {
           ListCustomJobsRequest, ListCustomJobsResponse, CustomJob, ListCustomJobsPage> {
 
     private ListCustomJobsPage(
-        PageContext<ListCustomJobsRequest, ListCustomJobsResponse, CustomJob> context,
-        ListCustomJobsResponse response) {
+        @Nullable PageContext<ListCustomJobsRequest, ListCustomJobsResponse, CustomJob> context,
+        @Nullable ListCustomJobsResponse response) {
       super(context, response);
     }
 
@@ -6503,14 +7042,14 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomJobsPage createPage(
-        PageContext<ListCustomJobsRequest, ListCustomJobsResponse, CustomJob> context,
-        ListCustomJobsResponse response) {
+        @Nullable PageContext<ListCustomJobsRequest, ListCustomJobsResponse, CustomJob> context,
+        @Nullable ListCustomJobsResponse response) {
       return new ListCustomJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomJobsPage> createPageAsync(
-        PageContext<ListCustomJobsRequest, ListCustomJobsResponse, CustomJob> context,
+        @Nullable PageContext<ListCustomJobsRequest, ListCustomJobsResponse, CustomJob> context,
         ApiFuture<ListCustomJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6524,7 +7063,8 @@ public class JobServiceClient implements BackgroundResource {
           ListCustomJobsPage,
           ListCustomJobsFixedSizeCollection> {
 
-    private ListCustomJobsFixedSizeCollection(List<ListCustomJobsPage> pages, int collectionSize) {
+    private ListCustomJobsFixedSizeCollection(
+        @Nullable List<ListCustomJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6534,7 +7074,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomJobsFixedSizeCollection createCollection(
-        List<ListCustomJobsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomJobsPage> pages, int collectionSize) {
       return new ListCustomJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6572,9 +7112,10 @@ public class JobServiceClient implements BackgroundResource {
           ListDataLabelingJobsPage> {
 
     private ListDataLabelingJobsPage(
-        PageContext<ListDataLabelingJobsRequest, ListDataLabelingJobsResponse, DataLabelingJob>
+        @Nullable
+            PageContext<ListDataLabelingJobsRequest, ListDataLabelingJobsResponse, DataLabelingJob>
             context,
-        ListDataLabelingJobsResponse response) {
+        @Nullable ListDataLabelingJobsResponse response) {
       super(context, response);
     }
 
@@ -6584,15 +7125,17 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataLabelingJobsPage createPage(
-        PageContext<ListDataLabelingJobsRequest, ListDataLabelingJobsResponse, DataLabelingJob>
+        @Nullable
+            PageContext<ListDataLabelingJobsRequest, ListDataLabelingJobsResponse, DataLabelingJob>
             context,
-        ListDataLabelingJobsResponse response) {
+        @Nullable ListDataLabelingJobsResponse response) {
       return new ListDataLabelingJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataLabelingJobsPage> createPageAsync(
-        PageContext<ListDataLabelingJobsRequest, ListDataLabelingJobsResponse, DataLabelingJob>
+        @Nullable
+            PageContext<ListDataLabelingJobsRequest, ListDataLabelingJobsResponse, DataLabelingJob>
             context,
         ApiFuture<ListDataLabelingJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -6608,7 +7151,7 @@ public class JobServiceClient implements BackgroundResource {
           ListDataLabelingJobsFixedSizeCollection> {
 
     private ListDataLabelingJobsFixedSizeCollection(
-        List<ListDataLabelingJobsPage> pages, int collectionSize) {
+        @Nullable List<ListDataLabelingJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6618,7 +7161,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataLabelingJobsFixedSizeCollection createCollection(
-        List<ListDataLabelingJobsPage> pages, int collectionSize) {
+        @Nullable List<ListDataLabelingJobsPage> pages, int collectionSize) {
       return new ListDataLabelingJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6660,12 +7203,13 @@ public class JobServiceClient implements BackgroundResource {
           ListHyperparameterTuningJobsPage> {
 
     private ListHyperparameterTuningJobsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListHyperparameterTuningJobsRequest,
                 ListHyperparameterTuningJobsResponse,
                 HyperparameterTuningJob>
             context,
-        ListHyperparameterTuningJobsResponse response) {
+        @Nullable ListHyperparameterTuningJobsResponse response) {
       super(context, response);
     }
 
@@ -6675,18 +7219,20 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListHyperparameterTuningJobsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListHyperparameterTuningJobsRequest,
                 ListHyperparameterTuningJobsResponse,
                 HyperparameterTuningJob>
             context,
-        ListHyperparameterTuningJobsResponse response) {
+        @Nullable ListHyperparameterTuningJobsResponse response) {
       return new ListHyperparameterTuningJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListHyperparameterTuningJobsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListHyperparameterTuningJobsRequest,
                 ListHyperparameterTuningJobsResponse,
                 HyperparameterTuningJob>
@@ -6705,7 +7251,7 @@ public class JobServiceClient implements BackgroundResource {
           ListHyperparameterTuningJobsFixedSizeCollection> {
 
     private ListHyperparameterTuningJobsFixedSizeCollection(
-        List<ListHyperparameterTuningJobsPage> pages, int collectionSize) {
+        @Nullable List<ListHyperparameterTuningJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6715,7 +7261,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListHyperparameterTuningJobsFixedSizeCollection createCollection(
-        List<ListHyperparameterTuningJobsPage> pages, int collectionSize) {
+        @Nullable List<ListHyperparameterTuningJobsPage> pages, int collectionSize) {
       return new ListHyperparameterTuningJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6746,8 +7292,8 @@ public class JobServiceClient implements BackgroundResource {
       extends AbstractPage<ListNasJobsRequest, ListNasJobsResponse, NasJob, ListNasJobsPage> {
 
     private ListNasJobsPage(
-        PageContext<ListNasJobsRequest, ListNasJobsResponse, NasJob> context,
-        ListNasJobsResponse response) {
+        @Nullable PageContext<ListNasJobsRequest, ListNasJobsResponse, NasJob> context,
+        @Nullable ListNasJobsResponse response) {
       super(context, response);
     }
 
@@ -6757,14 +7303,14 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListNasJobsPage createPage(
-        PageContext<ListNasJobsRequest, ListNasJobsResponse, NasJob> context,
-        ListNasJobsResponse response) {
+        @Nullable PageContext<ListNasJobsRequest, ListNasJobsResponse, NasJob> context,
+        @Nullable ListNasJobsResponse response) {
       return new ListNasJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNasJobsPage> createPageAsync(
-        PageContext<ListNasJobsRequest, ListNasJobsResponse, NasJob> context,
+        @Nullable PageContext<ListNasJobsRequest, ListNasJobsResponse, NasJob> context,
         ApiFuture<ListNasJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6778,7 +7324,8 @@ public class JobServiceClient implements BackgroundResource {
           ListNasJobsPage,
           ListNasJobsFixedSizeCollection> {
 
-    private ListNasJobsFixedSizeCollection(List<ListNasJobsPage> pages, int collectionSize) {
+    private ListNasJobsFixedSizeCollection(
+        @Nullable List<ListNasJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6788,7 +7335,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListNasJobsFixedSizeCollection createCollection(
-        List<ListNasJobsPage> pages, int collectionSize) {
+        @Nullable List<ListNasJobsPage> pages, int collectionSize) {
       return new ListNasJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6826,9 +7373,10 @@ public class JobServiceClient implements BackgroundResource {
           ListNasTrialDetailsPage> {
 
     private ListNasTrialDetailsPage(
-        PageContext<ListNasTrialDetailsRequest, ListNasTrialDetailsResponse, NasTrialDetail>
+        @Nullable
+            PageContext<ListNasTrialDetailsRequest, ListNasTrialDetailsResponse, NasTrialDetail>
             context,
-        ListNasTrialDetailsResponse response) {
+        @Nullable ListNasTrialDetailsResponse response) {
       super(context, response);
     }
 
@@ -6838,15 +7386,17 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListNasTrialDetailsPage createPage(
-        PageContext<ListNasTrialDetailsRequest, ListNasTrialDetailsResponse, NasTrialDetail>
+        @Nullable
+            PageContext<ListNasTrialDetailsRequest, ListNasTrialDetailsResponse, NasTrialDetail>
             context,
-        ListNasTrialDetailsResponse response) {
+        @Nullable ListNasTrialDetailsResponse response) {
       return new ListNasTrialDetailsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNasTrialDetailsPage> createPageAsync(
-        PageContext<ListNasTrialDetailsRequest, ListNasTrialDetailsResponse, NasTrialDetail>
+        @Nullable
+            PageContext<ListNasTrialDetailsRequest, ListNasTrialDetailsResponse, NasTrialDetail>
             context,
         ApiFuture<ListNasTrialDetailsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -6862,7 +7412,7 @@ public class JobServiceClient implements BackgroundResource {
           ListNasTrialDetailsFixedSizeCollection> {
 
     private ListNasTrialDetailsFixedSizeCollection(
-        List<ListNasTrialDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListNasTrialDetailsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6872,7 +7422,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListNasTrialDetailsFixedSizeCollection createCollection(
-        List<ListNasTrialDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListNasTrialDetailsPage> pages, int collectionSize) {
       return new ListNasTrialDetailsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6911,10 +7461,11 @@ public class JobServiceClient implements BackgroundResource {
           ListBatchPredictionJobsPage> {
 
     private ListBatchPredictionJobsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListBatchPredictionJobsRequest, ListBatchPredictionJobsResponse, BatchPredictionJob>
             context,
-        ListBatchPredictionJobsResponse response) {
+        @Nullable ListBatchPredictionJobsResponse response) {
       super(context, response);
     }
 
@@ -6924,16 +7475,18 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListBatchPredictionJobsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListBatchPredictionJobsRequest, ListBatchPredictionJobsResponse, BatchPredictionJob>
             context,
-        ListBatchPredictionJobsResponse response) {
+        @Nullable ListBatchPredictionJobsResponse response) {
       return new ListBatchPredictionJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBatchPredictionJobsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListBatchPredictionJobsRequest, ListBatchPredictionJobsResponse, BatchPredictionJob>
             context,
         ApiFuture<ListBatchPredictionJobsResponse> futureResponse) {
@@ -6950,7 +7503,7 @@ public class JobServiceClient implements BackgroundResource {
           ListBatchPredictionJobsFixedSizeCollection> {
 
     private ListBatchPredictionJobsFixedSizeCollection(
-        List<ListBatchPredictionJobsPage> pages, int collectionSize) {
+        @Nullable List<ListBatchPredictionJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6960,7 +7513,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListBatchPredictionJobsFixedSizeCollection createCollection(
-        List<ListBatchPredictionJobsPage> pages, int collectionSize) {
+        @Nullable List<ListBatchPredictionJobsPage> pages, int collectionSize) {
       return new ListBatchPredictionJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7005,12 +7558,13 @@ public class JobServiceClient implements BackgroundResource {
           SearchModelDeploymentMonitoringStatsAnomaliesPage> {
 
     private SearchModelDeploymentMonitoringStatsAnomaliesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelDeploymentMonitoringStatsAnomaliesRequest,
                 SearchModelDeploymentMonitoringStatsAnomaliesResponse,
                 ModelMonitoringStatsAnomalies>
             context,
-        SearchModelDeploymentMonitoringStatsAnomaliesResponse response) {
+        @Nullable SearchModelDeploymentMonitoringStatsAnomaliesResponse response) {
       super(context, response);
     }
 
@@ -7020,18 +7574,20 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected SearchModelDeploymentMonitoringStatsAnomaliesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelDeploymentMonitoringStatsAnomaliesRequest,
                 SearchModelDeploymentMonitoringStatsAnomaliesResponse,
                 ModelMonitoringStatsAnomalies>
             context,
-        SearchModelDeploymentMonitoringStatsAnomaliesResponse response) {
+        @Nullable SearchModelDeploymentMonitoringStatsAnomaliesResponse response) {
       return new SearchModelDeploymentMonitoringStatsAnomaliesPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchModelDeploymentMonitoringStatsAnomaliesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelDeploymentMonitoringStatsAnomaliesRequest,
                 SearchModelDeploymentMonitoringStatsAnomaliesResponse,
                 ModelMonitoringStatsAnomalies>
@@ -7050,7 +7606,8 @@ public class JobServiceClient implements BackgroundResource {
           SearchModelDeploymentMonitoringStatsAnomaliesFixedSizeCollection> {
 
     private SearchModelDeploymentMonitoringStatsAnomaliesFixedSizeCollection(
-        List<SearchModelDeploymentMonitoringStatsAnomaliesPage> pages, int collectionSize) {
+        @Nullable List<SearchModelDeploymentMonitoringStatsAnomaliesPage> pages,
+        int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7061,7 +7618,8 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected SearchModelDeploymentMonitoringStatsAnomaliesFixedSizeCollection createCollection(
-        List<SearchModelDeploymentMonitoringStatsAnomaliesPage> pages, int collectionSize) {
+        @Nullable List<SearchModelDeploymentMonitoringStatsAnomaliesPage> pages,
+        int collectionSize) {
       return new SearchModelDeploymentMonitoringStatsAnomaliesFixedSizeCollection(
           pages, collectionSize);
     }
@@ -7105,12 +7663,13 @@ public class JobServiceClient implements BackgroundResource {
           ListModelDeploymentMonitoringJobsPage> {
 
     private ListModelDeploymentMonitoringJobsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListModelDeploymentMonitoringJobsRequest,
                 ListModelDeploymentMonitoringJobsResponse,
                 ModelDeploymentMonitoringJob>
             context,
-        ListModelDeploymentMonitoringJobsResponse response) {
+        @Nullable ListModelDeploymentMonitoringJobsResponse response) {
       super(context, response);
     }
 
@@ -7120,18 +7679,20 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelDeploymentMonitoringJobsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListModelDeploymentMonitoringJobsRequest,
                 ListModelDeploymentMonitoringJobsResponse,
                 ModelDeploymentMonitoringJob>
             context,
-        ListModelDeploymentMonitoringJobsResponse response) {
+        @Nullable ListModelDeploymentMonitoringJobsResponse response) {
       return new ListModelDeploymentMonitoringJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListModelDeploymentMonitoringJobsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListModelDeploymentMonitoringJobsRequest,
                 ListModelDeploymentMonitoringJobsResponse,
                 ModelDeploymentMonitoringJob>
@@ -7150,7 +7711,7 @@ public class JobServiceClient implements BackgroundResource {
           ListModelDeploymentMonitoringJobsFixedSizeCollection> {
 
     private ListModelDeploymentMonitoringJobsFixedSizeCollection(
-        List<ListModelDeploymentMonitoringJobsPage> pages, int collectionSize) {
+        @Nullable List<ListModelDeploymentMonitoringJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7160,7 +7721,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelDeploymentMonitoringJobsFixedSizeCollection createCollection(
-        List<ListModelDeploymentMonitoringJobsPage> pages, int collectionSize) {
+        @Nullable List<ListModelDeploymentMonitoringJobsPage> pages, int collectionSize) {
       return new ListModelDeploymentMonitoringJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7194,8 +7755,8 @@ public class JobServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -7205,14 +7766,14 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7226,7 +7787,8 @@ public class JobServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7236,7 +7798,7 @@ public class JobServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

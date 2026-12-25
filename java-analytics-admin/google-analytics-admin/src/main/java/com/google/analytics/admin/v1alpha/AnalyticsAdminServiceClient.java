@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -48,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
  *     AnalyticsAdminServiceClient.create()) {
  *   AccountName name = AccountName.of("[ACCOUNT]");
@@ -2968,8 +2969,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AnalyticsAdminServiceSettings
  * to create(). For example:
@@ -2981,13 +2983,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AnalyticsAdminServiceSettings analyticsAdminServiceSettings =
  *     AnalyticsAdminServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AnalyticsAdminServiceClient analyticsAdminServiceClient =
  *     AnalyticsAdminServiceClient.create(analyticsAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * analyticsAdminServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -2997,11 +3002,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AnalyticsAdminServiceSettings analyticsAdminServiceSettings =
  *     AnalyticsAdminServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AnalyticsAdminServiceClient analyticsAdminServiceClient =
  *     AnalyticsAdminServiceClient.create(analyticsAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * analyticsAdminServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -3012,11 +3020,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AnalyticsAdminServiceSettings analyticsAdminServiceSettings =
  *     AnalyticsAdminServiceSettings.newHttpJsonBuilder().build();
  * AnalyticsAdminServiceClient analyticsAdminServiceClient =
  *     AnalyticsAdminServiceClient.create(analyticsAdminServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * analyticsAdminServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -3025,7 +3035,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class AnalyticsAdminServiceClient implements BackgroundResource {
-  private final AnalyticsAdminServiceSettings settings;
+  private final @Nullable AnalyticsAdminServiceSettings settings;
   private final AnalyticsAdminServiceStub stub;
 
   /** Constructs an instance of AnalyticsAdminServiceClient with default settings. */
@@ -3065,7 +3075,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AnalyticsAdminServiceSettings getSettings() {
+  public final @Nullable AnalyticsAdminServiceSettings getSettings() {
     return settings;
   }
 
@@ -3084,7 +3094,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccountName name = AccountName.of("[ACCOUNT]");
@@ -3096,7 +3106,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     "accounts/100"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Account getAccount(AccountName name) {
+  public final Account getAccount(@Nullable AccountName name) {
     GetAccountRequest request =
         GetAccountRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAccount(request);
@@ -3113,7 +3123,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = AccountName.of("[ACCOUNT]").toString();
@@ -3141,7 +3151,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAccountRequest request =
@@ -3159,7 +3169,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single Account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single Account.
    *
    * <p>Sample code:
    *
@@ -3168,7 +3184,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAccountRequest request =
@@ -3199,7 +3215,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccountsRequest request =
@@ -3236,7 +3252,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccountsRequest request =
@@ -3261,7 +3277,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all accounts accessible by the caller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns all accounts accessible by the caller.
    *
    * <p>Note that these accounts might not currently have GA properties. Soft-deleted (ie:
    * "trashed") accounts are excluded by default. Returns an empty list if no relevant accounts are
@@ -3274,7 +3297,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccountsRequest request =
@@ -3323,7 +3346,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccountName name = AccountName.of("[ACCOUNT]");
@@ -3335,7 +3358,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     Example: "accounts/100"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAccount(AccountName name) {
+  public final void deleteAccount(@Nullable AccountName name) {
     DeleteAccountRequest request =
         DeleteAccountRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteAccount(request);
@@ -3361,7 +3384,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = AccountName.of("[ACCOUNT]").toString();
@@ -3398,7 +3421,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteAccountRequest request =
@@ -3416,7 +3439,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks target Account as soft-deleted (ie: "trashed") and returns it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Marks target Account as soft-deleted (ie: "trashed") and returns it.
    *
    * <p>This API does not have a method to restore soft-deleted accounts. However, they can be
    * restored using the Trash Can UI.
@@ -3434,7 +3463,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteAccountRequest request =
@@ -3461,7 +3490,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   Account account = Account.newBuilder().build();
@@ -3494,7 +3523,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAccountRequest request =
@@ -3515,7 +3544,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates an account.
    *
    * <p>Sample code:
    *
@@ -3524,7 +3559,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAccountRequest request =
@@ -3554,7 +3589,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ProvisionAccountTicketRequest request =
@@ -3577,7 +3612,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests a ticket for creating an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code provisionAccountTicket(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Requests a ticket for creating an account.
    *
    * <p>Sample code:
    *
@@ -3586,7 +3628,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ProvisionAccountTicketRequest request =
@@ -3617,7 +3659,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccountSummariesRequest request =
@@ -3651,7 +3693,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccountSummariesRequest request =
@@ -3675,7 +3717,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns summaries of all accounts accessible by the caller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountSummaries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns summaries of all accounts accessible by the caller.
    *
    * <p>Sample code:
    *
@@ -3684,7 +3733,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccountSummariesRequest request =
@@ -3724,7 +3773,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName name = PropertyName.of("[PROPERTY]");
@@ -3736,7 +3785,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     Example: "properties/1000"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Property getProperty(PropertyName name) {
+  public final Property getProperty(@Nullable PropertyName name) {
     GetPropertyRequest request =
         GetPropertyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProperty(request);
@@ -3753,7 +3802,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = PropertyName.of("[PROPERTY]").toString();
@@ -3781,7 +3830,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetPropertyRequest request =
@@ -3799,7 +3848,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single GA Property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProperty(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single GA Property.
    *
    * <p>Sample code:
    *
@@ -3808,7 +3863,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetPropertyRequest request =
@@ -3838,7 +3893,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListPropertiesRequest request =
@@ -3875,7 +3930,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListPropertiesRequest request =
@@ -3901,7 +3956,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns child Properties under the specified parent Account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProperties(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns child Properties under the specified parent Account.
    *
    * <p>Properties will be excluded if the caller does not have access. Soft-deleted (ie: "trashed")
    * properties are excluded by default. Returns an empty list if no relevant properties are found.
@@ -3913,7 +3975,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListPropertiesRequest request =
@@ -3955,7 +4017,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   Property property = Property.newBuilder().build();
@@ -3984,7 +4046,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreatePropertyRequest request =
@@ -4002,7 +4064,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Google Analytics property with the specified location and attributes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createProperty(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a Google Analytics property with the specified location and attributes.
    *
    * <p>Sample code:
    *
@@ -4011,7 +4079,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreatePropertyRequest request =
@@ -4047,7 +4115,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName name = PropertyName.of("[PROPERTY]");
@@ -4059,7 +4127,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     Example: "properties/1000"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Property deleteProperty(PropertyName name) {
+  public final Property deleteProperty(@Nullable PropertyName name) {
     DeletePropertyRequest request =
         DeletePropertyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteProperty(request);
@@ -4085,7 +4153,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = PropertyName.of("[PROPERTY]").toString();
@@ -4122,7 +4190,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeletePropertyRequest request =
@@ -4142,7 +4210,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks target Property as soft-deleted (ie: "trashed") and returns it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteProperty(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Marks target Property as soft-deleted (ie: "trashed") and returns it.
    *
    * <p>This API does not have a method to restore soft-deleted properties. However, they can be
    * restored using the Trash Can UI.
@@ -4160,7 +4234,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeletePropertyRequest request =
@@ -4189,7 +4263,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   Property property = Property.newBuilder().build();
@@ -4222,7 +4296,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdatePropertyRequest request =
@@ -4243,7 +4317,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProperty(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a property.
    *
    * <p>Sample code:
    *
@@ -4252,7 +4332,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdatePropertyRequest request =
@@ -4284,7 +4364,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -4298,7 +4378,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param firebaseLink Required. The Firebase link to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FirebaseLink createFirebaseLink(PropertyName parent, FirebaseLink firebaseLink) {
+  public final FirebaseLink createFirebaseLink(
+      @Nullable PropertyName parent, FirebaseLink firebaseLink) {
     CreateFirebaseLinkRequest request =
         CreateFirebaseLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4320,7 +4401,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -4356,7 +4437,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateFirebaseLinkRequest request =
@@ -4377,7 +4458,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a FirebaseLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFirebaseLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a FirebaseLink.
    *
    * <p>Properties can have at most one FirebaseLink.
    *
@@ -4388,7 +4476,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateFirebaseLinkRequest request =
@@ -4418,7 +4506,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   FirebaseLinkName name = FirebaseLinkName.of("[PROPERTY]", "[FIREBASE_LINK]");
@@ -4430,7 +4518,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     <p>Example: `properties/1234/firebaseLinks/5678`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteFirebaseLink(FirebaseLinkName name) {
+  public final void deleteFirebaseLink(@Nullable FirebaseLinkName name) {
     DeleteFirebaseLinkRequest request =
         DeleteFirebaseLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4449,7 +4537,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = FirebaseLinkName.of("[PROPERTY]", "[FIREBASE_LINK]").toString();
@@ -4478,7 +4566,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteFirebaseLinkRequest request =
@@ -4498,7 +4586,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a FirebaseLink on a property
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFirebaseLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a FirebaseLink on a property
    *
    * <p>Sample code:
    *
@@ -4507,7 +4602,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteFirebaseLinkRequest request =
@@ -4536,7 +4631,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -4551,7 +4646,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     <p>Example: `properties/1234`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFirebaseLinksPagedResponse listFirebaseLinks(PropertyName parent) {
+  public final ListFirebaseLinksPagedResponse listFirebaseLinks(@Nullable PropertyName parent) {
     ListFirebaseLinksRequest request =
         ListFirebaseLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4570,7 +4665,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -4602,7 +4697,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListFirebaseLinksRequest request =
@@ -4636,7 +4731,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListFirebaseLinksRequest request =
@@ -4661,7 +4756,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists FirebaseLinks on a property. Properties can have at most one FirebaseLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFirebaseLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists FirebaseLinks on a property. Properties can have at most one FirebaseLink.
    *
    * <p>Sample code:
    *
@@ -4670,7 +4772,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListFirebaseLinksRequest request =
@@ -4711,7 +4813,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GlobalSiteTagName name = GlobalSiteTagName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -4725,7 +4827,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     <p>Example: `properties/123/dataStreams/456/globalSiteTag`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GlobalSiteTag getGlobalSiteTag(GlobalSiteTagName name) {
+  public final GlobalSiteTag getGlobalSiteTag(@Nullable GlobalSiteTagName name) {
     GetGlobalSiteTagRequest request =
         GetGlobalSiteTagRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getGlobalSiteTag(request);
@@ -4742,7 +4844,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = GlobalSiteTagName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -4772,7 +4874,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetGlobalSiteTagRequest request =
@@ -4792,7 +4894,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Site Tag for the specified web stream. Site Tags are immutable singletons.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGlobalSiteTag(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns the Site Tag for the specified web stream. Site Tags are immutable singletons.
    *
    * <p>Sample code:
    *
@@ -4801,7 +4910,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetGlobalSiteTagRequest request =
@@ -4830,7 +4939,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -4844,7 +4953,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param googleAdsLink Required. The GoogleAdsLink to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GoogleAdsLink createGoogleAdsLink(PropertyName parent, GoogleAdsLink googleAdsLink) {
+  public final GoogleAdsLink createGoogleAdsLink(
+      @Nullable PropertyName parent, GoogleAdsLink googleAdsLink) {
     CreateGoogleAdsLinkRequest request =
         CreateGoogleAdsLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4864,7 +4974,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -4898,7 +5008,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateGoogleAdsLinkRequest request =
@@ -4919,7 +5029,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a GoogleAdsLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createGoogleAdsLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a GoogleAdsLink.
    *
    * <p>Sample code:
    *
@@ -4928,7 +5045,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateGoogleAdsLinkRequest request =
@@ -4959,7 +5076,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GoogleAdsLink googleAdsLink = GoogleAdsLink.newBuilder().build();
@@ -4996,7 +5113,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateGoogleAdsLinkRequest request =
@@ -5017,7 +5134,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a GoogleAdsLink on a property
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateGoogleAdsLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a GoogleAdsLink on a property
    *
    * <p>Sample code:
    *
@@ -5026,7 +5150,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateGoogleAdsLinkRequest request =
@@ -5057,7 +5181,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GoogleAdsLinkName name = GoogleAdsLinkName.of("[PROPERTY]", "[GOOGLE_ADS_LINK]");
@@ -5068,7 +5192,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param name Required. Example format: properties/1234/googleAdsLinks/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteGoogleAdsLink(GoogleAdsLinkName name) {
+  public final void deleteGoogleAdsLink(@Nullable GoogleAdsLinkName name) {
     DeleteGoogleAdsLinkRequest request =
         DeleteGoogleAdsLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5087,7 +5211,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = GoogleAdsLinkName.of("[PROPERTY]", "[GOOGLE_ADS_LINK]").toString();
@@ -5115,7 +5239,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteGoogleAdsLinkRequest request =
@@ -5135,7 +5259,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a GoogleAdsLink on a property
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteGoogleAdsLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a GoogleAdsLink on a property
    *
    * <p>Sample code:
    *
@@ -5144,7 +5275,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteGoogleAdsLinkRequest request =
@@ -5173,7 +5304,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -5187,7 +5318,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGoogleAdsLinksPagedResponse listGoogleAdsLinks(PropertyName parent) {
+  public final ListGoogleAdsLinksPagedResponse listGoogleAdsLinks(@Nullable PropertyName parent) {
     ListGoogleAdsLinksRequest request =
         ListGoogleAdsLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5206,7 +5337,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -5237,7 +5368,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListGoogleAdsLinksRequest request =
@@ -5272,7 +5403,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListGoogleAdsLinksRequest request =
@@ -5297,7 +5428,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GoogleAdsLinks on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoogleAdsLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists GoogleAdsLinks on a property.
    *
    * <p>Sample code:
    *
@@ -5306,7 +5444,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListGoogleAdsLinksRequest request =
@@ -5347,7 +5485,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataSharingSettingsName name = DataSharingSettingsName.of("[ACCOUNT]");
@@ -5360,7 +5498,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     <p>Example: `accounts/1000/dataSharingSettings`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataSharingSettings getDataSharingSettings(DataSharingSettingsName name) {
+  public final DataSharingSettings getDataSharingSettings(@Nullable DataSharingSettingsName name) {
     GetDataSharingSettingsRequest request =
         GetDataSharingSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5379,7 +5517,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = DataSharingSettingsName.of("[ACCOUNT]").toString();
@@ -5409,7 +5547,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataSharingSettingsRequest request =
@@ -5429,7 +5567,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get data sharing settings on an account. Data sharing settings are singletons.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataSharingSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Get data sharing settings on an account. Data sharing settings are singletons.
    *
    * <p>Sample code:
    *
@@ -5438,7 +5583,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataSharingSettingsRequest request =
@@ -5468,7 +5613,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   MeasurementProtocolSecretName name =
@@ -5484,7 +5629,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MeasurementProtocolSecret getMeasurementProtocolSecret(
-      MeasurementProtocolSecretName name) {
+      @Nullable MeasurementProtocolSecretName name) {
     GetMeasurementProtocolSecretRequest request =
         GetMeasurementProtocolSecretRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5503,7 +5648,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -5536,7 +5681,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetMeasurementProtocolSecretRequest request =
@@ -5561,7 +5706,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single MeasurementProtocolSecret.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getMeasurementProtocolSecret(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single MeasurementProtocolSecret.
    *
    * <p>Sample code:
    *
@@ -5570,7 +5722,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetMeasurementProtocolSecretRequest request =
@@ -5603,7 +5755,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -5619,7 +5771,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMeasurementProtocolSecretsPagedResponse listMeasurementProtocolSecrets(
-      DataStreamName parent) {
+      @Nullable DataStreamName parent) {
     ListMeasurementProtocolSecretsRequest request =
         ListMeasurementProtocolSecretsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5638,7 +5790,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -5671,7 +5823,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListMeasurementProtocolSecretsRequest request =
@@ -5706,7 +5858,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListMeasurementProtocolSecretsRequest request =
@@ -5734,7 +5886,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns child MeasurementProtocolSecrets under the specified parent Property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMeasurementProtocolSecrets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns child MeasurementProtocolSecrets under the specified parent Property.
    *
    * <p>Sample code:
    *
@@ -5743,7 +5902,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListMeasurementProtocolSecretsRequest request =
@@ -5785,7 +5944,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -5803,7 +5962,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MeasurementProtocolSecret createMeasurementProtocolSecret(
-      DataStreamName parent, MeasurementProtocolSecret measurementProtocolSecret) {
+      @Nullable DataStreamName parent, MeasurementProtocolSecret measurementProtocolSecret) {
     CreateMeasurementProtocolSecretRequest request =
         CreateMeasurementProtocolSecretRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5823,7 +5982,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -5861,7 +6020,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateMeasurementProtocolSecretRequest request =
@@ -5884,7 +6043,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a measurement protocol secret.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createMeasurementProtocolSecret(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a measurement protocol secret.
    *
    * <p>Sample code:
    *
@@ -5893,7 +6059,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateMeasurementProtocolSecretRequest request =
@@ -5924,7 +6090,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   MeasurementProtocolSecretName name =
@@ -5938,7 +6104,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/dataStreams/{dataStream}/measurementProtocolSecrets/{measurementProtocolSecret}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMeasurementProtocolSecret(MeasurementProtocolSecretName name) {
+  public final void deleteMeasurementProtocolSecret(@Nullable MeasurementProtocolSecretName name) {
     DeleteMeasurementProtocolSecretRequest request =
         DeleteMeasurementProtocolSecretRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5957,7 +6123,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -5989,7 +6155,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteMeasurementProtocolSecretRequest request =
@@ -6013,7 +6179,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes target MeasurementProtocolSecret.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteMeasurementProtocolSecret(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes target MeasurementProtocolSecret.
    *
    * <p>Sample code:
    *
@@ -6022,7 +6195,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteMeasurementProtocolSecretRequest request =
@@ -6055,7 +6228,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   MeasurementProtocolSecret measurementProtocolSecret =
@@ -6093,7 +6266,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateMeasurementProtocolSecretRequest request =
@@ -6116,7 +6289,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a measurement protocol secret.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateMeasurementProtocolSecret(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a measurement protocol secret.
    *
    * <p>Sample code:
    *
@@ -6125,7 +6305,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateMeasurementProtocolSecretRequest request =
@@ -6159,7 +6339,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AcknowledgeUserDataCollectionRequest request =
@@ -6182,7 +6362,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Acknowledges the terms of user data collection for the specified property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * acknowledgeUserDataCollection(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Acknowledges the terms of user data collection for the specified property.
    *
    * <p>This acknowledgement must be completed (either in the Google Analytics UI or through this
    * API) before MeasurementProtocolSecret resources may be created.
@@ -6194,7 +6381,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AcknowledgeUserDataCollectionRequest request =
@@ -6226,7 +6413,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SKAdNetworkConversionValueSchemaName name =
@@ -6243,7 +6430,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SKAdNetworkConversionValueSchema getSKAdNetworkConversionValueSchema(
-      SKAdNetworkConversionValueSchemaName name) {
+      @Nullable SKAdNetworkConversionValueSchemaName name) {
     GetSKAdNetworkConversionValueSchemaRequest request =
         GetSKAdNetworkConversionValueSchemaRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6262,7 +6449,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -6296,7 +6483,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSKAdNetworkConversionValueSchemaRequest request =
@@ -6321,7 +6508,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single SKAdNetworkConversionValueSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSKAdNetworkConversionValueSchema(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Looks up a single SKAdNetworkConversionValueSchema.
    *
    * <p>Sample code:
    *
@@ -6330,7 +6524,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSKAdNetworkConversionValueSchemaRequest request =
@@ -6366,7 +6560,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -6385,7 +6579,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SKAdNetworkConversionValueSchema createSKAdNetworkConversionValueSchema(
-      DataStreamName parent, SKAdNetworkConversionValueSchema skadnetworkConversionValueSchema) {
+      @Nullable DataStreamName parent,
+      SKAdNetworkConversionValueSchema skadnetworkConversionValueSchema) {
     CreateSKAdNetworkConversionValueSchemaRequest request =
         CreateSKAdNetworkConversionValueSchemaRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6405,7 +6600,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -6444,7 +6639,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateSKAdNetworkConversionValueSchemaRequest request =
@@ -6468,7 +6663,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SKAdNetworkConversionValueSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createSKAdNetworkConversionValueSchema(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a SKAdNetworkConversionValueSchema.
    *
    * <p>Sample code:
    *
@@ -6477,7 +6679,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateSKAdNetworkConversionValueSchemaRequest request =
@@ -6512,7 +6714,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SKAdNetworkConversionValueSchemaName name =
@@ -6527,7 +6729,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final void deleteSKAdNetworkConversionValueSchema(
-      SKAdNetworkConversionValueSchemaName name) {
+      @Nullable SKAdNetworkConversionValueSchemaName name) {
     DeleteSKAdNetworkConversionValueSchemaRequest request =
         DeleteSKAdNetworkConversionValueSchemaRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6546,7 +6748,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -6578,7 +6780,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteSKAdNetworkConversionValueSchemaRequest request =
@@ -6602,7 +6804,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes target SKAdNetworkConversionValueSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteSKAdNetworkConversionValueSchema(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes target SKAdNetworkConversionValueSchema.
    *
    * <p>Sample code:
    *
@@ -6611,7 +6820,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteSKAdNetworkConversionValueSchemaRequest request =
@@ -6646,7 +6855,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SKAdNetworkConversionValueSchema skadnetworkConversionValueSchema =
@@ -6685,7 +6894,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSKAdNetworkConversionValueSchemaRequest request =
@@ -6709,7 +6918,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a SKAdNetworkConversionValueSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSKAdNetworkConversionValueSchema(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a SKAdNetworkConversionValueSchema.
    *
    * <p>Sample code:
    *
@@ -6718,7 +6934,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSKAdNetworkConversionValueSchemaRequest request =
@@ -6754,7 +6970,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -6770,7 +6986,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSKAdNetworkConversionValueSchemasPagedResponse
-      listSKAdNetworkConversionValueSchemas(DataStreamName parent) {
+      listSKAdNetworkConversionValueSchemas(@Nullable DataStreamName parent) {
     ListSKAdNetworkConversionValueSchemasRequest request =
         ListSKAdNetworkConversionValueSchemasRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6790,7 +7006,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -6824,7 +7040,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSKAdNetworkConversionValueSchemasRequest request =
@@ -6860,7 +7076,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSKAdNetworkConversionValueSchemasRequest request =
@@ -6889,7 +7105,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SKAdNetworkConversionValueSchema on a stream. Properties can have at most one
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSKAdNetworkConversionValueSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists SKAdNetworkConversionValueSchema on a stream. Properties can have at most one
    * SKAdNetworkConversionValueSchema.
    *
    * <p>Sample code:
@@ -6899,7 +7122,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSKAdNetworkConversionValueSchemasRequest request =
@@ -6948,7 +7171,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SearchChangeHistoryEventsRequest request =
@@ -6992,7 +7215,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SearchChangeHistoryEventsRequest request =
@@ -7024,7 +7247,15 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches through all changes to an account or its children given the specified set of filters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchChangeHistoryEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Searches through all changes to an account or its children given the specified set of
+   * filters.
    *
    * <p>Only returns the subset of changes supported by the API. The UI may return additional
    * changes.
@@ -7036,7 +7267,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SearchChangeHistoryEventsRequest request =
@@ -7083,7 +7314,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GoogleSignalsSettingsName name = GoogleSignalsSettingsName.of("[PROPERTY]");
@@ -7095,7 +7326,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/googleSignalsSettings
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GoogleSignalsSettings getGoogleSignalsSettings(GoogleSignalsSettingsName name) {
+  public final GoogleSignalsSettings getGoogleSignalsSettings(
+      @Nullable GoogleSignalsSettingsName name) {
     GetGoogleSignalsSettingsRequest request =
         GetGoogleSignalsSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7114,7 +7346,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = GoogleSignalsSettingsName.of("[PROPERTY]").toString();
@@ -7143,7 +7375,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetGoogleSignalsSettingsRequest request =
@@ -7165,7 +7397,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for Google Signals settings for a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getGoogleSignalsSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for Google Signals settings for a property.
    *
    * <p>Sample code:
    *
@@ -7174,7 +7413,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetGoogleSignalsSettingsRequest request =
@@ -7204,7 +7443,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GoogleSignalsSettings googleSignalsSettings = GoogleSignalsSettings.newBuilder().build();
@@ -7243,7 +7482,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateGoogleSignalsSettingsRequest request =
@@ -7266,7 +7505,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates Google Signals settings for a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateGoogleSignalsSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates Google Signals settings for a property.
    *
    * <p>Sample code:
    *
@@ -7275,7 +7521,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateGoogleSignalsSettingsRequest request =
@@ -7307,7 +7553,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -7325,7 +7571,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    */
   @Deprecated
   public final ConversionEvent createConversionEvent(
-      PropertyName parent, ConversionEvent conversionEvent) {
+      @Nullable PropertyName parent, ConversionEvent conversionEvent) {
     CreateConversionEventRequest request =
         CreateConversionEventRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7346,7 +7592,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -7385,7 +7631,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateConversionEventRequest request =
@@ -7408,7 +7654,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use `CreateKeyEvent` instead. Creates a conversion event with the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConversionEvent(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deprecated: Use `CreateKeyEvent` instead. Creates a conversion event with the specified
    * attributes.
    *
    * <p>Sample code:
@@ -7418,7 +7671,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateConversionEventRequest request =
@@ -7453,7 +7706,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ConversionEvent conversionEvent = ConversionEvent.newBuilder().build();
@@ -7494,7 +7747,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateConversionEventRequest request =
@@ -7517,7 +7770,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use `UpdateKeyEvent` instead. Updates a conversion event with the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConversionEvent(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deprecated: Use `UpdateKeyEvent` instead. Updates a conversion event with the specified
    * attributes.
    *
    * <p>Sample code:
@@ -7527,7 +7787,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateConversionEventRequest request =
@@ -7561,7 +7821,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ConversionEventName name = ConversionEventName.of("[PROPERTY]", "[CONVERSION_EVENT]");
@@ -7576,7 +7836,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final ConversionEvent getConversionEvent(ConversionEventName name) {
+  public final ConversionEvent getConversionEvent(@Nullable ConversionEventName name) {
     GetConversionEventRequest request =
         GetConversionEventRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7595,7 +7855,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ConversionEventName.of("[PROPERTY]", "[CONVERSION_EVENT]").toString();
@@ -7627,7 +7887,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetConversionEventRequest request =
@@ -7649,7 +7909,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use `GetKeyEvent` instead. Retrieve a single conversion event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConversionEvent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deprecated: Use `GetKeyEvent` instead. Retrieve a single conversion event.
    *
    * <p>Sample code:
    *
@@ -7658,7 +7925,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetConversionEventRequest request =
@@ -7691,7 +7958,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ConversionEventName name = ConversionEventName.of("[PROPERTY]", "[CONVERSION_EVENT]");
@@ -7706,7 +7973,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final void deleteConversionEvent(ConversionEventName name) {
+  public final void deleteConversionEvent(@Nullable ConversionEventName name) {
     DeleteConversionEventRequest request =
         DeleteConversionEventRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7725,7 +7992,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ConversionEventName.of("[PROPERTY]", "[CONVERSION_EVENT]").toString();
@@ -7757,7 +8024,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteConversionEventRequest request =
@@ -7779,7 +8046,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use `DeleteKeyEvent` instead. Deletes a conversion event in a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConversionEvent(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deprecated: Use `DeleteKeyEvent` instead. Deletes a conversion event in a property.
    *
    * <p>Sample code:
    *
@@ -7788,7 +8062,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteConversionEventRequest request =
@@ -7823,7 +8097,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -7839,7 +8113,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final ListConversionEventsPagedResponse listConversionEvents(PropertyName parent) {
+  public final ListConversionEventsPagedResponse listConversionEvents(
+      @Nullable PropertyName parent) {
     ListConversionEventsRequest request =
         ListConversionEventsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7861,7 +8136,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -7897,7 +8172,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListConversionEventsRequest request =
@@ -7937,7 +8212,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListConversionEventsRequest request =
@@ -7965,8 +8240,15 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use `ListKeyEvents` instead. Returns a list of conversion events in the specified
-   * parent property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConversionEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deprecated: Use `ListKeyEvents` instead. Returns a list of conversion events in the
+   * specified parent property.
    *
    * <p>Returns an empty list if no conversion events are found.
    *
@@ -7977,7 +8259,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListConversionEventsRequest request =
@@ -8021,7 +8303,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -8035,7 +8317,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param keyEvent Required. The Key Event to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final KeyEvent createKeyEvent(PropertyName parent, KeyEvent keyEvent) {
+  public final KeyEvent createKeyEvent(@Nullable PropertyName parent, KeyEvent keyEvent) {
     CreateKeyEventRequest request =
         CreateKeyEventRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8055,7 +8337,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -8086,7 +8368,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateKeyEventRequest request =
@@ -8107,7 +8389,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Key Event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createKeyEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a Key Event.
    *
    * <p>Sample code:
    *
@@ -8116,7 +8404,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateKeyEventRequest request =
@@ -8146,7 +8434,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   KeyEvent keyEvent = KeyEvent.newBuilder().build();
@@ -8179,7 +8467,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateKeyEventRequest request =
@@ -8200,7 +8488,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Key Event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateKeyEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a Key Event.
    *
    * <p>Sample code:
    *
@@ -8209,7 +8503,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateKeyEventRequest request =
@@ -8239,7 +8533,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   KeyEventName name = KeyEventName.of("[PROPERTY]", "[KEY_EVENT]");
@@ -8251,7 +8545,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/keyEvents/{key_event} Example: "properties/123/keyEvents/456"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final KeyEvent getKeyEvent(KeyEventName name) {
+  public final KeyEvent getKeyEvent(@Nullable KeyEventName name) {
     GetKeyEventRequest request =
         GetKeyEventRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getKeyEvent(request);
@@ -8268,7 +8562,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = KeyEventName.of("[PROPERTY]", "[KEY_EVENT]").toString();
@@ -8296,7 +8590,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetKeyEventRequest request =
@@ -8316,7 +8610,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single Key Event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKeyEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Retrieve a single Key Event.
    *
    * <p>Sample code:
    *
@@ -8325,7 +8625,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetKeyEventRequest request =
@@ -8354,7 +8654,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   KeyEventName name = KeyEventName.of("[PROPERTY]", "[KEY_EVENT]");
@@ -8366,7 +8666,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/keyEvents/{key_event} Example: "properties/123/keyEvents/456"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteKeyEvent(KeyEventName name) {
+  public final void deleteKeyEvent(@Nullable KeyEventName name) {
     DeleteKeyEventRequest request =
         DeleteKeyEventRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteKeyEvent(request);
@@ -8383,7 +8683,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = KeyEventName.of("[PROPERTY]", "[KEY_EVENT]").toString();
@@ -8411,7 +8711,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteKeyEventRequest request =
@@ -8431,7 +8731,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Key Event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteKeyEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a Key Event.
    *
    * <p>Sample code:
    *
@@ -8440,7 +8746,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteKeyEventRequest request =
@@ -8470,7 +8776,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -8483,7 +8789,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the parent property. Example: 'properties/123'
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListKeyEventsPagedResponse listKeyEvents(PropertyName parent) {
+  public final ListKeyEventsPagedResponse listKeyEvents(@Nullable PropertyName parent) {
     ListKeyEventsRequest request =
         ListKeyEventsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8503,7 +8809,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -8533,7 +8839,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListKeyEventsRequest request =
@@ -8567,7 +8873,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListKeyEventsRequest request =
@@ -8592,8 +8898,15 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of Key Events in the specified parent property. Returns an empty list if no Key
-   * Events are found.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listKeyEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns a list of Key Events in the specified parent property. Returns an empty list if no
+   * Key Events are found.
    *
    * <p>Sample code:
    *
@@ -8602,7 +8915,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListKeyEventsRequest request =
@@ -8642,7 +8955,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DisplayVideo360AdvertiserLinkName name =
@@ -8657,7 +8970,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DisplayVideo360AdvertiserLink getDisplayVideo360AdvertiserLink(
-      DisplayVideo360AdvertiserLinkName name) {
+      @Nullable DisplayVideo360AdvertiserLinkName name) {
     GetDisplayVideo360AdvertiserLinkRequest request =
         GetDisplayVideo360AdvertiserLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8676,7 +8989,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -8708,7 +9021,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDisplayVideo360AdvertiserLinkRequest request =
@@ -8733,7 +9046,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Look up a single DisplayVideo360AdvertiserLink
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDisplayVideo360AdvertiserLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Look up a single DisplayVideo360AdvertiserLink
    *
    * <p>Sample code:
    *
@@ -8742,7 +9062,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDisplayVideo360AdvertiserLinkRequest request =
@@ -8777,7 +9097,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -8792,7 +9112,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDisplayVideo360AdvertiserLinksPagedResponse listDisplayVideo360AdvertiserLinks(
-      PropertyName parent) {
+      @Nullable PropertyName parent) {
     ListDisplayVideo360AdvertiserLinksRequest request =
         ListDisplayVideo360AdvertiserLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8811,7 +9131,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -8843,7 +9163,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDisplayVideo360AdvertiserLinksRequest request =
@@ -8878,7 +9198,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDisplayVideo360AdvertiserLinksRequest request =
@@ -8907,7 +9227,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all DisplayVideo360AdvertiserLinks on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDisplayVideo360AdvertiserLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists all DisplayVideo360AdvertiserLinks on a property.
    *
    * <p>Sample code:
    *
@@ -8916,7 +9243,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDisplayVideo360AdvertiserLinksRequest request =
@@ -8962,7 +9289,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -8979,7 +9306,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DisplayVideo360AdvertiserLink createDisplayVideo360AdvertiserLink(
-      PropertyName parent, DisplayVideo360AdvertiserLink displayVideo360AdvertiserLink) {
+      @Nullable PropertyName parent, DisplayVideo360AdvertiserLink displayVideo360AdvertiserLink) {
     CreateDisplayVideo360AdvertiserLinkRequest request =
         CreateDisplayVideo360AdvertiserLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9002,7 +9329,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -9042,7 +9369,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateDisplayVideo360AdvertiserLinkRequest request =
@@ -9065,7 +9392,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DisplayVideo360AdvertiserLink. This can only be utilized by users who have proper
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDisplayVideo360AdvertiserLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a DisplayVideo360AdvertiserLink. This can only be utilized by users who have proper
    * authorization both on the Google Analytics property and on the Display &amp; Video 360
    * advertiser. Users who do not have access to the Display &amp; Video 360 advertiser should
    * instead seek to create a DisplayVideo360LinkProposal.
@@ -9077,7 +9411,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateDisplayVideo360AdvertiserLinkRequest request =
@@ -9111,7 +9445,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DisplayVideo360AdvertiserLinkName name =
@@ -9124,7 +9458,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/displayVideo360AdvertiserLinks/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDisplayVideo360AdvertiserLink(DisplayVideo360AdvertiserLinkName name) {
+  public final void deleteDisplayVideo360AdvertiserLink(
+      @Nullable DisplayVideo360AdvertiserLinkName name) {
     DeleteDisplayVideo360AdvertiserLinkRequest request =
         DeleteDisplayVideo360AdvertiserLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9143,7 +9478,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -9174,7 +9509,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteDisplayVideo360AdvertiserLinkRequest request =
@@ -9198,7 +9533,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DisplayVideo360AdvertiserLink on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteDisplayVideo360AdvertiserLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a DisplayVideo360AdvertiserLink on a property.
    *
    * <p>Sample code:
    *
@@ -9207,7 +9549,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteDisplayVideo360AdvertiserLinkRequest request =
@@ -9242,7 +9584,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DisplayVideo360AdvertiserLink displayVideo360AdvertiserLink =
@@ -9281,7 +9623,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDisplayVideo360AdvertiserLinkRequest request =
@@ -9304,7 +9646,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a DisplayVideo360AdvertiserLink on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDisplayVideo360AdvertiserLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a DisplayVideo360AdvertiserLink on a property.
    *
    * <p>Sample code:
    *
@@ -9313,7 +9662,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDisplayVideo360AdvertiserLinkRequest request =
@@ -9347,7 +9696,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DisplayVideo360AdvertiserLinkProposalName name =
@@ -9363,7 +9712,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DisplayVideo360AdvertiserLinkProposal getDisplayVideo360AdvertiserLinkProposal(
-      DisplayVideo360AdvertiserLinkProposalName name) {
+      @Nullable DisplayVideo360AdvertiserLinkProposalName name) {
     GetDisplayVideo360AdvertiserLinkProposalRequest request =
         GetDisplayVideo360AdvertiserLinkProposalRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9382,7 +9731,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -9416,7 +9765,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9441,7 +9790,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single DisplayVideo360AdvertiserLinkProposal.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDisplayVideo360AdvertiserLinkProposal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single DisplayVideo360AdvertiserLinkProposal.
    *
    * <p>Sample code:
    *
@@ -9450,7 +9806,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9486,7 +9842,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -9503,7 +9859,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDisplayVideo360AdvertiserLinkProposalsPagedResponse
-      listDisplayVideo360AdvertiserLinkProposals(PropertyName parent) {
+      listDisplayVideo360AdvertiserLinkProposals(@Nullable PropertyName parent) {
     ListDisplayVideo360AdvertiserLinkProposalsRequest request =
         ListDisplayVideo360AdvertiserLinkProposalsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9522,7 +9878,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -9556,7 +9912,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDisplayVideo360AdvertiserLinkProposalsRequest request =
@@ -9594,7 +9950,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDisplayVideo360AdvertiserLinkProposalsRequest request =
@@ -9623,7 +9979,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DisplayVideo360AdvertiserLinkProposals on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDisplayVideo360AdvertiserLinkProposals(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists DisplayVideo360AdvertiserLinkProposals on a property.
    *
    * <p>Sample code:
    *
@@ -9632,7 +9995,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDisplayVideo360AdvertiserLinkProposalsRequest request =
@@ -9678,7 +10041,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -9696,7 +10059,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DisplayVideo360AdvertiserLinkProposal createDisplayVideo360AdvertiserLinkProposal(
-      PropertyName parent,
+      @Nullable PropertyName parent,
       DisplayVideo360AdvertiserLinkProposal displayVideo360AdvertiserLinkProposal) {
     CreateDisplayVideo360AdvertiserLinkProposalRequest request =
         CreateDisplayVideo360AdvertiserLinkProposalRequest.newBuilder()
@@ -9717,7 +10080,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -9755,7 +10118,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9779,7 +10142,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DisplayVideo360AdvertiserLinkProposal.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDisplayVideo360AdvertiserLinkProposal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a DisplayVideo360AdvertiserLinkProposal.
    *
    * <p>Sample code:
    *
@@ -9788,7 +10158,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9824,7 +10194,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DisplayVideo360AdvertiserLinkProposalName name =
@@ -9839,7 +10209,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final void deleteDisplayVideo360AdvertiserLinkProposal(
-      DisplayVideo360AdvertiserLinkProposalName name) {
+      @Nullable DisplayVideo360AdvertiserLinkProposalName name) {
     DeleteDisplayVideo360AdvertiserLinkProposalRequest request =
         DeleteDisplayVideo360AdvertiserLinkProposalRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9859,7 +10229,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -9892,7 +10262,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9916,7 +10286,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DisplayVideo360AdvertiserLinkProposal on a property. This can only be used on
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteDisplayVideo360AdvertiserLinkProposal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a DisplayVideo360AdvertiserLinkProposal on a property. This can only be used on
    * cancelled proposals.
    *
    * <p>Sample code:
@@ -9926,7 +10303,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9962,7 +10339,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ApproveDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -9988,7 +10365,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approves a DisplayVideo360AdvertiserLinkProposal. The DisplayVideo360AdvertiserLinkProposal
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * approveDisplayVideo360AdvertiserLinkProposal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Approves a DisplayVideo360AdvertiserLinkProposal. The DisplayVideo360AdvertiserLinkProposal
    * will be deleted and a new DisplayVideo360AdvertiserLink will be created.
    *
    * <p>Sample code:
@@ -9998,7 +10382,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ApproveDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -10037,7 +10421,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CancelDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -10062,7 +10446,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a DisplayVideo360AdvertiserLinkProposal. Cancelling can mean either: - Declining a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * cancelDisplayVideo360AdvertiserLinkProposal(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Cancels a DisplayVideo360AdvertiserLinkProposal. Cancelling can mean either: - Declining a
    * proposal initiated from Display &amp; Video 360 - Withdrawing a proposal initiated from Google
    * Analytics After being cancelled, a proposal will eventually be deleted automatically.
    *
@@ -10073,7 +10464,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CancelDisplayVideo360AdvertiserLinkProposalRequest request =
@@ -10109,7 +10500,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -10124,7 +10515,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CustomDimension createCustomDimension(
-      PropertyName parent, CustomDimension customDimension) {
+      @Nullable PropertyName parent, CustomDimension customDimension) {
     CreateCustomDimensionRequest request =
         CreateCustomDimensionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -10144,7 +10535,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -10179,7 +10570,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateCustomDimensionRequest request =
@@ -10200,7 +10591,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a CustomDimension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomDimension(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a CustomDimension.
    *
    * <p>Sample code:
    *
@@ -10209,7 +10607,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateCustomDimensionRequest request =
@@ -10240,7 +10638,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CustomDimension customDimension = CustomDimension.newBuilder().build();
@@ -10277,7 +10675,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateCustomDimensionRequest request =
@@ -10298,7 +10696,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CustomDimension on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomDimension(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a CustomDimension on a property.
    *
    * <p>Sample code:
    *
@@ -10307,7 +10712,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateCustomDimensionRequest request =
@@ -10338,7 +10743,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -10352,7 +10757,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomDimensionsPagedResponse listCustomDimensions(PropertyName parent) {
+  public final ListCustomDimensionsPagedResponse listCustomDimensions(
+      @Nullable PropertyName parent) {
     ListCustomDimensionsRequest request =
         ListCustomDimensionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -10371,7 +10777,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -10402,7 +10808,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCustomDimensionsRequest request =
@@ -10437,7 +10843,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCustomDimensionsRequest request =
@@ -10462,7 +10868,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CustomDimensions on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomDimensions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists CustomDimensions on a property.
    *
    * <p>Sample code:
    *
@@ -10471,7 +10884,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCustomDimensionsRequest request =
@@ -10512,7 +10925,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CustomDimensionName name = CustomDimensionName.of("[PROPERTY]", "[CUSTOM_DIMENSION]");
@@ -10524,7 +10937,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/customDimensions/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void archiveCustomDimension(CustomDimensionName name) {
+  public final void archiveCustomDimension(@Nullable CustomDimensionName name) {
     ArchiveCustomDimensionRequest request =
         ArchiveCustomDimensionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10543,7 +10956,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = CustomDimensionName.of("[PROPERTY]", "[CUSTOM_DIMENSION]").toString();
@@ -10572,7 +10985,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ArchiveCustomDimensionRequest request =
@@ -10592,7 +11005,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a CustomDimension on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code archiveCustomDimension(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Archives a CustomDimension on a property.
    *
    * <p>Sample code:
    *
@@ -10601,7 +11021,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ArchiveCustomDimensionRequest request =
@@ -10631,7 +11051,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CustomDimensionName name = CustomDimensionName.of("[PROPERTY]", "[CUSTOM_DIMENSION]");
@@ -10643,7 +11063,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/customDimensions/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomDimension getCustomDimension(CustomDimensionName name) {
+  public final CustomDimension getCustomDimension(@Nullable CustomDimensionName name) {
     GetCustomDimensionRequest request =
         GetCustomDimensionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10662,7 +11082,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = CustomDimensionName.of("[PROPERTY]", "[CUSTOM_DIMENSION]").toString();
@@ -10691,7 +11111,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetCustomDimensionRequest request =
@@ -10711,7 +11131,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single CustomDimension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomDimension(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single CustomDimension.
    *
    * <p>Sample code:
    *
@@ -10720,7 +11147,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetCustomDimensionRequest request =
@@ -10750,7 +11177,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -10763,7 +11190,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param customMetric Required. The CustomMetric to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomMetric createCustomMetric(PropertyName parent, CustomMetric customMetric) {
+  public final CustomMetric createCustomMetric(
+      @Nullable PropertyName parent, CustomMetric customMetric) {
     CreateCustomMetricRequest request =
         CreateCustomMetricRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -10783,7 +11211,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -10816,7 +11244,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateCustomMetricRequest request =
@@ -10837,7 +11265,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a CustomMetric.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomMetric(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a CustomMetric.
    *
    * <p>Sample code:
    *
@@ -10846,7 +11281,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateCustomMetricRequest request =
@@ -10876,7 +11311,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CustomMetric customMetric = CustomMetric.newBuilder().build();
@@ -10912,7 +11347,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateCustomMetricRequest request =
@@ -10933,7 +11368,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CustomMetric on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomMetric(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a CustomMetric on a property.
    *
    * <p>Sample code:
    *
@@ -10942,7 +11384,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateCustomMetricRequest request =
@@ -10972,7 +11414,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -10986,7 +11428,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomMetricsPagedResponse listCustomMetrics(PropertyName parent) {
+  public final ListCustomMetricsPagedResponse listCustomMetrics(@Nullable PropertyName parent) {
     ListCustomMetricsRequest request =
         ListCustomMetricsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -11005,7 +11447,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -11036,7 +11478,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCustomMetricsRequest request =
@@ -11070,7 +11512,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCustomMetricsRequest request =
@@ -11095,7 +11537,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CustomMetrics on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomMetrics(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists CustomMetrics on a property.
    *
    * <p>Sample code:
    *
@@ -11104,7 +11553,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCustomMetricsRequest request =
@@ -11145,7 +11594,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CustomMetricName name = CustomMetricName.of("[PROPERTY]", "[CUSTOM_METRIC]");
@@ -11157,7 +11606,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/customMetrics/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void archiveCustomMetric(CustomMetricName name) {
+  public final void archiveCustomMetric(@Nullable CustomMetricName name) {
     ArchiveCustomMetricRequest request =
         ArchiveCustomMetricRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -11176,7 +11625,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = CustomMetricName.of("[PROPERTY]", "[CUSTOM_METRIC]").toString();
@@ -11205,7 +11654,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ArchiveCustomMetricRequest request =
@@ -11225,7 +11674,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a CustomMetric on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code archiveCustomMetric(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Archives a CustomMetric on a property.
    *
    * <p>Sample code:
    *
@@ -11234,7 +11690,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ArchiveCustomMetricRequest request =
@@ -11263,7 +11719,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CustomMetricName name = CustomMetricName.of("[PROPERTY]", "[CUSTOM_METRIC]");
@@ -11275,7 +11731,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/customMetrics/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomMetric getCustomMetric(CustomMetricName name) {
+  public final CustomMetric getCustomMetric(@Nullable CustomMetricName name) {
     GetCustomMetricRequest request =
         GetCustomMetricRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomMetric(request);
@@ -11292,7 +11748,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = CustomMetricName.of("[PROPERTY]", "[CUSTOM_METRIC]").toString();
@@ -11320,7 +11776,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetCustomMetricRequest request =
@@ -11340,7 +11796,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single CustomMetric.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomMetric(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single CustomMetric.
    *
    * <p>Sample code:
    *
@@ -11349,7 +11811,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetCustomMetricRequest request =
@@ -11378,7 +11840,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataRetentionSettingsName name = DataRetentionSettingsName.of("[PROPERTY]");
@@ -11391,7 +11853,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     "properties/1000/dataRetentionSettings"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataRetentionSettings getDataRetentionSettings(DataRetentionSettingsName name) {
+  public final DataRetentionSettings getDataRetentionSettings(
+      @Nullable DataRetentionSettingsName name) {
     GetDataRetentionSettingsRequest request =
         GetDataRetentionSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -11410,7 +11873,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = DataRetentionSettingsName.of("[PROPERTY]").toString();
@@ -11440,7 +11903,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataRetentionSettingsRequest request =
@@ -11462,7 +11925,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the singleton data retention settings for this property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDataRetentionSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns the singleton data retention settings for this property.
    *
    * <p>Sample code:
    *
@@ -11471,7 +11941,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataRetentionSettingsRequest request =
@@ -11501,7 +11971,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataRetentionSettings dataRetentionSettings = DataRetentionSettings.newBuilder().build();
@@ -11540,7 +12010,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDataRetentionSettingsRequest request =
@@ -11563,7 +12033,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the singleton data retention settings for this property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDataRetentionSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates the singleton data retention settings for this property.
    *
    * <p>Sample code:
    *
@@ -11572,7 +12049,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDataRetentionSettingsRequest request =
@@ -11603,7 +12080,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -11616,7 +12093,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param dataStream Required. The DataStream to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataStream createDataStream(PropertyName parent, DataStream dataStream) {
+  public final DataStream createDataStream(@Nullable PropertyName parent, DataStream dataStream) {
     CreateDataStreamRequest request =
         CreateDataStreamRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -11636,7 +12113,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -11666,7 +12143,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateDataStreamRequest request =
@@ -11687,7 +12164,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DataStream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a DataStream.
    *
    * <p>Sample code:
    *
@@ -11696,7 +12180,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateDataStreamRequest request =
@@ -11726,7 +12210,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName name = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -11738,7 +12222,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/dataStreams/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataStream(DataStreamName name) {
+  public final void deleteDataStream(@Nullable DataStreamName name) {
     DeleteDataStreamRequest request =
         DeleteDataStreamRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDataStream(request);
@@ -11755,7 +12239,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -11783,7 +12267,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteDataStreamRequest request =
@@ -11803,7 +12287,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DataStream on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a DataStream on a property.
    *
    * <p>Sample code:
    *
@@ -11812,7 +12303,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteDataStreamRequest request =
@@ -11841,7 +12332,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStream dataStream = DataStream.newBuilder().build();
@@ -11876,7 +12367,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDataStreamRequest request =
@@ -11897,7 +12388,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a DataStream on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a DataStream on a property.
    *
    * <p>Sample code:
    *
@@ -11906,7 +12404,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDataStreamRequest request =
@@ -11936,7 +12434,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -11949,7 +12447,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataStreamsPagedResponse listDataStreams(PropertyName parent) {
+  public final ListDataStreamsPagedResponse listDataStreams(@Nullable PropertyName parent) {
     ListDataStreamsRequest request =
         ListDataStreamsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -11968,7 +12466,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -11997,7 +12495,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDataStreamsRequest request =
@@ -12030,7 +12528,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDataStreamsRequest request =
@@ -12055,7 +12553,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataStreams on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataStreams(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists DataStreams on a property.
    *
    * <p>Sample code:
    *
@@ -12064,7 +12569,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListDataStreamsRequest request =
@@ -12105,7 +12610,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName name = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -12117,7 +12622,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/dataStreams/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataStream getDataStream(DataStreamName name) {
+  public final DataStream getDataStream(@Nullable DataStreamName name) {
     GetDataStreamRequest request =
         GetDataStreamRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataStream(request);
@@ -12134,7 +12639,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -12162,7 +12667,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataStreamRequest request =
@@ -12182,7 +12687,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single DataStream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single DataStream.
    *
    * <p>Sample code:
    *
@@ -12191,7 +12702,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataStreamRequest request =
@@ -12221,7 +12732,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AudienceName name = AudienceName.of("[PROPERTY]", "[AUDIENCE]");
@@ -12233,7 +12744,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/audiences/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Audience getAudience(AudienceName name) {
+  public final Audience getAudience(@Nullable AudienceName name) {
     GetAudienceRequest request =
         GetAudienceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAudience(request);
@@ -12251,7 +12762,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = AudienceName.of("[PROPERTY]", "[AUDIENCE]").toString();
@@ -12280,7 +12791,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAudienceRequest request =
@@ -12300,7 +12811,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single Audience. Audiences created before 2020 may not be supported. Default
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAudience(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single Audience. Audiences created before 2020 may not be supported. Default
    * audiences will not show filter definitions.
    *
    * <p>Sample code:
@@ -12310,7 +12827,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAudienceRequest request =
@@ -12340,7 +12857,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -12353,7 +12870,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAudiencesPagedResponse listAudiences(PropertyName parent) {
+  public final ListAudiencesPagedResponse listAudiences(@Nullable PropertyName parent) {
     ListAudiencesRequest request =
         ListAudiencesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -12373,7 +12890,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -12403,7 +12920,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAudiencesRequest request =
@@ -12437,7 +12954,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAudiencesRequest request =
@@ -12462,7 +12979,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Audiences on a property. Audiences created before 2020 may not be supported. Default
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAudiences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists Audiences on a property. Audiences created before 2020 may not be supported. Default
    * audiences will not show filter definitions.
    *
    * <p>Sample code:
@@ -12472,7 +12996,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAudiencesRequest request =
@@ -12512,7 +13036,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -12525,7 +13049,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param audience Required. The audience to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Audience createAudience(PropertyName parent, Audience audience) {
+  public final Audience createAudience(@Nullable PropertyName parent, Audience audience) {
     CreateAudienceRequest request =
         CreateAudienceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -12545,7 +13069,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -12575,7 +13099,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateAudienceRequest request =
@@ -12596,7 +13120,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Audience.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAudience(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates an Audience.
    *
    * <p>Sample code:
    *
@@ -12605,7 +13135,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateAudienceRequest request =
@@ -12635,7 +13165,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   Audience audience = Audience.newBuilder().build();
@@ -12668,7 +13198,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAudienceRequest request =
@@ -12689,7 +13219,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Audience on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAudience(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates an Audience on a property.
    *
    * <p>Sample code:
    *
@@ -12698,7 +13234,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAudienceRequest request =
@@ -12728,7 +13264,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ArchiveAudienceRequest request =
@@ -12748,7 +13284,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives an Audience on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code archiveAudience(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Archives an Audience on a property.
    *
    * <p>Sample code:
    *
@@ -12757,7 +13299,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ArchiveAudienceRequest request =
@@ -12786,7 +13328,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SearchAds360LinkName name = SearchAds360LinkName.of("[PROPERTY]", "[SEARCH_ADS_360_LINK]");
@@ -12798,7 +13340,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/SearchAds360Link/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SearchAds360Link getSearchAds360Link(SearchAds360LinkName name) {
+  public final SearchAds360Link getSearchAds360Link(@Nullable SearchAds360LinkName name) {
     GetSearchAds360LinkRequest request =
         GetSearchAds360LinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -12817,7 +13359,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = SearchAds360LinkName.of("[PROPERTY]", "[SEARCH_ADS_360_LINK]").toString();
@@ -12846,7 +13388,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSearchAds360LinkRequest request =
@@ -12866,7 +13408,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Look up a single SearchAds360Link
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSearchAds360Link(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Look up a single SearchAds360Link
    *
    * <p>Sample code:
    *
@@ -12875,7 +13424,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSearchAds360LinkRequest request =
@@ -12905,7 +13454,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -12919,7 +13468,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSearchAds360LinksPagedResponse listSearchAds360Links(PropertyName parent) {
+  public final ListSearchAds360LinksPagedResponse listSearchAds360Links(
+      @Nullable PropertyName parent) {
     ListSearchAds360LinksRequest request =
         ListSearchAds360LinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -12938,7 +13488,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -12969,7 +13519,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSearchAds360LinksRequest request =
@@ -13004,7 +13554,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSearchAds360LinksRequest request =
@@ -13029,7 +13579,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all SearchAds360Links on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSearchAds360Links(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists all SearchAds360Links on a property.
    *
    * <p>Sample code:
    *
@@ -13038,7 +13595,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSearchAds360LinksRequest request =
@@ -13079,7 +13636,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -13094,7 +13651,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchAds360Link createSearchAds360Link(
-      PropertyName parent, SearchAds360Link searchAds360Link) {
+      @Nullable PropertyName parent, SearchAds360Link searchAds360Link) {
     CreateSearchAds360LinkRequest request =
         CreateSearchAds360LinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -13114,7 +13671,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -13149,7 +13706,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateSearchAds360LinkRequest request =
@@ -13170,7 +13727,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SearchAds360Link.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSearchAds360Link(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a SearchAds360Link.
    *
    * <p>Sample code:
    *
@@ -13179,7 +13743,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateSearchAds360LinkRequest request =
@@ -13210,7 +13774,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SearchAds360LinkName name = SearchAds360LinkName.of("[PROPERTY]", "[SEARCH_ADS_360_LINK]");
@@ -13222,7 +13786,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/SearchAds360Links/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSearchAds360Link(SearchAds360LinkName name) {
+  public final void deleteSearchAds360Link(@Nullable SearchAds360LinkName name) {
     DeleteSearchAds360LinkRequest request =
         DeleteSearchAds360LinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -13241,7 +13805,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = SearchAds360LinkName.of("[PROPERTY]", "[SEARCH_ADS_360_LINK]").toString();
@@ -13270,7 +13834,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteSearchAds360LinkRequest request =
@@ -13290,7 +13854,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a SearchAds360Link on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSearchAds360Link(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a SearchAds360Link on a property.
    *
    * <p>Sample code:
    *
@@ -13299,7 +13870,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteSearchAds360LinkRequest request =
@@ -13329,7 +13900,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SearchAds360Link searchAds360Link = SearchAds360Link.newBuilder().build();
@@ -13366,7 +13937,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSearchAds360LinkRequest request =
@@ -13387,7 +13958,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a SearchAds360Link on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSearchAds360Link(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a SearchAds360Link on a property.
    *
    * <p>Sample code:
    *
@@ -13396,7 +13974,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSearchAds360LinkRequest request =
@@ -13427,7 +14005,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AttributionSettingsName name = AttributionSettingsName.of("[PROPERTY]");
@@ -13439,7 +14017,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/attributionSettings
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AttributionSettings getAttributionSettings(AttributionSettingsName name) {
+  public final AttributionSettings getAttributionSettings(@Nullable AttributionSettingsName name) {
     GetAttributionSettingsRequest request =
         GetAttributionSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -13458,7 +14036,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = AttributionSettingsName.of("[PROPERTY]").toString();
@@ -13487,7 +14065,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAttributionSettingsRequest request =
@@ -13507,7 +14085,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a AttributionSettings singleton.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttributionSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a AttributionSettings singleton.
    *
    * <p>Sample code:
    *
@@ -13516,7 +14101,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAttributionSettingsRequest request =
@@ -13546,7 +14131,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AttributionSettings attributionSettings = AttributionSettings.newBuilder().build();
@@ -13584,7 +14169,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAttributionSettingsRequest request =
@@ -13606,7 +14191,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates attribution settings on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAttributionSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates attribution settings on a property.
    *
    * <p>Sample code:
    *
@@ -13615,7 +14207,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAttributionSettingsRequest request =
@@ -13661,7 +14253,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   RunAccessReportRequest request =
@@ -13693,8 +14285,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a customized report of data access records. The report provides records of each time a
-   * user reads Google Analytics reporting data. Access records are retained for up to 2 years.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code runAccessReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns a customized report of data access records. The report provides records of each time
+   * a user reads Google Analytics reporting data. Access records are retained for up to 2 years.
    *
    * <p>Data Access Reports can be requested for a property. Reports may be requested for any
    * property, but dimensions that aren't related to quota can only be requested on Google Analytics
@@ -13717,7 +14315,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   RunAccessReportRequest request =
@@ -13759,7 +14357,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -13773,7 +14371,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param accessBinding Required. The access binding to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccessBinding createAccessBinding(AccountName parent, AccessBinding accessBinding) {
+  public final AccessBinding createAccessBinding(
+      @Nullable AccountName parent, AccessBinding accessBinding) {
     CreateAccessBindingRequest request =
         CreateAccessBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -13793,7 +14392,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -13807,7 +14406,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param accessBinding Required. The access binding to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccessBinding createAccessBinding(PropertyName parent, AccessBinding accessBinding) {
+  public final AccessBinding createAccessBinding(
+      @Nullable PropertyName parent, AccessBinding accessBinding) {
     CreateAccessBindingRequest request =
         CreateAccessBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -13827,7 +14427,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -13861,7 +14461,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateAccessBindingRequest request =
@@ -13882,7 +14482,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an access binding on an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAccessBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates an access binding on an account or property.
    *
    * <p>Sample code:
    *
@@ -13891,7 +14498,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateAccessBindingRequest request =
@@ -13922,7 +14529,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccessBindingName name =
@@ -13936,7 +14543,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/accessBindings/{accessBinding}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccessBinding getAccessBinding(AccessBindingName name) {
+  public final AccessBinding getAccessBinding(@Nullable AccessBindingName name) {
     GetAccessBindingRequest request =
         GetAccessBindingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAccessBinding(request);
@@ -13953,7 +14560,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -13983,7 +14590,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAccessBindingRequest request =
@@ -14005,7 +14612,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about an access binding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccessBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Gets information about an access binding.
    *
    * <p>Sample code:
    *
@@ -14014,7 +14628,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAccessBindingRequest request =
@@ -14045,7 +14659,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccessBinding accessBinding = AccessBinding.newBuilder().build();
@@ -14073,7 +14687,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAccessBindingRequest request =
@@ -14093,7 +14707,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an access binding on an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAccessBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates an access binding on an account or property.
    *
    * <p>Sample code:
    *
@@ -14102,7 +14723,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateAccessBindingRequest request =
@@ -14132,7 +14753,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccessBindingName name =
@@ -14145,7 +14766,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property}/accessBindings/{accessBinding}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAccessBinding(AccessBindingName name) {
+  public final void deleteAccessBinding(@Nullable AccessBindingName name) {
     DeleteAccessBindingRequest request =
         DeleteAccessBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -14164,7 +14785,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -14194,7 +14815,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteAccessBindingRequest request =
@@ -14216,7 +14837,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an access binding on an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAccessBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes an access binding on an account or property.
    *
    * <p>Sample code:
    *
@@ -14225,7 +14853,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteAccessBindingRequest request =
@@ -14256,7 +14884,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -14270,7 +14898,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Formats: - accounts/{account} - properties/{property}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccessBindingsPagedResponse listAccessBindings(AccountName parent) {
+  public final ListAccessBindingsPagedResponse listAccessBindings(@Nullable AccountName parent) {
     ListAccessBindingsRequest request =
         ListAccessBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -14289,7 +14917,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -14303,7 +14931,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Formats: - accounts/{account} - properties/{property}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccessBindingsPagedResponse listAccessBindings(PropertyName parent) {
+  public final ListAccessBindingsPagedResponse listAccessBindings(@Nullable PropertyName parent) {
     ListAccessBindingsRequest request =
         ListAccessBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -14322,7 +14950,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -14353,7 +14981,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccessBindingsRequest request =
@@ -14388,7 +15016,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccessBindingsRequest request =
@@ -14413,7 +15041,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all access bindings on an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists all access bindings on an account or property.
    *
    * <p>Sample code:
    *
@@ -14422,7 +15057,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAccessBindingsRequest request =
@@ -14466,7 +15101,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchCreateAccessBindingsRequest request =
@@ -14489,7 +15124,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates information about multiple access bindings to an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates information about multiple access bindings to an account or property.
    *
    * <p>This method is transactional. If any AccessBinding cannot be created, none of the
    * AccessBindings will be created.
@@ -14501,7 +15143,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchCreateAccessBindingsRequest request =
@@ -14532,7 +15174,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchGetAccessBindingsRequest request =
@@ -14555,7 +15197,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about multiple access bindings to an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchGetAccessBindings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Gets information about multiple access bindings to an account or property.
    *
    * <p>Sample code:
    *
@@ -14564,7 +15213,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchGetAccessBindingsRequest request =
@@ -14595,7 +15244,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchUpdateAccessBindingsRequest request =
@@ -14618,7 +15267,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates information about multiple access bindings to an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates information about multiple access bindings to an account or property.
    *
    * <p>Sample code:
    *
@@ -14627,7 +15283,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchUpdateAccessBindingsRequest request =
@@ -14658,7 +15314,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchDeleteAccessBindingsRequest request =
@@ -14679,7 +15335,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes information about multiple users' links to an account or property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeleteAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes information about multiple users' links to an account or property.
    *
    * <p>Sample code:
    *
@@ -14688,7 +15351,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BatchDeleteAccessBindingsRequest request =
@@ -14719,7 +15382,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ExpandedDataSetName name = ExpandedDataSetName.of("[PROPERTY]", "[EXPANDED_DATA_SET]");
@@ -14731,7 +15394,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/expandedDataSets/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ExpandedDataSet getExpandedDataSet(ExpandedDataSetName name) {
+  public final ExpandedDataSet getExpandedDataSet(@Nullable ExpandedDataSetName name) {
     GetExpandedDataSetRequest request =
         GetExpandedDataSetRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -14750,7 +15413,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ExpandedDataSetName.of("[PROPERTY]", "[EXPANDED_DATA_SET]").toString();
@@ -14779,7 +15442,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetExpandedDataSetRequest request =
@@ -14799,7 +15462,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single ExpandedDataSet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExpandedDataSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single ExpandedDataSet.
    *
    * <p>Sample code:
    *
@@ -14808,7 +15478,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetExpandedDataSetRequest request =
@@ -14838,7 +15508,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -14852,7 +15522,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListExpandedDataSetsPagedResponse listExpandedDataSets(PropertyName parent) {
+  public final ListExpandedDataSetsPagedResponse listExpandedDataSets(
+      @Nullable PropertyName parent) {
     ListExpandedDataSetsRequest request =
         ListExpandedDataSetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -14871,7 +15542,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -14902,7 +15573,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListExpandedDataSetsRequest request =
@@ -14937,7 +15608,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListExpandedDataSetsRequest request =
@@ -14962,7 +15633,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ExpandedDataSets on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExpandedDataSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists ExpandedDataSets on a property.
    *
    * <p>Sample code:
    *
@@ -14971,7 +15649,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListExpandedDataSetsRequest request =
@@ -15012,7 +15690,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -15027,7 +15705,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ExpandedDataSet createExpandedDataSet(
-      PropertyName parent, ExpandedDataSet expandedDataSet) {
+      @Nullable PropertyName parent, ExpandedDataSet expandedDataSet) {
     CreateExpandedDataSetRequest request =
         CreateExpandedDataSetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -15047,7 +15725,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -15082,7 +15760,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateExpandedDataSetRequest request =
@@ -15103,7 +15781,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ExpandedDataSet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createExpandedDataSet(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a ExpandedDataSet.
    *
    * <p>Sample code:
    *
@@ -15112,7 +15797,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateExpandedDataSetRequest request =
@@ -15143,7 +15828,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ExpandedDataSet expandedDataSet = ExpandedDataSet.newBuilder().build();
@@ -15181,7 +15866,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateExpandedDataSetRequest request =
@@ -15202,7 +15887,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ExpandedDataSet on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateExpandedDataSet(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a ExpandedDataSet on a property.
    *
    * <p>Sample code:
    *
@@ -15211,7 +15903,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateExpandedDataSetRequest request =
@@ -15242,7 +15934,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ExpandedDataSetName name = ExpandedDataSetName.of("[PROPERTY]", "[EXPANDED_DATA_SET]");
@@ -15253,7 +15945,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param name Required. Example format: properties/1234/expandedDataSets/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteExpandedDataSet(ExpandedDataSetName name) {
+  public final void deleteExpandedDataSet(@Nullable ExpandedDataSetName name) {
     DeleteExpandedDataSetRequest request =
         DeleteExpandedDataSetRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -15272,7 +15964,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ExpandedDataSetName.of("[PROPERTY]", "[EXPANDED_DATA_SET]").toString();
@@ -15300,7 +15992,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteExpandedDataSetRequest request =
@@ -15320,7 +16012,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ExpandedDataSet on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteExpandedDataSet(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a ExpandedDataSet on a property.
    *
    * <p>Sample code:
    *
@@ -15329,7 +16028,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteExpandedDataSetRequest request =
@@ -15358,7 +16057,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ChannelGroupName name = ChannelGroupName.of("[PROPERTY]", "[CHANNEL_GROUP]");
@@ -15370,7 +16069,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/channelGroups/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ChannelGroup getChannelGroup(ChannelGroupName name) {
+  public final ChannelGroup getChannelGroup(@Nullable ChannelGroupName name) {
     GetChannelGroupRequest request =
         GetChannelGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getChannelGroup(request);
@@ -15387,7 +16086,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ChannelGroupName.of("[PROPERTY]", "[CHANNEL_GROUP]").toString();
@@ -15415,7 +16114,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetChannelGroupRequest request =
@@ -15435,7 +16134,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single ChannelGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChannelGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single ChannelGroup.
    *
    * <p>Sample code:
    *
@@ -15444,7 +16149,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetChannelGroupRequest request =
@@ -15473,7 +16178,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -15488,7 +16193,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListChannelGroupsPagedResponse listChannelGroups(PropertyName parent) {
+  public final ListChannelGroupsPagedResponse listChannelGroups(@Nullable PropertyName parent) {
     ListChannelGroupsRequest request =
         ListChannelGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -15507,7 +16212,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -15539,7 +16244,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListChannelGroupsRequest request =
@@ -15573,7 +16278,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListChannelGroupsRequest request =
@@ -15598,7 +16303,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ChannelGroups on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChannelGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists ChannelGroups on a property.
    *
    * <p>Sample code:
    *
@@ -15607,7 +16319,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListChannelGroupsRequest request =
@@ -15648,7 +16360,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -15662,7 +16374,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param channelGroup Required. The ChannelGroup to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ChannelGroup createChannelGroup(PropertyName parent, ChannelGroup channelGroup) {
+  public final ChannelGroup createChannelGroup(
+      @Nullable PropertyName parent, ChannelGroup channelGroup) {
     CreateChannelGroupRequest request =
         CreateChannelGroupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -15682,7 +16395,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -15716,7 +16429,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateChannelGroupRequest request =
@@ -15737,7 +16450,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ChannelGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createChannelGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a ChannelGroup.
    *
    * <p>Sample code:
    *
@@ -15746,7 +16466,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateChannelGroupRequest request =
@@ -15776,7 +16496,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ChannelGroup channelGroup = ChannelGroup.newBuilder().build();
@@ -15813,7 +16533,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateChannelGroupRequest request =
@@ -15834,7 +16554,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ChannelGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateChannelGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a ChannelGroup.
    *
    * <p>Sample code:
    *
@@ -15843,7 +16570,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateChannelGroupRequest request =
@@ -15873,7 +16600,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ChannelGroupName name = ChannelGroupName.of("[PROPERTY]", "[CHANNEL_GROUP]");
@@ -15885,7 +16612,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/channelGroups/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteChannelGroup(ChannelGroupName name) {
+  public final void deleteChannelGroup(@Nullable ChannelGroupName name) {
     DeleteChannelGroupRequest request =
         DeleteChannelGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -15904,7 +16631,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ChannelGroupName.of("[PROPERTY]", "[CHANNEL_GROUP]").toString();
@@ -15933,7 +16660,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteChannelGroupRequest request =
@@ -15953,7 +16680,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ChannelGroup on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteChannelGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a ChannelGroup on a property.
    *
    * <p>Sample code:
    *
@@ -15962,7 +16696,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteChannelGroupRequest request =
@@ -15991,7 +16725,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -16004,7 +16738,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param bigqueryLink Required. The BigQueryLink to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BigQueryLink createBigQueryLink(PropertyName parent, BigQueryLink bigqueryLink) {
+  public final BigQueryLink createBigQueryLink(
+      @Nullable PropertyName parent, BigQueryLink bigqueryLink) {
     CreateBigQueryLinkRequest request =
         CreateBigQueryLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -16024,7 +16759,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -16057,7 +16792,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateBigQueryLinkRequest request =
@@ -16078,7 +16813,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a BigQueryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBigQueryLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a BigQueryLink.
    *
    * <p>Sample code:
    *
@@ -16087,7 +16829,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateBigQueryLinkRequest request =
@@ -16117,7 +16859,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BigQueryLinkName name = BigQueryLinkName.of("[PROPERTY]", "[BIGQUERY_LINK]");
@@ -16130,7 +16872,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/123/bigQueryLinks/456
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BigQueryLink getBigQueryLink(BigQueryLinkName name) {
+  public final BigQueryLink getBigQueryLink(@Nullable BigQueryLinkName name) {
     GetBigQueryLinkRequest request =
         GetBigQueryLinkRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBigQueryLink(request);
@@ -16147,7 +16889,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = BigQueryLinkName.of("[PROPERTY]", "[BIGQUERY_LINK]").toString();
@@ -16176,7 +16918,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetBigQueryLinkRequest request =
@@ -16196,7 +16938,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single BigQuery Link.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBigQueryLink(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single BigQuery Link.
    *
    * <p>Sample code:
    *
@@ -16205,7 +16953,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetBigQueryLinkRequest request =
@@ -16234,7 +16982,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -16249,7 +16997,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{property_id} Example: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBigQueryLinksPagedResponse listBigQueryLinks(PropertyName parent) {
+  public final ListBigQueryLinksPagedResponse listBigQueryLinks(@Nullable PropertyName parent) {
     ListBigQueryLinksRequest request =
         ListBigQueryLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -16268,7 +17016,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -16300,7 +17048,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListBigQueryLinksRequest request =
@@ -16334,7 +17082,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListBigQueryLinksRequest request =
@@ -16359,7 +17107,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BigQuery Links on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBigQueryLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists BigQuery Links on a property.
    *
    * <p>Sample code:
    *
@@ -16368,7 +17123,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListBigQueryLinksRequest request =
@@ -16409,7 +17164,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BigQueryLinkName name = BigQueryLinkName.of("[PROPERTY]", "[BIGQUERY_LINK]");
@@ -16421,7 +17176,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/bigQueryLinks/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteBigQueryLink(BigQueryLinkName name) {
+  public final void deleteBigQueryLink(@Nullable BigQueryLinkName name) {
     DeleteBigQueryLinkRequest request =
         DeleteBigQueryLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -16440,7 +17195,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = BigQueryLinkName.of("[PROPERTY]", "[BIGQUERY_LINK]").toString();
@@ -16469,7 +17224,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteBigQueryLinkRequest request =
@@ -16489,7 +17244,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a BigQueryLink on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBigQueryLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a BigQueryLink on a property.
    *
    * <p>Sample code:
    *
@@ -16498,7 +17260,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteBigQueryLinkRequest request =
@@ -16527,7 +17289,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   BigQueryLink bigqueryLink = BigQueryLink.newBuilder().build();
@@ -16564,7 +17326,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateBigQueryLinkRequest request =
@@ -16585,7 +17347,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a BigQueryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBigQueryLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a BigQueryLink.
    *
    * <p>Sample code:
    *
@@ -16594,7 +17363,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateBigQueryLinkRequest request =
@@ -16625,7 +17394,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EnhancedMeasurementSettingsName name =
@@ -16641,7 +17410,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EnhancedMeasurementSettings getEnhancedMeasurementSettings(
-      EnhancedMeasurementSettingsName name) {
+      @Nullable EnhancedMeasurementSettingsName name) {
     GetEnhancedMeasurementSettingsRequest request =
         GetEnhancedMeasurementSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -16661,7 +17430,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = EnhancedMeasurementSettingsName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -16693,7 +17462,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetEnhancedMeasurementSettingsRequest request =
@@ -16715,7 +17484,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the enhanced measurement settings for this data stream. Note that the stream must
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEnhancedMeasurementSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns the enhanced measurement settings for this data stream. Note that the stream must
    * enable enhanced measurement for these settings to take effect.
    *
    * <p>Sample code:
@@ -16725,7 +17501,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetEnhancedMeasurementSettingsRequest request =
@@ -16756,7 +17532,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EnhancedMeasurementSettings enhancedMeasurementSettings =
@@ -16797,7 +17573,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateEnhancedMeasurementSettingsRequest request =
@@ -16820,7 +17596,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the enhanced measurement settings for this data stream. Note that the stream must
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateEnhancedMeasurementSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates the enhanced measurement settings for this data stream. Note that the stream must
    * enable enhanced measurement for these settings to take effect.
    *
    * <p>Sample code:
@@ -16830,7 +17613,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateEnhancedMeasurementSettingsRequest request =
@@ -16863,7 +17646,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AdSenseLinkName name = AdSenseLinkName.of("[PROPERTY]", "[ADSENSE_LINK]");
@@ -16875,7 +17658,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{propertyId}/adSenseLinks/{linkId} Example: properties/1234/adSenseLinks/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AdSenseLink getAdSenseLink(AdSenseLinkName name) {
+  public final AdSenseLink getAdSenseLink(@Nullable AdSenseLinkName name) {
     GetAdSenseLinkRequest request =
         GetAdSenseLinkRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAdSenseLink(request);
@@ -16892,7 +17675,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = AdSenseLinkName.of("[PROPERTY]", "[ADSENSE_LINK]").toString();
@@ -16920,7 +17703,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAdSenseLinkRequest request =
@@ -16940,7 +17723,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up a single AdSenseLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdSenseLink(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Looks up a single AdSenseLink.
    *
    * <p>Sample code:
    *
@@ -16949,7 +17738,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetAdSenseLinkRequest request =
@@ -16978,7 +17767,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -16992,7 +17781,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param adsenseLink Required. The AdSense Link to create
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AdSenseLink createAdSenseLink(PropertyName parent, AdSenseLink adsenseLink) {
+  public final AdSenseLink createAdSenseLink(
+      @Nullable PropertyName parent, AdSenseLink adsenseLink) {
     CreateAdSenseLinkRequest request =
         CreateAdSenseLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -17012,7 +17802,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -17043,7 +17833,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateAdSenseLinkRequest request =
@@ -17064,7 +17854,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an AdSenseLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAdSenseLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates an AdSenseLink.
    *
    * <p>Sample code:
    *
@@ -17073,7 +17870,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateAdSenseLinkRequest request =
@@ -17103,7 +17900,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   AdSenseLinkName name = AdSenseLinkName.of("[PROPERTY]", "[ADSENSE_LINK]");
@@ -17115,7 +17912,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/{propertyId}/adSenseLinks/{linkId} Example: properties/1234/adSenseLinks/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAdSenseLink(AdSenseLinkName name) {
+  public final void deleteAdSenseLink(@Nullable AdSenseLinkName name) {
     DeleteAdSenseLinkRequest request =
         DeleteAdSenseLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -17134,7 +17931,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = AdSenseLinkName.of("[PROPERTY]", "[ADSENSE_LINK]").toString();
@@ -17162,7 +17959,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteAdSenseLinkRequest request =
@@ -17182,7 +17979,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an AdSenseLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAdSenseLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes an AdSenseLink.
    *
    * <p>Sample code:
    *
@@ -17191,7 +17995,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteAdSenseLinkRequest request =
@@ -17220,7 +18024,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -17235,7 +18039,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     Example: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAdSenseLinksPagedResponse listAdSenseLinks(PropertyName parent) {
+  public final ListAdSenseLinksPagedResponse listAdSenseLinks(@Nullable PropertyName parent) {
     ListAdSenseLinksRequest request =
         ListAdSenseLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -17254,7 +18058,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -17286,7 +18090,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAdSenseLinksRequest request =
@@ -17320,7 +18124,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAdSenseLinksRequest request =
@@ -17345,7 +18149,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AdSenseLinks on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdSenseLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists AdSenseLinks on a property.
    *
    * <p>Sample code:
    *
@@ -17354,7 +18165,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListAdSenseLinksRequest request =
@@ -17395,7 +18206,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EventCreateRuleName name =
@@ -17408,7 +18219,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/123/dataStreams/456/eventCreateRules/789
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final EventCreateRule getEventCreateRule(EventCreateRuleName name) {
+  public final EventCreateRule getEventCreateRule(@Nullable EventCreateRuleName name) {
     GetEventCreateRuleRequest request =
         GetEventCreateRuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -17427,7 +18238,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -17457,7 +18268,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetEventCreateRuleRequest request =
@@ -17479,7 +18290,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single EventCreateRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEventCreateRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single EventCreateRule.
    *
    * <p>Sample code:
    *
@@ -17488,7 +18306,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetEventCreateRuleRequest request =
@@ -17520,7 +18338,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -17534,7 +18352,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/123/dataStreams/456
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEventCreateRulesPagedResponse listEventCreateRules(DataStreamName parent) {
+  public final ListEventCreateRulesPagedResponse listEventCreateRules(
+      @Nullable DataStreamName parent) {
     ListEventCreateRulesRequest request =
         ListEventCreateRulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -17553,7 +18372,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -17584,7 +18403,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListEventCreateRulesRequest request =
@@ -17619,7 +18438,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListEventCreateRulesRequest request =
@@ -17644,7 +18463,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists EventCreateRules on a web data stream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEventCreateRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists EventCreateRules on a web data stream.
    *
    * <p>Sample code:
    *
@@ -17653,7 +18479,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListEventCreateRulesRequest request =
@@ -17694,7 +18520,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -17709,7 +18535,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EventCreateRule createEventCreateRule(
-      DataStreamName parent, EventCreateRule eventCreateRule) {
+      @Nullable DataStreamName parent, EventCreateRule eventCreateRule) {
     CreateEventCreateRuleRequest request =
         CreateEventCreateRuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -17729,7 +18555,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -17764,7 +18590,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateEventCreateRuleRequest request =
@@ -17785,7 +18611,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an EventCreateRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createEventCreateRule(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates an EventCreateRule.
    *
    * <p>Sample code:
    *
@@ -17794,7 +18627,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateEventCreateRuleRequest request =
@@ -17825,7 +18658,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EventCreateRule eventCreateRule = EventCreateRule.newBuilder().build();
@@ -17863,7 +18696,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateEventCreateRuleRequest request =
@@ -17884,7 +18717,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an EventCreateRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateEventCreateRule(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates an EventCreateRule.
    *
    * <p>Sample code:
    *
@@ -17893,7 +18733,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateEventCreateRuleRequest request =
@@ -17924,7 +18764,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EventCreateRuleName name =
@@ -17936,7 +18776,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param name Required. Example format: properties/123/dataStreams/456/eventCreateRules/789
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteEventCreateRule(EventCreateRuleName name) {
+  public final void deleteEventCreateRule(@Nullable EventCreateRuleName name) {
     DeleteEventCreateRuleRequest request =
         DeleteEventCreateRuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -17955,7 +18795,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -17984,7 +18824,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteEventCreateRuleRequest request =
@@ -18006,7 +18846,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an EventCreateRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteEventCreateRule(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes an EventCreateRule.
    *
    * <p>Sample code:
    *
@@ -18015,7 +18862,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteEventCreateRuleRequest request =
@@ -18046,7 +18893,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EventEditRuleName name =
@@ -18059,7 +18906,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/123/dataStreams/456/eventEditRules/789
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final EventEditRule getEventEditRule(EventEditRuleName name) {
+  public final EventEditRule getEventEditRule(@Nullable EventEditRuleName name) {
     GetEventEditRuleRequest request =
         GetEventEditRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEventEditRule(request);
@@ -18076,7 +18923,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -18105,7 +18952,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetEventEditRuleRequest request =
@@ -18127,7 +18974,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single EventEditRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEventEditRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single EventEditRule.
    *
    * <p>Sample code:
    *
@@ -18136,7 +18990,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetEventEditRuleRequest request =
@@ -18167,7 +19021,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -18181,7 +19035,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/123/dataStreams/456
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEventEditRulesPagedResponse listEventEditRules(DataStreamName parent) {
+  public final ListEventEditRulesPagedResponse listEventEditRules(@Nullable DataStreamName parent) {
     ListEventEditRulesRequest request =
         ListEventEditRulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -18200,7 +19054,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -18231,7 +19085,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListEventEditRulesRequest request =
@@ -18266,7 +19120,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListEventEditRulesRequest request =
@@ -18291,7 +19145,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists EventEditRules on a web data stream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEventEditRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists EventEditRules on a web data stream.
    *
    * <p>Sample code:
    *
@@ -18300,7 +19161,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListEventEditRulesRequest request =
@@ -18341,7 +19202,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataStreamName parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -18356,7 +19217,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EventEditRule createEventEditRule(
-      DataStreamName parent, EventEditRule eventEditRule) {
+      @Nullable DataStreamName parent, EventEditRule eventEditRule) {
     CreateEventEditRuleRequest request =
         CreateEventEditRuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -18376,7 +19237,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = DataStreamName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -18410,7 +19271,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateEventEditRuleRequest request =
@@ -18431,7 +19292,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an EventEditRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createEventEditRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates an EventEditRule.
    *
    * <p>Sample code:
    *
@@ -18440,7 +19308,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateEventEditRuleRequest request =
@@ -18471,7 +19339,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EventEditRule eventEditRule = EventEditRule.newBuilder().build();
@@ -18509,7 +19377,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateEventEditRuleRequest request =
@@ -18530,7 +19398,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an EventEditRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateEventEditRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates an EventEditRule.
    *
    * <p>Sample code:
    *
@@ -18539,7 +19414,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateEventEditRuleRequest request =
@@ -18570,7 +19445,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   EventEditRuleName name =
@@ -18582,7 +19457,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param name Required. Example format: properties/123/dataStreams/456/eventEditRules/789
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteEventEditRule(EventEditRuleName name) {
+  public final void deleteEventEditRule(@Nullable EventEditRuleName name) {
     DeleteEventEditRuleRequest request =
         DeleteEventEditRuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -18601,7 +19476,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -18630,7 +19505,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteEventEditRuleRequest request =
@@ -18652,7 +19527,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an EventEditRule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteEventEditRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes an EventEditRule.
    *
    * <p>Sample code:
    *
@@ -18661,7 +19543,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteEventEditRuleRequest request =
@@ -18692,7 +19574,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReorderEventEditRulesRequest request =
@@ -18713,7 +19595,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Changes the processing order of event edit rules on the specified stream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reorderEventEditRules(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Changes the processing order of event edit rules on the specified stream.
    *
    * <p>Sample code:
    *
@@ -18722,7 +19611,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReorderEventEditRulesRequest request =
@@ -18752,7 +19641,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataRedactionSettings dataRedactionSettings = DataRedactionSettings.newBuilder().build();
@@ -18791,7 +19680,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDataRedactionSettingsRequest request =
@@ -18814,7 +19703,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a DataRedactionSettings on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDataRedactionSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a DataRedactionSettings on a property.
    *
    * <p>Sample code:
    *
@@ -18823,7 +19719,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateDataRedactionSettingsRequest request =
@@ -18854,7 +19750,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DataRedactionSettingsName name = DataRedactionSettingsName.of("[PROPERTY]", "[DATA_STREAM]");
@@ -18867,7 +19763,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     "properties/1000/dataStreams/2000/dataRedactionSettings"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataRedactionSettings getDataRedactionSettings(DataRedactionSettingsName name) {
+  public final DataRedactionSettings getDataRedactionSettings(
+      @Nullable DataRedactionSettingsName name) {
     GetDataRedactionSettingsRequest request =
         GetDataRedactionSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -18886,7 +19783,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = DataRedactionSettingsName.of("[PROPERTY]", "[DATA_STREAM]").toString();
@@ -18916,7 +19813,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataRedactionSettingsRequest request =
@@ -18938,7 +19835,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single DataRedactionSettings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDataRedactionSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single DataRedactionSettings.
    *
    * <p>Sample code:
    *
@@ -18947,7 +19851,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetDataRedactionSettingsRequest request =
@@ -18977,7 +19881,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CalculatedMetricName name = CalculatedMetricName.of("[PROPERTY]", "[CALCULATED_METRIC]");
@@ -18990,7 +19894,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/calculatedMetrics/Metric01
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CalculatedMetric getCalculatedMetric(CalculatedMetricName name) {
+  public final CalculatedMetric getCalculatedMetric(@Nullable CalculatedMetricName name) {
     GetCalculatedMetricRequest request =
         GetCalculatedMetricRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -19009,7 +19913,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = CalculatedMetricName.of("[PROPERTY]", "[CALCULATED_METRIC]").toString();
@@ -19039,7 +19943,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetCalculatedMetricRequest request =
@@ -19059,7 +19963,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single CalculatedMetric.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCalculatedMetric(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single CalculatedMetric.
    *
    * <p>Sample code:
    *
@@ -19068,7 +19979,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetCalculatedMetricRequest request =
@@ -19098,7 +20009,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -19121,7 +20032,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CalculatedMetric createCalculatedMetric(
-      PropertyName parent, CalculatedMetric calculatedMetric, String calculatedMetricId) {
+      @Nullable PropertyName parent, CalculatedMetric calculatedMetric, String calculatedMetricId) {
     CreateCalculatedMetricRequest request =
         CreateCalculatedMetricRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -19142,7 +20053,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -19186,7 +20097,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateCalculatedMetricRequest request =
@@ -19208,7 +20119,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a CalculatedMetric.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCalculatedMetric(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a CalculatedMetric.
    *
    * <p>Sample code:
    *
@@ -19217,7 +20135,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateCalculatedMetricRequest request =
@@ -19249,7 +20167,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -19263,7 +20181,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param parent Required. Example format: properties/1234
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCalculatedMetricsPagedResponse listCalculatedMetrics(PropertyName parent) {
+  public final ListCalculatedMetricsPagedResponse listCalculatedMetrics(
+      @Nullable PropertyName parent) {
     ListCalculatedMetricsRequest request =
         ListCalculatedMetricsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -19282,7 +20201,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -19313,7 +20232,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCalculatedMetricsRequest request =
@@ -19348,7 +20267,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCalculatedMetricsRequest request =
@@ -19373,7 +20292,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CalculatedMetrics on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCalculatedMetrics(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists CalculatedMetrics on a property.
    *
    * <p>Sample code:
    *
@@ -19382,7 +20308,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListCalculatedMetricsRequest request =
@@ -19423,7 +20349,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CalculatedMetric calculatedMetric = CalculatedMetric.newBuilder().build();
@@ -19460,7 +20386,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateCalculatedMetricRequest request =
@@ -19481,7 +20407,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CalculatedMetric on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCalculatedMetric(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a CalculatedMetric on a property.
    *
    * <p>Sample code:
    *
@@ -19490,7 +20423,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateCalculatedMetricRequest request =
@@ -19521,7 +20454,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CalculatedMetricName name = CalculatedMetricName.of("[PROPERTY]", "[CALCULATED_METRIC]");
@@ -19534,7 +20467,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/calculatedMetrics/Metric01
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCalculatedMetric(CalculatedMetricName name) {
+  public final void deleteCalculatedMetric(@Nullable CalculatedMetricName name) {
     DeleteCalculatedMetricRequest request =
         DeleteCalculatedMetricRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -19553,7 +20486,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = CalculatedMetricName.of("[PROPERTY]", "[CALCULATED_METRIC]").toString();
@@ -19583,7 +20516,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteCalculatedMetricRequest request =
@@ -19603,7 +20536,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a CalculatedMetric on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCalculatedMetric(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a CalculatedMetric on a property.
    *
    * <p>Sample code:
    *
@@ -19612,7 +20552,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteCalculatedMetricRequest request =
@@ -19642,7 +20582,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateRollupPropertyRequest request =
@@ -19665,7 +20605,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a roll-up property and all roll-up property source links.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRollupProperty(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Create a roll-up property and all roll-up property source links.
    *
    * <p>Sample code:
    *
@@ -19674,7 +20621,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateRollupPropertyRequest request =
@@ -19706,7 +20653,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   RollupPropertySourceLinkName name =
@@ -19722,7 +20669,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RollupPropertySourceLink getRollupPropertySourceLink(
-      RollupPropertySourceLinkName name) {
+      @Nullable RollupPropertySourceLinkName name) {
     GetRollupPropertySourceLinkRequest request =
         GetRollupPropertySourceLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -19742,7 +20689,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -19775,7 +20722,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetRollupPropertySourceLinkRequest request =
@@ -19799,7 +20746,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single roll-up property source Link. Only roll-up properties can have source
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getRollupPropertySourceLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single roll-up property source Link. Only roll-up properties can have source
    * links, so this method will throw an error if used on other types of properties.
    *
    * <p>Sample code:
@@ -19809,7 +20763,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetRollupPropertySourceLinkRequest request =
@@ -19842,7 +20796,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -19858,7 +20812,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListRollupPropertySourceLinksPagedResponse listRollupPropertySourceLinks(
-      PropertyName parent) {
+      @Nullable PropertyName parent) {
     ListRollupPropertySourceLinksRequest request =
         ListRollupPropertySourceLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -19878,7 +20832,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -19912,7 +20866,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListRollupPropertySourceLinksRequest request =
@@ -19948,7 +20902,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListRollupPropertySourceLinksRequest request =
@@ -19976,7 +20930,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists roll-up property source Links on a property. Only roll-up properties can have source
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRollupPropertySourceLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lists roll-up property source Links on a property. Only roll-up properties can have source
    * links, so this method will throw an error if used on other types of properties.
    *
    * <p>Sample code:
@@ -19986,7 +20947,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListRollupPropertySourceLinksRequest request =
@@ -20029,7 +20990,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -20046,7 +21007,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RollupPropertySourceLink createRollupPropertySourceLink(
-      PropertyName parent, RollupPropertySourceLink rollupPropertySourceLink) {
+      @Nullable PropertyName parent, RollupPropertySourceLink rollupPropertySourceLink) {
     CreateRollupPropertySourceLinkRequest request =
         CreateRollupPropertySourceLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -20067,7 +21028,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -20105,7 +21066,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateRollupPropertySourceLinkRequest request =
@@ -20128,8 +21089,15 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a roll-up property source link. Only roll-up properties can have source links, so this
-   * method will throw an error if used on other types of properties.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createRollupPropertySourceLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a roll-up property source link. Only roll-up properties can have source links, so
+   * this method will throw an error if used on other types of properties.
    *
    * <p>Sample code:
    *
@@ -20138,7 +21106,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateRollupPropertySourceLinkRequest request =
@@ -20170,7 +21138,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   RollupPropertySourceLinkName name =
@@ -20184,7 +21152,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     Example: properties/1234/rollupPropertySourceLinks/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRollupPropertySourceLink(RollupPropertySourceLinkName name) {
+  public final void deleteRollupPropertySourceLink(@Nullable RollupPropertySourceLinkName name) {
     DeleteRollupPropertySourceLinkRequest request =
         DeleteRollupPropertySourceLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -20204,7 +21172,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -20236,7 +21204,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteRollupPropertySourceLinkRequest request =
@@ -20258,8 +21226,15 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a roll-up property source link. Only roll-up properties can have source links, so this
-   * method will throw an error if used on other types of properties.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteRollupPropertySourceLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a roll-up property source link. Only roll-up properties can have source links, so
+   * this method will throw an error if used on other types of properties.
    *
    * <p>Sample code:
    *
@@ -20268,7 +21243,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteRollupPropertySourceLinkRequest request =
@@ -20300,7 +21275,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ProvisionSubpropertyRequest request =
@@ -20323,7 +21298,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a subproperty and a subproperty event filter that applies to the created subproperty.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code provisionSubproperty(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Create a subproperty and a subproperty event filter that applies to the created subproperty.
    *
    * <p>Sample code:
    *
@@ -20332,7 +21314,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ProvisionSubpropertyRequest request =
@@ -20363,7 +21345,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -20379,7 +21361,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SubpropertyEventFilter createSubpropertyEventFilter(
-      PropertyName parent, SubpropertyEventFilter subpropertyEventFilter) {
+      @Nullable PropertyName parent, SubpropertyEventFilter subpropertyEventFilter) {
     CreateSubpropertyEventFilterRequest request =
         CreateSubpropertyEventFilterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -20399,7 +21381,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -20435,7 +21417,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateSubpropertyEventFilterRequest request =
@@ -20458,7 +21440,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a subproperty Event Filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createSubpropertyEventFilter(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a subproperty Event Filter.
    *
    * <p>Sample code:
    *
@@ -20467,7 +21456,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateSubpropertyEventFilterRequest request =
@@ -20498,7 +21487,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubpropertyEventFilterName name =
@@ -20512,7 +21501,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/123/subpropertyEventFilters/456
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SubpropertyEventFilter getSubpropertyEventFilter(SubpropertyEventFilterName name) {
+  public final SubpropertyEventFilter getSubpropertyEventFilter(
+      @Nullable SubpropertyEventFilterName name) {
     GetSubpropertyEventFilterRequest request =
         GetSubpropertyEventFilterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -20531,7 +21521,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -20562,7 +21552,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSubpropertyEventFilterRequest request =
@@ -20586,7 +21576,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single subproperty Event Filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSubpropertyEventFilter(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single subproperty Event Filter.
    *
    * <p>Sample code:
    *
@@ -20595,7 +21592,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSubpropertyEventFilterRequest request =
@@ -20627,7 +21624,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -20643,7 +21640,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSubpropertyEventFiltersPagedResponse listSubpropertyEventFilters(
-      PropertyName parent) {
+      @Nullable PropertyName parent) {
     ListSubpropertyEventFiltersRequest request =
         ListSubpropertyEventFiltersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -20662,7 +21659,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -20694,7 +21691,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSubpropertyEventFiltersRequest request =
@@ -20729,7 +21726,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSubpropertyEventFiltersRequest request =
@@ -20757,7 +21754,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all subproperty Event Filters on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubpropertyEventFilters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>List all subproperty Event Filters on a property.
    *
    * <p>Sample code:
    *
@@ -20766,7 +21770,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSubpropertyEventFiltersRequest request =
@@ -20808,7 +21812,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubpropertyEventFilter subpropertyEventFilter = SubpropertyEventFilter.newBuilder().build();
@@ -20846,7 +21850,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSubpropertyEventFilterRequest request =
@@ -20869,7 +21873,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a subproperty Event Filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSubpropertyEventFilter(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a subproperty Event Filter.
    *
    * <p>Sample code:
    *
@@ -20878,7 +21889,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSubpropertyEventFilterRequest request =
@@ -20909,7 +21920,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubpropertyEventFilterName name =
@@ -20923,7 +21934,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/123/subpropertyEventFilters/456
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSubpropertyEventFilter(SubpropertyEventFilterName name) {
+  public final void deleteSubpropertyEventFilter(@Nullable SubpropertyEventFilterName name) {
     DeleteSubpropertyEventFilterRequest request =
         DeleteSubpropertyEventFilterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -20942,7 +21953,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -20973,7 +21984,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteSubpropertyEventFilterRequest request =
@@ -20995,7 +22006,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a subproperty event filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteSubpropertyEventFilter(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a subproperty event filter.
    *
    * <p>Sample code:
    *
@@ -21004,7 +22022,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteSubpropertyEventFilterRequest request =
@@ -21036,7 +22054,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -21054,7 +22072,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ReportingDataAnnotation createReportingDataAnnotation(
-      PropertyName parent, ReportingDataAnnotation reportingDataAnnotation) {
+      @Nullable PropertyName parent, ReportingDataAnnotation reportingDataAnnotation) {
     CreateReportingDataAnnotationRequest request =
         CreateReportingDataAnnotationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -21074,7 +22092,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -21112,7 +22130,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateReportingDataAnnotationRequest request =
@@ -21135,7 +22153,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Reporting Data Annotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createReportingDataAnnotation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Creates a Reporting Data Annotation.
    *
    * <p>Sample code:
    *
@@ -21144,7 +22169,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   CreateReportingDataAnnotationRequest request =
@@ -21175,7 +22200,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReportingDataAnnotationName name =
@@ -21191,7 +22216,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ReportingDataAnnotation getReportingDataAnnotation(
-      ReportingDataAnnotationName name) {
+      @Nullable ReportingDataAnnotationName name) {
     GetReportingDataAnnotationRequest request =
         GetReportingDataAnnotationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -21210,7 +22235,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -21242,7 +22267,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetReportingDataAnnotationRequest request =
@@ -21266,7 +22291,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup a single Reporting Data Annotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getReportingDataAnnotation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup a single Reporting Data Annotation.
    *
    * <p>Sample code:
    *
@@ -21275,7 +22307,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetReportingDataAnnotationRequest request =
@@ -21307,7 +22339,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -21323,7 +22355,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListReportingDataAnnotationsPagedResponse listReportingDataAnnotations(
-      PropertyName parent) {
+      @Nullable PropertyName parent) {
     ListReportingDataAnnotationsRequest request =
         ListReportingDataAnnotationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -21342,7 +22374,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -21375,7 +22407,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListReportingDataAnnotationsRequest request =
@@ -21411,7 +22443,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListReportingDataAnnotationsRequest request =
@@ -21440,7 +22472,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all Reporting Data Annotations on a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReportingDataAnnotations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>List all Reporting Data Annotations on a property.
    *
    * <p>Sample code:
    *
@@ -21449,7 +22488,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListReportingDataAnnotationsRequest request =
@@ -21492,7 +22531,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReportingDataAnnotation reportingDataAnnotation =
@@ -21531,7 +22570,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateReportingDataAnnotationRequest request =
@@ -21554,7 +22593,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Reporting Data Annotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateReportingDataAnnotation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a Reporting Data Annotation.
    *
    * <p>Sample code:
    *
@@ -21563,7 +22609,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateReportingDataAnnotationRequest request =
@@ -21594,7 +22640,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReportingDataAnnotationName name =
@@ -21608,7 +22654,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/123/reportingDataAnnotations/456
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteReportingDataAnnotation(ReportingDataAnnotationName name) {
+  public final void deleteReportingDataAnnotation(@Nullable ReportingDataAnnotationName name) {
     DeleteReportingDataAnnotationRequest request =
         DeleteReportingDataAnnotationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -21627,7 +22673,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -21658,7 +22704,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteReportingDataAnnotationRequest request =
@@ -21680,7 +22726,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Reporting Data Annotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteReportingDataAnnotation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Deletes a Reporting Data Annotation.
    *
    * <p>Sample code:
    *
@@ -21689,7 +22742,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   DeleteReportingDataAnnotationRequest request =
@@ -21721,7 +22774,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName name = PropertyName.of("[PROPERTY]");
@@ -21732,7 +22785,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @param name Required. The name of the property to submit user deletion for.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SubmitUserDeletionResponse submitUserDeletion(PropertyName name) {
+  public final SubmitUserDeletionResponse submitUserDeletion(@Nullable PropertyName name) {
     SubmitUserDeletionRequest request =
         SubmitUserDeletionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -21751,7 +22804,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = PropertyName.of("[PROPERTY]").toString();
@@ -21779,7 +22832,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubmitUserDeletionRequest request =
@@ -21799,7 +22852,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a request for user deletion for a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code submitUserDeletion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Submits a request for user deletion for a property.
    *
    * <p>Sample code:
    *
@@ -21808,7 +22868,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubmitUserDeletionRequest request =
@@ -21838,7 +22898,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   PropertyName parent = PropertyName.of("[PROPERTY]");
@@ -21854,7 +22914,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSubpropertySyncConfigsPagedResponse listSubpropertySyncConfigs(
-      PropertyName parent) {
+      @Nullable PropertyName parent) {
     ListSubpropertySyncConfigsRequest request =
         ListSubpropertySyncConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -21873,7 +22933,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String parent = PropertyName.of("[PROPERTY]").toString();
@@ -21905,7 +22965,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSubpropertySyncConfigsRequest request =
@@ -21940,7 +23000,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSubpropertySyncConfigsRequest request =
@@ -21966,7 +23026,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all `SubpropertySyncConfig` resources for a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubpropertySyncConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>List all `SubpropertySyncConfig` resources for a property.
    *
    * <p>Sample code:
    *
@@ -21975,7 +23042,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ListSubpropertySyncConfigsRequest request =
@@ -22016,7 +23083,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubpropertySyncConfig subpropertySyncConfig = SubpropertySyncConfig.newBuilder().build();
@@ -22054,7 +23121,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSubpropertySyncConfigRequest request =
@@ -22077,7 +23144,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `SubpropertySyncConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSubpropertySyncConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates a `SubpropertySyncConfig`.
    *
    * <p>Sample code:
    *
@@ -22086,7 +23160,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateSubpropertySyncConfigRequest request =
@@ -22117,7 +23191,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   SubpropertySyncConfigName name =
@@ -22131,7 +23205,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    *     properties/1234/subpropertySyncConfigs/5678
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SubpropertySyncConfig getSubpropertySyncConfig(SubpropertySyncConfigName name) {
+  public final SubpropertySyncConfig getSubpropertySyncConfig(
+      @Nullable SubpropertySyncConfigName name) {
     GetSubpropertySyncConfigRequest request =
         GetSubpropertySyncConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -22150,7 +23225,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name =
@@ -22181,7 +23256,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSubpropertySyncConfigRequest request =
@@ -22205,7 +23280,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lookup for a single `SubpropertySyncConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSubpropertySyncConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Lookup for a single `SubpropertySyncConfig`.
    *
    * <p>Sample code:
    *
@@ -22214,7 +23296,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetSubpropertySyncConfigRequest request =
@@ -22246,7 +23328,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReportingIdentitySettingsName name = ReportingIdentitySettingsName.of("[PROPERTY]");
@@ -22261,7 +23343,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ReportingIdentitySettings getReportingIdentitySettings(
-      ReportingIdentitySettingsName name) {
+      @Nullable ReportingIdentitySettingsName name) {
     GetReportingIdentitySettingsRequest request =
         GetReportingIdentitySettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -22280,7 +23362,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = ReportingIdentitySettingsName.of("[PROPERTY]").toString();
@@ -22311,7 +23393,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetReportingIdentitySettingsRequest request =
@@ -22333,7 +23415,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the reporting identity settings for this property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getReportingIdentitySettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Returns the reporting identity settings for this property.
    *
    * <p>Sample code:
    *
@@ -22342,7 +23431,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetReportingIdentitySettingsRequest request =
@@ -22372,7 +23461,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   ReportingIdentitySettings reportingIdentitySettings =
@@ -22413,7 +23502,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateReportingIdentitySettingsRequest request =
@@ -22436,7 +23525,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the reporting identity settings for this property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateReportingIdentitySettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Updates the reporting identity settings for this property.
    *
    * <p>Sample code:
    *
@@ -22445,7 +23541,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UpdateReportingIdentitySettingsRequest request =
@@ -22476,7 +23572,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   UserProvidedDataSettingsName name = UserProvidedDataSettingsName.of("[PROPERTY]");
@@ -22490,7 +23586,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UserProvidedDataSettings getUserProvidedDataSettings(
-      UserProvidedDataSettingsName name) {
+      @Nullable UserProvidedDataSettingsName name) {
     GetUserProvidedDataSettingsRequest request =
         GetUserProvidedDataSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -22509,7 +23605,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   String name = UserProvidedDataSettingsName.of("[PROPERTY]").toString();
@@ -22539,7 +23635,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetUserProvidedDataSettingsRequest request =
@@ -22561,7 +23657,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up settings related to user-provided data for a property.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getUserProvidedDataSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AnalyticsAdminServiceSettings}.
+   *
+   * <p>Looks up settings related to user-provided data for a property.
    *
    * <p>Sample code:
    *
@@ -22570,7 +23673,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AnalyticsAdminServiceClient analyticsAdminServiceClient =
    *     AnalyticsAdminServiceClient.create()) {
    *   GetUserProvidedDataSettingsRequest request =
@@ -22647,8 +23750,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
       extends AbstractPage<ListAccountsRequest, ListAccountsResponse, Account, ListAccountsPage> {
 
     private ListAccountsPage(
-        PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
-        ListAccountsResponse response) {
+        @Nullable PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
+        @Nullable ListAccountsResponse response) {
       super(context, response);
     }
 
@@ -22658,14 +23761,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountsPage createPage(
-        PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
-        ListAccountsResponse response) {
+        @Nullable PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
+        @Nullable ListAccountsResponse response) {
       return new ListAccountsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountsPage> createPageAsync(
-        PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
+        @Nullable PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
         ApiFuture<ListAccountsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -22679,7 +23782,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAccountsPage,
           ListAccountsFixedSizeCollection> {
 
-    private ListAccountsFixedSizeCollection(List<ListAccountsPage> pages, int collectionSize) {
+    private ListAccountsFixedSizeCollection(
+        @Nullable List<ListAccountsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -22689,7 +23793,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountsFixedSizeCollection createCollection(
-        List<ListAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountsPage> pages, int collectionSize) {
       return new ListAccountsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -22727,9 +23831,10 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAccountSummariesPage> {
 
     private ListAccountSummariesPage(
-        PageContext<ListAccountSummariesRequest, ListAccountSummariesResponse, AccountSummary>
+        @Nullable
+            PageContext<ListAccountSummariesRequest, ListAccountSummariesResponse, AccountSummary>
             context,
-        ListAccountSummariesResponse response) {
+        @Nullable ListAccountSummariesResponse response) {
       super(context, response);
     }
 
@@ -22739,15 +23844,17 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountSummariesPage createPage(
-        PageContext<ListAccountSummariesRequest, ListAccountSummariesResponse, AccountSummary>
+        @Nullable
+            PageContext<ListAccountSummariesRequest, ListAccountSummariesResponse, AccountSummary>
             context,
-        ListAccountSummariesResponse response) {
+        @Nullable ListAccountSummariesResponse response) {
       return new ListAccountSummariesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountSummariesPage> createPageAsync(
-        PageContext<ListAccountSummariesRequest, ListAccountSummariesResponse, AccountSummary>
+        @Nullable
+            PageContext<ListAccountSummariesRequest, ListAccountSummariesResponse, AccountSummary>
             context,
         ApiFuture<ListAccountSummariesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -22763,7 +23870,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAccountSummariesFixedSizeCollection> {
 
     private ListAccountSummariesFixedSizeCollection(
-        List<ListAccountSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListAccountSummariesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -22773,7 +23880,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountSummariesFixedSizeCollection createCollection(
-        List<ListAccountSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListAccountSummariesPage> pages, int collectionSize) {
       return new ListAccountSummariesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -22807,8 +23914,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListPropertiesRequest, ListPropertiesResponse, Property, ListPropertiesPage> {
 
     private ListPropertiesPage(
-        PageContext<ListPropertiesRequest, ListPropertiesResponse, Property> context,
-        ListPropertiesResponse response) {
+        @Nullable PageContext<ListPropertiesRequest, ListPropertiesResponse, Property> context,
+        @Nullable ListPropertiesResponse response) {
       super(context, response);
     }
 
@@ -22818,14 +23925,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListPropertiesPage createPage(
-        PageContext<ListPropertiesRequest, ListPropertiesResponse, Property> context,
-        ListPropertiesResponse response) {
+        @Nullable PageContext<ListPropertiesRequest, ListPropertiesResponse, Property> context,
+        @Nullable ListPropertiesResponse response) {
       return new ListPropertiesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPropertiesPage> createPageAsync(
-        PageContext<ListPropertiesRequest, ListPropertiesResponse, Property> context,
+        @Nullable PageContext<ListPropertiesRequest, ListPropertiesResponse, Property> context,
         ApiFuture<ListPropertiesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -22839,7 +23946,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListPropertiesPage,
           ListPropertiesFixedSizeCollection> {
 
-    private ListPropertiesFixedSizeCollection(List<ListPropertiesPage> pages, int collectionSize) {
+    private ListPropertiesFixedSizeCollection(
+        @Nullable List<ListPropertiesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -22849,7 +23957,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListPropertiesFixedSizeCollection createCollection(
-        List<ListPropertiesPage> pages, int collectionSize) {
+        @Nullable List<ListPropertiesPage> pages, int collectionSize) {
       return new ListPropertiesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -22886,8 +23994,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListFirebaseLinksPage> {
 
     private ListFirebaseLinksPage(
-        PageContext<ListFirebaseLinksRequest, ListFirebaseLinksResponse, FirebaseLink> context,
-        ListFirebaseLinksResponse response) {
+        @Nullable PageContext<ListFirebaseLinksRequest, ListFirebaseLinksResponse, FirebaseLink>
+            context,
+        @Nullable ListFirebaseLinksResponse response) {
       super(context, response);
     }
 
@@ -22897,14 +24006,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListFirebaseLinksPage createPage(
-        PageContext<ListFirebaseLinksRequest, ListFirebaseLinksResponse, FirebaseLink> context,
-        ListFirebaseLinksResponse response) {
+        @Nullable PageContext<ListFirebaseLinksRequest, ListFirebaseLinksResponse, FirebaseLink>
+            context,
+        @Nullable ListFirebaseLinksResponse response) {
       return new ListFirebaseLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFirebaseLinksPage> createPageAsync(
-        PageContext<ListFirebaseLinksRequest, ListFirebaseLinksResponse, FirebaseLink> context,
+        @Nullable PageContext<ListFirebaseLinksRequest, ListFirebaseLinksResponse, FirebaseLink>
+            context,
         ApiFuture<ListFirebaseLinksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -22919,7 +24030,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListFirebaseLinksFixedSizeCollection> {
 
     private ListFirebaseLinksFixedSizeCollection(
-        List<ListFirebaseLinksPage> pages, int collectionSize) {
+        @Nullable List<ListFirebaseLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -22929,7 +24040,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListFirebaseLinksFixedSizeCollection createCollection(
-        List<ListFirebaseLinksPage> pages, int collectionSize) {
+        @Nullable List<ListFirebaseLinksPage> pages, int collectionSize) {
       return new ListFirebaseLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -22966,8 +24077,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListGoogleAdsLinksPage> {
 
     private ListGoogleAdsLinksPage(
-        PageContext<ListGoogleAdsLinksRequest, ListGoogleAdsLinksResponse, GoogleAdsLink> context,
-        ListGoogleAdsLinksResponse response) {
+        @Nullable PageContext<ListGoogleAdsLinksRequest, ListGoogleAdsLinksResponse, GoogleAdsLink>
+            context,
+        @Nullable ListGoogleAdsLinksResponse response) {
       super(context, response);
     }
 
@@ -22977,14 +24089,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListGoogleAdsLinksPage createPage(
-        PageContext<ListGoogleAdsLinksRequest, ListGoogleAdsLinksResponse, GoogleAdsLink> context,
-        ListGoogleAdsLinksResponse response) {
+        @Nullable PageContext<ListGoogleAdsLinksRequest, ListGoogleAdsLinksResponse, GoogleAdsLink>
+            context,
+        @Nullable ListGoogleAdsLinksResponse response) {
       return new ListGoogleAdsLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGoogleAdsLinksPage> createPageAsync(
-        PageContext<ListGoogleAdsLinksRequest, ListGoogleAdsLinksResponse, GoogleAdsLink> context,
+        @Nullable PageContext<ListGoogleAdsLinksRequest, ListGoogleAdsLinksResponse, GoogleAdsLink>
+            context,
         ApiFuture<ListGoogleAdsLinksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -22999,7 +24113,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListGoogleAdsLinksFixedSizeCollection> {
 
     private ListGoogleAdsLinksFixedSizeCollection(
-        List<ListGoogleAdsLinksPage> pages, int collectionSize) {
+        @Nullable List<ListGoogleAdsLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23009,7 +24123,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListGoogleAdsLinksFixedSizeCollection createCollection(
-        List<ListGoogleAdsLinksPage> pages, int collectionSize) {
+        @Nullable List<ListGoogleAdsLinksPage> pages, int collectionSize) {
       return new ListGoogleAdsLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23051,12 +24165,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListMeasurementProtocolSecretsPage> {
 
     private ListMeasurementProtocolSecretsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMeasurementProtocolSecretsRequest,
                 ListMeasurementProtocolSecretsResponse,
                 MeasurementProtocolSecret>
             context,
-        ListMeasurementProtocolSecretsResponse response) {
+        @Nullable ListMeasurementProtocolSecretsResponse response) {
       super(context, response);
     }
 
@@ -23066,18 +24181,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListMeasurementProtocolSecretsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMeasurementProtocolSecretsRequest,
                 ListMeasurementProtocolSecretsResponse,
                 MeasurementProtocolSecret>
             context,
-        ListMeasurementProtocolSecretsResponse response) {
+        @Nullable ListMeasurementProtocolSecretsResponse response) {
       return new ListMeasurementProtocolSecretsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMeasurementProtocolSecretsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMeasurementProtocolSecretsRequest,
                 ListMeasurementProtocolSecretsResponse,
                 MeasurementProtocolSecret>
@@ -23096,7 +24213,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListMeasurementProtocolSecretsFixedSizeCollection> {
 
     private ListMeasurementProtocolSecretsFixedSizeCollection(
-        List<ListMeasurementProtocolSecretsPage> pages, int collectionSize) {
+        @Nullable List<ListMeasurementProtocolSecretsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23106,7 +24223,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListMeasurementProtocolSecretsFixedSizeCollection createCollection(
-        List<ListMeasurementProtocolSecretsPage> pages, int collectionSize) {
+        @Nullable List<ListMeasurementProtocolSecretsPage> pages, int collectionSize) {
       return new ListMeasurementProtocolSecretsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23149,12 +24266,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSKAdNetworkConversionValueSchemasPage> {
 
     private ListSKAdNetworkConversionValueSchemasPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSKAdNetworkConversionValueSchemasRequest,
                 ListSKAdNetworkConversionValueSchemasResponse,
                 SKAdNetworkConversionValueSchema>
             context,
-        ListSKAdNetworkConversionValueSchemasResponse response) {
+        @Nullable ListSKAdNetworkConversionValueSchemasResponse response) {
       super(context, response);
     }
 
@@ -23164,18 +24282,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSKAdNetworkConversionValueSchemasPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSKAdNetworkConversionValueSchemasRequest,
                 ListSKAdNetworkConversionValueSchemasResponse,
                 SKAdNetworkConversionValueSchema>
             context,
-        ListSKAdNetworkConversionValueSchemasResponse response) {
+        @Nullable ListSKAdNetworkConversionValueSchemasResponse response) {
       return new ListSKAdNetworkConversionValueSchemasPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSKAdNetworkConversionValueSchemasPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSKAdNetworkConversionValueSchemasRequest,
                 ListSKAdNetworkConversionValueSchemasResponse,
                 SKAdNetworkConversionValueSchema>
@@ -23194,7 +24314,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSKAdNetworkConversionValueSchemasFixedSizeCollection> {
 
     private ListSKAdNetworkConversionValueSchemasFixedSizeCollection(
-        List<ListSKAdNetworkConversionValueSchemasPage> pages, int collectionSize) {
+        @Nullable List<ListSKAdNetworkConversionValueSchemasPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23205,7 +24325,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSKAdNetworkConversionValueSchemasFixedSizeCollection createCollection(
-        List<ListSKAdNetworkConversionValueSchemasPage> pages, int collectionSize) {
+        @Nullable List<ListSKAdNetworkConversionValueSchemasPage> pages, int collectionSize) {
       return new ListSKAdNetworkConversionValueSchemasFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23246,12 +24366,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           SearchChangeHistoryEventsPage> {
 
     private SearchChangeHistoryEventsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchChangeHistoryEventsRequest,
                 SearchChangeHistoryEventsResponse,
                 ChangeHistoryEvent>
             context,
-        SearchChangeHistoryEventsResponse response) {
+        @Nullable SearchChangeHistoryEventsResponse response) {
       super(context, response);
     }
 
@@ -23261,18 +24382,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected SearchChangeHistoryEventsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchChangeHistoryEventsRequest,
                 SearchChangeHistoryEventsResponse,
                 ChangeHistoryEvent>
             context,
-        SearchChangeHistoryEventsResponse response) {
+        @Nullable SearchChangeHistoryEventsResponse response) {
       return new SearchChangeHistoryEventsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchChangeHistoryEventsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchChangeHistoryEventsRequest,
                 SearchChangeHistoryEventsResponse,
                 ChangeHistoryEvent>
@@ -23291,7 +24414,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           SearchChangeHistoryEventsFixedSizeCollection> {
 
     private SearchChangeHistoryEventsFixedSizeCollection(
-        List<SearchChangeHistoryEventsPage> pages, int collectionSize) {
+        @Nullable List<SearchChangeHistoryEventsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23301,7 +24424,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected SearchChangeHistoryEventsFixedSizeCollection createCollection(
-        List<SearchChangeHistoryEventsPage> pages, int collectionSize) {
+        @Nullable List<SearchChangeHistoryEventsPage> pages, int collectionSize) {
       return new SearchChangeHistoryEventsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23339,9 +24462,10 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListConversionEventsPage> {
 
     private ListConversionEventsPage(
-        PageContext<ListConversionEventsRequest, ListConversionEventsResponse, ConversionEvent>
+        @Nullable
+            PageContext<ListConversionEventsRequest, ListConversionEventsResponse, ConversionEvent>
             context,
-        ListConversionEventsResponse response) {
+        @Nullable ListConversionEventsResponse response) {
       super(context, response);
     }
 
@@ -23351,15 +24475,17 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListConversionEventsPage createPage(
-        PageContext<ListConversionEventsRequest, ListConversionEventsResponse, ConversionEvent>
+        @Nullable
+            PageContext<ListConversionEventsRequest, ListConversionEventsResponse, ConversionEvent>
             context,
-        ListConversionEventsResponse response) {
+        @Nullable ListConversionEventsResponse response) {
       return new ListConversionEventsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListConversionEventsPage> createPageAsync(
-        PageContext<ListConversionEventsRequest, ListConversionEventsResponse, ConversionEvent>
+        @Nullable
+            PageContext<ListConversionEventsRequest, ListConversionEventsResponse, ConversionEvent>
             context,
         ApiFuture<ListConversionEventsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -23375,7 +24501,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListConversionEventsFixedSizeCollection> {
 
     private ListConversionEventsFixedSizeCollection(
-        List<ListConversionEventsPage> pages, int collectionSize) {
+        @Nullable List<ListConversionEventsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23385,7 +24511,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListConversionEventsFixedSizeCollection createCollection(
-        List<ListConversionEventsPage> pages, int collectionSize) {
+        @Nullable List<ListConversionEventsPage> pages, int collectionSize) {
       return new ListConversionEventsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23419,8 +24545,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent, ListKeyEventsPage> {
 
     private ListKeyEventsPage(
-        PageContext<ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent> context,
-        ListKeyEventsResponse response) {
+        @Nullable PageContext<ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent> context,
+        @Nullable ListKeyEventsResponse response) {
       super(context, response);
     }
 
@@ -23430,14 +24556,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListKeyEventsPage createPage(
-        PageContext<ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent> context,
-        ListKeyEventsResponse response) {
+        @Nullable PageContext<ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent> context,
+        @Nullable ListKeyEventsResponse response) {
       return new ListKeyEventsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListKeyEventsPage> createPageAsync(
-        PageContext<ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent> context,
+        @Nullable PageContext<ListKeyEventsRequest, ListKeyEventsResponse, KeyEvent> context,
         ApiFuture<ListKeyEventsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -23451,7 +24577,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListKeyEventsPage,
           ListKeyEventsFixedSizeCollection> {
 
-    private ListKeyEventsFixedSizeCollection(List<ListKeyEventsPage> pages, int collectionSize) {
+    private ListKeyEventsFixedSizeCollection(
+        @Nullable List<ListKeyEventsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23461,7 +24588,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListKeyEventsFixedSizeCollection createCollection(
-        List<ListKeyEventsPage> pages, int collectionSize) {
+        @Nullable List<ListKeyEventsPage> pages, int collectionSize) {
       return new ListKeyEventsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23504,12 +24631,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListDisplayVideo360AdvertiserLinksPage> {
 
     private ListDisplayVideo360AdvertiserLinksPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDisplayVideo360AdvertiserLinksRequest,
                 ListDisplayVideo360AdvertiserLinksResponse,
                 DisplayVideo360AdvertiserLink>
             context,
-        ListDisplayVideo360AdvertiserLinksResponse response) {
+        @Nullable ListDisplayVideo360AdvertiserLinksResponse response) {
       super(context, response);
     }
 
@@ -23519,18 +24647,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListDisplayVideo360AdvertiserLinksPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDisplayVideo360AdvertiserLinksRequest,
                 ListDisplayVideo360AdvertiserLinksResponse,
                 DisplayVideo360AdvertiserLink>
             context,
-        ListDisplayVideo360AdvertiserLinksResponse response) {
+        @Nullable ListDisplayVideo360AdvertiserLinksResponse response) {
       return new ListDisplayVideo360AdvertiserLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDisplayVideo360AdvertiserLinksPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDisplayVideo360AdvertiserLinksRequest,
                 ListDisplayVideo360AdvertiserLinksResponse,
                 DisplayVideo360AdvertiserLink>
@@ -23549,7 +24679,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListDisplayVideo360AdvertiserLinksFixedSizeCollection> {
 
     private ListDisplayVideo360AdvertiserLinksFixedSizeCollection(
-        List<ListDisplayVideo360AdvertiserLinksPage> pages, int collectionSize) {
+        @Nullable List<ListDisplayVideo360AdvertiserLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23559,7 +24689,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListDisplayVideo360AdvertiserLinksFixedSizeCollection createCollection(
-        List<ListDisplayVideo360AdvertiserLinksPage> pages, int collectionSize) {
+        @Nullable List<ListDisplayVideo360AdvertiserLinksPage> pages, int collectionSize) {
       return new ListDisplayVideo360AdvertiserLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23604,12 +24734,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListDisplayVideo360AdvertiserLinkProposalsPage> {
 
     private ListDisplayVideo360AdvertiserLinkProposalsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDisplayVideo360AdvertiserLinkProposalsRequest,
                 ListDisplayVideo360AdvertiserLinkProposalsResponse,
                 DisplayVideo360AdvertiserLinkProposal>
             context,
-        ListDisplayVideo360AdvertiserLinkProposalsResponse response) {
+        @Nullable ListDisplayVideo360AdvertiserLinkProposalsResponse response) {
       super(context, response);
     }
 
@@ -23619,18 +24750,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListDisplayVideo360AdvertiserLinkProposalsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDisplayVideo360AdvertiserLinkProposalsRequest,
                 ListDisplayVideo360AdvertiserLinkProposalsResponse,
                 DisplayVideo360AdvertiserLinkProposal>
             context,
-        ListDisplayVideo360AdvertiserLinkProposalsResponse response) {
+        @Nullable ListDisplayVideo360AdvertiserLinkProposalsResponse response) {
       return new ListDisplayVideo360AdvertiserLinkProposalsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDisplayVideo360AdvertiserLinkProposalsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDisplayVideo360AdvertiserLinkProposalsRequest,
                 ListDisplayVideo360AdvertiserLinkProposalsResponse,
                 DisplayVideo360AdvertiserLinkProposal>
@@ -23649,7 +24782,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListDisplayVideo360AdvertiserLinkProposalsFixedSizeCollection> {
 
     private ListDisplayVideo360AdvertiserLinkProposalsFixedSizeCollection(
-        List<ListDisplayVideo360AdvertiserLinkProposalsPage> pages, int collectionSize) {
+        @Nullable List<ListDisplayVideo360AdvertiserLinkProposalsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23660,7 +24793,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListDisplayVideo360AdvertiserLinkProposalsFixedSizeCollection createCollection(
-        List<ListDisplayVideo360AdvertiserLinkProposalsPage> pages, int collectionSize) {
+        @Nullable List<ListDisplayVideo360AdvertiserLinkProposalsPage> pages, int collectionSize) {
       return new ListDisplayVideo360AdvertiserLinkProposalsFixedSizeCollection(
           pages, collectionSize);
     }
@@ -23699,9 +24832,10 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListCustomDimensionsPage> {
 
     private ListCustomDimensionsPage(
-        PageContext<ListCustomDimensionsRequest, ListCustomDimensionsResponse, CustomDimension>
+        @Nullable
+            PageContext<ListCustomDimensionsRequest, ListCustomDimensionsResponse, CustomDimension>
             context,
-        ListCustomDimensionsResponse response) {
+        @Nullable ListCustomDimensionsResponse response) {
       super(context, response);
     }
 
@@ -23711,15 +24845,17 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomDimensionsPage createPage(
-        PageContext<ListCustomDimensionsRequest, ListCustomDimensionsResponse, CustomDimension>
+        @Nullable
+            PageContext<ListCustomDimensionsRequest, ListCustomDimensionsResponse, CustomDimension>
             context,
-        ListCustomDimensionsResponse response) {
+        @Nullable ListCustomDimensionsResponse response) {
       return new ListCustomDimensionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomDimensionsPage> createPageAsync(
-        PageContext<ListCustomDimensionsRequest, ListCustomDimensionsResponse, CustomDimension>
+        @Nullable
+            PageContext<ListCustomDimensionsRequest, ListCustomDimensionsResponse, CustomDimension>
             context,
         ApiFuture<ListCustomDimensionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -23735,7 +24871,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListCustomDimensionsFixedSizeCollection> {
 
     private ListCustomDimensionsFixedSizeCollection(
-        List<ListCustomDimensionsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomDimensionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23745,7 +24881,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomDimensionsFixedSizeCollection createCollection(
-        List<ListCustomDimensionsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomDimensionsPage> pages, int collectionSize) {
       return new ListCustomDimensionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23782,8 +24918,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListCustomMetricsPage> {
 
     private ListCustomMetricsPage(
-        PageContext<ListCustomMetricsRequest, ListCustomMetricsResponse, CustomMetric> context,
-        ListCustomMetricsResponse response) {
+        @Nullable PageContext<ListCustomMetricsRequest, ListCustomMetricsResponse, CustomMetric>
+            context,
+        @Nullable ListCustomMetricsResponse response) {
       super(context, response);
     }
 
@@ -23793,14 +24930,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomMetricsPage createPage(
-        PageContext<ListCustomMetricsRequest, ListCustomMetricsResponse, CustomMetric> context,
-        ListCustomMetricsResponse response) {
+        @Nullable PageContext<ListCustomMetricsRequest, ListCustomMetricsResponse, CustomMetric>
+            context,
+        @Nullable ListCustomMetricsResponse response) {
       return new ListCustomMetricsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomMetricsPage> createPageAsync(
-        PageContext<ListCustomMetricsRequest, ListCustomMetricsResponse, CustomMetric> context,
+        @Nullable PageContext<ListCustomMetricsRequest, ListCustomMetricsResponse, CustomMetric>
+            context,
         ApiFuture<ListCustomMetricsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -23815,7 +24954,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListCustomMetricsFixedSizeCollection> {
 
     private ListCustomMetricsFixedSizeCollection(
-        List<ListCustomMetricsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomMetricsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23825,7 +24964,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomMetricsFixedSizeCollection createCollection(
-        List<ListCustomMetricsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomMetricsPage> pages, int collectionSize) {
       return new ListCustomMetricsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23859,8 +24998,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListDataStreamsRequest, ListDataStreamsResponse, DataStream, ListDataStreamsPage> {
 
     private ListDataStreamsPage(
-        PageContext<ListDataStreamsRequest, ListDataStreamsResponse, DataStream> context,
-        ListDataStreamsResponse response) {
+        @Nullable PageContext<ListDataStreamsRequest, ListDataStreamsResponse, DataStream> context,
+        @Nullable ListDataStreamsResponse response) {
       super(context, response);
     }
 
@@ -23870,14 +25009,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataStreamsPage createPage(
-        PageContext<ListDataStreamsRequest, ListDataStreamsResponse, DataStream> context,
-        ListDataStreamsResponse response) {
+        @Nullable PageContext<ListDataStreamsRequest, ListDataStreamsResponse, DataStream> context,
+        @Nullable ListDataStreamsResponse response) {
       return new ListDataStreamsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataStreamsPage> createPageAsync(
-        PageContext<ListDataStreamsRequest, ListDataStreamsResponse, DataStream> context,
+        @Nullable PageContext<ListDataStreamsRequest, ListDataStreamsResponse, DataStream> context,
         ApiFuture<ListDataStreamsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -23892,7 +25031,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListDataStreamsFixedSizeCollection> {
 
     private ListDataStreamsFixedSizeCollection(
-        List<ListDataStreamsPage> pages, int collectionSize) {
+        @Nullable List<ListDataStreamsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23902,7 +25041,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataStreamsFixedSizeCollection createCollection(
-        List<ListDataStreamsPage> pages, int collectionSize) {
+        @Nullable List<ListDataStreamsPage> pages, int collectionSize) {
       return new ListDataStreamsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -23936,8 +25075,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAudiencesRequest, ListAudiencesResponse, Audience, ListAudiencesPage> {
 
     private ListAudiencesPage(
-        PageContext<ListAudiencesRequest, ListAudiencesResponse, Audience> context,
-        ListAudiencesResponse response) {
+        @Nullable PageContext<ListAudiencesRequest, ListAudiencesResponse, Audience> context,
+        @Nullable ListAudiencesResponse response) {
       super(context, response);
     }
 
@@ -23947,14 +25086,14 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAudiencesPage createPage(
-        PageContext<ListAudiencesRequest, ListAudiencesResponse, Audience> context,
-        ListAudiencesResponse response) {
+        @Nullable PageContext<ListAudiencesRequest, ListAudiencesResponse, Audience> context,
+        @Nullable ListAudiencesResponse response) {
       return new ListAudiencesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAudiencesPage> createPageAsync(
-        PageContext<ListAudiencesRequest, ListAudiencesResponse, Audience> context,
+        @Nullable PageContext<ListAudiencesRequest, ListAudiencesResponse, Audience> context,
         ApiFuture<ListAudiencesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -23968,7 +25107,8 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAudiencesPage,
           ListAudiencesFixedSizeCollection> {
 
-    private ListAudiencesFixedSizeCollection(List<ListAudiencesPage> pages, int collectionSize) {
+    private ListAudiencesFixedSizeCollection(
+        @Nullable List<ListAudiencesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -23978,7 +25118,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAudiencesFixedSizeCollection createCollection(
-        List<ListAudiencesPage> pages, int collectionSize) {
+        @Nullable List<ListAudiencesPage> pages, int collectionSize) {
       return new ListAudiencesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24016,9 +25156,11 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSearchAds360LinksPage> {
 
     private ListSearchAds360LinksPage(
-        PageContext<ListSearchAds360LinksRequest, ListSearchAds360LinksResponse, SearchAds360Link>
+        @Nullable
+            PageContext<
+                ListSearchAds360LinksRequest, ListSearchAds360LinksResponse, SearchAds360Link>
             context,
-        ListSearchAds360LinksResponse response) {
+        @Nullable ListSearchAds360LinksResponse response) {
       super(context, response);
     }
 
@@ -24028,15 +25170,19 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSearchAds360LinksPage createPage(
-        PageContext<ListSearchAds360LinksRequest, ListSearchAds360LinksResponse, SearchAds360Link>
+        @Nullable
+            PageContext<
+                ListSearchAds360LinksRequest, ListSearchAds360LinksResponse, SearchAds360Link>
             context,
-        ListSearchAds360LinksResponse response) {
+        @Nullable ListSearchAds360LinksResponse response) {
       return new ListSearchAds360LinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSearchAds360LinksPage> createPageAsync(
-        PageContext<ListSearchAds360LinksRequest, ListSearchAds360LinksResponse, SearchAds360Link>
+        @Nullable
+            PageContext<
+                ListSearchAds360LinksRequest, ListSearchAds360LinksResponse, SearchAds360Link>
             context,
         ApiFuture<ListSearchAds360LinksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -24052,7 +25198,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSearchAds360LinksFixedSizeCollection> {
 
     private ListSearchAds360LinksFixedSizeCollection(
-        List<ListSearchAds360LinksPage> pages, int collectionSize) {
+        @Nullable List<ListSearchAds360LinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24062,7 +25208,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSearchAds360LinksFixedSizeCollection createCollection(
-        List<ListSearchAds360LinksPage> pages, int collectionSize) {
+        @Nullable List<ListSearchAds360LinksPage> pages, int collectionSize) {
       return new ListSearchAds360LinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24099,8 +25245,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAccessBindingsPage> {
 
     private ListAccessBindingsPage(
-        PageContext<ListAccessBindingsRequest, ListAccessBindingsResponse, AccessBinding> context,
-        ListAccessBindingsResponse response) {
+        @Nullable PageContext<ListAccessBindingsRequest, ListAccessBindingsResponse, AccessBinding>
+            context,
+        @Nullable ListAccessBindingsResponse response) {
       super(context, response);
     }
 
@@ -24110,14 +25257,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccessBindingsPage createPage(
-        PageContext<ListAccessBindingsRequest, ListAccessBindingsResponse, AccessBinding> context,
-        ListAccessBindingsResponse response) {
+        @Nullable PageContext<ListAccessBindingsRequest, ListAccessBindingsResponse, AccessBinding>
+            context,
+        @Nullable ListAccessBindingsResponse response) {
       return new ListAccessBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccessBindingsPage> createPageAsync(
-        PageContext<ListAccessBindingsRequest, ListAccessBindingsResponse, AccessBinding> context,
+        @Nullable PageContext<ListAccessBindingsRequest, ListAccessBindingsResponse, AccessBinding>
+            context,
         ApiFuture<ListAccessBindingsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -24132,7 +25281,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAccessBindingsFixedSizeCollection> {
 
     private ListAccessBindingsFixedSizeCollection(
-        List<ListAccessBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListAccessBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24142,7 +25291,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccessBindingsFixedSizeCollection createCollection(
-        List<ListAccessBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListAccessBindingsPage> pages, int collectionSize) {
       return new ListAccessBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24180,9 +25329,10 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListExpandedDataSetsPage> {
 
     private ListExpandedDataSetsPage(
-        PageContext<ListExpandedDataSetsRequest, ListExpandedDataSetsResponse, ExpandedDataSet>
+        @Nullable
+            PageContext<ListExpandedDataSetsRequest, ListExpandedDataSetsResponse, ExpandedDataSet>
             context,
-        ListExpandedDataSetsResponse response) {
+        @Nullable ListExpandedDataSetsResponse response) {
       super(context, response);
     }
 
@@ -24192,15 +25342,17 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListExpandedDataSetsPage createPage(
-        PageContext<ListExpandedDataSetsRequest, ListExpandedDataSetsResponse, ExpandedDataSet>
+        @Nullable
+            PageContext<ListExpandedDataSetsRequest, ListExpandedDataSetsResponse, ExpandedDataSet>
             context,
-        ListExpandedDataSetsResponse response) {
+        @Nullable ListExpandedDataSetsResponse response) {
       return new ListExpandedDataSetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExpandedDataSetsPage> createPageAsync(
-        PageContext<ListExpandedDataSetsRequest, ListExpandedDataSetsResponse, ExpandedDataSet>
+        @Nullable
+            PageContext<ListExpandedDataSetsRequest, ListExpandedDataSetsResponse, ExpandedDataSet>
             context,
         ApiFuture<ListExpandedDataSetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -24216,7 +25368,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListExpandedDataSetsFixedSizeCollection> {
 
     private ListExpandedDataSetsFixedSizeCollection(
-        List<ListExpandedDataSetsPage> pages, int collectionSize) {
+        @Nullable List<ListExpandedDataSetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24226,7 +25378,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListExpandedDataSetsFixedSizeCollection createCollection(
-        List<ListExpandedDataSetsPage> pages, int collectionSize) {
+        @Nullable List<ListExpandedDataSetsPage> pages, int collectionSize) {
       return new ListExpandedDataSetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24263,8 +25415,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListChannelGroupsPage> {
 
     private ListChannelGroupsPage(
-        PageContext<ListChannelGroupsRequest, ListChannelGroupsResponse, ChannelGroup> context,
-        ListChannelGroupsResponse response) {
+        @Nullable PageContext<ListChannelGroupsRequest, ListChannelGroupsResponse, ChannelGroup>
+            context,
+        @Nullable ListChannelGroupsResponse response) {
       super(context, response);
     }
 
@@ -24274,14 +25427,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelGroupsPage createPage(
-        PageContext<ListChannelGroupsRequest, ListChannelGroupsResponse, ChannelGroup> context,
-        ListChannelGroupsResponse response) {
+        @Nullable PageContext<ListChannelGroupsRequest, ListChannelGroupsResponse, ChannelGroup>
+            context,
+        @Nullable ListChannelGroupsResponse response) {
       return new ListChannelGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChannelGroupsPage> createPageAsync(
-        PageContext<ListChannelGroupsRequest, ListChannelGroupsResponse, ChannelGroup> context,
+        @Nullable PageContext<ListChannelGroupsRequest, ListChannelGroupsResponse, ChannelGroup>
+            context,
         ApiFuture<ListChannelGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -24296,7 +25451,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListChannelGroupsFixedSizeCollection> {
 
     private ListChannelGroupsFixedSizeCollection(
-        List<ListChannelGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24306,7 +25461,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelGroupsFixedSizeCollection createCollection(
-        List<ListChannelGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelGroupsPage> pages, int collectionSize) {
       return new ListChannelGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24343,8 +25498,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListBigQueryLinksPage> {
 
     private ListBigQueryLinksPage(
-        PageContext<ListBigQueryLinksRequest, ListBigQueryLinksResponse, BigQueryLink> context,
-        ListBigQueryLinksResponse response) {
+        @Nullable PageContext<ListBigQueryLinksRequest, ListBigQueryLinksResponse, BigQueryLink>
+            context,
+        @Nullable ListBigQueryLinksResponse response) {
       super(context, response);
     }
 
@@ -24354,14 +25510,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListBigQueryLinksPage createPage(
-        PageContext<ListBigQueryLinksRequest, ListBigQueryLinksResponse, BigQueryLink> context,
-        ListBigQueryLinksResponse response) {
+        @Nullable PageContext<ListBigQueryLinksRequest, ListBigQueryLinksResponse, BigQueryLink>
+            context,
+        @Nullable ListBigQueryLinksResponse response) {
       return new ListBigQueryLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBigQueryLinksPage> createPageAsync(
-        PageContext<ListBigQueryLinksRequest, ListBigQueryLinksResponse, BigQueryLink> context,
+        @Nullable PageContext<ListBigQueryLinksRequest, ListBigQueryLinksResponse, BigQueryLink>
+            context,
         ApiFuture<ListBigQueryLinksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -24376,7 +25534,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListBigQueryLinksFixedSizeCollection> {
 
     private ListBigQueryLinksFixedSizeCollection(
-        List<ListBigQueryLinksPage> pages, int collectionSize) {
+        @Nullable List<ListBigQueryLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24386,7 +25544,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListBigQueryLinksFixedSizeCollection createCollection(
-        List<ListBigQueryLinksPage> pages, int collectionSize) {
+        @Nullable List<ListBigQueryLinksPage> pages, int collectionSize) {
       return new ListBigQueryLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24420,8 +25578,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink, ListAdSenseLinksPage> {
 
     private ListAdSenseLinksPage(
-        PageContext<ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink> context,
-        ListAdSenseLinksResponse response) {
+        @Nullable PageContext<ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink>
+            context,
+        @Nullable ListAdSenseLinksResponse response) {
       super(context, response);
     }
 
@@ -24431,14 +25590,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdSenseLinksPage createPage(
-        PageContext<ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink> context,
-        ListAdSenseLinksResponse response) {
+        @Nullable PageContext<ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink>
+            context,
+        @Nullable ListAdSenseLinksResponse response) {
       return new ListAdSenseLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAdSenseLinksPage> createPageAsync(
-        PageContext<ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink> context,
+        @Nullable PageContext<ListAdSenseLinksRequest, ListAdSenseLinksResponse, AdSenseLink>
+            context,
         ApiFuture<ListAdSenseLinksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -24453,7 +25614,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListAdSenseLinksFixedSizeCollection> {
 
     private ListAdSenseLinksFixedSizeCollection(
-        List<ListAdSenseLinksPage> pages, int collectionSize) {
+        @Nullable List<ListAdSenseLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24463,7 +25624,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdSenseLinksFixedSizeCollection createCollection(
-        List<ListAdSenseLinksPage> pages, int collectionSize) {
+        @Nullable List<ListAdSenseLinksPage> pages, int collectionSize) {
       return new ListAdSenseLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24501,9 +25662,10 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListEventCreateRulesPage> {
 
     private ListEventCreateRulesPage(
-        PageContext<ListEventCreateRulesRequest, ListEventCreateRulesResponse, EventCreateRule>
+        @Nullable
+            PageContext<ListEventCreateRulesRequest, ListEventCreateRulesResponse, EventCreateRule>
             context,
-        ListEventCreateRulesResponse response) {
+        @Nullable ListEventCreateRulesResponse response) {
       super(context, response);
     }
 
@@ -24513,15 +25675,17 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListEventCreateRulesPage createPage(
-        PageContext<ListEventCreateRulesRequest, ListEventCreateRulesResponse, EventCreateRule>
+        @Nullable
+            PageContext<ListEventCreateRulesRequest, ListEventCreateRulesResponse, EventCreateRule>
             context,
-        ListEventCreateRulesResponse response) {
+        @Nullable ListEventCreateRulesResponse response) {
       return new ListEventCreateRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEventCreateRulesPage> createPageAsync(
-        PageContext<ListEventCreateRulesRequest, ListEventCreateRulesResponse, EventCreateRule>
+        @Nullable
+            PageContext<ListEventCreateRulesRequest, ListEventCreateRulesResponse, EventCreateRule>
             context,
         ApiFuture<ListEventCreateRulesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -24537,7 +25701,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListEventCreateRulesFixedSizeCollection> {
 
     private ListEventCreateRulesFixedSizeCollection(
-        List<ListEventCreateRulesPage> pages, int collectionSize) {
+        @Nullable List<ListEventCreateRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24547,7 +25711,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListEventCreateRulesFixedSizeCollection createCollection(
-        List<ListEventCreateRulesPage> pages, int collectionSize) {
+        @Nullable List<ListEventCreateRulesPage> pages, int collectionSize) {
       return new ListEventCreateRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24584,8 +25748,9 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListEventEditRulesPage> {
 
     private ListEventEditRulesPage(
-        PageContext<ListEventEditRulesRequest, ListEventEditRulesResponse, EventEditRule> context,
-        ListEventEditRulesResponse response) {
+        @Nullable PageContext<ListEventEditRulesRequest, ListEventEditRulesResponse, EventEditRule>
+            context,
+        @Nullable ListEventEditRulesResponse response) {
       super(context, response);
     }
 
@@ -24595,14 +25760,16 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListEventEditRulesPage createPage(
-        PageContext<ListEventEditRulesRequest, ListEventEditRulesResponse, EventEditRule> context,
-        ListEventEditRulesResponse response) {
+        @Nullable PageContext<ListEventEditRulesRequest, ListEventEditRulesResponse, EventEditRule>
+            context,
+        @Nullable ListEventEditRulesResponse response) {
       return new ListEventEditRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEventEditRulesPage> createPageAsync(
-        PageContext<ListEventEditRulesRequest, ListEventEditRulesResponse, EventEditRule> context,
+        @Nullable PageContext<ListEventEditRulesRequest, ListEventEditRulesResponse, EventEditRule>
+            context,
         ApiFuture<ListEventEditRulesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -24617,7 +25784,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListEventEditRulesFixedSizeCollection> {
 
     private ListEventEditRulesFixedSizeCollection(
-        List<ListEventEditRulesPage> pages, int collectionSize) {
+        @Nullable List<ListEventEditRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24627,7 +25794,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListEventEditRulesFixedSizeCollection createCollection(
-        List<ListEventEditRulesPage> pages, int collectionSize) {
+        @Nullable List<ListEventEditRulesPage> pages, int collectionSize) {
       return new ListEventEditRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24665,9 +25832,11 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListCalculatedMetricsPage> {
 
     private ListCalculatedMetricsPage(
-        PageContext<ListCalculatedMetricsRequest, ListCalculatedMetricsResponse, CalculatedMetric>
+        @Nullable
+            PageContext<
+                ListCalculatedMetricsRequest, ListCalculatedMetricsResponse, CalculatedMetric>
             context,
-        ListCalculatedMetricsResponse response) {
+        @Nullable ListCalculatedMetricsResponse response) {
       super(context, response);
     }
 
@@ -24677,15 +25846,19 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListCalculatedMetricsPage createPage(
-        PageContext<ListCalculatedMetricsRequest, ListCalculatedMetricsResponse, CalculatedMetric>
+        @Nullable
+            PageContext<
+                ListCalculatedMetricsRequest, ListCalculatedMetricsResponse, CalculatedMetric>
             context,
-        ListCalculatedMetricsResponse response) {
+        @Nullable ListCalculatedMetricsResponse response) {
       return new ListCalculatedMetricsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCalculatedMetricsPage> createPageAsync(
-        PageContext<ListCalculatedMetricsRequest, ListCalculatedMetricsResponse, CalculatedMetric>
+        @Nullable
+            PageContext<
+                ListCalculatedMetricsRequest, ListCalculatedMetricsResponse, CalculatedMetric>
             context,
         ApiFuture<ListCalculatedMetricsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -24701,7 +25874,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListCalculatedMetricsFixedSizeCollection> {
 
     private ListCalculatedMetricsFixedSizeCollection(
-        List<ListCalculatedMetricsPage> pages, int collectionSize) {
+        @Nullable List<ListCalculatedMetricsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24711,7 +25884,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListCalculatedMetricsFixedSizeCollection createCollection(
-        List<ListCalculatedMetricsPage> pages, int collectionSize) {
+        @Nullable List<ListCalculatedMetricsPage> pages, int collectionSize) {
       return new ListCalculatedMetricsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24753,12 +25926,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListRollupPropertySourceLinksPage> {
 
     private ListRollupPropertySourceLinksPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRollupPropertySourceLinksRequest,
                 ListRollupPropertySourceLinksResponse,
                 RollupPropertySourceLink>
             context,
-        ListRollupPropertySourceLinksResponse response) {
+        @Nullable ListRollupPropertySourceLinksResponse response) {
       super(context, response);
     }
 
@@ -24768,18 +25942,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListRollupPropertySourceLinksPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRollupPropertySourceLinksRequest,
                 ListRollupPropertySourceLinksResponse,
                 RollupPropertySourceLink>
             context,
-        ListRollupPropertySourceLinksResponse response) {
+        @Nullable ListRollupPropertySourceLinksResponse response) {
       return new ListRollupPropertySourceLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRollupPropertySourceLinksPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRollupPropertySourceLinksRequest,
                 ListRollupPropertySourceLinksResponse,
                 RollupPropertySourceLink>
@@ -24798,7 +25974,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListRollupPropertySourceLinksFixedSizeCollection> {
 
     private ListRollupPropertySourceLinksFixedSizeCollection(
-        List<ListRollupPropertySourceLinksPage> pages, int collectionSize) {
+        @Nullable List<ListRollupPropertySourceLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24808,7 +25984,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListRollupPropertySourceLinksFixedSizeCollection createCollection(
-        List<ListRollupPropertySourceLinksPage> pages, int collectionSize) {
+        @Nullable List<ListRollupPropertySourceLinksPage> pages, int collectionSize) {
       return new ListRollupPropertySourceLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24850,12 +26026,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSubpropertyEventFiltersPage> {
 
     private ListSubpropertyEventFiltersPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSubpropertyEventFiltersRequest,
                 ListSubpropertyEventFiltersResponse,
                 SubpropertyEventFilter>
             context,
-        ListSubpropertyEventFiltersResponse response) {
+        @Nullable ListSubpropertyEventFiltersResponse response) {
       super(context, response);
     }
 
@@ -24865,18 +26042,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubpropertyEventFiltersPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSubpropertyEventFiltersRequest,
                 ListSubpropertyEventFiltersResponse,
                 SubpropertyEventFilter>
             context,
-        ListSubpropertyEventFiltersResponse response) {
+        @Nullable ListSubpropertyEventFiltersResponse response) {
       return new ListSubpropertyEventFiltersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSubpropertyEventFiltersPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSubpropertyEventFiltersRequest,
                 ListSubpropertyEventFiltersResponse,
                 SubpropertyEventFilter>
@@ -24895,7 +26074,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSubpropertyEventFiltersFixedSizeCollection> {
 
     private ListSubpropertyEventFiltersFixedSizeCollection(
-        List<ListSubpropertyEventFiltersPage> pages, int collectionSize) {
+        @Nullable List<ListSubpropertyEventFiltersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -24905,7 +26084,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubpropertyEventFiltersFixedSizeCollection createCollection(
-        List<ListSubpropertyEventFiltersPage> pages, int collectionSize) {
+        @Nullable List<ListSubpropertyEventFiltersPage> pages, int collectionSize) {
       return new ListSubpropertyEventFiltersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -24947,12 +26126,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListReportingDataAnnotationsPage> {
 
     private ListReportingDataAnnotationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReportingDataAnnotationsRequest,
                 ListReportingDataAnnotationsResponse,
                 ReportingDataAnnotation>
             context,
-        ListReportingDataAnnotationsResponse response) {
+        @Nullable ListReportingDataAnnotationsResponse response) {
       super(context, response);
     }
 
@@ -24962,18 +26142,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListReportingDataAnnotationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReportingDataAnnotationsRequest,
                 ListReportingDataAnnotationsResponse,
                 ReportingDataAnnotation>
             context,
-        ListReportingDataAnnotationsResponse response) {
+        @Nullable ListReportingDataAnnotationsResponse response) {
       return new ListReportingDataAnnotationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReportingDataAnnotationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReportingDataAnnotationsRequest,
                 ListReportingDataAnnotationsResponse,
                 ReportingDataAnnotation>
@@ -24992,7 +26174,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListReportingDataAnnotationsFixedSizeCollection> {
 
     private ListReportingDataAnnotationsFixedSizeCollection(
-        List<ListReportingDataAnnotationsPage> pages, int collectionSize) {
+        @Nullable List<ListReportingDataAnnotationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -25002,7 +26184,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListReportingDataAnnotationsFixedSizeCollection createCollection(
-        List<ListReportingDataAnnotationsPage> pages, int collectionSize) {
+        @Nullable List<ListReportingDataAnnotationsPage> pages, int collectionSize) {
       return new ListReportingDataAnnotationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -25043,12 +26225,13 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSubpropertySyncConfigsPage> {
 
     private ListSubpropertySyncConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSubpropertySyncConfigsRequest,
                 ListSubpropertySyncConfigsResponse,
                 SubpropertySyncConfig>
             context,
-        ListSubpropertySyncConfigsResponse response) {
+        @Nullable ListSubpropertySyncConfigsResponse response) {
       super(context, response);
     }
 
@@ -25058,18 +26241,20 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubpropertySyncConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSubpropertySyncConfigsRequest,
                 ListSubpropertySyncConfigsResponse,
                 SubpropertySyncConfig>
             context,
-        ListSubpropertySyncConfigsResponse response) {
+        @Nullable ListSubpropertySyncConfigsResponse response) {
       return new ListSubpropertySyncConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSubpropertySyncConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSubpropertySyncConfigsRequest,
                 ListSubpropertySyncConfigsResponse,
                 SubpropertySyncConfig>
@@ -25088,7 +26273,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
           ListSubpropertySyncConfigsFixedSizeCollection> {
 
     private ListSubpropertySyncConfigsFixedSizeCollection(
-        List<ListSubpropertySyncConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListSubpropertySyncConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -25098,7 +26283,7 @@ public class AnalyticsAdminServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubpropertySyncConfigsFixedSizeCollection createCollection(
-        List<ListSubpropertySyncConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListSubpropertySyncConfigsPage> pages, int collectionSize) {
       return new ListSubpropertySyncConfigsFixedSizeCollection(pages, collectionSize);
     }
   }

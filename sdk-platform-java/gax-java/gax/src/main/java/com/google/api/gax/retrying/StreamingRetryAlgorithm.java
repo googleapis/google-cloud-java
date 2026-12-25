@@ -31,6 +31,8 @@ package com.google.api.gax.retrying;
 
 import com.google.api.core.InternalApi;
 import java.util.concurrent.CancellationException;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The streaming retry algorithm, which makes decision based either on the thrown exception and the
@@ -41,14 +43,16 @@ import java.util.concurrent.CancellationException;
  *
  * <p>Internal use only - public for technical reasons.
  */
+@NullMarked
 @InternalApi("For internal use only")
 public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<ResponseT> {
 
   /**
    * Instances that are created using this constructor will ignore the {@link RetryingContext} that
-   * is passed in to the retrying methods. Use {@link
-   * #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext)} to
-   * create an instance that will respect the {@link RetryingContext}.
+   * is passed in to the retrying methods. Use {@linkplain
+   * #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext, TimedRetryAlgorithmWithContext) the
+   * constructor that takes context-aware algorithms} to create an instance that will respect the
+   * {@link RetryingContext}.
    *
    * @deprecated use {@link #StreamingRetryAlgorithm(ResultRetryAlgorithmWithContext,
    *     TimedRetryAlgorithmWithContext)} instead
@@ -75,9 +79,9 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
    * <p>The attempt settings will be reset if the stream attempt produced any messages.
    */
   @Override
-  public TimedAttemptSettings createNextAttempt(
-      Throwable previousThrowable,
-      ResponseT previousResponse,
+  public @Nullable TimedAttemptSettings createNextAttempt(
+      @Nullable Throwable previousThrowable,
+      @Nullable ResponseT previousResponse,
       TimedAttemptSettings previousSettings) {
     return createNextAttempt(null, previousThrowable, previousResponse, previousSettings);
   }
@@ -88,10 +92,10 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
    * <p>The attempt settings will be reset if the stream attempt produced any messages.
    */
   @Override
-  public TimedAttemptSettings createNextAttempt(
-      RetryingContext context,
-      Throwable previousThrowable,
-      ResponseT previousResponse,
+  public @Nullable TimedAttemptSettings createNextAttempt(
+      @Nullable RetryingContext context,
+      @Nullable Throwable previousThrowable,
+      @Nullable ResponseT previousResponse,
       TimedAttemptSettings previousSettings) {
 
     if (previousThrowable instanceof ServerStreamingAttemptException) {
@@ -99,13 +103,26 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
           (ServerStreamingAttemptException) previousThrowable;
       previousThrowable = previousThrowable.getCause();
 
-      // If we have made progress in the last attempt, then reset the delays
+      // If we have made progress in the last attempt, then reset the delays and attempt counts.
+      // The next attempt is computed from a fresh baseline, so that result algorithms comparing
+      // the attempt count with the overall attempt count see the reset stream as a new sequence
+      // of attempts. The previous overall attempt count is then added back so that it keeps
+      // increasing across resets.
       if (attemptException.hasSeenResponses()) {
-        previousSettings =
+        int previousOverallAttemptCount = previousSettings.getOverallAttemptCount();
+        TimedAttemptSettings resetSettings =
             createFirstAttempt(context).toBuilder()
                 .setFirstAttemptStartTimeNanos(previousSettings.getFirstAttemptStartTimeNanos())
-                .setOverallAttemptCount(previousSettings.getOverallAttemptCount())
                 .build();
+        TimedAttemptSettings nextSettings =
+            super.createNextAttempt(context, previousThrowable, previousResponse, resetSettings);
+        if (nextSettings == null) {
+          return null;
+        }
+        return nextSettings.toBuilder()
+            .setOverallAttemptCount(
+                nextSettings.getOverallAttemptCount() + previousOverallAttemptCount)
+            .build();
       }
     }
 
@@ -120,8 +137,8 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
    */
   @Override
   public boolean shouldRetry(
-      Throwable previousThrowable,
-      ResponseT previousResponse,
+      @Nullable Throwable previousThrowable,
+      @Nullable ResponseT previousResponse,
       TimedAttemptSettings nextAttemptSettings)
       throws CancellationException {
     return shouldRetry(null, previousThrowable, previousResponse, nextAttemptSettings);
@@ -135,9 +152,9 @@ public final class StreamingRetryAlgorithm<ResponseT> extends RetryAlgorithm<Res
    */
   @Override
   public boolean shouldRetry(
-      RetryingContext context,
-      Throwable previousThrowable,
-      ResponseT previousResponse,
+      @Nullable RetryingContext context,
+      @Nullable Throwable previousThrowable,
+      @Nullable ResponseT previousResponse,
       TimedAttemptSettings nextAttemptSettings)
       throws CancellationException {
 

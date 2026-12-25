@@ -61,6 +61,7 @@ import com.google.cloud.compute.v1.GetRuleRegionNetworkFirewallPolicyRequest;
 import com.google.cloud.compute.v1.InsertRegionNetworkFirewallPolicyRequest;
 import com.google.cloud.compute.v1.ListRegionNetworkFirewallPoliciesRequest;
 import com.google.cloud.compute.v1.Operation;
+import com.google.cloud.compute.v1.PatchAssociationRegionNetworkFirewallPolicyRequest;
 import com.google.cloud.compute.v1.PatchRegionNetworkFirewallPolicyRequest;
 import com.google.cloud.compute.v1.PatchRuleRegionNetworkFirewallPolicyRequest;
 import com.google.cloud.compute.v1.Policy;
@@ -79,6 +80,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -95,8 +97,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of get:
  *
  * <pre>{@code
@@ -104,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RegionNetworkFirewallPoliciesStubSettings.Builder regionNetworkFirewallPoliciesSettingsBuilder =
  *     RegionNetworkFirewallPoliciesStubSettings.newBuilder();
  * regionNetworkFirewallPoliciesSettingsBuilder
@@ -127,20 +129,22 @@ import org.jspecify.annotations.NullMarked;
  *     regionNetworkFirewallPoliciesSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for addAssociation:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * addAssociation:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RegionNetworkFirewallPoliciesStubSettings.Builder regionNetworkFirewallPoliciesSettingsBuilder =
  *     RegionNetworkFirewallPoliciesStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -213,6 +217,11 @@ public class RegionNetworkFirewallPoliciesStubSettings
   private final UnaryCallSettings<PatchRegionNetworkFirewallPolicyRequest, Operation> patchSettings;
   private final OperationCallSettings<PatchRegionNetworkFirewallPolicyRequest, Operation, Operation>
       patchOperationSettings;
+  private final UnaryCallSettings<PatchAssociationRegionNetworkFirewallPolicyRequest, Operation>
+      patchAssociationSettings;
+  private final OperationCallSettings<
+          PatchAssociationRegionNetworkFirewallPolicyRequest, Operation, Operation>
+      patchAssociationOperationSettings;
   private final UnaryCallSettings<PatchRuleRegionNetworkFirewallPolicyRequest, Operation>
       patchRuleSettings;
   private final OperationCallSettings<
@@ -403,6 +412,19 @@ public class RegionNetworkFirewallPoliciesStubSettings
     return patchOperationSettings;
   }
 
+  /** Returns the object with the settings used for calls to patchAssociation. */
+  public UnaryCallSettings<PatchAssociationRegionNetworkFirewallPolicyRequest, Operation>
+      patchAssociationSettings() {
+    return patchAssociationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to patchAssociation. */
+  public OperationCallSettings<
+          PatchAssociationRegionNetworkFirewallPolicyRequest, Operation, Operation>
+      patchAssociationOperationSettings() {
+    return patchAssociationOperationSettings;
+  }
+
   /** Returns the object with the settings used for calls to patchRule. */
   public UnaryCallSettings<PatchRuleRegionNetworkFirewallPolicyRequest, Operation>
       patchRuleSettings() {
@@ -515,7 +537,8 @@ public class RegionNetworkFirewallPoliciesStubSettings
             GaxProperties.getLibraryVersion(RegionNetworkFirewallPoliciesStubSettings.class))
         .setTransportToken(
             GaxHttpJsonProperties.getHttpJsonTokenName(),
-            GaxHttpJsonProperties.getHttpJsonVersion());
+            GaxHttpJsonProperties.getHttpJsonVersion())
+        .setApiVersionToken("2026-11-01");
   }
 
   /** Returns a new builder for this class. */
@@ -524,7 +547,7 @@ public class RegionNetworkFirewallPoliciesStubSettings
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -554,6 +577,8 @@ public class RegionNetworkFirewallPoliciesStubSettings
     listSettings = settingsBuilder.listSettings().build();
     patchSettings = settingsBuilder.patchSettings().build();
     patchOperationSettings = settingsBuilder.patchOperationSettings().build();
+    patchAssociationSettings = settingsBuilder.patchAssociationSettings().build();
+    patchAssociationOperationSettings = settingsBuilder.patchAssociationOperationSettings().build();
     patchRuleSettings = settingsBuilder.patchRuleSettings().build();
     patchRuleOperationSettings = settingsBuilder.patchRuleOperationSettings().build();
     removeAssociationSettings = settingsBuilder.removeAssociationSettings().build();
@@ -626,6 +651,12 @@ public class RegionNetworkFirewallPoliciesStubSettings
     private final OperationCallSettings.Builder<
             PatchRegionNetworkFirewallPolicyRequest, Operation, Operation>
         patchOperationSettings;
+    private final UnaryCallSettings.Builder<
+            PatchAssociationRegionNetworkFirewallPolicyRequest, Operation>
+        patchAssociationSettings;
+    private final OperationCallSettings.Builder<
+            PatchAssociationRegionNetworkFirewallPolicyRequest, Operation, Operation>
+        patchAssociationOperationSettings;
     private final UnaryCallSettings.Builder<PatchRuleRegionNetworkFirewallPolicyRequest, Operation>
         patchRuleSettings;
     private final OperationCallSettings.Builder<
@@ -694,7 +725,7 @@ public class RegionNetworkFirewallPoliciesStubSettings
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       addAssociationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -715,6 +746,8 @@ public class RegionNetworkFirewallPoliciesStubSettings
       listSettings = PagedCallSettings.newBuilder(LIST_PAGE_STR_FACT);
       patchSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       patchOperationSettings = OperationCallSettings.newBuilder();
+      patchAssociationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      patchAssociationOperationSettings = OperationCallSettings.newBuilder();
       patchRuleSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       patchRuleOperationSettings = OperationCallSettings.newBuilder();
       removeAssociationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -738,6 +771,7 @@ public class RegionNetworkFirewallPoliciesStubSettings
               insertSettings,
               listSettings,
               patchSettings,
+              patchAssociationSettings,
               patchRuleSettings,
               removeAssociationSettings,
               removeRuleSettings,
@@ -767,6 +801,8 @@ public class RegionNetworkFirewallPoliciesStubSettings
       listSettings = settings.listSettings.toBuilder();
       patchSettings = settings.patchSettings.toBuilder();
       patchOperationSettings = settings.patchOperationSettings.toBuilder();
+      patchAssociationSettings = settings.patchAssociationSettings.toBuilder();
+      patchAssociationOperationSettings = settings.patchAssociationOperationSettings.toBuilder();
       patchRuleSettings = settings.patchRuleSettings.toBuilder();
       patchRuleOperationSettings = settings.patchRuleOperationSettings.toBuilder();
       removeAssociationSettings = settings.removeAssociationSettings.toBuilder();
@@ -790,6 +826,7 @@ public class RegionNetworkFirewallPoliciesStubSettings
               insertSettings,
               listSettings,
               patchSettings,
+              patchAssociationSettings,
               patchRuleSettings,
               removeAssociationSettings,
               removeRuleSettings,
@@ -867,6 +904,11 @@ public class RegionNetworkFirewallPoliciesStubSettings
 
       builder
           .patchSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
+          .patchAssociationSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
 
@@ -1025,6 +1067,31 @@ public class RegionNetworkFirewallPoliciesStubSettings
           .setInitialCallSettings(
               UnaryCallSettings
                   .<PatchRegionNetworkFirewallPolicyRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Operation.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(Operation.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(500L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(20000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(600000L))
+                      .build()));
+
+      builder
+          .patchAssociationOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<PatchAssociationRegionNetworkFirewallPolicyRequest, OperationSnapshot>
                       newUnaryCallSettingsBuilder()
                   .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
                   .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"))
@@ -1254,6 +1321,19 @@ public class RegionNetworkFirewallPoliciesStubSettings
             PatchRegionNetworkFirewallPolicyRequest, Operation, Operation>
         patchOperationSettings() {
       return patchOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to patchAssociation. */
+    public UnaryCallSettings.Builder<PatchAssociationRegionNetworkFirewallPolicyRequest, Operation>
+        patchAssociationSettings() {
+      return patchAssociationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to patchAssociation. */
+    public OperationCallSettings.Builder<
+            PatchAssociationRegionNetworkFirewallPolicyRequest, Operation, Operation>
+        patchAssociationOperationSettings() {
+      return patchAssociationOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to patchRule. */

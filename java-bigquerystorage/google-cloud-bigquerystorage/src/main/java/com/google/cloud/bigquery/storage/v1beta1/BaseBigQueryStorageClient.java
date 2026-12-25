@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
  *   TableReferenceProto.TableReference tableReference =
  *       TableReferenceProto.TableReference.newBuilder().build();
@@ -157,8 +158,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BaseBigQueryStorageSettings to
  * create(). For example:
@@ -170,13 +172,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BaseBigQueryStorageSettings baseBigQueryStorageSettings =
  *     BaseBigQueryStorageSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BaseBigQueryStorageClient baseBigQueryStorageClient =
  *     BaseBigQueryStorageClient.create(baseBigQueryStorageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * baseBigQueryStorageClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -186,11 +191,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BaseBigQueryStorageSettings baseBigQueryStorageSettings =
  *     BaseBigQueryStorageSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BaseBigQueryStorageClient baseBigQueryStorageClient =
  *     BaseBigQueryStorageClient.create(baseBigQueryStorageSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * baseBigQueryStorageClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -199,7 +207,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class BaseBigQueryStorageClient implements BackgroundResource {
-  private final BaseBigQueryStorageSettings settings;
+  private final @Nullable BaseBigQueryStorageSettings settings;
   private final BigQueryStorageStub stub;
 
   /** Constructs an instance of BaseBigQueryStorageClient with default settings. */
@@ -239,7 +247,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BaseBigQueryStorageSettings getSettings() {
+  public final @Nullable BaseBigQueryStorageSettings getSettings() {
     return settings;
   }
 
@@ -267,7 +275,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   TableReferenceProto.TableReference tableReference =
    *       TableReferenceProto.TableReference.newBuilder().build();
@@ -289,7 +297,9 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Storage.ReadSession createReadSession(
-      TableReferenceProto.TableReference tableReference, ProjectName parent, int requestedStreams) {
+      TableReferenceProto.TableReference tableReference,
+      @Nullable ProjectName parent,
+      int requestedStreams) {
     Storage.CreateReadSessionRequest request =
         Storage.CreateReadSessionRequest.newBuilder()
             .setTableReference(tableReference)
@@ -319,7 +329,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   TableReferenceProto.TableReference tableReference =
    *       TableReferenceProto.TableReference.newBuilder().build();
@@ -371,7 +381,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.CreateReadSessionRequest request =
    *       Storage.CreateReadSessionRequest.newBuilder()
@@ -396,8 +406,15 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new read session. A read session divides the contents of a BigQuery table into one or
-   * more streams, which can then be used to read data from the table. The read session also
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReadSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Creates a new read session. A read session divides the contents of a BigQuery table into one
+   * or more streams, which can then be used to read data from the table. The read session also
    * specifies properties of the data to be read, such as a list of columns or a push-down filter
    * describing the rows to be returned.
    *
@@ -414,7 +431,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.CreateReadSessionRequest request =
    *       Storage.CreateReadSessionRequest.newBuilder()
@@ -456,7 +473,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.ReadRowsRequest request =
    *       Storage.ReadRowsRequest.newBuilder()
@@ -487,7 +504,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.ReadSession session = Storage.ReadSession.newBuilder().build();
    *   int requestedStreams = 1017221410;
@@ -524,7 +541,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.BatchCreateReadSessionStreamsRequest request =
    *       Storage.BatchCreateReadSessionStreamsRequest.newBuilder()
@@ -546,7 +563,14 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates additional streams for a ReadSession. This API can be used to dynamically adjust the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateReadSessionStreams(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Creates additional streams for a ReadSession. This API can be used to dynamically adjust the
    * parallelism of a batch processing task upwards by adding additional workers.
    *
    * <p>Sample code:
@@ -556,7 +580,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.BatchCreateReadSessionStreamsRequest request =
    *       Storage.BatchCreateReadSessionStreamsRequest.newBuilder()
@@ -598,7 +622,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.Stream stream = Storage.Stream.newBuilder().build();
    *   baseBigQueryStorageClient.finalizeStream(stream);
@@ -635,7 +659,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.FinalizeStreamRequest request =
    *       Storage.FinalizeStreamRequest.newBuilder()
@@ -654,8 +678,14 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Causes a single stream in a ReadSession to gracefully stop. This API can be used to dynamically
-   * adjust the parallelism of a batch processing task downwards without losing data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code finalizeStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Causes a single stream in a ReadSession to gracefully stop. This API can be used to
+   * dynamically adjust the parallelism of a batch processing task downwards without losing data.
    *
    * <p>This API does not delete the stream -- it remains visible in the ReadSession, and any data
    * processed by the stream is not released to other streams. However, no additional data will be
@@ -673,7 +703,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.FinalizeStreamRequest request =
    *       Storage.FinalizeStreamRequest.newBuilder()
@@ -711,7 +741,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.Stream originalStream = Storage.Stream.newBuilder().build();
    *   Storage.SplitReadStreamResponse response =
@@ -749,7 +779,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.SplitReadStreamRequest request =
    *       Storage.SplitReadStreamRequest.newBuilder()
@@ -770,8 +800,14 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Splits a given read stream into two Streams. These streams are referred to as the primary and
-   * the residual of the split. The original stream can still be read from in the same manner as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code splitReadStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BaseBigQueryStorageSettings}.
+   *
+   * <p>Splits a given read stream into two Streams. These streams are referred to as the primary
+   * and the residual of the split. The original stream can still be read from in the same manner as
    * before. Both of the returned streams can also be read from, and the total rows return by both
    * child streams will be the same as the rows read from the original stream.
    *
@@ -789,7 +825,7 @@ public class BaseBigQueryStorageClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BaseBigQueryStorageClient baseBigQueryStorageClient = BaseBigQueryStorageClient.create()) {
    *   Storage.SplitReadStreamRequest request =
    *       Storage.SplitReadStreamRequest.newBuilder()

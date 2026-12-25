@@ -21,6 +21,7 @@ import static com.google.storage.control.v2.StorageControlClient.ListFoldersPage
 import static com.google.storage.control.v2.StorageControlClient.ListIntelligenceFindingRevisionsPagedResponse;
 import static com.google.storage.control.v2.StorageControlClient.ListIntelligenceFindingsPagedResponse;
 import static com.google.storage.control.v2.StorageControlClient.ListManagedFoldersPagedResponse;
+import static com.google.storage.control.v2.StorageControlClient.ListRapidCachesPagedResponse;
 import static com.google.storage.control.v2.StorageControlClient.SummarizeIntelligenceFindingsPagedResponse;
 
 import com.google.api.core.ApiFunction;
@@ -48,6 +49,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -64,8 +66,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createFolder:
  *
  * <pre>{@code
@@ -73,7 +75,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * StorageControlSettings.Builder storageControlSettingsBuilder =
  *     StorageControlSettings.newBuilder();
  * storageControlSettingsBuilder
@@ -95,20 +97,22 @@ import org.jspecify.annotations.NullMarked;
  * StorageControlSettings storageControlSettings = storageControlSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for renameFolder:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * renameFolder:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * StorageControlSettings.Builder storageControlSettingsBuilder =
  *     StorageControlSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -202,6 +206,12 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
     return ((StorageControlStubSettings) getStubSettings()).listManagedFoldersSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateManagedFolder. */
+  public UnaryCallSettings<UpdateManagedFolderRequest, ManagedFolder>
+      updateManagedFolderSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).updateManagedFolderSettings();
+  }
+
   /** Returns the object with the settings used for calls to createAnywhereCache. */
   public UnaryCallSettings<CreateAnywhereCacheRequest, Operation> createAnywhereCacheSettings() {
     return ((StorageControlStubSettings) getStubSettings()).createAnywhereCacheSettings();
@@ -253,6 +263,51 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
           ListAnywhereCachesRequest, ListAnywhereCachesResponse, ListAnywhereCachesPagedResponse>
       listAnywhereCachesSettings() {
     return ((StorageControlStubSettings) getStubSettings()).listAnywhereCachesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createRapidCache. */
+  public UnaryCallSettings<CreateRapidCacheRequest, Operation> createRapidCacheSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).createRapidCacheSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createRapidCache. */
+  public OperationCallSettings<CreateRapidCacheRequest, RapidCache, CreateRapidCacheMetadata>
+      createRapidCacheOperationSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).createRapidCacheOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateRapidCache. */
+  public UnaryCallSettings<UpdateRapidCacheRequest, Operation> updateRapidCacheSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).updateRapidCacheSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateRapidCache. */
+  public OperationCallSettings<UpdateRapidCacheRequest, RapidCache, UpdateRapidCacheMetadata>
+      updateRapidCacheOperationSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).updateRapidCacheOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to disableRapidCache. */
+  public UnaryCallSettings<DisableRapidCacheRequest, Operation> disableRapidCacheSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).disableRapidCacheSettings();
+  }
+
+  /** Returns the object with the settings used for calls to disableRapidCache. */
+  public OperationCallSettings<DisableRapidCacheRequest, RapidCache, DisableRapidCacheMetadata>
+      disableRapidCacheOperationSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).disableRapidCacheOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getRapidCache. */
+  public UnaryCallSettings<GetRapidCacheRequest, RapidCache> getRapidCacheSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).getRapidCacheSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listRapidCaches. */
+  public PagedCallSettings<
+          ListRapidCachesRequest, ListRapidCachesResponse, ListRapidCachesPagedResponse>
+      listRapidCachesSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).listRapidCachesSettings();
   }
 
   /** Returns the object with the settings used for calls to getProjectIntelligenceConfig. */
@@ -354,6 +409,12 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
         .listIntelligenceFindingRevisionsSettings();
   }
 
+  /** Returns the object with the settings used for calls to viewObjectFullContext. */
+  public UnaryCallSettings<ViewObjectFullContextRequest, ObjectFullContext>
+      viewObjectFullContextSettings() {
+    return ((StorageControlStubSettings) getStubSettings()).viewObjectFullContextSettings();
+  }
+
   public static final StorageControlSettings create(StorageControlStubSettings stub)
       throws IOException {
     return new StorageControlSettings.Builder(stub.toBuilder()).build();
@@ -410,7 +471,7 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -430,7 +491,7 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(StorageControlStubSettings.newBuilder(clientContext));
     }
 
@@ -543,6 +604,12 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
       return getStubSettingsBuilder().listManagedFoldersSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateManagedFolder. */
+    public UnaryCallSettings.Builder<UpdateManagedFolderRequest, ManagedFolder>
+        updateManagedFolderSettings() {
+      return getStubSettingsBuilder().updateManagedFolderSettings();
+    }
+
     /** Returns the builder for the settings used for calls to createAnywhereCache. */
     public UnaryCallSettings.Builder<CreateAnywhereCacheRequest, Operation>
         createAnywhereCacheSettings() {
@@ -598,6 +665,57 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
             ListAnywhereCachesRequest, ListAnywhereCachesResponse, ListAnywhereCachesPagedResponse>
         listAnywhereCachesSettings() {
       return getStubSettingsBuilder().listAnywhereCachesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createRapidCache. */
+    public UnaryCallSettings.Builder<CreateRapidCacheRequest, Operation>
+        createRapidCacheSettings() {
+      return getStubSettingsBuilder().createRapidCacheSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createRapidCache. */
+    public OperationCallSettings.Builder<
+            CreateRapidCacheRequest, RapidCache, CreateRapidCacheMetadata>
+        createRapidCacheOperationSettings() {
+      return getStubSettingsBuilder().createRapidCacheOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateRapidCache. */
+    public UnaryCallSettings.Builder<UpdateRapidCacheRequest, Operation>
+        updateRapidCacheSettings() {
+      return getStubSettingsBuilder().updateRapidCacheSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateRapidCache. */
+    public OperationCallSettings.Builder<
+            UpdateRapidCacheRequest, RapidCache, UpdateRapidCacheMetadata>
+        updateRapidCacheOperationSettings() {
+      return getStubSettingsBuilder().updateRapidCacheOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to disableRapidCache. */
+    public UnaryCallSettings.Builder<DisableRapidCacheRequest, Operation>
+        disableRapidCacheSettings() {
+      return getStubSettingsBuilder().disableRapidCacheSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to disableRapidCache. */
+    public OperationCallSettings.Builder<
+            DisableRapidCacheRequest, RapidCache, DisableRapidCacheMetadata>
+        disableRapidCacheOperationSettings() {
+      return getStubSettingsBuilder().disableRapidCacheOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getRapidCache. */
+    public UnaryCallSettings.Builder<GetRapidCacheRequest, RapidCache> getRapidCacheSettings() {
+      return getStubSettingsBuilder().getRapidCacheSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listRapidCaches. */
+    public PagedCallSettings.Builder<
+            ListRapidCachesRequest, ListRapidCachesResponse, ListRapidCachesPagedResponse>
+        listRapidCachesSettings() {
+      return getStubSettingsBuilder().listRapidCachesSettings();
     }
 
     /** Returns the builder for the settings used for calls to getProjectIntelligenceConfig. */
@@ -693,6 +811,12 @@ public class StorageControlSettings extends ClientSettings<StorageControlSetting
             ListIntelligenceFindingRevisionsPagedResponse>
         listIntelligenceFindingRevisionsSettings() {
       return getStubSettingsBuilder().listIntelligenceFindingRevisionsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to viewObjectFullContext. */
+    public UnaryCallSettings.Builder<ViewObjectFullContextRequest, ObjectFullContext>
+        viewObjectFullContextSettings() {
+      return getStubSettingsBuilder().viewObjectFullContextSettings();
     }
 
     @Override

@@ -12,5 +12,5 @@
   "distribution_name": "com.google.ads-marketingplatform:admin",
   "api_id": "marketingplatformadminapi.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1603054"
 }

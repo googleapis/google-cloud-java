@@ -20,6 +20,7 @@ import static com.google.cloud.bigtable.admin.v2.BaseBigtableInstanceAdminClient
 import static com.google.cloud.bigtable.admin.v2.BaseBigtableInstanceAdminClient.ListHotTabletsPagedResponse;
 import static com.google.cloud.bigtable.admin.v2.BaseBigtableInstanceAdminClient.ListLogicalViewsPagedResponse;
 import static com.google.cloud.bigtable.admin.v2.BaseBigtableInstanceAdminClient.ListMaterializedViewsPagedResponse;
+import static com.google.cloud.bigtable.admin.v2.BaseBigtableInstanceAdminClient.ListMemoryLayersPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.gax.core.GoogleCredentialsProvider;
@@ -53,6 +54,7 @@ import com.google.bigtable.admin.v2.GetClusterRequest;
 import com.google.bigtable.admin.v2.GetInstanceRequest;
 import com.google.bigtable.admin.v2.GetLogicalViewRequest;
 import com.google.bigtable.admin.v2.GetMaterializedViewRequest;
+import com.google.bigtable.admin.v2.GetMemoryLayerRequest;
 import com.google.bigtable.admin.v2.Instance;
 import com.google.bigtable.admin.v2.ListAppProfilesRequest;
 import com.google.bigtable.admin.v2.ListAppProfilesResponse;
@@ -66,8 +68,11 @@ import com.google.bigtable.admin.v2.ListLogicalViewsRequest;
 import com.google.bigtable.admin.v2.ListLogicalViewsResponse;
 import com.google.bigtable.admin.v2.ListMaterializedViewsRequest;
 import com.google.bigtable.admin.v2.ListMaterializedViewsResponse;
+import com.google.bigtable.admin.v2.ListMemoryLayersRequest;
+import com.google.bigtable.admin.v2.ListMemoryLayersResponse;
 import com.google.bigtable.admin.v2.LogicalView;
 import com.google.bigtable.admin.v2.MaterializedView;
+import com.google.bigtable.admin.v2.MemoryLayer;
 import com.google.bigtable.admin.v2.PartialUpdateClusterMetadata;
 import com.google.bigtable.admin.v2.PartialUpdateClusterRequest;
 import com.google.bigtable.admin.v2.PartialUpdateInstanceRequest;
@@ -79,6 +84,8 @@ import com.google.bigtable.admin.v2.UpdateLogicalViewMetadata;
 import com.google.bigtable.admin.v2.UpdateLogicalViewRequest;
 import com.google.bigtable.admin.v2.UpdateMaterializedViewMetadata;
 import com.google.bigtable.admin.v2.UpdateMaterializedViewRequest;
+import com.google.bigtable.admin.v2.UpdateMemoryLayerMetadata;
+import com.google.bigtable.admin.v2.UpdateMemoryLayerRequest;
 import com.google.cloud.bigtable.admin.v2.stub.BigtableInstanceAdminStubSettings;
 import com.google.iam.v1.GetIamPolicyRequest;
 import com.google.iam.v1.Policy;
@@ -91,6 +98,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -107,8 +115,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getInstance:
  *
  * <pre>{@code
@@ -116,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BaseBigtableInstanceAdminSettings.Builder baseBigtableInstanceAdminSettingsBuilder =
  *     BaseBigtableInstanceAdminSettings.newBuilder();
  * baseBigtableInstanceAdminSettingsBuilder
@@ -139,20 +147,22 @@ import org.jspecify.annotations.NullMarked;
  *     baseBigtableInstanceAdminSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createInstance:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createInstance:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BaseBigtableInstanceAdminSettings.Builder baseBigtableInstanceAdminSettingsBuilder =
  *     BaseBigtableInstanceAdminSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -266,6 +276,30 @@ public class BaseBigtableInstanceAdminSettings
   /** Returns the object with the settings used for calls to deleteCluster. */
   public UnaryCallSettings<DeleteClusterRequest, Empty> deleteClusterSettings() {
     return ((BigtableInstanceAdminStubSettings) getStubSettings()).deleteClusterSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateMemoryLayer. */
+  public UnaryCallSettings<UpdateMemoryLayerRequest, Operation> updateMemoryLayerSettings() {
+    return ((BigtableInstanceAdminStubSettings) getStubSettings()).updateMemoryLayerSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateMemoryLayer. */
+  public OperationCallSettings<UpdateMemoryLayerRequest, MemoryLayer, UpdateMemoryLayerMetadata>
+      updateMemoryLayerOperationSettings() {
+    return ((BigtableInstanceAdminStubSettings) getStubSettings())
+        .updateMemoryLayerOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listMemoryLayers. */
+  public PagedCallSettings<
+          ListMemoryLayersRequest, ListMemoryLayersResponse, ListMemoryLayersPagedResponse>
+      listMemoryLayersSettings() {
+    return ((BigtableInstanceAdminStubSettings) getStubSettings()).listMemoryLayersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getMemoryLayer. */
+  public UnaryCallSettings<GetMemoryLayerRequest, MemoryLayer> getMemoryLayerSettings() {
+    return ((BigtableInstanceAdminStubSettings) getStubSettings()).getMemoryLayerSettings();
   }
 
   /** Returns the object with the settings used for calls to createAppProfile. */
@@ -458,7 +492,7 @@ public class BaseBigtableInstanceAdminSettings
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -479,7 +513,7 @@ public class BaseBigtableInstanceAdminSettings
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(BigtableInstanceAdminStubSettings.newBuilder(clientContext));
     }
 
@@ -605,6 +639,31 @@ public class BaseBigtableInstanceAdminSettings
     /** Returns the builder for the settings used for calls to deleteCluster. */
     public UnaryCallSettings.Builder<DeleteClusterRequest, Empty> deleteClusterSettings() {
       return getStubSettingsBuilder().deleteClusterSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateMemoryLayer. */
+    public UnaryCallSettings.Builder<UpdateMemoryLayerRequest, Operation>
+        updateMemoryLayerSettings() {
+      return getStubSettingsBuilder().updateMemoryLayerSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateMemoryLayer. */
+    public OperationCallSettings.Builder<
+            UpdateMemoryLayerRequest, MemoryLayer, UpdateMemoryLayerMetadata>
+        updateMemoryLayerOperationSettings() {
+      return getStubSettingsBuilder().updateMemoryLayerOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listMemoryLayers. */
+    public PagedCallSettings.Builder<
+            ListMemoryLayersRequest, ListMemoryLayersResponse, ListMemoryLayersPagedResponse>
+        listMemoryLayersSettings() {
+      return getStubSettingsBuilder().listMemoryLayersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getMemoryLayer. */
+    public UnaryCallSettings.Builder<GetMemoryLayerRequest, MemoryLayer> getMemoryLayerSettings() {
+      return getStubSettingsBuilder().getMemoryLayerSettings();
     }
 
     /** Returns the builder for the settings used for calls to createAppProfile. */

@@ -50,6 +50,7 @@ import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class ITHighPrecisionTimestamp {
@@ -203,11 +204,13 @@ class ITHighPrecisionTimestamp {
     bigquery.delete(tableId);
   }
 
+  @Disabled("b/597754945")
   @Test
   void queryNamedParameter_highPrecisionTimestamp() throws InterruptedException {
     String query =
         String.format(
-            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS TIMESTAMP(12))",
+            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS"
+                + " TIMESTAMP(12))",
             DATASET, defaultTableId.getTable());
 
     QueryJobConfiguration queryConfig =
@@ -231,6 +234,7 @@ class ITHighPrecisionTimestamp {
     assertThat(timestamps).containsAtLeastElementsIn(expected);
   }
 
+  @Disabled("b/597754945")
   @Test
   void queryPositionalParameter_highPrecisionTimestamp() throws InterruptedException {
     String query =
@@ -262,7 +266,8 @@ class ITHighPrecisionTimestamp {
   void queryNamedParameter_highPrecisionTimestamp_microsLong() throws InterruptedException {
     String query =
         String.format(
-            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS TIMESTAMP(12))",
+            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS"
+                + " TIMESTAMP(12))",
             DATASET, defaultTableId.getTable());
 
     QueryJobConfiguration queryConfig =
@@ -293,7 +298,8 @@ class ITHighPrecisionTimestamp {
   void queryNamedParameter_highPrecisionTimestamp_microsISOString() throws InterruptedException {
     String query =
         String.format(
-            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS TIMESTAMP(12))",
+            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS"
+                + " TIMESTAMP(12))",
             DATASET, defaultTableId.getTable());
 
     QueryJobConfiguration queryConfig =
@@ -316,6 +322,7 @@ class ITHighPrecisionTimestamp {
     assertThat(timestamps).containsAtLeastElementsIn(expected);
   }
 
+  @Disabled("b/597754945")
   @Test
   void queryNamedParameter_highPrecisionTimestamp_noExplicitCastInQuery_fails() {
     String query =

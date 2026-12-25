@@ -12,5 +12,5 @@
   "distribution_name": "com.google.shopping:google-shopping-merchant-promotions",
   "api_id": "merchantapi.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=171084\u0026template=555201"
 }

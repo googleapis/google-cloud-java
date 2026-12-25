@@ -40,10 +40,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.any;
 import static org.mockito.Mockito.anyInt;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoMoreInteractions;
 
+import com.google.api.core.ApiClock;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.NanoClock;
 import com.google.api.gax.retrying.FailingCallable.CustomException;
@@ -64,7 +66,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.mockito.Mock;
+import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 @ExtendWith(MockitoExtension.class)
@@ -78,6 +80,7 @@ public abstract class AbstractRetryingExecutorTest {
 
   @BeforeEach
   void setup() {
+    tracer = mock(ApiTracer.class, Mockito.withSettings().withoutAnnotations());
     scheduledExecutorService = Executors.newSingleThreadScheduledExecutor();
   }
 
@@ -91,7 +94,7 @@ public abstract class AbstractRetryingExecutorTest {
     return Stream.of(Arguments.of(false), Arguments.of(true));
   }
 
-  @Mock protected ApiTracer tracer;
+  protected ApiTracer tracer;
   protected RetryingContext retryingContext;
 
   protected abstract RetryingExecutorWithContext<String> getExecutor(
@@ -99,6 +102,10 @@ public abstract class AbstractRetryingExecutorTest {
 
   protected abstract RetryAlgorithm<String> getAlgorithm(
       RetrySettings retrySettings, int apocalypseCountDown, RuntimeException apocalypseException);
+
+  protected ApiClock getClock() {
+    return NanoClock.getDefaultClock();
+  }
 
   protected <T> void busyWaitForInitialResult(RetryingFuture<T> future, java.time.Duration timeout)
       throws TimeoutException {
@@ -354,7 +361,7 @@ public abstract class AbstractRetryingExecutorTest {
                 useContextRetrySettings
                     ? withCustomRetrySettings ? FAILING_RETRY_SETTINGS : FAST_RETRY_SETTINGS
                     : retrySettings,
-                NanoClock.getDefaultClock()));
+                getClock()));
 
     RetryingExecutorWithContext<String> executor = getExecutor(retryAlgorithm);
     FailingCallable callable = new FailingCallable(6, "request", "FAILURE", tracer);

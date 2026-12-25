@@ -18,6 +18,10 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.ContentBundleServiceClient.ListContentBundlesPagedResponse;
 
+import com.google.ads.admanager.v1.BatchActivateContentBundlesRequest;
+import com.google.ads.admanager.v1.BatchActivateContentBundlesResponse;
+import com.google.ads.admanager.v1.BatchDeactivateContentBundlesRequest;
+import com.google.ads.admanager.v1.BatchDeactivateContentBundlesResponse;
 import com.google.ads.admanager.v1.ContentBundle;
 import com.google.ads.admanager.v1.GetContentBundleRequest;
 import com.google.ads.admanager.v1.ListContentBundlesRequest;
@@ -53,6 +57,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -69,8 +74,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getContentBundle:
  *
  * <pre>{@code
@@ -78,7 +83,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ContentBundleServiceStubSettings.Builder contentBundleServiceSettingsBuilder =
  *     ContentBundleServiceStubSettings.newBuilder();
  * contentBundleServiceSettingsBuilder
@@ -101,9 +106,8 @@ import org.jspecify.annotations.NullMarked;
  *     contentBundleServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -121,6 +125,12 @@ public class ContentBundleServiceStubSettings
   private final PagedCallSettings<
           ListContentBundlesRequest, ListContentBundlesResponse, ListContentBundlesPagedResponse>
       listContentBundlesSettings;
+  private final UnaryCallSettings<
+          BatchActivateContentBundlesRequest, BatchActivateContentBundlesResponse>
+      batchActivateContentBundlesSettings;
+  private final UnaryCallSettings<
+          BatchDeactivateContentBundlesRequest, BatchDeactivateContentBundlesResponse>
+      batchDeactivateContentBundlesSettings;
 
   private static final PagedListDescriptor<
           ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle>
@@ -193,6 +203,19 @@ public class ContentBundleServiceStubSettings
     return listContentBundlesSettings;
   }
 
+  /** Returns the object with the settings used for calls to batchActivateContentBundles. */
+  public UnaryCallSettings<BatchActivateContentBundlesRequest, BatchActivateContentBundlesResponse>
+      batchActivateContentBundlesSettings() {
+    return batchActivateContentBundlesSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchDeactivateContentBundles. */
+  public UnaryCallSettings<
+          BatchDeactivateContentBundlesRequest, BatchDeactivateContentBundlesResponse>
+      batchDeactivateContentBundlesSettings() {
+    return batchDeactivateContentBundlesSettings;
+  }
+
   public ContentBundleServiceStub createStub() throws IOException {
     if (getTransportChannelProvider()
         .getTransportName()
@@ -263,7 +286,7 @@ public class ContentBundleServiceStubSettings
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -277,6 +300,10 @@ public class ContentBundleServiceStubSettings
 
     getContentBundleSettings = settingsBuilder.getContentBundleSettings().build();
     listContentBundlesSettings = settingsBuilder.listContentBundlesSettings().build();
+    batchActivateContentBundlesSettings =
+        settingsBuilder.batchActivateContentBundlesSettings().build();
+    batchDeactivateContentBundlesSettings =
+        settingsBuilder.batchDeactivateContentBundlesSettings().build();
   }
 
   @Override
@@ -297,6 +324,12 @@ public class ContentBundleServiceStubSettings
     private final PagedCallSettings.Builder<
             ListContentBundlesRequest, ListContentBundlesResponse, ListContentBundlesPagedResponse>
         listContentBundlesSettings;
+    private final UnaryCallSettings.Builder<
+            BatchActivateContentBundlesRequest, BatchActivateContentBundlesResponse>
+        batchActivateContentBundlesSettings;
+    private final UnaryCallSettings.Builder<
+            BatchDeactivateContentBundlesRequest, BatchDeactivateContentBundlesResponse>
+        batchDeactivateContentBundlesSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -321,15 +354,20 @@ public class ContentBundleServiceStubSettings
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       getContentBundleSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listContentBundlesSettings = PagedCallSettings.newBuilder(LIST_CONTENT_BUNDLES_PAGE_STR_FACT);
+      batchActivateContentBundlesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchDeactivateContentBundlesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getContentBundleSettings, listContentBundlesSettings);
+              getContentBundleSettings,
+              listContentBundlesSettings,
+              batchActivateContentBundlesSettings,
+              batchDeactivateContentBundlesSettings);
       initDefaults(this);
     }
 
@@ -338,10 +376,17 @@ public class ContentBundleServiceStubSettings
 
       getContentBundleSettings = settings.getContentBundleSettings.toBuilder();
       listContentBundlesSettings = settings.listContentBundlesSettings.toBuilder();
+      batchActivateContentBundlesSettings =
+          settings.batchActivateContentBundlesSettings.toBuilder();
+      batchDeactivateContentBundlesSettings =
+          settings.batchDeactivateContentBundlesSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getContentBundleSettings, listContentBundlesSettings);
+              getContentBundleSettings,
+              listContentBundlesSettings,
+              batchActivateContentBundlesSettings,
+              batchDeactivateContentBundlesSettings);
     }
 
     private static Builder createDefault() {
@@ -364,6 +409,16 @@ public class ContentBundleServiceStubSettings
 
       builder
           .listContentBundlesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchActivateContentBundlesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchDeactivateContentBundlesSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -396,6 +451,20 @@ public class ContentBundleServiceStubSettings
             ListContentBundlesRequest, ListContentBundlesResponse, ListContentBundlesPagedResponse>
         listContentBundlesSettings() {
       return listContentBundlesSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchActivateContentBundles. */
+    public UnaryCallSettings.Builder<
+            BatchActivateContentBundlesRequest, BatchActivateContentBundlesResponse>
+        batchActivateContentBundlesSettings() {
+      return batchActivateContentBundlesSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchDeactivateContentBundles. */
+    public UnaryCallSettings.Builder<
+            BatchDeactivateContentBundlesRequest, BatchDeactivateContentBundlesResponse>
+        batchDeactivateContentBundlesSettings() {
+      return batchDeactivateContentBundlesSettings;
     }
 
     @Override

@@ -53,6 +53,7 @@ import com.google.cloud.secretmanager.v1.CreateSecretRequest;
 import com.google.cloud.secretmanager.v1.DeleteSecretRequest;
 import com.google.cloud.secretmanager.v1.DestroySecretVersionRequest;
 import com.google.cloud.secretmanager.v1.DisableSecretVersionRequest;
+import com.google.cloud.secretmanager.v1.EnableManagedRotationRequest;
 import com.google.cloud.secretmanager.v1.EnableSecretVersionRequest;
 import com.google.cloud.secretmanager.v1.GetSecretRequest;
 import com.google.cloud.secretmanager.v1.GetSecretVersionRequest;
@@ -60,6 +61,7 @@ import com.google.cloud.secretmanager.v1.ListSecretVersionsRequest;
 import com.google.cloud.secretmanager.v1.ListSecretVersionsResponse;
 import com.google.cloud.secretmanager.v1.ListSecretsRequest;
 import com.google.cloud.secretmanager.v1.ListSecretsResponse;
+import com.google.cloud.secretmanager.v1.RotateSecretRequest;
 import com.google.cloud.secretmanager.v1.Secret;
 import com.google.cloud.secretmanager.v1.SecretVersion;
 import com.google.cloud.secretmanager.v1.UpdateSecretRequest;
@@ -78,6 +80,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -94,8 +97,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createSecret:
  *
  * <pre>{@code
@@ -103,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecretManagerServiceStubSettings.Builder secretManagerServiceSettingsBuilder =
  *     SecretManagerServiceStubSettings.newBuilder();
  * secretManagerServiceSettingsBuilder
@@ -126,9 +129,8 @@ import org.jspecify.annotations.NullMarked;
  *     secretManagerServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -162,6 +164,9 @@ public class SecretManagerServiceStubSettings
   private final UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings;
   private final UnaryCallSettings<TestIamPermissionsRequest, TestIamPermissionsResponse>
       testIamPermissionsSettings;
+  private final UnaryCallSettings<EnableManagedRotationRequest, SecretVersion>
+      enableManagedRotationSettings;
+  private final UnaryCallSettings<RotateSecretRequest, SecretVersion> rotateSecretSettings;
 
   private static final PagedListDescriptor<ListSecretsRequest, ListSecretsResponse, Secret>
       LIST_SECRETS_PAGE_STR_DESC =
@@ -356,6 +361,17 @@ public class SecretManagerServiceStubSettings
     return testIamPermissionsSettings;
   }
 
+  /** Returns the object with the settings used for calls to enableManagedRotation. */
+  public UnaryCallSettings<EnableManagedRotationRequest, SecretVersion>
+      enableManagedRotationSettings() {
+    return enableManagedRotationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to rotateSecret. */
+  public UnaryCallSettings<RotateSecretRequest, SecretVersion> rotateSecretSettings() {
+    return rotateSecretSettings;
+  }
+
   public SecretManagerServiceStub createStub() throws IOException {
     if (getTransportChannelProvider()
         .getTransportName()
@@ -455,7 +471,7 @@ public class SecretManagerServiceStubSettings
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -482,6 +498,8 @@ public class SecretManagerServiceStubSettings
     setIamPolicySettings = settingsBuilder.setIamPolicySettings().build();
     getIamPolicySettings = settingsBuilder.getIamPolicySettings().build();
     testIamPermissionsSettings = settingsBuilder.testIamPermissionsSettings().build();
+    enableManagedRotationSettings = settingsBuilder.enableManagedRotationSettings().build();
+    rotateSecretSettings = settingsBuilder.rotateSecretSettings().build();
   }
 
   @Override
@@ -523,6 +541,10 @@ public class SecretManagerServiceStubSettings
     private final UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings;
     private final UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
         testIamPermissionsSettings;
+    private final UnaryCallSettings.Builder<EnableManagedRotationRequest, SecretVersion>
+        enableManagedRotationSettings;
+    private final UnaryCallSettings.Builder<RotateSecretRequest, SecretVersion>
+        rotateSecretSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -570,7 +592,7 @@ public class SecretManagerServiceStubSettings
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listSecretsSettings = PagedCallSettings.newBuilder(LIST_SECRETS_PAGE_STR_FACT);
@@ -588,6 +610,8 @@ public class SecretManagerServiceStubSettings
       setIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       testIamPermissionsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      enableManagedRotationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      rotateSecretSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -605,7 +629,9 @@ public class SecretManagerServiceStubSettings
               destroySecretVersionSettings,
               setIamPolicySettings,
               getIamPolicySettings,
-              testIamPermissionsSettings);
+              testIamPermissionsSettings,
+              enableManagedRotationSettings,
+              rotateSecretSettings);
       initDefaults(this);
     }
 
@@ -627,6 +653,8 @@ public class SecretManagerServiceStubSettings
       setIamPolicySettings = settings.setIamPolicySettings.toBuilder();
       getIamPolicySettings = settings.getIamPolicySettings.toBuilder();
       testIamPermissionsSettings = settings.testIamPermissionsSettings.toBuilder();
+      enableManagedRotationSettings = settings.enableManagedRotationSettings.toBuilder();
+      rotateSecretSettings = settings.rotateSecretSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -644,7 +672,9 @@ public class SecretManagerServiceStubSettings
               destroySecretVersionSettings,
               setIamPolicySettings,
               getIamPolicySettings,
-              testIamPermissionsSettings);
+              testIamPermissionsSettings,
+              enableManagedRotationSettings,
+              rotateSecretSettings);
     }
 
     private static Builder createDefault() {
@@ -744,6 +774,16 @@ public class SecretManagerServiceStubSettings
 
       builder
           .testIamPermissionsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_0_params"));
+
+      builder
+          .enableManagedRotationSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_0_params"));
+
+      builder
+          .rotateSecretSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_0_params"));
 
@@ -849,6 +889,17 @@ public class SecretManagerServiceStubSettings
     public UnaryCallSettings.Builder<TestIamPermissionsRequest, TestIamPermissionsResponse>
         testIamPermissionsSettings() {
       return testIamPermissionsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to enableManagedRotation. */
+    public UnaryCallSettings.Builder<EnableManagedRotationRequest, SecretVersion>
+        enableManagedRotationSettings() {
+      return enableManagedRotationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to rotateSecret. */
+    public UnaryCallSettings.Builder<RotateSecretRequest, SecretVersion> rotateSecretSettings() {
+      return rotateSecretSettings;
     }
 
     @Override

@@ -32,10 +32,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The GlobalOrganizationOperations API.
+ *
+ * <p>This client uses GlobalOrganizationOperations version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -45,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
  *     GlobalOrganizationOperationsClient.create()) {
  *   String operation = "operation1662702951";
@@ -125,8 +128,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * GlobalOrganizationOperationsSettings to create(). For example:
@@ -138,13 +142,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GlobalOrganizationOperationsSettings globalOrganizationOperationsSettings =
  *     GlobalOrganizationOperationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
  *     GlobalOrganizationOperationsClient.create(globalOrganizationOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * globalOrganizationOperationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -154,11 +161,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GlobalOrganizationOperationsSettings globalOrganizationOperationsSettings =
  *     GlobalOrganizationOperationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
  *     GlobalOrganizationOperationsClient.create(globalOrganizationOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * globalOrganizationOperationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -166,7 +176,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GlobalOrganizationOperationsClient implements BackgroundResource {
-  private final GlobalOrganizationOperationsSettings settings;
+  private final @Nullable GlobalOrganizationOperationsSettings settings;
   private final GlobalOrganizationOperationsStub stub;
 
   /** Constructs an instance of GlobalOrganizationOperationsClient with default settings. */
@@ -210,7 +220,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GlobalOrganizationOperationsSettings getSettings() {
+  public final @Nullable GlobalOrganizationOperationsSettings getSettings() {
     return settings;
   }
 
@@ -229,7 +239,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   String operation = "operation1662702951";
@@ -258,7 +268,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   DeleteGlobalOrganizationOperationRequest request =
@@ -281,7 +291,13 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified Operations resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code delete(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GlobalOrganizationOperationsSettings}.
+   *
+   * <p>Deletes the specified Operations resource.
    *
    * <p>Sample code:
    *
@@ -290,7 +306,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   DeleteGlobalOrganizationOperationRequest request =
@@ -323,7 +339,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   String operation = "operation1662702951";
@@ -352,7 +368,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   GetGlobalOrganizationOperationRequest request =
@@ -373,7 +389,13 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified Operations resource. Gets a list of operations by making a `list()`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GlobalOrganizationOperationsSettings}.
+   *
+   * <p>Retrieves the specified Operations resource. Gets a list of operations by making a `list()`
    * request.
    *
    * <p>Sample code:
@@ -383,7 +405,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   GetGlobalOrganizationOperationRequest request =
@@ -413,7 +435,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   for (Operation element : globalOrganizationOperationsClient.list().iterateAll()) {
@@ -442,7 +464,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   ListGlobalOrganizationOperationsRequest request =
@@ -452,7 +474,6 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (Operation element : globalOrganizationOperationsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -478,7 +499,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   ListGlobalOrganizationOperationsRequest request =
@@ -488,7 +509,6 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<Operation> future =
    *       globalOrganizationOperationsClient.listPagedCallable().futureCall(request);
@@ -506,7 +526,14 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of Operation resources contained within the specified organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GlobalOrganizationOperationsSettings}.
+   *
+   * <p>Retrieves a list of Operation resources contained within the specified organization.
    *
    * <p>Sample code:
    *
@@ -515,7 +542,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalOrganizationOperationsClient globalOrganizationOperationsClient =
    *     GlobalOrganizationOperationsClient.create()) {
    *   ListGlobalOrganizationOperationsRequest request =
@@ -525,7 +552,6 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     OperationList response = globalOrganizationOperationsClient.listCallable().call(request);
@@ -604,8 +630,9 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
           ListGlobalOrganizationOperationsRequest, OperationList, Operation, ListPage> {
 
     private ListPage(
-        PageContext<ListGlobalOrganizationOperationsRequest, OperationList, Operation> context,
-        OperationList response) {
+        @Nullable PageContext<ListGlobalOrganizationOperationsRequest, OperationList, Operation>
+            context,
+        @Nullable OperationList response) {
       super(context, response);
     }
 
@@ -615,14 +642,16 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListGlobalOrganizationOperationsRequest, OperationList, Operation> context,
-        OperationList response) {
+        @Nullable PageContext<ListGlobalOrganizationOperationsRequest, OperationList, Operation>
+            context,
+        @Nullable OperationList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListGlobalOrganizationOperationsRequest, OperationList, Operation> context,
+        @Nullable PageContext<ListGlobalOrganizationOperationsRequest, OperationList, Operation>
+            context,
         ApiFuture<OperationList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -636,7 +665,7 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -645,7 +674,8 @@ public class GlobalOrganizationOperationsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

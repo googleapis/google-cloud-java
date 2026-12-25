@@ -20,28 +20,7 @@ update to a compatible client version in `./WORKSPACE`.
 cd java-showcase
 go install github.com/googleapis/gapic-showcase/cmd/gapic-showcase@v"$(cd gapic-showcase;mvn help:evaluate -Dexpression=gapic-showcase.version -q -DforceStdout |sed 's/\x1b\[[0-9;]*m//g')"
 PATH=$PATH:`go env GOPATH`/bin
-gapic-showcase --help
-> Root command of gapic-showcase
-> 
-> Usage:
->   gapic-showcase [command]
-> 
-> Available Commands:
->   completion  Emits bash a completion for gapic-showcase
->   compliance  This service is used to test that GAPICs...
->   echo        This service is used showcase the four main types...
->   help        Help about any command
->   identity    A simple identity service.
->   messaging   A simple messaging service that implements chat...
->   run         Runs the showcase server
->   sequence    Sub-command for Service: Sequence
->   testing     A service to facilitate running discrete sets of...
-> 
-> Flags:
->   -h, --help      help for gapic-showcase
->   -j, --json      Print JSON output
->   -v, --verbose   Print verbose output
->       --version   version for gapic-showcase
+gapic-showcase --version
 ```
 
 ## Running the Server
@@ -79,13 +58,6 @@ This verify check compares the current checked-in files in `java-showcase` again
 Make sure you have **Go** installed and available in your `PATH` (see the [Requirements](#requirements) section), then run the following setup steps from the repository root:
 
 ```shell
-# Setup and activate Python virtual environment
-python -m venv .venv
-source .venv/bin/activate
-
-# Configure pip for external sources
-pip config --venv set global.extra-index-url https://pypi.org/simple
-
 # Install and configure Java tools (takes around 5 mins)
 V=$(go run github.com/googleapis/librarian/cmd/librarian@latest config get version)
 go run github.com/googleapis/librarian/cmd/librarian@${V} install

@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
  *   ThreatType threatType = ThreatType.forNumber(0);
  *   ByteString versionToken = ByteString.EMPTY;
@@ -159,7 +160,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> submitUriAsync(SubmitUriRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> submitUriAsync(ProjectName parent, Submission submission)
  *           <li><p> submitUriAsync(String parent, Submission submission)
@@ -176,8 +177,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WebRiskServiceSettings to
  * create(). For example:
@@ -189,12 +191,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WebRiskServiceSettings webRiskServiceSettings =
  *     WebRiskServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create(webRiskServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -204,10 +209,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WebRiskServiceSettings webRiskServiceSettings =
  *     WebRiskServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create(webRiskServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -218,10 +226,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WebRiskServiceSettings webRiskServiceSettings =
  *     WebRiskServiceSettings.newHttpJsonBuilder().build();
  * WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create(webRiskServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -229,7 +239,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class WebRiskServiceClient implements BackgroundResource {
-  private final WebRiskServiceSettings settings;
+  private final @Nullable WebRiskServiceSettings settings;
   private final WebRiskServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -277,7 +287,7 @@ public class WebRiskServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final WebRiskServiceSettings getSettings() {
+  public final @Nullable WebRiskServiceSettings getSettings() {
     return settings;
   }
 
@@ -317,7 +327,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ThreatType threatType = ThreatType.forNumber(0);
    *   ByteString versionToken = ByteString.EMPTY;
@@ -366,7 +376,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ComputeThreatListDiffRequest request =
    *       ComputeThreatListDiffRequest.newBuilder()
@@ -388,7 +398,14 @@ public class WebRiskServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the most recent threat list diffs. These diffs should be applied to a local database of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code computeThreatListDiff(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebRiskServiceSettings}.
+   *
+   * <p>Gets the most recent threat list diffs. These diffs should be applied to a local database of
    * hashes to keep it up-to-date. If the local database is empty or excessively out-of-date, a
    * complete snapshot of the database will be returned. This Method only updates a single
    * ThreatList at a time. To update multiple ThreatList databases, this method needs to be called
@@ -401,7 +418,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ComputeThreatListDiffRequest request =
    *       ComputeThreatListDiffRequest.newBuilder()
@@ -435,7 +452,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   String uri = "uri116076";
    *   List<ThreatType> threatTypes = new ArrayList<>();
@@ -468,7 +485,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchUrisRequest request =
    *       SearchUrisRequest.newBuilder()
@@ -488,8 +505,14 @@ public class WebRiskServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method is used to check whether a URI is on a given threatList. Multiple threatLists may
-   * be searched in a single query. The response will list all requested threatLists the URI was
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchUris(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebRiskServiceSettings}.
+   *
+   * <p>This method is used to check whether a URI is on a given threatList. Multiple threatLists
+   * may be searched in a single query. The response will list all requested threatLists the URI was
    * found to match. If the URI is not found on any of the requested ThreatList an empty response
    * will be returned.
    *
@@ -500,7 +523,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchUrisRequest request =
    *       SearchUrisRequest.newBuilder()
@@ -532,7 +555,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ByteString hashPrefix = ByteString.EMPTY;
    *   List<ThreatType> threatTypes = new ArrayList<>();
@@ -571,7 +594,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchHashesRequest request =
    *       SearchHashesRequest.newBuilder()
@@ -591,10 +614,16 @@ public class WebRiskServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the full hashes that match the requested hash prefix. This is used after a hash prefix is
-   * looked up in a threatList and there is a match. The client side threatList only holds partial
-   * hashes so the client must query this method to determine if there is a full hash match of a
-   * threat.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchHashes(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebRiskServiceSettings}.
+   *
+   * <p>Gets the full hashes that match the requested hash prefix. This is used after a hash prefix
+   * is looked up in a threatList and there is a match. The client side threatList only holds
+   * partial hashes so the client must query this method to determine if there is a full hash match
+   * of a threat.
    *
    * <p>Sample code:
    *
@@ -603,7 +632,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchHashesRequest request =
    *       SearchHashesRequest.newBuilder()
@@ -637,7 +666,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Submission submission = Submission.newBuilder().build();
@@ -650,7 +679,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * @param submission Required. The submission that contains the content of the phishing report.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Submission createSubmission(ProjectName parent, Submission submission) {
+  public final Submission createSubmission(@Nullable ProjectName parent, Submission submission) {
     CreateSubmissionRequest request =
         CreateSubmissionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -675,7 +704,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Submission submission = Submission.newBuilder().build();
@@ -710,7 +739,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   CreateSubmissionRequest request =
    *       CreateSubmissionRequest.newBuilder()
@@ -730,8 +759,15 @@ public class WebRiskServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Submission of a URI suspected of containing phishing content to be reviewed. If the
-   * result verifies the existence of malicious phishing content, the site will be added to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSubmission(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebRiskServiceSettings}.
+   *
+   * <p>Creates a Submission of a URI suspected of containing phishing content to be reviewed. If
+   * the result verifies the existence of malicious phishing content, the site will be added to the
    * [Google's Social Engineering lists](https://support.google.com/webmasters/answer/6350487/) in
    * order to protect users that could get exposed to this threat in the future. Only allowlisted
    * projects can use this method during Early Access. Please reach out to Sales or your customer
@@ -744,7 +780,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   CreateSubmissionRequest request =
    *       CreateSubmissionRequest.newBuilder()
@@ -773,6 +809,16 @@ public class WebRiskServiceClient implements BackgroundResource {
    * get exposed to this threat in the future. Only allowlisted projects can use this method during
    * Early Access. Please reach out to Sales or your customer engineer to obtain access.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -780,7 +826,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Submission submission = Submission.newBuilder().build();
@@ -791,10 +837,9 @@ public class WebRiskServiceClient implements BackgroundResource {
    * @param parent Required. The name of the project that is making the submission. This string is
    *     in the format "projects/{project_number}".
    * @param submission Required. The submission that contains the URI to be scanned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Submission, SubmitUriMetadata> submitUriAsync(
-      ProjectName parent, Submission submission) {
+      @Nullable ProjectName parent, Submission submission) {
     SubmitUriRequest request =
         SubmitUriRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -814,6 +859,16 @@ public class WebRiskServiceClient implements BackgroundResource {
    * get exposed to this threat in the future. Only allowlisted projects can use this method during
    * Early Access. Please reach out to Sales or your customer engineer to obtain access.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -821,7 +876,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Submission submission = Submission.newBuilder().build();
@@ -832,7 +887,6 @@ public class WebRiskServiceClient implements BackgroundResource {
    * @param parent Required. The name of the project that is making the submission. This string is
    *     in the format "projects/{project_number}".
    * @param submission Required. The submission that contains the URI to be scanned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Submission, SubmitUriMetadata> submitUriAsync(
       String parent, Submission submission) {
@@ -852,6 +906,16 @@ public class WebRiskServiceClient implements BackgroundResource {
    * get exposed to this threat in the future. Only allowlisted projects can use this method during
    * Early Access. Please reach out to Sales or your customer engineer to obtain access.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -859,7 +923,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SubmitUriRequest request =
    *       SubmitUriRequest.newBuilder()
@@ -873,7 +937,6 @@ public class WebRiskServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Submission, SubmitUriMetadata> submitUriAsync(
       SubmitUriRequest request) {
@@ -882,7 +945,16 @@ public class WebRiskServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a URI suspected of containing malicious content to be reviewed. Returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code submitUriAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WebRiskServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Submits a URI suspected of containing malicious content to be reviewed. Returns a
    * google.longrunning.Operation which, once the review is complete, is updated with its result.
    * You can use the [Pub/Sub API] (https://cloud.google.com/pubsub) to receive notifications for
    * the returned Operation. If the result verifies the existence of malicious content, the site
@@ -898,7 +970,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SubmitUriRequest request =
    *       SubmitUriRequest.newBuilder()
@@ -921,7 +993,15 @@ public class WebRiskServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a URI suspected of containing malicious content to be reviewed. Returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code submitUriAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WebRiskServiceSettings}.
+   *
+   * <p>Submits a URI suspected of containing malicious content to be reviewed. Returns a
    * google.longrunning.Operation which, once the review is complete, is updated with its result.
    * You can use the [Pub/Sub API] (https://cloud.google.com/pubsub) to receive notifications for
    * the returned Operation. If the result verifies the existence of malicious content, the site
@@ -937,7 +1017,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SubmitUriRequest request =
    *       SubmitUriRequest.newBuilder()

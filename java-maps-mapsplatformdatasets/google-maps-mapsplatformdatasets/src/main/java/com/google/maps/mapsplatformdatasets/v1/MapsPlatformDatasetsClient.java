@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -48,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
  *     MapsPlatformDatasetsClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -188,8 +189,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MapsPlatformDatasetsSettings
  * to create(). For example:
@@ -201,13 +203,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MapsPlatformDatasetsSettings mapsPlatformDatasetsSettings =
  *     MapsPlatformDatasetsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
  *     MapsPlatformDatasetsClient.create(mapsPlatformDatasetsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mapsPlatformDatasetsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -217,11 +222,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MapsPlatformDatasetsSettings mapsPlatformDatasetsSettings =
  *     MapsPlatformDatasetsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
  *     MapsPlatformDatasetsClient.create(mapsPlatformDatasetsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mapsPlatformDatasetsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -232,11 +240,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MapsPlatformDatasetsSettings mapsPlatformDatasetsSettings =
  *     MapsPlatformDatasetsSettings.newHttpJsonBuilder().build();
  * MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
  *     MapsPlatformDatasetsClient.create(mapsPlatformDatasetsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mapsPlatformDatasetsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -244,7 +254,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MapsPlatformDatasetsClient implements BackgroundResource {
-  private final MapsPlatformDatasetsSettings settings;
+  private final @Nullable MapsPlatformDatasetsSettings settings;
   private final MapsPlatformDatasetsStub stub;
 
   /** Constructs an instance of MapsPlatformDatasetsClient with default settings. */
@@ -284,7 +294,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MapsPlatformDatasetsSettings getSettings() {
+  public final @Nullable MapsPlatformDatasetsSettings getSettings() {
     return settings;
   }
 
@@ -303,7 +313,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -316,7 +326,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * @param dataset Required. The dataset version to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Dataset createDataset(ProjectName parent, Dataset dataset) {
+  public final Dataset createDataset(@Nullable ProjectName parent, Dataset dataset) {
     CreateDatasetRequest request =
         CreateDatasetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -336,7 +346,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -366,7 +376,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   CreateDatasetRequest request =
@@ -387,7 +397,13 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new dataset for the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapsPlatformDatasetsSettings}.
+   *
+   * <p>Creates a new dataset for the specified project.
    *
    * <p>Sample code:
    *
@@ -396,7 +412,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   CreateDatasetRequest request =
@@ -426,7 +442,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   Dataset dataset = Dataset.newBuilder().build();
@@ -461,7 +477,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   UpdateDatasetMetadataRequest request =
@@ -482,7 +498,14 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata for the dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDatasetMetadata(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapsPlatformDatasetsSettings}.
+   *
+   * <p>Updates the metadata for the dataset.
    *
    * <p>Sample code:
    *
@@ -491,7 +514,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   UpdateDatasetMetadataRequest request =
@@ -522,7 +545,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   DatasetName name = DatasetName.of("[PROJECT]", "[DATASET]");
@@ -537,7 +560,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    *     if the dataset does not have one.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Dataset getDataset(DatasetName name) {
+  public final Dataset getDataset(@Nullable DatasetName name) {
     GetDatasetRequest request =
         GetDatasetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataset(request);
@@ -554,7 +577,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   String name = DatasetName.of("[PROJECT]", "[DATASET]").toString();
@@ -585,7 +608,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   GetDatasetRequest request =
@@ -605,7 +628,13 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapsPlatformDatasetsSettings}.
+   *
+   * <p>Gets the dataset.
    *
    * <p>Sample code:
    *
@@ -614,7 +643,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   GetDatasetRequest request =
@@ -643,7 +672,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   DatasetName dataset = DatasetName.of("[PROJECT]", "[DATASET]");
@@ -657,7 +686,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    *     projects/{project}/datasets/{dataset_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FetchDatasetErrorsPagedResponse fetchDatasetErrors(DatasetName dataset) {
+  public final FetchDatasetErrorsPagedResponse fetchDatasetErrors(@Nullable DatasetName dataset) {
     FetchDatasetErrorsRequest request =
         FetchDatasetErrorsRequest.newBuilder()
             .setDataset(dataset == null ? null : dataset.toString())
@@ -676,7 +705,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   String dataset = DatasetName.of("[PROJECT]", "[DATASET]").toString();
@@ -707,7 +736,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   FetchDatasetErrorsRequest request =
@@ -741,7 +770,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   FetchDatasetErrorsRequest request =
@@ -766,7 +795,14 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets all the errors of a dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchDatasetErrors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapsPlatformDatasetsSettings}.
+   *
+   * <p>Gets all the errors of a dataset.
    *
    * <p>Sample code:
    *
@@ -775,7 +811,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   FetchDatasetErrorsRequest request =
@@ -816,7 +852,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -830,7 +866,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    *     projects/{project}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDatasetsPagedResponse listDatasets(ProjectName parent) {
+  public final ListDatasetsPagedResponse listDatasets(@Nullable ProjectName parent) {
     ListDatasetsRequest request =
         ListDatasetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -849,7 +885,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -879,7 +915,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   ListDatasetsRequest request =
@@ -913,7 +949,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   ListDatasetsRequest request =
@@ -939,7 +975,14 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the datasets for the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatasets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapsPlatformDatasetsSettings}.
+   *
+   * <p>Lists all the datasets for the specified project.
    *
    * <p>Sample code:
    *
@@ -948,7 +991,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   ListDatasetsRequest request =
@@ -989,7 +1032,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   DatasetName name = DatasetName.of("[PROJECT]", "[DATASET]");
@@ -1001,7 +1044,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    *     projects/{project}/datasets/{dataset_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataset(DatasetName name) {
+  public final void deleteDataset(@Nullable DatasetName name) {
     DeleteDatasetRequest request =
         DeleteDatasetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDataset(request);
@@ -1018,7 +1061,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   String name = DatasetName.of("[PROJECT]", "[DATASET]").toString();
@@ -1046,7 +1089,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   DeleteDatasetRequest request =
@@ -1066,7 +1109,13 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapsPlatformDatasetsSettings}.
+   *
+   * <p>Deletes the specified dataset.
    *
    * <p>Sample code:
    *
@@ -1075,7 +1124,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapsPlatformDatasetsClient mapsPlatformDatasetsClient =
    *     MapsPlatformDatasetsClient.create()) {
    *   DeleteDatasetRequest request =
@@ -1152,8 +1201,9 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
           FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status, FetchDatasetErrorsPage> {
 
     private FetchDatasetErrorsPage(
-        PageContext<FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status> context,
-        FetchDatasetErrorsResponse response) {
+        @Nullable PageContext<FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status>
+            context,
+        @Nullable FetchDatasetErrorsResponse response) {
       super(context, response);
     }
 
@@ -1163,14 +1213,16 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
     @Override
     protected FetchDatasetErrorsPage createPage(
-        PageContext<FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status> context,
-        FetchDatasetErrorsResponse response) {
+        @Nullable PageContext<FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status>
+            context,
+        @Nullable FetchDatasetErrorsResponse response) {
       return new FetchDatasetErrorsPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchDatasetErrorsPage> createPageAsync(
-        PageContext<FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status> context,
+        @Nullable PageContext<FetchDatasetErrorsRequest, FetchDatasetErrorsResponse, Status>
+            context,
         ApiFuture<FetchDatasetErrorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1185,7 +1237,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
           FetchDatasetErrorsFixedSizeCollection> {
 
     private FetchDatasetErrorsFixedSizeCollection(
-        List<FetchDatasetErrorsPage> pages, int collectionSize) {
+        @Nullable List<FetchDatasetErrorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1195,7 +1247,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
     @Override
     protected FetchDatasetErrorsFixedSizeCollection createCollection(
-        List<FetchDatasetErrorsPage> pages, int collectionSize) {
+        @Nullable List<FetchDatasetErrorsPage> pages, int collectionSize) {
       return new FetchDatasetErrorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1228,8 +1280,8 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
       extends AbstractPage<ListDatasetsRequest, ListDatasetsResponse, Dataset, ListDatasetsPage> {
 
     private ListDatasetsPage(
-        PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
-        ListDatasetsResponse response) {
+        @Nullable PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
+        @Nullable ListDatasetsResponse response) {
       super(context, response);
     }
 
@@ -1239,14 +1291,14 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
     @Override
     protected ListDatasetsPage createPage(
-        PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
-        ListDatasetsResponse response) {
+        @Nullable PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
+        @Nullable ListDatasetsResponse response) {
       return new ListDatasetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDatasetsPage> createPageAsync(
-        PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
+        @Nullable PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
         ApiFuture<ListDatasetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1260,7 +1312,8 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
           ListDatasetsPage,
           ListDatasetsFixedSizeCollection> {
 
-    private ListDatasetsFixedSizeCollection(List<ListDatasetsPage> pages, int collectionSize) {
+    private ListDatasetsFixedSizeCollection(
+        @Nullable List<ListDatasetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1270,7 +1323,7 @@ public class MapsPlatformDatasetsClient implements BackgroundResource {
 
     @Override
     protected ListDatasetsFixedSizeCollection createCollection(
-        List<ListDatasetsPage> pages, int collectionSize) {
+        @Nullable List<ListDatasetsPage> pages, int collectionSize) {
       return new ListDatasetsFixedSizeCollection(pages, collectionSize);
     }
   }

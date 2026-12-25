@@ -32,10 +32,15 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support `AccountIssueService` API.
+ *
+ * <p>For more information, see [Account-level issues in Merchant
+ * Center](https://support.google.com/merchants/answer/12153802#account) and [View account
+ * issues](https://developers.google.com/merchant/api/guides/accounts/view-issues).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -45,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
  *   for (AccountIssue element :
@@ -92,8 +97,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccountIssueServiceSettings to
  * create(). For example:
@@ -105,13 +111,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccountIssueServiceSettings accountIssueServiceSettings =
  *     AccountIssueServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccountIssueServiceClient accountIssueServiceClient =
  *     AccountIssueServiceClient.create(accountIssueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountIssueServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -121,11 +130,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccountIssueServiceSettings accountIssueServiceSettings =
  *     AccountIssueServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccountIssueServiceClient accountIssueServiceClient =
  *     AccountIssueServiceClient.create(accountIssueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountIssueServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -136,11 +148,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccountIssueServiceSettings accountIssueServiceSettings =
  *     AccountIssueServiceSettings.newHttpJsonBuilder().build();
  * AccountIssueServiceClient accountIssueServiceClient =
  *     AccountIssueServiceClient.create(accountIssueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountIssueServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -148,7 +162,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccountIssueServiceClient implements BackgroundResource {
-  private final AccountIssueServiceSettings settings;
+  private final @Nullable AccountIssueServiceSettings settings;
   private final AccountIssueServiceStub stub;
 
   /** Constructs an instance of AccountIssueServiceClient with default settings. */
@@ -188,7 +202,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AccountIssueServiceSettings getSettings() {
+  public final @Nullable AccountIssueServiceSettings getSettings() {
     return settings;
   }
 
@@ -213,7 +227,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (AccountIssue element :
@@ -227,7 +241,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccountIssuesPagedResponse listAccountIssues(AccountName parent) {
+  public final ListAccountIssuesPagedResponse listAccountIssues(@Nullable AccountName parent) {
     ListAccountIssuesRequest request =
         ListAccountIssuesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -252,7 +266,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (AccountIssue element :
@@ -289,7 +303,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
    *   ListAccountIssuesRequest request =
    *       ListAccountIssuesRequest.newBuilder()
@@ -330,7 +344,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
    *   ListAccountIssuesRequest request =
    *       ListAccountIssuesRequest.newBuilder()
@@ -356,7 +370,14 @@ public class AccountIssueServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all account issues of a Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountIssues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountIssueServiceSettings}.
+   *
+   * <p>Lists all account issues of a Merchant Center account.
    *
    * <p>When called on a multi-client account, this method only returns issues belonging to that
    * account, not its sub-accounts. To retrieve issues for sub-accounts, you must first call the
@@ -371,7 +392,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
    *   ListAccountIssuesRequest request =
    *       ListAccountIssuesRequest.newBuilder()
@@ -464,8 +485,9 @@ public class AccountIssueServiceClient implements BackgroundResource {
           ListAccountIssuesPage> {
 
     private ListAccountIssuesPage(
-        PageContext<ListAccountIssuesRequest, ListAccountIssuesResponse, AccountIssue> context,
-        ListAccountIssuesResponse response) {
+        @Nullable PageContext<ListAccountIssuesRequest, ListAccountIssuesResponse, AccountIssue>
+            context,
+        @Nullable ListAccountIssuesResponse response) {
       super(context, response);
     }
 
@@ -475,14 +497,16 @@ public class AccountIssueServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountIssuesPage createPage(
-        PageContext<ListAccountIssuesRequest, ListAccountIssuesResponse, AccountIssue> context,
-        ListAccountIssuesResponse response) {
+        @Nullable PageContext<ListAccountIssuesRequest, ListAccountIssuesResponse, AccountIssue>
+            context,
+        @Nullable ListAccountIssuesResponse response) {
       return new ListAccountIssuesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountIssuesPage> createPageAsync(
-        PageContext<ListAccountIssuesRequest, ListAccountIssuesResponse, AccountIssue> context,
+        @Nullable PageContext<ListAccountIssuesRequest, ListAccountIssuesResponse, AccountIssue>
+            context,
         ApiFuture<ListAccountIssuesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -497,7 +521,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
           ListAccountIssuesFixedSizeCollection> {
 
     private ListAccountIssuesFixedSizeCollection(
-        List<ListAccountIssuesPage> pages, int collectionSize) {
+        @Nullable List<ListAccountIssuesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -507,7 +531,7 @@ public class AccountIssueServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountIssuesFixedSizeCollection createCollection(
-        List<ListAccountIssuesPage> pages, int collectionSize) {
+        @Nullable List<ListAccountIssuesPage> pages, int collectionSize) {
       return new ListAccountIssuesFixedSizeCollection(pages, collectionSize);
     }
   }

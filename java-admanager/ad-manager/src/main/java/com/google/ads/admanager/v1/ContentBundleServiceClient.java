@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContentBundleServiceClient contentBundleServiceClient =
  *     ContentBundleServiceClient.create()) {
  *   ContentBundleName name = ContentBundleName.of("[NETWORK_CODE]", "[CONTENT_BUNDLE]");
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetContentBundle</td>
- *      <td><p> API to retrieve a `ContentBundle` object.</td>
+ *      <td><p> Retrieves a `ContentBundle` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListContentBundles</td>
- *      <td><p> API to retrieve a list of `ContentBundle` objects.</td>
+ *      <td><p> Lists `ContentBundle` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -103,13 +104,52 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> BatchActivateContentBundles</td>
+ *      <td><p> Activate a list of `ContentBundle` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchActivateContentBundles(BatchActivateContentBundlesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchActivateContentBundles(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchActivateContentBundles(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchActivateContentBundlesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchDeactivateContentBundles</td>
+ *      <td><p> Deactivates a list of `ContentBundle` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchDeactivateContentBundles(BatchDeactivateContentBundlesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchDeactivateContentBundles(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchDeactivateContentBundles(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchDeactivateContentBundlesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContentBundleServiceSettings
  * to create(). For example:
@@ -121,13 +161,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContentBundleServiceSettings contentBundleServiceSettings =
  *     ContentBundleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContentBundleServiceClient contentBundleServiceClient =
  *     ContentBundleServiceClient.create(contentBundleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contentBundleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +180,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContentBundleServiceSettings contentBundleServiceSettings =
  *     ContentBundleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContentBundleServiceClient contentBundleServiceClient =
  *     ContentBundleServiceClient.create(contentBundleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contentBundleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -149,7 +195,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ContentBundleServiceClient implements BackgroundResource {
-  private final ContentBundleServiceSettings settings;
+  private final @Nullable ContentBundleServiceSettings settings;
   private final ContentBundleServiceStub stub;
 
   /** Constructs an instance of ContentBundleServiceClient with default settings. */
@@ -189,7 +235,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ContentBundleServiceSettings getSettings() {
+  public final @Nullable ContentBundleServiceSettings getSettings() {
     return settings;
   }
 
@@ -199,7 +245,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `ContentBundle` object.
+   * Retrieves a `ContentBundle` object.
    *
    * <p>Sample code:
    *
@@ -208,7 +254,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   ContentBundleName name = ContentBundleName.of("[NETWORK_CODE]", "[CONTENT_BUNDLE]");
@@ -220,7 +266,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    *     `networks/{network_code}/contentBundles/{content_bundle_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ContentBundle getContentBundle(ContentBundleName name) {
+  public final ContentBundle getContentBundle(@Nullable ContentBundleName name) {
     GetContentBundleRequest request =
         GetContentBundleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getContentBundle(request);
@@ -228,7 +274,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `ContentBundle` object.
+   * Retrieves a `ContentBundle` object.
    *
    * <p>Sample code:
    *
@@ -237,7 +283,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   String name = ContentBundleName.of("[NETWORK_CODE]", "[CONTENT_BUNDLE]").toString();
@@ -256,7 +302,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `ContentBundle` object.
+   * Retrieves a `ContentBundle` object.
    *
    * <p>Sample code:
    *
@@ -265,7 +311,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   GetContentBundleRequest request =
@@ -285,7 +331,14 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `ContentBundle` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContentBundle(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContentBundleServiceSettings}.
+   *
+   * <p>Retrieves a `ContentBundle` object.
    *
    * <p>Sample code:
    *
@@ -294,7 +347,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   GetContentBundleRequest request =
@@ -314,7 +367,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `ContentBundle` objects.
+   * Lists `ContentBundle` objects.
    *
    * <p>Sample code:
    *
@@ -323,7 +376,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -338,7 +391,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListContentBundlesPagedResponse listContentBundles(NetworkName parent) {
+  public final ListContentBundlesPagedResponse listContentBundles(@Nullable NetworkName parent) {
     ListContentBundlesRequest request =
         ListContentBundlesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -348,7 +401,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `ContentBundle` objects.
+   * Lists `ContentBundle` objects.
    *
    * <p>Sample code:
    *
@@ -357,7 +410,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -380,7 +433,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `ContentBundle` objects.
+   * Lists `ContentBundle` objects.
    *
    * <p>Sample code:
    *
@@ -389,7 +442,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   ListContentBundlesRequest request =
@@ -418,7 +471,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `ContentBundle` objects.
+   * Lists `ContentBundle` objects.
    *
    * <p>Sample code:
    *
@@ -427,7 +480,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   ListContentBundlesRequest request =
@@ -455,7 +508,14 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `ContentBundle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContentBundles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContentBundleServiceSettings}.
+   *
+   * <p>Lists `ContentBundle` objects.
    *
    * <p>Sample code:
    *
@@ -464,7 +524,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentBundleServiceClient contentBundleServiceClient =
    *     ContentBundleServiceClient.create()) {
    *   ListContentBundlesRequest request =
@@ -495,6 +555,296 @@ public class ContentBundleServiceClient implements BackgroundResource {
   public final UnaryCallable<ListContentBundlesRequest, ListContentBundlesResponse>
       listContentBundlesCallable() {
     return stub.listContentBundlesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Activate a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchActivateContentBundlesResponse response =
+   *       contentBundleServiceClient.batchActivateContentBundles(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `ContentBundles` will be activated. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the `ContentBundle`s to activate. Format:
+   *     `networks/{network_code}/contentBundles/{content_bundle_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchActivateContentBundlesResponse batchActivateContentBundles(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchActivateContentBundlesRequest request =
+        BatchActivateContentBundlesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchActivateContentBundles(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Activate a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchActivateContentBundlesResponse response =
+   *       contentBundleServiceClient.batchActivateContentBundles(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `ContentBundles` will be activated. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the `ContentBundle`s to activate. Format:
+   *     `networks/{network_code}/contentBundles/{content_bundle_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchActivateContentBundlesResponse batchActivateContentBundles(
+      String parent, List<String> names) {
+    BatchActivateContentBundlesRequest request =
+        BatchActivateContentBundlesRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchActivateContentBundles(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Activate a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   BatchActivateContentBundlesRequest request =
+   *       BatchActivateContentBundlesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchActivateContentBundlesResponse response =
+   *       contentBundleServiceClient.batchActivateContentBundles(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchActivateContentBundlesResponse batchActivateContentBundles(
+      BatchActivateContentBundlesRequest request) {
+    return batchActivateContentBundlesCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateContentBundles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContentBundleServiceSettings}.
+   *
+   * <p>Activate a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   BatchActivateContentBundlesRequest request =
+   *       BatchActivateContentBundlesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchActivateContentBundlesResponse> future =
+   *       contentBundleServiceClient.batchActivateContentBundlesCallable().futureCall(request);
+   *   // Do something.
+   *   BatchActivateContentBundlesResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchActivateContentBundlesRequest, BatchActivateContentBundlesResponse>
+      batchActivateContentBundlesCallable() {
+    return stub.batchActivateContentBundlesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deactivates a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchDeactivateContentBundlesResponse response =
+   *       contentBundleServiceClient.batchDeactivateContentBundles(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `ContentBundles` will be deactivated. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the `ContentBundle`s to deactivate. Format:
+   *     `networks/{network_code}/contentBundles/{content_bundle_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDeactivateContentBundlesResponse batchDeactivateContentBundles(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchDeactivateContentBundlesRequest request =
+        BatchDeactivateContentBundlesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchDeactivateContentBundles(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deactivates a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchDeactivateContentBundlesResponse response =
+   *       contentBundleServiceClient.batchDeactivateContentBundles(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `ContentBundles` will be deactivated. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the `ContentBundle`s to deactivate. Format:
+   *     `networks/{network_code}/contentBundles/{content_bundle_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDeactivateContentBundlesResponse batchDeactivateContentBundles(
+      String parent, List<String> names) {
+    BatchDeactivateContentBundlesRequest request =
+        BatchDeactivateContentBundlesRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchDeactivateContentBundles(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deactivates a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   BatchDeactivateContentBundlesRequest request =
+   *       BatchDeactivateContentBundlesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchDeactivateContentBundlesResponse response =
+   *       contentBundleServiceClient.batchDeactivateContentBundles(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDeactivateContentBundlesResponse batchDeactivateContentBundles(
+      BatchDeactivateContentBundlesRequest request) {
+    return batchDeactivateContentBundlesCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateContentBundles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContentBundleServiceSettings}.
+   *
+   * <p>Deactivates a list of `ContentBundle` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ContentBundleServiceClient contentBundleServiceClient =
+   *     ContentBundleServiceClient.create()) {
+   *   BatchDeactivateContentBundlesRequest request =
+   *       BatchDeactivateContentBundlesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchDeactivateContentBundlesResponse> future =
+   *       contentBundleServiceClient.batchDeactivateContentBundlesCallable().futureCall(request);
+   *   // Do something.
+   *   BatchDeactivateContentBundlesResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchDeactivateContentBundlesRequest, BatchDeactivateContentBundlesResponse>
+      batchDeactivateContentBundlesCallable() {
+    return stub.batchDeactivateContentBundlesCallable();
   }
 
   @Override
@@ -559,8 +909,9 @@ public class ContentBundleServiceClient implements BackgroundResource {
           ListContentBundlesPage> {
 
     private ListContentBundlesPage(
-        PageContext<ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle> context,
-        ListContentBundlesResponse response) {
+        @Nullable PageContext<ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle>
+            context,
+        @Nullable ListContentBundlesResponse response) {
       super(context, response);
     }
 
@@ -570,14 +921,16 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
     @Override
     protected ListContentBundlesPage createPage(
-        PageContext<ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle> context,
-        ListContentBundlesResponse response) {
+        @Nullable PageContext<ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle>
+            context,
+        @Nullable ListContentBundlesResponse response) {
       return new ListContentBundlesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListContentBundlesPage> createPageAsync(
-        PageContext<ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle> context,
+        @Nullable PageContext<ListContentBundlesRequest, ListContentBundlesResponse, ContentBundle>
+            context,
         ApiFuture<ListContentBundlesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -592,7 +945,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
           ListContentBundlesFixedSizeCollection> {
 
     private ListContentBundlesFixedSizeCollection(
-        List<ListContentBundlesPage> pages, int collectionSize) {
+        @Nullable List<ListContentBundlesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -602,7 +955,7 @@ public class ContentBundleServiceClient implements BackgroundResource {
 
     @Override
     protected ListContentBundlesFixedSizeCollection createCollection(
-        List<ListContentBundlesPage> pages, int collectionSize) {
+        @Nullable List<ListContentBundlesPage> pages, int collectionSize) {
       return new ListContentBundlesFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -30,7 +30,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
  *   IngestAudienceMembersRequest request =
  *       IngestAudienceMembersRequest.newBuilder()
@@ -60,7 +60,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MarketingDataInsightsServiceClient marketingDataInsightsServiceClient =
  *     MarketingDataInsightsServiceClient.create()) {
  *   RetrieveInsightsRequest request =
@@ -85,11 +85,32 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
  *   PartnerLink partnerLink = PartnerLink.newBuilder().build();
  *   PartnerLink response = partnerLinkServiceClient.createPartnerLink(parent, partnerLink);
+ * }
+ * }</pre>
+ *
+ * <p>======================= ReportingServiceClient =======================
+ *
+ * <p>Service Description: Service for querying reports.
+ *
+ * <p>Sample for ReportingServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ReportingServiceClient reportingServiceClient = ReportingServiceClient.create()) {
+ *   String parent = "parent-995424086";
+ *   for (PartnerMatchReportEntry element :
+ *       reportingServiceClient.retrievePartnerMatchReport(parent).iterateAll()) {
+ *     // doThingsWith(element);
+ *   }
  * }
  * }</pre>
  *
@@ -108,7 +129,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
  *     UserListDirectLicenseServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -134,7 +155,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserListGlobalLicenseServiceClient userListGlobalLicenseServiceClient =
  *     UserListGlobalLicenseServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -156,7 +177,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
  *   UserListName name = UserListName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[USER_LIST]");
  *   UserList response = userListServiceClient.getUserList(name);

@@ -18,6 +18,36 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.OrderServiceClient.ListOrdersPagedResponse;
 
+import com.google.ads.admanager.v1.BatchApproveOrdersRequest;
+import com.google.ads.admanager.v1.BatchApproveOrdersResponse;
+import com.google.ads.admanager.v1.BatchApproveOrdersWithoutReservationRequest;
+import com.google.ads.admanager.v1.BatchApproveOrdersWithoutReservationResponse;
+import com.google.ads.admanager.v1.BatchArchiveOrdersRequest;
+import com.google.ads.admanager.v1.BatchArchiveOrdersResponse;
+import com.google.ads.admanager.v1.BatchCreateOrdersRequest;
+import com.google.ads.admanager.v1.BatchCreateOrdersResponse;
+import com.google.ads.admanager.v1.BatchDeleteOrdersRequest;
+import com.google.ads.admanager.v1.BatchDeleteOrdersResponse;
+import com.google.ads.admanager.v1.BatchDisapproveOrdersRequest;
+import com.google.ads.admanager.v1.BatchDisapproveOrdersResponse;
+import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChangesRequest;
+import com.google.ads.admanager.v1.BatchDisapproveOrdersWithoutReservationChangesResponse;
+import com.google.ads.admanager.v1.BatchPauseOrdersRequest;
+import com.google.ads.admanager.v1.BatchPauseOrdersResponse;
+import com.google.ads.admanager.v1.BatchResumeOrdersRequest;
+import com.google.ads.admanager.v1.BatchResumeOrdersResponse;
+import com.google.ads.admanager.v1.BatchRetractOrdersRequest;
+import com.google.ads.admanager.v1.BatchRetractOrdersResponse;
+import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesRequest;
+import com.google.ads.admanager.v1.BatchRetractOrdersWithoutReservationChangesResponse;
+import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalRequest;
+import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalResponse;
+import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservationChangesRequest;
+import com.google.ads.admanager.v1.BatchSubmitOrdersForApprovalWithoutReservationChangesResponse;
+import com.google.ads.admanager.v1.BatchUnarchiveOrdersRequest;
+import com.google.ads.admanager.v1.BatchUnarchiveOrdersResponse;
+import com.google.ads.admanager.v1.BatchUpdateOrdersRequest;
+import com.google.ads.admanager.v1.BatchUpdateOrdersResponse;
 import com.google.ads.admanager.v1.GetOrderRequest;
 import com.google.ads.admanager.v1.ListOrdersRequest;
 import com.google.ads.admanager.v1.ListOrdersResponse;
@@ -47,6 +77,93 @@ public abstract class OrderServiceStub implements BackgroundResource {
 
   public UnaryCallable<ListOrdersRequest, ListOrdersResponse> listOrdersCallable() {
     throw new UnsupportedOperationException("Not implemented: listOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchCreateOrdersRequest, BatchCreateOrdersResponse>
+      batchCreateOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchCreateOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchUpdateOrdersRequest, BatchUpdateOrdersResponse>
+      batchUpdateOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchUpdateOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
+      batchApproveOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchApproveOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
+      batchSubmitOrdersForApprovalCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchSubmitOrdersForApprovalCallable()");
+  }
+
+  public UnaryCallable<
+          BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
+          BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
+      batchSubmitOrdersForApprovalWithoutReservationChangesCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchSubmitOrdersForApprovalWithoutReservationChangesCallable()");
+  }
+
+  public UnaryCallable<BatchPauseOrdersRequest, BatchPauseOrdersResponse>
+      batchPauseOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchPauseOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
+      batchResumeOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchResumeOrdersCallable()");
+  }
+
+  public UnaryCallable<
+          BatchApproveOrdersWithoutReservationRequest, BatchApproveOrdersWithoutReservationResponse>
+      batchApproveOrdersWithoutReservationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchApproveOrdersWithoutReservationCallable()");
+  }
+
+  public UnaryCallable<BatchArchiveOrdersRequest, BatchArchiveOrdersResponse>
+      batchArchiveOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchArchiveOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchUnarchiveOrdersRequest, BatchUnarchiveOrdersResponse>
+      batchUnarchiveOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchUnarchiveOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchDeleteOrdersRequest, BatchDeleteOrdersResponse>
+      batchDeleteOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchDeleteOrdersCallable()");
+  }
+
+  public UnaryCallable<BatchDisapproveOrdersRequest, BatchDisapproveOrdersResponse>
+      batchDisapproveOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchDisapproveOrdersCallable()");
+  }
+
+  public UnaryCallable<
+          BatchDisapproveOrdersWithoutReservationChangesRequest,
+          BatchDisapproveOrdersWithoutReservationChangesResponse>
+      batchDisapproveOrdersWithoutReservationChangesCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchDisapproveOrdersWithoutReservationChangesCallable()");
+  }
+
+  public UnaryCallable<BatchRetractOrdersRequest, BatchRetractOrdersResponse>
+      batchRetractOrdersCallable() {
+    throw new UnsupportedOperationException("Not implemented: batchRetractOrdersCallable()");
+  }
+
+  public UnaryCallable<
+          BatchRetractOrdersWithoutReservationChangesRequest,
+          BatchRetractOrdersWithoutReservationChangesResponse>
+      batchRetractOrdersWithoutReservationChangesCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: batchRetractOrdersWithoutReservationChangesCallable()");
   }
 
   @Override

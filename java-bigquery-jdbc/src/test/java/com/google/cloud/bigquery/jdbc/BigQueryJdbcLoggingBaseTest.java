@@ -27,13 +27,16 @@ import org.junit.jupiter.api.BeforeEach;
 public abstract class BigQueryJdbcLoggingBaseTest extends BigQueryJdbcBaseTest {
 
   protected List<LogRecord> capturedLogs = new ArrayList<>();
-  private Handler handler;
+  protected Handler handler;
   private Logger logger;
   private long threadId;
+  private java.util.logging.Level originalLevel;
 
   @BeforeEach
   public void setUpLogValidator() {
     logger = BigQueryJdbcRootLogger.getRootLogger();
+    originalLevel = logger.getLevel();
+    logger.setLevel(java.util.logging.Level.ALL);
     capturedLogs.clear();
     threadId = Thread.currentThread().getId();
     handler =
@@ -59,10 +62,9 @@ public abstract class BigQueryJdbcLoggingBaseTest extends BigQueryJdbcBaseTest {
     if (logger != null && handler != null) {
       logger.removeHandler(handler);
     }
-    try {
-      BigQueryJdbcRootLogger.setLevel(java.util.logging.Level.OFF, null);
-    } catch (Exception e) {
-      // Ignore
+    BigQueryJdbcRootLogger.resetForTest();
+    if (logger != null) {
+      logger.setLevel(originalLevel);
     }
   }
 

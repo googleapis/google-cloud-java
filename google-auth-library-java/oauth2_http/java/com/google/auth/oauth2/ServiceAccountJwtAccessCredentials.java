@@ -67,12 +67,15 @@ import java.util.Objects;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Service Account credentials for calling Google APIs using a JWT directly for access.
  *
  * <p>Uses a JSON Web Token (JWT) directly in the request metadata to provide authorization.
  */
+@NullMarked
 public class ServiceAccountJwtAccessCredentials extends Credentials
     implements JwtProvider, ServiceAccountSigner, QuotaProjectIdProvider {
 
@@ -88,9 +91,11 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
   private final String privateKeyId;
   private final URI defaultAudience;
   private final String quotaProjectId;
-  private final String universeDomain;
+  @VisibleForTesting String universeDomain;
 
-  private transient LoadingCache<JwtClaims, JwtCredentials> credentialsCache;
+  // Caches one JwtCredentials per audience (JwtClaims) so each target URI signs a JWT once per
+  // token lifetime instead of re-signing with the RSA private key on every request.
+  @VisibleForTesting transient LoadingCache<JwtClaims, JwtCredentials> credentialsCache;
 
   // Until we expose this to the users it can remain transient and non-serializable
   @VisibleForTesting transient Clock clock = Clock.SYSTEM;
@@ -123,6 +128,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
    * @param privateKey RSA private key object for the service account.
    * @param privateKeyId Private key identifier for the service account. May be null.
    * @param defaultAudience Audience to use if not provided by transport. May be null.
+   * @param quotaProjectId Quota project ID for billing and quota purposes. May be null.
    * @param universeDomain universe domain in the format some-domain.xyz. By default, sets it to
    *     googleapis.com
    */
@@ -131,21 +137,21 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
       String clientEmail,
       PrivateKey privateKey,
       String privateKeyId,
-      URI defaultAudience,
-      String quotaProjectId,
+      @Nullable URI defaultAudience,
+      @Nullable String quotaProjectId,
       String universeDomain) {
     this.clientId = clientId;
     this.clientEmail = Preconditions.checkNotNull(clientEmail);
     this.privateKey = Preconditions.checkNotNull(privateKey);
     this.privateKeyId = privateKeyId;
     this.defaultAudience = defaultAudience;
-    this.credentialsCache = createCache();
     this.quotaProjectId = quotaProjectId;
     if (universeDomain == null || universeDomain.trim().isEmpty()) {
       this.universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
     } else {
       this.universeDomain = universeDomain;
     }
+    this.credentialsCache = createCache();
   }
 
   /**
@@ -169,8 +175,8 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
    * @return the credentials defined by the JSON.
    * @throws IOException if the credential cannot be created from the JSON.
    */
-  static ServiceAccountJwtAccessCredentials fromJson(Map<String, Object> json, URI defaultAudience)
-      throws IOException {
+  static ServiceAccountJwtAccessCredentials fromJson(
+      Map<String, Object> json, @Nullable URI defaultAudience) throws IOException {
     String clientId = (String) json.get("client_id");
     String clientEmail = (String) json.get("client_email");
     String privateKeyPkcs8 = (String) json.get("private_key");
@@ -230,7 +236,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
       String clientEmail,
       String privateKeyPkcs8,
       String privateKeyId,
-      URI defaultAudience)
+      @Nullable URI defaultAudience)
       throws IOException {
     return ServiceAccountJwtAccessCredentials.fromPkcs8(
         clientId,
@@ -248,7 +254,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
       String privateKeyPkcs8,
       String privateKeyId,
       URI defaultAudience,
-      String quotaProjectId,
+      @Nullable String quotaProjectId,
       String universeDomain)
       throws IOException {
     PrivateKey privateKey = OAuth2Utils.privateKeyFromPkcs8(privateKeyPkcs8);
@@ -285,7 +291,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
    * @throws IOException if the credential cannot be created from the stream.
    */
   public static ServiceAccountJwtAccessCredentials fromStream(
-      InputStream credentialsStream, URI defaultAudience) throws IOException {
+      InputStream credentialsStream, @Nullable URI defaultAudience) throws IOException {
     Preconditions.checkNotNull(credentialsStream);
 
     JsonFactory jsonFactory = OAuth2Utils.JSON_FACTORY;
@@ -308,6 +314,10 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
   }
 
   private LoadingCache<JwtClaims, JwtCredentials> createCache() {
+    // Bound entries to 100 audiences and expire them after LIFE_SPAN_SECS - CLOCK_SKEW (55 minutes)
+    // so idle audiences are evicted around the same time JwtCredentials would re-sign. The custom
+    // ticker reads clock (and the loader reads fields from the enclosing instance lazily on each
+    // cache miss) so tests can advance time with a fake clock.
     return CacheBuilder.newBuilder()
         .maximumSize(100)
         .expireAfterWrite(LIFE_SPAN_SECS - CLOCK_SKEW, TimeUnit.SECONDS)
@@ -328,6 +338,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
                     .setJwtClaims(claims)
                     .setLifeSpanSeconds(LIFE_SPAN_SECS)
                     .setClock(clock)
+                    .setUniverseDomain(universeDomain)
                     .build();
               }
             });
@@ -335,6 +346,8 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
 
   /**
    * Returns a new JwtCredentials instance with modified claims.
+   *
+   * <p>The returned credentials use the same universe domain as these credentials.
    *
    * @param newClaims new claims. Any unspecified claim fields will default to the current values.
    * @return new credentials
@@ -352,6 +365,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
         .setJwtClaims(claimsBuilder.build().merge(newClaims))
         .setLifeSpanSeconds(LIFE_SPAN_SECS)
         .setClock(clock)
+        .setUniverseDomain(universeDomain)
         .build();
   }
 
@@ -380,7 +394,7 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
 
   /** Provide the request metadata by putting an access JWT directly in the metadata. */
   @Override
-  public Map<String, List<String>> getRequestMetadata(URI uri) throws IOException {
+  public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
     if (uri == null) {
       if (defaultAudience != null) {
         uri = defaultAudience;
@@ -462,7 +476,13 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
   @Override
   public int hashCode() {
     return Objects.hash(
-        clientId, clientEmail, privateKey, privateKeyId, defaultAudience, quotaProjectId);
+        clientId,
+        clientEmail,
+        privateKey,
+        privateKeyId,
+        defaultAudience,
+        quotaProjectId,
+        universeDomain);
   }
 
   @Override
@@ -473,11 +493,12 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
         .add("privateKeyId", privateKeyId)
         .add("defaultAudience", defaultAudience)
         .add("quotaProjectId", quotaProjectId)
+        .add("universeDomain", universeDomain)
         .toString();
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (!(obj instanceof ServiceAccountJwtAccessCredentials)) {
       return false;
     }
@@ -487,12 +508,20 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
         && Objects.equals(this.privateKey, other.privateKey)
         && Objects.equals(this.privateKeyId, other.privateKeyId)
         && Objects.equals(this.defaultAudience, other.defaultAudience)
-        && Objects.equals(this.quotaProjectId, other.quotaProjectId);
+        && Objects.equals(this.quotaProjectId, other.quotaProjectId)
+        && Objects.equals(this.universeDomain, other.universeDomain);
   }
 
   private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
     input.defaultReadObject();
     clock = Clock.SYSTEM;
+    // Java deserialization bypasses the constructor and leaves fields absent from older serialized
+    // streams as null. Normalize universeDomain here so getUniverseDomain(), equals(), and
+    // hashCode() stay consistent with newly constructed default instances.
+    if (this.universeDomain == null || this.universeDomain.trim().isEmpty()) {
+      this.universeDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
+    }
+    // LoadingCache is transient (not serializable), so recreate an empty cache.
     credentialsCache = createCache();
   }
 
@@ -567,8 +596,8 @@ public class ServiceAccountJwtAccessCredentials extends Credentials
       return this;
     }
 
-    @CanIgnoreReturnValue
     /** Sets the universe domain (example, googleapis.com). */
+    @CanIgnoreReturnValue
     public Builder setUniverseDomain(String universeDomain) {
       this.universeDomain = universeDomain;
       return this;

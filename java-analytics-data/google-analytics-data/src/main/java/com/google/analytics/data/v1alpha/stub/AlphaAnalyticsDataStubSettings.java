@@ -22,6 +22,8 @@ import static com.google.analytics.data.v1alpha.AlphaAnalyticsDataClient.ListRep
 
 import com.google.analytics.data.v1alpha.AudienceList;
 import com.google.analytics.data.v1alpha.AudienceListMetadata;
+import com.google.analytics.data.v1alpha.ChatRequest;
+import com.google.analytics.data.v1alpha.ChatResponse;
 import com.google.analytics.data.v1alpha.CreateAudienceListRequest;
 import com.google.analytics.data.v1alpha.CreateRecurringAudienceListRequest;
 import com.google.analytics.data.v1alpha.CreateReportTaskRequest;
@@ -90,6 +92,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -106,8 +109,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of runFunnelReport:
  *
  * <pre>{@code
@@ -115,7 +118,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AlphaAnalyticsDataStubSettings.Builder alphaAnalyticsDataSettingsBuilder =
  *     AlphaAnalyticsDataStubSettings.newBuilder();
  * alphaAnalyticsDataSettingsBuilder
@@ -138,20 +141,22 @@ import org.jspecify.annotations.NullMarked;
  *     alphaAnalyticsDataSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createAudienceList:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createAudienceList:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AlphaAnalyticsDataStubSettings.Builder alphaAnalyticsDataSettingsBuilder =
  *     AlphaAnalyticsDataStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -177,6 +182,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
       ImmutableList.<String>builder()
           .add("https://www.googleapis.com/auth/analytics")
+          .add("https://www.googleapis.com/auth/analytics.chatbot.read")
           .add("https://www.googleapis.com/auth/analytics.readonly")
           .build();
 
@@ -211,6 +217,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
   private final PagedCallSettings<
           ListReportTasksRequest, ListReportTasksResponse, ListReportTasksPagedResponse>
       listReportTasksSettings;
+  private final UnaryCallSettings<ChatRequest, ChatResponse> chatSettings;
   private final UnaryCallSettings<RunReportRequest, RunReportResponse> runReportSettings;
   private final UnaryCallSettings<GetMetadataRequest, Metadata> getMetadataSettings;
 
@@ -493,6 +500,11 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
     return listReportTasksSettings;
   }
 
+  /** Returns the object with the settings used for calls to chat. */
+  public UnaryCallSettings<ChatRequest, ChatResponse> chatSettings() {
+    return chatSettings;
+  }
+
   /** Returns the object with the settings used for calls to runReport. */
   public UnaryCallSettings<RunReportRequest, RunReportResponse> runReportSettings() {
     return runReportSettings;
@@ -602,7 +614,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -632,6 +644,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
     queryReportTaskSettings = settingsBuilder.queryReportTaskSettings().build();
     getReportTaskSettings = settingsBuilder.getReportTaskSettings().build();
     listReportTasksSettings = settingsBuilder.listReportTasksSettings().build();
+    chatSettings = settingsBuilder.chatSettings().build();
     runReportSettings = settingsBuilder.runReportSettings().build();
     getMetadataSettings = settingsBuilder.getMetadataSettings().build();
   }
@@ -687,6 +700,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
     private final PagedCallSettings.Builder<
             ListReportTasksRequest, ListReportTasksResponse, ListReportTasksPagedResponse>
         listReportTasksSettings;
+    private final UnaryCallSettings.Builder<ChatRequest, ChatResponse> chatSettings;
     private final UnaryCallSettings.Builder<RunReportRequest, RunReportResponse> runReportSettings;
     private final UnaryCallSettings.Builder<GetMetadataRequest, Metadata> getMetadataSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
@@ -734,7 +748,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       runFunnelReportSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -753,6 +767,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
       queryReportTaskSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getReportTaskSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listReportTasksSettings = PagedCallSettings.newBuilder(LIST_REPORT_TASKS_PAGE_STR_FACT);
+      chatSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       runReportSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getMetadataSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -771,6 +786,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
               queryReportTaskSettings,
               getReportTaskSettings,
               listReportTasksSettings,
+              chatSettings,
               runReportSettings,
               getMetadataSettings);
       initDefaults(this);
@@ -796,6 +812,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
       queryReportTaskSettings = settings.queryReportTaskSettings.toBuilder();
       getReportTaskSettings = settings.getReportTaskSettings.toBuilder();
       listReportTasksSettings = settings.listReportTasksSettings.toBuilder();
+      chatSettings = settings.chatSettings.toBuilder();
       runReportSettings = settings.runReportSettings.toBuilder();
       getMetadataSettings = settings.getMetadataSettings.toBuilder();
 
@@ -814,6 +831,7 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
               queryReportTaskSettings,
               getReportTaskSettings,
               listReportTasksSettings,
+              chatSettings,
               runReportSettings,
               getMetadataSettings);
     }
@@ -905,6 +923,11 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
 
       builder
           .listReportTasksSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .chatSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -1077,6 +1100,11 @@ public class AlphaAnalyticsDataStubSettings extends StubSettings<AlphaAnalyticsD
             ListReportTasksRequest, ListReportTasksResponse, ListReportTasksPagedResponse>
         listReportTasksSettings() {
       return listReportTasksSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to chat. */
+    public UnaryCallSettings.Builder<ChatRequest, ChatResponse> chatSettings() {
+      return chatSettings;
     }
 
     /** Returns the builder for the settings used for calls to runReport. */

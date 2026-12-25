@@ -29,10 +29,12 @@ import com.google.api.gax.rpc.ClientSettings;
 import com.google.api.gax.rpc.PagedCallSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
+import com.google.protobuf.Empty;
 import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -49,8 +51,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getLineItem:
  *
  * <pre>{@code
@@ -58,7 +60,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LineItemServiceSettings.Builder lineItemServiceSettingsBuilder =
  *     LineItemServiceSettings.newBuilder();
  * lineItemServiceSettingsBuilder
@@ -80,9 +82,8 @@ import org.jspecify.annotations.NullMarked;
  * LineItemServiceSettings lineItemServiceSettings = lineItemServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -97,6 +98,75 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
   public PagedCallSettings<ListLineItemsRequest, ListLineItemsResponse, ListLineItemsPagedResponse>
       listLineItemsSettings() {
     return ((LineItemServiceStubSettings) getStubSettings()).listLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createLineItem. */
+  public UnaryCallSettings<CreateLineItemRequest, LineItem> createLineItemSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).createLineItemSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchCreateLineItems. */
+  public UnaryCallSettings<BatchCreateLineItemsRequest, BatchCreateLineItemsResponse>
+      batchCreateLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchCreateLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateLineItem. */
+  public UnaryCallSettings<UpdateLineItemRequest, LineItem> updateLineItemSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).updateLineItemSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchUpdateLineItems. */
+  public UnaryCallSettings<BatchUpdateLineItemsRequest, BatchUpdateLineItemsResponse>
+      batchUpdateLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchUpdateLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchActivateLineItems. */
+  public UnaryCallSettings<BatchActivateLineItemsRequest, BatchActivateLineItemsResponse>
+      batchActivateLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchActivateLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchPauseLineItems. */
+  public UnaryCallSettings<BatchPauseLineItemsRequest, BatchPauseLineItemsResponse>
+      batchPauseLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchPauseLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchResumeLineItems. */
+  public UnaryCallSettings<BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
+      batchResumeLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchResumeLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchDeleteLineItems. */
+  public UnaryCallSettings<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchDeleteLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchReserveLineItems. */
+  public UnaryCallSettings<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
+      batchReserveLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchReserveLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchReleaseLineItems. */
+  public UnaryCallSettings<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
+      batchReleaseLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchReleaseLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchArchiveLineItems. */
+  public UnaryCallSettings<BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
+      batchArchiveLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchArchiveLineItemsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchUnarchiveLineItems. */
+  public UnaryCallSettings<BatchUnarchiveLineItemsRequest, BatchUnarchiveLineItemsResponse>
+      batchUnarchiveLineItemsSettings() {
+    return ((LineItemServiceStubSettings) getStubSettings()).batchUnarchiveLineItemsSettings();
   }
 
   public static final LineItemServiceSettings create(LineItemServiceStubSettings stub)
@@ -144,7 +214,7 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -164,7 +234,7 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(LineItemServiceStubSettings.newBuilder(clientContext));
     }
 
@@ -206,6 +276,77 @@ public class LineItemServiceSettings extends ClientSettings<LineItemServiceSetti
             ListLineItemsRequest, ListLineItemsResponse, ListLineItemsPagedResponse>
         listLineItemsSettings() {
       return getStubSettingsBuilder().listLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createLineItem. */
+    public UnaryCallSettings.Builder<CreateLineItemRequest, LineItem> createLineItemSettings() {
+      return getStubSettingsBuilder().createLineItemSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchCreateLineItems. */
+    public UnaryCallSettings.Builder<BatchCreateLineItemsRequest, BatchCreateLineItemsResponse>
+        batchCreateLineItemsSettings() {
+      return getStubSettingsBuilder().batchCreateLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateLineItem. */
+    public UnaryCallSettings.Builder<UpdateLineItemRequest, LineItem> updateLineItemSettings() {
+      return getStubSettingsBuilder().updateLineItemSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchUpdateLineItems. */
+    public UnaryCallSettings.Builder<BatchUpdateLineItemsRequest, BatchUpdateLineItemsResponse>
+        batchUpdateLineItemsSettings() {
+      return getStubSettingsBuilder().batchUpdateLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchActivateLineItems. */
+    public UnaryCallSettings.Builder<BatchActivateLineItemsRequest, BatchActivateLineItemsResponse>
+        batchActivateLineItemsSettings() {
+      return getStubSettingsBuilder().batchActivateLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchPauseLineItems. */
+    public UnaryCallSettings.Builder<BatchPauseLineItemsRequest, BatchPauseLineItemsResponse>
+        batchPauseLineItemsSettings() {
+      return getStubSettingsBuilder().batchPauseLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchResumeLineItems. */
+    public UnaryCallSettings.Builder<BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
+        batchResumeLineItemsSettings() {
+      return getStubSettingsBuilder().batchResumeLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchDeleteLineItems. */
+    public UnaryCallSettings.Builder<BatchDeleteLineItemsRequest, Empty>
+        batchDeleteLineItemsSettings() {
+      return getStubSettingsBuilder().batchDeleteLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchReserveLineItems. */
+    public UnaryCallSettings.Builder<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
+        batchReserveLineItemsSettings() {
+      return getStubSettingsBuilder().batchReserveLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchReleaseLineItems. */
+    public UnaryCallSettings.Builder<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
+        batchReleaseLineItemsSettings() {
+      return getStubSettingsBuilder().batchReleaseLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchArchiveLineItems. */
+    public UnaryCallSettings.Builder<BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
+        batchArchiveLineItemsSettings() {
+      return getStubSettingsBuilder().batchArchiveLineItemsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchUnarchiveLineItems. */
+    public UnaryCallSettings.Builder<
+            BatchUnarchiveLineItemsRequest, BatchUnarchiveLineItemsResponse>
+        batchUnarchiveLineItemsSettings() {
+      return getStubSettingsBuilder().batchUnarchiveLineItemsSettings();
     }
 
     @Override

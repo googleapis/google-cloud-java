@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LicenseConfigServiceClient licenseConfigServiceClient =
  *     LicenseConfigServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -190,8 +191,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LicenseConfigServiceSettings
  * to create(). For example:
@@ -203,13 +205,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LicenseConfigServiceSettings licenseConfigServiceSettings =
  *     LicenseConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LicenseConfigServiceClient licenseConfigServiceClient =
  *     LicenseConfigServiceClient.create(licenseConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licenseConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -219,11 +224,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LicenseConfigServiceSettings licenseConfigServiceSettings =
  *     LicenseConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LicenseConfigServiceClient licenseConfigServiceClient =
  *     LicenseConfigServiceClient.create(licenseConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licenseConfigServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -234,11 +242,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LicenseConfigServiceSettings licenseConfigServiceSettings =
  *     LicenseConfigServiceSettings.newHttpJsonBuilder().build();
  * LicenseConfigServiceClient licenseConfigServiceClient =
  *     LicenseConfigServiceClient.create(licenseConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licenseConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -247,7 +257,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class LicenseConfigServiceClient implements BackgroundResource {
-  private final LicenseConfigServiceSettings settings;
+  private final @Nullable LicenseConfigServiceSettings settings;
   private final LicenseConfigServiceStub stub;
 
   /** Constructs an instance of LicenseConfigServiceClient with default settings. */
@@ -287,7 +297,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final LicenseConfigServiceSettings getSettings() {
+  public final @Nullable LicenseConfigServiceSettings getSettings() {
     return settings;
   }
 
@@ -307,7 +317,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -330,7 +340,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final LicenseConfig createLicenseConfig(
-      LocationName parent, LicenseConfig licenseConfig, String licenseConfigId) {
+      @Nullable LocationName parent, LicenseConfig licenseConfig, String licenseConfigId) {
     CreateLicenseConfigRequest request =
         CreateLicenseConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -352,7 +362,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -397,7 +407,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   CreateLicenseConfigRequest request =
@@ -419,8 +429,15 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] This method should
-   * only be used for creating NotebookLm licenses or Gemini Enterprise free trial licenses.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Creates a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] This method
+   * should only be used for creating NotebookLm licenses or Gemini Enterprise free trial licenses.
    *
    * <p>Sample code:
    *
@@ -429,7 +446,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   CreateLicenseConfigRequest request =
@@ -461,7 +478,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   LicenseConfig licenseConfig = LicenseConfig.newBuilder().build();
@@ -499,7 +516,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   UpdateLicenseConfigRequest request =
@@ -520,7 +537,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Updates the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]
    *
    * <p>Sample code:
    *
@@ -529,7 +553,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   UpdateLicenseConfigRequest request =
@@ -560,7 +584,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   LicenseConfigName name = LicenseConfigName.of("[PROJECT]", "[LOCATION]", "[LICENSE_CONFIG]");
@@ -578,7 +602,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    *     not exist, a NOT_FOUND error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LicenseConfig getLicenseConfig(LicenseConfigName name) {
+  public final LicenseConfig getLicenseConfig(@Nullable LicenseConfigName name) {
     GetLicenseConfigRequest request =
         GetLicenseConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getLicenseConfig(request);
@@ -595,7 +619,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   String name = LicenseConfigName.of("[PROJECT]", "[LOCATION]", "[LICENSE_CONFIG]").toString();
@@ -629,7 +653,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   GetLicenseConfigRequest request =
@@ -650,7 +674,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Gets a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig].
    *
    * <p>Sample code:
    *
@@ -659,7 +690,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   GetLicenseConfigRequest request =
@@ -690,7 +721,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -705,7 +736,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLicenseConfigsPagedResponse listLicenseConfigs(LocationName parent) {
+  public final ListLicenseConfigsPagedResponse listLicenseConfigs(@Nullable LocationName parent) {
     ListLicenseConfigsRequest request =
         ListLicenseConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -725,7 +756,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -758,7 +789,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   ListLicenseConfigsRequest request =
@@ -795,7 +826,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   ListLicenseConfigsRequest request =
@@ -821,7 +852,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]s associated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLicenseConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Lists all the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]s associated
    * with the project.
    *
    * <p>Sample code:
@@ -831,7 +869,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   ListLicenseConfigsRequest request =
@@ -874,7 +912,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   BillingAccountLicenseConfigName billingAccountLicenseConfig =
@@ -904,7 +942,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DistributeLicenseConfigResponse distributeLicenseConfig(
-      BillingAccountLicenseConfigName billingAccountLicenseConfig,
+      @Nullable BillingAccountLicenseConfigName billingAccountLicenseConfig,
       long projectNumber,
       String location,
       long licenseCount,
@@ -933,7 +971,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   String billingAccountLicenseConfig =
@@ -992,7 +1030,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   DistributeLicenseConfigRequest request =
@@ -1021,8 +1059,15 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Distributes a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] from billing
-   * account level to project level.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code distributeLicenseConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Distributes a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] from
+   * billing account level to project level.
    *
    * <p>Sample code:
    *
@@ -1031,7 +1076,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   DistributeLicenseConfigRequest request =
@@ -1070,7 +1115,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   BillingAccountLicenseConfigName billingAccountLicenseConfig =
@@ -1100,8 +1145,8 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RetractLicenseConfigResponse retractLicenseConfig(
-      BillingAccountLicenseConfigName billingAccountLicenseConfig,
-      LicenseConfigName licenseConfig,
+      @Nullable BillingAccountLicenseConfigName billingAccountLicenseConfig,
+      @Nullable LicenseConfigName licenseConfig,
       boolean fullRetract,
       long licenseCount) {
     RetractLicenseConfigRequest request =
@@ -1128,7 +1173,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   BillingAccountLicenseConfigName billingAccountLicenseConfig =
@@ -1158,7 +1203,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RetractLicenseConfigResponse retractLicenseConfig(
-      BillingAccountLicenseConfigName billingAccountLicenseConfig,
+      @Nullable BillingAccountLicenseConfigName billingAccountLicenseConfig,
       String licenseConfig,
       boolean fullRetract,
       long licenseCount) {
@@ -1186,7 +1231,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   String billingAccountLicenseConfig =
@@ -1218,7 +1263,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    */
   public final RetractLicenseConfigResponse retractLicenseConfig(
       String billingAccountLicenseConfig,
-      LicenseConfigName licenseConfig,
+      @Nullable LicenseConfigName licenseConfig,
       boolean fullRetract,
       long licenseCount) {
     RetractLicenseConfigRequest request =
@@ -1244,7 +1289,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   String billingAccountLicenseConfig =
@@ -1302,7 +1347,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   RetractLicenseConfigRequest request =
@@ -1331,7 +1376,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method is called from the billing account side to retract the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code retractLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>This method is called from the billing account side to retract the
    * [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] from the given project back
    * to the billing account.
    *
@@ -1342,7 +1394,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseConfigServiceClient licenseConfigServiceClient =
    *     LicenseConfigServiceClient.create()) {
    *   RetractLicenseConfigRequest request =
@@ -1430,8 +1482,9 @@ public class LicenseConfigServiceClient implements BackgroundResource {
           ListLicenseConfigsPage> {
 
     private ListLicenseConfigsPage(
-        PageContext<ListLicenseConfigsRequest, ListLicenseConfigsResponse, LicenseConfig> context,
-        ListLicenseConfigsResponse response) {
+        @Nullable PageContext<ListLicenseConfigsRequest, ListLicenseConfigsResponse, LicenseConfig>
+            context,
+        @Nullable ListLicenseConfigsResponse response) {
       super(context, response);
     }
 
@@ -1441,14 +1494,16 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListLicenseConfigsPage createPage(
-        PageContext<ListLicenseConfigsRequest, ListLicenseConfigsResponse, LicenseConfig> context,
-        ListLicenseConfigsResponse response) {
+        @Nullable PageContext<ListLicenseConfigsRequest, ListLicenseConfigsResponse, LicenseConfig>
+            context,
+        @Nullable ListLicenseConfigsResponse response) {
       return new ListLicenseConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLicenseConfigsPage> createPageAsync(
-        PageContext<ListLicenseConfigsRequest, ListLicenseConfigsResponse, LicenseConfig> context,
+        @Nullable PageContext<ListLicenseConfigsRequest, ListLicenseConfigsResponse, LicenseConfig>
+            context,
         ApiFuture<ListLicenseConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1463,7 +1518,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
           ListLicenseConfigsFixedSizeCollection> {
 
     private ListLicenseConfigsFixedSizeCollection(
-        List<ListLicenseConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListLicenseConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1473,7 +1528,7 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListLicenseConfigsFixedSizeCollection createCollection(
-        List<ListLicenseConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListLicenseConfigsPage> pages, int collectionSize) {
       return new ListLicenseConfigsFixedSizeCollection(pages, collectionSize);
     }
   }

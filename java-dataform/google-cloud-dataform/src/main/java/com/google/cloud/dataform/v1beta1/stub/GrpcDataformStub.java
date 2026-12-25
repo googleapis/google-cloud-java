@@ -17,6 +17,8 @@
 package com.google.cloud.dataform.v1beta1.stub;
 
 import static com.google.cloud.dataform.v1beta1.DataformClient.FetchRepositoryHistoryPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceBranchesPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceHistoryPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListCompilationResultsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListLocationsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListReleaseConfigsPagedResponse;
@@ -45,6 +47,7 @@ import com.google.api.gax.rpc.RequestParamsBuilder;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.dataform.v1beta1.CancelWorkflowInvocationRequest;
 import com.google.cloud.dataform.v1beta1.CancelWorkflowInvocationResponse;
+import com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest;
 import com.google.cloud.dataform.v1beta1.CommitRepositoryChangesRequest;
 import com.google.cloud.dataform.v1beta1.CommitRepositoryChangesResponse;
 import com.google.cloud.dataform.v1beta1.CommitWorkspaceChangesRequest;
@@ -53,6 +56,7 @@ import com.google.cloud.dataform.v1beta1.CompilationResult;
 import com.google.cloud.dataform.v1beta1.ComputeRepositoryAccessTokenStatusRequest;
 import com.google.cloud.dataform.v1beta1.ComputeRepositoryAccessTokenStatusResponse;
 import com.google.cloud.dataform.v1beta1.Config;
+import com.google.cloud.dataform.v1beta1.CreateCompilationResultMetadata;
 import com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest;
 import com.google.cloud.dataform.v1beta1.CreateFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateReleaseConfigRequest;
@@ -60,7 +64,10 @@ import com.google.cloud.dataform.v1beta1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1beta1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1beta1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest;
+import com.google.cloud.dataform.v1beta1.DeleteBranchRequest;
+import com.google.cloud.dataform.v1beta1.DeleteBranchResponse;
 import com.google.cloud.dataform.v1beta1.DeleteFolderRequest;
 import com.google.cloud.dataform.v1beta1.DeleteFolderTreeMetadata;
 import com.google.cloud.dataform.v1beta1.DeleteFolderTreeRequest;
@@ -74,6 +81,8 @@ import com.google.cloud.dataform.v1beta1.DeleteTeamFolderTreeRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkflowInvocationRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkspaceRequest;
+import com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest;
+import com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse;
 import com.google.cloud.dataform.v1beta1.FetchFileDiffRequest;
 import com.google.cloud.dataform.v1beta1.FetchFileDiffResponse;
 import com.google.cloud.dataform.v1beta1.FetchFileGitStatusesRequest;
@@ -84,6 +93,10 @@ import com.google.cloud.dataform.v1beta1.FetchRemoteBranchesRequest;
 import com.google.cloud.dataform.v1beta1.FetchRemoteBranchesResponse;
 import com.google.cloud.dataform.v1beta1.FetchRepositoryHistoryRequest;
 import com.google.cloud.dataform.v1beta1.FetchRepositoryHistoryResponse;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse;
 import com.google.cloud.dataform.v1beta1.Folder;
 import com.google.cloud.dataform.v1beta1.GetCompilationResultRequest;
 import com.google.cloud.dataform.v1beta1.GetConfigRequest;
@@ -152,6 +165,8 @@ import com.google.cloud.dataform.v1beta1.SearchFilesRequest;
 import com.google.cloud.dataform.v1beta1.SearchFilesResponse;
 import com.google.cloud.dataform.v1beta1.SearchTeamFoldersRequest;
 import com.google.cloud.dataform.v1beta1.SearchTeamFoldersResponse;
+import com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest;
+import com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse;
 import com.google.cloud.dataform.v1beta1.TeamFolder;
 import com.google.cloud.dataform.v1beta1.UpdateConfigRequest;
 import com.google.cloud.dataform.v1beta1.UpdateFolderRequest;
@@ -555,6 +570,18 @@ public class GrpcDataformStub extends DataformStub {
               .setSampledToLocalTracing(true)
               .build();
 
+  private static final MethodDescriptor<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningMethodDescriptor =
+          MethodDescriptor.<CreateWorkspaceRequest, Operation>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.dataform.v1beta1.Dataform/CreateWorkspaceLongRunning")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CreateWorkspaceRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Operation.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
   private static final MethodDescriptor<DeleteWorkspaceRequest, Empty>
       deleteWorkspaceMethodDescriptor =
           MethodDescriptor.<DeleteWorkspaceRequest, Empty>newBuilder()
@@ -587,6 +614,69 @@ public class GrpcDataformStub extends DataformStub {
                   ProtoUtils.marshaller(PullGitCommitsRequest.getDefaultInstance()))
               .setResponseMarshaller(
                   ProtoUtils.marshaller(PullGitCommitsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsMethodDescriptor =
+          MethodDescriptor.<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/SyncWorkspaceRefs")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(SyncWorkspaceRefsRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(SyncWorkspaceRefsResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<
+          FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+      fetchWorkspaceBranchesMethodDescriptor =
+          MethodDescriptor
+              .<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/FetchWorkspaceBranches")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(FetchWorkspaceBranchesRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(FetchWorkspaceBranchesResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<DeleteBranchRequest, DeleteBranchResponse>
+      deleteBranchMethodDescriptor =
+          MethodDescriptor.<DeleteBranchRequest, DeleteBranchResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/DeleteBranch")
+              .setRequestMarshaller(ProtoUtils.marshaller(DeleteBranchRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(DeleteBranchResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<CheckoutWorkspaceBranchRequest, Empty>
+      checkoutWorkspaceBranchMethodDescriptor =
+          MethodDescriptor.<CheckoutWorkspaceBranchRequest, Empty>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/CheckoutWorkspaceBranch")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CheckoutWorkspaceBranchRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Empty.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<
+          FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchMethodDescriptor =
+          MethodDescriptor
+              .<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.dataform.v1beta1.Dataform/FetchCurrentWorkspaceBranch")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(FetchCurrentWorkspaceBranchRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(FetchCurrentWorkspaceBranchResponse.getDefaultInstance()))
               .setSampledToLocalTracing(true)
               .build();
 
@@ -623,6 +713,18 @@ public class GrpcDataformStub extends DataformStub {
                   ProtoUtils.marshaller(FetchGitAheadBehindRequest.getDefaultInstance()))
               .setResponseMarshaller(
                   ProtoUtils.marshaller(FetchGitAheadBehindResponse.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryMethodDescriptor =
+          MethodDescriptor.<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/FetchWorkspaceHistory")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(FetchWorkspaceHistoryRequest.getDefaultInstance()))
+              .setResponseMarshaller(
+                  ProtoUtils.marshaller(FetchWorkspaceHistoryResponse.getDefaultInstance()))
               .setSampledToLocalTracing(true)
               .build();
 
@@ -854,6 +956,18 @@ public class GrpcDataformStub extends DataformStub {
               .setRequestMarshaller(
                   ProtoUtils.marshaller(CreateCompilationResultRequest.getDefaultInstance()))
               .setResponseMarshaller(ProtoUtils.marshaller(CompilationResult.getDefaultInstance()))
+              .setSampledToLocalTracing(true)
+              .build();
+
+  private static final MethodDescriptor<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningMethodDescriptor =
+          MethodDescriptor.<CreateCompilationResultRequest, Operation>newBuilder()
+              .setType(MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(
+                  "google.cloud.dataform.v1beta1.Dataform/CreateCompilationResultLongRunning")
+              .setRequestMarshaller(
+                  ProtoUtils.marshaller(CreateCompilationResultRequest.getDefaultInstance()))
+              .setResponseMarshaller(ProtoUtils.marshaller(Operation.getDefaultInstance()))
               .setSampledToLocalTracing(true)
               .build();
 
@@ -1151,15 +1265,34 @@ public class GrpcDataformStub extends DataformStub {
       listWorkspacesPagedCallable;
   private final UnaryCallable<GetWorkspaceRequest, Workspace> getWorkspaceCallable;
   private final UnaryCallable<CreateWorkspaceRequest, Workspace> createWorkspaceCallable;
+  private final UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable;
+  private final OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable;
   private final UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable;
   private final UnaryCallable<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
       installNpmPackagesCallable;
   private final UnaryCallable<PullGitCommitsRequest, PullGitCommitsResponse> pullGitCommitsCallable;
+  private final UnaryCallable<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsCallable;
+  private final UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+      fetchWorkspaceBranchesCallable;
+  private final UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesPagedResponse>
+      fetchWorkspaceBranchesPagedCallable;
+  private final UnaryCallable<DeleteBranchRequest, DeleteBranchResponse> deleteBranchCallable;
+  private final UnaryCallable<CheckoutWorkspaceBranchRequest, Empty>
+      checkoutWorkspaceBranchCallable;
+  private final UnaryCallable<
+          FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchCallable;
   private final UnaryCallable<PushGitCommitsRequest, PushGitCommitsResponse> pushGitCommitsCallable;
   private final UnaryCallable<FetchFileGitStatusesRequest, FetchFileGitStatusesResponse>
       fetchFileGitStatusesCallable;
   private final UnaryCallable<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindCallable;
+  private final UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryCallable;
+  private final UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistoryPagedCallable;
   private final UnaryCallable<CommitWorkspaceChangesRequest, CommitWorkspaceChangesResponse>
       commitWorkspaceChangesCallable;
   private final UnaryCallable<ResetWorkspaceChangesRequest, ResetWorkspaceChangesResponse>
@@ -1198,6 +1331,11 @@ public class GrpcDataformStub extends DataformStub {
       getCompilationResultCallable;
   private final UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable;
+  private final UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable;
+  private final OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable;
   private final UnaryCallable<
           QueryCompilationResultActionsRequest, QueryCompilationResultActionsResponse>
       queryCompilationResultActionsCallable;
@@ -1645,6 +1783,18 @@ public class GrpcDataformStub extends DataformStub {
                 })
             .setResourceNameExtractor(request -> request.getParent())
             .build();
+    GrpcCallSettings<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningTransportSettings =
+            GrpcCallSettings.<CreateWorkspaceRequest, Operation>newBuilder()
+                .setMethodDescriptor(createWorkspaceLongRunningMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
     GrpcCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceTransportSettings =
         GrpcCallSettings.<DeleteWorkspaceRequest, Empty>newBuilder()
             .setMethodDescriptor(deleteWorkspaceMethodDescriptor)
@@ -1672,6 +1822,68 @@ public class GrpcDataformStub extends DataformStub {
         pullGitCommitsTransportSettings =
             GrpcCallSettings.<PullGitCommitsRequest, PullGitCommitsResponse>newBuilder()
                 .setMethodDescriptor(pullGitCommitsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    GrpcCallSettings<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+        syncWorkspaceRefsTransportSettings =
+            GrpcCallSettings.<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>newBuilder()
+                .setMethodDescriptor(syncWorkspaceRefsMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    GrpcCallSettings<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+        fetchWorkspaceBranchesTransportSettings =
+            GrpcCallSettings
+                .<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>newBuilder()
+                .setMethodDescriptor(fetchWorkspaceBranchesMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    GrpcCallSettings<DeleteBranchRequest, DeleteBranchResponse> deleteBranchTransportSettings =
+        GrpcCallSettings.<DeleteBranchRequest, DeleteBranchResponse>newBuilder()
+            .setMethodDescriptor(deleteBranchMethodDescriptor)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    GrpcCallSettings<CheckoutWorkspaceBranchRequest, Empty>
+        checkoutWorkspaceBranchTransportSettings =
+            GrpcCallSettings.<CheckoutWorkspaceBranchRequest, Empty>newBuilder()
+                .setMethodDescriptor(checkoutWorkspaceBranchMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    GrpcCallSettings<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+        fetchCurrentWorkspaceBranchTransportSettings =
+            GrpcCallSettings
+                .<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+                    newBuilder()
+                .setMethodDescriptor(fetchCurrentWorkspaceBranchMethodDescriptor)
                 .setParamsExtractor(
                     request -> {
                       RequestParamsBuilder builder = RequestParamsBuilder.create();
@@ -1708,6 +1920,19 @@ public class GrpcDataformStub extends DataformStub {
         fetchGitAheadBehindTransportSettings =
             GrpcCallSettings.<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>newBuilder()
                 .setMethodDescriptor(fetchGitAheadBehindMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    GrpcCallSettings<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+        fetchWorkspaceHistoryTransportSettings =
+            GrpcCallSettings
+                .<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>newBuilder()
+                .setMethodDescriptor(fetchWorkspaceHistoryMethodDescriptor)
                 .setParamsExtractor(
                     request -> {
                       RequestParamsBuilder builder = RequestParamsBuilder.create();
@@ -1943,6 +2168,18 @@ public class GrpcDataformStub extends DataformStub {
         createCompilationResultTransportSettings =
             GrpcCallSettings.<CreateCompilationResultRequest, CompilationResult>newBuilder()
                 .setMethodDescriptor(createCompilationResultMethodDescriptor)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    GrpcCallSettings<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningTransportSettings =
+            GrpcCallSettings.<CreateCompilationResultRequest, Operation>newBuilder()
+                .setMethodDescriptor(createCompilationResultLongRunningMethodDescriptor)
                 .setParamsExtractor(
                     request -> {
                       RequestParamsBuilder builder = RequestParamsBuilder.create();
@@ -2359,6 +2596,17 @@ public class GrpcDataformStub extends DataformStub {
     this.createWorkspaceCallable =
         callableFactory.createUnaryCallable(
             createWorkspaceTransportSettings, settings.createWorkspaceSettings(), clientContext);
+    this.createWorkspaceLongRunningCallable =
+        callableFactory.createUnaryCallable(
+            createWorkspaceLongRunningTransportSettings,
+            settings.createWorkspaceLongRunningSettings(),
+            clientContext);
+    this.createWorkspaceLongRunningOperationCallable =
+        callableFactory.createOperationCallable(
+            createWorkspaceLongRunningTransportSettings,
+            settings.createWorkspaceLongRunningOperationSettings(),
+            clientContext,
+            operationsStub);
     this.deleteWorkspaceCallable =
         callableFactory.createUnaryCallable(
             deleteWorkspaceTransportSettings, settings.deleteWorkspaceSettings(), clientContext);
@@ -2370,6 +2618,34 @@ public class GrpcDataformStub extends DataformStub {
     this.pullGitCommitsCallable =
         callableFactory.createUnaryCallable(
             pullGitCommitsTransportSettings, settings.pullGitCommitsSettings(), clientContext);
+    this.syncWorkspaceRefsCallable =
+        callableFactory.createUnaryCallable(
+            syncWorkspaceRefsTransportSettings,
+            settings.syncWorkspaceRefsSettings(),
+            clientContext);
+    this.fetchWorkspaceBranchesCallable =
+        callableFactory.createUnaryCallable(
+            fetchWorkspaceBranchesTransportSettings,
+            settings.fetchWorkspaceBranchesSettings(),
+            clientContext);
+    this.fetchWorkspaceBranchesPagedCallable =
+        callableFactory.createPagedCallable(
+            fetchWorkspaceBranchesTransportSettings,
+            settings.fetchWorkspaceBranchesSettings(),
+            clientContext);
+    this.deleteBranchCallable =
+        callableFactory.createUnaryCallable(
+            deleteBranchTransportSettings, settings.deleteBranchSettings(), clientContext);
+    this.checkoutWorkspaceBranchCallable =
+        callableFactory.createUnaryCallable(
+            checkoutWorkspaceBranchTransportSettings,
+            settings.checkoutWorkspaceBranchSettings(),
+            clientContext);
+    this.fetchCurrentWorkspaceBranchCallable =
+        callableFactory.createUnaryCallable(
+            fetchCurrentWorkspaceBranchTransportSettings,
+            settings.fetchCurrentWorkspaceBranchSettings(),
+            clientContext);
     this.pushGitCommitsCallable =
         callableFactory.createUnaryCallable(
             pushGitCommitsTransportSettings, settings.pushGitCommitsSettings(), clientContext);
@@ -2382,6 +2658,16 @@ public class GrpcDataformStub extends DataformStub {
         callableFactory.createUnaryCallable(
             fetchGitAheadBehindTransportSettings,
             settings.fetchGitAheadBehindSettings(),
+            clientContext);
+    this.fetchWorkspaceHistoryCallable =
+        callableFactory.createUnaryCallable(
+            fetchWorkspaceHistoryTransportSettings,
+            settings.fetchWorkspaceHistorySettings(),
+            clientContext);
+    this.fetchWorkspaceHistoryPagedCallable =
+        callableFactory.createPagedCallable(
+            fetchWorkspaceHistoryTransportSettings,
+            settings.fetchWorkspaceHistorySettings(),
             clientContext);
     this.commitWorkspaceChangesCallable =
         callableFactory.createUnaryCallable(
@@ -2481,6 +2767,17 @@ public class GrpcDataformStub extends DataformStub {
             createCompilationResultTransportSettings,
             settings.createCompilationResultSettings(),
             clientContext);
+    this.createCompilationResultLongRunningCallable =
+        callableFactory.createUnaryCallable(
+            createCompilationResultLongRunningTransportSettings,
+            settings.createCompilationResultLongRunningSettings(),
+            clientContext);
+    this.createCompilationResultLongRunningOperationCallable =
+        callableFactory.createOperationCallable(
+            createCompilationResultLongRunningTransportSettings,
+            settings.createCompilationResultLongRunningOperationSettings(),
+            clientContext,
+            operationsStub);
     this.queryCompilationResultActionsCallable =
         callableFactory.createUnaryCallable(
             queryCompilationResultActionsTransportSettings,
@@ -2848,6 +3145,17 @@ public class GrpcDataformStub extends DataformStub {
   }
 
   @Override
+  public UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable() {
+    return createWorkspaceLongRunningCallable;
+  }
+
+  @Override
+  public OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable() {
+    return createWorkspaceLongRunningOperationCallable;
+  }
+
+  @Override
   public UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable() {
     return deleteWorkspaceCallable;
   }
@@ -2861,6 +3169,40 @@ public class GrpcDataformStub extends DataformStub {
   @Override
   public UnaryCallable<PullGitCommitsRequest, PullGitCommitsResponse> pullGitCommitsCallable() {
     return pullGitCommitsCallable;
+  }
+
+  @Override
+  public UnaryCallable<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsCallable() {
+    return syncWorkspaceRefsCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+      fetchWorkspaceBranchesCallable() {
+    return fetchWorkspaceBranchesCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesPagedResponse>
+      fetchWorkspaceBranchesPagedCallable() {
+    return fetchWorkspaceBranchesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteBranchRequest, DeleteBranchResponse> deleteBranchCallable() {
+    return deleteBranchCallable;
+  }
+
+  @Override
+  public UnaryCallable<CheckoutWorkspaceBranchRequest, Empty> checkoutWorkspaceBranchCallable() {
+    return checkoutWorkspaceBranchCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchCallable() {
+    return fetchCurrentWorkspaceBranchCallable;
   }
 
   @Override
@@ -2878,6 +3220,18 @@ public class GrpcDataformStub extends DataformStub {
   public UnaryCallable<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindCallable() {
     return fetchGitAheadBehindCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryCallable() {
+    return fetchWorkspaceHistoryCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistoryPagedCallable() {
+    return fetchWorkspaceHistoryPagedCallable;
   }
 
   @Override
@@ -3008,6 +3362,19 @@ public class GrpcDataformStub extends DataformStub {
   public UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable() {
     return createCompilationResultCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable() {
+    return createCompilationResultLongRunningCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable() {
+    return createCompilationResultLongRunningOperationCallable;
   }
 
   @Override

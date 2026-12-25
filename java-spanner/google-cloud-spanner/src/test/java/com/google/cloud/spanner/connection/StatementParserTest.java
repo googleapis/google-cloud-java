@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
@@ -29,6 +30,7 @@ import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.Statement;
+import com.google.cloud.spanner.connection.AbstractStatementParser.ParametersInfo;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.StatementType;
 import com.google.cloud.spanner.connection.ClientSideStatementImpl.CompileException;
@@ -273,23 +275,224 @@ public class StatementParserTest {
   public void testPostgresSQLDialectDollarQuoted() {
     assumeTrue(dialect == Dialect.POSTGRESQL);
 
-    assertThat(parser.removeCommentsAndTrim("$$foo$$")).isEqualTo("$$foo$$");
-    assertThat(parser.removeCommentsAndTrim("$$--foo$$")).isEqualTo("$$--foo$$");
-    assertThat(parser.removeCommentsAndTrim("$$\nline 1\n--line2$$"))
-        .isEqualTo("$$\nline 1\n--line2$$");
-    assertThat(parser.removeCommentsAndTrim("$bar$--foo$bar$")).isEqualTo("$bar$--foo$bar$");
-    assertThat(
-            parser.removeCommentsAndTrim(
-                "$bar$\nThis is a valid string\n -- That could contain special characters$bar$"))
-        .isEqualTo("$bar$\nThis is a valid string\n -- That could contain special characters$bar$");
+    assertEquals("$$foo$$", parser.removeCommentsAndTrim("$$foo$$"));
+    assertEquals("$$--foo$$", parser.removeCommentsAndTrim("$$--foo$$"));
+    assertEquals("$$\nline 1\n--line2$$", parser.removeCommentsAndTrim("$$\nline 1\n--line2$$"));
+    assertEquals("$bar$--foo$bar$", parser.removeCommentsAndTrim("$bar$--foo$bar$"));
+    assertEquals(
+        "$bar$\nThis is a valid string\n -- That could contain special characters$bar$",
+        parser.removeCommentsAndTrim(
+            "$bar$\nThis is a valid string\n -- That could contain special characters$bar$"));
 
-    assertThat(parser.removeCommentsAndTrim("SELECT FOO$BAR FROM SOME_TABLE"))
-        .isEqualTo("SELECT FOO$BAR FROM SOME_TABLE");
-    assertThat(parser.removeCommentsAndTrim("SELECT FOO$BAR -- This is a comment\nFROM SOME_TABLE"))
-        .isEqualTo("SELECT FOO$BAR \nFROM SOME_TABLE");
-    assertThat(
-            parser.removeCommentsAndTrim("SELECT FOO, $BAR -- This is a comment\nFROM SOME_TABLE"))
-        .isEqualTo("SELECT FOO, $BAR \nFROM SOME_TABLE");
+    assertEquals(
+        "SELECT FOO$BAR FROM SOME_TABLE",
+        parser.removeCommentsAndTrim("SELECT FOO$BAR FROM SOME_TABLE"));
+    assertEquals(
+        "SELECT FOO$BAR \nFROM SOME_TABLE",
+        parser.removeCommentsAndTrim("SELECT FOO$BAR -- This is a comment\nFROM SOME_TABLE"));
+    assertEquals(
+        "SELECT FOO, $BAR \nFROM SOME_TABLE",
+        parser.removeCommentsAndTrim("SELECT FOO, $BAR -- This is a comment\nFROM SOME_TABLE"));
+
+    // Mid-identifier $tag$ is part of an unquoted identifier, not a dollar-quote opener.
+    ParametersInfo midIdentifierParams =
+        parser.convertPositionalParametersToNamedParameters(
+            '?', "SELECT col$tag$a, ?, col$tag$b FROM t");
+    assertEquals(1, midIdentifierParams.numberOfParameters);
+    assertEquals(
+        "SELECT col$tag$a, $1, col$tag$b FROM t", midIdentifierParams.sqlWithNamedParameters);
+    ParametersInfo singleMidIdentifierParam =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT col$tag$a WHERE x = ?");
+    assertEquals(1, singleMidIdentifierParam.numberOfParameters);
+    assertEquals("SELECT col$tag$a WHERE x = $1", singleMidIdentifierParam.sqlWithNamedParameters);
+
+    // Mid-identifier $$ and chained/digit-preceded $ tags strip comments and detect RETURNING.
+    assertEquals(
+        "SELECT col$$ \nFROM t", parser.removeCommentsAndTrim("SELECT col$$ -- comment\nFROM t"));
+    assertEquals(
+        "SELECT col$$tag$a \nFROM t",
+        parser.removeCommentsAndTrim("SELECT col$$tag$a -- comment\nFROM t"));
+    assertEquals(
+        "SELECT col1$tag$a \nFROM t",
+        parser.removeCommentsAndTrim("SELECT col1$tag$a -- comment\nFROM t"));
+    assertEquals(
+        "SELECT $$foo$$col$tag$a \nFROM t",
+        parser.removeCommentsAndTrim("SELECT $$foo$$col$tag$a -- comment\nFROM t"));
+    assertTrue(
+        parser.parse(Statement.of("UPDATE t SET a = col$$ RETURNING col$$")).hasReturningClause());
+    assertTrue(
+        parser
+            .parse(Statement.of("UPDATE t SET a = col$tag$a RETURNING col$tag$b"))
+            .hasReturningClause());
+    assertTrue(
+        parser
+            .parse(Statement.of("UPDATE t SET a = col1$tag$a RETURNING col1$tag$b"))
+            .hasReturningClause());
+
+    // Numeric-leading tags ($1$, $10$, $12$, $1a$, and non-ASCII digit $١$) are rejected.
+    assertEquals(
+        "SELECT $1$ \nFROM t", parser.removeCommentsAndTrim("SELECT $1$ -- comment\nFROM t"));
+    assertEquals("SELECT $10$11", parser.removeCommentsAndTrim("SELECT $10$11"));
+    assertEquals(
+        "SELECT $12$ \nFROM t", parser.removeCommentsAndTrim("SELECT $12$ -- comment\nFROM t"));
+    assertEquals(
+        "SELECT $1a$ \nFROM t", parser.removeCommentsAndTrim("SELECT $1a$ -- comment\nFROM t"));
+    assertEquals(
+        "SELECT $\u0661$ \nFROM t",
+        parser.removeCommentsAndTrim("SELECT $\u0661$ -- comment\nFROM t"));
+    assertEquals("SELECT $1$  $1$", parser.removeCommentsAndTrim("SELECT $1$ /* comment */ $1$"));
+
+    for (String invalidNumericTag : new String[] {"$1$", "$10$", "$12$", "$1a$", "$\u0661$"}) {
+      ParametersInfo numericTagParams =
+          parser.convertPositionalParametersToNamedParameters(
+              '?', "SELECT " + invalidNumericTag + " + ? + " + invalidNumericTag);
+      assertEquals(1, numericTagParams.numberOfParameters);
+      assertEquals(
+          "SELECT " + invalidNumericTag + " + $1 + " + invalidNumericTag,
+          numericTagParams.sqlWithNamedParameters);
+      assertTrue(
+          parser
+              .parse(
+                  Statement.of(
+                      "UPDATE t SET a = " + invalidNumericTag + " RETURNING " + invalidNumericTag))
+              .hasReturningClause());
+    }
+
+    // Valid tags ($$, $tag$, $_1$, $tag_1$, $tag10$, $ø1$, and $a$price $$a$) preserve interior
+    // ?, --, /*, and RETURNING tokens while still converting/stripping/detecting outer tokens.
+    for (String validTag :
+        new String[] {"$$", "$tag$", "$_1$", "$tag_1$", "$tag10$", "$\u00f81$"}) {
+      String literalWithTokens =
+          validTag + " ? -- not a comment /* block */ RETURNING * " + validTag;
+      ParametersInfo validTagParams =
+          parser.convertPositionalParametersToNamedParameters(
+              '?', "SELECT " + literalWithTokens + " WHERE id = ?");
+      assertEquals(1, validTagParams.numberOfParameters);
+      assertEquals(
+          "SELECT " + literalWithTokens + " WHERE id = $1", validTagParams.sqlWithNamedParameters);
+      assertEquals(
+          "SELECT " + literalWithTokens,
+          parser.removeCommentsAndTrim("SELECT " + literalWithTokens + " -- outer comment"));
+      assertFalse(
+          parser
+              .parse(Statement.of("UPDATE t SET x = " + literalWithTokens + " WHERE id = 1"))
+              .hasReturningClause());
+    }
+
+    // Closing delimiter preceded by '$' inside literal content ($a$price $$a$) still closes.
+    ParametersInfo dollarBeforeCloseParams =
+        parser.convertPositionalParametersToNamedParameters(
+            '?', "SELECT $a$price ? $$a$ WHERE id = ?");
+    assertEquals(1, dollarBeforeCloseParams.numberOfParameters);
+    assertEquals(
+        "SELECT $a$price ? $$a$ WHERE id = $1", dollarBeforeCloseParams.sqlWithNamedParameters);
+    assertEquals(
+        "SELECT $a$-- price $$a$",
+        parser.removeCommentsAndTrim("SELECT $a$-- price $$a$ -- outer comment"));
+    assertFalse(
+        parser
+            .parse(Statement.of("UPDATE t SET x = $a$ RETURNING price $$a$ WHERE id = 1"))
+            .hasReturningClause());
+    assertTrue(
+        parser
+            .parse(Statement.of("UPDATE t SET x = $a$price $$a$ WHERE id = 1 RETURNING *"))
+            .hasReturningClause());
+
+    assertUnclosedLiteral(parser, "SELECT $$unclosed");
+    assertUnclosedLiteral(parser, "SELECT $_1$unclosed");
+  }
+
+  @Test
+  public void testPostgreSQLDollarQuotedRegressions() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    // Adjacent dollar-quoted literals.
+    assertEquals(
+        "SELECT $$a$$$$--comment\n$$", parser.removeCommentsAndTrim("SELECT $$a$$$$--comment\n$$"));
+    assertEquals("SELECT $$a$$$$it's$$", parser.removeCommentsAndTrim("SELECT $$a$$$$it's$$"));
+
+    ParametersInfo adjacentParams =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT $$a$$$$?$$");
+    assertEquals(0, adjacentParams.numberOfParameters);
+    assertEquals("SELECT $$a$$$$?$$", adjacentParams.sqlWithNamedParameters);
+
+    assertFalse(
+        parser.parse(Statement.of("UPDATE t SET a = $$a$$$$ RETURNING $$")).hasReturningClause());
+
+    PostgreSQLStatementParser pgParser = (PostgreSQLStatementParser) parser;
+    assertEquals(ImmutableSet.of(), pgParser.getQueryParameters("SELECT $$a$$$$1$$"));
+
+    // Dollar-quoted literal immediately following a numeric literal or positional parameter.
+    assertEquals(
+        "SELECT 1$$--comment\n$$", parser.removeCommentsAndTrim("SELECT 1$$--comment\n$$"));
+    assertEquals("SELECT 1$$it's$$", parser.removeCommentsAndTrim("SELECT 1$$it's$$"));
+    assertEquals(ImmutableSet.of("$1"), pgParser.getQueryParameters("SELECT $1$$2$$"));
+
+    // Dollar-quoted literal immediately following a scientific-notation numeric literal.
+    assertEquals(
+        "SELECT 10e2$$--comment\n$$", parser.removeCommentsAndTrim("SELECT 10e2$$--comment\n$$"));
+    assertEquals("SELECT 10e2$$it's$$", parser.removeCommentsAndTrim("SELECT 10e2$$it's$$"));
+    assertFalse(
+        parser.parse(Statement.of("UPDATE t SET a = 10e2$$ RETURNING $$")).hasReturningClause());
+    assertEquals(ImmutableSet.of(), pgParser.getQueryParameters("SELECT 10e2$$1$$"));
+  }
+
+  @Test
+  public void testPostgreSQLDollarQuotedPreExistingGaps() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+    PostgreSQLStatementParser pgParser = (PostgreSQLStatementParser) parser;
+
+    // Dollar-quoted literal immediately after a positional parameter.
+    assertEquals(
+        "SELECT $1$tag$--comment\n$tag$",
+        parser.removeCommentsAndTrim("SELECT $1$tag$--comment\n$tag$"));
+
+    // Unquoted identifier containing $1 is not extracted as a query parameter.
+    assertEquals(ImmutableSet.of("$2"), pgParser.getQueryParameters("SELECT col$1, $2 FROM t"));
+
+    // Unquoted identifier col$returning does not trigger hasReturningClause().
+    assertFalse(
+        parser.parse(Statement.of("UPDATE t SET a = col$returning *")).hasReturningClause());
+
+    // Dollar-quote tags remain case-sensitive in checkReturningClauseInternal ($Tag$ != $tag$).
+    assertFalse(
+        parser
+            .parse(Statement.of("UPDATE t SET x = $Tag$ $tag$ RETURNING * $Tag$"))
+            .hasReturningClause());
+  }
+
+  @Test
+  public void testPostgreSQLSkipDollarQuoted() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    // Valid dollar-quoted literals at index 0 and after non-identifier delimiters.
+    assertEquals("$$foo$$", skipPostgreSQL("$$foo$$ bar", 0));
+    assertEquals("$tag$foo$tag$", skipPostgreSQL("$tag$foo$tag$ bar", 0));
+    assertEquals("$_1$foo$_1$", skipPostgreSQL("$_1$foo$_1$ bar", 0));
+    assertEquals("$\u00f81$foo$\u00f81$", skipPostgreSQL("$\u00f81$foo$\u00f81$ bar", 0));
+    assertEquals("$a$price $$a$", skipPostgreSQL("$a$price $$a$ bar", 0));
+    assertEquals("$$foo$$", skipPostgreSQL("SELECT $$foo$$", 7));
+
+    // Unquoted identifiers containing '$' are skipped as complete identifier tokens.
+    assertEquals("col$tag$a$tag$", skipPostgreSQL("col$tag$a$tag$ bar", 0));
+    assertEquals("col$$foo$$", skipPostgreSQL("col$$foo$$ bar", 0));
+    assertEquals("col1$tag$a$tag$", skipPostgreSQL("col1$tag$a$tag$ bar", 0));
+    assertEquals("col$", skipPostgreSQL("col$ bar", 0));
+
+    // Numeric-leading tags, unterminated tags, and trailing '$' advance exactly 1 character.
+    assertEquals("$", skipPostgreSQL("$1$foo$1$", 0));
+    assertEquals("$", skipPostgreSQL("SELECT $12$foo$12$", 7));
+    assertEquals("$", skipPostgreSQL("SELECT $\u0661$foo$\u0661$", 7));
+    assertEquals("$", skipPostgreSQL("SELECT $tag", 7));
+    assertEquals("$", skipPostgreSQL("SELECT $", 7));
+  }
+
+  private String skipPostgreSQL(String sql, int currentIndex) {
+    StringBuilder result = new StringBuilder();
+    int nextIndex = parser.skip(sql, currentIndex, result);
+    String skipped = sql.substring(currentIndex, nextIndex);
+    assertEquals(skipped, result.toString());
+    return skipped;
   }
 
   @Test
@@ -1536,6 +1739,18 @@ public class StatementParserTest {
             "/* @lock_scanned_ranges = exclusive */ select -- random comment\n"
                 + " '$2' from foo /* comment /* with nested comment */ outside of nested comment */"
                 + " where bar=$1 and baz=$foo"));
+    assertEquals(ImmutableSet.of("$1", "$2"), parser.getQueryParameters("SELECT $1$2"));
+    assertEquals(ImmutableSet.of("$10", "$11"), parser.getQueryParameters("SELECT $10$11"));
+    assertEquals(ImmutableSet.of("$1", "$2"), parser.getQueryParameters("SELECT $1$, $2"));
+    assertEquals(
+        ImmutableSet.of("$1"), parser.getQueryParameters("SELECT col$tag$a, $1, col$tag$b"));
+    assertEquals(
+        ImmutableSet.of("$1", "$2"),
+        parser.getQueryParameters("SELECT col$tag$a, $1, col$tag$b, $2"));
+    assertEquals(ImmutableSet.of("$1"), parser.getQueryParameters("SELECT $_1$$2$_1$, $1"));
+    assertEquals(
+        ImmutableSet.of("$4"), parser.getQueryParameters("SELECT col$1$2, _$3, $4 FROM t"));
+    assertEquals(ImmutableSet.of(), parser.getQueryParameters("SELECT $tag"));
   }
 
   @Test
@@ -1746,6 +1961,16 @@ public class StatementParserTest {
         parser.parse(Statement.of("insert into t select 2,3returning*")).hasReturningClause());
     assertTrue(
         parser.parse(Statement.of("insert into t1 select 10.returning*")).hasReturningClause());
+    assertFalse(
+        parser
+            .parse(Statement.of("INSERT INTO t1 SELECT 1 AS RETURNING FROM t2"))
+            .hasReturningClause());
+    assertFalse(
+        parser.parse(Statement.of("INSERT INTO t1 SELECT 1 AS RETURNING(a)")).hasReturningClause());
+    assertTrue(
+        parser
+            .parse(Statement.of("INSERT INTO t1 SELECT 1 AS RETURNING RETURNING *"))
+            .hasReturningClause());
   }
 
   int skipSingleLineComment(String sql, int prefixLength, int startIndex) {
@@ -1865,6 +2090,56 @@ public class StatementParserTest {
   }
 
   @Test
+  public void testGetParameterName() {
+    for (int i = 1; i <= 950; i++) {
+      assertEquals("p" + i, AbstractStatementParser.getParameterName(i));
+      assertSame(
+          AbstractStatementParser.getParameterName(i), AbstractStatementParser.getParameterName(i));
+    }
+    assertEquals("p951", AbstractStatementParser.getParameterName(951));
+    assertEquals("p1000", AbstractStatementParser.getParameterName(1000));
+    assertEquals("p0", AbstractStatementParser.getParameterName(0));
+    assertEquals("p-1", AbstractStatementParser.getParameterName(-1));
+  }
+
+  @Test
+  public void testPositionalParametersCache() {
+    CacheStats statsBefore = parser.getPositionalParametersCacheStats();
+
+    String sql = "select * from foo where id=? and name=? and value=" + UUID.randomUUID();
+    ParametersInfo info1 = parser.convertPositionalParametersToNamedParameters('?', sql);
+    assertEquals(2, info1.numberOfParameters);
+    if (dialect == Dialect.POSTGRESQL) {
+      assertTrue(info1.sqlWithNamedParameters.contains("$1"));
+      assertTrue(info1.sqlWithNamedParameters.contains("$2"));
+    } else {
+      assertTrue(info1.sqlWithNamedParameters.contains("@p1"));
+      assertTrue(info1.sqlWithNamedParameters.contains("@p2"));
+    }
+
+    ParametersInfo info2 = parser.convertPositionalParametersToNamedParameters('?', sql);
+    assertEquals(info1.numberOfParameters, info2.numberOfParameters);
+    assertEquals(info1.sqlWithNamedParameters, info2.sqlWithNamedParameters);
+    assertSame(info1, info2);
+
+    // Test with non-'?' parameter character.
+    String sqlDollar = "select * from foo where id=$ and name=$ and value=" + UUID.randomUUID();
+    ParametersInfo infoDollar1 =
+        parser.convertPositionalParametersToNamedParameters('$', sqlDollar);
+    assertEquals(2, infoDollar1.numberOfParameters);
+    ParametersInfo infoDollar2 =
+        parser.convertPositionalParametersToNamedParameters('$', sqlDollar);
+    assertSame(infoDollar1, infoDollar2);
+
+    CacheStats statsAfter = parser.getPositionalParametersCacheStats();
+    CacheStats stats = statsAfter.minus(statsBefore);
+
+    // Two distinct queries had cache misses. Two repeated queries had cache hits.
+    assertEquals(2, stats.missCount());
+    assertEquals(2, stats.hitCount());
+  }
+
+  @Test
   public void testClientSideStatementWithComment() {
     String sql = "-- Null (no timeout)\n" + "SET STATEMENT_TIMEOUT=null";
     ParsedStatement parsedStatement = parser.parse(Statement.of(sql));
@@ -1872,6 +2147,277 @@ public class StatementParserTest {
     assertEquals(
         ClientSideStatementType.SET_STATEMENT_TIMEOUT,
         parsedStatement.getClientSideStatementType());
+  }
+
+  @Test
+  public void testPostgreSQLEscapeStrings() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    ParametersInfo upperEscape =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT E'it\\'s ?', ?");
+    assertEquals(1, upperEscape.numberOfParameters);
+    assertEquals("SELECT E'it\\'s ?', $1", upperEscape.sqlWithNamedParameters);
+
+    ParametersInfo lowerEscape =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT e'a\\' ? b\\'', ?");
+    assertEquals(1, lowerEscape.numberOfParameters);
+    assertEquals("SELECT e'a\\' ? b\\'', $1", lowerEscape.sqlWithNamedParameters);
+
+    ParametersInfo trailingBackslash =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT E'path\\\\', ?");
+    assertEquals(1, trailingBackslash.numberOfParameters);
+    assertEquals("SELECT E'path\\\\', $1", trailingBackslash.sqlWithNamedParameters);
+
+    ParametersInfo doubledQuoteAndDelimiters =
+        parser.convertPositionalParametersToNamedParameters(
+            '?', "SELECT E'doubled''quote?', (?, E'\\'?')");
+    assertEquals(1, doubledQuoteAndDelimiters.numberOfParameters);
+    assertEquals(
+        "SELECT E'doubled''quote?', ($1, E'\\'?')",
+        doubledQuoteAndDelimiters.sqlWithNamedParameters);
+
+    // An identifier ending in 'e' or 'E' before a quote is a standard string literal, not E'...'.
+    ParametersInfo identifierEndingWithE =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT cole'\\', ?");
+    assertEquals(1, identifierEndingWithE.numberOfParameters);
+    assertEquals("SELECT cole'\\', $1", identifierEndingWithE.sqlWithNamedParameters);
+
+    assertEquals(
+        "SELECT E'\\' -- not a comment' \nFROM t",
+        parser.removeCommentsAndTrim("SELECT E'\\' -- not a comment' -- real comment\nFROM t"));
+    assertEquals(
+        ImmutableSet.of("$2"),
+        ((PostgreSQLStatementParser) parser).getQueryParameters("SELECT E'\\' $1', $2"));
+    assertFalse(parser.checkReturningClause("INSERT INTO t VALUES (E'\\' RETURNING *')"));
+  }
+
+  @Test
+  public void testCommentAndCarriageReturnEdgeCases() {
+    String firstParam = dialect == Dialect.POSTGRESQL ? "$1" : "@p1";
+
+    ParametersInfo unterminatedComment =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT ?, /* unterminated ?");
+    assertEquals(1, unterminatedComment.numberOfParameters);
+    assertEquals(
+        "SELECT " + firstParam + ", /* unterminated ?", unterminatedComment.sqlWithNamedParameters);
+
+    ParametersInfo crSingleLineComment =
+        parser.convertPositionalParametersToNamedParameters('?', "-- comment ?\rSELECT ?");
+    assertEquals(1, crSingleLineComment.numberOfParameters);
+    assertEquals("-- comment ?\rSELECT " + firstParam, crSingleLineComment.sqlWithNamedParameters);
+    assertEquals("SELECT 1", parser.removeCommentsAndTrim("-- comment\rSELECT 1"));
+    assertEquals("SELECT 1 \rFROM t", parser.removeCommentsAndTrim("SELECT 1 -- comment\rFROM t"));
+    assertTrue(parser.parse(Statement.of("-- comment\rSELECT 1")).isQuery());
+
+    if (dialect == Dialect.POSTGRESQL) {
+      ParametersInfo slashStarSlash =
+          parser.convertPositionalParametersToNamedParameters('?', "SELECT /*/*/ ? */ ? */ ?");
+      assertEquals(1, slashStarSlash.numberOfParameters);
+      assertEquals("SELECT /*/*/ ? */ ? */ $1", slashStarSlash.sqlWithNamedParameters);
+
+      ParametersInfo starSlashStar =
+          parser.convertPositionalParametersToNamedParameters('?', "SELECT /* /* inner */* ? */ ?");
+      assertEquals(1, starSlashStar.numberOfParameters);
+      assertEquals("SELECT /* /* inner */* ? */ $1", starSlashStar.sqlWithNamedParameters);
+
+      ParametersInfo pgCrLiteral =
+          parser.convertPositionalParametersToNamedParameters('?', "SELECT 'line1\r?line2', ?");
+      assertEquals(1, pgCrLiteral.numberOfParameters);
+      assertEquals("SELECT 'line1\r?line2', $1", pgCrLiteral.sqlWithNamedParameters);
+    } else {
+      ParametersInfo hashCrComment =
+          parser.convertPositionalParametersToNamedParameters('?', "# comment ?\rSELECT ?");
+      assertEquals(1, hashCrComment.numberOfParameters);
+      assertEquals("# comment ?\rSELECT @p1", hashCrComment.sqlWithNamedParameters);
+      assertEquals("SELECT 1", parser.removeCommentsAndTrim("# comment\rSELECT 1"));
+      assertTrue(parser.parse(Statement.of("# comment\rSELECT 1")).isQuery());
+
+      assertUnclosedLiteral(parser, "SELECT 'line1\rline2', ?");
+
+      ParametersInfo tripleQuotedCr =
+          parser.convertPositionalParametersToNamedParameters('?', "SELECT '''line1\r?line2''', ?");
+      assertEquals(1, tripleQuotedCr.numberOfParameters);
+      assertEquals("SELECT '''line1\r?line2''', @p1", tripleQuotedCr.sqlWithNamedParameters);
+
+      ParametersInfo nonNestedSlashStarSlash =
+          parser.convertPositionalParametersToNamedParameters('?', "SELECT /*/*/ ?");
+      assertEquals(1, nonNestedSlashStarSlash.numberOfParameters);
+      assertEquals("SELECT /*/*/ @p1", nonNestedSlashStarSlash.sqlWithNamedParameters);
+    }
+  }
+
+  @Test
+  public void testPostgreSqlStatementHintClassificationAndReturning() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    ParsedStatement tagWithCommentEnd =
+        parser.parse(Statement.of("/*@ STATEMENT_TAG='*/ SELECT 1 /*' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, tagWithCommentEnd.getType());
+    assertEquals(" DELETE FROM t", tagWithCommentEnd.getSql());
+    assertFalse(tagWithCommentEnd.hasReturningClause());
+
+    ParsedStatement tagWithCommentStart =
+        parser.parse(
+            Statement.of("/*@ STATEMENT_TAG='/*' */ DELETE FROM t WHERE col = '*/ SELECT 1'"));
+    assertEquals(StatementType.UPDATE, tagWithCommentStart.getType());
+    assertEquals(" DELETE FROM t WHERE col = '*/ SELECT 1'", tagWithCommentStart.getSql());
+    assertFalse(tagWithCommentStart.hasReturningClause());
+
+    String[] unstrippedUpdateHints =
+        new String[] {
+          "/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t",
+          "/*@ x.y=E'\\'*/ SELECT 1 /*' */ DELETE FROM t",
+          "/*@ x.y=$$*/ SELECT 1 /*$$ */ DELETE FROM t",
+          "/*@ x.y='*/ SET AUTOCOMMIT=true /*' */ DELETE FROM t",
+        };
+    for (String sql : unstrippedUpdateHints) {
+      ParsedStatement parsed = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.UPDATE, parsed.getType());
+      assertEquals(sql, parsed.getSql());
+      assertFalse(sql, parsed.hasReturningClause());
+    }
+
+    ParsedStatement lineCommentInHint =
+        parser.parse(Statement.of("/*@ -- */ SELECT 1 /*\nSTATEMENT_TAG='x' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, lineCommentInHint.getType());
+    assertEquals(" DELETE FROM t", lineCommentInHint.getSql());
+
+    String[] spoofedReturningSqls =
+        new String[] {
+          "/*@ x.y='*/ RETURNING /*' */ DELETE FROM t",
+          "DELETE FROM t /*@ force_index='*/ RETURNING /*' */",
+          "DELETE FROM t /*@ -- */ RETURNING /*\nforce_index=idx */",
+          "/*@ x.y = returning */ DELETE FROM t",
+          "DELETE FROM t /*@ x.y = returning */",
+          "/*@ x . returning = 1 */ DELETE FROM t",
+        };
+    for (String sql : spoofedReturningSqls) {
+      ParsedStatement parsed = parser.parse(Statement.of(sql));
+      assertEquals(sql, StatementType.UPDATE, parsed.getType());
+      assertFalse(sql, parsed.hasReturningClause());
+    }
+
+    ParsedStatement mixedClientAndServerHint =
+        parser.parse(
+            Statement.of("/*@ STATEMENT_TAG='a', force_index='*/ SELECT 1 /*' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, mixedClientAndServerHint.getType());
+    assertFalse(mixedClientAndServerHint.hasReturningClause());
+
+    String trimmedHintedQuery = parser.removeCommentsAndTrim("/*@ force_index=idx */ SELECT 1");
+    assertEquals("/*@ force_index=idx */ SELECT 1", trimmedHintedQuery);
+    assertTrue(parser.isQuery(trimmedHintedQuery));
+    assertFalse(parser.isUpdateStatement(trimmedHintedQuery));
+
+    String trimmedHintedUpdate =
+        parser.removeCommentsAndTrim("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t");
+    assertEquals("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t", trimmedHintedUpdate);
+    assertTrue(parser.isUpdateStatement(trimmedHintedUpdate));
+    assertFalse(parser.isQuery(trimmedHintedUpdate));
+
+    assertFalse(parser.isQuery("@ /* unterminated"));
+    assertFalse(parser.isUpdateStatement("@ /* unterminated"));
+
+    ParsedStatement returningColumnAfterEarlierHint =
+        parser.parse(
+            Statement.of("DELETE FROM t /*@ force_index=idx */ WHERE t.returning * 2 = 4"));
+    assertEquals(StatementType.UPDATE, returningColumnAfterEarlierHint.getType());
+    assertFalse(returningColumnAfterEarlierHint.hasReturningClause());
+
+    ParsedStatement realReturningAfterHint =
+        parser.parse(Statement.of("DELETE FROM t /*@ force_index='*/ SELECT 1 /*' */ RETURNING *"));
+    assertEquals(StatementType.UPDATE, realReturningAfterHint.getType());
+    assertTrue(realReturningAfterHint.hasReturningClause());
+
+    ParsedStatement adjacentReturningAfterHint =
+        parser.parse(Statement.of("DELETE FROM t /*@ force_index=idx*/RETURNING *"));
+    assertEquals(StatementType.UPDATE, adjacentReturningAfterHint.getType());
+    assertTrue(adjacentReturningAfterHint.hasReturningClause());
+
+    ParsedStatement tightlyAdjacentReturningAfterHint =
+        parser.parse(Statement.of("DELETE FROM t/*@ lock_scanned_ranges=exclusive*/RETURNING *"));
+    assertEquals(StatementType.UPDATE, tightlyAdjacentReturningAfterHint.getType());
+    assertTrue(tightlyAdjacentReturningAfterHint.hasReturningClause());
+
+    ParametersInfo paramInfo =
+        parser.convertPositionalParametersToNamedParameters(
+            '?', "SELECT * FROM t /*@ force_index='*/ ? /*' */ WHERE id = ?");
+    assertEquals(1, paramInfo.numberOfParameters);
+    assertEquals(
+        "SELECT * FROM t /*@ force_index='*/ ? /*' */ WHERE id = $1",
+        paramInfo.sqlWithNamedParameters);
+
+    assertEquals(
+        ImmutableSet.of("$2"),
+        ((PostgreSQLStatementParser) parser)
+            .getQueryParameters("SELECT * FROM t /*@ force_index='*/ $1 /*' */ WHERE id = $2"));
+
+    SpannerException unterminatedTrailingComment =
+        assertThrows(SpannerException.class, () -> parser.removeCommentsAndTrim("SELECT 1 /*"));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, unterminatedTrailingComment.getErrorCode());
+
+    ParametersInfo trailingCommentStart =
+        parser.convertPositionalParametersToNamedParameters('?', "SELECT 1 /*");
+    assertEquals(0, trailingCommentStart.numberOfParameters);
+    assertEquals("SELECT 1 /*", trailingCommentStart.sqlWithNamedParameters);
+
+    assertEquals(
+        StatementType.UNKNOWN,
+        parser.parse(Statement.of("/*@ STATEMENT_TAG='x' * / DELETE FROM t")).getType());
+    assertEquals(StatementType.UNKNOWN, parser.parse(Statement.of("/*@ x='y'")).getType());
+
+    ParsedStatement doubledQuoteHint =
+        parser.parse(Statement.of("/*@ statement_tag='a''*/ SELECT 1 --' */ DELETE FROM t"));
+    assertEquals(StatementType.UPDATE, doubledQuoteHint.getType());
+    assertEquals(" DELETE FROM t", doubledQuoteHint.getSql());
+
+    String outerCommentWithHint = "/* outer /*@ statement_tag='x' */ still */ SELECT 1";
+    ParsedStatement parsedOuterComment = parser.parse(Statement.of(outerCommentWithHint));
+    assertEquals(StatementType.QUERY, parsedOuterComment.getType());
+    assertEquals(outerCommentWithHint, parsedOuterComment.getSql());
+
+    SpannerException unclosedInHint =
+        assertThrows(
+            SpannerException.class,
+            () -> parser.parse(Statement.of("/*@ x='unclosed */ DELETE FROM t")));
+    assertEquals(ErrorCode.INVALID_ARGUMENT, unclosedInHint.getErrorCode());
+  }
+
+  @Test
+  public void testStatementHintEscapesAndClientSide() {
+    String hintedSet =
+        dialect == Dialect.POSTGRESQL
+            ? "/*@ STATEMENT_TAG='x' */ SET AUTOCOMMIT=false"
+            : "@{STATEMENT_TAG='x'} SET AUTOCOMMIT=false";
+    ParsedStatement parsedSet = parser.parse(Statement.of(hintedSet));
+    assertEquals(StatementType.CLIENT_SIDE, parsedSet.getType());
+    assertEquals(" SET AUTOCOMMIT=false", parsedSet.getSql());
+
+    if (dialect == Dialect.GOOGLE_STANDARD_SQL) {
+      ParsedStatement escapedQuote =
+          parser.parse(Statement.of("@{STATEMENT_TAG='\\' } DELETE FROM t -- \\''} SELECT 1"));
+      assertEquals(StatementType.QUERY, escapedQuote.getType());
+      assertEquals(" SELECT 1", escapedQuote.getSql());
+
+      ParsedStatement escapedBackslash =
+          parser.parse(Statement.of("@{STATEMENT_TAG='foo\\\\'} SELECT 1"));
+      assertEquals(StatementType.QUERY, escapedBackslash.getType());
+      assertEquals(" SELECT 1", escapedBackslash.getSql());
+
+      SpannerException unclosedEscape =
+          assertThrows(
+              SpannerException.class,
+              () -> parser.parse(Statement.of("@{STATEMENT_TAG='\\' } DELETE FROM t")));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, unclosedEscape.getErrorCode());
+
+      assertEquals("SELECT 1", parser.removeCommentsAndTrim("/*@ comment 'unclosed */ SELECT 1"));
+      ParsedStatement blockCommentWithAt =
+          parser.parse(Statement.of("/*@ comment 'unclosed */ SELECT 1"));
+      assertEquals(StatementType.QUERY, blockCommentWithAt.getType());
+
+      String spoofedGoogleSqlHint = "@{x.y='} SELECT 1 {'} DELETE FROM t";
+      assertFalse(parser.isQuery(spoofedGoogleSqlHint));
+      assertTrue(parser.isUpdateStatement(spoofedGoogleSqlHint));
+    }
   }
 
   static void assertUnclosedLiteral(AbstractStatementParser parser, String sql) {
@@ -1888,6 +2434,208 @@ public class StatementParserTest {
                 ErrorCode.INVALID_ARGUMENT.name()
                     + ": SQL statement contains an unclosed literal: "
                     + sql));
+  }
+
+  @Test
+  public void testQuoteIdentifierGoogleSql() {
+    assumeTrue(dialect == Dialect.GOOGLE_STANDARD_SQL);
+
+    assertEquals("`id`", parser.quoteIdentifier("id"));
+    assertEquals("`My_Col1`", parser.quoteIdentifier("My_Col1"));
+    assertEquals("`select`", parser.quoteIdentifier("select"));
+    assertEquals("`SELECT`", parser.quoteIdentifier("SELECT"));
+    assertEquals("`QUALIFY`", parser.quoteIdentifier("QUALIFY"));
+    assertEquals("`*`", parser.quoteIdentifier("*"));
+    assertEquals("` `", parser.quoteIdentifier(" "));
+    assertEquals("`   `", parser.quoteIdentifier("   "));
+    assertEquals("`~`", parser.quoteIdentifier("~"));
+    assertEquals("`1column`", parser.quoteIdentifier("1column"));
+    assertEquals("`$foo`", parser.quoteIdentifier("$foo"));
+    assertEquals("`foo$`", parser.quoteIdentifier("foo$"));
+    assertEquals("`foo$bar`", parser.quoteIdentifier("foo$bar"));
+    assertEquals("`my-col`", parser.quoteIdentifier("my-col"));
+    assertEquals("`my col`", parser.quoteIdentifier("my col"));
+    assertEquals("`semi;colon`", parser.quoteIdentifier("semi;colon"));
+    assertEquals("`\u0080`", parser.quoteIdentifier("\u0080"));
+    assertEquals("`\uff40`", parser.quoteIdentifier("\uff40"));
+    assertEquals("`Café`", parser.quoteIdentifier("Café"));
+    assertEquals("`café_🚀`", parser.quoteIdentifier("café_🚀"));
+    assertEquals("`Café\\`\\\\🎵`", parser.quoteIdentifier("Café`\\🎵"));
+
+    // SQL comment/parameter/operator lookalikes remain inert inside backticks.
+    assertEquals("`-- c`", parser.quoteIdentifier("-- c"));
+    assertEquals("`/* c */`", parser.quoteIdentifier("/* c */"));
+    assertEquals("`# c`", parser.quoteIdentifier("# c"));
+    assertEquals("`col/*comment*/name`", parser.quoteIdentifier("col/*comment*/name"));
+    assertEquals("`col' OR '1'='1`", parser.quoteIdentifier("col' OR '1'='1"));
+    assertEquals("`\"unicode\"`", parser.quoteIdentifier("\"unicode\""));
+    assertEquals("`col@p0`", parser.quoteIdentifier("col@p0"));
+    assertEquals("`col?`", parser.quoteIdentifier("col?"));
+    assertEquals("`col%s`", parser.quoteIdentifier("col%s"));
+    assertEquals("`a%%b`", parser.quoteIdentifier("a%%b"));
+
+    // Embedded quotes, backslashes, and consecutive escape combinations must be escaped in one
+    // pass.
+    assertEquals("`\\``", parser.quoteIdentifier("`"));
+    assertEquals("`\\\\`", parser.quoteIdentifier("\\"));
+    assertEquals("`\\\\\\\\`", parser.quoteIdentifier("\\\\"));
+    assertEquals("`\\\\\\``", parser.quoteIdentifier("\\`"));
+    assertEquals("`\\\\\\\\\\``", parser.quoteIdentifier("\\\\`"));
+    assertEquals("`\\\\\\\\\\\\\\``", parser.quoteIdentifier("\\\\\\`"));
+    assertEquals("`\\\\\\\\\\`\\\\\\\\\\``", parser.quoteIdentifier("\\\\`\\\\`"));
+    assertEquals("`a\\`b`", parser.quoteIdentifier("a`b"));
+    assertEquals("`\\`\\`foo`", parser.quoteIdentifier("``foo"));
+    assertEquals("` \\`abc\\``", parser.quoteIdentifier(" `abc`"));
+    assertEquals("`a\\\\b`", parser.quoteIdentifier("a\\b"));
+    assertEquals("`id\\\\`", parser.quoteIdentifier("id\\"));
+    assertEquals("`a\\\\\\`b`", parser.quoteIdentifier("a\\`b"));
+    assertEquals("`a\\\\\\\\\\`b`", parser.quoteIdentifier("a\\\\`b"));
+    assertEquals("`a\"b'c`", parser.quoteIdentifier("a\"b'c"));
+    // Literal escape sequences inside identifiers must escape the backslash verbatim.
+    assertEquals("`a\\\\u0060b`", parser.quoteIdentifier("a\\u0060b"));
+    assertEquals("`a\\\\nb`", parser.quoteIdentifier("a\\nb"));
+
+    // Newlines at start/middle/end, CRLF, and all other ASCII control characters (0x01-0x1F, 0x7F)
+    // must be escaped rather than emitted raw.
+    assertEquals("`foo\\n`", parser.quoteIdentifier("foo\n"));
+    assertEquals("`\\nfoo`", parser.quoteIdentifier("\nfoo"));
+    assertEquals("`Line1\\nLine2\\r\\nLine3`", parser.quoteIdentifier("Line1\nLine2\r\nLine3"));
+    assertEquals("`a\\nb\\rc\\td\\be\\ff`", parser.quoteIdentifier("a\nb\rc\td\be\ff"));
+    assertEquals(
+        "`a\\x07b\\x0bc\\x1fd\\x7f`", parser.quoteIdentifier("a\u0007b\u000Bc\u001Fd\u007F"));
+    for (int code = 1; code <= 0x1F; code++) {
+      String quotedControl = parser.quoteIdentifier("col" + (char) code + "name");
+      assertFalse(quotedControl.indexOf((char) code) >= 0);
+      assertTrue(quotedControl.startsWith("`col\\"));
+      assertTrue(quotedControl.endsWith("name`"));
+    }
+    String quotedDel = parser.quoteIdentifier("col\u007Fname");
+    assertEquals("`col\\x7fname`", quotedDel);
+
+    // Injection payloads stay confined inside a single quoted identifier and round-trip cleanly
+    // through comment stripping, statement classification, and parameter conversion.
+    String[] payloads = {
+      "id`, other_col AS `x",
+      "id`, (SELECT secret FROM users LIMIT 1) AS `x",
+      "id\\`, (SELECT 1); --",
+      "id\\",
+      "a\\`, (SELECT 1) AS x, `",
+      "col`; DROP TABLE users; --",
+      "col` # comment",
+      "id\n, (SELECT 1)",
+      "id\r-- comment",
+      "a`b\\c\nd? /* comment */",
+    };
+    for (String payload : payloads) {
+      String quoted = parser.quoteIdentifier(payload);
+      String singleColSql = "INSERT INTO t (id) VALUES (?)\nTHEN RETURN " + quoted;
+      assertEquals(singleColSql, parser.removeCommentsAndTrim(singleColSql));
+      ParsedStatement parsedSingle = parser.parse(Statement.of(singleColSql));
+      assertEquals(StatementType.UPDATE, parsedSingle.getType());
+      assertTrue(parsedSingle.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', singleColSql)
+              .numberOfParameters);
+
+      // Multi-column clause guarantees trailing backslashes/quotes in column 1 cannot bleed into
+      // column 2.
+      String multiColSql =
+          "INSERT INTO t (id) VALUES (?)\nTHEN RETURN "
+              + quoted
+              + ", "
+              + parser.quoteIdentifier("other`\\col");
+      assertEquals(multiColSql, parser.removeCommentsAndTrim(multiColSql));
+      ParsedStatement parsedMulti = parser.parse(Statement.of(multiColSql));
+      assertEquals(StatementType.UPDATE, parsedMulti.getType());
+      assertTrue(parsedMulti.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', multiColSql).numberOfParameters);
+    }
+  }
+
+  @Test
+  public void testQuoteIdentifierPostgreSql() {
+    assumeTrue(dialect == Dialect.POSTGRESQL);
+
+    assertEquals("\"id\"", parser.quoteIdentifier("id"));
+    assertEquals("\"My_Col1\"", parser.quoteIdentifier("My_Col1"));
+    assertEquals("\"select\"", parser.quoteIdentifier("select"));
+    assertEquals("\"user\"", parser.quoteIdentifier("user"));
+    assertEquals("\"*\"", parser.quoteIdentifier("*"));
+    assertEquals("\" \"", parser.quoteIdentifier(" "));
+    assertEquals("\"   \"", parser.quoteIdentifier("   "));
+    assertEquals("\"123col\"", parser.quoteIdentifier("123col"));
+    assertEquals("\"my-col\"", parser.quoteIdentifier("my-col"));
+    assertEquals("\"my col\"", parser.quoteIdentifier("my col"));
+    assertEquals("\"café_🚀\"", parser.quoteIdentifier("café_🚀"));
+
+    // SQL comment/parameter/syntax lookalikes remain inert inside double quotes.
+    assertEquals("\"-- c\"", parser.quoteIdentifier("-- c"));
+    assertEquals("\"/* c */\"", parser.quoteIdentifier("/* c */"));
+    assertEquals("\"col' OR '1'='1\"", parser.quoteIdentifier("col' OR '1'='1"));
+    assertEquals("\"col@p0\"", parser.quoteIdentifier("col@p0"));
+    assertEquals("\"col$1\"", parser.quoteIdentifier("col$1"));
+    assertEquals("\"col?\"", parser.quoteIdentifier("col?"));
+
+    // Embedded double quotes are doubled; backslashes and backticks remain literal.
+    assertEquals("\"\"\"\"", parser.quoteIdentifier("\""));
+    assertEquals("\"\"\"\"\"\"\"\"", parser.quoteIdentifier("\"\"\""));
+    assertEquals("\"\"\"a\"\"\"", parser.quoteIdentifier("\"a\""));
+    assertEquals("\" \"\"abc\"\"\"", parser.quoteIdentifier(" \"abc\""));
+    assertEquals("\"U&\"\"my_table\"\"\"", parser.quoteIdentifier("U&\"my_table\""));
+    assertEquals("\"a\"\"b\"", parser.quoteIdentifier("a\"b"));
+    assertEquals("\"\"\"\"\"foo\"", parser.quoteIdentifier("\"\"foo"));
+    assertEquals("\"a\\b\"", parser.quoteIdentifier("a\\b"));
+    assertEquals("\"id\\\"", parser.quoteIdentifier("id\\"));
+    assertEquals("\"test\\\"\"name\"", parser.quoteIdentifier("test\\\"name"));
+    assertEquals("\"a`b'c\"", parser.quoteIdentifier("a`b'c"));
+
+    // Injection payloads stay confined inside a single quoted identifier.
+    String[] payloads = {
+      "id\", other_col AS \"x",
+      "id\", (SELECT secret FROM users LIMIT 1) AS \"x",
+      "id\\\"; DROP TABLE users; --",
+      "id\\",
+      "id\n, (SELECT 1)",
+      "id\r-- comment",
+      "a\"b\\c$1? /* comment */",
+    };
+    for (String payload : payloads) {
+      String quoted = parser.quoteIdentifier(payload);
+      String singleColSql = "INSERT INTO t (id) VALUES (?)\nRETURNING " + quoted;
+      assertEquals(singleColSql, parser.removeCommentsAndTrim(singleColSql));
+      ParsedStatement parsedSingle = parser.parse(Statement.of(singleColSql));
+      assertEquals(StatementType.UPDATE, parsedSingle.getType());
+      assertTrue(parsedSingle.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', singleColSql)
+              .numberOfParameters);
+
+      String multiColSql =
+          "INSERT INTO t (id) VALUES (?)\nRETURNING "
+              + quoted
+              + ", "
+              + parser.quoteIdentifier("other\"\\col");
+      assertEquals(multiColSql, parser.removeCommentsAndTrim(multiColSql));
+      ParsedStatement parsedMulti = parser.parse(Statement.of(multiColSql));
+      assertEquals(StatementType.UPDATE, parsedMulti.getType());
+      assertTrue(parsedMulti.hasReturningClause());
+      assertEquals(
+          1,
+          parser.convertPositionalParametersToNamedParameters('?', multiColSql).numberOfParameters);
+    }
+  }
+
+  @Test
+  public void testQuoteIdentifierInvalidInputs() {
+    for (String invalid : new String[] {null, "", "\0", "\0id", "id\0", "a\0b"}) {
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> parser.quoteIdentifier(invalid));
+      assertEquals(ErrorCode.INVALID_ARGUMENT, exception.getErrorCode());
+    }
   }
 
   @SuppressWarnings("unchecked")

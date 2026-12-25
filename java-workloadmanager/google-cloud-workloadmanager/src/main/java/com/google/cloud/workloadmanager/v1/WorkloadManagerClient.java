@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
  *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
  *   Evaluation response = workloadManagerClient.getEvaluation(name);
@@ -122,7 +123,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createEvaluationAsync(CreateEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEvaluationAsync(LocationName parent, Evaluation evaluation, String evaluationId)
  *           <li><p> createEvaluationAsync(String parent, Evaluation evaluation, String evaluationId)
@@ -142,7 +143,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateEvaluationAsync(UpdateEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateEvaluationAsync(Evaluation evaluation, FieldMask updateMask)
  *      </ul>
@@ -161,7 +162,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteEvaluationAsync(DeleteEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEvaluationAsync(EvaluationName name)
  *           <li><p> deleteEvaluationAsync(String name)
@@ -220,7 +221,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> runEvaluationAsync(RunEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runEvaluationAsync(EvaluationName name, Execution execution, String executionId)
  *           <li><p> runEvaluationAsync(String name, Execution execution, String executionId)
@@ -240,7 +241,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteExecutionAsync(DeleteExecutionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExecutionAsync(ExecutionName name)
  *           <li><p> deleteExecutionAsync(String name)
@@ -344,8 +345,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WorkloadManagerSettings to
  * create(). For example:
@@ -357,13 +359,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WorkloadManagerSettings workloadManagerSettings =
  *     WorkloadManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WorkloadManagerClient workloadManagerClient =
  *     WorkloadManagerClient.create(workloadManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workloadManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -373,11 +378,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WorkloadManagerSettings workloadManagerSettings =
  *     WorkloadManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WorkloadManagerClient workloadManagerClient =
  *     WorkloadManagerClient.create(workloadManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workloadManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -388,11 +396,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WorkloadManagerSettings workloadManagerSettings =
  *     WorkloadManagerSettings.newHttpJsonBuilder().build();
  * WorkloadManagerClient workloadManagerClient =
  *     WorkloadManagerClient.create(workloadManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workloadManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -400,7 +410,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class WorkloadManagerClient implements BackgroundResource {
-  private final WorkloadManagerSettings settings;
+  private final @Nullable WorkloadManagerSettings settings;
   private final WorkloadManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -448,7 +458,7 @@ public class WorkloadManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final WorkloadManagerSettings getSettings() {
+  public final @Nullable WorkloadManagerSettings getSettings() {
     return settings;
   }
 
@@ -484,7 +494,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Evaluation element : workloadManagerClient.listEvaluations(parent).iterateAll()) {
@@ -496,7 +506,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * @param parent Required. Parent value for ListEvaluationsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEvaluationsPagedResponse listEvaluations(LocationName parent) {
+  public final ListEvaluationsPagedResponse listEvaluations(@Nullable LocationName parent) {
     ListEvaluationsRequest request =
         ListEvaluationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -515,7 +525,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Evaluation element : workloadManagerClient.listEvaluations(parent).iterateAll()) {
@@ -543,7 +553,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -577,7 +587,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -603,7 +613,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Evaluations in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvaluations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkloadManagerSettings}.
+   *
+   * <p>Lists Evaluations in a given project and location.
    *
    * <p>Sample code:
    *
@@ -612,7 +629,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -654,7 +671,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
    *   Evaluation response = workloadManagerClient.getEvaluation(name);
@@ -664,7 +681,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Evaluation getEvaluation(EvaluationName name) {
+  public final Evaluation getEvaluation(@Nullable EvaluationName name) {
     GetEvaluationRequest request =
         GetEvaluationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEvaluation(request);
@@ -681,7 +698,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]").toString();
    *   Evaluation response = workloadManagerClient.getEvaluation(name);
@@ -707,7 +724,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   GetEvaluationRequest request =
    *       GetEvaluationRequest.newBuilder()
@@ -726,7 +743,13 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEvaluation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkloadManagerSettings}.
+   *
+   * <p>Gets details of a single Evaluation.
    *
    * <p>Sample code:
    *
@@ -735,7 +758,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   GetEvaluationRequest request =
    *       GetEvaluationRequest.newBuilder()
@@ -756,6 +779,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Creates a new Evaluation in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -763,7 +796,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -777,10 +810,9 @@ public class WorkloadManagerClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}`.
    * @param evaluation Required. The resource being created.
    * @param evaluationId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, OperationMetadata> createEvaluationAsync(
-      LocationName parent, Evaluation evaluation, String evaluationId) {
+      @Nullable LocationName parent, Evaluation evaluation, String evaluationId) {
     CreateEvaluationRequest request =
         CreateEvaluationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -794,6 +826,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Creates a new Evaluation in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -801,7 +843,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -815,7 +857,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}`.
    * @param evaluation Required. The resource being created.
    * @param evaluationId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, OperationMetadata> createEvaluationAsync(
       String parent, Evaluation evaluation, String evaluationId) {
@@ -832,6 +873,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Creates a new Evaluation in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -839,7 +890,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -853,7 +904,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, OperationMetadata> createEvaluationAsync(
       CreateEvaluationRequest request) {
@@ -862,7 +912,16 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Evaluation in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEvaluationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Evaluation in a given project and location.
    *
    * <p>Sample code:
    *
@@ -871,7 +930,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -894,7 +953,15 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Evaluation in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEvaluationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}.
+   *
+   * <p>Creates a new Evaluation in a given project and location.
    *
    * <p>Sample code:
    *
@@ -903,7 +970,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -927,6 +994,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -934,7 +1011,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   Evaluation evaluation = Evaluation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -947,7 +1024,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * @param updateMask Required. Field mask is used to specify the fields to be overwritten in the
    *     Evaluation resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, OperationMetadata> updateEvaluationAsync(
       Evaluation evaluation, FieldMask updateMask) {
@@ -963,6 +1039,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -970,7 +1056,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   UpdateEvaluationRequest request =
    *       UpdateEvaluationRequest.newBuilder()
@@ -983,7 +1069,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, OperationMetadata> updateEvaluationAsync(
       UpdateEvaluationRequest request) {
@@ -992,7 +1077,16 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateEvaluationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Evaluation.
    *
    * <p>Sample code:
    *
@@ -1001,7 +1095,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   UpdateEvaluationRequest request =
    *       UpdateEvaluationRequest.newBuilder()
@@ -1023,7 +1117,15 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateEvaluationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}.
+   *
+   * <p>Updates the parameters of a single Evaluation.
    *
    * <p>Sample code:
    *
@@ -1032,7 +1134,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   UpdateEvaluationRequest request =
    *       UpdateEvaluationRequest.newBuilder()
@@ -1055,6 +1157,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Deletes a single Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1062,7 +1174,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
    *   workloadManagerClient.deleteEvaluationAsync(name).get();
@@ -1070,10 +1182,9 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteEvaluationAsync(
-      EvaluationName name) {
+      @Nullable EvaluationName name) {
     DeleteEvaluationRequest request =
         DeleteEvaluationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteEvaluationAsync(request);
@@ -1083,6 +1194,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Deletes a single Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1090,7 +1211,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]").toString();
    *   workloadManagerClient.deleteEvaluationAsync(name).get();
@@ -1098,7 +1219,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteEvaluationAsync(String name) {
     DeleteEvaluationRequest request = DeleteEvaluationRequest.newBuilder().setName(name).build();
@@ -1109,6 +1229,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Deletes a single Evaluation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1116,7 +1246,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   DeleteEvaluationRequest request =
    *       DeleteEvaluationRequest.newBuilder()
@@ -1129,7 +1259,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteEvaluationAsync(
       DeleteEvaluationRequest request) {
@@ -1138,7 +1267,16 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteEvaluationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Evaluation.
    *
    * <p>Sample code:
    *
@@ -1147,7 +1285,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   DeleteEvaluationRequest request =
    *       DeleteEvaluationRequest.newBuilder()
@@ -1169,7 +1307,15 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteEvaluationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}.
+   *
+   * <p>Deletes a single Evaluation.
    *
    * <p>Sample code:
    *
@@ -1178,7 +1324,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   DeleteEvaluationRequest request =
    *       DeleteEvaluationRequest.newBuilder()
@@ -1208,7 +1354,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   EvaluationName parent = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
    *   for (Execution element : workloadManagerClient.listExecutions(parent).iterateAll()) {
@@ -1221,7 +1367,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/evaluations/{evaluation}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListExecutionsPagedResponse listExecutions(EvaluationName parent) {
+  public final ListExecutionsPagedResponse listExecutions(@Nullable EvaluationName parent) {
     ListExecutionsRequest request =
         ListExecutionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1240,7 +1386,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String parent = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]").toString();
    *   for (Execution element : workloadManagerClient.listExecutions(parent).iterateAll()) {
@@ -1269,7 +1415,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListExecutionsRequest request =
    *       ListExecutionsRequest.newBuilder()
@@ -1303,7 +1449,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListExecutionsRequest request =
    *       ListExecutionsRequest.newBuilder()
@@ -1329,7 +1475,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Executions in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExecutions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkloadManagerSettings}.
+   *
+   * <p>Lists Executions in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1338,7 +1491,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListExecutionsRequest request =
    *       ListExecutionsRequest.newBuilder()
@@ -1380,7 +1533,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ExecutionName name =
    *       ExecutionName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]", "[EXECUTION]");
@@ -1391,7 +1544,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Execution getExecution(ExecutionName name) {
+  public final Execution getExecution(@Nullable ExecutionName name) {
     GetExecutionRequest request =
         GetExecutionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getExecution(request);
@@ -1408,7 +1561,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String name =
    *       ExecutionName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]", "[EXECUTION]").toString();
@@ -1435,7 +1588,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   GetExecutionRequest request =
    *       GetExecutionRequest.newBuilder()
@@ -1456,7 +1609,13 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExecution(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkloadManagerSettings}.
+   *
+   * <p>Gets details of a single Execution.
    *
    * <p>Sample code:
    *
@@ -1465,7 +1624,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   GetExecutionRequest request =
    *       GetExecutionRequest.newBuilder()
@@ -1488,6 +1647,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Creates a new Execution in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1495,7 +1664,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
    *   Execution execution = Execution.newBuilder().build();
@@ -1509,10 +1678,9 @@ public class WorkloadManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/evaluations/{evaluation}`.
    * @param execution Required. The resource being created.
    * @param executionId Required. ID of the execution which will be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Execution, OperationMetadata> runEvaluationAsync(
-      EvaluationName name, Execution execution, String executionId) {
+      @Nullable EvaluationName name, Execution execution, String executionId) {
     RunEvaluationRequest request =
         RunEvaluationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1526,6 +1694,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Creates a new Execution in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1533,7 +1711,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]").toString();
    *   Execution execution = Execution.newBuilder().build();
@@ -1547,7 +1725,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/evaluations/{evaluation}`.
    * @param execution Required. The resource being created.
    * @param executionId Required. ID of the execution which will be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Execution, OperationMetadata> runEvaluationAsync(
       String name, Execution execution, String executionId) {
@@ -1564,6 +1741,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Creates a new Execution in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1571,7 +1758,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   RunEvaluationRequest request =
    *       RunEvaluationRequest.newBuilder()
@@ -1585,7 +1772,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Execution, OperationMetadata> runEvaluationAsync(
       RunEvaluationRequest request) {
@@ -1594,7 +1780,16 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Execution in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runEvaluationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Execution in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1603,7 +1798,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   RunEvaluationRequest request =
    *       RunEvaluationRequest.newBuilder()
@@ -1626,7 +1821,15 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Execution in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runEvaluationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}.
+   *
+   * <p>Creates a new Execution in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1635,7 +1838,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   RunEvaluationRequest request =
    *       RunEvaluationRequest.newBuilder()
@@ -1659,6 +1862,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Deletes a single Execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1666,7 +1879,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ExecutionName name =
    *       ExecutionName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]", "[EXECUTION]");
@@ -1675,9 +1888,9 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteExecutionAsync(ExecutionName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteExecutionAsync(
+      @Nullable ExecutionName name) {
     DeleteExecutionRequest request =
         DeleteExecutionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteExecutionAsync(request);
@@ -1687,6 +1900,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Deletes a single Execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1694,7 +1917,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String name =
    *       ExecutionName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]", "[EXECUTION]").toString();
@@ -1703,7 +1926,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExecutionAsync(String name) {
     DeleteExecutionRequest request = DeleteExecutionRequest.newBuilder().setName(name).build();
@@ -1714,6 +1936,16 @@ public class WorkloadManagerClient implements BackgroundResource {
   /**
    * Deletes a single Execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1721,7 +1953,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   DeleteExecutionRequest request =
    *       DeleteExecutionRequest.newBuilder()
@@ -1735,7 +1967,6 @@ public class WorkloadManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExecutionAsync(
       DeleteExecutionRequest request) {
@@ -1744,7 +1975,16 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteExecutionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Execution.
    *
    * <p>Sample code:
    *
@@ -1753,7 +1993,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   DeleteExecutionRequest request =
    *       DeleteExecutionRequest.newBuilder()
@@ -1776,7 +2016,15 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteExecutionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkloadManagerSettings}.
+   *
+   * <p>Deletes a single Execution.
    *
    * <p>Sample code:
    *
@@ -1785,7 +2033,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   DeleteExecutionRequest request =
    *       DeleteExecutionRequest.newBuilder()
@@ -1816,7 +2064,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String parent = "parent-995424086";
    *   for (ExecutionResult element :
@@ -1847,7 +2095,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListExecutionResultsRequest request =
    *       ListExecutionResultsRequest.newBuilder()
@@ -1882,7 +2130,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListExecutionResultsRequest request =
    *       ListExecutionResultsRequest.newBuilder()
@@ -1907,7 +2155,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the result of a single evaluation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExecutionResults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkloadManagerSettings}.
+   *
+   * <p>Lists the result of a single evaluation.
    *
    * <p>Sample code:
    *
@@ -1916,7 +2171,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListExecutionResultsRequest request =
    *       ListExecutionResultsRequest.newBuilder()
@@ -1957,7 +2212,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ListRulesResponse response = workloadManagerClient.listRules(parent);
@@ -1969,7 +2224,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    *     available to all projects and all regions.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRulesResponse listRules(LocationName parent) {
+  public final ListRulesResponse listRules(@Nullable LocationName parent) {
     ListRulesRequest request =
         ListRulesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listRules(request);
@@ -1986,7 +2241,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ListRulesResponse response = workloadManagerClient.listRules(parent);
@@ -2014,7 +2269,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -2037,7 +2292,13 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists rules in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listRules(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkloadManagerSettings}.
+   *
+   * <p>Lists rules in a given project.
    *
    * <p>Sample code:
    *
@@ -2046,7 +2307,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -2078,7 +2339,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   String parent = "parent-995424086";
    *   for (ScannedResource element :
@@ -2108,7 +2369,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListScannedResourcesRequest request =
    *       ListScannedResourcesRequest.newBuilder()
@@ -2145,7 +2406,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListScannedResourcesRequest request =
    *       ListScannedResourcesRequest.newBuilder()
@@ -2172,7 +2433,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all scanned resources for a single Execution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScannedResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkloadManagerSettings}.
+   *
+   * <p>List all scanned resources for a single Execution.
    *
    * <p>Sample code:
    *
@@ -2181,7 +2449,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListScannedResourcesRequest request =
    *       ListScannedResourcesRequest.newBuilder()
@@ -2230,7 +2498,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2269,7 +2537,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2294,8 +2562,15 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkloadManagerSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.This method can be called
+   * in two ways:
    *
    * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
    * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
@@ -2309,7 +2584,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2349,7 +2624,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = workloadManagerClient.getLocation(request);
@@ -2365,7 +2640,13 @@ public class WorkloadManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkloadManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2374,7 +2655,7 @@ public class WorkloadManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkloadManagerClient workloadManagerClient = WorkloadManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = workloadManagerClient.getLocationCallable().futureCall(request);
@@ -2446,8 +2727,8 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListEvaluationsRequest, ListEvaluationsResponse, Evaluation, ListEvaluationsPage> {
 
     private ListEvaluationsPage(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
-        ListEvaluationsResponse response) {
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable ListEvaluationsResponse response) {
       super(context, response);
     }
 
@@ -2457,14 +2738,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationsPage createPage(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
-        ListEvaluationsResponse response) {
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable ListEvaluationsResponse response) {
       return new ListEvaluationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEvaluationsPage> createPageAsync(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
         ApiFuture<ListEvaluationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2479,7 +2760,7 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListEvaluationsFixedSizeCollection> {
 
     private ListEvaluationsFixedSizeCollection(
-        List<ListEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2489,7 +2770,7 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationsFixedSizeCollection createCollection(
-        List<ListEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationsPage> pages, int collectionSize) {
       return new ListEvaluationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2523,8 +2804,8 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListExecutionsRequest, ListExecutionsResponse, Execution, ListExecutionsPage> {
 
     private ListExecutionsPage(
-        PageContext<ListExecutionsRequest, ListExecutionsResponse, Execution> context,
-        ListExecutionsResponse response) {
+        @Nullable PageContext<ListExecutionsRequest, ListExecutionsResponse, Execution> context,
+        @Nullable ListExecutionsResponse response) {
       super(context, response);
     }
 
@@ -2534,14 +2815,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListExecutionsPage createPage(
-        PageContext<ListExecutionsRequest, ListExecutionsResponse, Execution> context,
-        ListExecutionsResponse response) {
+        @Nullable PageContext<ListExecutionsRequest, ListExecutionsResponse, Execution> context,
+        @Nullable ListExecutionsResponse response) {
       return new ListExecutionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExecutionsPage> createPageAsync(
-        PageContext<ListExecutionsRequest, ListExecutionsResponse, Execution> context,
+        @Nullable PageContext<ListExecutionsRequest, ListExecutionsResponse, Execution> context,
         ApiFuture<ListExecutionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2555,7 +2836,8 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListExecutionsPage,
           ListExecutionsFixedSizeCollection> {
 
-    private ListExecutionsFixedSizeCollection(List<ListExecutionsPage> pages, int collectionSize) {
+    private ListExecutionsFixedSizeCollection(
+        @Nullable List<ListExecutionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2565,7 +2847,7 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListExecutionsFixedSizeCollection createCollection(
-        List<ListExecutionsPage> pages, int collectionSize) {
+        @Nullable List<ListExecutionsPage> pages, int collectionSize) {
       return new ListExecutionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2603,9 +2885,10 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListExecutionResultsPage> {
 
     private ListExecutionResultsPage(
-        PageContext<ListExecutionResultsRequest, ListExecutionResultsResponse, ExecutionResult>
+        @Nullable
+            PageContext<ListExecutionResultsRequest, ListExecutionResultsResponse, ExecutionResult>
             context,
-        ListExecutionResultsResponse response) {
+        @Nullable ListExecutionResultsResponse response) {
       super(context, response);
     }
 
@@ -2615,15 +2898,17 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListExecutionResultsPage createPage(
-        PageContext<ListExecutionResultsRequest, ListExecutionResultsResponse, ExecutionResult>
+        @Nullable
+            PageContext<ListExecutionResultsRequest, ListExecutionResultsResponse, ExecutionResult>
             context,
-        ListExecutionResultsResponse response) {
+        @Nullable ListExecutionResultsResponse response) {
       return new ListExecutionResultsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExecutionResultsPage> createPageAsync(
-        PageContext<ListExecutionResultsRequest, ListExecutionResultsResponse, ExecutionResult>
+        @Nullable
+            PageContext<ListExecutionResultsRequest, ListExecutionResultsResponse, ExecutionResult>
             context,
         ApiFuture<ListExecutionResultsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2639,7 +2924,7 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListExecutionResultsFixedSizeCollection> {
 
     private ListExecutionResultsFixedSizeCollection(
-        List<ListExecutionResultsPage> pages, int collectionSize) {
+        @Nullable List<ListExecutionResultsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2649,7 +2934,7 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListExecutionResultsFixedSizeCollection createCollection(
-        List<ListExecutionResultsPage> pages, int collectionSize) {
+        @Nullable List<ListExecutionResultsPage> pages, int collectionSize) {
       return new ListExecutionResultsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2687,9 +2972,10 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListScannedResourcesPage> {
 
     private ListScannedResourcesPage(
-        PageContext<ListScannedResourcesRequest, ListScannedResourcesResponse, ScannedResource>
+        @Nullable
+            PageContext<ListScannedResourcesRequest, ListScannedResourcesResponse, ScannedResource>
             context,
-        ListScannedResourcesResponse response) {
+        @Nullable ListScannedResourcesResponse response) {
       super(context, response);
     }
 
@@ -2699,15 +2985,17 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListScannedResourcesPage createPage(
-        PageContext<ListScannedResourcesRequest, ListScannedResourcesResponse, ScannedResource>
+        @Nullable
+            PageContext<ListScannedResourcesRequest, ListScannedResourcesResponse, ScannedResource>
             context,
-        ListScannedResourcesResponse response) {
+        @Nullable ListScannedResourcesResponse response) {
       return new ListScannedResourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListScannedResourcesPage> createPageAsync(
-        PageContext<ListScannedResourcesRequest, ListScannedResourcesResponse, ScannedResource>
+        @Nullable
+            PageContext<ListScannedResourcesRequest, ListScannedResourcesResponse, ScannedResource>
             context,
         ApiFuture<ListScannedResourcesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2723,7 +3011,7 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListScannedResourcesFixedSizeCollection> {
 
     private ListScannedResourcesFixedSizeCollection(
-        List<ListScannedResourcesPage> pages, int collectionSize) {
+        @Nullable List<ListScannedResourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2733,7 +3021,7 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListScannedResourcesFixedSizeCollection createCollection(
-        List<ListScannedResourcesPage> pages, int collectionSize) {
+        @Nullable List<ListScannedResourcesPage> pages, int collectionSize) {
       return new ListScannedResourcesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2767,8 +3055,8 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2778,14 +3066,14 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2799,7 +3087,8 @@ public class WorkloadManagerClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2809,7 +3098,7 @@ public class WorkloadManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

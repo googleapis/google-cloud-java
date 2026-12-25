@@ -40,6 +40,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * The retry executor which uses {@link ScheduledExecutorService} to schedule an attempt tasks.
@@ -54,6 +55,7 @@ import java.util.concurrent.TimeUnit;
  *
  * @param <ResponseT> response type
  */
+@NullMarked
 public class ScheduledRetryingExecutor<ResponseT>
     implements RetryingExecutorWithContext<ResponseT> {
 
@@ -105,8 +107,7 @@ public class ScheduledRetryingExecutor<ResponseT>
   /**
    * Submits an attempt for execution in a different thread.
    *
-   * @param retryingFuture the future previously returned by {@link #createFuture(Callable,
-   *     RetryingContext)}
+   * @param retryingFuture the future returned by {@link #createFuture(Callable, RetryingContext)}
    * @return submitted attempt future
    */
   @Override

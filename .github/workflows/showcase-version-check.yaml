@@ -18,22 +18,43 @@ permissions:
 name: Librarian - Showcase Version Check
 
 on:
-  schedule:
-    - cron: '30 3 * * *' # Run daily at 3:30 AM UTC
   workflow_dispatch: # Allow manual trigger
   pull_request:
-    paths:
-      - 'librarian.yaml'
-      - 'java-showcase/gapic-showcase/pom.xml'
-      - '.github/workflows/showcase-version-check.yaml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check-version:
+  filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     permissions:
-      issues: write
+      contents: read
+      pull-requests: read
+    outputs:
+      should_run: ${{ steps.filter.outputs.should_run }}
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ github.event_name != 'pull_request' }}
+        with:
+          persist-credentials: false
+      - uses: dorny/paths-filter@d1c1ffe0248fe513906c8e24db8ea791d46f8590 # v3.0.3
+        id: filter
+        with:
+          filters: |
+            should_run:
+              - 'librarian.yaml'
+              - 'java-showcase/gapic-showcase/pom.xml'
+              - '.github/workflows/showcase-version-check.yaml'
+
+  check-showcase-version:
+    needs: filter
+    if: ${{ github.event_name == 'workflow_dispatch' || needs.filter.outputs.should_run == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Extract showcase version from pom.xml
@@ -42,16 +63,14 @@ jobs:
         run: |
           version=$(awk -F'[<>]' '/gapic-showcase.version/{print $3; exit}' java-showcase/gapic-showcase/pom.xml)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-      - name: Set up Go
-        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-        with:
-          go-version: '1.24'
+      # Version of librarian is pulled from librarian.yaml,
+      # action is pinned to commit SHA to satisfy blanket security policy.
+      - uses: googleapis/librarian@c2e4d2820a05bad437741d576139bae9ec547c19 # v0.57.0
       - name: Extract showcase commit from librarian.yaml
         id: extract_commit
         shell: bash
         run: |
-          version=$(go run github.com/googleapis/librarian/cmd/librarian@latest config get version)
-          commit=$(go run "github.com/googleapis/librarian/cmd/librarian@${version}" config get sources.showcase.commit)
+          commit=$(librarian config get sources.showcase.commit)
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
       - name: Verify showcase version and commit match
         shell: bash
@@ -76,7 +95,6 @@ jobs:
           # 3. Cross-reference with librarian.yaml
           if [ "${STEPS_EXTRACT_COMMIT_OUTPUTS_COMMIT}" != "$EXPECTED_COMMIT" ]; then
             echo "Mismatch: librarian.yaml has commit '${STEPS_EXTRACT_COMMIT_OUTPUTS_COMMIT}', but tag '$TAG_NAME' is at commit '$EXPECTED_COMMIT'"
-            echo "MISMATCH=true" >> "$GITHUB_ENV"
             exit 2
           fi
           
@@ -84,21 +102,3 @@ jobs:
         env:
           STEPS_EXTRACT_VERSION_OUTPUTS_VERSION: ${{ steps.extract_version.outputs.version }}
           STEPS_EXTRACT_COMMIT_OUTPUTS_COMMIT: ${{ steps.extract_commit.outputs.commit }}
-      - name: Create issue on mismatch
-        if: failure() && env.MISMATCH == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh issue create \
-            -R "${{ github.repository }}" \
-            -t "Showcase Version Mismatch: librarian.yaml and pom.xml out of sync" \
-            -b "The Showcase version in java-showcase/gapic-showcase/pom.xml and the commit in librarian.yaml do not match. Please update them to match. See logs: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-      - name: Create issue on workflow failure
-        if: failure() && env.MISMATCH != 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh issue create \
-            -R "${{ github.repository }}" \
-            -t "Showcase Version Check Workflow Failure" \
-            -b "The Showcase Version Check workflow has failed due to an unexpected execution error. Please check the logs at ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} for details."

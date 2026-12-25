@@ -75,6 +75,8 @@ import com.google.cloud.kms.v1.DeleteCryptoKeyVersionRequest;
 import com.google.cloud.kms.v1.DestroyCryptoKeyVersionRequest;
 import com.google.cloud.kms.v1.EncryptRequest;
 import com.google.cloud.kms.v1.EncryptResponse;
+import com.google.cloud.kms.v1.ExportTrustedKeyWrappedCryptoKeyVersionRequest;
+import com.google.cloud.kms.v1.ExportTrustedKeyWrappedCryptoKeyVersionResponse;
 import com.google.cloud.kms.v1.GenerateRandomBytesRequest;
 import com.google.cloud.kms.v1.GenerateRandomBytesResponse;
 import com.google.cloud.kms.v1.GetCryptoKeyRequest;
@@ -85,6 +87,7 @@ import com.google.cloud.kms.v1.GetPublicKeyRequest;
 import com.google.cloud.kms.v1.GetRetiredResourceRequest;
 import com.google.cloud.kms.v1.ImportCryptoKeyVersionRequest;
 import com.google.cloud.kms.v1.ImportJob;
+import com.google.cloud.kms.v1.ImportTrustedKeyWrappedCryptoKeyVersionRequest;
 import com.google.cloud.kms.v1.KeyRing;
 import com.google.cloud.kms.v1.ListCryptoKeyVersionsRequest;
 import com.google.cloud.kms.v1.ListCryptoKeyVersionsResponse;
@@ -130,6 +133,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -146,8 +150,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getKeyRing:
  *
  * <pre>{@code
@@ -155,7 +159,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * KeyManagementServiceStubSettings.Builder keyManagementServiceSettingsBuilder =
  *     KeyManagementServiceStubSettings.newBuilder();
  * keyManagementServiceSettingsBuilder
@@ -178,20 +182,22 @@ import org.jspecify.annotations.NullMarked;
  *     keyManagementServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for deleteCryptoKey:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * deleteCryptoKey:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * KeyManagementServiceStubSettings.Builder keyManagementServiceSettingsBuilder =
  *     KeyManagementServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -261,6 +267,12 @@ public class KeyManagementServiceStubSettings
       deleteCryptoKeyVersionOperationSettings;
   private final UnaryCallSettings<ImportCryptoKeyVersionRequest, CryptoKeyVersion>
       importCryptoKeyVersionSettings;
+  private final UnaryCallSettings<ImportTrustedKeyWrappedCryptoKeyVersionRequest, CryptoKeyVersion>
+      importTrustedKeyWrappedCryptoKeyVersionSettings;
+  private final UnaryCallSettings<
+          ExportTrustedKeyWrappedCryptoKeyVersionRequest,
+          ExportTrustedKeyWrappedCryptoKeyVersionResponse>
+      exportTrustedKeyWrappedCryptoKeyVersionSettings;
   private final UnaryCallSettings<CreateImportJobRequest, ImportJob> createImportJobSettings;
   private final UnaryCallSettings<UpdateCryptoKeyRequest, CryptoKey> updateCryptoKeySettings;
   private final UnaryCallSettings<UpdateCryptoKeyVersionRequest, CryptoKeyVersion>
@@ -740,6 +752,24 @@ public class KeyManagementServiceStubSettings
     return importCryptoKeyVersionSettings;
   }
 
+  /**
+   * Returns the object with the settings used for calls to importTrustedKeyWrappedCryptoKeyVersion.
+   */
+  public UnaryCallSettings<ImportTrustedKeyWrappedCryptoKeyVersionRequest, CryptoKeyVersion>
+      importTrustedKeyWrappedCryptoKeyVersionSettings() {
+    return importTrustedKeyWrappedCryptoKeyVersionSettings;
+  }
+
+  /**
+   * Returns the object with the settings used for calls to exportTrustedKeyWrappedCryptoKeyVersion.
+   */
+  public UnaryCallSettings<
+          ExportTrustedKeyWrappedCryptoKeyVersionRequest,
+          ExportTrustedKeyWrappedCryptoKeyVersionResponse>
+      exportTrustedKeyWrappedCryptoKeyVersionSettings() {
+    return exportTrustedKeyWrappedCryptoKeyVersionSettings;
+  }
+
   /** Returns the object with the settings used for calls to createImportJob. */
   public UnaryCallSettings<CreateImportJobRequest, ImportJob> createImportJobSettings() {
     return createImportJobSettings;
@@ -952,7 +982,7 @@ public class KeyManagementServiceStubSettings
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -984,6 +1014,10 @@ public class KeyManagementServiceStubSettings
     deleteCryptoKeyVersionOperationSettings =
         settingsBuilder.deleteCryptoKeyVersionOperationSettings().build();
     importCryptoKeyVersionSettings = settingsBuilder.importCryptoKeyVersionSettings().build();
+    importTrustedKeyWrappedCryptoKeyVersionSettings =
+        settingsBuilder.importTrustedKeyWrappedCryptoKeyVersionSettings().build();
+    exportTrustedKeyWrappedCryptoKeyVersionSettings =
+        settingsBuilder.exportTrustedKeyWrappedCryptoKeyVersionSettings().build();
     createImportJobSettings = settingsBuilder.createImportJobSettings().build();
     updateCryptoKeySettings = settingsBuilder.updateCryptoKeySettings().build();
     updateCryptoKeyVersionSettings = settingsBuilder.updateCryptoKeyVersionSettings().build();
@@ -1065,6 +1099,13 @@ public class KeyManagementServiceStubSettings
         deleteCryptoKeyVersionOperationSettings;
     private final UnaryCallSettings.Builder<ImportCryptoKeyVersionRequest, CryptoKeyVersion>
         importCryptoKeyVersionSettings;
+    private final UnaryCallSettings.Builder<
+            ImportTrustedKeyWrappedCryptoKeyVersionRequest, CryptoKeyVersion>
+        importTrustedKeyWrappedCryptoKeyVersionSettings;
+    private final UnaryCallSettings.Builder<
+            ExportTrustedKeyWrappedCryptoKeyVersionRequest,
+            ExportTrustedKeyWrappedCryptoKeyVersionResponse>
+        exportTrustedKeyWrappedCryptoKeyVersionSettings;
     private final UnaryCallSettings.Builder<CreateImportJobRequest, ImportJob>
         createImportJobSettings;
     private final UnaryCallSettings.Builder<UpdateCryptoKeyRequest, CryptoKey>
@@ -1151,7 +1192,7 @@ public class KeyManagementServiceStubSettings
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listKeyRingsSettings = PagedCallSettings.newBuilder(LIST_KEY_RINGS_PAGE_STR_FACT);
@@ -1175,6 +1216,10 @@ public class KeyManagementServiceStubSettings
       deleteCryptoKeyVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteCryptoKeyVersionOperationSettings = OperationCallSettings.newBuilder();
       importCryptoKeyVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      importTrustedKeyWrappedCryptoKeyVersionSettings =
+          UnaryCallSettings.newUnaryCallSettingsBuilder();
+      exportTrustedKeyWrappedCryptoKeyVersionSettings =
+          UnaryCallSettings.newUnaryCallSettingsBuilder();
       createImportJobSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       updateCryptoKeySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       updateCryptoKeyVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -1216,6 +1261,8 @@ public class KeyManagementServiceStubSettings
               deleteCryptoKeySettings,
               deleteCryptoKeyVersionSettings,
               importCryptoKeyVersionSettings,
+              importTrustedKeyWrappedCryptoKeyVersionSettings,
+              exportTrustedKeyWrappedCryptoKeyVersionSettings,
               createImportJobSettings,
               updateCryptoKeySettings,
               updateCryptoKeyVersionSettings,
@@ -1263,6 +1310,10 @@ public class KeyManagementServiceStubSettings
       deleteCryptoKeyVersionOperationSettings =
           settings.deleteCryptoKeyVersionOperationSettings.toBuilder();
       importCryptoKeyVersionSettings = settings.importCryptoKeyVersionSettings.toBuilder();
+      importTrustedKeyWrappedCryptoKeyVersionSettings =
+          settings.importTrustedKeyWrappedCryptoKeyVersionSettings.toBuilder();
+      exportTrustedKeyWrappedCryptoKeyVersionSettings =
+          settings.exportTrustedKeyWrappedCryptoKeyVersionSettings.toBuilder();
       createImportJobSettings = settings.createImportJobSettings.toBuilder();
       updateCryptoKeySettings = settings.updateCryptoKeySettings.toBuilder();
       updateCryptoKeyVersionSettings = settings.updateCryptoKeyVersionSettings.toBuilder();
@@ -1305,6 +1356,8 @@ public class KeyManagementServiceStubSettings
               deleteCryptoKeySettings,
               deleteCryptoKeyVersionSettings,
               importCryptoKeyVersionSettings,
+              importTrustedKeyWrappedCryptoKeyVersionSettings,
+              exportTrustedKeyWrappedCryptoKeyVersionSettings,
               createImportJobSettings,
               updateCryptoKeySettings,
               updateCryptoKeyVersionSettings,
@@ -1437,6 +1490,16 @@ public class KeyManagementServiceStubSettings
           .importCryptoKeyVersionSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_0_params"));
+
+      builder
+          .importTrustedKeyWrappedCryptoKeyVersionSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .exportTrustedKeyWrappedCryptoKeyVersionSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
           .createImportJobSettings()
@@ -1725,6 +1788,27 @@ public class KeyManagementServiceStubSettings
     public UnaryCallSettings.Builder<ImportCryptoKeyVersionRequest, CryptoKeyVersion>
         importCryptoKeyVersionSettings() {
       return importCryptoKeyVersionSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * importTrustedKeyWrappedCryptoKeyVersion.
+     */
+    public UnaryCallSettings.Builder<
+            ImportTrustedKeyWrappedCryptoKeyVersionRequest, CryptoKeyVersion>
+        importTrustedKeyWrappedCryptoKeyVersionSettings() {
+      return importTrustedKeyWrappedCryptoKeyVersionSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * exportTrustedKeyWrappedCryptoKeyVersion.
+     */
+    public UnaryCallSettings.Builder<
+            ExportTrustedKeyWrappedCryptoKeyVersionRequest,
+            ExportTrustedKeyWrappedCryptoKeyVersionResponse>
+        exportTrustedKeyWrappedCryptoKeyVersionSettings() {
+      return exportTrustedKeyWrappedCryptoKeyVersionSettings;
     }
 
     /** Returns the builder for the settings used for calls to createImportJob. */

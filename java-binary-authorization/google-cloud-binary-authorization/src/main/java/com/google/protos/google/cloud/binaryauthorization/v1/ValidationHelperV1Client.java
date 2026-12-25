@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -37,7 +38,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ValidationHelperV1Client validationHelperV1Client = ValidationHelperV1Client.create()) {
  *   Service.ValidateAttestationOccurrenceRequest request =
  *       Service.ValidateAttestationOccurrenceRequest.newBuilder()
@@ -64,7 +65,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ValidateAttestationOccurrence</td>
- *      <td><p> Returns whether the given Attestation for the given image URI was signed by the given Attestor</td>
+ *      <td><p> Returns whether the given `Attestation` for the given image URI was signed by the given `Attestor`</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -81,8 +82,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ValidationHelperV1Settings to
  * create(). For example:
@@ -94,13 +96,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ValidationHelperV1Settings validationHelperV1Settings =
  *     ValidationHelperV1Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ValidationHelperV1Client validationHelperV1Client =
  *     ValidationHelperV1Client.create(validationHelperV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * validationHelperV1Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -110,11 +115,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ValidationHelperV1Settings validationHelperV1Settings =
  *     ValidationHelperV1Settings.newBuilder().setEndpoint(myEndpoint).build();
  * ValidationHelperV1Client validationHelperV1Client =
  *     ValidationHelperV1Client.create(validationHelperV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * validationHelperV1Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -125,11 +133,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ValidationHelperV1Settings validationHelperV1Settings =
  *     ValidationHelperV1Settings.newHttpJsonBuilder().build();
  * ValidationHelperV1Client validationHelperV1Client =
  *     ValidationHelperV1Client.create(validationHelperV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * validationHelperV1Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -137,7 +147,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ValidationHelperV1Client implements BackgroundResource {
-  private final ValidationHelperV1Settings settings;
+  private final @Nullable ValidationHelperV1Settings settings;
   private final ValidationHelperV1Stub stub;
 
   /** Constructs an instance of ValidationHelperV1Client with default settings. */
@@ -177,7 +187,7 @@ public class ValidationHelperV1Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ValidationHelperV1Settings getSettings() {
+  public final @Nullable ValidationHelperV1Settings getSettings() {
     return settings;
   }
 
@@ -187,7 +197,8 @@ public class ValidationHelperV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns whether the given Attestation for the given image URI was signed by the given Attestor
+   * Returns whether the given `Attestation` for the given image URI was signed by the given
+   * `Attestor`
    *
    * <p>Sample code:
    *
@@ -196,7 +207,7 @@ public class ValidationHelperV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ValidationHelperV1Client validationHelperV1Client = ValidationHelperV1Client.create()) {
    *   Service.ValidateAttestationOccurrenceRequest request =
    *       Service.ValidateAttestationOccurrenceRequest.newBuilder()
@@ -220,7 +231,15 @@ public class ValidationHelperV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns whether the given Attestation for the given image URI was signed by the given Attestor
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * validateAttestationOccurrence(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ValidationHelperV1Settings}.
+   *
+   * <p>Returns whether the given `Attestation` for the given image URI was signed by the given
+   * `Attestor`
    *
    * <p>Sample code:
    *
@@ -229,7 +248,7 @@ public class ValidationHelperV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ValidationHelperV1Client validationHelperV1Client = ValidationHelperV1Client.create()) {
    *   Service.ValidateAttestationOccurrenceRequest request =
    *       Service.ValidateAttestationOccurrenceRequest.newBuilder()

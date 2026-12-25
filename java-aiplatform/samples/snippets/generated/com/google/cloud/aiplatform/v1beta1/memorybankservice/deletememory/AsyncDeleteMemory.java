@@ -34,12 +34,13 @@ public class AsyncDeleteMemory {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (MemoryBankServiceClient memoryBankServiceClient = MemoryBankServiceClient.create()) {
       DeleteMemoryRequest request =
           DeleteMemoryRequest.newBuilder()
               .setName(
-                  MemoryName.of("[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]", "[MEMORY]")
+                  MemoryName.ofProjectLocationReasoningEngineMemoryName(
+                          "[PROJECT]", "[LOCATION]", "[REASONING_ENGINE]", "[MEMORY]")
                       .toString())
               .build();
       ApiFuture<Operation> future =

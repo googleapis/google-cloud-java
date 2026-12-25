@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The OrganizationSecurityPolicies API.
+ *
+ * <p>This client uses OrganizationSecurityPolicies version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
  *     OrganizationSecurityPoliciesClient.create()) {
  *   String securityPolicy = "securityPolicy-788621166";
@@ -76,7 +79,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> addAssociationAsync(AddAssociationOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAssociationAsync(String securityPolicy, SecurityPolicyAssociation securityPolicyAssociationResource)
  *      </ul>
@@ -96,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> addRuleAsync(AddRuleOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addRuleAsync(String securityPolicy, SecurityPolicyRule securityPolicyRuleResource)
  *      </ul>
@@ -116,7 +119,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> copyRulesAsync(CopyRulesOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> copyRulesAsync(String securityPolicy)
  *      </ul>
@@ -136,7 +139,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String securityPolicy)
  *      </ul>
@@ -213,7 +216,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(SecurityPolicy securityPolicyResource)
  *      </ul>
@@ -290,7 +293,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> moveAsync(MoveOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveAsync(String securityPolicy)
  *      </ul>
@@ -310,7 +313,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String securityPolicy, SecurityPolicy securityPolicyResource)
  *      </ul>
@@ -330,7 +333,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchRuleAsync(PatchRuleOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchRuleAsync(String securityPolicy, SecurityPolicyRule securityPolicyRuleResource)
  *      </ul>
@@ -350,7 +353,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> removeAssociationAsync(RemoveAssociationOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAssociationAsync(String securityPolicy)
  *      </ul>
@@ -370,7 +373,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> removeRuleAsync(RemoveRuleOrganizationSecurityPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeRuleAsync(String securityPolicy)
  *      </ul>
@@ -386,8 +389,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OrganizationSecurityPoliciesSettings to create(). For example:
@@ -399,13 +403,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrganizationSecurityPoliciesSettings organizationSecurityPoliciesSettings =
  *     OrganizationSecurityPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
  *     OrganizationSecurityPoliciesClient.create(organizationSecurityPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationSecurityPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -415,11 +422,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrganizationSecurityPoliciesSettings organizationSecurityPoliciesSettings =
  *     OrganizationSecurityPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
  *     OrganizationSecurityPoliciesClient.create(organizationSecurityPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationSecurityPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -427,7 +437,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OrganizationSecurityPoliciesClient implements BackgroundResource {
-  private final OrganizationSecurityPoliciesSettings settings;
+  private final @Nullable OrganizationSecurityPoliciesSettings settings;
   private final OrganizationSecurityPoliciesStub stub;
 
   /** Constructs an instance of OrganizationSecurityPoliciesClient with default settings. */
@@ -471,7 +481,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OrganizationSecurityPoliciesSettings getSettings() {
+  public final @Nullable OrganizationSecurityPoliciesSettings getSettings() {
     return settings;
   }
 
@@ -491,6 +501,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.addAssociation instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -498,7 +518,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -513,7 +533,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *
    * @param securityPolicy Name of the security policy to update.
    * @param securityPolicyAssociationResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> addAssociationAsync(
       String securityPolicy, SecurityPolicyAssociation securityPolicyAssociationResource) {
@@ -537,6 +556,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.addAssociation instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -544,7 +573,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   AddAssociationOrganizationSecurityPolicyRequest request =
@@ -559,7 +588,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> addAssociationAsync(
       AddAssociationOrganizationSecurityPolicyRequest request) {
@@ -568,7 +596,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts an association for the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addAssociationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Inserts an association for the specified security policy.
    *
    * <p>This has billing implications. Projects in the hierarchy with effective hierarchical
    * security policies will be automatically enrolled into Cloud Armor Enterprise if not already
@@ -585,7 +622,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   AddAssociationOrganizationSecurityPolicyRequest request =
@@ -610,7 +647,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts an association for the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addAssociationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Inserts an association for the specified security policy.
    *
    * <p>This has billing implications. Projects in the hierarchy with effective hierarchical
    * security policies will be automatically enrolled into Cloud Armor Enterprise if not already
@@ -627,7 +672,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   AddAssociationOrganizationSecurityPolicyRequest request =
@@ -657,6 +702,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.addRule instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -664,7 +719,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -678,7 +733,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *
    * @param securityPolicy Name of the security policy to update.
    * @param securityPolicyRuleResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> addRuleAsync(
       String securityPolicy, SecurityPolicyRule securityPolicyRuleResource) {
@@ -698,6 +752,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.addRule instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -705,7 +769,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   AddRuleOrganizationSecurityPolicyRequest request =
@@ -719,7 +783,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> addRuleAsync(
       AddRuleOrganizationSecurityPolicyRequest request) {
@@ -728,7 +791,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a rule into a security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Inserts a rule into a security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -741,7 +813,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   AddRuleOrganizationSecurityPolicyRequest request =
@@ -764,7 +836,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a rule into a security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addRuleAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Inserts a rule into a security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -777,7 +857,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   AddRuleOrganizationSecurityPolicyRequest request =
@@ -806,6 +886,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.cloneRules instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -813,7 +903,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -822,7 +912,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param securityPolicy Name of the security policy to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> copyRulesAsync(String securityPolicy) {
     CopyRulesOrganizationSecurityPolicyRequest request =
@@ -840,6 +929,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.cloneRules instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -847,7 +946,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   CopyRulesOrganizationSecurityPolicyRequest request =
@@ -861,7 +960,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> copyRulesAsync(
       CopyRulesOrganizationSecurityPolicyRequest request) {
@@ -870,7 +968,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Copies rules to the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code copyRulesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Copies rules to the specified security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -883,7 +990,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   CopyRulesOrganizationSecurityPolicyRequest request =
@@ -906,7 +1013,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Copies rules to the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code copyRulesAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Copies rules to the specified security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -919,7 +1034,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   CopyRulesOrganizationSecurityPolicyRequest request =
@@ -948,6 +1063,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to remove firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.delete instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -955,7 +1080,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -964,7 +1089,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param securityPolicy Name of the security policy to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(String securityPolicy) {
     DeleteOrganizationSecurityPolicyRequest request =
@@ -982,6 +1106,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to remove firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.delete instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -989,7 +1123,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   DeleteOrganizationSecurityPolicyRequest request =
@@ -1002,7 +1136,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteOrganizationSecurityPolicyRequest request) {
@@ -1011,7 +1144,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified policy.
    *
    * <p>Use this API to remove Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to remove firewall policies. This usage is now disabled for most organizations. Use
@@ -1024,7 +1166,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   DeleteOrganizationSecurityPolicyRequest request =
@@ -1046,7 +1188,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Deletes the specified policy.
    *
    * <p>Use this API to remove Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to remove firewall policies. This usage is now disabled for most organizations. Use
@@ -1059,7 +1209,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   DeleteOrganizationSecurityPolicyRequest request =
@@ -1093,7 +1243,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -1125,7 +1275,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   GetOrganizationSecurityPolicyRequest request =
@@ -1145,7 +1295,13 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all of the ordered rules present in a single specified policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>List all of the ordered rules present in a single specified policy.
    *
    * <p>Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to read firewall policies. This usage is now disabled for most organizations. Use
@@ -1158,7 +1314,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   GetOrganizationSecurityPolicyRequest request =
@@ -1191,7 +1347,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -1226,7 +1382,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   GetAssociationOrganizationSecurityPolicyRequest request =
@@ -1249,7 +1405,13 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an association with the specified name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAssociation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Gets an association with the specified name.
    *
    * <p>Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to read firewall policies. This usage is now disabled for most organizations. Use
@@ -1262,7 +1424,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   GetAssociationOrganizationSecurityPolicyRequest request =
@@ -1298,7 +1460,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -1332,7 +1494,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   GetRuleOrganizationSecurityPolicyRequest request =
@@ -1353,7 +1515,13 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a rule at the specified priority.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRule(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Gets a rule at the specified priority.
    *
    * <p>Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to read firewall policies. This usage is now disabled for most organizations. Use
@@ -1366,7 +1534,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   GetRuleOrganizationSecurityPolicyRequest request =
@@ -1394,6 +1562,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to add firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.insert instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1401,7 +1579,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   SecurityPolicy securityPolicyResource = SecurityPolicy.newBuilder().build();
@@ -1411,7 +1589,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param securityPolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       SecurityPolicy securityPolicyResource) {
@@ -1430,6 +1607,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to add firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.insert instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1437,7 +1624,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   InsertOrganizationSecurityPolicyRequest request =
@@ -1451,7 +1638,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertOrganizationSecurityPolicyRequest request) {
@@ -1460,7 +1646,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new policy in the specified organization using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new policy in the specified organization using the data included in the request.
    *
    * <p>Use this API to add Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to add firewall policies. This usage is now disabled for most organizations. Use
@@ -1473,7 +1668,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   InsertOrganizationSecurityPolicyRequest request =
@@ -1496,7 +1691,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new policy in the specified organization using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Creates a new policy in the specified organization using the data included in the request.
    *
    * <p>Use this API to add Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to add firewall policies. This usage is now disabled for most organizations. Use
@@ -1509,7 +1712,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   InsertOrganizationSecurityPolicyRequest request =
@@ -1544,7 +1747,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   for (SecurityPolicy element : organizationSecurityPoliciesClient.list().iterateAll()) {
@@ -1577,7 +1780,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListOrganizationSecurityPoliciesRequest request =
@@ -1587,7 +1790,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (SecurityPolicy element : organizationSecurityPoliciesClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1617,7 +1819,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListOrganizationSecurityPoliciesRequest request =
@@ -1627,7 +1829,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<SecurityPolicy> future =
    *       organizationSecurityPoliciesClient.listPagedCallable().futureCall(request);
@@ -1645,7 +1846,14 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all the policies that have been configured for the specified organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>List all the policies that have been configured for the specified organization.
    *
    * <p>Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to read firewall policies. This usage is now disabled for most organizations. Use
@@ -1658,7 +1866,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListOrganizationSecurityPoliciesRequest request =
@@ -1668,7 +1876,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     SecurityPolicyList response =
@@ -1706,7 +1913,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   OrganizationSecurityPoliciesListAssociationsResponse response =
@@ -1738,7 +1945,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListAssociationsOrganizationSecurityPolicyRequest request =
@@ -1760,7 +1967,14 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists associations of a specified target, i.e., organization or folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listAssociations(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Lists associations of a specified target, i.e., organization or folder.
    *
    * <p>Use this API to read Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to read firewall policies. This usage is now disabled for most organizations. Use
@@ -1773,7 +1987,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListAssociationsOrganizationSecurityPolicyRequest request =
@@ -1805,7 +2019,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   SecurityPoliciesListPreconfiguredExpressionSetsResponse response =
@@ -1834,7 +2048,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListPreconfiguredExpressionSetsOrganizationSecurityPoliciesRequest request =
@@ -1844,7 +2058,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   SecurityPoliciesListPreconfiguredExpressionSetsResponse response =
    *       organizationSecurityPoliciesClient.listPreconfiguredExpressionSets(request);
@@ -1862,7 +2075,14 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the current list of preconfigured Web Application Firewall (WAF) expressions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listPreconfiguredExpressionSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Gets the current list of preconfigured Web Application Firewall (WAF) expressions.
    *
    * <p>Sample code:
    *
@@ -1871,7 +2091,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   ListPreconfiguredExpressionSetsOrganizationSecurityPoliciesRequest request =
@@ -1881,7 +2101,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setParentId("parentId1175162725")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<SecurityPoliciesListPreconfiguredExpressionSetsResponse> future =
    *       organizationSecurityPoliciesClient
@@ -1907,6 +2126,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.move instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1914,7 +2143,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -1923,7 +2152,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param securityPolicy Name of the security policy to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> moveAsync(String securityPolicy) {
     MoveOrganizationSecurityPolicyRequest request =
@@ -1941,6 +2169,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.move instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1948,7 +2186,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   MoveOrganizationSecurityPolicyRequest request =
@@ -1962,7 +2200,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> moveAsync(
       MoveOrganizationSecurityPolicyRequest request) {
@@ -1971,7 +2208,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code moveAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Moves the specified security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -1984,7 +2230,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   MoveOrganizationSecurityPolicyRequest request =
@@ -2007,7 +2253,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code moveAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Moves the specified security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2020,7 +2274,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   MoveOrganizationSecurityPolicyRequest request =
@@ -2048,6 +2302,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.patch instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2055,7 +2319,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -2069,7 +2333,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *
    * @param securityPolicy Name of the security policy to update.
    * @param securityPolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String securityPolicy, SecurityPolicy securityPolicyResource) {
@@ -2089,6 +2352,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.patch instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2096,7 +2369,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   PatchOrganizationSecurityPolicyRequest request =
@@ -2110,7 +2383,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchOrganizationSecurityPolicyRequest request) {
@@ -2119,7 +2391,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified policy with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified policy with the data included in the request.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2132,7 +2413,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   PatchOrganizationSecurityPolicyRequest request =
@@ -2155,7 +2436,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified policy with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Patches the specified policy with the data included in the request.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2168,7 +2457,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   PatchOrganizationSecurityPolicyRequest request =
@@ -2196,6 +2485,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.patchRule instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2203,7 +2502,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -2217,7 +2516,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    *
    * @param securityPolicy Name of the security policy to update.
    * @param securityPolicyRuleResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchRuleAsync(
       String securityPolicy, SecurityPolicyRule securityPolicyRuleResource) {
@@ -2237,6 +2535,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.patchRule instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2244,7 +2552,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   PatchRuleOrganizationSecurityPolicyRequest request =
@@ -2259,7 +2567,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchRuleAsync(
       PatchRuleOrganizationSecurityPolicyRequest request) {
@@ -2268,7 +2575,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches a rule at the specified priority.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches a rule at the specified priority.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2281,7 +2597,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   PatchRuleOrganizationSecurityPolicyRequest request =
@@ -2305,7 +2621,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches a rule at the specified priority.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchRuleAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Patches a rule at the specified priority.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2318,7 +2642,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   PatchRuleOrganizationSecurityPolicyRequest request =
@@ -2348,6 +2672,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.removeAssociation instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2355,7 +2689,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -2365,7 +2699,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param securityPolicy Name of the security policy to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> removeAssociationAsync(String securityPolicy) {
     RemoveAssociationOrganizationSecurityPolicyRequest request =
@@ -2383,6 +2716,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.removeAssociation instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2390,7 +2733,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   RemoveAssociationOrganizationSecurityPolicyRequest request =
@@ -2404,7 +2747,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> removeAssociationAsync(
       RemoveAssociationOrganizationSecurityPolicyRequest request) {
@@ -2413,7 +2755,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes an association for the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeAssociationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes an association for the specified security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2426,7 +2777,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   RemoveAssociationOrganizationSecurityPolicyRequest request =
@@ -2452,7 +2803,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes an association for the specified security policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeAssociationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Removes an association for the specified security policy.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2465,7 +2824,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   RemoveAssociationOrganizationSecurityPolicyRequest request =
@@ -2494,6 +2853,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.removeRule instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2501,7 +2870,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   String securityPolicy = "securityPolicy-788621166";
@@ -2510,7 +2879,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param securityPolicy Name of the security policy to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> removeRuleAsync(String securityPolicy) {
     RemoveRuleOrganizationSecurityPolicyRequest request =
@@ -2528,6 +2896,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
    * firewallPolicies.removeRule instead.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2535,7 +2913,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   RemoveRuleOrganizationSecurityPolicyRequest request =
@@ -2549,7 +2927,6 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> removeRuleAsync(
       RemoveRuleOrganizationSecurityPolicyRequest request) {
@@ -2558,7 +2935,16 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a rule at the specified priority.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a rule at the specified priority.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2571,7 +2957,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   RemoveRuleOrganizationSecurityPolicyRequest request =
@@ -2594,7 +2980,15 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a rule at the specified priority.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeRuleAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationSecurityPoliciesSettings}.
+   *
+   * <p>Deletes a rule at the specified priority.
    *
    * <p>Use this API to modify Cloud Armor policies. Previously, alpha and beta versions of this API
    * were used to modify firewall policies. This usage is now disabled for most organizations. Use
@@ -2607,7 +3001,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
    *     OrganizationSecurityPoliciesClient.create()) {
    *   RemoveRuleOrganizationSecurityPolicyRequest request =
@@ -2686,9 +3080,10 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
           ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy, ListPage> {
 
     private ListPage(
-        PageContext<ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy>
+        @Nullable
+            PageContext<ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy>
             context,
-        SecurityPolicyList response) {
+        @Nullable SecurityPolicyList response) {
       super(context, response);
     }
 
@@ -2698,15 +3093,17 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy>
+        @Nullable
+            PageContext<ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy>
             context,
-        SecurityPolicyList response) {
+        @Nullable SecurityPolicyList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy>
+        @Nullable
+            PageContext<ListOrganizationSecurityPoliciesRequest, SecurityPolicyList, SecurityPolicy>
             context,
         ApiFuture<SecurityPolicyList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2721,7 +3118,7 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2730,7 +3127,8 @@ public class OrganizationSecurityPoliciesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

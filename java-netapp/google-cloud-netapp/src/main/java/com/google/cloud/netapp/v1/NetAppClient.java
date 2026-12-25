@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetAppClient netAppClient = NetAppClient.create()) {
  *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
  *   StoragePool response = netAppClient.getStoragePool(name);
@@ -101,7 +102,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createStoragePoolAsync(CreateStoragePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createStoragePoolAsync(LocationName parent, StoragePool storagePool, String storagePoolId)
  *           <li><p> createStoragePoolAsync(String parent, StoragePool storagePool, String storagePoolId)
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateStoragePoolAsync(UpdateStoragePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateStoragePoolAsync(StoragePool storagePool, FieldMask updateMask)
  *      </ul>
@@ -159,7 +160,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteStoragePoolAsync(DeleteStoragePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteStoragePoolAsync(StoragePoolName name)
  *           <li><p> deleteStoragePoolAsync(String name)
@@ -248,7 +249,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createVolumeAsync(CreateVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createVolumeAsync(LocationName parent, Volume volume, String volumeId)
  *           <li><p> createVolumeAsync(String parent, Volume volume, String volumeId)
@@ -268,7 +269,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateVolumeAsync(UpdateVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVolumeAsync(Volume volume, FieldMask updateMask)
  *      </ul>
@@ -287,7 +288,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteVolumeAsync(DeleteVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVolumeAsync(VolumeName name)
  *           <li><p> deleteVolumeAsync(String name)
@@ -311,6 +312,45 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> revertVolumeOperationCallable()
  *           <li><p> revertVolumeCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> StartSplit</td>
+ *      <td><p> Splits a clone volume from its source volume. This operation will only work for volumes which have clone_details set(clones). For volumes that are not clones, this operation will return an error.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> startSplitAsync(StartSplitRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> startSplitAsync(VolumeName name)
+ *           <li><p> startSplitAsync(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> startSplitOperationCallable()
+ *           <li><p> startSplitCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> GetSplitStatus</td>
+ *      <td><p> Retrieves the current state, progress, and details of a split operation for a volume. This method is relevant when the volume is a clone. For volumes that are not clones, this method will return an error.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getSplitStatus(GetSplitStatusRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getSplitStatus(VolumeName name)
+ *           <li><p> getSplitStatus(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getSplitStatusCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -376,7 +416,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSnapshotAsync(CreateSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSnapshotAsync(VolumeName parent, Snapshot snapshot, String snapshotId)
  *           <li><p> createSnapshotAsync(String parent, Snapshot snapshot, String snapshotId)
@@ -396,7 +436,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSnapshotAsync(DeleteSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSnapshotAsync(SnapshotName name)
  *           <li><p> deleteSnapshotAsync(String name)
@@ -416,7 +456,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSnapshotAsync(UpdateSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSnapshotAsync(Snapshot snapshot, FieldMask updateMask)
  *      </ul>
@@ -474,7 +514,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createActiveDirectoryAsync(CreateActiveDirectoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createActiveDirectoryAsync(LocationName parent, ActiveDirectory activeDirectory, String activeDirectoryId)
  *           <li><p> createActiveDirectoryAsync(String parent, ActiveDirectory activeDirectory, String activeDirectoryId)
@@ -494,7 +534,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateActiveDirectoryAsync(UpdateActiveDirectoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateActiveDirectoryAsync(ActiveDirectory activeDirectory, FieldMask updateMask)
  *      </ul>
@@ -513,7 +553,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteActiveDirectoryAsync(DeleteActiveDirectoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteActiveDirectoryAsync(ActiveDirectoryName name)
  *           <li><p> deleteActiveDirectoryAsync(String name)
@@ -553,7 +593,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createKmsConfigAsync(CreateKmsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createKmsConfigAsync(LocationName parent, KmsConfig kmsConfig, String kmsConfigId)
  *           <li><p> createKmsConfigAsync(String parent, KmsConfig kmsConfig, String kmsConfigId)
@@ -592,7 +632,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateKmsConfigAsync(UpdateKmsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateKmsConfigAsync(KmsConfig kmsConfig, FieldMask updateMask)
  *      </ul>
@@ -640,7 +680,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteKmsConfigAsync(DeleteKmsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteKmsConfigAsync(KmsConfigName name)
  *           <li><p> deleteKmsConfigAsync(String name)
@@ -699,7 +739,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createReplicationAsync(CreateReplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReplicationAsync(VolumeName parent, Replication replication, String replicationId)
  *           <li><p> createReplicationAsync(String parent, Replication replication, String replicationId)
@@ -719,7 +759,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteReplicationAsync(DeleteReplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReplicationAsync(ReplicationName name)
  *           <li><p> deleteReplicationAsync(String name)
@@ -739,7 +779,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateReplicationAsync(UpdateReplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateReplicationAsync(Replication replication, FieldMask updateMask)
  *      </ul>
@@ -833,7 +873,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupVaultAsync(CreateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupVaultAsync(LocationName parent, BackupVault backupVault, String backupVaultId)
  *           <li><p> createBackupVaultAsync(String parent, BackupVault backupVault, String backupVaultId)
@@ -892,7 +932,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupVaultAsync(UpdateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupVaultAsync(BackupVault backupVault, FieldMask updateMask)
  *      </ul>
@@ -911,7 +951,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(DeleteBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(BackupVaultName name)
  *           <li><p> deleteBackupVaultAsync(String name)
@@ -931,7 +971,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupAsync(CreateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupAsync(BackupVaultName parent, Backup backup, String backupId)
  *           <li><p> createBackupAsync(String parent, Backup backup, String backupId)
@@ -990,7 +1030,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -1010,7 +1050,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupAsync(UpdateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupAsync(Backup backup, FieldMask updateMask)
  *      </ul>
@@ -1029,7 +1069,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupPolicyAsync(CreateBackupPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPolicyAsync(LocationName parent, BackupPolicy backupPolicy, String backupPolicyId)
  *           <li><p> createBackupPolicyAsync(String parent, BackupPolicy backupPolicy, String backupPolicyId)
@@ -1088,7 +1128,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupPolicyAsync(UpdateBackupPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPolicyAsync(BackupPolicy backupPolicy, FieldMask updateMask)
  *      </ul>
@@ -1107,7 +1147,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupPolicyAsync(DeleteBackupPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPolicyAsync(BackupPolicyName name)
  *           <li><p> deleteBackupPolicyAsync(String name)
@@ -1166,7 +1206,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createQuotaRuleAsync(CreateQuotaRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createQuotaRuleAsync(VolumeName parent, QuotaRule quotaRule, String quotaRuleId)
  *           <li><p> createQuotaRuleAsync(String parent, QuotaRule quotaRule, String quotaRuleId)
@@ -1186,7 +1226,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateQuotaRuleAsync(UpdateQuotaRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateQuotaRuleAsync(QuotaRule quotaRule, FieldMask updateMask)
  *      </ul>
@@ -1205,7 +1245,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteQuotaRuleAsync(DeleteQuotaRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteQuotaRuleAsync(QuotaRuleName name)
  *           <li><p> deleteQuotaRuleAsync(String name)
@@ -1279,7 +1319,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createHostGroupAsync(CreateHostGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHostGroupAsync(LocationName parent, HostGroup hostGroup, String hostGroupId)
  *           <li><p> createHostGroupAsync(String parent, HostGroup hostGroup, String hostGroupId)
@@ -1299,7 +1339,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateHostGroupAsync(UpdateHostGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHostGroupAsync(HostGroup hostGroup, FieldMask updateMask)
  *      </ul>
@@ -1318,7 +1358,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteHostGroupAsync(DeleteHostGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHostGroupAsync(HostGroupName name)
  *           <li><p> deleteHostGroupAsync(String name)
@@ -1332,7 +1372,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ExecuteOntapPost</td>
- *      <td><p> `ExecuteOntapPost` dispatches the ONTAP `POST` request to the `StoragePool` cluster.</td>
+ *      <td><p> `ExecuteOntapPost` sends the ONTAP `POST` request to the `StoragePool` cluster.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -1346,7 +1386,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ExecuteOntapGet</td>
- *      <td><p> `ExecuteOntapGet` dispatches the ONTAP `GET` request to the `StoragePool` cluster.</td>
+ *      <td><p> `ExecuteOntapGet` sends the ONTAP `GET` request to the `StoragePool` cluster.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -1360,7 +1400,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ExecuteOntapDelete</td>
- *      <td><p> `ExecuteOntapDelete` dispatches the ONTAP `DELETE` request to the `StoragePool` cluster.</td>
+ *      <td><p> `ExecuteOntapDelete` sends the ONTAP `DELETE` request to the `StoragePool` cluster.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -1374,7 +1414,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ExecuteOntapPatch</td>
- *      <td><p> `ExecuteOntapPatch` dispatches the ONTAP `PATCH` request to the `StoragePool` cluster.</td>
+ *      <td><p> `ExecuteOntapPatch` sends the ONTAP `PATCH` request to the `StoragePool` cluster.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -1383,6 +1423,66 @@ import org.jspecify.annotations.NullMarked;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> executeOntapPatchCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> RestoreVolume</td>
+ *      <td><p> Restores a backup to an ONTAP-mode volume.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> restoreVolumeAsync(RestoreVolumeRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> restoreVolumeAsync(StoragePoolName name, BackupSource backupSource, OntapVolumeTarget ontapVolumeTarget)
+ *           <li><p> restoreVolumeAsync(String name, BackupSource backupSource, OntapVolumeTarget ontapVolumeTarget)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> restoreVolumeOperationCallable()
+ *           <li><p> restoreVolumeCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListBackupConfigs</td>
+ *      <td><p> Lists backup configurations for all volumes in an ONTAP-mode Storage Pool.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listBackupConfigs(ListBackupConfigsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listBackupConfigs(StoragePoolName parent)
+ *           <li><p> listBackupConfigs(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listBackupConfigsPagedCallable()
+ *           <li><p> listBackupConfigsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateBackupConfig</td>
+ *      <td><p> Updates the backup configuration for an ONTAP-mode volume.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateBackupConfigAsync(UpdateBackupConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> updateBackupConfigAsync(StoragePoolName name, String volumeUuid, BackupConfig backupConfig, FieldMask updateMask)
+ *           <li><p> updateBackupConfigAsync(String name, String volumeUuid, BackupConfig backupConfig, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateBackupConfigOperationCallable()
+ *           <li><p> updateBackupConfigCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -1422,8 +1522,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NetAppSettings to create().
  * For example:
@@ -1435,12 +1536,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NetAppSettings netAppSettings =
  *     NetAppSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NetAppClient netAppClient = NetAppClient.create(netAppSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * netAppClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1450,9 +1554,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NetAppSettings netAppSettings = NetAppSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NetAppClient netAppClient = NetAppClient.create(netAppSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * netAppClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1463,9 +1570,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NetAppSettings netAppSettings = NetAppSettings.newHttpJsonBuilder().build();
  * NetAppClient netAppClient = NetAppClient.create(netAppSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * netAppClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1473,7 +1582,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NetAppClient implements BackgroundResource {
-  private final NetAppSettings settings;
+  private final @Nullable NetAppSettings settings;
   private final NetAppStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1519,7 +1628,7 @@ public class NetAppClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final NetAppSettings getSettings() {
+  public final @Nullable NetAppSettings getSettings() {
     return settings;
   }
 
@@ -1555,7 +1664,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (StoragePool element : netAppClient.listStoragePools(parent).iterateAll()) {
@@ -1567,7 +1676,7 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListStoragePoolsPagedResponse listStoragePools(LocationName parent) {
+  public final ListStoragePoolsPagedResponse listStoragePools(@Nullable LocationName parent) {
     ListStoragePoolsRequest request =
         ListStoragePoolsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1586,7 +1695,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (StoragePool element : netAppClient.listStoragePools(parent).iterateAll()) {
@@ -1615,7 +1724,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListStoragePoolsRequest request =
    *       ListStoragePoolsRequest.newBuilder()
@@ -1649,7 +1758,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListStoragePoolsRequest request =
    *       ListStoragePoolsRequest.newBuilder()
@@ -1675,7 +1784,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns descriptions of all storage pools owned by the caller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listStoragePools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns descriptions of all storage pools owned by the caller.
    *
    * <p>Sample code:
    *
@@ -1684,7 +1800,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListStoragePoolsRequest request =
    *       ListStoragePoolsRequest.newBuilder()
@@ -1718,6 +1834,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1725,7 +1851,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   StoragePool storagePool = StoragePool.newBuilder().build();
@@ -1740,10 +1866,9 @@ public class NetAppClient implements BackgroundResource {
    * @param storagePoolId Required. Id of the requesting storage pool. Must be unique within the
    *     parent resource. Must contain only letters, numbers and hyphen, with the first character a
    *     letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StoragePool, OperationMetadata> createStoragePoolAsync(
-      LocationName parent, StoragePool storagePool, String storagePoolId) {
+      @Nullable LocationName parent, StoragePool storagePool, String storagePoolId) {
     CreateStoragePoolRequest request =
         CreateStoragePoolRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1757,6 +1882,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1764,7 +1899,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   StoragePool storagePool = StoragePool.newBuilder().build();
@@ -1779,7 +1914,6 @@ public class NetAppClient implements BackgroundResource {
    * @param storagePoolId Required. Id of the requesting storage pool. Must be unique within the
    *     parent resource. Must contain only letters, numbers and hyphen, with the first character a
    *     letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StoragePool, OperationMetadata> createStoragePoolAsync(
       String parent, StoragePool storagePool, String storagePoolId) {
@@ -1796,6 +1930,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1803,7 +1947,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateStoragePoolRequest request =
    *       CreateStoragePoolRequest.newBuilder()
@@ -1816,7 +1960,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StoragePool, OperationMetadata> createStoragePoolAsync(
       CreateStoragePoolRequest request) {
@@ -1825,7 +1968,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new storage pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createStoragePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new storage pool.
    *
    * <p>Sample code:
    *
@@ -1834,7 +1986,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateStoragePoolRequest request =
    *       CreateStoragePoolRequest.newBuilder()
@@ -1856,7 +2008,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new storage pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createStoragePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates a new storage pool.
    *
    * <p>Sample code:
    *
@@ -1865,7 +2025,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateStoragePoolRequest request =
    *       CreateStoragePoolRequest.newBuilder()
@@ -1894,7 +2054,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   StoragePool response = netAppClient.getStoragePool(name);
@@ -1904,7 +2064,7 @@ public class NetAppClient implements BackgroundResource {
    * @param name Required. Name of the storage pool
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final StoragePool getStoragePool(StoragePoolName name) {
+  public final StoragePool getStoragePool(@Nullable StoragePoolName name) {
     GetStoragePoolRequest request =
         GetStoragePoolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getStoragePool(request);
@@ -1921,7 +2081,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   StoragePool response = netAppClient.getStoragePool(name);
@@ -1947,7 +2107,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetStoragePoolRequest request =
    *       GetStoragePoolRequest.newBuilder()
@@ -1966,7 +2126,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the description of the specified storage pool by poolId.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStoragePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns the description of the specified storage pool by poolId.
    *
    * <p>Sample code:
    *
@@ -1975,7 +2141,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetStoragePoolRequest request =
    *       GetStoragePoolRequest.newBuilder()
@@ -1995,6 +2161,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the storage pool properties with the full spec
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2002,7 +2178,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePool storagePool = StoragePool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2015,7 +2191,6 @@ public class NetAppClient implements BackgroundResource {
    *     StoragePool resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StoragePool, OperationMetadata> updateStoragePoolAsync(
       StoragePool storagePool, FieldMask updateMask) {
@@ -2031,6 +2206,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the storage pool properties with the full spec
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2038,7 +2223,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateStoragePoolRequest request =
    *       UpdateStoragePoolRequest.newBuilder()
@@ -2050,7 +2235,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StoragePool, OperationMetadata> updateStoragePoolAsync(
       UpdateStoragePoolRequest request) {
@@ -2059,7 +2243,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the storage pool properties with the full spec
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateStoragePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the storage pool properties with the full spec
    *
    * <p>Sample code:
    *
@@ -2068,7 +2261,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateStoragePoolRequest request =
    *       UpdateStoragePoolRequest.newBuilder()
@@ -2089,7 +2282,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the storage pool properties with the full spec
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateStoragePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the storage pool properties with the full spec
    *
    * <p>Sample code:
    *
@@ -2098,7 +2299,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateStoragePoolRequest request =
    *       UpdateStoragePoolRequest.newBuilder()
@@ -2119,6 +2320,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2126,7 +2337,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   netAppClient.deleteStoragePoolAsync(name).get();
@@ -2134,10 +2345,9 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the storage pool
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteStoragePoolAsync(
-      StoragePoolName name) {
+      @Nullable StoragePoolName name) {
     DeleteStoragePoolRequest request =
         DeleteStoragePoolRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2149,6 +2359,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2156,7 +2376,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   netAppClient.deleteStoragePoolAsync(name).get();
@@ -2164,7 +2384,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the storage pool
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteStoragePoolAsync(String name) {
     DeleteStoragePoolRequest request = DeleteStoragePoolRequest.newBuilder().setName(name).build();
@@ -2175,6 +2394,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2182,7 +2411,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteStoragePoolRequest request =
    *       DeleteStoragePoolRequest.newBuilder()
@@ -2193,7 +2422,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteStoragePoolAsync(
       DeleteStoragePoolRequest request) {
@@ -2202,7 +2430,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the storage pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteStoragePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Warning! This operation will permanently delete the storage pool.
    *
    * <p>Sample code:
    *
@@ -2211,7 +2448,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteStoragePoolRequest request =
    *       DeleteStoragePoolRequest.newBuilder()
@@ -2231,7 +2468,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the storage pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteStoragePoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Warning! This operation will permanently delete the storage pool.
    *
    * <p>Sample code:
    *
@@ -2240,7 +2485,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteStoragePoolRequest request =
    *       DeleteStoragePoolRequest.newBuilder()
@@ -2261,6 +2506,16 @@ public class NetAppClient implements BackgroundResource {
    * ValidateDirectoryService does a connectivity check for a directory service policy attached to
    * the storage pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2268,7 +2523,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ValidateDirectoryServiceRequest request =
    *       ValidateDirectoryServiceRequest.newBuilder()
@@ -2280,7 +2535,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> validateDirectoryServiceAsync(
       ValidateDirectoryServiceRequest request) {
@@ -2289,8 +2543,17 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ValidateDirectoryService does a connectivity check for a directory service policy attached to
-   * the storage pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code validateDirectoryServiceAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>ValidateDirectoryService does a connectivity check for a directory service policy attached
+   * to the storage pool.
    *
    * <p>Sample code:
    *
@@ -2299,7 +2562,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ValidateDirectoryServiceRequest request =
    *       ValidateDirectoryServiceRequest.newBuilder()
@@ -2320,8 +2583,17 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ValidateDirectoryService does a connectivity check for a directory service policy attached to
-   * the storage pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code validateDirectoryServiceAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>ValidateDirectoryService does a connectivity check for a directory service policy attached
+   * to the storage pool.
    *
    * <p>Sample code:
    *
@@ -2330,7 +2602,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ValidateDirectoryServiceRequest request =
    *       ValidateDirectoryServiceRequest.newBuilder()
@@ -2353,6 +2625,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * This operation will switch the active/replica zone for a regional storagePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2360,7 +2642,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SwitchActiveReplicaZoneRequest request =
    *       SwitchActiveReplicaZoneRequest.newBuilder()
@@ -2371,7 +2653,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StoragePool, OperationMetadata> switchActiveReplicaZoneAsync(
       SwitchActiveReplicaZoneRequest request) {
@@ -2380,7 +2661,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This operation will switch the active/replica zone for a regional storagePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code switchActiveReplicaZoneAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>This operation will switch the active/replica zone for a regional storagePool.
    *
    * <p>Sample code:
    *
@@ -2389,7 +2679,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SwitchActiveReplicaZoneRequest request =
    *       SwitchActiveReplicaZoneRequest.newBuilder()
@@ -2409,7 +2699,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This operation will switch the active/replica zone for a regional storagePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code switchActiveReplicaZoneAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>This operation will switch the active/replica zone for a regional storagePool.
    *
    * <p>Sample code:
    *
@@ -2418,7 +2717,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SwitchActiveReplicaZoneRequest request =
    *       SwitchActiveReplicaZoneRequest.newBuilder()
@@ -2447,7 +2746,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Volume element : netAppClient.listVolumes(parent).iterateAll()) {
@@ -2459,7 +2758,7 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value for ListVolumesRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVolumesPagedResponse listVolumes(LocationName parent) {
+  public final ListVolumesPagedResponse listVolumes(@Nullable LocationName parent) {
     ListVolumesRequest request =
         ListVolumesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2478,7 +2777,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Volume element : netAppClient.listVolumes(parent).iterateAll()) {
@@ -2506,7 +2805,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -2540,7 +2839,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -2565,7 +2864,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Volumes in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVolumes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Lists Volumes in a given project.
    *
    * <p>Sample code:
    *
@@ -2574,7 +2880,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -2614,7 +2920,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Volume response = netAppClient.getVolume(name);
@@ -2624,7 +2930,7 @@ public class NetAppClient implements BackgroundResource {
    * @param name Required. Name of the volume
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Volume getVolume(VolumeName name) {
+  public final Volume getVolume(@Nullable VolumeName name) {
     GetVolumeRequest request =
         GetVolumeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getVolume(request);
@@ -2641,7 +2947,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Volume response = netAppClient.getVolume(name);
@@ -2667,7 +2973,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetVolumeRequest request =
    *       GetVolumeRequest.newBuilder()
@@ -2686,7 +2992,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVolume(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Gets details of a single Volume.
    *
    * <p>Sample code:
    *
@@ -2695,7 +3007,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetVolumeRequest request =
    *       GetVolumeRequest.newBuilder()
@@ -2715,6 +3027,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new Volume in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2722,7 +3044,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Volume volume = Volume.newBuilder().build();
@@ -2736,10 +3058,9 @@ public class NetAppClient implements BackgroundResource {
    * @param volumeId Required. Id of the requesting volume. Must be unique within the parent
    *     resource. Must contain only letters, numbers and hyphen, with the first character a letter,
    *     the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> createVolumeAsync(
-      LocationName parent, Volume volume, String volumeId) {
+      @Nullable LocationName parent, Volume volume, String volumeId) {
     CreateVolumeRequest request =
         CreateVolumeRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2753,6 +3074,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new Volume in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2760,7 +3091,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Volume volume = Volume.newBuilder().build();
@@ -2774,7 +3105,6 @@ public class NetAppClient implements BackgroundResource {
    * @param volumeId Required. Id of the requesting volume. Must be unique within the parent
    *     resource. Must contain only letters, numbers and hyphen, with the first character a letter,
    *     the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> createVolumeAsync(
       String parent, Volume volume, String volumeId) {
@@ -2791,6 +3121,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new Volume in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2798,7 +3138,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateVolumeRequest request =
    *       CreateVolumeRequest.newBuilder()
@@ -2811,7 +3151,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> createVolumeAsync(
       CreateVolumeRequest request) {
@@ -2820,7 +3159,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Volume in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createVolumeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Volume in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2829,7 +3177,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateVolumeRequest request =
    *       CreateVolumeRequest.newBuilder()
@@ -2851,7 +3199,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Volume in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createVolumeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates a new Volume in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2860,7 +3216,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateVolumeRequest request =
    *       CreateVolumeRequest.newBuilder()
@@ -2882,6 +3238,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2889,7 +3255,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Volume volume = Volume.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2902,7 +3268,6 @@ public class NetAppClient implements BackgroundResource {
    *     Volume resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> updateVolumeAsync(
       Volume volume, FieldMask updateMask) {
@@ -2915,6 +3280,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2922,7 +3297,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -2934,7 +3309,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> updateVolumeAsync(
       UpdateVolumeRequest request) {
@@ -2943,7 +3317,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateVolumeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Volume.
    *
    * <p>Sample code:
    *
@@ -2952,7 +3335,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -2973,7 +3356,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateVolumeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the parameters of a single Volume.
    *
    * <p>Sample code:
    *
@@ -2982,7 +3373,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3003,6 +3394,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a single Volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3010,7 +3411,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   netAppClient.deleteVolumeAsync(name).get();
@@ -3018,9 +3419,9 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the volume
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteVolumeAsync(VolumeName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteVolumeAsync(
+      @Nullable VolumeName name) {
     DeleteVolumeRequest request =
         DeleteVolumeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteVolumeAsync(request);
@@ -3030,6 +3431,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a single Volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3037,7 +3448,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   netAppClient.deleteVolumeAsync(name).get();
@@ -3045,7 +3456,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the volume
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVolumeAsync(String name) {
     DeleteVolumeRequest request = DeleteVolumeRequest.newBuilder().setName(name).build();
@@ -3056,6 +3466,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a single Volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3063,7 +3483,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteVolumeRequest request =
    *       DeleteVolumeRequest.newBuilder()
@@ -3075,7 +3495,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVolumeAsync(
       DeleteVolumeRequest request) {
@@ -3084,7 +3503,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteVolumeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Volume.
    *
    * <p>Sample code:
    *
@@ -3093,7 +3521,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteVolumeRequest request =
    *       DeleteVolumeRequest.newBuilder()
@@ -3114,7 +3542,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteVolumeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Deletes a single Volume.
    *
    * <p>Sample code:
    *
@@ -3123,7 +3559,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteVolumeRequest request =
    *       DeleteVolumeRequest.newBuilder()
@@ -3145,6 +3581,16 @@ public class NetAppClient implements BackgroundResource {
    * Revert an existing volume to a specified snapshot. Warning! This operation will permanently
    * revert all changes made after the snapshot was created.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3152,7 +3598,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RevertVolumeRequest request =
    *       RevertVolumeRequest.newBuilder()
@@ -3164,7 +3610,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> revertVolumeAsync(
       RevertVolumeRequest request) {
@@ -3173,7 +3618,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revert an existing volume to a specified snapshot. Warning! This operation will permanently
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code revertVolumeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Revert an existing volume to a specified snapshot. Warning! This operation will permanently
    * revert all changes made after the snapshot was created.
    *
    * <p>Sample code:
@@ -3183,7 +3637,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RevertVolumeRequest request =
    *       RevertVolumeRequest.newBuilder()
@@ -3204,7 +3658,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revert an existing volume to a specified snapshot. Warning! This operation will permanently
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code revertVolumeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Revert an existing volume to a specified snapshot. Warning! This operation will permanently
    * revert all changes made after the snapshot was created.
    *
    * <p>Sample code:
@@ -3214,7 +3676,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RevertVolumeRequest request =
    *       RevertVolumeRequest.newBuilder()
@@ -3233,8 +3695,19 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Establish volume peering. This is used to establish cluster and svm peerings between the GCNV
-   * and OnPrem clusters.
+   * Splits a clone volume from its source volume. This operation will only work for volumes which
+   * have clone_details set(clones). For volumes that are not clones, this operation will return an
+   * error.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3243,7 +3716,325 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
+   *   Volume response = netAppClient.startSplitAsync(name).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The full name of the clone volume to be split from its source. Format:
+   *     projects/{project_number}/locations/{location}/volumes/{volume_id}
+   */
+  public final OperationFuture<Volume, OperationMetadata> startSplitAsync(
+      @Nullable VolumeName name) {
+    StartSplitRequest request =
+        StartSplitRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return startSplitAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Splits a clone volume from its source volume. This operation will only work for volumes which
+   * have clone_details set(clones). For volumes that are not clones, this operation will return an
+   * error.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
+   *   Volume response = netAppClient.startSplitAsync(name).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The full name of the clone volume to be split from its source. Format:
+   *     projects/{project_number}/locations/{location}/volumes/{volume_id}
+   */
+  public final OperationFuture<Volume, OperationMetadata> startSplitAsync(String name) {
+    StartSplitRequest request = StartSplitRequest.newBuilder().setName(name).build();
+    return startSplitAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Splits a clone volume from its source volume. This operation will only work for volumes which
+   * have clone_details set(clones). For volumes that are not clones, this operation will return an
+   * error.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   StartSplitRequest request =
+   *       StartSplitRequest.newBuilder()
+   *           .setName(VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString())
+   *           .build();
+   *   Volume response = netAppClient.startSplitAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<Volume, OperationMetadata> startSplitAsync(
+      StartSplitRequest request) {
+    return startSplitOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startSplitAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Splits a clone volume from its source volume. This operation will only work for volumes
+   * which have clone_details set(clones). For volumes that are not clones, this operation will
+   * return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   StartSplitRequest request =
+   *       StartSplitRequest.newBuilder()
+   *           .setName(VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString())
+   *           .build();
+   *   OperationFuture<Volume, OperationMetadata> future =
+   *       netAppClient.startSplitOperationCallable().futureCall(request);
+   *   // Do something.
+   *   Volume response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<StartSplitRequest, Volume, OperationMetadata>
+      startSplitOperationCallable() {
+    return stub.startSplitOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startSplitAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Splits a clone volume from its source volume. This operation will only work for volumes
+   * which have clone_details set(clones). For volumes that are not clones, this operation will
+   * return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   StartSplitRequest request =
+   *       StartSplitRequest.newBuilder()
+   *           .setName(VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString())
+   *           .build();
+   *   ApiFuture<Operation> future = netAppClient.startSplitCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<StartSplitRequest, Operation> startSplitCallable() {
+    return stub.startSplitCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieves the current state, progress, and details of a split operation for a volume. This
+   * method is relevant when the volume is a clone. For volumes that are not clones, this method
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
+   *   SplitStatus response = netAppClient.getSplitStatus(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The full name of the volume. Format:
+   *     projects/{project_number}/locations/{location}/volumes/{volume_id}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final SplitStatus getSplitStatus(@Nullable VolumeName name) {
+    GetSplitStatusRequest request =
+        GetSplitStatusRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getSplitStatus(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieves the current state, progress, and details of a split operation for a volume. This
+   * method is relevant when the volume is a clone. For volumes that are not clones, this method
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
+   *   SplitStatus response = netAppClient.getSplitStatus(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The full name of the volume. Format:
+   *     projects/{project_number}/locations/{location}/volumes/{volume_id}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final SplitStatus getSplitStatus(String name) {
+    GetSplitStatusRequest request = GetSplitStatusRequest.newBuilder().setName(name).build();
+    return getSplitStatus(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieves the current state, progress, and details of a split operation for a volume. This
+   * method is relevant when the volume is a clone. For volumes that are not clones, this method
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   GetSplitStatusRequest request =
+   *       GetSplitStatusRequest.newBuilder()
+   *           .setName(VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString())
+   *           .build();
+   *   SplitStatus response = netAppClient.getSplitStatus(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final SplitStatus getSplitStatus(GetSplitStatusRequest request) {
+    return getSplitStatusCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSplitStatus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Retrieves the current state, progress, and details of a split operation for a volume. This
+   * method is relevant when the volume is a clone. For volumes that are not clones, this method
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   GetSplitStatusRequest request =
+   *       GetSplitStatusRequest.newBuilder()
+   *           .setName(VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString())
+   *           .build();
+   *   ApiFuture<SplitStatus> future = netAppClient.getSplitStatusCallable().futureCall(request);
+   *   // Do something.
+   *   SplitStatus response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetSplitStatusRequest, SplitStatus> getSplitStatusCallable() {
+    return stub.getSplitStatusCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Establish volume peering. This is used to establish cluster and svm peerings between the GCNV
+   * and OnPrem clusters.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishVolumePeeringRequest request =
    *       EstablishVolumePeeringRequest.newBuilder()
@@ -3258,7 +4049,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Volume, OperationMetadata> establishVolumePeeringAsync(
       EstablishVolumePeeringRequest request) {
@@ -3267,8 +4057,17 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Establish volume peering. This is used to establish cluster and svm peerings between the GCNV
-   * and OnPrem clusters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code establishVolumePeeringAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Establish volume peering. This is used to establish cluster and svm peerings between the
+   * GCNV and OnPrem clusters.
    *
    * <p>Sample code:
    *
@@ -3277,7 +4076,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishVolumePeeringRequest request =
    *       EstablishVolumePeeringRequest.newBuilder()
@@ -3301,8 +4100,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Establish volume peering. This is used to establish cluster and svm peerings between the GCNV
-   * and OnPrem clusters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code establishVolumePeeringAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Establish volume peering. This is used to establish cluster and svm peerings between the
+   * GCNV and OnPrem clusters.
    *
    * <p>Sample code:
    *
@@ -3311,7 +4118,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishVolumePeeringRequest request =
    *       EstablishVolumePeeringRequest.newBuilder()
@@ -3344,7 +4151,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (Snapshot element : netAppClient.listSnapshots(parent).iterateAll()) {
@@ -3357,7 +4164,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/volumes/{volume_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSnapshotsPagedResponse listSnapshots(VolumeName parent) {
+  public final ListSnapshotsPagedResponse listSnapshots(@Nullable VolumeName parent) {
     ListSnapshotsRequest request =
         ListSnapshotsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3376,7 +4183,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (Snapshot element : netAppClient.listSnapshots(parent).iterateAll()) {
@@ -3405,7 +4212,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListSnapshotsRequest request =
    *       ListSnapshotsRequest.newBuilder()
@@ -3439,7 +4246,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListSnapshotsRequest request =
    *       ListSnapshotsRequest.newBuilder()
@@ -3464,7 +4271,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns descriptions of all snapshots for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSnapshots(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns descriptions of all snapshots for a volume.
    *
    * <p>Sample code:
    *
@@ -3473,7 +4287,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListSnapshotsRequest request =
    *       ListSnapshotsRequest.newBuilder()
@@ -3513,7 +4327,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SnapshotName name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
    *   Snapshot response = netAppClient.getSnapshot(name);
@@ -3524,7 +4338,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/volumes/{volume_id}/snapshots/{snapshot_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Snapshot getSnapshot(SnapshotName name) {
+  public final Snapshot getSnapshot(@Nullable SnapshotName name) {
     GetSnapshotRequest request =
         GetSnapshotRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSnapshot(request);
@@ -3541,7 +4355,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
    *   Snapshot response = netAppClient.getSnapshot(name);
@@ -3568,7 +4382,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetSnapshotRequest request =
    *       GetSnapshotRequest.newBuilder()
@@ -3588,7 +4402,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describe a snapshot for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSnapshot(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Describe a snapshot for a volume.
    *
    * <p>Sample code:
    *
@@ -3597,7 +4417,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetSnapshotRequest request =
    *       GetSnapshotRequest.newBuilder()
@@ -3618,6 +4438,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Create a new snapshot for a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3625,7 +4455,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Snapshot snapshot = Snapshot.newBuilder().build();
@@ -3640,10 +4470,9 @@ public class NetAppClient implements BackgroundResource {
    * @param snapshotId Required. ID of the snapshot to create. Must be unique within the parent
    *     resource. Must contain only letters, numbers and hyphen, with the first character a letter,
    *     the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> createSnapshotAsync(
-      VolumeName parent, Snapshot snapshot, String snapshotId) {
+      @Nullable VolumeName parent, Snapshot snapshot, String snapshotId) {
     CreateSnapshotRequest request =
         CreateSnapshotRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3657,6 +4486,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Create a new snapshot for a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3664,7 +4503,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Snapshot snapshot = Snapshot.newBuilder().build();
@@ -3679,7 +4518,6 @@ public class NetAppClient implements BackgroundResource {
    * @param snapshotId Required. ID of the snapshot to create. Must be unique within the parent
    *     resource. Must contain only letters, numbers and hyphen, with the first character a letter,
    *     the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> createSnapshotAsync(
       String parent, Snapshot snapshot, String snapshotId) {
@@ -3696,6 +4534,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Create a new snapshot for a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3703,7 +4551,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateSnapshotRequest request =
    *       CreateSnapshotRequest.newBuilder()
@@ -3716,7 +4564,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> createSnapshotAsync(
       CreateSnapshotRequest request) {
@@ -3725,7 +4572,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new snapshot for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSnapshotAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new snapshot for a volume.
    *
    * <p>Sample code:
    *
@@ -3734,7 +4590,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateSnapshotRequest request =
    *       CreateSnapshotRequest.newBuilder()
@@ -3756,7 +4612,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new snapshot for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSnapshotAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Create a new snapshot for a volume.
    *
    * <p>Sample code:
    *
@@ -3765,7 +4629,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateSnapshotRequest request =
    *       CreateSnapshotRequest.newBuilder()
@@ -3787,6 +4651,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3794,7 +4668,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SnapshotName name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
    *   netAppClient.deleteSnapshotAsync(name).get();
@@ -3803,9 +4677,9 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The snapshot resource name, in the format
    *     `projects/&#42;/locations/&#42;/volumes/&#42;/snapshots/{snapshot_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(SnapshotName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(
+      @Nullable SnapshotName name) {
     DeleteSnapshotRequest request =
         DeleteSnapshotRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSnapshotAsync(request);
@@ -3815,6 +4689,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3822,7 +4706,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
    *   netAppClient.deleteSnapshotAsync(name).get();
@@ -3831,7 +4715,6 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The snapshot resource name, in the format
    *     `projects/&#42;/locations/&#42;/volumes/&#42;/snapshots/{snapshot_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(String name) {
     DeleteSnapshotRequest request = DeleteSnapshotRequest.newBuilder().setName(name).build();
@@ -3842,6 +4725,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3849,7 +4742,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteSnapshotRequest request =
    *       DeleteSnapshotRequest.newBuilder()
@@ -3861,7 +4754,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSnapshotAsync(
       DeleteSnapshotRequest request) {
@@ -3870,7 +4762,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSnapshotAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a snapshot.
    *
    * <p>Sample code:
    *
@@ -3879,7 +4780,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteSnapshotRequest request =
    *       DeleteSnapshotRequest.newBuilder()
@@ -3900,7 +4801,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSnapshotAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Deletes a snapshot.
    *
    * <p>Sample code:
    *
@@ -3909,7 +4818,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteSnapshotRequest request =
    *       DeleteSnapshotRequest.newBuilder()
@@ -3930,6 +4839,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the settings of a specific snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3937,7 +4856,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Snapshot snapshot = Snapshot.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3948,7 +4867,6 @@ public class NetAppClient implements BackgroundResource {
    * @param snapshot Required. A snapshot resource
    * @param updateMask Required. Mask of fields to update. At least one path must be supplied in
    *     this field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> updateSnapshotAsync(
       Snapshot snapshot, FieldMask updateMask) {
@@ -3961,6 +4879,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the settings of a specific snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3968,7 +4896,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateSnapshotRequest request =
    *       UpdateSnapshotRequest.newBuilder()
@@ -3980,7 +4908,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Snapshot, OperationMetadata> updateSnapshotAsync(
       UpdateSnapshotRequest request) {
@@ -3989,7 +4916,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSnapshotAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a specific snapshot.
    *
    * <p>Sample code:
    *
@@ -3998,7 +4934,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateSnapshotRequest request =
    *       UpdateSnapshotRequest.newBuilder()
@@ -4019,7 +4955,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSnapshotAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the settings of a specific snapshot.
    *
    * <p>Sample code:
    *
@@ -4028,7 +4972,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateSnapshotRequest request =
    *       UpdateSnapshotRequest.newBuilder()
@@ -4056,7 +5000,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ActiveDirectory element : netAppClient.listActiveDirectories(parent).iterateAll()) {
@@ -4068,7 +5012,8 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value for ListActiveDirectoriesRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListActiveDirectoriesPagedResponse listActiveDirectories(LocationName parent) {
+  public final ListActiveDirectoriesPagedResponse listActiveDirectories(
+      @Nullable LocationName parent) {
     ListActiveDirectoriesRequest request =
         ListActiveDirectoriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4087,7 +5032,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ActiveDirectory element : netAppClient.listActiveDirectories(parent).iterateAll()) {
@@ -4116,7 +5061,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListActiveDirectoriesRequest request =
    *       ListActiveDirectoriesRequest.newBuilder()
@@ -4151,7 +5096,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListActiveDirectoriesRequest request =
    *       ListActiveDirectoriesRequest.newBuilder()
@@ -4177,7 +5122,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists active directories.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listActiveDirectories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Lists active directories.
    *
    * <p>Sample code:
    *
@@ -4186,7 +5138,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListActiveDirectoriesRequest request =
    *       ListActiveDirectoriesRequest.newBuilder()
@@ -4228,7 +5180,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ActiveDirectoryName name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]");
@@ -4239,7 +5191,7 @@ public class NetAppClient implements BackgroundResource {
    * @param name Required. Name of the active directory.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ActiveDirectory getActiveDirectory(ActiveDirectoryName name) {
+  public final ActiveDirectory getActiveDirectory(@Nullable ActiveDirectoryName name) {
     GetActiveDirectoryRequest request =
         GetActiveDirectoryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4258,7 +5210,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]").toString();
@@ -4286,7 +5238,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetActiveDirectoryRequest request =
    *       GetActiveDirectoryRequest.newBuilder()
@@ -4307,7 +5259,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describes a specified active directory.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getActiveDirectory(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Describes a specified active directory.
    *
    * <p>Sample code:
    *
@@ -4316,7 +5275,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetActiveDirectoryRequest request =
    *       GetActiveDirectoryRequest.newBuilder()
@@ -4340,6 +5299,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * CreateActiveDirectory Creates the active directory specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4347,7 +5316,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ActiveDirectory activeDirectory = ActiveDirectory.newBuilder().build();
@@ -4362,10 +5331,9 @@ public class NetAppClient implements BackgroundResource {
    * @param activeDirectoryId Required. ID of the active directory to create. Must be unique within
    *     the parent resource. Must contain only letters, numbers and hyphen, with the first
    *     character a letter , the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ActiveDirectory, OperationMetadata> createActiveDirectoryAsync(
-      LocationName parent, ActiveDirectory activeDirectory, String activeDirectoryId) {
+      @Nullable LocationName parent, ActiveDirectory activeDirectory, String activeDirectoryId) {
     CreateActiveDirectoryRequest request =
         CreateActiveDirectoryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4379,6 +5347,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * CreateActiveDirectory Creates the active directory specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4386,7 +5364,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ActiveDirectory activeDirectory = ActiveDirectory.newBuilder().build();
@@ -4401,7 +5379,6 @@ public class NetAppClient implements BackgroundResource {
    * @param activeDirectoryId Required. ID of the active directory to create. Must be unique within
    *     the parent resource. Must contain only letters, numbers and hyphen, with the first
    *     character a letter , the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ActiveDirectory, OperationMetadata> createActiveDirectoryAsync(
       String parent, ActiveDirectory activeDirectory, String activeDirectoryId) {
@@ -4418,6 +5395,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * CreateActiveDirectory Creates the active directory specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4425,7 +5412,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateActiveDirectoryRequest request =
    *       CreateActiveDirectoryRequest.newBuilder()
@@ -4438,7 +5425,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ActiveDirectory, OperationMetadata> createActiveDirectoryAsync(
       CreateActiveDirectoryRequest request) {
@@ -4447,7 +5433,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateActiveDirectory Creates the active directory specified in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createActiveDirectoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>CreateActiveDirectory Creates the active directory specified in the request.
    *
    * <p>Sample code:
    *
@@ -4456,7 +5451,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateActiveDirectoryRequest request =
    *       CreateActiveDirectoryRequest.newBuilder()
@@ -4478,7 +5473,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateActiveDirectory Creates the active directory specified in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createActiveDirectoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>CreateActiveDirectory Creates the active directory specified in the request.
    *
    * <p>Sample code:
    *
@@ -4487,7 +5490,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateActiveDirectoryRequest request =
    *       CreateActiveDirectoryRequest.newBuilder()
@@ -4511,6 +5514,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Update the parameters of an active directories.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4518,7 +5531,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ActiveDirectory activeDirectory = ActiveDirectory.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4532,7 +5545,6 @@ public class NetAppClient implements BackgroundResource {
    *     Active Directory resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ActiveDirectory, OperationMetadata> updateActiveDirectoryAsync(
       ActiveDirectory activeDirectory, FieldMask updateMask) {
@@ -4548,6 +5560,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Update the parameters of an active directories.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4555,7 +5577,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateActiveDirectoryRequest request =
    *       UpdateActiveDirectoryRequest.newBuilder()
@@ -4567,7 +5589,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ActiveDirectory, OperationMetadata> updateActiveDirectoryAsync(
       UpdateActiveDirectoryRequest request) {
@@ -4576,7 +5597,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the parameters of an active directories.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateActiveDirectoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update the parameters of an active directories.
    *
    * <p>Sample code:
    *
@@ -4585,7 +5615,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateActiveDirectoryRequest request =
    *       UpdateActiveDirectoryRequest.newBuilder()
@@ -4606,7 +5636,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the parameters of an active directories.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateActiveDirectoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Update the parameters of an active directories.
    *
    * <p>Sample code:
    *
@@ -4615,7 +5653,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateActiveDirectoryRequest request =
    *       UpdateActiveDirectoryRequest.newBuilder()
@@ -4638,6 +5676,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Delete the active directory specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4645,7 +5693,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ActiveDirectoryName name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]");
@@ -4654,10 +5702,9 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the active directory.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteActiveDirectoryAsync(
-      ActiveDirectoryName name) {
+      @Nullable ActiveDirectoryName name) {
     DeleteActiveDirectoryRequest request =
         DeleteActiveDirectoryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4669,6 +5716,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Delete the active directory specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4676,7 +5733,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]").toString();
@@ -4685,7 +5742,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the active directory.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteActiveDirectoryAsync(String name) {
     DeleteActiveDirectoryRequest request =
@@ -4697,6 +5753,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Delete the active directory specified in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4704,7 +5770,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteActiveDirectoryRequest request =
    *       DeleteActiveDirectoryRequest.newBuilder()
@@ -4717,7 +5783,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteActiveDirectoryAsync(
       DeleteActiveDirectoryRequest request) {
@@ -4726,7 +5791,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete the active directory specified in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteActiveDirectoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete the active directory specified in the request.
    *
    * <p>Sample code:
    *
@@ -4735,7 +5809,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteActiveDirectoryRequest request =
    *       DeleteActiveDirectoryRequest.newBuilder()
@@ -4757,7 +5831,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete the active directory specified in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteActiveDirectoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Delete the active directory specified in the request.
    *
    * <p>Sample code:
    *
@@ -4766,7 +5848,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteActiveDirectoryRequest request =
    *       DeleteActiveDirectoryRequest.newBuilder()
@@ -4797,7 +5879,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (KmsConfig element : netAppClient.listKmsConfigs(parent).iterateAll()) {
@@ -4809,7 +5891,7 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListKmsConfigsPagedResponse listKmsConfigs(LocationName parent) {
+  public final ListKmsConfigsPagedResponse listKmsConfigs(@Nullable LocationName parent) {
     ListKmsConfigsRequest request =
         ListKmsConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4828,7 +5910,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (KmsConfig element : netAppClient.listKmsConfigs(parent).iterateAll()) {
@@ -4856,7 +5938,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListKmsConfigsRequest request =
    *       ListKmsConfigsRequest.newBuilder()
@@ -4890,7 +5972,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListKmsConfigsRequest request =
    *       ListKmsConfigsRequest.newBuilder()
@@ -4915,7 +5997,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns descriptions of all KMS configs owned by the caller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listKmsConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns descriptions of all KMS configs owned by the caller.
    *
    * <p>Sample code:
    *
@@ -4924,7 +6013,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListKmsConfigsRequest request =
    *       ListKmsConfigsRequest.newBuilder()
@@ -4958,6 +6047,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new KMS config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4965,7 +6064,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   KmsConfig kmsConfig = KmsConfig.newBuilder().build();
@@ -4979,10 +6078,9 @@ public class NetAppClient implements BackgroundResource {
    * @param kmsConfigId Required. Id of the requesting KmsConfig. Must be unique within the parent
    *     resource. Must contain only letters, numbers and hyphen, with the first character a letter,
    *     the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KmsConfig, OperationMetadata> createKmsConfigAsync(
-      LocationName parent, KmsConfig kmsConfig, String kmsConfigId) {
+      @Nullable LocationName parent, KmsConfig kmsConfig, String kmsConfigId) {
     CreateKmsConfigRequest request =
         CreateKmsConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4996,6 +6094,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new KMS config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5003,7 +6111,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   KmsConfig kmsConfig = KmsConfig.newBuilder().build();
@@ -5017,7 +6125,6 @@ public class NetAppClient implements BackgroundResource {
    * @param kmsConfigId Required. Id of the requesting KmsConfig. Must be unique within the parent
    *     resource. Must contain only letters, numbers and hyphen, with the first character a letter,
    *     the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KmsConfig, OperationMetadata> createKmsConfigAsync(
       String parent, KmsConfig kmsConfig, String kmsConfigId) {
@@ -5034,6 +6141,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new KMS config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5041,7 +6158,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateKmsConfigRequest request =
    *       CreateKmsConfigRequest.newBuilder()
@@ -5054,7 +6171,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KmsConfig, OperationMetadata> createKmsConfigAsync(
       CreateKmsConfigRequest request) {
@@ -5063,7 +6179,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new KMS config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createKmsConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new KMS config.
    *
    * <p>Sample code:
    *
@@ -5072,7 +6197,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateKmsConfigRequest request =
    *       CreateKmsConfigRequest.newBuilder()
@@ -5094,7 +6219,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new KMS config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createKmsConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates a new KMS config.
    *
    * <p>Sample code:
    *
@@ -5103,7 +6236,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateKmsConfigRequest request =
    *       CreateKmsConfigRequest.newBuilder()
@@ -5132,7 +6265,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   KmsConfigName name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]");
    *   KmsConfig response = netAppClient.getKmsConfig(name);
@@ -5142,7 +6275,7 @@ public class NetAppClient implements BackgroundResource {
    * @param name Required. Name of the KmsConfig
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final KmsConfig getKmsConfig(KmsConfigName name) {
+  public final KmsConfig getKmsConfig(@Nullable KmsConfigName name) {
     GetKmsConfigRequest request =
         GetKmsConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getKmsConfig(request);
@@ -5159,7 +6292,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]").toString();
    *   KmsConfig response = netAppClient.getKmsConfig(name);
@@ -5185,7 +6318,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetKmsConfigRequest request =
    *       GetKmsConfigRequest.newBuilder()
@@ -5204,7 +6337,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the description of the specified KMS config by kms_config_id.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKmsConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns the description of the specified KMS config by kms_config_id.
    *
    * <p>Sample code:
    *
@@ -5213,7 +6352,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetKmsConfigRequest request =
    *       GetKmsConfigRequest.newBuilder()
@@ -5233,6 +6372,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the Kms config properties with the full spec
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5240,7 +6389,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   KmsConfig kmsConfig = KmsConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5253,7 +6402,6 @@ public class NetAppClient implements BackgroundResource {
    *     KmsConfig resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KmsConfig, OperationMetadata> updateKmsConfigAsync(
       KmsConfig kmsConfig, FieldMask updateMask) {
@@ -5269,6 +6417,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the Kms config properties with the full spec
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5276,7 +6434,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateKmsConfigRequest request =
    *       UpdateKmsConfigRequest.newBuilder()
@@ -5288,7 +6446,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KmsConfig, OperationMetadata> updateKmsConfigAsync(
       UpdateKmsConfigRequest request) {
@@ -5297,7 +6454,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Kms config properties with the full spec
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateKmsConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the Kms config properties with the full spec
    *
    * <p>Sample code:
    *
@@ -5306,7 +6472,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateKmsConfigRequest request =
    *       UpdateKmsConfigRequest.newBuilder()
@@ -5327,7 +6493,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Kms config properties with the full spec
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateKmsConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the Kms config properties with the full spec
    *
    * <p>Sample code:
    *
@@ -5336,7 +6510,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateKmsConfigRequest request =
    *       UpdateKmsConfigRequest.newBuilder()
@@ -5358,6 +6532,16 @@ public class NetAppClient implements BackgroundResource {
    * Encrypt the existing volumes without CMEK encryption with the desired the KMS config for the
    * whole region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5365,7 +6549,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EncryptVolumesRequest request =
    *       EncryptVolumesRequest.newBuilder()
@@ -5376,7 +6560,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KmsConfig, OperationMetadata> encryptVolumesAsync(
       EncryptVolumesRequest request) {
@@ -5385,7 +6568,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Encrypt the existing volumes without CMEK encryption with the desired the KMS config for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code encryptVolumesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Encrypt the existing volumes without CMEK encryption with the desired the KMS config for the
    * whole region.
    *
    * <p>Sample code:
@@ -5395,7 +6587,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EncryptVolumesRequest request =
    *       EncryptVolumesRequest.newBuilder()
@@ -5415,7 +6607,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Encrypt the existing volumes without CMEK encryption with the desired the KMS config for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code encryptVolumesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Encrypt the existing volumes without CMEK encryption with the desired the KMS config for the
    * whole region.
    *
    * <p>Sample code:
@@ -5425,7 +6625,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EncryptVolumesRequest request =
    *       EncryptVolumesRequest.newBuilder()
@@ -5452,7 +6652,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VerifyKmsConfigRequest request =
    *       VerifyKmsConfigRequest.newBuilder()
@@ -5471,7 +6671,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Verifies KMS config reachability.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code verifyKmsConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Verifies KMS config reachability.
    *
    * <p>Sample code:
    *
@@ -5480,7 +6686,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VerifyKmsConfigRequest request =
    *       VerifyKmsConfigRequest.newBuilder()
@@ -5502,6 +6708,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the Kms config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5509,7 +6725,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   KmsConfigName name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]");
    *   netAppClient.deleteKmsConfigAsync(name).get();
@@ -5517,9 +6733,9 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the KmsConfig.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteKmsConfigAsync(KmsConfigName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteKmsConfigAsync(
+      @Nullable KmsConfigName name) {
     DeleteKmsConfigRequest request =
         DeleteKmsConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteKmsConfigAsync(request);
@@ -5529,6 +6745,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the Kms config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5536,7 +6762,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]").toString();
    *   netAppClient.deleteKmsConfigAsync(name).get();
@@ -5544,7 +6770,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the KmsConfig.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteKmsConfigAsync(String name) {
     DeleteKmsConfigRequest request = DeleteKmsConfigRequest.newBuilder().setName(name).build();
@@ -5555,6 +6780,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the Kms config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5562,7 +6797,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteKmsConfigRequest request =
    *       DeleteKmsConfigRequest.newBuilder()
@@ -5573,7 +6808,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteKmsConfigAsync(
       DeleteKmsConfigRequest request) {
@@ -5582,7 +6816,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the Kms config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteKmsConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Warning! This operation will permanently delete the Kms config.
    *
    * <p>Sample code:
    *
@@ -5591,7 +6834,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteKmsConfigRequest request =
    *       DeleteKmsConfigRequest.newBuilder()
@@ -5611,7 +6854,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the Kms config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteKmsConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Warning! This operation will permanently delete the Kms config.
    *
    * <p>Sample code:
    *
@@ -5620,7 +6871,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteKmsConfigRequest request =
    *       DeleteKmsConfigRequest.newBuilder()
@@ -5647,7 +6898,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (Replication element : netAppClient.listReplications(parent).iterateAll()) {
@@ -5660,7 +6911,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/volumes/{volume_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReplicationsPagedResponse listReplications(VolumeName parent) {
+  public final ListReplicationsPagedResponse listReplications(@Nullable VolumeName parent) {
     ListReplicationsRequest request =
         ListReplicationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5679,7 +6930,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (Replication element : netAppClient.listReplications(parent).iterateAll()) {
@@ -5709,7 +6960,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListReplicationsRequest request =
    *       ListReplicationsRequest.newBuilder()
@@ -5743,7 +6994,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListReplicationsRequest request =
    *       ListReplicationsRequest.newBuilder()
@@ -5769,7 +7020,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns descriptions of all replications for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReplications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns descriptions of all replications for a volume.
    *
    * <p>Sample code:
    *
@@ -5778,7 +7036,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListReplicationsRequest request =
    *       ListReplicationsRequest.newBuilder()
@@ -5819,7 +7077,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReplicationName name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]");
@@ -5831,7 +7089,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/volumes/{volume_id}/replications/{replication_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Replication getReplication(ReplicationName name) {
+  public final Replication getReplication(@Nullable ReplicationName name) {
     GetReplicationRequest request =
         GetReplicationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getReplication(request);
@@ -5848,7 +7106,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]").toString();
@@ -5876,7 +7134,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetReplicationRequest request =
    *       GetReplicationRequest.newBuilder()
@@ -5897,7 +7155,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describe a replication for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReplication(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Describe a replication for a volume.
    *
    * <p>Sample code:
    *
@@ -5906,7 +7170,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetReplicationRequest request =
    *       GetReplicationRequest.newBuilder()
@@ -5928,6 +7192,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Create a new replication for a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5935,7 +7209,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Replication replication = Replication.newBuilder().build();
@@ -5951,10 +7225,9 @@ public class NetAppClient implements BackgroundResource {
    * @param replicationId Required. ID of the replication to create. Must be unique within the
    *     parent resource. Must contain only letters, numbers and hyphen, with the first character a
    *     letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> createReplicationAsync(
-      VolumeName parent, Replication replication, String replicationId) {
+      @Nullable VolumeName parent, Replication replication, String replicationId) {
     CreateReplicationRequest request =
         CreateReplicationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5968,6 +7241,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Create a new replication for a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5975,7 +7258,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Replication replication = Replication.newBuilder().build();
@@ -5991,7 +7274,6 @@ public class NetAppClient implements BackgroundResource {
    * @param replicationId Required. ID of the replication to create. Must be unique within the
    *     parent resource. Must contain only letters, numbers and hyphen, with the first character a
    *     letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> createReplicationAsync(
       String parent, Replication replication, String replicationId) {
@@ -6008,6 +7290,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Create a new replication for a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6015,7 +7307,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateReplicationRequest request =
    *       CreateReplicationRequest.newBuilder()
@@ -6028,7 +7320,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> createReplicationAsync(
       CreateReplicationRequest request) {
@@ -6037,7 +7328,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new replication for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createReplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new replication for a volume.
    *
    * <p>Sample code:
    *
@@ -6046,7 +7346,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateReplicationRequest request =
    *       CreateReplicationRequest.newBuilder()
@@ -6068,7 +7368,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new replication for a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createReplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Create a new replication for a volume.
    *
    * <p>Sample code:
    *
@@ -6077,7 +7385,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateReplicationRequest request =
    *       CreateReplicationRequest.newBuilder()
@@ -6099,6 +7407,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6106,7 +7424,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReplicationName name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]");
@@ -6116,10 +7434,9 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The replication resource name, in the format
    *     `projects/&#42;/locations/&#42;/volumes/&#42;/replications/{replication_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReplicationAsync(
-      ReplicationName name) {
+      @Nullable ReplicationName name) {
     DeleteReplicationRequest request =
         DeleteReplicationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6131,6 +7448,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6138,7 +7465,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]").toString();
@@ -6148,7 +7475,6 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The replication resource name, in the format
    *     `projects/&#42;/locations/&#42;/volumes/&#42;/replications/{replication_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReplicationAsync(String name) {
     DeleteReplicationRequest request = DeleteReplicationRequest.newBuilder().setName(name).build();
@@ -6159,6 +7485,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6166,7 +7502,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteReplicationRequest request =
    *       DeleteReplicationRequest.newBuilder()
@@ -6179,7 +7515,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteReplicationAsync(
       DeleteReplicationRequest request) {
@@ -6188,7 +7523,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteReplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a replication.
    *
    * <p>Sample code:
    *
@@ -6197,7 +7541,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteReplicationRequest request =
    *       DeleteReplicationRequest.newBuilder()
@@ -6219,7 +7563,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteReplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Deletes a replication.
    *
    * <p>Sample code:
    *
@@ -6228,7 +7580,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteReplicationRequest request =
    *       DeleteReplicationRequest.newBuilder()
@@ -6250,6 +7602,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the settings of a specific replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6257,7 +7619,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Replication replication = Replication.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6268,7 +7630,6 @@ public class NetAppClient implements BackgroundResource {
    * @param replication Required. A replication resource
    * @param updateMask Required. Mask of fields to update. At least one path must be supplied in
    *     this field.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> updateReplicationAsync(
       Replication replication, FieldMask updateMask) {
@@ -6284,6 +7645,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the settings of a specific replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6291,7 +7662,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateReplicationRequest request =
    *       UpdateReplicationRequest.newBuilder()
@@ -6303,7 +7674,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> updateReplicationAsync(
       UpdateReplicationRequest request) {
@@ -6312,7 +7682,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateReplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a specific replication.
    *
    * <p>Sample code:
    *
@@ -6321,7 +7700,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateReplicationRequest request =
    *       UpdateReplicationRequest.newBuilder()
@@ -6342,7 +7721,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateReplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the settings of a specific replication.
    *
    * <p>Sample code:
    *
@@ -6351,7 +7738,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateReplicationRequest request =
    *       UpdateReplicationRequest.newBuilder()
@@ -6372,6 +7759,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Stop Cross Region Replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6379,7 +7776,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StopReplicationRequest request =
    *       StopReplicationRequest.newBuilder()
@@ -6393,7 +7790,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> stopReplicationAsync(
       StopReplicationRequest request) {
@@ -6402,7 +7798,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stop Cross Region Replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopReplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stop Cross Region Replication.
    *
    * <p>Sample code:
    *
@@ -6411,7 +7816,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StopReplicationRequest request =
    *       StopReplicationRequest.newBuilder()
@@ -6434,7 +7839,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stop Cross Region Replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopReplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Stop Cross Region Replication.
    *
    * <p>Sample code:
    *
@@ -6443,7 +7856,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StopReplicationRequest request =
    *       StopReplicationRequest.newBuilder()
@@ -6466,6 +7879,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Resume Cross Region Replication.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6473,7 +7896,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ResumeReplicationRequest request =
    *       ResumeReplicationRequest.newBuilder()
@@ -6486,7 +7909,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> resumeReplicationAsync(
       ResumeReplicationRequest request) {
@@ -6495,7 +7917,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resume Cross Region Replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code resumeReplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Resume Cross Region Replication.
    *
    * <p>Sample code:
    *
@@ -6504,7 +7935,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ResumeReplicationRequest request =
    *       ResumeReplicationRequest.newBuilder()
@@ -6526,7 +7957,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resume Cross Region Replication.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code resumeReplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Resume Cross Region Replication.
    *
    * <p>Sample code:
    *
@@ -6535,7 +7974,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ResumeReplicationRequest request =
    *       ResumeReplicationRequest.newBuilder()
@@ -6557,6 +7996,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Reverses direction of replication. Source becomes destination and destination becomes source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6564,7 +8013,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReverseReplicationDirectionRequest request =
    *       ReverseReplicationDirectionRequest.newBuilder()
@@ -6577,7 +8026,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> reverseReplicationDirectionAsync(
       ReverseReplicationDirectionRequest request) {
@@ -6586,7 +8034,17 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reverses direction of replication. Source becomes destination and destination becomes source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code reverseReplicationDirectionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Reverses direction of replication. Source becomes destination and destination becomes
+   * source.
    *
    * <p>Sample code:
    *
@@ -6595,7 +8053,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReverseReplicationDirectionRequest request =
    *       ReverseReplicationDirectionRequest.newBuilder()
@@ -6617,7 +8075,17 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reverses direction of replication. Source becomes destination and destination becomes source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code reverseReplicationDirectionAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Reverses direction of replication. Source becomes destination and destination becomes
+   * source.
    *
    * <p>Sample code:
    *
@@ -6626,7 +8094,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReverseReplicationDirectionRequest request =
    *       ReverseReplicationDirectionRequest.newBuilder()
@@ -6650,6 +8118,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Establish replication peering.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6657,7 +8135,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishPeeringRequest request =
    *       EstablishPeeringRequest.newBuilder()
@@ -6674,7 +8152,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> establishPeeringAsync(
       EstablishPeeringRequest request) {
@@ -6683,7 +8160,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Establish replication peering.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code establishPeeringAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Establish replication peering.
    *
    * <p>Sample code:
    *
@@ -6692,7 +8178,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishPeeringRequest request =
    *       EstablishPeeringRequest.newBuilder()
@@ -6718,7 +8204,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Establish replication peering.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code establishPeeringAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Establish replication peering.
    *
    * <p>Sample code:
    *
@@ -6727,7 +8221,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishPeeringRequest request =
    *       EstablishPeeringRequest.newBuilder()
@@ -6754,6 +8248,16 @@ public class NetAppClient implements BackgroundResource {
    * Syncs the replication. This will invoke one time volume data transfer from source to
    * destination.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6761,7 +8265,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SyncReplicationRequest request =
    *       SyncReplicationRequest.newBuilder()
@@ -6774,7 +8278,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replication, OperationMetadata> syncReplicationAsync(
       SyncReplicationRequest request) {
@@ -6783,7 +8286,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Syncs the replication. This will invoke one time volume data transfer from source to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code syncReplicationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Syncs the replication. This will invoke one time volume data transfer from source to
    * destination.
    *
    * <p>Sample code:
@@ -6793,7 +8305,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SyncReplicationRequest request =
    *       SyncReplicationRequest.newBuilder()
@@ -6815,7 +8327,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Syncs the replication. This will invoke one time volume data transfer from source to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code syncReplicationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Syncs the replication. This will invoke one time volume data transfer from source to
    * destination.
    *
    * <p>Sample code:
@@ -6825,7 +8345,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SyncReplicationRequest request =
    *       SyncReplicationRequest.newBuilder()
@@ -6847,6 +8367,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates new backup vault
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6854,7 +8384,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -6870,10 +8400,9 @@ public class NetAppClient implements BackgroundResource {
    * @param backupVaultId Required. The ID to use for the backupVault. The ID must be unique within
    *     the specified location. Must contain only letters, numbers and hyphen, with the first
    *     character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> createBackupVaultAsync(
-      LocationName parent, BackupVault backupVault, String backupVaultId) {
+      @Nullable LocationName parent, BackupVault backupVault, String backupVaultId) {
     CreateBackupVaultRequest request =
         CreateBackupVaultRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6887,6 +8416,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates new backup vault
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6894,7 +8433,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -6910,7 +8449,6 @@ public class NetAppClient implements BackgroundResource {
    * @param backupVaultId Required. The ID to use for the backupVault. The ID must be unique within
    *     the specified location. Must contain only letters, numbers and hyphen, with the first
    *     character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> createBackupVaultAsync(
       String parent, BackupVault backupVault, String backupVaultId) {
@@ -6927,6 +8465,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates new backup vault
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6934,7 +8482,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -6947,7 +8495,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> createBackupVaultAsync(
       CreateBackupVaultRequest request) {
@@ -6956,7 +8503,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new backup vault
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupVaultAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates new backup vault
    *
    * <p>Sample code:
    *
@@ -6965,7 +8521,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -6987,7 +8543,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new backup vault
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupVaultAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates new backup vault
    *
    * <p>Sample code:
    *
@@ -6996,7 +8560,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -7025,7 +8589,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   BackupVault response = netAppClient.getBackupVault(name);
@@ -7036,7 +8600,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BackupVault getBackupVault(BackupVaultName name) {
+  public final BackupVault getBackupVault(@Nullable BackupVaultName name) {
     GetBackupVaultRequest request =
         GetBackupVaultRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackupVault(request);
@@ -7053,7 +8617,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   BackupVault response = netAppClient.getBackupVault(name);
@@ -7080,7 +8644,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -7099,7 +8663,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the description of the specified backup vault
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupVault(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns the description of the specified backup vault
    *
    * <p>Sample code:
    *
@@ -7108,7 +8678,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -7135,7 +8705,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupVault element : netAppClient.listBackupVaults(parent).iterateAll()) {
@@ -7148,7 +8718,7 @@ public class NetAppClient implements BackgroundResource {
    *     format `projects/{project_id}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupVaultsPagedResponse listBackupVaults(LocationName parent) {
+  public final ListBackupVaultsPagedResponse listBackupVaults(@Nullable LocationName parent) {
     ListBackupVaultsRequest request =
         ListBackupVaultsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7167,7 +8737,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupVault element : netAppClient.listBackupVaults(parent).iterateAll()) {
@@ -7197,7 +8767,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -7231,7 +8801,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -7257,7 +8827,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns list of all available backup vaults.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupVaults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns list of all available backup vaults.
    *
    * <p>Sample code:
    *
@@ -7266,7 +8843,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -7300,6 +8877,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the settings of a specific backup vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7307,7 +8894,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVault backupVault = BackupVault.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7320,7 +8907,6 @@ public class NetAppClient implements BackgroundResource {
    *     Backup resource to be updated. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> updateBackupVaultAsync(
       BackupVault backupVault, FieldMask updateMask) {
@@ -7336,6 +8922,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates the settings of a specific backup vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7343,7 +8939,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -7355,7 +8951,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupVault, OperationMetadata> updateBackupVaultAsync(
       UpdateBackupVaultRequest request) {
@@ -7364,7 +8959,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific backup vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupVaultAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the settings of a specific backup vault.
    *
    * <p>Sample code:
    *
@@ -7373,7 +8977,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -7394,7 +8998,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings of a specific backup vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupVaultAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the settings of a specific backup vault.
    *
    * <p>Sample code:
    *
@@ -7403,7 +9015,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -7424,6 +9036,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7431,7 +9053,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   netAppClient.deleteBackupVaultAsync(name).get();
@@ -7440,10 +9062,9 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The backupVault resource name, in the format
    *     `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupVaultAsync(
-      BackupVaultName name) {
+      @Nullable BackupVaultName name) {
     DeleteBackupVaultRequest request =
         DeleteBackupVaultRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7455,6 +9076,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7462,7 +9093,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   netAppClient.deleteBackupVaultAsync(name).get();
@@ -7471,7 +9102,6 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The backupVault resource name, in the format
    *     `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupVaultAsync(String name) {
     DeleteBackupVaultRequest request = DeleteBackupVaultRequest.newBuilder().setName(name).build();
@@ -7482,6 +9112,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7489,7 +9129,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -7500,7 +9140,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupVaultAsync(
       DeleteBackupVaultRequest request) {
@@ -7509,7 +9148,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the backup vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupVaultAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Warning! This operation will permanently delete the backup vault.
    *
    * <p>Sample code:
    *
@@ -7518,7 +9166,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -7538,7 +9186,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the backup vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupVaultAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Warning! This operation will permanently delete the backup vault.
    *
    * <p>Sample code:
    *
@@ -7547,7 +9203,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -7569,6 +9225,16 @@ public class NetAppClient implements BackgroundResource {
    * given snapshot if specified in the request. If no snapshot specified, there'll be a new
    * snapshot taken to initiate the backup creation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7576,7 +9242,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   Backup backup = Backup.newBuilder().build();
@@ -7591,10 +9257,9 @@ public class NetAppClient implements BackgroundResource {
    * @param backupId Required. The ID to use for the backup. The ID must be unique within the
    *     specified backupVault. Must contain only letters, numbers and hyphen, with the first
    *     character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
-      BackupVaultName parent, Backup backup, String backupId) {
+      @Nullable BackupVaultName parent, Backup backup, String backupId) {
     CreateBackupRequest request =
         CreateBackupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7610,6 +9275,16 @@ public class NetAppClient implements BackgroundResource {
    * given snapshot if specified in the request. If no snapshot specified, there'll be a new
    * snapshot taken to initiate the backup creation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7617,7 +9292,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   Backup backup = Backup.newBuilder().build();
@@ -7632,7 +9307,6 @@ public class NetAppClient implements BackgroundResource {
    * @param backupId Required. The ID to use for the backup. The ID must be unique within the
    *     specified backupVault. Must contain only letters, numbers and hyphen, with the first
    *     character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
       String parent, Backup backup, String backupId) {
@@ -7651,6 +9325,16 @@ public class NetAppClient implements BackgroundResource {
    * given snapshot if specified in the request. If no snapshot specified, there'll be a new
    * snapshot taken to initiate the backup creation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7658,7 +9342,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -7671,7 +9355,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
       CreateBackupRequest request) {
@@ -7680,7 +9363,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a backup from the volume specified in the request The backup can be created from the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a backup from the volume specified in the request The backup can be created from the
    * given snapshot if specified in the request. If no snapshot specified, there'll be a new
    * snapshot taken to initiate the backup creation.
    *
@@ -7691,7 +9383,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -7713,7 +9405,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a backup from the volume specified in the request The backup can be created from the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates a backup from the volume specified in the request The backup can be created from the
    * given snapshot if specified in the request. If no snapshot specified, there'll be a new
    * snapshot taken to initiate the backup creation.
    *
@@ -7724,7 +9424,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -7753,7 +9453,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]");
    *   Backup response = netAppClient.getBackup(name);
@@ -7764,7 +9464,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Backup getBackup(BackupName name) {
+  public final Backup getBackup(@Nullable BackupName name) {
     GetBackupRequest request =
         GetBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackup(request);
@@ -7781,7 +9481,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]").toString();
@@ -7809,7 +9509,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -7829,7 +9529,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the description of the specified backup
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns the description of the specified backup
    *
    * <p>Sample code:
    *
@@ -7838,7 +9544,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -7866,7 +9572,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   for (Backup element : netAppClient.listBackups(parent).iterateAll()) {
@@ -7883,7 +9589,7 @@ public class NetAppClient implements BackgroundResource {
    *     specify volume full name with the filter.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupsPagedResponse listBackups(BackupVaultName parent) {
+  public final ListBackupsPagedResponse listBackups(@Nullable BackupVaultName parent) {
     ListBackupsRequest request =
         ListBackupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7902,7 +9608,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   for (Backup element : netAppClient.listBackups(parent).iterateAll()) {
@@ -7935,7 +9641,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -7969,7 +9675,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -7994,7 +9700,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns descriptions of all backups for a backupVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns descriptions of all backups for a backupVault.
    *
    * <p>Sample code:
    *
@@ -8003,7 +9716,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -8036,6 +9749,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8043,7 +9766,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]");
    *   netAppClient.deleteBackupAsync(name).get();
@@ -8052,9 +9775,9 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The backup resource name, in the format
    *     `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(BackupName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(
+      @Nullable BackupName name) {
     DeleteBackupRequest request =
         DeleteBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteBackupAsync(request);
@@ -8064,6 +9787,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8071,7 +9804,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]").toString();
@@ -8081,7 +9814,6 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The backup resource name, in the format
    *     `projects/{project_id}/locations/{location}/backupVaults/{backup_vault_id}/backups/{backup_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(String name) {
     DeleteBackupRequest request = DeleteBackupRequest.newBuilder().setName(name).build();
@@ -8092,6 +9824,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8099,7 +9841,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -8111,7 +9853,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(
       DeleteBackupRequest request) {
@@ -8120,7 +9861,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Warning! This operation will permanently delete the backup.
    *
    * <p>Sample code:
    *
@@ -8129,7 +9879,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -8150,7 +9900,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Warning! This operation will permanently delete the backup.
    *
    * <p>Sample code:
    *
@@ -8159,7 +9917,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -8180,6 +9938,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Update backup with full spec.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8187,7 +9955,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Backup backup = Backup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8200,7 +9968,6 @@ public class NetAppClient implements BackgroundResource {
    *     Backup resource to be updated. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       Backup backup, FieldMask updateMask) {
@@ -8213,6 +9980,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Update backup with full spec.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8220,7 +9997,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -8232,7 +10009,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       UpdateBackupRequest request) {
@@ -8241,7 +10017,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update backup with full spec.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update backup with full spec.
    *
    * <p>Sample code:
    *
@@ -8250,7 +10035,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -8271,7 +10056,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update backup with full spec.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Update backup with full spec.
    *
    * <p>Sample code:
    *
@@ -8280,7 +10073,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -8301,6 +10094,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates new backup policy
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8308,7 +10111,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPolicy backupPolicy = BackupPolicy.newBuilder().build();
@@ -8324,10 +10127,9 @@ public class NetAppClient implements BackgroundResource {
    * @param backupPolicyId Required. The ID to use for the backup policy. The ID must be unique
    *     within the specified location. Must contain only letters, numbers and hyphen, with the
    *     first character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPolicy, OperationMetadata> createBackupPolicyAsync(
-      LocationName parent, BackupPolicy backupPolicy, String backupPolicyId) {
+      @Nullable LocationName parent, BackupPolicy backupPolicy, String backupPolicyId) {
     CreateBackupPolicyRequest request =
         CreateBackupPolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8341,6 +10143,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates new backup policy
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8348,7 +10160,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPolicy backupPolicy = BackupPolicy.newBuilder().build();
@@ -8364,7 +10176,6 @@ public class NetAppClient implements BackgroundResource {
    * @param backupPolicyId Required. The ID to use for the backup policy. The ID must be unique
    *     within the specified location. Must contain only letters, numbers and hyphen, with the
    *     first character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPolicy, OperationMetadata> createBackupPolicyAsync(
       String parent, BackupPolicy backupPolicy, String backupPolicyId) {
@@ -8381,6 +10192,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates new backup policy
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8388,7 +10209,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupPolicyRequest request =
    *       CreateBackupPolicyRequest.newBuilder()
@@ -8401,7 +10222,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPolicy, OperationMetadata> createBackupPolicyAsync(
       CreateBackupPolicyRequest request) {
@@ -8410,7 +10230,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new backup policy
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates new backup policy
    *
    * <p>Sample code:
    *
@@ -8419,7 +10248,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupPolicyRequest request =
    *       CreateBackupPolicyRequest.newBuilder()
@@ -8441,7 +10270,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new backup policy
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates new backup policy
    *
    * <p>Sample code:
    *
@@ -8450,7 +10287,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupPolicyRequest request =
    *       CreateBackupPolicyRequest.newBuilder()
@@ -8479,7 +10316,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupPolicyName name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]");
    *   BackupPolicy response = netAppClient.getBackupPolicy(name);
@@ -8490,7 +10327,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BackupPolicy getBackupPolicy(BackupPolicyName name) {
+  public final BackupPolicy getBackupPolicy(@Nullable BackupPolicyName name) {
     GetBackupPolicyRequest request =
         GetBackupPolicyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackupPolicy(request);
@@ -8507,7 +10344,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]").toString();
    *   BackupPolicy response = netAppClient.getBackupPolicy(name);
@@ -8534,7 +10371,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupPolicyRequest request =
    *       GetBackupPolicyRequest.newBuilder()
@@ -8553,7 +10390,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the description of the specified backup policy by backup_policy_id.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns the description of the specified backup policy by backup_policy_id.
    *
    * <p>Sample code:
    *
@@ -8562,7 +10405,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupPolicyRequest request =
    *       GetBackupPolicyRequest.newBuilder()
@@ -8589,7 +10432,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPolicy element : netAppClient.listBackupPolicies(parent).iterateAll()) {
@@ -8601,7 +10444,7 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value for ListBackupPoliciesRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupPoliciesPagedResponse listBackupPolicies(LocationName parent) {
+  public final ListBackupPoliciesPagedResponse listBackupPolicies(@Nullable LocationName parent) {
     ListBackupPoliciesRequest request =
         ListBackupPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8620,7 +10463,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPolicy element : netAppClient.listBackupPolicies(parent).iterateAll()) {
@@ -8649,7 +10492,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupPoliciesRequest request =
    *       ListBackupPoliciesRequest.newBuilder()
@@ -8684,7 +10527,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupPoliciesRequest request =
    *       ListBackupPoliciesRequest.newBuilder()
@@ -8710,7 +10553,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns list of all available backup policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns list of all available backup policies.
    *
    * <p>Sample code:
    *
@@ -8719,7 +10569,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupPoliciesRequest request =
    *       ListBackupPoliciesRequest.newBuilder()
@@ -8754,6 +10604,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates settings of a specific backup policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8761,7 +10621,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupPolicy backupPolicy = BackupPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8774,7 +10634,6 @@ public class NetAppClient implements BackgroundResource {
    *     Backup Policy resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPolicy, OperationMetadata> updateBackupPolicyAsync(
       BackupPolicy backupPolicy, FieldMask updateMask) {
@@ -8790,6 +10649,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates settings of a specific backup policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8797,7 +10666,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupPolicyRequest request =
    *       UpdateBackupPolicyRequest.newBuilder()
@@ -8809,7 +10678,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPolicy, OperationMetadata> updateBackupPolicyAsync(
       UpdateBackupPolicyRequest request) {
@@ -8818,7 +10686,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates settings of a specific backup policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates settings of a specific backup policy.
    *
    * <p>Sample code:
    *
@@ -8827,7 +10704,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupPolicyRequest request =
    *       UpdateBackupPolicyRequest.newBuilder()
@@ -8848,7 +10725,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates settings of a specific backup policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates settings of a specific backup policy.
    *
    * <p>Sample code:
    *
@@ -8857,7 +10742,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupPolicyRequest request =
    *       UpdateBackupPolicyRequest.newBuilder()
@@ -8878,6 +10763,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8885,7 +10780,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupPolicyName name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]");
    *   netAppClient.deleteBackupPolicyAsync(name).get();
@@ -8894,10 +10789,9 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The backup policy resource name, in the format
    *     `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPolicyAsync(
-      BackupPolicyName name) {
+      @Nullable BackupPolicyName name) {
     DeleteBackupPolicyRequest request =
         DeleteBackupPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8909,6 +10803,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8916,7 +10820,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]").toString();
    *   netAppClient.deleteBackupPolicyAsync(name).get();
@@ -8925,7 +10829,6 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The backup policy resource name, in the format
    *     `projects/{project_id}/locations/{location}/backupPolicies/{backup_policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPolicyAsync(String name) {
     DeleteBackupPolicyRequest request =
@@ -8937,6 +10840,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Warning! This operation will permanently delete the backup policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8944,7 +10857,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupPolicyRequest request =
    *       DeleteBackupPolicyRequest.newBuilder()
@@ -8955,7 +10868,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPolicyAsync(
       DeleteBackupPolicyRequest request) {
@@ -8964,7 +10876,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the backup policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Warning! This operation will permanently delete the backup policy.
    *
    * <p>Sample code:
    *
@@ -8973,7 +10894,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupPolicyRequest request =
    *       DeleteBackupPolicyRequest.newBuilder()
@@ -8993,7 +10914,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Warning! This operation will permanently delete the backup policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Warning! This operation will permanently delete the backup policy.
    *
    * <p>Sample code:
    *
@@ -9002,7 +10931,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupPolicyRequest request =
    *       DeleteBackupPolicyRequest.newBuilder()
@@ -9029,7 +10958,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (QuotaRule element : netAppClient.listQuotaRules(parent).iterateAll()) {
@@ -9041,7 +10970,7 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value for ListQuotaRulesRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListQuotaRulesPagedResponse listQuotaRules(VolumeName parent) {
+  public final ListQuotaRulesPagedResponse listQuotaRules(@Nullable VolumeName parent) {
     ListQuotaRulesRequest request =
         ListQuotaRulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9060,7 +10989,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (QuotaRule element : netAppClient.listQuotaRules(parent).iterateAll()) {
@@ -9088,7 +11017,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListQuotaRulesRequest request =
    *       ListQuotaRulesRequest.newBuilder()
@@ -9122,7 +11051,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListQuotaRulesRequest request =
    *       ListQuotaRulesRequest.newBuilder()
@@ -9147,7 +11076,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns list of all quota rules in a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQuotaRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns list of all quota rules in a location.
    *
    * <p>Sample code:
    *
@@ -9156,7 +11092,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListQuotaRulesRequest request =
    *       ListQuotaRulesRequest.newBuilder()
@@ -9197,7 +11133,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   QuotaRuleName name = QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]");
    *   QuotaRule response = netAppClient.getQuotaRule(name);
@@ -9207,7 +11143,7 @@ public class NetAppClient implements BackgroundResource {
    * @param name Required. Name of the quota rule
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final QuotaRule getQuotaRule(QuotaRuleName name) {
+  public final QuotaRule getQuotaRule(@Nullable QuotaRuleName name) {
     GetQuotaRuleRequest request =
         GetQuotaRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getQuotaRule(request);
@@ -9224,7 +11160,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]").toString();
@@ -9251,7 +11187,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetQuotaRuleRequest request =
    *       GetQuotaRuleRequest.newBuilder()
@@ -9272,7 +11208,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details of the specified quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQuotaRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns details of the specified quota rule.
    *
    * <p>Sample code:
    *
@@ -9281,7 +11223,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetQuotaRuleRequest request =
    *       GetQuotaRuleRequest.newBuilder()
@@ -9303,6 +11245,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9310,7 +11262,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   QuotaRule quotaRule = QuotaRule.newBuilder().build();
@@ -9325,10 +11277,9 @@ public class NetAppClient implements BackgroundResource {
    *     resource. Must contain only letters, numbers, underscore and hyphen, with the first
    *     character a letter or underscore, the last a letter or underscore or a number, and a 63
    *     character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaRule, OperationMetadata> createQuotaRuleAsync(
-      VolumeName parent, QuotaRule quotaRule, String quotaRuleId) {
+      @Nullable VolumeName parent, QuotaRule quotaRule, String quotaRuleId) {
     CreateQuotaRuleRequest request =
         CreateQuotaRuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9342,6 +11293,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9349,7 +11310,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   QuotaRule quotaRule = QuotaRule.newBuilder().build();
@@ -9364,7 +11325,6 @@ public class NetAppClient implements BackgroundResource {
    *     resource. Must contain only letters, numbers, underscore and hyphen, with the first
    *     character a letter or underscore, the last a letter or underscore or a number, and a 63
    *     character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaRule, OperationMetadata> createQuotaRuleAsync(
       String parent, QuotaRule quotaRule, String quotaRuleId) {
@@ -9381,6 +11341,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9388,7 +11358,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateQuotaRuleRequest request =
    *       CreateQuotaRuleRequest.newBuilder()
@@ -9401,7 +11371,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaRule, OperationMetadata> createQuotaRuleAsync(
       CreateQuotaRuleRequest request) {
@@ -9410,7 +11379,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createQuotaRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new quota rule.
    *
    * <p>Sample code:
    *
@@ -9419,7 +11397,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateQuotaRuleRequest request =
    *       CreateQuotaRuleRequest.newBuilder()
@@ -9441,7 +11419,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createQuotaRuleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates a new quota rule.
    *
    * <p>Sample code:
    *
@@ -9450,7 +11436,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateQuotaRuleRequest request =
    *       CreateQuotaRuleRequest.newBuilder()
@@ -9472,6 +11458,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates a quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9479,7 +11475,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   QuotaRule quotaRule = QuotaRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9492,7 +11488,6 @@ public class NetAppClient implements BackgroundResource {
    *     Quota Rule resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaRule, OperationMetadata> updateQuotaRuleAsync(
       QuotaRule quotaRule, FieldMask updateMask) {
@@ -9508,6 +11503,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates a quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9515,7 +11520,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateQuotaRuleRequest request =
    *       UpdateQuotaRuleRequest.newBuilder()
@@ -9527,7 +11532,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QuotaRule, OperationMetadata> updateQuotaRuleAsync(
       UpdateQuotaRuleRequest request) {
@@ -9536,7 +11540,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateQuotaRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a quota rule.
    *
    * <p>Sample code:
    *
@@ -9545,7 +11558,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateQuotaRuleRequest request =
    *       UpdateQuotaRuleRequest.newBuilder()
@@ -9566,7 +11579,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateQuotaRuleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates a quota rule.
    *
    * <p>Sample code:
    *
@@ -9575,7 +11596,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateQuotaRuleRequest request =
    *       UpdateQuotaRuleRequest.newBuilder()
@@ -9596,6 +11617,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9603,7 +11634,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   QuotaRuleName name = QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]");
    *   netAppClient.deleteQuotaRuleAsync(name).get();
@@ -9611,9 +11642,9 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the quota rule.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteQuotaRuleAsync(QuotaRuleName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteQuotaRuleAsync(
+      @Nullable QuotaRuleName name) {
     DeleteQuotaRuleRequest request =
         DeleteQuotaRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteQuotaRuleAsync(request);
@@ -9623,6 +11654,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9630,7 +11671,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]").toString();
@@ -9639,7 +11680,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the quota rule.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteQuotaRuleAsync(String name) {
     DeleteQuotaRuleRequest request = DeleteQuotaRuleRequest.newBuilder().setName(name).build();
@@ -9650,6 +11690,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a quota rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9657,7 +11707,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteQuotaRuleRequest request =
    *       DeleteQuotaRuleRequest.newBuilder()
@@ -9670,7 +11720,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteQuotaRuleAsync(
       DeleteQuotaRuleRequest request) {
@@ -9679,7 +11728,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteQuotaRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a quota rule.
    *
    * <p>Sample code:
    *
@@ -9688,7 +11746,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteQuotaRuleRequest request =
    *       DeleteQuotaRuleRequest.newBuilder()
@@ -9710,7 +11768,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a quota rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteQuotaRuleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Deletes a quota rule.
    *
    * <p>Sample code:
    *
@@ -9719,7 +11785,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteQuotaRuleRequest request =
    *       DeleteQuotaRuleRequest.newBuilder()
@@ -9741,6 +11807,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Restore files from a backup to a volume.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9748,7 +11824,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreBackupFilesRequest request =
    *       RestoreBackupFilesRequest.newBuilder()
@@ -9763,7 +11839,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreBackupFilesResponse, OperationMetadata>
       restoreBackupFilesAsync(RestoreBackupFilesRequest request) {
@@ -9772,7 +11847,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore files from a backup to a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreBackupFilesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restore files from a backup to a volume.
    *
    * <p>Sample code:
    *
@@ -9781,7 +11865,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreBackupFilesRequest request =
    *       RestoreBackupFilesRequest.newBuilder()
@@ -9806,7 +11890,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore files from a backup to a volume.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreBackupFilesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Restore files from a backup to a volume.
    *
    * <p>Sample code:
    *
@@ -9815,7 +11907,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreBackupFilesRequest request =
    *       RestoreBackupFilesRequest.newBuilder()
@@ -9847,7 +11939,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (HostGroup element : netAppClient.listHostGroups(parent).iterateAll()) {
@@ -9859,7 +11951,7 @@ public class NetAppClient implements BackgroundResource {
    * @param parent Required. Parent value for ListHostGroupsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListHostGroupsPagedResponse listHostGroups(LocationName parent) {
+  public final ListHostGroupsPagedResponse listHostGroups(@Nullable LocationName parent) {
     ListHostGroupsRequest request =
         ListHostGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9879,7 +11971,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (HostGroup element : netAppClient.listHostGroups(parent).iterateAll()) {
@@ -9908,7 +12000,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListHostGroupsRequest request =
    *       ListHostGroupsRequest.newBuilder()
@@ -9943,7 +12035,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListHostGroupsRequest request =
    *       ListHostGroupsRequest.newBuilder()
@@ -9968,8 +12060,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of host groups in a `location`. Use `-` as location to list host groups across
-   * all locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHostGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Returns a list of host groups in a `location`. Use `-` as location to list host groups
+   * across all locations.
    *
    * <p>Sample code:
    *
@@ -9978,7 +12077,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListHostGroupsRequest request =
    *       ListHostGroupsRequest.newBuilder()
@@ -10019,7 +12118,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   HostGroupName name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]");
    *   HostGroup response = netAppClient.getHostGroup(name);
@@ -10030,7 +12129,7 @@ public class NetAppClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final HostGroup getHostGroup(HostGroupName name) {
+  public final HostGroup getHostGroup(@Nullable HostGroupName name) {
     GetHostGroupRequest request =
         GetHostGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getHostGroup(request);
@@ -10047,7 +12146,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]").toString();
    *   HostGroup response = netAppClient.getHostGroup(name);
@@ -10074,7 +12173,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetHostGroupRequest request =
    *       GetHostGroupRequest.newBuilder()
@@ -10093,7 +12192,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details of the specified host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHostGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Returns details of the specified host group.
    *
    * <p>Sample code:
    *
@@ -10102,7 +12207,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetHostGroupRequest request =
    *       GetHostGroupRequest.newBuilder()
@@ -10122,6 +12227,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10129,7 +12244,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   HostGroup hostGroup = HostGroup.newBuilder().build();
@@ -10143,10 +12258,9 @@ public class NetAppClient implements BackgroundResource {
    * @param hostGroupId Required. ID of the host group to create. Must be unique within the parent
    *     resource. Must contain only letters, numbers, and hyphen, with the first character a letter
    *     or underscore, the last a letter or underscore or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HostGroup, OperationMetadata> createHostGroupAsync(
-      LocationName parent, HostGroup hostGroup, String hostGroupId) {
+      @Nullable LocationName parent, HostGroup hostGroup, String hostGroupId) {
     CreateHostGroupRequest request =
         CreateHostGroupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -10160,6 +12274,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10167,7 +12291,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   HostGroup hostGroup = HostGroup.newBuilder().build();
@@ -10181,7 +12305,6 @@ public class NetAppClient implements BackgroundResource {
    * @param hostGroupId Required. ID of the host group to create. Must be unique within the parent
    *     resource. Must contain only letters, numbers, and hyphen, with the first character a letter
    *     or underscore, the last a letter or underscore or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HostGroup, OperationMetadata> createHostGroupAsync(
       String parent, HostGroup hostGroup, String hostGroupId) {
@@ -10198,6 +12321,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Creates a new host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10205,7 +12338,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateHostGroupRequest request =
    *       CreateHostGroupRequest.newBuilder()
@@ -10218,7 +12351,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HostGroup, OperationMetadata> createHostGroupAsync(
       CreateHostGroupRequest request) {
@@ -10227,7 +12359,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createHostGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new host group.
    *
    * <p>Sample code:
    *
@@ -10236,7 +12377,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateHostGroupRequest request =
    *       CreateHostGroupRequest.newBuilder()
@@ -10258,7 +12399,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createHostGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Creates a new host group.
    *
    * <p>Sample code:
    *
@@ -10267,7 +12416,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateHostGroupRequest request =
    *       CreateHostGroupRequest.newBuilder()
@@ -10289,6 +12438,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates an existing host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10296,7 +12455,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   HostGroup hostGroup = HostGroup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10308,7 +12467,6 @@ public class NetAppClient implements BackgroundResource {
    *     identify the host group. Format:
    *     `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`.
    * @param updateMask Optional. The list of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HostGroup, OperationMetadata> updateHostGroupAsync(
       HostGroup hostGroup, FieldMask updateMask) {
@@ -10324,6 +12482,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Updates an existing host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10331,7 +12499,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateHostGroupRequest request =
    *       UpdateHostGroupRequest.newBuilder()
@@ -10343,7 +12511,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HostGroup, OperationMetadata> updateHostGroupAsync(
       UpdateHostGroupRequest request) {
@@ -10352,7 +12519,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateHostGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing host group.
    *
    * <p>Sample code:
    *
@@ -10361,7 +12537,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateHostGroupRequest request =
    *       UpdateHostGroupRequest.newBuilder()
@@ -10382,7 +12558,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateHostGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates an existing host group.
    *
    * <p>Sample code:
    *
@@ -10391,7 +12575,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateHostGroupRequest request =
    *       UpdateHostGroupRequest.newBuilder()
@@ -10412,6 +12596,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10419,7 +12613,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   HostGroupName name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]");
    *   netAppClient.deleteHostGroupAsync(name).get();
@@ -10428,9 +12622,9 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the host group. Format:
    *     `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteHostGroupAsync(HostGroupName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteHostGroupAsync(
+      @Nullable HostGroupName name) {
     DeleteHostGroupRequest request =
         DeleteHostGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteHostGroupAsync(request);
@@ -10440,6 +12634,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10447,7 +12651,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]").toString();
    *   netAppClient.deleteHostGroupAsync(name).get();
@@ -10456,7 +12660,6 @@ public class NetAppClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the host group. Format:
    *     `projects/{project_number}/locations/{location_id}/hostGroups/{host_group_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHostGroupAsync(String name) {
     DeleteHostGroupRequest request = DeleteHostGroupRequest.newBuilder().setName(name).build();
@@ -10467,6 +12670,16 @@ public class NetAppClient implements BackgroundResource {
   /**
    * Deletes a host group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10474,7 +12687,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteHostGroupRequest request =
    *       DeleteHostGroupRequest.newBuilder()
@@ -10485,7 +12698,6 @@ public class NetAppClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHostGroupAsync(
       DeleteHostGroupRequest request) {
@@ -10494,7 +12706,16 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteHostGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a host group.
    *
    * <p>Sample code:
    *
@@ -10503,7 +12724,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteHostGroupRequest request =
    *       DeleteHostGroupRequest.newBuilder()
@@ -10523,7 +12744,15 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a host group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteHostGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Deletes a host group.
    *
    * <p>Sample code:
    *
@@ -10532,7 +12761,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteHostGroupRequest request =
    *       DeleteHostGroupRequest.newBuilder()
@@ -10550,7 +12779,7 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapPost` dispatches the ONTAP `POST` request to the `StoragePool` cluster.
+   * `ExecuteOntapPost` sends the ONTAP `POST` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10559,7 +12788,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPostRequest request =
    *       ExecuteOntapPostRequest.newBuilder()
@@ -10579,7 +12808,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapPost` dispatches the ONTAP `POST` request to the `StoragePool` cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeOntapPost(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>`ExecuteOntapPost` sends the ONTAP `POST` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10588,7 +12824,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPostRequest request =
    *       ExecuteOntapPostRequest.newBuilder()
@@ -10609,7 +12845,7 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapGet` dispatches the ONTAP `GET` request to the `StoragePool` cluster.
+   * `ExecuteOntapGet` sends the ONTAP `GET` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10618,7 +12854,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapGetRequest request =
    *       ExecuteOntapGetRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -10635,7 +12871,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapGet` dispatches the ONTAP `GET` request to the `StoragePool` cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeOntapGet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>`ExecuteOntapGet` sends the ONTAP `GET` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10644,7 +12886,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapGetRequest request =
    *       ExecuteOntapGetRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -10662,7 +12904,7 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapDelete` dispatches the ONTAP `DELETE` request to the `StoragePool` cluster.
+   * `ExecuteOntapDelete` sends the ONTAP `DELETE` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10671,7 +12913,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapDeleteRequest request =
    *       ExecuteOntapDeleteRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -10688,7 +12930,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapDelete` dispatches the ONTAP `DELETE` request to the `StoragePool` cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeOntapDelete(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>`ExecuteOntapDelete` sends the ONTAP `DELETE` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10697,7 +12946,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapDeleteRequest request =
    *       ExecuteOntapDeleteRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -10715,7 +12964,7 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapPatch` dispatches the ONTAP `PATCH` request to the `StoragePool` cluster.
+   * `ExecuteOntapPatch` sends the ONTAP `PATCH` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10724,7 +12973,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPatchRequest request =
    *       ExecuteOntapPatchRequest.newBuilder()
@@ -10744,7 +12993,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ExecuteOntapPatch` dispatches the ONTAP `PATCH` request to the `StoragePool` cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeOntapPatch(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>`ExecuteOntapPatch` sends the ONTAP `PATCH` request to the `StoragePool` cluster.
    *
    * <p>Sample code:
    *
@@ -10753,7 +13009,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPatchRequest request =
    *       ExecuteOntapPatchRequest.newBuilder()
@@ -10770,6 +13026,624 @@ public class NetAppClient implements BackgroundResource {
   public final UnaryCallable<ExecuteOntapPatchRequest, ExecuteOntapPatchResponse>
       executeOntapPatchCallable() {
     return stub.executeOntapPatchCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Restores a backup to an ONTAP-mode volume.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
+   *   BackupSource backupSource = BackupSource.newBuilder().build();
+   *   OntapVolumeTarget ontapVolumeTarget = OntapVolumeTarget.newBuilder().build();
+   *   RestoreVolumeResponse response =
+   *       netAppClient.restoreVolumeAsync(name, backupSource, ontapVolumeTarget).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the ONTAP mode storage pool, in the format of
+   *     `projects/{project}/locations/{location}/storagePools/{storage_pool}`
+   * @param backupSource The backup source of the restore operation.
+   * @param ontapVolumeTarget The ONTAP volume target of the restore operation.
+   */
+  public final OperationFuture<RestoreVolumeResponse, OperationMetadata> restoreVolumeAsync(
+      @Nullable StoragePoolName name,
+      BackupSource backupSource,
+      OntapVolumeTarget ontapVolumeTarget) {
+    RestoreVolumeRequest request =
+        RestoreVolumeRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setBackupSource(backupSource)
+            .setOntapVolumeTarget(ontapVolumeTarget)
+            .build();
+    return restoreVolumeAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Restores a backup to an ONTAP-mode volume.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
+   *   BackupSource backupSource = BackupSource.newBuilder().build();
+   *   OntapVolumeTarget ontapVolumeTarget = OntapVolumeTarget.newBuilder().build();
+   *   RestoreVolumeResponse response =
+   *       netAppClient.restoreVolumeAsync(name, backupSource, ontapVolumeTarget).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the ONTAP mode storage pool, in the format of
+   *     `projects/{project}/locations/{location}/storagePools/{storage_pool}`
+   * @param backupSource The backup source of the restore operation.
+   * @param ontapVolumeTarget The ONTAP volume target of the restore operation.
+   */
+  public final OperationFuture<RestoreVolumeResponse, OperationMetadata> restoreVolumeAsync(
+      String name, BackupSource backupSource, OntapVolumeTarget ontapVolumeTarget) {
+    RestoreVolumeRequest request =
+        RestoreVolumeRequest.newBuilder()
+            .setName(name)
+            .setBackupSource(backupSource)
+            .setOntapVolumeTarget(ontapVolumeTarget)
+            .build();
+    return restoreVolumeAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Restores a backup to an ONTAP-mode volume.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   RestoreVolumeRequest request =
+   *       RestoreVolumeRequest.newBuilder()
+   *           .setName(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .build();
+   *   RestoreVolumeResponse response = netAppClient.restoreVolumeAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<RestoreVolumeResponse, OperationMetadata> restoreVolumeAsync(
+      RestoreVolumeRequest request) {
+    return restoreVolumeOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreVolumeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restores a backup to an ONTAP-mode volume.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   RestoreVolumeRequest request =
+   *       RestoreVolumeRequest.newBuilder()
+   *           .setName(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .build();
+   *   OperationFuture<RestoreVolumeResponse, OperationMetadata> future =
+   *       netAppClient.restoreVolumeOperationCallable().futureCall(request);
+   *   // Do something.
+   *   RestoreVolumeResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<RestoreVolumeRequest, RestoreVolumeResponse, OperationMetadata>
+      restoreVolumeOperationCallable() {
+    return stub.restoreVolumeOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreVolumeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Restores a backup to an ONTAP-mode volume.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   RestoreVolumeRequest request =
+   *       RestoreVolumeRequest.newBuilder()
+   *           .setName(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .build();
+   *   ApiFuture<Operation> future = netAppClient.restoreVolumeCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<RestoreVolumeRequest, Operation> restoreVolumeCallable() {
+    return stub.restoreVolumeCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists backup configurations for all volumes in an ONTAP-mode Storage Pool.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   StoragePoolName parent = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
+   *   for (VolumeBackupConfig element : netAppClient.listBackupConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The ONTAP StoragePool for which to retrieve backup configuration
+   *     information, in the format
+   *     `projects/{project}/locations/{location}/storagePools/{storage_pool}`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBackupConfigsPagedResponse listBackupConfigs(@Nullable StoragePoolName parent) {
+    ListBackupConfigsRequest request =
+        ListBackupConfigsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listBackupConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists backup configurations for all volumes in an ONTAP-mode Storage Pool.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   String parent = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
+   *   for (VolumeBackupConfig element : netAppClient.listBackupConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The ONTAP StoragePool for which to retrieve backup configuration
+   *     information, in the format
+   *     `projects/{project}/locations/{location}/storagePools/{storage_pool}`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBackupConfigsPagedResponse listBackupConfigs(String parent) {
+    ListBackupConfigsRequest request =
+        ListBackupConfigsRequest.newBuilder().setParent(parent).build();
+    return listBackupConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists backup configurations for all volumes in an ONTAP-mode Storage Pool.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   ListBackupConfigsRequest request =
+   *       ListBackupConfigsRequest.newBuilder()
+   *           .setParent(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setOrderBy("orderBy-1207110587")
+   *           .setFilter("filter-1274492040")
+   *           .build();
+   *   for (VolumeBackupConfig element : netAppClient.listBackupConfigs(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBackupConfigsPagedResponse listBackupConfigs(ListBackupConfigsRequest request) {
+    return listBackupConfigsPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists backup configurations for all volumes in an ONTAP-mode Storage Pool.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   ListBackupConfigsRequest request =
+   *       ListBackupConfigsRequest.newBuilder()
+   *           .setParent(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setOrderBy("orderBy-1207110587")
+   *           .setFilter("filter-1274492040")
+   *           .build();
+   *   ApiFuture<VolumeBackupConfig> future =
+   *       netAppClient.listBackupConfigsPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (VolumeBackupConfig element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListBackupConfigsRequest, ListBackupConfigsPagedResponse>
+      listBackupConfigsPagedCallable() {
+    return stub.listBackupConfigsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Lists backup configurations for all volumes in an ONTAP-mode Storage Pool.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   ListBackupConfigsRequest request =
+   *       ListBackupConfigsRequest.newBuilder()
+   *           .setParent(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setOrderBy("orderBy-1207110587")
+   *           .setFilter("filter-1274492040")
+   *           .build();
+   *   while (true) {
+   *     ListBackupConfigsResponse response = netAppClient.listBackupConfigsCallable().call(request);
+   *     for (VolumeBackupConfig element : response.getVolumeBackupConfigsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListBackupConfigsRequest, ListBackupConfigsResponse>
+      listBackupConfigsCallable() {
+    return stub.listBackupConfigsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the backup configuration for an ONTAP-mode volume.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
+   *   String volumeUuid = "volumeUuid-1552535051";
+   *   BackupConfig backupConfig = BackupConfig.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   UpdateBackupConfigResponse response =
+   *       netAppClient.updateBackupConfigAsync(name, volumeUuid, backupConfig, updateMask).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the StoragePool, in the format:
+   *     projects/{projectNumber}/locations/{locationId}/storagePools/{poolId}
+   * @param volumeUuid Required. The UUID of the ONTAP-mode volume.
+   * @param backupConfig Required. Backup configuration to apply.
+   * @param updateMask Required. Field mask is used to specify the fields to be overwritten in the
+   *     BackupConfig for the Volume. The fields specified in the update_mask are relative to the
+   *     resource, not the full request. A field will be overwritten if it is in the mask.
+   */
+  public final OperationFuture<UpdateBackupConfigResponse, OperationMetadata>
+      updateBackupConfigAsync(
+          @Nullable StoragePoolName name,
+          String volumeUuid,
+          BackupConfig backupConfig,
+          FieldMask updateMask) {
+    UpdateBackupConfigRequest request =
+        UpdateBackupConfigRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setVolumeUuid(volumeUuid)
+            .setBackupConfig(backupConfig)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateBackupConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the backup configuration for an ONTAP-mode volume.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
+   *   String volumeUuid = "volumeUuid-1552535051";
+   *   BackupConfig backupConfig = BackupConfig.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   UpdateBackupConfigResponse response =
+   *       netAppClient.updateBackupConfigAsync(name, volumeUuid, backupConfig, updateMask).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the StoragePool, in the format:
+   *     projects/{projectNumber}/locations/{locationId}/storagePools/{poolId}
+   * @param volumeUuid Required. The UUID of the ONTAP-mode volume.
+   * @param backupConfig Required. Backup configuration to apply.
+   * @param updateMask Required. Field mask is used to specify the fields to be overwritten in the
+   *     BackupConfig for the Volume. The fields specified in the update_mask are relative to the
+   *     resource, not the full request. A field will be overwritten if it is in the mask.
+   */
+  public final OperationFuture<UpdateBackupConfigResponse, OperationMetadata>
+      updateBackupConfigAsync(
+          String name, String volumeUuid, BackupConfig backupConfig, FieldMask updateMask) {
+    UpdateBackupConfigRequest request =
+        UpdateBackupConfigRequest.newBuilder()
+            .setName(name)
+            .setVolumeUuid(volumeUuid)
+            .setBackupConfig(backupConfig)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateBackupConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the backup configuration for an ONTAP-mode volume.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   UpdateBackupConfigRequest request =
+   *       UpdateBackupConfigRequest.newBuilder()
+   *           .setName(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .setVolumeUuid("volumeUuid-1552535051")
+   *           .setBackupConfig(BackupConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   UpdateBackupConfigResponse response = netAppClient.updateBackupConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<UpdateBackupConfigResponse, OperationMetadata>
+      updateBackupConfigAsync(UpdateBackupConfigRequest request) {
+    return updateBackupConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the backup configuration for an ONTAP-mode volume.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   UpdateBackupConfigRequest request =
+   *       UpdateBackupConfigRequest.newBuilder()
+   *           .setName(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .setVolumeUuid("volumeUuid-1552535051")
+   *           .setBackupConfig(BackupConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   OperationFuture<UpdateBackupConfigResponse, OperationMetadata> future =
+   *       netAppClient.updateBackupConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   UpdateBackupConfigResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          UpdateBackupConfigRequest, UpdateBackupConfigResponse, OperationMetadata>
+      updateBackupConfigOperationCallable() {
+    return stub.updateBackupConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetAppSettings}.
+   *
+   * <p>Updates the backup configuration for an ONTAP-mode volume.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (NetAppClient netAppClient = NetAppClient.create()) {
+   *   UpdateBackupConfigRequest request =
+   *       UpdateBackupConfigRequest.newBuilder()
+   *           .setName(StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString())
+   *           .setVolumeUuid("volumeUuid-1552535051")
+   *           .setBackupConfig(BackupConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future = netAppClient.updateBackupConfigCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateBackupConfigRequest, Operation> updateBackupConfigCallable() {
+    return stub.updateBackupConfigCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -10795,7 +13669,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10840,7 +13714,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10864,7 +13738,14 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetAppSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -10885,7 +13766,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10924,7 +13805,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = netAppClient.getLocation(request);
@@ -10940,7 +13821,13 @@ public class NetAppClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NetAppSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -10949,7 +13836,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = netAppClient.getLocationCallable().futureCall(request);
@@ -11021,8 +13908,9 @@ public class NetAppClient implements BackgroundResource {
           ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool, ListStoragePoolsPage> {
 
     private ListStoragePoolsPage(
-        PageContext<ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool> context,
-        ListStoragePoolsResponse response) {
+        @Nullable PageContext<ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool>
+            context,
+        @Nullable ListStoragePoolsResponse response) {
       super(context, response);
     }
 
@@ -11032,14 +13920,16 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListStoragePoolsPage createPage(
-        PageContext<ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool> context,
-        ListStoragePoolsResponse response) {
+        @Nullable PageContext<ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool>
+            context,
+        @Nullable ListStoragePoolsResponse response) {
       return new ListStoragePoolsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListStoragePoolsPage> createPageAsync(
-        PageContext<ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool> context,
+        @Nullable PageContext<ListStoragePoolsRequest, ListStoragePoolsResponse, StoragePool>
+            context,
         ApiFuture<ListStoragePoolsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11054,7 +13944,7 @@ public class NetAppClient implements BackgroundResource {
           ListStoragePoolsFixedSizeCollection> {
 
     private ListStoragePoolsFixedSizeCollection(
-        List<ListStoragePoolsPage> pages, int collectionSize) {
+        @Nullable List<ListStoragePoolsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11064,7 +13954,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListStoragePoolsFixedSizeCollection createCollection(
-        List<ListStoragePoolsPage> pages, int collectionSize) {
+        @Nullable List<ListStoragePoolsPage> pages, int collectionSize) {
       return new ListStoragePoolsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11095,8 +13985,8 @@ public class NetAppClient implements BackgroundResource {
       extends AbstractPage<ListVolumesRequest, ListVolumesResponse, Volume, ListVolumesPage> {
 
     private ListVolumesPage(
-        PageContext<ListVolumesRequest, ListVolumesResponse, Volume> context,
-        ListVolumesResponse response) {
+        @Nullable PageContext<ListVolumesRequest, ListVolumesResponse, Volume> context,
+        @Nullable ListVolumesResponse response) {
       super(context, response);
     }
 
@@ -11106,14 +13996,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListVolumesPage createPage(
-        PageContext<ListVolumesRequest, ListVolumesResponse, Volume> context,
-        ListVolumesResponse response) {
+        @Nullable PageContext<ListVolumesRequest, ListVolumesResponse, Volume> context,
+        @Nullable ListVolumesResponse response) {
       return new ListVolumesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVolumesPage> createPageAsync(
-        PageContext<ListVolumesRequest, ListVolumesResponse, Volume> context,
+        @Nullable PageContext<ListVolumesRequest, ListVolumesResponse, Volume> context,
         ApiFuture<ListVolumesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11127,7 +14017,8 @@ public class NetAppClient implements BackgroundResource {
           ListVolumesPage,
           ListVolumesFixedSizeCollection> {
 
-    private ListVolumesFixedSizeCollection(List<ListVolumesPage> pages, int collectionSize) {
+    private ListVolumesFixedSizeCollection(
+        @Nullable List<ListVolumesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11137,7 +14028,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListVolumesFixedSizeCollection createCollection(
-        List<ListVolumesPage> pages, int collectionSize) {
+        @Nullable List<ListVolumesPage> pages, int collectionSize) {
       return new ListVolumesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11171,8 +14062,8 @@ public class NetAppClient implements BackgroundResource {
           ListSnapshotsRequest, ListSnapshotsResponse, Snapshot, ListSnapshotsPage> {
 
     private ListSnapshotsPage(
-        PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
-        ListSnapshotsResponse response) {
+        @Nullable PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
+        @Nullable ListSnapshotsResponse response) {
       super(context, response);
     }
 
@@ -11182,14 +14073,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListSnapshotsPage createPage(
-        PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
-        ListSnapshotsResponse response) {
+        @Nullable PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
+        @Nullable ListSnapshotsResponse response) {
       return new ListSnapshotsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSnapshotsPage> createPageAsync(
-        PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
+        @Nullable PageContext<ListSnapshotsRequest, ListSnapshotsResponse, Snapshot> context,
         ApiFuture<ListSnapshotsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11203,7 +14094,8 @@ public class NetAppClient implements BackgroundResource {
           ListSnapshotsPage,
           ListSnapshotsFixedSizeCollection> {
 
-    private ListSnapshotsFixedSizeCollection(List<ListSnapshotsPage> pages, int collectionSize) {
+    private ListSnapshotsFixedSizeCollection(
+        @Nullable List<ListSnapshotsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11213,7 +14105,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListSnapshotsFixedSizeCollection createCollection(
-        List<ListSnapshotsPage> pages, int collectionSize) {
+        @Nullable List<ListSnapshotsPage> pages, int collectionSize) {
       return new ListSnapshotsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11251,9 +14143,11 @@ public class NetAppClient implements BackgroundResource {
           ListActiveDirectoriesPage> {
 
     private ListActiveDirectoriesPage(
-        PageContext<ListActiveDirectoriesRequest, ListActiveDirectoriesResponse, ActiveDirectory>
+        @Nullable
+            PageContext<
+                ListActiveDirectoriesRequest, ListActiveDirectoriesResponse, ActiveDirectory>
             context,
-        ListActiveDirectoriesResponse response) {
+        @Nullable ListActiveDirectoriesResponse response) {
       super(context, response);
     }
 
@@ -11263,15 +14157,19 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListActiveDirectoriesPage createPage(
-        PageContext<ListActiveDirectoriesRequest, ListActiveDirectoriesResponse, ActiveDirectory>
+        @Nullable
+            PageContext<
+                ListActiveDirectoriesRequest, ListActiveDirectoriesResponse, ActiveDirectory>
             context,
-        ListActiveDirectoriesResponse response) {
+        @Nullable ListActiveDirectoriesResponse response) {
       return new ListActiveDirectoriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListActiveDirectoriesPage> createPageAsync(
-        PageContext<ListActiveDirectoriesRequest, ListActiveDirectoriesResponse, ActiveDirectory>
+        @Nullable
+            PageContext<
+                ListActiveDirectoriesRequest, ListActiveDirectoriesResponse, ActiveDirectory>
             context,
         ApiFuture<ListActiveDirectoriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -11287,7 +14185,7 @@ public class NetAppClient implements BackgroundResource {
           ListActiveDirectoriesFixedSizeCollection> {
 
     private ListActiveDirectoriesFixedSizeCollection(
-        List<ListActiveDirectoriesPage> pages, int collectionSize) {
+        @Nullable List<ListActiveDirectoriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11297,7 +14195,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListActiveDirectoriesFixedSizeCollection createCollection(
-        List<ListActiveDirectoriesPage> pages, int collectionSize) {
+        @Nullable List<ListActiveDirectoriesPage> pages, int collectionSize) {
       return new ListActiveDirectoriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11331,8 +14229,8 @@ public class NetAppClient implements BackgroundResource {
           ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig, ListKmsConfigsPage> {
 
     private ListKmsConfigsPage(
-        PageContext<ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig> context,
-        ListKmsConfigsResponse response) {
+        @Nullable PageContext<ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig> context,
+        @Nullable ListKmsConfigsResponse response) {
       super(context, response);
     }
 
@@ -11342,14 +14240,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListKmsConfigsPage createPage(
-        PageContext<ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig> context,
-        ListKmsConfigsResponse response) {
+        @Nullable PageContext<ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig> context,
+        @Nullable ListKmsConfigsResponse response) {
       return new ListKmsConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListKmsConfigsPage> createPageAsync(
-        PageContext<ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig> context,
+        @Nullable PageContext<ListKmsConfigsRequest, ListKmsConfigsResponse, KmsConfig> context,
         ApiFuture<ListKmsConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11363,7 +14261,8 @@ public class NetAppClient implements BackgroundResource {
           ListKmsConfigsPage,
           ListKmsConfigsFixedSizeCollection> {
 
-    private ListKmsConfigsFixedSizeCollection(List<ListKmsConfigsPage> pages, int collectionSize) {
+    private ListKmsConfigsFixedSizeCollection(
+        @Nullable List<ListKmsConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11373,7 +14272,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListKmsConfigsFixedSizeCollection createCollection(
-        List<ListKmsConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListKmsConfigsPage> pages, int collectionSize) {
       return new ListKmsConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11407,8 +14306,9 @@ public class NetAppClient implements BackgroundResource {
           ListReplicationsRequest, ListReplicationsResponse, Replication, ListReplicationsPage> {
 
     private ListReplicationsPage(
-        PageContext<ListReplicationsRequest, ListReplicationsResponse, Replication> context,
-        ListReplicationsResponse response) {
+        @Nullable PageContext<ListReplicationsRequest, ListReplicationsResponse, Replication>
+            context,
+        @Nullable ListReplicationsResponse response) {
       super(context, response);
     }
 
@@ -11418,14 +14318,16 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListReplicationsPage createPage(
-        PageContext<ListReplicationsRequest, ListReplicationsResponse, Replication> context,
-        ListReplicationsResponse response) {
+        @Nullable PageContext<ListReplicationsRequest, ListReplicationsResponse, Replication>
+            context,
+        @Nullable ListReplicationsResponse response) {
       return new ListReplicationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReplicationsPage> createPageAsync(
-        PageContext<ListReplicationsRequest, ListReplicationsResponse, Replication> context,
+        @Nullable PageContext<ListReplicationsRequest, ListReplicationsResponse, Replication>
+            context,
         ApiFuture<ListReplicationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11440,7 +14342,7 @@ public class NetAppClient implements BackgroundResource {
           ListReplicationsFixedSizeCollection> {
 
     private ListReplicationsFixedSizeCollection(
-        List<ListReplicationsPage> pages, int collectionSize) {
+        @Nullable List<ListReplicationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11450,7 +14352,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListReplicationsFixedSizeCollection createCollection(
-        List<ListReplicationsPage> pages, int collectionSize) {
+        @Nullable List<ListReplicationsPage> pages, int collectionSize) {
       return new ListReplicationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11484,8 +14386,9 @@ public class NetAppClient implements BackgroundResource {
           ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault, ListBackupVaultsPage> {
 
     private ListBackupVaultsPage(
-        PageContext<ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault> context,
-        ListBackupVaultsResponse response) {
+        @Nullable PageContext<ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault>
+            context,
+        @Nullable ListBackupVaultsResponse response) {
       super(context, response);
     }
 
@@ -11495,14 +14398,16 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListBackupVaultsPage createPage(
-        PageContext<ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault> context,
-        ListBackupVaultsResponse response) {
+        @Nullable PageContext<ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault>
+            context,
+        @Nullable ListBackupVaultsResponse response) {
       return new ListBackupVaultsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupVaultsPage> createPageAsync(
-        PageContext<ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault> context,
+        @Nullable PageContext<ListBackupVaultsRequest, ListBackupVaultsResponse, BackupVault>
+            context,
         ApiFuture<ListBackupVaultsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11517,7 +14422,7 @@ public class NetAppClient implements BackgroundResource {
           ListBackupVaultsFixedSizeCollection> {
 
     private ListBackupVaultsFixedSizeCollection(
-        List<ListBackupVaultsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupVaultsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11527,7 +14432,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListBackupVaultsFixedSizeCollection createCollection(
-        List<ListBackupVaultsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupVaultsPage> pages, int collectionSize) {
       return new ListBackupVaultsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11558,8 +14463,8 @@ public class NetAppClient implements BackgroundResource {
       extends AbstractPage<ListBackupsRequest, ListBackupsResponse, Backup, ListBackupsPage> {
 
     private ListBackupsPage(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
-        ListBackupsResponse response) {
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable ListBackupsResponse response) {
       super(context, response);
     }
 
@@ -11569,14 +14474,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListBackupsPage createPage(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
-        ListBackupsResponse response) {
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable ListBackupsResponse response) {
       return new ListBackupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupsPage> createPageAsync(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
         ApiFuture<ListBackupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11590,7 +14495,8 @@ public class NetAppClient implements BackgroundResource {
           ListBackupsPage,
           ListBackupsFixedSizeCollection> {
 
-    private ListBackupsFixedSizeCollection(List<ListBackupsPage> pages, int collectionSize) {
+    private ListBackupsFixedSizeCollection(
+        @Nullable List<ListBackupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11600,7 +14506,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListBackupsFixedSizeCollection createCollection(
-        List<ListBackupsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupsPage> pages, int collectionSize) {
       return new ListBackupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11637,8 +14543,9 @@ public class NetAppClient implements BackgroundResource {
           ListBackupPoliciesPage> {
 
     private ListBackupPoliciesPage(
-        PageContext<ListBackupPoliciesRequest, ListBackupPoliciesResponse, BackupPolicy> context,
-        ListBackupPoliciesResponse response) {
+        @Nullable PageContext<ListBackupPoliciesRequest, ListBackupPoliciesResponse, BackupPolicy>
+            context,
+        @Nullable ListBackupPoliciesResponse response) {
       super(context, response);
     }
 
@@ -11648,14 +14555,16 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListBackupPoliciesPage createPage(
-        PageContext<ListBackupPoliciesRequest, ListBackupPoliciesResponse, BackupPolicy> context,
-        ListBackupPoliciesResponse response) {
+        @Nullable PageContext<ListBackupPoliciesRequest, ListBackupPoliciesResponse, BackupPolicy>
+            context,
+        @Nullable ListBackupPoliciesResponse response) {
       return new ListBackupPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupPoliciesPage> createPageAsync(
-        PageContext<ListBackupPoliciesRequest, ListBackupPoliciesResponse, BackupPolicy> context,
+        @Nullable PageContext<ListBackupPoliciesRequest, ListBackupPoliciesResponse, BackupPolicy>
+            context,
         ApiFuture<ListBackupPoliciesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11670,7 +14579,7 @@ public class NetAppClient implements BackgroundResource {
           ListBackupPoliciesFixedSizeCollection> {
 
     private ListBackupPoliciesFixedSizeCollection(
-        List<ListBackupPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListBackupPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11680,7 +14589,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListBackupPoliciesFixedSizeCollection createCollection(
-        List<ListBackupPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListBackupPoliciesPage> pages, int collectionSize) {
       return new ListBackupPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11714,8 +14623,8 @@ public class NetAppClient implements BackgroundResource {
           ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule, ListQuotaRulesPage> {
 
     private ListQuotaRulesPage(
-        PageContext<ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule> context,
-        ListQuotaRulesResponse response) {
+        @Nullable PageContext<ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule> context,
+        @Nullable ListQuotaRulesResponse response) {
       super(context, response);
     }
 
@@ -11725,14 +14634,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListQuotaRulesPage createPage(
-        PageContext<ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule> context,
-        ListQuotaRulesResponse response) {
+        @Nullable PageContext<ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule> context,
+        @Nullable ListQuotaRulesResponse response) {
       return new ListQuotaRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListQuotaRulesPage> createPageAsync(
-        PageContext<ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule> context,
+        @Nullable PageContext<ListQuotaRulesRequest, ListQuotaRulesResponse, QuotaRule> context,
         ApiFuture<ListQuotaRulesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11746,7 +14655,8 @@ public class NetAppClient implements BackgroundResource {
           ListQuotaRulesPage,
           ListQuotaRulesFixedSizeCollection> {
 
-    private ListQuotaRulesFixedSizeCollection(List<ListQuotaRulesPage> pages, int collectionSize) {
+    private ListQuotaRulesFixedSizeCollection(
+        @Nullable List<ListQuotaRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11756,7 +14666,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListQuotaRulesFixedSizeCollection createCollection(
-        List<ListQuotaRulesPage> pages, int collectionSize) {
+        @Nullable List<ListQuotaRulesPage> pages, int collectionSize) {
       return new ListQuotaRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11790,8 +14700,8 @@ public class NetAppClient implements BackgroundResource {
           ListHostGroupsRequest, ListHostGroupsResponse, HostGroup, ListHostGroupsPage> {
 
     private ListHostGroupsPage(
-        PageContext<ListHostGroupsRequest, ListHostGroupsResponse, HostGroup> context,
-        ListHostGroupsResponse response) {
+        @Nullable PageContext<ListHostGroupsRequest, ListHostGroupsResponse, HostGroup> context,
+        @Nullable ListHostGroupsResponse response) {
       super(context, response);
     }
 
@@ -11801,14 +14711,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListHostGroupsPage createPage(
-        PageContext<ListHostGroupsRequest, ListHostGroupsResponse, HostGroup> context,
-        ListHostGroupsResponse response) {
+        @Nullable PageContext<ListHostGroupsRequest, ListHostGroupsResponse, HostGroup> context,
+        @Nullable ListHostGroupsResponse response) {
       return new ListHostGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListHostGroupsPage> createPageAsync(
-        PageContext<ListHostGroupsRequest, ListHostGroupsResponse, HostGroup> context,
+        @Nullable PageContext<ListHostGroupsRequest, ListHostGroupsResponse, HostGroup> context,
         ApiFuture<ListHostGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11822,7 +14732,8 @@ public class NetAppClient implements BackgroundResource {
           ListHostGroupsPage,
           ListHostGroupsFixedSizeCollection> {
 
-    private ListHostGroupsFixedSizeCollection(List<ListHostGroupsPage> pages, int collectionSize) {
+    private ListHostGroupsFixedSizeCollection(
+        @Nullable List<ListHostGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11832,8 +14743,95 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListHostGroupsFixedSizeCollection createCollection(
-        List<ListHostGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListHostGroupsPage> pages, int collectionSize) {
       return new ListHostGroupsFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class ListBackupConfigsPagedResponse
+      extends AbstractPagedListResponse<
+          ListBackupConfigsRequest,
+          ListBackupConfigsResponse,
+          VolumeBackupConfig,
+          ListBackupConfigsPage,
+          ListBackupConfigsFixedSizeCollection> {
+
+    public static ApiFuture<ListBackupConfigsPagedResponse> createAsync(
+        PageContext<ListBackupConfigsRequest, ListBackupConfigsResponse, VolumeBackupConfig>
+            context,
+        ApiFuture<ListBackupConfigsResponse> futureResponse) {
+      ApiFuture<ListBackupConfigsPage> futurePage =
+          ListBackupConfigsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new ListBackupConfigsPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private ListBackupConfigsPagedResponse(ListBackupConfigsPage page) {
+      super(page, ListBackupConfigsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListBackupConfigsPage
+      extends AbstractPage<
+          ListBackupConfigsRequest,
+          ListBackupConfigsResponse,
+          VolumeBackupConfig,
+          ListBackupConfigsPage> {
+
+    private ListBackupConfigsPage(
+        @Nullable
+            PageContext<ListBackupConfigsRequest, ListBackupConfigsResponse, VolumeBackupConfig>
+            context,
+        @Nullable ListBackupConfigsResponse response) {
+      super(context, response);
+    }
+
+    private static ListBackupConfigsPage createEmptyPage() {
+      return new ListBackupConfigsPage(null, null);
+    }
+
+    @Override
+    protected ListBackupConfigsPage createPage(
+        @Nullable
+            PageContext<ListBackupConfigsRequest, ListBackupConfigsResponse, VolumeBackupConfig>
+            context,
+        @Nullable ListBackupConfigsResponse response) {
+      return new ListBackupConfigsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListBackupConfigsPage> createPageAsync(
+        @Nullable
+            PageContext<ListBackupConfigsRequest, ListBackupConfigsResponse, VolumeBackupConfig>
+            context,
+        ApiFuture<ListBackupConfigsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListBackupConfigsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListBackupConfigsRequest,
+          ListBackupConfigsResponse,
+          VolumeBackupConfig,
+          ListBackupConfigsPage,
+          ListBackupConfigsFixedSizeCollection> {
+
+    private ListBackupConfigsFixedSizeCollection(
+        @Nullable List<ListBackupConfigsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListBackupConfigsFixedSizeCollection createEmptyCollection() {
+      return new ListBackupConfigsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListBackupConfigsFixedSizeCollection createCollection(
+        @Nullable List<ListBackupConfigsPage> pages, int collectionSize) {
+      return new ListBackupConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
 
@@ -11866,8 +14864,8 @@ public class NetAppClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -11877,14 +14875,14 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11898,7 +14896,8 @@ public class NetAppClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11908,7 +14907,7 @@ public class NetAppClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

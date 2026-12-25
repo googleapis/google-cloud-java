@@ -35,6 +35,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.mock;
 
 import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
@@ -46,6 +47,7 @@ import com.google.api.gax.tracing.ApiTracer;
 import com.google.auth.Credentials;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.truth.Truth;
+import java.time.Duration;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -68,7 +70,7 @@ class HttpJsonCallContextTest {
 
   @Test
   void testWithCredentials() {
-    Credentials credentials = Mockito.mock(Credentials.class);
+    Credentials credentials = mock(Credentials.class, Mockito.withSettings().withoutAnnotations());
     HttpJsonCallContext emptyContext = HttpJsonCallContext.createDefault();
     assertNull(emptyContext.getCredentials());
     HttpJsonCallContext context = emptyContext.withCredentials(credentials);
@@ -77,7 +79,8 @@ class HttpJsonCallContextTest {
 
   @Test
   void testWithTransportChannel() {
-    ManagedHttpJsonChannel channel = Mockito.mock(ManagedHttpJsonChannel.class);
+    ManagedHttpJsonChannel channel =
+        mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
 
     HttpJsonCallContext context =
         HttpJsonCallContext.createDefault()
@@ -206,6 +209,19 @@ class HttpJsonCallContextTest {
   }
 
   @Test
+  void testWithNullOrZeroTimeoutClearsExistingTimeout() {
+    HttpJsonCallContext ctxWithTimeout =
+        HttpJsonCallContext.createDefault().withTimeoutDuration(Duration.ofSeconds(5));
+
+    // Sanity check
+    Truth.assertThat(ctxWithTimeout.getTimeoutDuration()).isEqualTo(Duration.ofSeconds(5));
+
+    Duration nullTimeout = null;
+    assertNull(ctxWithTimeout.withTimeoutDuration(nullTimeout).getTimeoutDuration());
+    assertNull(ctxWithTimeout.withTimeoutDuration(Duration.ZERO).getTimeoutDuration());
+  }
+
+  @Test
   void testMergeWithNullTimeout() {
     java.time.Duration timeout = java.time.Duration.ofSeconds(10);
     HttpJsonCallContext baseContext =
@@ -232,7 +248,8 @@ class HttpJsonCallContextTest {
 
   @Test
   void testMergeWithTracer() {
-    ApiTracer explicitTracer = Mockito.mock(ApiTracer.class);
+    ApiTracer explicitTracer =
+        Mockito.mock(ApiTracer.class, Mockito.withSettings().withoutAnnotations());
     HttpJsonCallContext ctxWithExplicitTracer =
         HttpJsonCallContext.createDefault().withTracer(explicitTracer);
 
@@ -254,7 +271,7 @@ class HttpJsonCallContextTest {
 
   @Test
   void testWithTracer() {
-    ApiTracer tracer = Mockito.mock(ApiTracer.class);
+    ApiTracer tracer = Mockito.mock(ApiTracer.class, Mockito.withSettings().withoutAnnotations());
     HttpJsonCallContext emptyContext = HttpJsonCallContext.createDefault();
     // Default context has a default tracer.
     assertNotNull(emptyContext.getTracer());
@@ -264,7 +281,8 @@ class HttpJsonCallContextTest {
 
   @Test
   void testWithRetrySettings() {
-    RetrySettings retrySettings = Mockito.mock(RetrySettings.class);
+    RetrySettings retrySettings =
+        mock(RetrySettings.class, Mockito.withSettings().withoutAnnotations());
     HttpJsonCallContext emptyContext = HttpJsonCallContext.createDefault();
     assertNull(emptyContext.getRetrySettings());
     HttpJsonCallContext context = emptyContext.withRetrySettings(retrySettings);
@@ -329,5 +347,56 @@ class HttpJsonCallContextTest {
     assertEquals(testContextOverwrite, mergedContext.getOption(contextKey1));
     assertEquals(testContext2, mergedContext.getOption(contextKey2));
     assertEquals(testContext3, mergedContext.getOption(contextKey3));
+  }
+
+  @Test
+  void testWithChannelClearsStaleTransportChannel() {
+    ManagedHttpJsonChannel channel1 =
+        mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
+    ManagedHttpJsonChannel channel2 =
+        mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
+
+    HttpJsonTransportChannel transportChannel1 =
+        HttpJsonTransportChannel.newBuilder().setManagedChannel(channel1).build();
+
+    HttpJsonCallContext context =
+        HttpJsonCallContext.createDefault().withTransportChannel(transportChannel1);
+    Truth.assertThat(context.getTransportChannel()).isSameInstanceAs(transportChannel1);
+
+    // Retains transportChannel when setting same channel
+    Truth.assertThat(context.withChannel(channel1).getTransportChannel())
+        .isSameInstanceAs(transportChannel1);
+
+    // Clears transportChannel to null when setting null or a different channel
+    HttpJsonCallContext nullChannelContext = context.withChannel(null);
+    Truth.assertThat(nullChannelContext.getChannel()).isNull();
+    Truth.assertThat(nullChannelContext.getTransportChannel()).isNull();
+    Truth.assertThat(context.withChannel(channel2).getTransportChannel()).isNull();
+
+    // Merging a context with a cleared channel into the original context keeps the original
+    // channel and transportChannel
+    HttpJsonCallContext mergedWithNullChannel = context.merge(nullChannelContext);
+    Truth.assertThat(mergedWithNullChannel.getChannel()).isSameInstanceAs(channel1);
+    Truth.assertThat(mergedWithNullChannel.getTransportChannel())
+        .isSameInstanceAs(transportChannel1);
+  }
+
+  @Test
+  void testMergeClearsStaleTransportChannel() {
+    ManagedHttpJsonChannel channel1 =
+        mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
+    ManagedHttpJsonChannel channel2 =
+        mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
+
+    HttpJsonTransportChannel transportChannel1 =
+        HttpJsonTransportChannel.newBuilder().setManagedChannel(channel1).build();
+
+    HttpJsonCallContext context1 =
+        HttpJsonCallContext.createDefault().withTransportChannel(transportChannel1);
+    HttpJsonCallContext context2 = HttpJsonCallContext.createDefault().withChannel(channel2);
+
+    HttpJsonCallContext merged = context1.merge(context2);
+    Truth.assertThat(merged.getChannel()).isSameInstanceAs(channel2);
+    Truth.assertThat(merged.getTransportChannel()).isNull();
   }
 }

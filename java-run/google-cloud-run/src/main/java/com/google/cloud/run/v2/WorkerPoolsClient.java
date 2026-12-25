@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
  *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
  *   WorkerPool response = workerPoolsClient.getWorkerPool(name);
@@ -81,7 +82,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createWorkerPoolAsync(CreateWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkerPoolAsync(LocationName parent, WorkerPool workerPool, String workerPoolId)
  *           <li><p> createWorkerPoolAsync(String parent, WorkerPool workerPool, String workerPoolId)
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateWorkerPoolAsync(UpdateWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkerPoolAsync(WorkerPool workerPool)
  *           <li><p> updateWorkerPoolAsync(WorkerPool workerPool, FieldMask updateMask)
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteWorkerPoolAsync(DeleteWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkerPoolAsync(WorkerPoolName name)
  *           <li><p> deleteWorkerPoolAsync(String name)
@@ -220,8 +221,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WorkerPoolsSettings to
  * create(). For example:
@@ -233,12 +235,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WorkerPoolsSettings workerPoolsSettings =
  *     WorkerPoolsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create(workerPoolsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workerPoolsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -248,10 +253,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WorkerPoolsSettings workerPoolsSettings =
  *     WorkerPoolsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create(workerPoolsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workerPoolsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -262,9 +270,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WorkerPoolsSettings workerPoolsSettings = WorkerPoolsSettings.newHttpJsonBuilder().build();
  * WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create(workerPoolsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workerPoolsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -272,7 +282,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class WorkerPoolsClient implements BackgroundResource {
-  private final WorkerPoolsSettings settings;
+  private final @Nullable WorkerPoolsSettings settings;
   private final WorkerPoolsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -319,7 +329,7 @@ public class WorkerPoolsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final WorkerPoolsSettings getSettings() {
+  public final @Nullable WorkerPoolsSettings getSettings() {
     return settings;
   }
 
@@ -348,6 +358,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Creates a new WorkerPool in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -355,7 +375,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
@@ -369,13 +389,13 @@ public class WorkerPoolsClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}`, where `{project}` can be project id or
    *     number. Only lowercase characters, digits, and hyphens.
    * @param workerPool Required. The WorkerPool instance to create.
-   * @param workerPoolId Required. The unique identifier for the WorkerPool. It must begin with
+   * @param workerPoolId Optional. The unique identifier for the WorkerPool. It must begin with
    *     letter, and cannot end with hyphen; must contain fewer than 50 characters. The name of the
-   *     worker pool becomes `{parent}/workerPools/{worker_pool_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     worker pool becomes `{parent}/workerPools/{worker_pool_id}`. If not provided, the server
+   *     will generate a unique `worker_pool_id`.
    */
   public final OperationFuture<WorkerPool, WorkerPool> createWorkerPoolAsync(
-      LocationName parent, WorkerPool workerPool, String workerPoolId) {
+      @Nullable LocationName parent, WorkerPool workerPool, String workerPoolId) {
     CreateWorkerPoolRequest request =
         CreateWorkerPoolRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -389,6 +409,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Creates a new WorkerPool in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -396,7 +426,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
@@ -410,10 +440,10 @@ public class WorkerPoolsClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}`, where `{project}` can be project id or
    *     number. Only lowercase characters, digits, and hyphens.
    * @param workerPool Required. The WorkerPool instance to create.
-   * @param workerPoolId Required. The unique identifier for the WorkerPool. It must begin with
+   * @param workerPoolId Optional. The unique identifier for the WorkerPool. It must begin with
    *     letter, and cannot end with hyphen; must contain fewer than 50 characters. The name of the
-   *     worker pool becomes `{parent}/workerPools/{worker_pool_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     worker pool becomes `{parent}/workerPools/{worker_pool_id}`. If not provided, the server
+   *     will generate a unique `worker_pool_id`.
    */
   public final OperationFuture<WorkerPool, WorkerPool> createWorkerPoolAsync(
       String parent, WorkerPool workerPool, String workerPoolId) {
@@ -430,6 +460,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Creates a new WorkerPool in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -437,7 +477,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -451,7 +491,6 @@ public class WorkerPoolsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, WorkerPool> createWorkerPoolAsync(
       CreateWorkerPoolRequest request) {
@@ -460,7 +499,16 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new WorkerPool in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkerPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkerPoolsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new WorkerPool in a given project and location.
    *
    * <p>Sample code:
    *
@@ -469,7 +517,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -492,7 +540,15 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new WorkerPool in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkerPoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkerPoolsSettings}.
+   *
+   * <p>Creates a new WorkerPool in a given project and location.
    *
    * <p>Sample code:
    *
@@ -501,7 +557,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -532,7 +588,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
    *   WorkerPool response = workerPoolsClient.getWorkerPool(name);
@@ -544,7 +600,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    *     be project id or number.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final WorkerPool getWorkerPool(WorkerPoolName name) {
+  public final WorkerPool getWorkerPool(@Nullable WorkerPoolName name) {
     GetWorkerPoolRequest request =
         GetWorkerPoolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getWorkerPool(request);
@@ -561,7 +617,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   String name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]").toString();
    *   WorkerPool response = workerPoolsClient.getWorkerPool(name);
@@ -589,7 +645,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   GetWorkerPoolRequest request =
    *       GetWorkerPoolRequest.newBuilder()
@@ -608,7 +664,13 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a WorkerPool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkerPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkerPoolsSettings}.
+   *
+   * <p>Gets information about a WorkerPool.
    *
    * <p>Sample code:
    *
@@ -617,7 +679,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   GetWorkerPoolRequest request =
    *       GetWorkerPoolRequest.newBuilder()
@@ -644,7 +706,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (WorkerPool element : workerPoolsClient.listWorkerPools(parent).iterateAll()) {
@@ -658,7 +720,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`, where `{project}` can be project id or number.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListWorkerPoolsPagedResponse listWorkerPools(LocationName parent) {
+  public final ListWorkerPoolsPagedResponse listWorkerPools(@Nullable LocationName parent) {
     ListWorkerPoolsRequest request =
         ListWorkerPoolsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -677,7 +739,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (WorkerPool element : workerPoolsClient.listWorkerPools(parent).iterateAll()) {
@@ -707,7 +769,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -740,7 +802,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -765,7 +827,14 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists WorkerPools. Results are sorted by creation time, descending.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkerPools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkerPoolsSettings}.
+   *
+   * <p>Lists WorkerPools. Results are sorted by creation time, descending.
    *
    * <p>Sample code:
    *
@@ -774,7 +843,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -808,6 +877,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Updates a WorkerPool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -815,7 +894,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
    *   WorkerPool response = workerPoolsClient.updateWorkerPoolAsync(workerPool).get();
@@ -823,7 +902,6 @@ public class WorkerPoolsClient implements BackgroundResource {
    * }</pre>
    *
    * @param workerPool Required. The WorkerPool to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, WorkerPool> updateWorkerPoolAsync(
       WorkerPool workerPool) {
@@ -836,6 +914,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Updates a WorkerPool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -843,7 +931,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -853,7 +941,6 @@ public class WorkerPoolsClient implements BackgroundResource {
    *
    * @param workerPool Required. The WorkerPool to be updated.
    * @param updateMask Optional. The list of fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, WorkerPool> updateWorkerPoolAsync(
       WorkerPool workerPool, FieldMask updateMask) {
@@ -869,6 +956,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Updates a WorkerPool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -876,7 +973,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -891,7 +988,6 @@ public class WorkerPoolsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, WorkerPool> updateWorkerPoolAsync(
       UpdateWorkerPoolRequest request) {
@@ -900,7 +996,16 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a WorkerPool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateWorkerPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkerPoolsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a WorkerPool.
    *
    * <p>Sample code:
    *
@@ -909,7 +1014,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -933,7 +1038,15 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a WorkerPool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateWorkerPoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkerPoolsSettings}.
+   *
+   * <p>Updates a WorkerPool.
    *
    * <p>Sample code:
    *
@@ -942,7 +1055,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -967,6 +1080,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Deletes a WorkerPool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -974,7 +1097,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
    *   WorkerPool response = workerPoolsClient.deleteWorkerPoolAsync(name).get();
@@ -984,9 +1107,9 @@ public class WorkerPoolsClient implements BackgroundResource {
    * @param name Required. The full name of the WorkerPool. Format:
    *     `projects/{project}/locations/{location}/workerPools/{worker_pool}`, where `{project}` can
    *     be project id or number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<WorkerPool, WorkerPool> deleteWorkerPoolAsync(WorkerPoolName name) {
+  public final OperationFuture<WorkerPool, WorkerPool> deleteWorkerPoolAsync(
+      @Nullable WorkerPoolName name) {
     DeleteWorkerPoolRequest request =
         DeleteWorkerPoolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteWorkerPoolAsync(request);
@@ -996,6 +1119,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Deletes a WorkerPool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1003,7 +1136,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   String name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]").toString();
    *   WorkerPool response = workerPoolsClient.deleteWorkerPoolAsync(name).get();
@@ -1013,7 +1146,6 @@ public class WorkerPoolsClient implements BackgroundResource {
    * @param name Required. The full name of the WorkerPool. Format:
    *     `projects/{project}/locations/{location}/workerPools/{worker_pool}`, where `{project}` can
    *     be project id or number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, WorkerPool> deleteWorkerPoolAsync(String name) {
     DeleteWorkerPoolRequest request = DeleteWorkerPoolRequest.newBuilder().setName(name).build();
@@ -1024,6 +1156,16 @@ public class WorkerPoolsClient implements BackgroundResource {
   /**
    * Deletes a WorkerPool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1031,7 +1173,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -1044,7 +1186,6 @@ public class WorkerPoolsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, WorkerPool> deleteWorkerPoolAsync(
       DeleteWorkerPoolRequest request) {
@@ -1053,7 +1194,16 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a WorkerPool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteWorkerPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkerPoolsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a WorkerPool.
    *
    * <p>Sample code:
    *
@@ -1062,7 +1212,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -1084,7 +1234,15 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a WorkerPool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteWorkerPoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkerPoolsSettings}.
+   *
+   * <p>Deletes a WorkerPool.
    *
    * <p>Sample code:
    *
@@ -1093,7 +1251,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -1124,7 +1282,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1145,8 +1303,14 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM Access Control policy currently in effect for the given Cloud Run WorkerPool. This
-   * result does not include any inherited policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkerPoolsSettings}.
+   *
+   * <p>Gets the IAM Access Control policy currently in effect for the given Cloud Run WorkerPool.
+   * This result does not include any inherited policies.
    *
    * <p>Sample code:
    *
@@ -1155,7 +1319,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1185,7 +1349,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1207,7 +1371,13 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM Access control policy for the specified WorkerPool. Overwrites any existing
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkerPoolsSettings}.
+   *
+   * <p>Sets the IAM Access control policy for the specified WorkerPool. Overwrites any existing
    * policy.
    *
    * <p>Sample code:
@@ -1217,7 +1387,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1249,7 +1419,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1270,7 +1440,14 @@ public class WorkerPoolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkerPoolsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified Project.
    *
    * <p>There are no permissions required for making this API call.
    *
@@ -1281,7 +1458,7 @@ public class WorkerPoolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkerPoolsClient workerPoolsClient = WorkerPoolsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1360,8 +1537,8 @@ public class WorkerPoolsClient implements BackgroundResource {
           ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool, ListWorkerPoolsPage> {
 
     private ListWorkerPoolsPage(
-        PageContext<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool> context,
-        ListWorkerPoolsResponse response) {
+        @Nullable PageContext<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool> context,
+        @Nullable ListWorkerPoolsResponse response) {
       super(context, response);
     }
 
@@ -1371,14 +1548,14 @@ public class WorkerPoolsClient implements BackgroundResource {
 
     @Override
     protected ListWorkerPoolsPage createPage(
-        PageContext<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool> context,
-        ListWorkerPoolsResponse response) {
+        @Nullable PageContext<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool> context,
+        @Nullable ListWorkerPoolsResponse response) {
       return new ListWorkerPoolsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListWorkerPoolsPage> createPageAsync(
-        PageContext<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool> context,
+        @Nullable PageContext<ListWorkerPoolsRequest, ListWorkerPoolsResponse, WorkerPool> context,
         ApiFuture<ListWorkerPoolsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1393,7 +1570,7 @@ public class WorkerPoolsClient implements BackgroundResource {
           ListWorkerPoolsFixedSizeCollection> {
 
     private ListWorkerPoolsFixedSizeCollection(
-        List<ListWorkerPoolsPage> pages, int collectionSize) {
+        @Nullable List<ListWorkerPoolsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1403,7 +1580,7 @@ public class WorkerPoolsClient implements BackgroundResource {
 
     @Override
     protected ListWorkerPoolsFixedSizeCollection createCollection(
-        List<ListWorkerPoolsPage> pages, int collectionSize) {
+        @Nullable List<ListWorkerPoolsPage> pages, int collectionSize) {
       return new ListWorkerPoolsFixedSizeCollection(pages, collectionSize);
     }
   }

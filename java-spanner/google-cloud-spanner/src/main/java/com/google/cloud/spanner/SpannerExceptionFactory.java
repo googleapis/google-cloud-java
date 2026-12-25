@@ -211,17 +211,6 @@ public final class SpannerExceptionFactory {
     throw asSpannerException(executionException.getCause());
   }
 
-  /**
-   * Creates a new SpannerException that indicates that the RPC or transaction should be retried on
-   * a different gRPC channel. This is an experimental feature that can be removed in the future.
-   * The exception should not be surfaced to the client application, and should instead be caught
-   * and handled in the client library.
-   */
-  static SpannerException newRetryOnDifferentGrpcChannelException(
-      String message, int channel, Throwable cause) {
-    return new RetryOnDifferentGrpcChannelException(message, channel, cause);
-  }
-
   static SpannerException newSpannerExceptionForCancellation(
       @Nullable Context context, @Nullable Throwable cause) {
     if (context != null && context.isCancelled()) {
@@ -354,6 +343,7 @@ public final class SpannerExceptionFactory {
                     .get(AdminRequestsPerMinuteExceededException.ADMIN_REQUESTS_LIMIT_KEY))) {
           return new AdminRequestsPerMinuteExceededException(token, message, cause, apiException);
         }
+        break;
       case NOT_FOUND:
         ResourceInfo resourceInfo = extractResourceInfo(cause);
         if (resourceInfo != null) {
@@ -367,8 +357,11 @@ public final class SpannerExceptionFactory {
             case INSTANCE_RESOURCE_TYPE:
               return new InstanceNotFoundException(
                   token, message, resourceInfo, cause, apiException);
+            default:
+              break;
           }
         }
+        break;
       case INVALID_ARGUMENT:
         if (isTransactionMutationLimitException(cause, apiException)) {
           return new TransactionMutationLimitExceededException(
@@ -377,11 +370,12 @@ public final class SpannerExceptionFactory {
         if (isMissingDefaultSequenceKindException(apiException)) {
           return new MissingDefaultSequenceKindException(token, code, message, cause, apiException);
         }
-      // Fall through to the default.
+        break;
       default:
-        return new SpannerException(
-            token, code, isRetryable(code, cause), message, cause, apiException);
+        break;
     }
+    return new SpannerException(
+        token, code, isRetryable(code, cause), message, cause, apiException);
   }
 
   static SpannerException newSpannerExceptionPreformatted(

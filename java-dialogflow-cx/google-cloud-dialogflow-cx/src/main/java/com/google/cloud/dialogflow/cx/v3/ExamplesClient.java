@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -51,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ExamplesClient examplesClient = ExamplesClient.create()) {
  *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
  *   Example example = Example.newBuilder().build();
@@ -200,8 +201,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ExamplesSettings to create().
  * For example:
@@ -213,12 +215,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ExamplesSettings examplesSettings =
  *     ExamplesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ExamplesClient examplesClient = ExamplesClient.create(examplesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * examplesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -228,10 +233,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ExamplesSettings examplesSettings =
  *     ExamplesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ExamplesClient examplesClient = ExamplesClient.create(examplesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * examplesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -242,9 +250,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ExamplesSettings examplesSettings = ExamplesSettings.newHttpJsonBuilder().build();
  * ExamplesClient examplesClient = ExamplesClient.create(examplesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * examplesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -252,7 +262,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ExamplesClient implements BackgroundResource {
-  private final ExamplesSettings settings;
+  private final @Nullable ExamplesSettings settings;
   private final ExamplesStub stub;
 
   /** Constructs an instance of ExamplesClient with default settings. */
@@ -290,7 +300,7 @@ public class ExamplesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ExamplesSettings getSettings() {
+  public final @Nullable ExamplesSettings getSettings() {
     return settings;
   }
 
@@ -309,7 +319,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   Example example = Example.newBuilder().build();
@@ -322,7 +332,7 @@ public class ExamplesClient implements BackgroundResource {
    * @param example Required. The example to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Example createExample(PlaybookName parent, Example example) {
+  public final Example createExample(@Nullable PlaybookName parent, Example example) {
     CreateExampleRequest request =
         CreateExampleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -342,7 +352,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   String parent =
    *       PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
@@ -373,7 +383,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   CreateExampleRequest request =
    *       CreateExampleRequest.newBuilder()
@@ -394,7 +404,13 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an example in the specified playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createExample(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExamplesSettings}.
+   *
+   * <p>Creates an example in the specified playbook.
    *
    * <p>Sample code:
    *
@@ -403,7 +419,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   CreateExampleRequest request =
    *       CreateExampleRequest.newBuilder()
@@ -432,7 +448,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ExampleName name =
    *       ExampleName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[EXAMPLE]");
@@ -444,7 +460,7 @@ public class ExamplesClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;/examples/&lt;ExampleID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteExample(ExampleName name) {
+  public final void deleteExample(@Nullable ExampleName name) {
     DeleteExampleRequest request =
         DeleteExampleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteExample(request);
@@ -461,7 +477,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   String name =
    *       ExampleName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[EXAMPLE]")
@@ -490,7 +506,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   DeleteExampleRequest request =
    *       DeleteExampleRequest.newBuilder()
@@ -511,7 +527,13 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified example.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteExample(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExamplesSettings}.
+   *
+   * <p>Deletes the specified example.
    *
    * <p>Sample code:
    *
@@ -520,7 +542,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   DeleteExampleRequest request =
    *       DeleteExampleRequest.newBuilder()
@@ -549,7 +571,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   for (Example element : examplesClient.listExamples(parent).iterateAll()) {
@@ -562,7 +584,7 @@ public class ExamplesClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListExamplesPagedResponse listExamples(PlaybookName parent) {
+  public final ListExamplesPagedResponse listExamples(@Nullable PlaybookName parent) {
     ListExamplesRequest request =
         ListExamplesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -581,7 +603,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   String parent =
    *       PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
@@ -611,7 +633,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -645,7 +667,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -670,7 +692,14 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of examples in the specified playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExamples(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExamplesSettings}.
+   *
+   * <p>Returns a list of examples in the specified playbook.
    *
    * <p>Sample code:
    *
@@ -679,7 +708,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -719,7 +748,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ExampleName name =
    *       ExampleName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[EXAMPLE]");
@@ -731,7 +760,7 @@ public class ExamplesClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;/examples/&lt;ExampleID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Example getExample(ExampleName name) {
+  public final Example getExample(@Nullable ExampleName name) {
     GetExampleRequest request =
         GetExampleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getExample(request);
@@ -748,7 +777,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   String name =
    *       ExampleName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[EXAMPLE]")
@@ -777,7 +806,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   GetExampleRequest request =
    *       GetExampleRequest.newBuilder()
@@ -798,7 +827,13 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified example.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExample(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExamplesSettings}.
+   *
+   * <p>Retrieves the specified example.
    *
    * <p>Sample code:
    *
@@ -807,7 +842,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   GetExampleRequest request =
    *       GetExampleRequest.newBuilder()
@@ -836,7 +871,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   Example example = Example.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -866,7 +901,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   UpdateExampleRequest request =
    *       UpdateExampleRequest.newBuilder()
@@ -886,7 +921,13 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the specified example.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateExample(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExamplesSettings}.
+   *
+   * <p>Update the specified example.
    *
    * <p>Sample code:
    *
@@ -895,7 +936,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   UpdateExampleRequest request =
    *       UpdateExampleRequest.newBuilder()
@@ -935,7 +976,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -980,7 +1021,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1004,7 +1045,14 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExamplesSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1025,7 +1073,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1064,7 +1112,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = examplesClient.getLocation(request);
@@ -1080,7 +1128,13 @@ public class ExamplesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExamplesSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1089,7 +1143,7 @@ public class ExamplesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExamplesClient examplesClient = ExamplesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = examplesClient.getLocationCallable().futureCall(request);
@@ -1160,8 +1214,8 @@ public class ExamplesClient implements BackgroundResource {
       extends AbstractPage<ListExamplesRequest, ListExamplesResponse, Example, ListExamplesPage> {
 
     private ListExamplesPage(
-        PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
-        ListExamplesResponse response) {
+        @Nullable PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
+        @Nullable ListExamplesResponse response) {
       super(context, response);
     }
 
@@ -1171,14 +1225,14 @@ public class ExamplesClient implements BackgroundResource {
 
     @Override
     protected ListExamplesPage createPage(
-        PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
-        ListExamplesResponse response) {
+        @Nullable PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
+        @Nullable ListExamplesResponse response) {
       return new ListExamplesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExamplesPage> createPageAsync(
-        PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
+        @Nullable PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
         ApiFuture<ListExamplesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1192,7 +1246,8 @@ public class ExamplesClient implements BackgroundResource {
           ListExamplesPage,
           ListExamplesFixedSizeCollection> {
 
-    private ListExamplesFixedSizeCollection(List<ListExamplesPage> pages, int collectionSize) {
+    private ListExamplesFixedSizeCollection(
+        @Nullable List<ListExamplesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1202,7 +1257,7 @@ public class ExamplesClient implements BackgroundResource {
 
     @Override
     protected ListExamplesFixedSizeCollection createCollection(
-        List<ListExamplesPage> pages, int collectionSize) {
+        @Nullable List<ListExamplesPage> pages, int collectionSize) {
       return new ListExamplesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1236,8 +1291,8 @@ public class ExamplesClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1247,14 +1302,14 @@ public class ExamplesClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1268,7 +1323,8 @@ public class ExamplesClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1278,7 +1334,7 @@ public class ExamplesClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

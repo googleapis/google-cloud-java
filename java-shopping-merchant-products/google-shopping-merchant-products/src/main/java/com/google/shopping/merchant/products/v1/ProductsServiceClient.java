@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
  *   ProductName name = ProductName.of("[ACCOUNT]", "[PRODUCT]");
  *   Product response = productsServiceClient.getProduct(name);
@@ -109,8 +110,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProductsServiceSettings to
  * create(). For example:
@@ -122,13 +124,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProductsServiceSettings productsServiceSettings =
  *     ProductsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProductsServiceClient productsServiceClient =
  *     ProductsServiceClient.create(productsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -138,11 +143,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProductsServiceSettings productsServiceSettings =
  *     ProductsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProductsServiceClient productsServiceClient =
  *     ProductsServiceClient.create(productsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -153,11 +161,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProductsServiceSettings productsServiceSettings =
  *     ProductsServiceSettings.newHttpJsonBuilder().build();
  * ProductsServiceClient productsServiceClient =
  *     ProductsServiceClient.create(productsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -165,7 +175,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ProductsServiceClient implements BackgroundResource {
-  private final ProductsServiceSettings settings;
+  private final @Nullable ProductsServiceSettings settings;
   private final ProductsServiceStub stub;
 
   /** Constructs an instance of ProductsServiceClient with default settings. */
@@ -205,7 +215,7 @@ public class ProductsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ProductsServiceSettings getSettings() {
+  public final @Nullable ProductsServiceSettings getSettings() {
     return settings;
   }
 
@@ -227,7 +237,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   ProductName name = ProductName.of("[ACCOUNT]", "[PRODUCT]");
    *   Product response = productsServiceClient.getProduct(name);
@@ -262,7 +272,7 @@ public class ProductsServiceClient implements BackgroundResource {
    *     `accounts/123/products/online~en~US~sku123`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Product getProduct(ProductName name) {
+  public final Product getProduct(@Nullable ProductName name) {
     GetProductRequest request =
         GetProductRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProduct(request);
@@ -282,7 +292,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   String name = ProductName.of("[ACCOUNT]", "[PRODUCT]").toString();
    *   Product response = productsServiceClient.getProduct(name);
@@ -336,7 +346,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   GetProductRequest request =
    *       GetProductRequest.newBuilder()
@@ -355,7 +365,13 @@ public class ProductsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the processed product from your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProduct(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProductsServiceSettings}.
+   *
+   * <p>Retrieves the processed product from your Merchant Center account.
    *
    * <p>After inserting, updating, or deleting a product input, it may take several minutes before
    * the updated final product can be retrieved.
@@ -367,7 +383,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   GetProductRequest request =
    *       GetProductRequest.newBuilder()
@@ -399,7 +415,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (Product element : productsServiceClient.listProducts(parent).iterateAll()) {
@@ -412,7 +428,7 @@ public class ProductsServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProductsPagedResponse listProducts(AccountName parent) {
+  public final ListProductsPagedResponse listProducts(@Nullable AccountName parent) {
     ListProductsRequest request =
         ListProductsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -436,7 +452,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (Product element : productsServiceClient.listProducts(parent).iterateAll()) {
@@ -470,7 +486,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   ListProductsRequest request =
    *       ListProductsRequest.newBuilder()
@@ -507,7 +523,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   ListProductsRequest request =
    *       ListProductsRequest.newBuilder()
@@ -531,9 +547,16 @@ public class ProductsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the processed products in your Merchant Center account. The response might contain fewer
-   * items than specified by `pageSize`. Rely on `pageToken` to determine if there are more items to
-   * be requested.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductsServiceSettings}.
+   *
+   * <p>Lists the processed products in your Merchant Center account. The response might contain
+   * fewer items than specified by `pageSize`. Rely on `pageToken` to determine if there are more
+   * items to be requested.
    *
    * <p>After inserting, updating, or deleting a product input, it may take several minutes before
    * the updated processed product can be retrieved.
@@ -545,7 +568,7 @@ public class ProductsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductsServiceClient productsServiceClient = ProductsServiceClient.create()) {
    *   ListProductsRequest request =
    *       ListProductsRequest.newBuilder()
@@ -630,8 +653,8 @@ public class ProductsServiceClient implements BackgroundResource {
       extends AbstractPage<ListProductsRequest, ListProductsResponse, Product, ListProductsPage> {
 
     private ListProductsPage(
-        PageContext<ListProductsRequest, ListProductsResponse, Product> context,
-        ListProductsResponse response) {
+        @Nullable PageContext<ListProductsRequest, ListProductsResponse, Product> context,
+        @Nullable ListProductsResponse response) {
       super(context, response);
     }
 
@@ -641,14 +664,14 @@ public class ProductsServiceClient implements BackgroundResource {
 
     @Override
     protected ListProductsPage createPage(
-        PageContext<ListProductsRequest, ListProductsResponse, Product> context,
-        ListProductsResponse response) {
+        @Nullable PageContext<ListProductsRequest, ListProductsResponse, Product> context,
+        @Nullable ListProductsResponse response) {
       return new ListProductsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProductsPage> createPageAsync(
-        PageContext<ListProductsRequest, ListProductsResponse, Product> context,
+        @Nullable PageContext<ListProductsRequest, ListProductsResponse, Product> context,
         ApiFuture<ListProductsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -662,7 +685,8 @@ public class ProductsServiceClient implements BackgroundResource {
           ListProductsPage,
           ListProductsFixedSizeCollection> {
 
-    private ListProductsFixedSizeCollection(List<ListProductsPage> pages, int collectionSize) {
+    private ListProductsFixedSizeCollection(
+        @Nullable List<ListProductsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -672,7 +696,7 @@ public class ProductsServiceClient implements BackgroundResource {
 
     @Override
     protected ListProductsFixedSizeCollection createCollection(
-        List<ListProductsPage> pages, int collectionSize) {
+        @Nullable List<ListProductsPage> pages, int collectionSize) {
       return new ListProductsFixedSizeCollection(pages, collectionSize);
     }
   }

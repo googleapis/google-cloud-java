@@ -61,6 +61,7 @@ import com.google.cloud.geminidataanalytics.v1beta.Message;
 import com.google.cloud.geminidataanalytics.v1beta.QueryDataRequest;
 import com.google.cloud.geminidataanalytics.v1beta.QueryDataResponse;
 import com.google.cloud.geminidataanalytics.v1beta.StorageMessage;
+import com.google.cloud.geminidataanalytics.v1beta.UpdateConversationRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
 import com.google.cloud.location.ListLocationsResponse;
@@ -75,6 +76,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -92,8 +94,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createConversation:
  *
  * <pre>{@code
@@ -101,7 +103,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataChatServiceStubSettings.Builder dataChatServiceSettingsBuilder =
  *     DataChatServiceStubSettings.newBuilder();
  * dataChatServiceSettingsBuilder
@@ -123,9 +125,8 @@ import org.jspecify.annotations.NullMarked;
  * DataChatServiceStubSettings dataChatServiceSettings = dataChatServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @BetaApi
@@ -140,6 +141,8 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
   private final UnaryCallSettings<CreateConversationRequest, Conversation>
       createConversationSettings;
   private final UnaryCallSettings<DeleteConversationRequest, Empty> deleteConversationSettings;
+  private final UnaryCallSettings<UpdateConversationRequest, Conversation>
+      updateConversationSettings;
   private final UnaryCallSettings<GetConversationRequest, Conversation> getConversationSettings;
   private final PagedCallSettings<
           ListConversationsRequest, ListConversationsResponse, ListConversationsPagedResponse>
@@ -330,6 +333,11 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
     return deleteConversationSettings;
   }
 
+  /** Returns the object with the settings used for calls to updateConversation. */
+  public UnaryCallSettings<UpdateConversationRequest, Conversation> updateConversationSettings() {
+    return updateConversationSettings;
+  }
+
   /** Returns the object with the settings used for calls to getConversation. */
   public UnaryCallSettings<GetConversationRequest, Conversation> getConversationSettings() {
     return getConversationSettings;
@@ -463,7 +471,7 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -478,6 +486,7 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
     chatSettings = settingsBuilder.chatSettings().build();
     createConversationSettings = settingsBuilder.createConversationSettings().build();
     deleteConversationSettings = settingsBuilder.deleteConversationSettings().build();
+    updateConversationSettings = settingsBuilder.updateConversationSettings().build();
     getConversationSettings = settingsBuilder.getConversationSettings().build();
     listConversationsSettings = settingsBuilder.listConversationsSettings().build();
     listMessagesSettings = settingsBuilder.listMessagesSettings().build();
@@ -503,6 +512,8 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
         createConversationSettings;
     private final UnaryCallSettings.Builder<DeleteConversationRequest, Empty>
         deleteConversationSettings;
+    private final UnaryCallSettings.Builder<UpdateConversationRequest, Conversation>
+        updateConversationSettings;
     private final UnaryCallSettings.Builder<GetConversationRequest, Conversation>
         getConversationSettings;
     private final PagedCallSettings.Builder<
@@ -538,10 +549,10 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
               .setInitialRetryDelayDuration(Duration.ofMillis(1000L))
               .setRetryDelayMultiplier(1.3)
               .setMaxRetryDelayDuration(Duration.ofMillis(10000L))
-              .setInitialRpcTimeoutDuration(Duration.ofMillis(600000L))
+              .setInitialRpcTimeoutDuration(Duration.ofMillis(1800000L))
               .setRpcTimeoutMultiplier(1.0)
-              .setMaxRpcTimeoutDuration(Duration.ofMillis(600000L))
-              .setTotalTimeoutDuration(Duration.ofMillis(600000L))
+              .setMaxRpcTimeoutDuration(Duration.ofMillis(1800000L))
+              .setTotalTimeoutDuration(Duration.ofMillis(1800000L))
               .build();
       definitions.put("retry_policy_0_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
@@ -551,12 +562,13 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       chatSettings = ServerStreamingCallSettings.newBuilder();
       createConversationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteConversationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateConversationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getConversationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listConversationsSettings = PagedCallSettings.newBuilder(LIST_CONVERSATIONS_PAGE_STR_FACT);
       listMessagesSettings = PagedCallSettings.newBuilder(LIST_MESSAGES_PAGE_STR_FACT);
@@ -568,6 +580,7 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               createConversationSettings,
               deleteConversationSettings,
+              updateConversationSettings,
               getConversationSettings,
               listConversationsSettings,
               listMessagesSettings,
@@ -583,6 +596,7 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
       chatSettings = settings.chatSettings.toBuilder();
       createConversationSettings = settings.createConversationSettings.toBuilder();
       deleteConversationSettings = settings.deleteConversationSettings.toBuilder();
+      updateConversationSettings = settings.updateConversationSettings.toBuilder();
       getConversationSettings = settings.getConversationSettings.toBuilder();
       listConversationsSettings = settings.listConversationsSettings.toBuilder();
       listMessagesSettings = settings.listMessagesSettings.toBuilder();
@@ -594,6 +608,7 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               createConversationSettings,
               deleteConversationSettings,
+              updateConversationSettings,
               getConversationSettings,
               listConversationsSettings,
               listMessagesSettings,
@@ -639,6 +654,11 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
 
       builder
           .deleteConversationSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateConversationSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -705,6 +725,12 @@ public class DataChatServiceStubSettings extends StubSettings<DataChatServiceStu
     public UnaryCallSettings.Builder<DeleteConversationRequest, Empty>
         deleteConversationSettings() {
       return deleteConversationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateConversation. */
+    public UnaryCallSettings.Builder<UpdateConversationRequest, Conversation>
+        updateConversationSettings() {
+      return updateConversationSettings;
     }
 
     /** Returns the builder for the settings used for calls to getConversation. */

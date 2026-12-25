@@ -38,7 +38,9 @@ option ruby_package = "Google::Cloud::VectorSearch::V1beta";
 service DataObjectSearchService {
   option (google.api.default_host) = "vectorsearch.googleapis.com";
   option (google.api.oauth_scopes) =
-      "https://www.googleapis.com/auth/cloud-platform";
+      "https://www.googleapis.com/auth/cloud-platform,"
+      "https://www.googleapis.com/auth/vectorsearch,"
+      "https://www.googleapis.com/auth/vectorsearch.readonly";
 
   // Searches data objects.
   rpc SearchDataObjects(SearchDataObjectsRequest)
@@ -86,15 +88,27 @@ enum AggregationMethod {
   COUNT = 1;
 }
 
-// Defines a output fields struct for data in DataObject.
+// Defines an output fields struct for data in DataObject.
+//
+// Output fields are opt-in. A search or query result contains only the data
+// object name and ID, plus the fields listed here. If this message is unset or
+// a list is empty, the corresponding part of the data object (`data`,
+// `vectors` or metadata) is omitted from the result; it is not an indication
+// that the stored data object is empty. Use `"*"` in a list to return all
+// fields of that kind.
 message OutputFields {
-  // Optional. The fields from the data fields to include in the output.
+  // Optional. The fields from the data fields to include in the output. Use
+  // `"*"` to include all data fields. If empty, `data` is omitted from results.
   repeated string data_fields = 1 [(google.api.field_behavior) = OPTIONAL];
 
-  // Optional. The fields from the vector fields to include in the output.
+  // Optional. The fields from the vector fields to include in the output. Use
+  // `"*"` to include all vector fields. If empty, `vectors` is omitted from
+  // results.
   repeated string vector_fields = 2 [(google.api.field_behavior) = OPTIONAL];
 
-  // Optional. The fields from the DataObject metadata to include in the output.
+  // Optional. The DataObject metadata fields to include in the output:
+  // `create_time`, `update_time` and `etag`. Use `"*"` to include all metadata
+  // fields. If empty, these fields are omitted from results.
   repeated string metadata_fields = 3 [(google.api.field_behavior) = OPTIONAL];
 }
 
@@ -106,11 +120,20 @@ message SearchHint {
     message DenseScannParams {
       // Optional. Dense ANN param overrides to control recall and latency.
       // The percentage of leaves to search, in the range [0, 100].
+      // Not supported for `STORAGE_OPTIMIZED` indexes.
+      // Cannot be set together with `target_recall`.
       int32 search_leaves_pct = 1 [(google.api.field_behavior) = OPTIONAL];
 
       // Optional. The number of initial candidates. Must be a positive integer
-      // (> 0).
+      // (> 0). Not supported for `STORAGE_OPTIMIZED` indexes. Cannot be set
+      // together with `target_recall`.
       int32 initial_candidate_count = 2
+          [(google.api.field_behavior) = OPTIONAL];
+
+      // Optional. The target recall for the search. Must be a double in the
+      // range [0, 1]. While the search aims to achieve this level of recall, it
+      // is not guaranteed.
+      optional double target_recall = 3
           [(google.api.field_behavior) = OPTIONAL];
     }
 
@@ -188,8 +211,34 @@ message VectorSearch {
   // Required. The vector field to search.
   string search_field = 8 [(google.api.field_behavior) = REQUIRED];
 
-  // Optional. A JSON filter expression, e.g. {"genre": {"$eq": "sci-fi"}},
-  // represented as a google.protobuf.Struct.
+  // Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
+  // represented as a `google.protobuf.Struct`.
+  //
+  // An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+  // object in the filter must have exactly one key: either a field name mapped
+  // to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+  // or `$or` with a list of filters, or `$not` with one filter. Field
+  // operators and their values: `$eq` and `$ne` take a string, number or bool;
+  // `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+  // take a list of strings; `$exists` takes a bool. Several keys in one object
+  // (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+  // use `$and` and `$eq` instead.
+  //
+  // Logical operators can be nested at most 2 levels deep, e.g.
+  // `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+  // filters are rejected with `INVALID_ARGUMENT`.
+  //
+  // Which filters are accepted depends on how the search is served. If it is
+  // served by an approximate nearest neighbor (ANN) index (by default when a
+  // ready index exists on `search_field`, or when one is selected via
+  // `search_hint.index_hint`), every filtered field must be listed in
+  // `Index.filter_fields` at index creation, `$or` and `$all` are accepted
+  // only at the top level of the filter, and `$not` and `$exists` are not
+  // supported. Not every unsupported filter is rejected: most produce
+  // `INVALID_ARGUMENT`, but some are silently ignored, so do not rely on the
+  // error. If no ready index exists on `search_field`, or if
+  // `search_hint.knn_hint` is set, the search is served by K-Nearest Neighbor
+  // (KNN) search, which has none of these filter restrictions.
   google.protobuf.Struct filter = 4 [(google.api.field_behavior) = OPTIONAL];
 
   // Optional. The number of nearest neighbors to return.
@@ -210,21 +259,53 @@ message VectorSearch {
 
 // Defines a semantic search operation.
 message SemanticSearch {
-  // Required. The query text, which is used to generate an embedding according
+  // Optional. The query text, which is used to generate an embedding according
   // to the embedding model specified in the collection config.
-  string search_text = 1 [(google.api.field_behavior) = REQUIRED];
+  //
+  // Required when using the text search mode.
+  string search_text = 1 [(google.api.field_behavior) = OPTIONAL];
 
   // Required. The vector field to search.
   string search_field = 2 [(google.api.field_behavior) = REQUIRED];
 
-  // Required. The task type of the query embedding.
-  EmbeddingTaskType task_type = 5 [(google.api.field_behavior) = REQUIRED];
+  // Optional. The task type of the query embedding. Must be specified for
+  // text-only embedding models, see
+  // <https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/task-types>
+  // Not needed for multi modal embedding models, see
+  // <https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-multimodal-embeddings#specify-task-instructions>
+  EmbeddingTaskType task_type = 5 [(google.api.field_behavior) = OPTIONAL];
 
   // Optional. The fields to return in the search results.
   OutputFields output_fields = 3 [(google.api.field_behavior) = OPTIONAL];
 
-  // Optional. A JSON filter expression, e.g. {"genre": {"$eq": "sci-fi"}},
-  // represented as a google.protobuf.Struct.
+  // Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
+  // represented as a `google.protobuf.Struct`.
+  //
+  // An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+  // object in the filter must have exactly one key: either a field name mapped
+  // to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+  // or `$or` with a list of filters, or `$not` with one filter. Field
+  // operators and their values: `$eq` and `$ne` take a string, number or bool;
+  // `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+  // take a list of strings; `$exists` takes a bool. Several keys in one object
+  // (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+  // use `$and` and `$eq` instead.
+  //
+  // Logical operators can be nested at most 2 levels deep, e.g.
+  // `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+  // filters are rejected with `INVALID_ARGUMENT`.
+  //
+  // Which filters are accepted depends on how the search is served. If it is
+  // served by an approximate nearest neighbor (ANN) index (by default when a
+  // ready index exists on `search_field`, or when one is selected via
+  // `search_hint.index_hint`), every filtered field must be listed in
+  // `Index.filter_fields` at index creation, `$or` and `$all` are accepted
+  // only at the top level of the filter, and `$not` and `$exists` are not
+  // supported. Not every unsupported filter is rejected: most produce
+  // `INVALID_ARGUMENT`, but some are silently ignored, so do not rely on the
+  // error. If no ready index exists on `search_field`, or if
+  // `search_hint.knn_hint` is set, the search is served by K-Nearest Neighbor
+  // (KNN) search, which has none of these filter restrictions.
   google.protobuf.Struct filter = 6 [(google.api.field_behavior) = OPTIONAL];
 
   // Optional. The number of data objects to return.
@@ -238,6 +319,56 @@ message SemanticSearch {
 
 // Defines a text search operation.
 message TextSearch {
+  // Specifies how to sort search results by a single key. Multiple specs on a
+  // request act as successive tie-breakers.
+  message SortSpec {
+    // The direction in which to sort.
+    enum Direction {
+      // Defaults to `ASC` for a `field` key and `DESC` for a `relevance` key.
+      DIRECTION_UNSPECIFIED = 0;
+
+      // Ascending order.
+      ASC = 1;
+
+      // Descending order.
+      DESC = 2;
+    }
+
+    // The key to sort by.
+    oneof key {
+      // Optional. The data field to sort by.
+      string field = 1 [(google.api.field_behavior) = OPTIONAL];
+
+      // Optional. If `true`, sort by the relevance score.
+      bool relevance = 2 [(google.api.field_behavior) = OPTIONAL];
+    }
+
+    // Optional. The sort direction. If unset, defaults to `ASC` when sorting by
+    // `field` and `DESC` when sorting by `relevance`. Note that `relevance`
+    // must be sorted in descending order; specifying `ASC` with `relevance`
+    // returns an `INVALID_ARGUMENT` error.
+    Direction direction = 3 [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  // Specifies a facet to compute over the matched results. `value` facets
+  // require a scalar string, number, integer or boolean field; `range` facets
+  // require a scalar number or integer field. Other field types are rejected
+  // with `FAILED_PRECONDITION`, and fields not in the collection's
+  // `data_schema` with `INVALID_ARGUMENT`.
+  message FacetSpec {
+    // The type of facet to compute.
+    oneof facet_type {
+      // Optional. Counts of distinct field values.
+      ValueFacet value = 2 [(google.api.field_behavior) = OPTIONAL];
+
+      // Optional. Counts over bucketed numeric ranges.
+      RangeFacet range = 3 [(google.api.field_behavior) = OPTIONAL];
+    }
+
+    // Required. The data field to group by.
+    string field = 1 [(google.api.field_behavior) = REQUIRED];
+  }
+
   // Optional. The query text. Required when using the default text search mode.
   string search_text = 1 [(google.api.field_behavior) = OPTIONAL];
 
@@ -253,7 +384,180 @@ message TextSearch {
 
   // Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
   // represented as a `google.protobuf.Struct`.
+  //
+  // An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+  // object in the filter must have exactly one key: either a field name mapped
+  // to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+  // or `$or` with a list of filters, or `$not` with one filter. Field
+  // operators and their values: `$eq` and `$ne` take a string, number or bool;
+  // `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+  // take a list of strings; `$exists` takes a bool. Several keys in one object
+  // (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+  // use `$and` and `$eq` instead.
+  //
+  // Logical operators can be nested at most 2 levels deep, e.g.
+  // `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+  // filters are rejected with `INVALID_ARGUMENT`.
   google.protobuf.Struct filter = 5 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. Structured query definition. When set, `search_text` and
+  // `data_field_names` must be left empty; otherwise the request will be
+  // rejected with an `INVALID_ARGUMENT` error. Conversely, when
+  // `structured_query` is unset, both `search_text` and `data_field_names`
+  // are required.
+  StructuredQuery structured_query = 6 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. The order in which to sort the search results. Each entry is
+  // applied as a successive tie-breaker. If empty, results are sorted by
+  // relevance score.
+  repeated SortSpec sorts = 7 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. The facets to compute over the matched results. Facets are
+  // computed over the full match set, independent of `top_k`. By default, at
+  // most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+  repeated FacetSpec facets = 8 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. If true, the total number of matched results is returned in
+  // `SearchDataObjectsResponse.total_count`, computed over the full match set,
+  // independent of `top_k`.
+  bool return_total_count = 9 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// A structured query for text search. Allows expressing field-targeted text
+// queries combined via boolean operators, with optional per-node boosting.
+message StructuredQuery {
+  // The type of query to execute.
+  oneof query_type {
+    // Optional. A leaf-level text query.
+    TextQuery text = 1 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. A query that applies a unary operator to a sub-query.
+    UnaryQuery unary = 2 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. A query that combines multiple sub-queries with a boolean
+    // operator.
+    CombinedQuery combine = 3 [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  // Optional. Optional multiplier applied to this query node's contribution to
+  // the final relevance score. Must be non-negative; if unset or 0, defaults
+  // to 1.0. Values greater than 1.0 increase its influence on ranking, values
+  // between 0.0 and 1.0 decrease it.
+  float boost = 4 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// A leaf-level text query targeting one or more data fields. When multiple
+// fields are specified, this is equivalent to combining per-field matches with
+// an OR operator (i.e. the query matches if the text is found in any of the
+// listed fields).
+message TextQuery {
+  // The matching strategy to apply when comparing `text` against the content
+  // of `fields`.
+  enum MatchType {
+    // Defaults to `TEXT`.
+    MATCH_TYPE_UNSPECIFIED = 0;
+
+    // Treats `text` as individual search terms combined with an implicit
+    // AND: every term must appear in the field, in any order and any
+    // position. Case-insensitive.
+    TEXT = 1;
+
+    // Matches only when the entire field value is exactly equal to `text`.
+    EXACT = 2;
+  }
+
+  // Required. The text to search for.
+  string text = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The data fields to search against.
+  repeated string fields = 2 [(google.api.field_behavior) = REQUIRED];
+
+  // Optional. The matching strategy to apply for this query. If unset, defaults
+  // to `TEXT`.
+  MatchType match_type = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. The query enhancement settings to apply for this query.
+  QueryEnhancement query_enhancement = 4
+      [(google.api.field_behavior) = OPTIONAL];
+}
+
+// Query enhancement settings. When enabled, expands the search terms with
+// stemming, synonyms, and spelling corrections, and removes stop words.
+message QueryEnhancement {
+  // Optional. Whether query enhancement is enabled.
+  bool enabled = 1 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. The IETF BCP 47 language tag, such as "en-US", for query
+  // enhancement. If unset, the language is detected automatically. See
+  // <https://en.wikipedia.org/wiki/IETF_language_tag>.
+  string language_code = 2 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// A query that applies a unary operator to a sub-query.
+message UnaryQuery {
+  // Unary operators applicable to a sub-query.
+  enum Operator {
+    // Default value. This value is unused.
+    OPERATOR_UNSPECIFIED = 0;
+
+    // Negates the sub-query.
+    NOT = 1;
+  }
+
+  // Required. The unary operator to apply.
+  Operator op = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The sub-query the operator is applied to.
+  StructuredQuery sub_query = 2 [(google.api.field_behavior) = REQUIRED];
+}
+
+// A query that combines multiple sub-queries with a boolean operator.
+message CombinedQuery {
+  // Boolean operators used to combine sub-queries.
+  enum Operator {
+    // Default value. This value is unused.
+    OPERATOR_UNSPECIFIED = 0;
+
+    // All sub-queries must match.
+    AND = 1;
+
+    // At least one sub-query must match.
+    OR = 2;
+  }
+
+  // Required. The boolean operator used to combine the sub-queries.
+  Operator op = 1 [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The sub-queries to be combined.
+  repeated StructuredQuery sub_queries = 2
+      [(google.api.field_behavior) = REQUIRED];
+}
+
+// A facet that groups results by distinct field value and counts each.
+message ValueFacet {
+  // Optional. Maximum number of buckets to return, in [0, 1000]; 0 defaults to
+  // 1000. Buckets are ordered by count descending, keeping the highest-count
+  // buckets.
+  int32 max_bucket_count = 1 [(google.api.field_behavior) = OPTIONAL];
+}
+
+// A facet that groups results into buckets over numeric ranges and counts
+// each.
+message RangeFacet {
+  // A numeric range bucket, `[start_value, end_value)`.
+  message Range {
+    // Optional. The inclusive start value. If unset, the range is unbounded
+    // below.
+    optional double start_value = 1 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. The exclusive end value. If unset, the range is unbounded
+    // above.
+    optional double end_value = 2 [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  // Required. The ranges to bucket into. At most 1000; more returns
+  // `INVALID_ARGUMENT`.
+  repeated Range ranges = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 // Request for performing a single search.
@@ -295,12 +599,76 @@ message SearchDataObjectsRequest {
 
 // A single search result.
 message SearchResult {
+  // Quality signals describing how this result was retrieved, combined and
+  // re-ranked. Only populated when
+  // [BatchSearchDataObjectsRequest.BatchSearchMetadataOptions.search_signals_enabled][google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.BatchSearchMetadataOptions.search_signals_enabled]
+  // is `true`.
+  message SearchResultMetadata {
+    // The rank and distance of this data object within a single search of the
+    // batch.
+    message SearchDistance {
+      // Output only. The index of the search in the
+      // [BatchSearchDataObjectsRequest.searches][google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.searches]
+      // this distance corresponds to.
+      optional int32 search_index = 1
+          [(google.api.field_behavior) = OUTPUT_ONLY];
+
+      // Output only. The order of this data object in the search's result list,
+      // starting at 1 for the top (best-ranked) result.
+      optional int32 rank = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+      // Output only. The similarity distance of this data object for the
+      // search.
+      optional double distance = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+    }
+
+    // The rank and score assigned by the Reciprocal Rank Fusion ranker when
+    // combining the results of the batch searches.
+    message RrfRankerResult {
+      // Output only. The rank of this data object after RRF combination.
+      optional int32 rank = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+      // Output only. The score of this data object after RRF combination.
+      optional double score = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+    }
+
+    // The rank and score assigned by the Vertex re-ranker.
+    message VertexRankerResult {
+      // Output only. The rank of this data object after Vertex re-ranking.
+      optional int32 rank = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+      // Output only. The score of this data object after Vertex re-ranking.
+      optional double score = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+    }
+
+    // Output only. The per-search distances for this data object, one entry per
+    // batch search that returned it.
+    repeated SearchDistance search_distances = 1
+        [(google.api.field_behavior) = OUTPUT_ONLY];
+
+    // Output only. The RRF combination signals for this data object. Only set
+    // when the request combines results using RRF.
+    RrfRankerResult rrf_ranker_result = 2
+        [(google.api.field_behavior) = OUTPUT_ONLY];
+
+    // Output only. The Vertex re-ranking signals for this data object. Only set
+    // when the request re-ranks results using the Vertex ranker.
+    VertexRankerResult vertex_ranker_result = 3
+        [(google.api.field_behavior) = OUTPUT_ONLY];
+  }
+
   // Output only. The matching data object.
   DataObject data_object = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // Output only. Similarity distance or ranker score returned by
   // BatchSearchDataObjects.
   optional double distance = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Quality signals for this result. Only populated when
+  // [BatchSearchDataObjectsRequest.BatchSearchMetadataOptions.search_signals_enabled][google.cloud.vectorsearch.v1beta.BatchSearchDataObjectsRequest.BatchSearchMetadataOptions.search_signals_enabled]
+  // is `true`.
+  SearchResultMetadata search_result_metadata = 3
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 // Metadata about the search execution.
@@ -333,6 +701,31 @@ message SearchResponseMetadata {
       [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
+// The computed facet counts for a single field.
+message FacetResult {
+  // A single facet bucket and its count.
+  message Bucket {
+    // The bucket key.
+    oneof key {
+      // Output only. A distinct field value, for value facets.
+      string value = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+      // Output only. A numeric range, for range facets.
+      RangeFacet.Range range = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+    }
+
+    // Output only. The number of matched results in this bucket.
+    int64 count = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  }
+
+  // Output only. The data field these facets are computed over.
+  string field = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. The computed buckets. Value facets: ordered by count
+  // descending. Range facets: one bucket per requested range, in request order.
+  repeated Bucket buckets = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
 // Response for a search request.
 message SearchDataObjectsResponse {
   // Output only. The list of dataObjects that match the search criteria.
@@ -346,6 +739,14 @@ message SearchDataObjectsResponse {
   // Output only. Metadata about the search execution.
   SearchResponseMetadata search_response_metadata = 3
       [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. The computed facets, one per requested `FacetSpec`.
+  repeated FacetResult facet_results = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. The total number of results matching the query, populated only
+  // when `return_total_count` was set on the request.
+  int64 total_count = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 // Request message for
@@ -360,8 +761,22 @@ message AggregateDataObjectsRequest {
     }
   ];
 
-  // Optional. A JSON filter expression, e.g. {"genre": {"$eq": "sci-fi"}},
-  // represented as a google.protobuf.Struct.
+  // Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
+  // represented as a `google.protobuf.Struct`.
+  //
+  // An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+  // object in the filter must have exactly one key: either a field name mapped
+  // to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+  // or `$or` with a list of filters, or `$not` with one filter. Field
+  // operators and their values: `$eq` and `$ne` take a string, number or bool;
+  // `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+  // take a list of strings; `$exists` takes a bool. Several keys in one object
+  // (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+  // use `$and` and `$eq` instead.
+  //
+  // Logical operators can be nested at most 2 levels deep, e.g.
+  // `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+  // filters are rejected with `INVALID_ARGUMENT`.
   google.protobuf.Struct filter = 2 [(google.api.field_behavior) = OPTIONAL];
 
   // Required. The aggregation method to apply to the query.
@@ -388,8 +803,22 @@ message QueryDataObjectsRequest {
     }
   ];
 
-  // Optional. A JSON filter expression, e.g. {"genre": {"$eq": "sci-fi"}},
-  // represented as a google.protobuf.Struct.
+  // Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
+  // represented as a `google.protobuf.Struct`.
+  //
+  // An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+  // object in the filter must have exactly one key: either a field name mapped
+  // to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+  // or `$or` with a list of filters, or `$not` with one filter. Field
+  // operators and their values: `$eq` and `$ne` take a string, number or bool;
+  // `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+  // take a list of strings; `$exists` takes a bool. Several keys in one object
+  // (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+  // use `$and` and `$eq` instead.
+  //
+  // Logical operators can be nested at most 2 levels deep, e.g.
+  // `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+  // filters are rejected with `INVALID_ARGUMENT`.
   google.protobuf.Struct filter = 2 [(google.api.field_behavior) = OPTIONAL];
 
   // Optional. Mask specifying which fields to return.
@@ -425,6 +854,40 @@ message QueryDataObjectsResponse {
 message BatchSearchDataObjectsRequest {
   // Options for combining the results of the batch search operations.
   message CombineResultsOptions {
+    // Sort specification applied to the merged combine results, before
+    // `top_k` truncation. Sorting runs after the ranker and reranker, so
+    // their scoring quality is unaffected.
+    message SortSpec {
+      // The direction in which to sort.
+      enum Direction {
+        // Defaults to `ASC` for a `field` key.
+        DIRECTION_UNSPECIFIED = 0;
+
+        // Ascending order.
+        ASC = 1;
+
+        // Descending order.
+        DESC = 2;
+      }
+
+      // The key to sort by.
+      oneof key {
+        // Optional. The data field to sort by, resolved against the
+        // collection's data schema. Supports nested (dotted) paths, e.g.
+        // `"product.price"`.
+        //
+        // String values are compared in UTF-8 lexicographic (case-sensitive)
+        // order; numeric values are compared as doubles; boolean values as
+        // `false < true`. Missing values sort to the end regardless of
+        // `direction`.
+        string field = 1 [(google.api.field_behavior) = OPTIONAL];
+      }
+
+      // Optional. The sort direction. If unset, defaults to `ASC` when sorting
+      // by `field`.
+      Direction direction = 2 [(google.api.field_behavior) = OPTIONAL];
+    }
+
     // Required. The ranker to use for combining the results.
     Ranker ranker = 1 [(google.api.field_behavior) = REQUIRED];
 
@@ -434,6 +897,18 @@ message BatchSearchDataObjectsRequest {
     // Optional. The number of results to return. If not set, a default value
     // will be used.
     int32 top_k = 3 [(google.api.field_behavior) = OPTIONAL];
+
+    // Optional. Ordered list of sort keys applied to merged results before
+    // `top_k` truncation. Ties on `sorts[i]` are broken by `sorts[i+1]`; the
+    // final deterministic tie-break is `data_object_id` ascending.
+    repeated SortSpec sorts = 4 [(google.api.field_behavior) = OPTIONAL];
+  }
+
+  // Options controlling which metadata is included in the search results.
+  message BatchSearchMetadataOptions {
+    // Optional. If `true`, per-result quality signals are returned in
+    // [SearchResult.search_result_metadata][google.cloud.vectorsearch.v1beta.SearchResult.search_result_metadata].
+    bool search_signals_enabled = 1 [(google.api.field_behavior) = OPTIONAL];
   }
 
   // Required. The resource name of the Collection for which to search.
@@ -450,6 +925,11 @@ message BatchSearchDataObjectsRequest {
 
   // Optional. Options for combining the results of the batch search operations.
   CombineResultsOptions combine = 3 [(google.api.field_behavior) = OPTIONAL];
+
+  // Optional. Options controlling which metadata is included in the search
+  // results.
+  BatchSearchMetadataOptions metadata_options = 4
+      [(google.api.field_behavior) = OPTIONAL];
 }
 
 // Defines a ranker to combine results from multiple searches.
@@ -475,7 +955,7 @@ message ReciprocalRankFusion {
 }
 
 // Defines a ranker using the Vertex AI ranking service.
-// See https://cloud.google.com/generative-ai-app-builder/docs/ranking for
+// See <https://cloud.google.com/generative-ai-app-builder/docs/ranking> for
 // details.
 message VertexRanker {
   // The record spec for text search.
@@ -499,7 +979,7 @@ message VertexRanker {
 
   // Required. The model used for ranking documents. The list of available
   // models is described in
-  // https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models.
+  // <https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models>.
   // Currently, only `semantic-ranker-fast@latest` is supported.
   string model = 4 [(google.api.field_behavior) = REQUIRED];
 

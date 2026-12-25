@@ -40,8 +40,10 @@ import io.opentelemetry.api.common.AttributesBuilder;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CancellationException;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
+@NullMarked
 final class ObservabilityUtils {
 
   /** Function to extract the status of the error as a canonical code. */
@@ -167,7 +169,10 @@ final class ObservabilityUtils {
     Map<String, Object> attributes = new HashMap<>();
     StatusCode.Code code = extractStatus(error);
     attributes.put(ObservabilityAttributes.RPC_RESPONSE_STATUS_ATTRIBUTE, code.toString());
-    if (transport == ApiTracerContext.Transport.HTTP) {
+    // Omit synthetic HTTP status codes when a client-side transport failure prevents receiving an
+    // HTTP response from the server.
+    if (transport == ApiTracerContext.Transport.HTTP
+        && (error == null || !ErrorTypeUtil.isClientTransportError(error))) {
       attributes.put(
           ObservabilityAttributes.HTTP_RESPONSE_STATUS_ATTRIBUTE, (long) code.getHttpStatusCode());
     }
@@ -180,8 +185,7 @@ final class ObservabilityUtils {
   }
 
   /** Function to extract the ErrorInfo payload from the error, if available */
-  @Nullable
-  static ErrorInfo extractErrorInfo(@Nullable Throwable error) {
+  static @Nullable ErrorInfo extractErrorInfo(@Nullable Throwable error) {
     if (error instanceof ApiException) {
       ApiException apiException = (ApiException) error;
       if (apiException.getErrorDetails() != null) {

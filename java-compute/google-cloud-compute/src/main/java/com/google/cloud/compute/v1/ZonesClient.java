@@ -32,10 +32,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The Zones API.
+ *
+ * <p>This client uses Zones version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -45,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ZonesClient zonesClient = ZonesClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -105,8 +108,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ZonesSettings to create(). For
  * example:
@@ -118,12 +122,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ZonesSettings zonesSettings =
  *     ZonesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ZonesClient zonesClient = ZonesClient.create(zonesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * zonesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -133,9 +140,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ZonesSettings zonesSettings = ZonesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ZonesClient zonesClient = ZonesClient.create(zonesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * zonesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -143,7 +153,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ZonesClient implements BackgroundResource {
-  private final ZonesSettings settings;
+  private final @Nullable ZonesSettings settings;
   private final ZonesStub stub;
 
   /** Constructs an instance of ZonesClient with default settings. */
@@ -181,7 +191,7 @@ public class ZonesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ZonesSettings getSettings() {
+  public final @Nullable ZonesSettings getSettings() {
     return settings;
   }
 
@@ -200,7 +210,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -228,7 +238,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   GetZoneRequest request =
    *       GetZoneRequest.newBuilder()
@@ -248,7 +258,13 @@ public class ZonesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified Zone resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZonesSettings}.
+   *
+   * <p>Returns the specified Zone resource.
    *
    * <p>Sample code:
    *
@@ -257,7 +273,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   GetZoneRequest request =
    *       GetZoneRequest.newBuilder()
@@ -285,7 +301,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   String project = "project-309310695";
    *   for (Zone element : zonesClient.list(project).iterateAll()) {
@@ -313,7 +329,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   ListZonesRequest request =
    *       ListZonesRequest.newBuilder()
@@ -322,7 +338,6 @@ public class ZonesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (Zone element : zonesClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -348,7 +363,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   ListZonesRequest request =
    *       ListZonesRequest.newBuilder()
@@ -357,7 +372,6 @@ public class ZonesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<Zone> future = zonesClient.listPagedCallable().futureCall(request);
    *   // Do something.
@@ -373,7 +387,14 @@ public class ZonesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of Zone resources available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ZonesSettings}.
+   *
+   * <p>Retrieves the list of Zone resources available to the specified project.
    *
    * <p>Sample code:
    *
@@ -382,7 +403,7 @@ public class ZonesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZonesClient zonesClient = ZonesClient.create()) {
    *   ListZonesRequest request =
    *       ListZonesRequest.newBuilder()
@@ -391,7 +412,6 @@ public class ZonesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     ZoneList response = zonesClient.listCallable().call(request);
@@ -461,7 +481,9 @@ public class ZonesClient implements BackgroundResource {
 
   public static class ListPage extends AbstractPage<ListZonesRequest, ZoneList, Zone, ListPage> {
 
-    private ListPage(PageContext<ListZonesRequest, ZoneList, Zone> context, ZoneList response) {
+    private ListPage(
+        @Nullable PageContext<ListZonesRequest, ZoneList, Zone> context,
+        @Nullable ZoneList response) {
       super(context, response);
     }
 
@@ -471,13 +493,15 @@ public class ZonesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListZonesRequest, ZoneList, Zone> context, ZoneList response) {
+        @Nullable PageContext<ListZonesRequest, ZoneList, Zone> context,
+        @Nullable ZoneList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListZonesRequest, ZoneList, Zone> context, ApiFuture<ZoneList> futureResponse) {
+        @Nullable PageContext<ListZonesRequest, ZoneList, Zone> context,
+        ApiFuture<ZoneList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
   }
@@ -486,7 +510,7 @@ public class ZonesClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListZonesRequest, ZoneList, Zone, ListPage, ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -495,7 +519,8 @@ public class ZonesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

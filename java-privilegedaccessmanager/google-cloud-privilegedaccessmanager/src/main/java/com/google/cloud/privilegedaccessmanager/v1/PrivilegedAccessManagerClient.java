@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -76,7 +77,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create()) {
  *   CheckOnboardingStatusRequest request =
@@ -177,7 +178,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createEntitlementAsync(CreateEntitlementRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEntitlementAsync(FolderLocationName parent, Entitlement entitlement, String entitlementId)
  *           <li><p> createEntitlementAsync(LocationName parent, Entitlement entitlement, String entitlementId)
@@ -199,7 +200,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteEntitlementAsync(DeleteEntitlementRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEntitlementAsync(EntitlementName name)
  *           <li><p> deleteEntitlementAsync(String name)
@@ -222,7 +223,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateEntitlementAsync(UpdateEntitlementRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateEntitlementAsync(Entitlement entitlement, FieldMask updateMask)
  *      </ul>
@@ -383,8 +384,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PrivilegedAccessManagerSettings to create(). For example:
@@ -396,13 +398,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
  *     PrivilegedAccessManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privilegedAccessManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -412,11 +417,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
  *     PrivilegedAccessManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privilegedAccessManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -427,11 +435,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PrivilegedAccessManagerSettings privilegedAccessManagerSettings =
  *     PrivilegedAccessManagerSettings.newHttpJsonBuilder().build();
  * PrivilegedAccessManagerClient privilegedAccessManagerClient =
  *     PrivilegedAccessManagerClient.create(privilegedAccessManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privilegedAccessManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -439,7 +449,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PrivilegedAccessManagerClient implements BackgroundResource {
-  private final PrivilegedAccessManagerSettings settings;
+  private final @Nullable PrivilegedAccessManagerSettings settings;
   private final PrivilegedAccessManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -488,7 +498,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final PrivilegedAccessManagerSettings getSettings() {
+  public final @Nullable PrivilegedAccessManagerSettings getSettings() {
     return settings;
   }
 
@@ -525,7 +535,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CheckOnboardingStatusRequest request =
@@ -547,7 +557,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `CheckOnboardingStatus` reports the onboarding status for a project/folder/organization. Any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code checkOnboardingStatus(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`CheckOnboardingStatus` reports the onboarding status for a project/folder/organization. Any
    * findings reported by this API need to be fixed before PAM can be used on the resource.
    *
    * <p>Sample code:
@@ -557,7 +574,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CheckOnboardingStatusRequest request =
@@ -587,7 +604,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -601,7 +618,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param parent Required. The parent which owns the entitlement resources.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEntitlementsPagedResponse listEntitlements(FolderLocationName parent) {
+  public final ListEntitlementsPagedResponse listEntitlements(@Nullable FolderLocationName parent) {
     ListEntitlementsRequest request =
         ListEntitlementsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -620,7 +637,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -634,7 +651,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param parent Required. The parent which owns the entitlement resources.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEntitlementsPagedResponse listEntitlements(LocationName parent) {
+  public final ListEntitlementsPagedResponse listEntitlements(@Nullable LocationName parent) {
     ListEntitlementsRequest request =
         ListEntitlementsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -653,7 +670,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -667,7 +684,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param parent Required. The parent which owns the entitlement resources.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEntitlementsPagedResponse listEntitlements(OrganizationLocationName parent) {
+  public final ListEntitlementsPagedResponse listEntitlements(
+      @Nullable OrganizationLocationName parent) {
     ListEntitlementsRequest request =
         ListEntitlementsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -686,7 +704,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -717,7 +735,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListEntitlementsRequest request =
@@ -753,7 +771,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListEntitlementsRequest request =
@@ -780,7 +798,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists entitlements in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitlements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Lists entitlements in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -789,7 +814,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListEntitlementsRequest request =
@@ -832,7 +857,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchEntitlementsRequest request =
@@ -868,7 +893,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchEntitlementsRequest request =
@@ -894,7 +919,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `SearchEntitlements` returns entitlements on which the caller has the specified access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchEntitlements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`SearchEntitlements` returns entitlements on which the caller has the specified access.
    *
    * <p>Sample code:
    *
@@ -903,7 +935,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchEntitlementsRequest request =
@@ -945,7 +977,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName name =
@@ -958,7 +990,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Entitlement getEntitlement(EntitlementName name) {
+  public final Entitlement getEntitlement(@Nullable EntitlementName name) {
     GetEntitlementRequest request =
         GetEntitlementRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEntitlement(request);
@@ -975,7 +1007,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String name =
@@ -1005,7 +1037,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetEntitlementRequest request =
@@ -1028,7 +1060,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEntitlement(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Gets details of a single entitlement.
    *
    * <p>Sample code:
    *
@@ -1037,7 +1075,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetEntitlementRequest request =
@@ -1062,6 +1100,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1069,7 +1117,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1095,10 +1143,9 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
-      FolderLocationName parent, Entitlement entitlement, String entitlementId) {
+      @Nullable FolderLocationName parent, Entitlement entitlement, String entitlementId) {
     CreateEntitlementRequest request =
         CreateEntitlementRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1112,6 +1159,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1119,7 +1176,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1145,10 +1202,9 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
-      LocationName parent, Entitlement entitlement, String entitlementId) {
+      @Nullable LocationName parent, Entitlement entitlement, String entitlementId) {
     CreateEntitlementRequest request =
         CreateEntitlementRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1162,6 +1218,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1169,7 +1235,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1195,10 +1261,9 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
-      OrganizationLocationName parent, Entitlement entitlement, String entitlementId) {
+      @Nullable OrganizationLocationName parent, Entitlement entitlement, String entitlementId) {
     CreateEntitlementRequest request =
         CreateEntitlementRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1212,6 +1277,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1219,7 +1294,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1245,7 +1320,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     <p>This value should be 4-63 characters in length, and valid characters are "[a-z]",
    *     "[0-9]", and "-". The first character should be from [a-z].
    *     <p>This value should be unique among all other entitlements under the specified `parent`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       String parent, Entitlement entitlement, String entitlementId) {
@@ -1262,6 +1336,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
   /**
    * Creates a new entitlement in a given project/folder/organization and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1269,7 +1353,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateEntitlementRequest request =
@@ -1284,7 +1368,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       CreateEntitlementRequest request) {
@@ -1293,7 +1376,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new entitlement in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new entitlement in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -1302,7 +1394,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateEntitlementRequest request =
@@ -1326,7 +1418,15 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new entitlement in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>Creates a new entitlement in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -1335,7 +1435,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateEntitlementRequest request =
@@ -1361,6 +1461,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1368,7 +1478,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName name =
@@ -1379,10 +1489,9 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> deleteEntitlementAsync(
-      EntitlementName name) {
+      @Nullable EntitlementName name) {
     DeleteEntitlementRequest request =
         DeleteEntitlementRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1395,6 +1504,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1402,7 +1521,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String name =
@@ -1414,7 +1533,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> deleteEntitlementAsync(String name) {
     DeleteEntitlementRequest request = DeleteEntitlementRequest.newBuilder().setName(name).build();
@@ -1426,6 +1544,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1433,7 +1561,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DeleteEntitlementRequest request =
@@ -1450,7 +1578,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> deleteEntitlementAsync(
       DeleteEntitlementRequest request) {
@@ -1459,7 +1586,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single entitlement. This method can only be called when there are no in-progress
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
    * <p>Sample code:
@@ -1469,7 +1605,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DeleteEntitlementRequest request =
@@ -1495,7 +1631,15 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single entitlement. This method can only be called when there are no in-progress
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>Deletes a single entitlement. This method can only be called when there are no in-progress
    * (`ACTIVE`/`ACTIVATING`/`REVOKING`) grants under the entitlement.
    *
    * <p>Sample code:
@@ -1505,7 +1649,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DeleteEntitlementRequest request =
@@ -1544,6 +1688,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *
    * <p>Note that updates are allowed on the list of approvers in an approval workflow step.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1551,7 +1705,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   Entitlement entitlement = Entitlement.newBuilder().build();
@@ -1570,7 +1724,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *     the resource and not to the request. (e.g. `MaxRequestDuration`; &#42;not&#42;
    *     `entitlement.MaxRequestDuration`) A value of '&#42;' for this field refers to full
    *     replacement of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> updateEntitlementAsync(
       Entitlement entitlement, FieldMask updateMask) {
@@ -1598,6 +1751,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    *
    * <p>Note that updates are allowed on the list of approvers in an approval workflow step.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1605,7 +1768,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   UpdateEntitlementRequest request =
@@ -1618,7 +1781,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> updateEntitlementAsync(
       UpdateEntitlementRequest request) {
@@ -1627,9 +1789,18 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the entitlement specified in the request. Updated fields in the entitlement need to be
-   * specified in an update mask. The changes made to an entitlement are applicable only on future
-   * grants of the entitlement. However, if new approvers are added or existing approvers are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the entitlement specified in the request. Updated fields in the entitlement need to
+   * be specified in an update mask. The changes made to an entitlement are applicable only on
+   * future grants of the entitlement. However, if new approvers are added or existing approvers are
    * removed from the approval workflow, the changes are effective on existing grants.
    *
    * <p>The following fields are not supported for updates:
@@ -1648,7 +1819,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   UpdateEntitlementRequest request =
@@ -1670,9 +1841,17 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the entitlement specified in the request. Updated fields in the entitlement need to be
-   * specified in an update mask. The changes made to an entitlement are applicable only on future
-   * grants of the entitlement. However, if new approvers are added or existing approvers are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>Updates the entitlement specified in the request. Updated fields in the entitlement need to
+   * be specified in an update mask. The changes made to an entitlement are applicable only on
+   * future grants of the entitlement. However, if new approvers are added or existing approvers are
    * removed from the approval workflow, the changes are effective on existing grants.
    *
    * <p>The following fields are not supported for updates:
@@ -1691,7 +1870,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   UpdateEntitlementRequest request =
@@ -1721,7 +1900,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName parent =
@@ -1736,7 +1915,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param parent Required. The parent resource which owns the grants.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGrantsPagedResponse listGrants(EntitlementName parent) {
+  public final ListGrantsPagedResponse listGrants(@Nullable EntitlementName parent) {
     ListGrantsRequest request =
         ListGrantsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listGrants(request);
@@ -1753,7 +1932,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent =
@@ -1785,7 +1964,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListGrantsRequest request =
@@ -1823,7 +2002,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListGrantsRequest request =
@@ -1852,7 +2031,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists grants for a given entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGrants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Lists grants for a given entitlement.
    *
    * <p>Sample code:
    *
@@ -1861,7 +2047,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListGrantsRequest request =
@@ -1906,7 +2092,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchGrantsRequest request =
@@ -1943,7 +2129,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchGrantsRequest request =
@@ -1972,7 +2158,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `SearchGrants` returns grants that are related to the calling user in the specified way.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchGrants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`SearchGrants` returns grants that are related to the calling user in the specified way.
    *
    * <p>Sample code:
    *
@@ -1981,7 +2174,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   SearchGrantsRequest request =
@@ -2025,7 +2218,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GrantName name =
@@ -2038,7 +2231,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Grant getGrant(GrantName name) {
+  public final Grant getGrant(@Nullable GrantName name) {
     GetGrantRequest request =
         GetGrantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getGrant(request);
@@ -2055,7 +2248,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String name =
@@ -2085,7 +2278,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetGrantRequest request =
@@ -2108,7 +2301,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get details of a single grant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGrant(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Get details of a single grant.
    *
    * <p>Sample code:
    *
@@ -2117,7 +2316,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetGrantRequest request =
@@ -2149,7 +2348,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   EntitlementName parent =
@@ -2164,7 +2363,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * @param grant Required. The resource being created.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Grant createGrant(EntitlementName parent, Grant grant) {
+  public final Grant createGrant(@Nullable EntitlementName parent, Grant grant) {
     CreateGrantRequest request =
         CreateGrantRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2184,7 +2383,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   String parent =
@@ -2217,7 +2416,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateGrantRequest request =
@@ -2242,7 +2441,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new grant in a given project/folder/organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createGrant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Creates a new grant in a given project/folder/organization and location.
    *
    * <p>Sample code:
    *
@@ -2251,7 +2456,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   CreateGrantRequest request =
@@ -2286,7 +2491,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ApproveGrantRequest request =
@@ -2310,8 +2515,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `ApproveGrant` is used to approve a grant. This method can only be called on a grant when it's
-   * in the `APPROVAL_AWAITED` state. This operation can't be undone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code approveGrant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`ApproveGrant` is used to approve a grant. This method can only be called on a grant when
+   * it's in the `APPROVAL_AWAITED` state. This operation can't be undone.
    *
    * <p>Sample code:
    *
@@ -2320,7 +2531,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ApproveGrantRequest request =
@@ -2354,7 +2565,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DenyGrantRequest request =
@@ -2378,8 +2589,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `DenyGrant` is used to deny a grant. This method can only be called on a grant when it's in the
-   * `APPROVAL_AWAITED` state. This operation can't be undone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code denyGrant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>`DenyGrant` is used to deny a grant. This method can only be called on a grant when it's in
+   * the `APPROVAL_AWAITED` state. This operation can't be undone.
    *
    * <p>Sample code:
    *
@@ -2388,7 +2605,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   DenyGrantRequest request =
@@ -2415,6 +2632,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * `RevokeGrant` is used to immediately revoke access for a grant. This method can be called when
    * the grant is in a non-terminal state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2422,7 +2649,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   RevokeGrantRequest request =
@@ -2438,7 +2665,6 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Grant, OperationMetadata> revokeGrantAsync(
       RevokeGrantRequest request) {
@@ -2447,8 +2673,17 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `RevokeGrant` is used to immediately revoke access for a grant. This method can be called when
-   * the grant is in a non-terminal state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code revokeGrantAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>`RevokeGrant` is used to immediately revoke access for a grant. This method can be called
+   * when the grant is in a non-terminal state.
    *
    * <p>Sample code:
    *
@@ -2457,7 +2692,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   RevokeGrantRequest request =
@@ -2482,8 +2717,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * `RevokeGrant` is used to immediately revoke access for a grant. This method can be called when
-   * the grant is in a non-terminal state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code revokeGrantAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PrivilegedAccessManagerSettings}.
+   *
+   * <p>`RevokeGrant` is used to immediately revoke access for a grant. This method can be called
+   * when the grant is in a non-terminal state.
    *
    * <p>Sample code:
    *
@@ -2492,7 +2735,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   RevokeGrantRequest request =
@@ -2525,7 +2768,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListLocationsRequest request =
@@ -2559,7 +2802,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListLocationsRequest request =
@@ -2585,7 +2828,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2594,7 +2844,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   ListLocationsRequest request =
@@ -2635,7 +2885,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2652,7 +2902,13 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PrivilegedAccessManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2661,7 +2917,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivilegedAccessManagerClient privilegedAccessManagerClient =
    *     PrivilegedAccessManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2735,8 +2991,9 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           ListEntitlementsRequest, ListEntitlementsResponse, Entitlement, ListEntitlementsPage> {
 
     private ListEntitlementsPage(
-        PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement> context,
-        ListEntitlementsResponse response) {
+        @Nullable PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement>
+            context,
+        @Nullable ListEntitlementsResponse response) {
       super(context, response);
     }
 
@@ -2746,14 +3003,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected ListEntitlementsPage createPage(
-        PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement> context,
-        ListEntitlementsResponse response) {
+        @Nullable PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement>
+            context,
+        @Nullable ListEntitlementsResponse response) {
       return new ListEntitlementsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEntitlementsPage> createPageAsync(
-        PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement> context,
+        @Nullable PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement>
+            context,
         ApiFuture<ListEntitlementsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2768,7 +3027,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           ListEntitlementsFixedSizeCollection> {
 
     private ListEntitlementsFixedSizeCollection(
-        List<ListEntitlementsPage> pages, int collectionSize) {
+        @Nullable List<ListEntitlementsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2778,7 +3037,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected ListEntitlementsFixedSizeCollection createCollection(
-        List<ListEntitlementsPage> pages, int collectionSize) {
+        @Nullable List<ListEntitlementsPage> pages, int collectionSize) {
       return new ListEntitlementsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2815,8 +3074,9 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           SearchEntitlementsPage> {
 
     private SearchEntitlementsPage(
-        PageContext<SearchEntitlementsRequest, SearchEntitlementsResponse, Entitlement> context,
-        SearchEntitlementsResponse response) {
+        @Nullable PageContext<SearchEntitlementsRequest, SearchEntitlementsResponse, Entitlement>
+            context,
+        @Nullable SearchEntitlementsResponse response) {
       super(context, response);
     }
 
@@ -2826,14 +3086,16 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected SearchEntitlementsPage createPage(
-        PageContext<SearchEntitlementsRequest, SearchEntitlementsResponse, Entitlement> context,
-        SearchEntitlementsResponse response) {
+        @Nullable PageContext<SearchEntitlementsRequest, SearchEntitlementsResponse, Entitlement>
+            context,
+        @Nullable SearchEntitlementsResponse response) {
       return new SearchEntitlementsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchEntitlementsPage> createPageAsync(
-        PageContext<SearchEntitlementsRequest, SearchEntitlementsResponse, Entitlement> context,
+        @Nullable PageContext<SearchEntitlementsRequest, SearchEntitlementsResponse, Entitlement>
+            context,
         ApiFuture<SearchEntitlementsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2848,7 +3110,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           SearchEntitlementsFixedSizeCollection> {
 
     private SearchEntitlementsFixedSizeCollection(
-        List<SearchEntitlementsPage> pages, int collectionSize) {
+        @Nullable List<SearchEntitlementsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2858,7 +3120,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected SearchEntitlementsFixedSizeCollection createCollection(
-        List<SearchEntitlementsPage> pages, int collectionSize) {
+        @Nullable List<SearchEntitlementsPage> pages, int collectionSize) {
       return new SearchEntitlementsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2889,8 +3151,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
       extends AbstractPage<ListGrantsRequest, ListGrantsResponse, Grant, ListGrantsPage> {
 
     private ListGrantsPage(
-        PageContext<ListGrantsRequest, ListGrantsResponse, Grant> context,
-        ListGrantsResponse response) {
+        @Nullable PageContext<ListGrantsRequest, ListGrantsResponse, Grant> context,
+        @Nullable ListGrantsResponse response) {
       super(context, response);
     }
 
@@ -2900,14 +3162,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected ListGrantsPage createPage(
-        PageContext<ListGrantsRequest, ListGrantsResponse, Grant> context,
-        ListGrantsResponse response) {
+        @Nullable PageContext<ListGrantsRequest, ListGrantsResponse, Grant> context,
+        @Nullable ListGrantsResponse response) {
       return new ListGrantsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGrantsPage> createPageAsync(
-        PageContext<ListGrantsRequest, ListGrantsResponse, Grant> context,
+        @Nullable PageContext<ListGrantsRequest, ListGrantsResponse, Grant> context,
         ApiFuture<ListGrantsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2921,7 +3183,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           ListGrantsPage,
           ListGrantsFixedSizeCollection> {
 
-    private ListGrantsFixedSizeCollection(List<ListGrantsPage> pages, int collectionSize) {
+    private ListGrantsFixedSizeCollection(
+        @Nullable List<ListGrantsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2931,7 +3194,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected ListGrantsFixedSizeCollection createCollection(
-        List<ListGrantsPage> pages, int collectionSize) {
+        @Nullable List<ListGrantsPage> pages, int collectionSize) {
       return new ListGrantsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2964,8 +3227,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
       extends AbstractPage<SearchGrantsRequest, SearchGrantsResponse, Grant, SearchGrantsPage> {
 
     private SearchGrantsPage(
-        PageContext<SearchGrantsRequest, SearchGrantsResponse, Grant> context,
-        SearchGrantsResponse response) {
+        @Nullable PageContext<SearchGrantsRequest, SearchGrantsResponse, Grant> context,
+        @Nullable SearchGrantsResponse response) {
       super(context, response);
     }
 
@@ -2975,14 +3238,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected SearchGrantsPage createPage(
-        PageContext<SearchGrantsRequest, SearchGrantsResponse, Grant> context,
-        SearchGrantsResponse response) {
+        @Nullable PageContext<SearchGrantsRequest, SearchGrantsResponse, Grant> context,
+        @Nullable SearchGrantsResponse response) {
       return new SearchGrantsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchGrantsPage> createPageAsync(
-        PageContext<SearchGrantsRequest, SearchGrantsResponse, Grant> context,
+        @Nullable PageContext<SearchGrantsRequest, SearchGrantsResponse, Grant> context,
         ApiFuture<SearchGrantsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2996,7 +3259,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           SearchGrantsPage,
           SearchGrantsFixedSizeCollection> {
 
-    private SearchGrantsFixedSizeCollection(List<SearchGrantsPage> pages, int collectionSize) {
+    private SearchGrantsFixedSizeCollection(
+        @Nullable List<SearchGrantsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3006,7 +3270,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected SearchGrantsFixedSizeCollection createCollection(
-        List<SearchGrantsPage> pages, int collectionSize) {
+        @Nullable List<SearchGrantsPage> pages, int collectionSize) {
       return new SearchGrantsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3040,8 +3304,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3051,14 +3315,14 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3072,7 +3336,8 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3082,7 +3347,7 @@ public class PrivilegedAccessManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

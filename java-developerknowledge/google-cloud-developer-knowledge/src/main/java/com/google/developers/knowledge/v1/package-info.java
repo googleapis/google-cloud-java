@@ -30,11 +30,13 @@
  *
  * <p>A typical use case is to first use
  * [DeveloperKnowledge.SearchDocumentChunks][google.developers.knowledge.v1.DeveloperKnowledge.SearchDocumentChunks]
- * to find relevant page URIs based on a query, and then use
+ * to find relevant document chunks based on a query, and then use
  * [DeveloperKnowledge.GetDocument][google.developers.knowledge.v1.DeveloperKnowledge.GetDocument]
  * or
  * [DeveloperKnowledge.BatchGetDocuments][google.developers.knowledge.v1.DeveloperKnowledge.BatchGetDocuments]
- * to fetch the full content of the top results.
+ * with document resource names (such as
+ * [DocumentChunk.parent][google.developers.knowledge.v1.DocumentChunk.parent] or
+ * `documents/{uri_without_scheme}`) to fetch the full content of the top results.
  *
  * <p>All document content is provided in Markdown format.
  *
@@ -45,7 +47,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeveloperKnowledgeClient developerKnowledgeClient = DeveloperKnowledgeClient.create()) {
  *   DocumentName name = DocumentName.of("[DOCUMENT]");
  *   Document response = developerKnowledgeClient.getDocument(name);

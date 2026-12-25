@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -51,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
  *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
  *   Evaluation response = evaluationServiceClient.getEvaluation(name);
@@ -117,7 +118,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createEvaluationAsync(CreateEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEvaluationAsync(LocationName parent, Evaluation evaluation)
  *           <li><p> createEvaluationAsync(String parent, Evaluation evaluation)
@@ -154,8 +155,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EvaluationServiceSettings to
  * create(). For example:
@@ -167,13 +169,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EvaluationServiceSettings evaluationServiceSettings =
  *     EvaluationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EvaluationServiceClient evaluationServiceClient =
  *     EvaluationServiceClient.create(evaluationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * evaluationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -183,11 +188,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EvaluationServiceSettings evaluationServiceSettings =
  *     EvaluationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EvaluationServiceClient evaluationServiceClient =
  *     EvaluationServiceClient.create(evaluationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * evaluationServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -198,11 +206,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EvaluationServiceSettings evaluationServiceSettings =
  *     EvaluationServiceSettings.newHttpJsonBuilder().build();
  * EvaluationServiceClient evaluationServiceClient =
  *     EvaluationServiceClient.create(evaluationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * evaluationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -211,7 +221,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class EvaluationServiceClient implements BackgroundResource {
-  private final EvaluationServiceSettings settings;
+  private final @Nullable EvaluationServiceSettings settings;
   private final EvaluationServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -259,7 +269,7 @@ public class EvaluationServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final EvaluationServiceSettings getSettings() {
+  public final @Nullable EvaluationServiceSettings getSettings() {
     return settings;
   }
 
@@ -295,7 +305,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
    *   Evaluation response = evaluationServiceClient.getEvaluation(name);
@@ -312,7 +322,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     exist, a NOT_FOUND error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Evaluation getEvaluation(EvaluationName name) {
+  public final Evaluation getEvaluation(@Nullable EvaluationName name) {
     GetEvaluationRequest request =
         GetEvaluationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEvaluation(request);
@@ -329,7 +339,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String name = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]").toString();
    *   Evaluation response = evaluationServiceClient.getEvaluation(name);
@@ -362,7 +372,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationRequest request =
    *       GetEvaluationRequest.newBuilder()
@@ -381,7 +391,13 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEvaluation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EvaluationServiceSettings}.
+   *
+   * <p>Gets a [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
    *
    * <p>Sample code:
    *
@@ -390,7 +406,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   GetEvaluationRequest request =
    *       GetEvaluationRequest.newBuilder()
@@ -418,7 +434,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Evaluation element : evaluationServiceClient.listEvaluations(parent).iterateAll()) {
@@ -434,7 +450,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     regardless of whether or not this location exists, a `PERMISSION_DENIED` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEvaluationsPagedResponse listEvaluations(LocationName parent) {
+  public final ListEvaluationsPagedResponse listEvaluations(@Nullable LocationName parent) {
     ListEvaluationsRequest request =
         ListEvaluationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -453,7 +469,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Evaluation element : evaluationServiceClient.listEvaluations(parent).iterateAll()) {
@@ -485,7 +501,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -517,7 +533,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -541,7 +557,14 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvaluations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EvaluationServiceSettings}.
+   *
+   * <p>Gets a list of [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation]s.
    *
    * <p>Sample code:
    *
@@ -550,7 +573,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationsRequest request =
    *       ListEvaluationsRequest.newBuilder()
@@ -585,6 +608,16 @@ public class EvaluationServiceClient implements BackgroundResource {
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -592,7 +625,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -604,10 +637,9 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @param evaluation Required. The [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation] to
    *     create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, CreateEvaluationMetadata> createEvaluationAsync(
-      LocationName parent, Evaluation evaluation) {
+      @Nullable LocationName parent, Evaluation evaluation) {
     CreateEvaluationRequest request =
         CreateEvaluationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -622,6 +654,16 @@ public class EvaluationServiceClient implements BackgroundResource {
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -629,7 +671,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Evaluation evaluation = Evaluation.newBuilder().build();
@@ -641,7 +683,6 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @param evaluation Required. The [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation] to
    *     create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, CreateEvaluationMetadata> createEvaluationAsync(
       String parent, Evaluation evaluation) {
@@ -656,6 +697,16 @@ public class EvaluationServiceClient implements BackgroundResource {
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -663,7 +714,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -675,7 +726,6 @@ public class EvaluationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Evaluation, CreateEvaluationMetadata> createEvaluationAsync(
       CreateEvaluationRequest request) {
@@ -684,7 +734,16 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEvaluationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EvaluationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
@@ -695,7 +754,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -716,7 +775,15 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEvaluationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EvaluationServiceSettings}.
+   *
+   * <p>Creates a [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
    *
    * <p>Upon creation, the evaluation will be automatically triggered and begin execution.
    *
@@ -727,7 +794,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   CreateEvaluationRequest request =
    *       CreateEvaluationRequest.newBuilder()
@@ -757,7 +824,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   EvaluationName evaluation = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]");
    *   for (ListEvaluationResultsResponse.EvaluationResult element :
@@ -775,7 +842,8 @@ public class EvaluationServiceClient implements BackgroundResource {
    *     `PERMISSION_DENIED` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEvaluationResultsPagedResponse listEvaluationResults(EvaluationName evaluation) {
+  public final ListEvaluationResultsPagedResponse listEvaluationResults(
+      @Nullable EvaluationName evaluation) {
     ListEvaluationResultsRequest request =
         ListEvaluationResultsRequest.newBuilder()
             .setEvaluation(evaluation == null ? null : evaluation.toString())
@@ -795,7 +863,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   String evaluation = EvaluationName.of("[PROJECT]", "[LOCATION]", "[EVALUATION]").toString();
    *   for (ListEvaluationResultsResponse.EvaluationResult element :
@@ -831,7 +899,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationResultsRequest request =
    *       ListEvaluationResultsRequest.newBuilder()
@@ -867,7 +935,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationResultsRequest request =
    *       ListEvaluationResultsRequest.newBuilder()
@@ -892,7 +960,14 @@ public class EvaluationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of results for a given a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvaluationResults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EvaluationServiceSettings}.
+   *
+   * <p>Gets a list of results for a given a
    * [Evaluation][google.cloud.discoveryengine.v1beta.Evaluation].
    *
    * <p>Sample code:
@@ -902,7 +977,7 @@ public class EvaluationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
    *   ListEvaluationResultsRequest request =
    *       ListEvaluationResultsRequest.newBuilder()
@@ -992,8 +1067,8 @@ public class EvaluationServiceClient implements BackgroundResource {
           ListEvaluationsRequest, ListEvaluationsResponse, Evaluation, ListEvaluationsPage> {
 
     private ListEvaluationsPage(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
-        ListEvaluationsResponse response) {
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable ListEvaluationsResponse response) {
       super(context, response);
     }
 
@@ -1003,14 +1078,14 @@ public class EvaluationServiceClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationsPage createPage(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
-        ListEvaluationsResponse response) {
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable ListEvaluationsResponse response) {
       return new ListEvaluationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEvaluationsPage> createPageAsync(
-        PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
+        @Nullable PageContext<ListEvaluationsRequest, ListEvaluationsResponse, Evaluation> context,
         ApiFuture<ListEvaluationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1025,7 +1100,7 @@ public class EvaluationServiceClient implements BackgroundResource {
           ListEvaluationsFixedSizeCollection> {
 
     private ListEvaluationsFixedSizeCollection(
-        List<ListEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1035,7 +1110,7 @@ public class EvaluationServiceClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationsFixedSizeCollection createCollection(
-        List<ListEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationsPage> pages, int collectionSize) {
       return new ListEvaluationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1076,12 +1151,13 @@ public class EvaluationServiceClient implements BackgroundResource {
           ListEvaluationResultsPage> {
 
     private ListEvaluationResultsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEvaluationResultsRequest,
                 ListEvaluationResultsResponse,
                 ListEvaluationResultsResponse.EvaluationResult>
             context,
-        ListEvaluationResultsResponse response) {
+        @Nullable ListEvaluationResultsResponse response) {
       super(context, response);
     }
 
@@ -1091,18 +1167,20 @@ public class EvaluationServiceClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationResultsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEvaluationResultsRequest,
                 ListEvaluationResultsResponse,
                 ListEvaluationResultsResponse.EvaluationResult>
             context,
-        ListEvaluationResultsResponse response) {
+        @Nullable ListEvaluationResultsResponse response) {
       return new ListEvaluationResultsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEvaluationResultsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEvaluationResultsRequest,
                 ListEvaluationResultsResponse,
                 ListEvaluationResultsResponse.EvaluationResult>
@@ -1121,7 +1199,7 @@ public class EvaluationServiceClient implements BackgroundResource {
           ListEvaluationResultsFixedSizeCollection> {
 
     private ListEvaluationResultsFixedSizeCollection(
-        List<ListEvaluationResultsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationResultsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1131,7 +1209,7 @@ public class EvaluationServiceClient implements BackgroundResource {
 
     @Override
     protected ListEvaluationResultsFixedSizeCollection createCollection(
-        List<ListEvaluationResultsPage> pages, int collectionSize) {
+        @Nullable List<ListEvaluationResultsPage> pages, int collectionSize) {
       return new ListEvaluationResultsFixedSizeCollection(pages, collectionSize);
     }
   }

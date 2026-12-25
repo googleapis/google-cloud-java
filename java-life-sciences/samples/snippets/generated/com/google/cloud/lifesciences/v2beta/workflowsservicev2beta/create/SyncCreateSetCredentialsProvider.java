@@ -18,9 +18,9 @@ package com.google.cloud.lifesciences.v2beta.samples;
 
 // [START lifesciences_v2beta_generated_WorkflowsServiceV2Beta_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.lifesciences.v2beta.WorkflowsServiceV2BetaClient;
 import com.google.cloud.lifesciences.v2beta.WorkflowsServiceV2BetaSettings;
-import com.google.cloud.lifesciences.v2beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     WorkflowsServiceV2BetaSettings workflowsServiceV2BetaSettings =
         WorkflowsServiceV2BetaSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     WorkflowsServiceV2BetaClient workflowsServiceV2BetaClient =
         WorkflowsServiceV2BetaClient.create(workflowsServiceV2BetaSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    workflowsServiceV2BetaClient.close();
   }
 }
 // [END lifesciences_v2beta_generated_WorkflowsServiceV2Beta_Create_SetCredentialsProvider_sync]

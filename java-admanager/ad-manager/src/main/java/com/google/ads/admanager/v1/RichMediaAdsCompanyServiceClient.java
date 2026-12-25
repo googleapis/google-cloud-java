@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
  *     RichMediaAdsCompanyServiceClient.create()) {
  *   RichMediaAdsCompanyName name =
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetRichMediaAdsCompany</td>
- *      <td><p> API to retrieve a `RichMediaAdsCompany` object.</td>
+ *      <td><p> Retrieves a `RichMediaAdsCompany` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -86,7 +87,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListRichMediaAdsCompanies</td>
- *      <td><p> API to retrieve a list of `RichMediaAdsCompany` objects.</td>
+ *      <td><p> Lists `RichMediaAdsCompany` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -109,8 +110,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RichMediaAdsCompanyServiceSettings to create(). For example:
@@ -122,13 +124,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RichMediaAdsCompanyServiceSettings richMediaAdsCompanyServiceSettings =
  *     RichMediaAdsCompanyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
  *     RichMediaAdsCompanyServiceClient.create(richMediaAdsCompanyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * richMediaAdsCompanyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -138,11 +143,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RichMediaAdsCompanyServiceSettings richMediaAdsCompanyServiceSettings =
  *     RichMediaAdsCompanyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
  *     RichMediaAdsCompanyServiceClient.create(richMediaAdsCompanyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * richMediaAdsCompanyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -150,7 +158,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
-  private final RichMediaAdsCompanyServiceSettings settings;
+  private final @Nullable RichMediaAdsCompanyServiceSettings settings;
   private final RichMediaAdsCompanyServiceStub stub;
 
   /** Constructs an instance of RichMediaAdsCompanyServiceClient with default settings. */
@@ -192,7 +200,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RichMediaAdsCompanyServiceSettings getSettings() {
+  public final @Nullable RichMediaAdsCompanyServiceSettings getSettings() {
     return settings;
   }
 
@@ -202,7 +210,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `RichMediaAdsCompany` object.
+   * Retrieves a `RichMediaAdsCompany` object.
    *
    * <p>Sample code:
    *
@@ -211,7 +219,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   RichMediaAdsCompanyName name =
@@ -224,7 +232,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    *     `networks/{network_code}/richMediaAdsCompanies/{rich_media_ads_company_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RichMediaAdsCompany getRichMediaAdsCompany(RichMediaAdsCompanyName name) {
+  public final RichMediaAdsCompany getRichMediaAdsCompany(@Nullable RichMediaAdsCompanyName name) {
     GetRichMediaAdsCompanyRequest request =
         GetRichMediaAdsCompanyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -234,7 +242,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `RichMediaAdsCompany` object.
+   * Retrieves a `RichMediaAdsCompany` object.
    *
    * <p>Sample code:
    *
@@ -243,7 +251,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   String name =
@@ -264,7 +272,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `RichMediaAdsCompany` object.
+   * Retrieves a `RichMediaAdsCompany` object.
    *
    * <p>Sample code:
    *
@@ -273,7 +281,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   GetRichMediaAdsCompanyRequest request =
@@ -296,7 +304,14 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `RichMediaAdsCompany` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRichMediaAdsCompany(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RichMediaAdsCompanyServiceSettings}.
+   *
+   * <p>Retrieves a `RichMediaAdsCompany` object.
    *
    * <p>Sample code:
    *
@@ -305,7 +320,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   GetRichMediaAdsCompanyRequest request =
@@ -328,7 +343,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `RichMediaAdsCompany` objects.
+   * Lists `RichMediaAdsCompany` objects.
    *
    * <p>Sample code:
    *
@@ -337,7 +352,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -353,7 +368,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListRichMediaAdsCompaniesPagedResponse listRichMediaAdsCompanies(
-      NetworkName parent) {
+      @Nullable NetworkName parent) {
     ListRichMediaAdsCompaniesRequest request =
         ListRichMediaAdsCompaniesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -363,7 +378,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `RichMediaAdsCompany` objects.
+   * Lists `RichMediaAdsCompany` objects.
    *
    * <p>Sample code:
    *
@@ -372,7 +387,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -395,7 +410,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `RichMediaAdsCompany` objects.
+   * Lists `RichMediaAdsCompany` objects.
    *
    * <p>Sample code:
    *
@@ -404,7 +419,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   ListRichMediaAdsCompaniesRequest request =
@@ -433,7 +448,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `RichMediaAdsCompany` objects.
+   * Lists `RichMediaAdsCompany` objects.
    *
    * <p>Sample code:
    *
@@ -442,7 +457,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   ListRichMediaAdsCompaniesRequest request =
@@ -473,7 +488,14 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `RichMediaAdsCompany` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRichMediaAdsCompanies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RichMediaAdsCompanyServiceSettings}.
+   *
+   * <p>Lists `RichMediaAdsCompany` objects.
    *
    * <p>Sample code:
    *
@@ -482,7 +504,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
    *     RichMediaAdsCompanyServiceClient.create()) {
    *   ListRichMediaAdsCompaniesRequest request =
@@ -581,12 +603,13 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
           ListRichMediaAdsCompaniesPage> {
 
     private ListRichMediaAdsCompaniesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRichMediaAdsCompaniesRequest,
                 ListRichMediaAdsCompaniesResponse,
                 RichMediaAdsCompany>
             context,
-        ListRichMediaAdsCompaniesResponse response) {
+        @Nullable ListRichMediaAdsCompaniesResponse response) {
       super(context, response);
     }
 
@@ -596,18 +619,20 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
     @Override
     protected ListRichMediaAdsCompaniesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRichMediaAdsCompaniesRequest,
                 ListRichMediaAdsCompaniesResponse,
                 RichMediaAdsCompany>
             context,
-        ListRichMediaAdsCompaniesResponse response) {
+        @Nullable ListRichMediaAdsCompaniesResponse response) {
       return new ListRichMediaAdsCompaniesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRichMediaAdsCompaniesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRichMediaAdsCompaniesRequest,
                 ListRichMediaAdsCompaniesResponse,
                 RichMediaAdsCompany>
@@ -626,7 +651,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
           ListRichMediaAdsCompaniesFixedSizeCollection> {
 
     private ListRichMediaAdsCompaniesFixedSizeCollection(
-        List<ListRichMediaAdsCompaniesPage> pages, int collectionSize) {
+        @Nullable List<ListRichMediaAdsCompaniesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -636,7 +661,7 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
     @Override
     protected ListRichMediaAdsCompaniesFixedSizeCollection createCollection(
-        List<ListRichMediaAdsCompaniesPage> pages, int collectionSize) {
+        @Nullable List<ListRichMediaAdsCompaniesPage> pages, int collectionSize) {
       return new ListRichMediaAdsCompaniesFixedSizeCollection(pages, collectionSize);
     }
   }

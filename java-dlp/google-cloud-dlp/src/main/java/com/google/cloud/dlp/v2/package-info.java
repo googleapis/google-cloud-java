@@ -24,7 +24,7 @@
  * <p>Service Description: Sensitive Data Protection provides access to a powerful sensitive data
  * inspection, classification, and de-identification platform that works on text, images, and Google
  * Cloud storage repositories. To learn more about concepts and find how-to guides see
- * https://cloud.google.com/sensitive-data-protection/docs/.
+ * https://docs.cloud.google.com/sensitive-data-protection/docs/.
  *
  * <p>Sample for DlpServiceClient:
  *
@@ -33,7 +33,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DlpServiceClient dlpServiceClient = DlpServiceClient.create()) {
  *   InspectContentRequest request =
  *       InspectContentRequest.newBuilder()

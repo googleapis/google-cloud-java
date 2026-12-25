@@ -28,12 +28,14 @@ import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.support.v2beta.stub.SupportEventSubscriptionServiceStub;
 import com.google.cloud.support.v2beta.stub.SupportEventSubscriptionServiceStubSettings;
 import com.google.common.util.concurrent.MoreExecutors;
+import com.google.protobuf.Empty;
 import com.google.protobuf.FieldMask;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
  *     SupportEventSubscriptionServiceClient.create()) {
  *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -110,7 +112,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListSupportEventSubscriptions</td>
- *      <td><p> Lists support event subscriptions.</td>
+ *      <td><p> Lists support event subscriptions for an organization.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -179,13 +181,40 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> ExpungeSupportEventSubscription</td>
+ *      <td><p> Expunges a support event subscription.
+ * <p>  EXAMPLES:
+ * <p>  cURL:
+ * <p>  ```shell support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456" curl \\\\   --request POST \\\\   --header "Authorization: Bearer $(gcloud auth print-access-token)" \\\\   "https://cloudsupport.googleapis.com/v2beta/$support_event_subscription:expunge" ```
+ * <p>  Python:
+ * <p>  ```python import googleapiclient.discovery
+ * <p>  api_version = "v2beta" supportApiService = googleapiclient.discovery.build(     serviceName="cloudsupport",     version=api_version,     discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version={api_version}", )
+ * <p>  request = supportApiService.supportEventSubscriptions().expunge(     name="organizations/123456789/supportEventSubscriptions/abcdef123456" ) print(request.execute()) ```</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> expungeSupportEventSubscription(ExpungeSupportEventSubscriptionRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> expungeSupportEventSubscription(SupportEventSubscriptionName name)
+ *           <li><p> expungeSupportEventSubscription(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> expungeSupportEventSubscriptionCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SupportEventSubscriptionServiceSettings to create(). For example:
@@ -197,13 +226,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SupportEventSubscriptionServiceSettings supportEventSubscriptionServiceSettings =
  *     SupportEventSubscriptionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
  *     SupportEventSubscriptionServiceClient.create(supportEventSubscriptionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * supportEventSubscriptionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -213,11 +245,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SupportEventSubscriptionServiceSettings supportEventSubscriptionServiceSettings =
  *     SupportEventSubscriptionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
  *     SupportEventSubscriptionServiceClient.create(supportEventSubscriptionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * supportEventSubscriptionServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -228,11 +263,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SupportEventSubscriptionServiceSettings supportEventSubscriptionServiceSettings =
  *     SupportEventSubscriptionServiceSettings.newHttpJsonBuilder().build();
  * SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
  *     SupportEventSubscriptionServiceClient.create(supportEventSubscriptionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * supportEventSubscriptionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -241,7 +278,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class SupportEventSubscriptionServiceClient implements BackgroundResource {
-  private final SupportEventSubscriptionServiceSettings settings;
+  private final @Nullable SupportEventSubscriptionServiceSettings settings;
   private final SupportEventSubscriptionServiceStub stub;
 
   /** Constructs an instance of SupportEventSubscriptionServiceClient with default settings. */
@@ -286,7 +323,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
     this.stub = stub;
   }
 
-  public final SupportEventSubscriptionServiceSettings getSettings() {
+  public final @Nullable SupportEventSubscriptionServiceSettings getSettings() {
     return settings;
   }
 
@@ -305,7 +342,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -323,7 +360,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SupportEventSubscription createSupportEventSubscription(
-      OrganizationName parent, SupportEventSubscription supportEventSubscription) {
+      @Nullable OrganizationName parent, SupportEventSubscription supportEventSubscription) {
     CreateSupportEventSubscriptionRequest request =
         CreateSupportEventSubscriptionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -343,7 +380,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -381,7 +418,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   CreateSupportEventSubscriptionRequest request =
@@ -404,7 +441,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a support event subscription for an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Creates a support event subscription for an organization.
    *
    * <p>Sample code:
    *
@@ -413,7 +457,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   CreateSupportEventSubscriptionRequest request =
@@ -446,7 +490,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   SupportEventSubscriptionName name =
@@ -461,7 +505,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SupportEventSubscription getSupportEventSubscription(
-      SupportEventSubscriptionName name) {
+      @Nullable SupportEventSubscriptionName name) {
     GetSupportEventSubscriptionRequest request =
         GetSupportEventSubscriptionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -480,7 +524,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   String name =
@@ -512,7 +556,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   GetSupportEventSubscriptionRequest request =
@@ -536,7 +580,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Gets a support event subscription.
    *
    * <p>Sample code:
    *
@@ -545,7 +596,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   GetSupportEventSubscriptionRequest request =
@@ -570,7 +621,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists support event subscriptions.
+   * Lists support event subscriptions for an organization.
    *
    * <p>Sample code:
    *
@@ -579,7 +630,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -597,7 +648,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSupportEventSubscriptionsPagedResponse listSupportEventSubscriptions(
-      OrganizationName parent) {
+      @Nullable OrganizationName parent) {
     ListSupportEventSubscriptionsRequest request =
         ListSupportEventSubscriptionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -607,7 +658,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists support event subscriptions.
+   * Lists support event subscriptions for an organization.
    *
    * <p>Sample code:
    *
@@ -616,7 +667,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -642,7 +693,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists support event subscriptions.
+   * Lists support event subscriptions for an organization.
    *
    * <p>Sample code:
    *
@@ -651,7 +702,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   ListSupportEventSubscriptionsRequest request =
@@ -681,7 +732,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists support event subscriptions.
+   * Lists support event subscriptions for an organization.
    *
    * <p>Sample code:
    *
@@ -690,7 +741,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   ListSupportEventSubscriptionsRequest request =
@@ -720,7 +771,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists support event subscriptions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSupportEventSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Lists support event subscriptions for an organization.
    *
    * <p>Sample code:
    *
@@ -729,7 +787,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   ListSupportEventSubscriptionsRequest request =
@@ -775,7 +833,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   SupportEventSubscription supportEventSubscription =
@@ -814,7 +872,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   UpdateSupportEventSubscriptionRequest request =
@@ -837,7 +895,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Updates a support event subscription.
    *
    * <p>Sample code:
    *
@@ -846,7 +911,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   UpdateSupportEventSubscriptionRequest request =
@@ -879,7 +944,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   SupportEventSubscriptionName name =
@@ -894,7 +959,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SupportEventSubscription deleteSupportEventSubscription(
-      SupportEventSubscriptionName name) {
+      @Nullable SupportEventSubscriptionName name) {
     DeleteSupportEventSubscriptionRequest request =
         DeleteSupportEventSubscriptionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -913,7 +978,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   String name =
@@ -945,7 +1010,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   DeleteSupportEventSubscriptionRequest request =
@@ -969,7 +1034,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Soft deletes a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Soft deletes a support event subscription.
    *
    * <p>Sample code:
    *
@@ -978,7 +1050,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   DeleteSupportEventSubscriptionRequest request =
@@ -1012,7 +1084,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   UndeleteSupportEventSubscriptionRequest request =
@@ -1036,7 +1108,14 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes a support event subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * undeleteSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Undeletes a support event subscription.
    *
    * <p>Sample code:
    *
@@ -1045,7 +1124,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
    *     SupportEventSubscriptionServiceClient.create()) {
    *   UndeleteSupportEventSubscriptionRequest request =
@@ -1066,6 +1145,234 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
   public final UnaryCallable<UndeleteSupportEventSubscriptionRequest, SupportEventSubscription>
       undeleteSupportEventSubscriptionCallable() {
     return stub.undeleteSupportEventSubscriptionCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Expunges a support event subscription.
+   *
+   * <p>EXAMPLES:
+   *
+   * <p>cURL:
+   *
+   * <p>```shell
+   * support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456"
+   * curl \\\\ --request POST \\\\ --header "Authorization: Bearer $(gcloud auth
+   * print-access-token)" \\\\
+   * "https://cloudsupport.googleapis.com/v2beta/$support_event_subscription:expunge" ```
+   *
+   * <p>Python:
+   *
+   * <p>```python import googleapiclient.discovery
+   *
+   * <p>api_version = "v2beta" supportApiService = googleapiclient.discovery.build(
+   * serviceName="cloudsupport", version=api_version,
+   * discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version={api_version}",
+   * )
+   *
+   * <p>request = supportApiService.supportEventSubscriptions().expunge(
+   * name="organizations/123456789/supportEventSubscriptions/abcdef123456" )
+   * print(request.execute()) ```
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
+   *     SupportEventSubscriptionServiceClient.create()) {
+   *   SupportEventSubscriptionName name =
+   *       SupportEventSubscriptionName.of("[ORGANIZATION]", "[SUPPORT_EVENT_SUBSCRIPTION]");
+   *   supportEventSubscriptionServiceClient.expungeSupportEventSubscription(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the support event subscription to expunge. Format:
+   *     organizations/{organization_id}/supportEventSubscriptions/{subscription_id}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void expungeSupportEventSubscription(@Nullable SupportEventSubscriptionName name) {
+    ExpungeSupportEventSubscriptionRequest request =
+        ExpungeSupportEventSubscriptionRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    expungeSupportEventSubscription(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Expunges a support event subscription.
+   *
+   * <p>EXAMPLES:
+   *
+   * <p>cURL:
+   *
+   * <p>```shell
+   * support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456"
+   * curl \\\\ --request POST \\\\ --header "Authorization: Bearer $(gcloud auth
+   * print-access-token)" \\\\
+   * "https://cloudsupport.googleapis.com/v2beta/$support_event_subscription:expunge" ```
+   *
+   * <p>Python:
+   *
+   * <p>```python import googleapiclient.discovery
+   *
+   * <p>api_version = "v2beta" supportApiService = googleapiclient.discovery.build(
+   * serviceName="cloudsupport", version=api_version,
+   * discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version={api_version}",
+   * )
+   *
+   * <p>request = supportApiService.supportEventSubscriptions().expunge(
+   * name="organizations/123456789/supportEventSubscriptions/abcdef123456" )
+   * print(request.execute()) ```
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
+   *     SupportEventSubscriptionServiceClient.create()) {
+   *   String name =
+   *       SupportEventSubscriptionName.of("[ORGANIZATION]", "[SUPPORT_EVENT_SUBSCRIPTION]")
+   *           .toString();
+   *   supportEventSubscriptionServiceClient.expungeSupportEventSubscription(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the support event subscription to expunge. Format:
+   *     organizations/{organization_id}/supportEventSubscriptions/{subscription_id}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void expungeSupportEventSubscription(String name) {
+    ExpungeSupportEventSubscriptionRequest request =
+        ExpungeSupportEventSubscriptionRequest.newBuilder().setName(name).build();
+    expungeSupportEventSubscription(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Expunges a support event subscription.
+   *
+   * <p>EXAMPLES:
+   *
+   * <p>cURL:
+   *
+   * <p>```shell
+   * support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456"
+   * curl \\\\ --request POST \\\\ --header "Authorization: Bearer $(gcloud auth
+   * print-access-token)" \\\\
+   * "https://cloudsupport.googleapis.com/v2beta/$support_event_subscription:expunge" ```
+   *
+   * <p>Python:
+   *
+   * <p>```python import googleapiclient.discovery
+   *
+   * <p>api_version = "v2beta" supportApiService = googleapiclient.discovery.build(
+   * serviceName="cloudsupport", version=api_version,
+   * discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version={api_version}",
+   * )
+   *
+   * <p>request = supportApiService.supportEventSubscriptions().expunge(
+   * name="organizations/123456789/supportEventSubscriptions/abcdef123456" )
+   * print(request.execute()) ```
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
+   *     SupportEventSubscriptionServiceClient.create()) {
+   *   ExpungeSupportEventSubscriptionRequest request =
+   *       ExpungeSupportEventSubscriptionRequest.newBuilder()
+   *           .setName(
+   *               SupportEventSubscriptionName.of("[ORGANIZATION]", "[SUPPORT_EVENT_SUBSCRIPTION]")
+   *                   .toString())
+   *           .build();
+   *   supportEventSubscriptionServiceClient.expungeSupportEventSubscription(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void expungeSupportEventSubscription(
+      ExpungeSupportEventSubscriptionRequest request) {
+    expungeSupportEventSubscriptionCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * expungeSupportEventSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SupportEventSubscriptionServiceSettings}.
+   *
+   * <p>Expunges a support event subscription.
+   *
+   * <p>EXAMPLES:
+   *
+   * <p>cURL:
+   *
+   * <p>```shell
+   * support_event_subscription="organizations/123456789/supportEventSubscriptions/abcdef123456"
+   * curl \\\\ --request POST \\\\ --header "Authorization: Bearer $(gcloud auth
+   * print-access-token)" \\\\
+   * "https://cloudsupport.googleapis.com/v2beta/$support_event_subscription:expunge" ```
+   *
+   * <p>Python:
+   *
+   * <p>```python import googleapiclient.discovery
+   *
+   * <p>api_version = "v2beta" supportApiService = googleapiclient.discovery.build(
+   * serviceName="cloudsupport", version=api_version,
+   * discoveryServiceUrl=f"https://cloudsupport.googleapis.com/$discovery/rest?version={api_version}",
+   * )
+   *
+   * <p>request = supportApiService.supportEventSubscriptions().expunge(
+   * name="organizations/123456789/supportEventSubscriptions/abcdef123456" )
+   * print(request.execute()) ```
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SupportEventSubscriptionServiceClient supportEventSubscriptionServiceClient =
+   *     SupportEventSubscriptionServiceClient.create()) {
+   *   ExpungeSupportEventSubscriptionRequest request =
+   *       ExpungeSupportEventSubscriptionRequest.newBuilder()
+   *           .setName(
+   *               SupportEventSubscriptionName.of("[ORGANIZATION]", "[SUPPORT_EVENT_SUBSCRIPTION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<Empty> future =
+   *       supportEventSubscriptionServiceClient
+   *           .expungeSupportEventSubscriptionCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ExpungeSupportEventSubscriptionRequest, Empty>
+      expungeSupportEventSubscriptionCallable() {
+    return stub.expungeSupportEventSubscriptionCallable();
   }
 
   @Override
@@ -1135,12 +1442,13 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
           ListSupportEventSubscriptionsPage> {
 
     private ListSupportEventSubscriptionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSupportEventSubscriptionsRequest,
                 ListSupportEventSubscriptionsResponse,
                 SupportEventSubscription>
             context,
-        ListSupportEventSubscriptionsResponse response) {
+        @Nullable ListSupportEventSubscriptionsResponse response) {
       super(context, response);
     }
 
@@ -1150,18 +1458,20 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
     @Override
     protected ListSupportEventSubscriptionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSupportEventSubscriptionsRequest,
                 ListSupportEventSubscriptionsResponse,
                 SupportEventSubscription>
             context,
-        ListSupportEventSubscriptionsResponse response) {
+        @Nullable ListSupportEventSubscriptionsResponse response) {
       return new ListSupportEventSubscriptionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSupportEventSubscriptionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSupportEventSubscriptionsRequest,
                 ListSupportEventSubscriptionsResponse,
                 SupportEventSubscription>
@@ -1180,7 +1490,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
           ListSupportEventSubscriptionsFixedSizeCollection> {
 
     private ListSupportEventSubscriptionsFixedSizeCollection(
-        List<ListSupportEventSubscriptionsPage> pages, int collectionSize) {
+        @Nullable List<ListSupportEventSubscriptionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1190,7 +1500,7 @@ public class SupportEventSubscriptionServiceClient implements BackgroundResource
 
     @Override
     protected ListSupportEventSubscriptionsFixedSizeCollection createCollection(
-        List<ListSupportEventSubscriptionsPage> pages, int collectionSize) {
+        @Nullable List<ListSupportEventSubscriptionsPage> pages, int collectionSize) {
       return new ListSupportEventSubscriptionsFixedSizeCollection(pages, collectionSize);
     }
   }

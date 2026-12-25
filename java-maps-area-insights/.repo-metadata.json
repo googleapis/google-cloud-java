@@ -12,5 +12,5 @@
   "distribution_name": "com.google.maps:google-maps-area-insights",
   "api_id": "maps-area-insights.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1624013\u0026template=2026178"
 }

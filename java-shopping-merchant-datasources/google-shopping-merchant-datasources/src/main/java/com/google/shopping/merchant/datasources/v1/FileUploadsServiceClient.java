@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -37,7 +38,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FileUploadsServiceClient fileUploadsServiceClient = FileUploadsServiceClient.create()) {
  *   FileUploadName name = FileUploadName.of("[ACCOUNT]", "[DATASOURCE]", "[FILEUPLOAD]");
  *   FileUpload response = fileUploadsServiceClient.getFileUpload(name);
@@ -79,8 +80,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FileUploadsServiceSettings to
  * create(). For example:
@@ -92,13 +94,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FileUploadsServiceSettings fileUploadsServiceSettings =
  *     FileUploadsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FileUploadsServiceClient fileUploadsServiceClient =
  *     FileUploadsServiceClient.create(fileUploadsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * fileUploadsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -108,11 +113,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FileUploadsServiceSettings fileUploadsServiceSettings =
  *     FileUploadsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FileUploadsServiceClient fileUploadsServiceClient =
  *     FileUploadsServiceClient.create(fileUploadsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * fileUploadsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -123,11 +131,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FileUploadsServiceSettings fileUploadsServiceSettings =
  *     FileUploadsServiceSettings.newHttpJsonBuilder().build();
  * FileUploadsServiceClient fileUploadsServiceClient =
  *     FileUploadsServiceClient.create(fileUploadsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * fileUploadsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -135,7 +145,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class FileUploadsServiceClient implements BackgroundResource {
-  private final FileUploadsServiceSettings settings;
+  private final @Nullable FileUploadsServiceSettings settings;
   private final FileUploadsServiceStub stub;
 
   /** Constructs an instance of FileUploadsServiceClient with default settings. */
@@ -175,7 +185,7 @@ public class FileUploadsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final FileUploadsServiceSettings getSettings() {
+  public final @Nullable FileUploadsServiceSettings getSettings() {
     return settings;
   }
 
@@ -194,7 +204,7 @@ public class FileUploadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FileUploadsServiceClient fileUploadsServiceClient = FileUploadsServiceClient.create()) {
    *   FileUploadName name = FileUploadName.of("[ACCOUNT]", "[DATASOURCE]", "[FILEUPLOAD]");
    *   FileUpload response = fileUploadsServiceClient.getFileUpload(name);
@@ -205,7 +215,7 @@ public class FileUploadsServiceClient implements BackgroundResource {
    *     `accounts/{account}/dataSources/{datasource}/fileUploads/latest`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FileUpload getFileUpload(FileUploadName name) {
+  public final FileUpload getFileUpload(@Nullable FileUploadName name) {
     GetFileUploadRequest request =
         GetFileUploadRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFileUpload(request);
@@ -222,7 +232,7 @@ public class FileUploadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FileUploadsServiceClient fileUploadsServiceClient = FileUploadsServiceClient.create()) {
    *   String name = FileUploadName.of("[ACCOUNT]", "[DATASOURCE]", "[FILEUPLOAD]").toString();
    *   FileUpload response = fileUploadsServiceClient.getFileUpload(name);
@@ -249,7 +259,7 @@ public class FileUploadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FileUploadsServiceClient fileUploadsServiceClient = FileUploadsServiceClient.create()) {
    *   GetFileUploadRequest request =
    *       GetFileUploadRequest.newBuilder()
@@ -268,7 +278,14 @@ public class FileUploadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the latest data source file upload. Only the `latest` alias is accepted for a file upload.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFileUpload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FileUploadsServiceSettings}.
+   *
+   * <p>Gets the latest data source file upload. Only the `latest` alias is accepted for a file
+   * upload.
    *
    * <p>Sample code:
    *
@@ -277,7 +294,7 @@ public class FileUploadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FileUploadsServiceClient fileUploadsServiceClient = FileUploadsServiceClient.create()) {
    *   GetFileUploadRequest request =
    *       GetFileUploadRequest.newBuilder()

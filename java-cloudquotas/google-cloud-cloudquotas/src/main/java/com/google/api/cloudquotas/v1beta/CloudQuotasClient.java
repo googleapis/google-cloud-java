@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
  *   QuotaInfoName name =
  *       QuotaInfoName.ofProjectLocationServiceQuotaInfoName(
@@ -193,8 +194,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudQuotasSettings to
  * create(). For example:
@@ -206,12 +208,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudQuotasSettings cloudQuotasSettings =
  *     CloudQuotasSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create(cloudQuotasSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudQuotasClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -221,10 +226,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudQuotasSettings cloudQuotasSettings =
  *     CloudQuotasSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create(cloudQuotasSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudQuotasClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -235,9 +243,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudQuotasSettings cloudQuotasSettings = CloudQuotasSettings.newHttpJsonBuilder().build();
  * CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create(cloudQuotasSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudQuotasClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -246,7 +256,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class CloudQuotasClient implements BackgroundResource {
-  private final CloudQuotasSettings settings;
+  private final @Nullable CloudQuotasSettings settings;
   private final CloudQuotasStub stub;
 
   /** Constructs an instance of CloudQuotasClient with default settings. */
@@ -285,7 +295,7 @@ public class CloudQuotasClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CloudQuotasSettings getSettings() {
+  public final @Nullable CloudQuotasSettings getSettings() {
     return settings;
   }
 
@@ -304,7 +314,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ServiceName parent =
    *       ServiceName.ofProjectLocationServiceName("[PROJECT]", "[LOCATION]", "[SERVICE]");
@@ -321,7 +331,7 @@ public class CloudQuotasClient implements BackgroundResource {
    *     `organizations/345/locations/global/services/compute.googleapis.com`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListQuotaInfosPagedResponse listQuotaInfos(ServiceName parent) {
+  public final ListQuotaInfosPagedResponse listQuotaInfos(@Nullable ServiceName parent) {
     ListQuotaInfosRequest request =
         ListQuotaInfosRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -340,7 +350,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   String parent =
    *       ServiceName.ofProjectLocationServiceName("[PROJECT]", "[LOCATION]", "[SERVICE]")
@@ -374,7 +384,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ListQuotaInfosRequest request =
    *       ListQuotaInfosRequest.newBuilder()
@@ -408,7 +418,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ListQuotaInfosRequest request =
    *       ListQuotaInfosRequest.newBuilder()
@@ -434,7 +444,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists QuotaInfos of all quotas for a given project, folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQuotaInfos(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Lists QuotaInfos of all quotas for a given project, folder or organization.
    *
    * <p>Sample code:
    *
@@ -443,7 +460,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ListQuotaInfosRequest request =
    *       ListQuotaInfosRequest.newBuilder()
@@ -484,7 +501,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   QuotaInfoName name =
    *       QuotaInfoName.ofProjectLocationServiceQuotaInfoName(
@@ -498,7 +515,7 @@ public class CloudQuotasClient implements BackgroundResource {
    *     `projects/123/locations/global/services/compute.googleapis.com/quotaInfos/CpusPerProjectPerRegion`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final QuotaInfo getQuotaInfo(QuotaInfoName name) {
+  public final QuotaInfo getQuotaInfo(@Nullable QuotaInfoName name) {
     GetQuotaInfoRequest request =
         GetQuotaInfoRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getQuotaInfo(request);
@@ -515,7 +532,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   String name =
    *       QuotaInfoName.ofProjectLocationServiceQuotaInfoName(
@@ -546,7 +563,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   GetQuotaInfoRequest request =
    *       GetQuotaInfoRequest.newBuilder()
@@ -568,7 +585,13 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the QuotaInfo of a quota for a project, folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQuotaInfo(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudQuotasSettings}.
+   *
+   * <p>Retrieve the QuotaInfo of a quota for a project, folder or organization.
    *
    * <p>Sample code:
    *
@@ -577,7 +600,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   GetQuotaInfoRequest request =
    *       GetQuotaInfoRequest.newBuilder()
@@ -607,7 +630,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   LocationName parent = LocationName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
    *   for (QuotaPreference element : cloudQuotasClient.listQuotaPreferences(parent).iterateAll()) {
@@ -624,7 +647,8 @@ public class CloudQuotasClient implements BackgroundResource {
    *     <p>Example parents: `projects/123/locations/global`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListQuotaPreferencesPagedResponse listQuotaPreferences(LocationName parent) {
+  public final ListQuotaPreferencesPagedResponse listQuotaPreferences(
+      @Nullable LocationName parent) {
     ListQuotaPreferencesRequest request =
         ListQuotaPreferencesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -643,7 +667,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   String parent = LocationName.ofProjectLocationName("[PROJECT]", "[LOCATION]").toString();
    *   for (QuotaPreference element : cloudQuotasClient.listQuotaPreferences(parent).iterateAll()) {
@@ -677,7 +701,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ListQuotaPreferencesRequest request =
    *       ListQuotaPreferencesRequest.newBuilder()
@@ -712,7 +736,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ListQuotaPreferencesRequest request =
    *       ListQuotaPreferencesRequest.newBuilder()
@@ -738,7 +762,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists QuotaPreferences in a given project, folder or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQuotaPreferences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Lists QuotaPreferences in a given project, folder or organization.
    *
    * <p>Sample code:
    *
@@ -747,7 +778,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   ListQuotaPreferencesRequest request =
    *       ListQuotaPreferencesRequest.newBuilder()
@@ -789,7 +820,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   QuotaPreferenceName name =
    *       QuotaPreferenceName.ofProjectLocationQuotaPreferenceName(
@@ -802,7 +833,7 @@ public class CloudQuotasClient implements BackgroundResource {
    *     <p>Example name: `projects/123/locations/global/quota_preferences/my-config-for-us-east1`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final QuotaPreference getQuotaPreference(QuotaPreferenceName name) {
+  public final QuotaPreference getQuotaPreference(@Nullable QuotaPreferenceName name) {
     GetQuotaPreferenceRequest request =
         GetQuotaPreferenceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -821,7 +852,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   String name =
    *       QuotaPreferenceName.ofProjectLocationQuotaPreferenceName(
@@ -852,7 +883,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   GetQuotaPreferenceRequest request =
    *       GetQuotaPreferenceRequest.newBuilder()
@@ -874,7 +905,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single QuotaPreference.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQuotaPreference(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Gets details of a single QuotaPreference.
    *
    * <p>Sample code:
    *
@@ -883,7 +921,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   GetQuotaPreferenceRequest request =
    *       GetQuotaPreferenceRequest.newBuilder()
@@ -915,7 +953,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   LocationName parent = LocationName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
    *   QuotaPreference quotaPreference = QuotaPreference.newBuilder().build();
@@ -929,7 +967,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final QuotaPreference createQuotaPreference(
-      LocationName parent, QuotaPreference quotaPreference) {
+      @Nullable LocationName parent, QuotaPreference quotaPreference) {
     CreateQuotaPreferenceRequest request =
         CreateQuotaPreferenceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -949,7 +987,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   String parent = LocationName.ofProjectLocationName("[PROJECT]", "[LOCATION]").toString();
    *   QuotaPreference quotaPreference = QuotaPreference.newBuilder().build();
@@ -983,7 +1021,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   LocationName parent = LocationName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
    *   QuotaPreference quotaPreference = QuotaPreference.newBuilder().build();
@@ -1001,7 +1039,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final QuotaPreference createQuotaPreference(
-      LocationName parent, QuotaPreference quotaPreference, String quotaPreferenceId) {
+      @Nullable LocationName parent, QuotaPreference quotaPreference, String quotaPreferenceId) {
     CreateQuotaPreferenceRequest request =
         CreateQuotaPreferenceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1022,7 +1060,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   String parent = LocationName.ofProjectLocationName("[PROJECT]", "[LOCATION]").toString();
    *   QuotaPreference quotaPreference = QuotaPreference.newBuilder().build();
@@ -1061,7 +1099,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   CreateQuotaPreferenceRequest request =
    *       CreateQuotaPreferenceRequest.newBuilder()
@@ -1083,7 +1121,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new QuotaPreference that declares the desired value for a quota.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createQuotaPreference(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Creates a new QuotaPreference that declares the desired value for a quota.
    *
    * <p>Sample code:
    *
@@ -1092,7 +1137,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   CreateQuotaPreferenceRequest request =
    *       CreateQuotaPreferenceRequest.newBuilder()
@@ -1125,7 +1170,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   QuotaPreference quotaPreference = QuotaPreference.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1163,7 +1208,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   UpdateQuotaPreferenceRequest request =
    *       UpdateQuotaPreferenceRequest.newBuilder()
@@ -1186,7 +1231,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single QuotaPreference. It can updates the config in any states,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateQuotaPreference(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudQuotasSettings}.
+   *
+   * <p>Updates the parameters of a single QuotaPreference. It can updates the config in any states,
    * not just the ones pending approval.
    *
    * <p>Sample code:
@@ -1196,7 +1248,7 @@ public class CloudQuotasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create()) {
    *   UpdateQuotaPreferenceRequest request =
    *       UpdateQuotaPreferenceRequest.newBuilder()
@@ -1277,8 +1329,8 @@ public class CloudQuotasClient implements BackgroundResource {
           ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo, ListQuotaInfosPage> {
 
     private ListQuotaInfosPage(
-        PageContext<ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo> context,
-        ListQuotaInfosResponse response) {
+        @Nullable PageContext<ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo> context,
+        @Nullable ListQuotaInfosResponse response) {
       super(context, response);
     }
 
@@ -1288,14 +1340,14 @@ public class CloudQuotasClient implements BackgroundResource {
 
     @Override
     protected ListQuotaInfosPage createPage(
-        PageContext<ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo> context,
-        ListQuotaInfosResponse response) {
+        @Nullable PageContext<ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo> context,
+        @Nullable ListQuotaInfosResponse response) {
       return new ListQuotaInfosPage(context, response);
     }
 
     @Override
     public ApiFuture<ListQuotaInfosPage> createPageAsync(
-        PageContext<ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo> context,
+        @Nullable PageContext<ListQuotaInfosRequest, ListQuotaInfosResponse, QuotaInfo> context,
         ApiFuture<ListQuotaInfosResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1309,7 +1361,8 @@ public class CloudQuotasClient implements BackgroundResource {
           ListQuotaInfosPage,
           ListQuotaInfosFixedSizeCollection> {
 
-    private ListQuotaInfosFixedSizeCollection(List<ListQuotaInfosPage> pages, int collectionSize) {
+    private ListQuotaInfosFixedSizeCollection(
+        @Nullable List<ListQuotaInfosPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1319,7 +1372,7 @@ public class CloudQuotasClient implements BackgroundResource {
 
     @Override
     protected ListQuotaInfosFixedSizeCollection createCollection(
-        List<ListQuotaInfosPage> pages, int collectionSize) {
+        @Nullable List<ListQuotaInfosPage> pages, int collectionSize) {
       return new ListQuotaInfosFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1357,9 +1410,10 @@ public class CloudQuotasClient implements BackgroundResource {
           ListQuotaPreferencesPage> {
 
     private ListQuotaPreferencesPage(
-        PageContext<ListQuotaPreferencesRequest, ListQuotaPreferencesResponse, QuotaPreference>
+        @Nullable
+            PageContext<ListQuotaPreferencesRequest, ListQuotaPreferencesResponse, QuotaPreference>
             context,
-        ListQuotaPreferencesResponse response) {
+        @Nullable ListQuotaPreferencesResponse response) {
       super(context, response);
     }
 
@@ -1369,15 +1423,17 @@ public class CloudQuotasClient implements BackgroundResource {
 
     @Override
     protected ListQuotaPreferencesPage createPage(
-        PageContext<ListQuotaPreferencesRequest, ListQuotaPreferencesResponse, QuotaPreference>
+        @Nullable
+            PageContext<ListQuotaPreferencesRequest, ListQuotaPreferencesResponse, QuotaPreference>
             context,
-        ListQuotaPreferencesResponse response) {
+        @Nullable ListQuotaPreferencesResponse response) {
       return new ListQuotaPreferencesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListQuotaPreferencesPage> createPageAsync(
-        PageContext<ListQuotaPreferencesRequest, ListQuotaPreferencesResponse, QuotaPreference>
+        @Nullable
+            PageContext<ListQuotaPreferencesRequest, ListQuotaPreferencesResponse, QuotaPreference>
             context,
         ApiFuture<ListQuotaPreferencesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1393,7 +1449,7 @@ public class CloudQuotasClient implements BackgroundResource {
           ListQuotaPreferencesFixedSizeCollection> {
 
     private ListQuotaPreferencesFixedSizeCollection(
-        List<ListQuotaPreferencesPage> pages, int collectionSize) {
+        @Nullable List<ListQuotaPreferencesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1403,7 +1459,7 @@ public class CloudQuotasClient implements BackgroundResource {
 
     @Override
     protected ListQuotaPreferencesFixedSizeCollection createCollection(
-        List<ListQuotaPreferencesPage> pages, int collectionSize) {
+        @Nullable List<ListQuotaPreferencesPage> pages, int collectionSize) {
       return new ListQuotaPreferencesFixedSizeCollection(pages, collectionSize);
     }
   }

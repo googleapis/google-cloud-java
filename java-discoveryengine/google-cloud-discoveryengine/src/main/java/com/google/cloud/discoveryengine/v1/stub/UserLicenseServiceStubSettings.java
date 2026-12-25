@@ -52,6 +52,8 @@ import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.discoveryengine.v1.BatchUpdateUserLicensesMetadata;
 import com.google.cloud.discoveryengine.v1.BatchUpdateUserLicensesRequest;
 import com.google.cloud.discoveryengine.v1.BatchUpdateUserLicensesResponse;
+import com.google.cloud.discoveryengine.v1.ListLicenseConfigsUsageStatsRequest;
+import com.google.cloud.discoveryengine.v1.ListLicenseConfigsUsageStatsResponse;
 import com.google.cloud.discoveryengine.v1.ListUserLicensesRequest;
 import com.google.cloud.discoveryengine.v1.ListUserLicensesResponse;
 import com.google.cloud.discoveryengine.v1.UserLicense;
@@ -65,6 +67,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -82,23 +85,23 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
- * of listUserLicenses:
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of listLicenseConfigsUsageStats:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UserLicenseServiceStubSettings.Builder userLicenseServiceSettingsBuilder =
  *     UserLicenseServiceStubSettings.newBuilder();
  * userLicenseServiceSettingsBuilder
- *     .listUserLicensesSettings()
+ *     .listLicenseConfigsUsageStatsSettings()
  *     .setRetrySettings(
  *         userLicenseServiceSettingsBuilder
- *             .listUserLicensesSettings()
+ *             .listLicenseConfigsUsageStatsSettings()
  *             .getRetrySettings()
  *             .toBuilder()
  *             .setInitialRetryDelayDuration(Duration.ofSeconds(1))
@@ -114,20 +117,22 @@ import org.jspecify.annotations.NullMarked;
  *     userLicenseServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for batchUpdateUserLicenses:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * batchUpdateUserLicenses:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UserLicenseServiceStubSettings.Builder userLicenseServiceSettingsBuilder =
  *     UserLicenseServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -150,11 +155,18 @@ import org.jspecify.annotations.NullMarked;
 public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServiceStubSettings> {
   /** The default scopes of the service. */
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
-      ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
+      ImmutableList.<String>builder()
+          .add("https://www.googleapis.com/auth/cloud-platform")
+          .add("https://www.googleapis.com/auth/discoveryengine.readwrite")
+          .add("https://www.googleapis.com/auth/discoveryengine.serving.readwrite")
+          .build();
 
   private final PagedCallSettings<
           ListUserLicensesRequest, ListUserLicensesResponse, ListUserLicensesPagedResponse>
       listUserLicensesSettings;
+  private final UnaryCallSettings<
+          ListLicenseConfigsUsageStatsRequest, ListLicenseConfigsUsageStatsResponse>
+      listLicenseConfigsUsageStatsSettings;
   private final UnaryCallSettings<BatchUpdateUserLicensesRequest, Operation>
       batchUpdateUserLicensesSettings;
   private final OperationCallSettings<
@@ -225,6 +237,13 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
           ListUserLicensesRequest, ListUserLicensesResponse, ListUserLicensesPagedResponse>
       listUserLicensesSettings() {
     return listUserLicensesSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listLicenseConfigsUsageStats. */
+  public UnaryCallSettings<
+          ListLicenseConfigsUsageStatsRequest, ListLicenseConfigsUsageStatsResponse>
+      listLicenseConfigsUsageStatsSettings() {
+    return listLicenseConfigsUsageStatsSettings;
   }
 
   /** Returns the object with the settings used for calls to batchUpdateUserLicenses. */
@@ -341,7 +360,7 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -354,6 +373,8 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
     super(settingsBuilder);
 
     listUserLicensesSettings = settingsBuilder.listUserLicensesSettings().build();
+    listLicenseConfigsUsageStatsSettings =
+        settingsBuilder.listLicenseConfigsUsageStatsSettings().build();
     batchUpdateUserLicensesSettings = settingsBuilder.batchUpdateUserLicensesSettings().build();
     batchUpdateUserLicensesOperationSettings =
         settingsBuilder.batchUpdateUserLicensesOperationSettings().build();
@@ -375,6 +396,9 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
     private final PagedCallSettings.Builder<
             ListUserLicensesRequest, ListUserLicensesResponse, ListUserLicensesPagedResponse>
         listUserLicensesSettings;
+    private final UnaryCallSettings.Builder<
+            ListLicenseConfigsUsageStatsRequest, ListLicenseConfigsUsageStatsResponse>
+        listLicenseConfigsUsageStatsSettings;
     private final UnaryCallSettings.Builder<BatchUpdateUserLicensesRequest, Operation>
         batchUpdateUserLicensesSettings;
     private final OperationCallSettings.Builder<
@@ -406,16 +430,19 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listUserLicensesSettings = PagedCallSettings.newBuilder(LIST_USER_LICENSES_PAGE_STR_FACT);
+      listLicenseConfigsUsageStatsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchUpdateUserLicensesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       batchUpdateUserLicensesOperationSettings = OperationCallSettings.newBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              listUserLicensesSettings, batchUpdateUserLicensesSettings);
+              listUserLicensesSettings,
+              listLicenseConfigsUsageStatsSettings,
+              batchUpdateUserLicensesSettings);
       initDefaults(this);
     }
 
@@ -423,13 +450,17 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
       super(settings);
 
       listUserLicensesSettings = settings.listUserLicensesSettings.toBuilder();
+      listLicenseConfigsUsageStatsSettings =
+          settings.listLicenseConfigsUsageStatsSettings.toBuilder();
       batchUpdateUserLicensesSettings = settings.batchUpdateUserLicensesSettings.toBuilder();
       batchUpdateUserLicensesOperationSettings =
           settings.batchUpdateUserLicensesOperationSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              listUserLicensesSettings, batchUpdateUserLicensesSettings);
+              listUserLicensesSettings,
+              listLicenseConfigsUsageStatsSettings,
+              batchUpdateUserLicensesSettings);
     }
 
     private static Builder createDefault() {
@@ -459,6 +490,11 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
     private static Builder initDefaults(Builder builder) {
       builder
           .listUserLicensesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .listLicenseConfigsUsageStatsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -516,6 +552,13 @@ public class UserLicenseServiceStubSettings extends StubSettings<UserLicenseServ
             ListUserLicensesRequest, ListUserLicensesResponse, ListUserLicensesPagedResponse>
         listUserLicensesSettings() {
       return listUserLicensesSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listLicenseConfigsUsageStats. */
+    public UnaryCallSettings.Builder<
+            ListLicenseConfigsUsageStatsRequest, ListLicenseConfigsUsageStatsResponse>
+        listLicenseConfigsUsageStatsSettings() {
+      return listLicenseConfigsUsageStatsSettings;
     }
 
     /** Returns the builder for the settings used for calls to batchUpdateUserLicenses. */

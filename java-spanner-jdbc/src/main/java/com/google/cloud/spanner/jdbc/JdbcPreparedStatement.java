@@ -42,10 +42,10 @@ class JdbcPreparedStatement extends AbstractJdbcPreparedStatement
   private final String sql;
   private final ParametersInfo parameters;
   private JdbcParameterMetaData cachedParameterMetadata;
-  private final ImmutableList<String> generatedKeysColumns;
+  private final GeneratedKeysColumns generatedKeysColumns;
 
   JdbcPreparedStatement(
-      JdbcConnection connection, String sql, ImmutableList<String> generatedKeysColumns)
+      JdbcConnection connection, String sql, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     super(connection);
     this.sql = sql;
@@ -74,7 +74,7 @@ class JdbcPreparedStatement extends AbstractJdbcPreparedStatement
     ParametersInfo paramInfo = getParametersInfo();
     Statement.Builder builder = Statement.newBuilder(paramInfo.sqlWithNamedParameters);
     for (int index = 1; index <= getParameters().getHighestIndex(); index++) {
-      getParameters().bindParameterValue(builder.bind("p" + index), index);
+      getParameters().bindParameterValue(builder.bind(Statement.getParameterName(index)), index);
     }
     return builder.build();
   }
@@ -189,7 +189,9 @@ class JdbcPreparedStatement extends AbstractJdbcPreparedStatement
         connection -> {
           if (getParameters().getHighestIndex() < 1 || getParameters().getParameter(1) == null) {
             throw JdbcSqlExceptionFactory.of(
-                "No query parameter has been set. runPartition() requires the partition ID to be set as a query parameter with index 1. Call PreparedStatement#setString(1, \"some-partition-id\") before calling runPartition().",
+                "No query parameter has been set. runPartition() requires the partition ID to be"
+                    + " set as a query parameter with index 1. Call PreparedStatement#setString(1,"
+                    + " \"some-partition-id\") before calling runPartition().",
                 Code.FAILED_PRECONDITION);
           }
           String partitionId = getParameters().getParameter(1).toString();

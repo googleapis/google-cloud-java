@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -74,7 +75,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create()) {
  *   FederationName name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]");
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFederationAsync(CreateFederationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFederationAsync(LocationName parent, Federation federation, String federationId)
  *           <li><p> createFederationAsync(String parent, Federation federation, String federationId)
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFederationAsync(UpdateFederationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFederationAsync(Federation federation, FieldMask updateMask)
  *      </ul>
@@ -179,7 +180,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFederationAsync(DeleteFederationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFederationAsync(FederationName name)
  *           <li><p> deleteFederationAsync(String name)
@@ -269,8 +270,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DataprocMetastoreFederationSettings to create(). For example:
@@ -282,13 +284,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataprocMetastoreFederationSettings dataprocMetastoreFederationSettings =
  *     DataprocMetastoreFederationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create(dataprocMetastoreFederationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataprocMetastoreFederationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -298,11 +303,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataprocMetastoreFederationSettings dataprocMetastoreFederationSettings =
  *     DataprocMetastoreFederationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create(dataprocMetastoreFederationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataprocMetastoreFederationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -313,11 +321,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataprocMetastoreFederationSettings dataprocMetastoreFederationSettings =
  *     DataprocMetastoreFederationSettings.newHttpJsonBuilder().build();
  * DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create(dataprocMetastoreFederationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataprocMetastoreFederationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -326,7 +336,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class DataprocMetastoreFederationClient implements BackgroundResource {
-  private final DataprocMetastoreFederationSettings settings;
+  private final @Nullable DataprocMetastoreFederationSettings settings;
   private final DataprocMetastoreFederationStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -377,7 +387,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final DataprocMetastoreFederationSettings getSettings() {
+  public final @Nullable DataprocMetastoreFederationSettings getSettings() {
     return settings;
   }
 
@@ -413,7 +423,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -428,7 +438,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    *     list, in the following form: `projects/{project_number}/locations/{location_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFederationsPagedResponse listFederations(LocationName parent) {
+  public final ListFederationsPagedResponse listFederations(@Nullable LocationName parent) {
     ListFederationsRequest request =
         ListFederationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -447,7 +457,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -478,7 +488,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListFederationsRequest request =
@@ -514,7 +524,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListFederationsRequest request =
@@ -541,7 +551,14 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists federations in a project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFederations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Lists federations in a project and location.
    *
    * <p>Sample code:
    *
@@ -550,7 +567,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListFederationsRequest request =
@@ -593,7 +610,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   FederationName name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]");
@@ -606,7 +623,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    *     <p>`projects/{project_number}/locations/{location_id}/federations/{federation_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Federation getFederation(FederationName name) {
+  public final Federation getFederation(@Nullable FederationName name) {
     GetFederationRequest request =
         GetFederationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFederation(request);
@@ -623,7 +640,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]").toString();
@@ -652,7 +669,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetFederationRequest request =
@@ -672,7 +689,13 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a single federation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFederation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Gets the details of a single federation.
    *
    * <p>Sample code:
    *
@@ -681,7 +704,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetFederationRequest request =
@@ -703,6 +726,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Creates a metastore federation in a project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -710,7 +743,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -733,10 +766,9 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    *     component of the metastore federation's name.
    *     <p>This value must be between 2 and 63 characters long inclusive, begin with a letter, end
    *     with a letter or number, and consist of alpha-numeric ASCII characters or hyphens.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Federation, OperationMetadata> createFederationAsync(
-      LocationName parent, Federation federation, String federationId) {
+      @Nullable LocationName parent, Federation federation, String federationId) {
     CreateFederationRequest request =
         CreateFederationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -750,6 +782,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Creates a metastore federation in a project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -757,7 +799,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -780,7 +822,6 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    *     component of the metastore federation's name.
    *     <p>This value must be between 2 and 63 characters long inclusive, begin with a letter, end
    *     with a letter or number, and consist of alpha-numeric ASCII characters or hyphens.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Federation, OperationMetadata> createFederationAsync(
       String parent, Federation federation, String federationId) {
@@ -797,6 +838,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Creates a metastore federation in a project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -804,7 +855,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   CreateFederationRequest request =
@@ -819,7 +870,6 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Federation, OperationMetadata> createFederationAsync(
       CreateFederationRequest request) {
@@ -828,7 +878,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a metastore federation in a project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFederationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataprocMetastoreFederationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a metastore federation in a project and location.
    *
    * <p>Sample code:
    *
@@ -837,7 +896,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   CreateFederationRequest request =
@@ -861,7 +920,15 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a metastore federation in a project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFederationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataprocMetastoreFederationSettings}.
+   *
+   * <p>Creates a metastore federation in a project and location.
    *
    * <p>Sample code:
    *
@@ -870,7 +937,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   CreateFederationRequest request =
@@ -895,6 +962,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Updates the fields of a federation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -902,7 +979,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   Federation federation = Federation.newBuilder().build();
@@ -920,7 +997,6 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    *     metastore federation resource by the update. Fields specified in the `update_mask` are
    *     relative to the resource (not to the full request). A field is overwritten if it is in the
    *     mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Federation, OperationMetadata> updateFederationAsync(
       Federation federation, FieldMask updateMask) {
@@ -936,6 +1012,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Updates the fields of a federation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -943,7 +1029,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   UpdateFederationRequest request =
@@ -957,7 +1043,6 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Federation, OperationMetadata> updateFederationAsync(
       UpdateFederationRequest request) {
@@ -966,7 +1051,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the fields of a federation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFederationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataprocMetastoreFederationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the fields of a federation.
    *
    * <p>Sample code:
    *
@@ -975,7 +1069,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   UpdateFederationRequest request =
@@ -998,7 +1092,15 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the fields of a federation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFederationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataprocMetastoreFederationSettings}.
+   *
+   * <p>Updates the fields of a federation.
    *
    * <p>Sample code:
    *
@@ -1007,7 +1109,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   UpdateFederationRequest request =
@@ -1031,6 +1133,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Deletes a single federation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1038,7 +1150,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   FederationName name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]");
@@ -1049,10 +1161,9 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * @param name Required. The relative resource name of the metastore federation to delete, in the
    *     following form:
    *     <p>`projects/{project_number}/locations/{location_id}/federations/{federation_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFederationAsync(
-      FederationName name) {
+      @Nullable FederationName name) {
     DeleteFederationRequest request =
         DeleteFederationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteFederationAsync(request);
@@ -1062,6 +1173,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Deletes a single federation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1069,7 +1190,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]").toString();
@@ -1080,7 +1201,6 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * @param name Required. The relative resource name of the metastore federation to delete, in the
    *     following form:
    *     <p>`projects/{project_number}/locations/{location_id}/federations/{federation_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFederationAsync(String name) {
     DeleteFederationRequest request = DeleteFederationRequest.newBuilder().setName(name).build();
@@ -1091,6 +1211,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
   /**
    * Deletes a single federation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1098,7 +1228,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   DeleteFederationRequest request =
@@ -1111,7 +1241,6 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFederationAsync(
       DeleteFederationRequest request) {
@@ -1120,7 +1249,16 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single federation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFederationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataprocMetastoreFederationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single federation.
    *
    * <p>Sample code:
    *
@@ -1129,7 +1267,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   DeleteFederationRequest request =
@@ -1151,7 +1289,15 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single federation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFederationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataprocMetastoreFederationSettings}.
+   *
+   * <p>Deletes a single federation.
    *
    * <p>Sample code:
    *
@@ -1160,7 +1306,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   DeleteFederationRequest request =
@@ -1190,7 +1336,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListLocationsRequest request =
@@ -1225,7 +1371,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListLocationsRequest request =
@@ -1251,7 +1397,14 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1260,7 +1413,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListLocationsRequest request =
@@ -1301,7 +1454,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1318,7 +1471,13 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1327,7 +1486,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1355,7 +1514,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1378,7 +1537,13 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1389,7 +1554,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1422,7 +1587,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1444,7 +1609,13 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1454,7 +1625,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1490,7 +1661,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1513,8 +1684,15 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataprocMetastoreFederationSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1527,7 +1705,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1607,8 +1785,8 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
           ListFederationsRequest, ListFederationsResponse, Federation, ListFederationsPage> {
 
     private ListFederationsPage(
-        PageContext<ListFederationsRequest, ListFederationsResponse, Federation> context,
-        ListFederationsResponse response) {
+        @Nullable PageContext<ListFederationsRequest, ListFederationsResponse, Federation> context,
+        @Nullable ListFederationsResponse response) {
       super(context, response);
     }
 
@@ -1618,14 +1796,14 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
     @Override
     protected ListFederationsPage createPage(
-        PageContext<ListFederationsRequest, ListFederationsResponse, Federation> context,
-        ListFederationsResponse response) {
+        @Nullable PageContext<ListFederationsRequest, ListFederationsResponse, Federation> context,
+        @Nullable ListFederationsResponse response) {
       return new ListFederationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFederationsPage> createPageAsync(
-        PageContext<ListFederationsRequest, ListFederationsResponse, Federation> context,
+        @Nullable PageContext<ListFederationsRequest, ListFederationsResponse, Federation> context,
         ApiFuture<ListFederationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1640,7 +1818,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
           ListFederationsFixedSizeCollection> {
 
     private ListFederationsFixedSizeCollection(
-        List<ListFederationsPage> pages, int collectionSize) {
+        @Nullable List<ListFederationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1650,7 +1828,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
     @Override
     protected ListFederationsFixedSizeCollection createCollection(
-        List<ListFederationsPage> pages, int collectionSize) {
+        @Nullable List<ListFederationsPage> pages, int collectionSize) {
       return new ListFederationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1684,8 +1862,8 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1695,14 +1873,14 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1716,7 +1894,8 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1726,7 +1905,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

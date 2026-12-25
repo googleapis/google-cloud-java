@@ -19,17 +19,24 @@ package com.google.cloud.spanner.jdbc;
 import com.google.auth.Credentials;
 import com.google.auth.ServiceAccountSigner;
 import com.google.auth.oauth2.UserCredentials;
+import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.Dialect;
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.ResultSets;
+import com.google.cloud.spanner.SpannerException;
+import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.Struct;
 import com.google.cloud.spanner.Type;
 import com.google.cloud.spanner.Type.StructField;
 import com.google.cloud.spanner.connection.Connection.InternalMetadataQuery;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
-import java.io.BufferedReader;
+import com.google.rpc.Code;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
@@ -40,6 +47,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.Properties;
 import java.util.Scanner;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ConcurrentMap;
 
 /** {@link DatabaseMetaData} implementation for Cloud Spanner */
 class JdbcDatabaseMetaData extends AbstractJdbcWrapper implements DatabaseMetaData {
@@ -50,24 +59,36 @@ class JdbcDatabaseMetaData extends AbstractJdbcWrapper implements DatabaseMetaDa
   private static final String PRODUCT_NAME = "Google Cloud Spanner";
   private static final String POSTGRESQL_PRODUCT_NAME = PRODUCT_NAME + " PostgreSQL";
 
+  private static final ConcurrentMap<String, String> SQL_CACHE = new ConcurrentHashMap<>();
+
   @VisibleForTesting
-  static String readSqlFromFile(String filename, Dialect dialect) {
-    InputStream in;
-    switch (dialect) {
-      case POSTGRESQL:
-        in = JdbcDatabaseMetaData.class.getResourceAsStream("postgresql/" + filename);
-        break;
-      case GOOGLE_STANDARD_SQL:
-      default:
-        in = JdbcDatabaseMetaData.class.getResourceAsStream(filename);
+  static String readSqlFromFile(String filename, Dialect dialect) throws SQLException {
+    try {
+      return SQL_CACHE.computeIfAbsent(
+          filename + "/" + dialect, (key) -> loadSqlFromFile(filename, dialect));
+    } catch (SpannerException e) {
+      throw JdbcSqlExceptionFactory.of(e);
     }
-    BufferedReader reader = new BufferedReader(new InputStreamReader(in));
+  }
+
+  private static String loadSqlFromFile(String filename, Dialect dialect) {
+    String resourcePath = dialect == Dialect.POSTGRESQL ? "postgresql/" + filename : filename;
+    InputStream in = JdbcDatabaseMetaData.class.getResourceAsStream(resourcePath);
+    if (in == null) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.NOT_FOUND, "Resource not found: " + resourcePath);
+    }
     StringBuilder builder = new StringBuilder();
-    try (Scanner scanner = new Scanner(reader)) {
+    try (InputStream input = in;
+        InputStreamReader reader = new InputStreamReader(input, StandardCharsets.UTF_8);
+        Scanner scanner = new Scanner(reader)) {
       while (scanner.hasNextLine()) {
         String line = scanner.nextLine();
         builder.append(line).append("\n");
       }
+    } catch (IOException e) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INTERNAL, "Could not read SQL file " + resourcePath, e);
     }
     return builder.toString();
   }
@@ -654,8 +675,26 @@ class JdbcDatabaseMetaData extends AbstractJdbcWrapper implements DatabaseMetaDa
   }
 
   @Override
-  public int getDefaultTransactionIsolation() {
-    return Connection.TRANSACTION_SERIALIZABLE;
+  public int getDefaultTransactionIsolation() throws SQLException {
+    return getDatabaseDefaultTransactionIsolation(connection.getDatabaseClient());
+  }
+
+  static int getDatabaseDefaultTransactionIsolation(DatabaseClient databaseClient)
+      throws SQLException {
+    try {
+      IsolationLevel isolationLevel = databaseClient.getDatabaseDefaultIsolationLevel();
+      if (isolationLevel == IsolationLevel.UNRECOGNIZED) {
+        throw JdbcSqlExceptionFactory.of(
+            "The default isolation level of the database is not supported by this version of the"
+                + " client.",
+            Code.FAILED_PRECONDITION);
+      }
+      return IsolationLevelConverter.convertToJdbc(isolationLevel);
+    } catch (SpannerException e) {
+      throw JdbcSqlExceptionFactory.of(e);
+    } catch (RuntimeException e) {
+      throw JdbcSqlExceptionFactory.of(e.getMessage(), Code.INTERNAL, e);
+    }
   }
 
   @Override
@@ -1669,7 +1708,8 @@ class JdbcDatabaseMetaData extends AbstractJdbcWrapper implements DatabaseMetaDa
                     .to("")
                     .set("DESCRIPTION")
                     .to(
-                        "The hostname of the computer the application using the connection is running on.")
+                        "The hostname of the computer the application using the connection is"
+                            + " running on.")
                     .build(),
                 Struct.newBuilder()
                     .set("NAME")
@@ -1680,8 +1720,9 @@ class JdbcDatabaseMetaData extends AbstractJdbcWrapper implements DatabaseMetaDa
                     .to("")
                     .set("DESCRIPTION")
                     .to(
-                        "The name of the user that the application using the connection is performing work for. "
-                            + "This may not be the same as the user name that was used in establishing the connection.")
+                        "The name of the user that the application using the connection is"
+                            + " performing work for. This may not be the same as the user name that"
+                            + " was used in establishing the connection.")
                     .build())));
   }
 

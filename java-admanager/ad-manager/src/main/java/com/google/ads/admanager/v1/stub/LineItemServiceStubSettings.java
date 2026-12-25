@@ -18,10 +18,31 @@ package com.google.ads.admanager.v1.stub;
 
 import static com.google.ads.admanager.v1.LineItemServiceClient.ListLineItemsPagedResponse;
 
+import com.google.ads.admanager.v1.BatchActivateLineItemsRequest;
+import com.google.ads.admanager.v1.BatchActivateLineItemsResponse;
+import com.google.ads.admanager.v1.BatchArchiveLineItemsRequest;
+import com.google.ads.admanager.v1.BatchArchiveLineItemsResponse;
+import com.google.ads.admanager.v1.BatchCreateLineItemsRequest;
+import com.google.ads.admanager.v1.BatchCreateLineItemsResponse;
+import com.google.ads.admanager.v1.BatchDeleteLineItemsRequest;
+import com.google.ads.admanager.v1.BatchPauseLineItemsRequest;
+import com.google.ads.admanager.v1.BatchPauseLineItemsResponse;
+import com.google.ads.admanager.v1.BatchReleaseLineItemsRequest;
+import com.google.ads.admanager.v1.BatchReleaseLineItemsResponse;
+import com.google.ads.admanager.v1.BatchReserveLineItemsRequest;
+import com.google.ads.admanager.v1.BatchReserveLineItemsResponse;
+import com.google.ads.admanager.v1.BatchResumeLineItemsRequest;
+import com.google.ads.admanager.v1.BatchResumeLineItemsResponse;
+import com.google.ads.admanager.v1.BatchUnarchiveLineItemsRequest;
+import com.google.ads.admanager.v1.BatchUnarchiveLineItemsResponse;
+import com.google.ads.admanager.v1.BatchUpdateLineItemsRequest;
+import com.google.ads.admanager.v1.BatchUpdateLineItemsResponse;
+import com.google.ads.admanager.v1.CreateLineItemRequest;
 import com.google.ads.admanager.v1.GetLineItemRequest;
 import com.google.ads.admanager.v1.LineItem;
 import com.google.ads.admanager.v1.ListLineItemsRequest;
 import com.google.ads.admanager.v1.ListLineItemsResponse;
+import com.google.ads.admanager.v1.UpdateLineItemRequest;
 import com.google.api.core.ApiFunction;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ObsoleteApi;
@@ -49,10 +70,12 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
+import com.google.protobuf.Empty;
 import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -69,8 +92,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getLineItem:
  *
  * <pre>{@code
@@ -78,7 +101,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LineItemServiceStubSettings.Builder lineItemServiceSettingsBuilder =
  *     LineItemServiceStubSettings.newBuilder();
  * lineItemServiceSettingsBuilder
@@ -100,9 +123,8 @@ import org.jspecify.annotations.NullMarked;
  * LineItemServiceStubSettings lineItemServiceSettings = lineItemServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -119,6 +141,27 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
   private final PagedCallSettings<
           ListLineItemsRequest, ListLineItemsResponse, ListLineItemsPagedResponse>
       listLineItemsSettings;
+  private final UnaryCallSettings<CreateLineItemRequest, LineItem> createLineItemSettings;
+  private final UnaryCallSettings<BatchCreateLineItemsRequest, BatchCreateLineItemsResponse>
+      batchCreateLineItemsSettings;
+  private final UnaryCallSettings<UpdateLineItemRequest, LineItem> updateLineItemSettings;
+  private final UnaryCallSettings<BatchUpdateLineItemsRequest, BatchUpdateLineItemsResponse>
+      batchUpdateLineItemsSettings;
+  private final UnaryCallSettings<BatchActivateLineItemsRequest, BatchActivateLineItemsResponse>
+      batchActivateLineItemsSettings;
+  private final UnaryCallSettings<BatchPauseLineItemsRequest, BatchPauseLineItemsResponse>
+      batchPauseLineItemsSettings;
+  private final UnaryCallSettings<BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
+      batchResumeLineItemsSettings;
+  private final UnaryCallSettings<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsSettings;
+  private final UnaryCallSettings<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
+      batchReserveLineItemsSettings;
+  private final UnaryCallSettings<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
+      batchReleaseLineItemsSettings;
+  private final UnaryCallSettings<BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
+      batchArchiveLineItemsSettings;
+  private final UnaryCallSettings<BatchUnarchiveLineItemsRequest, BatchUnarchiveLineItemsResponse>
+      batchUnarchiveLineItemsSettings;
 
   private static final PagedListDescriptor<ListLineItemsRequest, ListLineItemsResponse, LineItem>
       LIST_LINE_ITEMS_PAGE_STR_DESC =
@@ -180,6 +223,75 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
   public PagedCallSettings<ListLineItemsRequest, ListLineItemsResponse, ListLineItemsPagedResponse>
       listLineItemsSettings() {
     return listLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createLineItem. */
+  public UnaryCallSettings<CreateLineItemRequest, LineItem> createLineItemSettings() {
+    return createLineItemSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchCreateLineItems. */
+  public UnaryCallSettings<BatchCreateLineItemsRequest, BatchCreateLineItemsResponse>
+      batchCreateLineItemsSettings() {
+    return batchCreateLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateLineItem. */
+  public UnaryCallSettings<UpdateLineItemRequest, LineItem> updateLineItemSettings() {
+    return updateLineItemSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchUpdateLineItems. */
+  public UnaryCallSettings<BatchUpdateLineItemsRequest, BatchUpdateLineItemsResponse>
+      batchUpdateLineItemsSettings() {
+    return batchUpdateLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchActivateLineItems. */
+  public UnaryCallSettings<BatchActivateLineItemsRequest, BatchActivateLineItemsResponse>
+      batchActivateLineItemsSettings() {
+    return batchActivateLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchPauseLineItems. */
+  public UnaryCallSettings<BatchPauseLineItemsRequest, BatchPauseLineItemsResponse>
+      batchPauseLineItemsSettings() {
+    return batchPauseLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchResumeLineItems. */
+  public UnaryCallSettings<BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
+      batchResumeLineItemsSettings() {
+    return batchResumeLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchDeleteLineItems. */
+  public UnaryCallSettings<BatchDeleteLineItemsRequest, Empty> batchDeleteLineItemsSettings() {
+    return batchDeleteLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchReserveLineItems. */
+  public UnaryCallSettings<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
+      batchReserveLineItemsSettings() {
+    return batchReserveLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchReleaseLineItems. */
+  public UnaryCallSettings<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
+      batchReleaseLineItemsSettings() {
+    return batchReleaseLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchArchiveLineItems. */
+  public UnaryCallSettings<BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
+      batchArchiveLineItemsSettings() {
+    return batchArchiveLineItemsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to batchUnarchiveLineItems. */
+  public UnaryCallSettings<BatchUnarchiveLineItemsRequest, BatchUnarchiveLineItemsResponse>
+      batchUnarchiveLineItemsSettings() {
+    return batchUnarchiveLineItemsSettings;
   }
 
   public LineItemServiceStub createStub() throws IOException {
@@ -252,7 +364,7 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -266,6 +378,18 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
 
     getLineItemSettings = settingsBuilder.getLineItemSettings().build();
     listLineItemsSettings = settingsBuilder.listLineItemsSettings().build();
+    createLineItemSettings = settingsBuilder.createLineItemSettings().build();
+    batchCreateLineItemsSettings = settingsBuilder.batchCreateLineItemsSettings().build();
+    updateLineItemSettings = settingsBuilder.updateLineItemSettings().build();
+    batchUpdateLineItemsSettings = settingsBuilder.batchUpdateLineItemsSettings().build();
+    batchActivateLineItemsSettings = settingsBuilder.batchActivateLineItemsSettings().build();
+    batchPauseLineItemsSettings = settingsBuilder.batchPauseLineItemsSettings().build();
+    batchResumeLineItemsSettings = settingsBuilder.batchResumeLineItemsSettings().build();
+    batchDeleteLineItemsSettings = settingsBuilder.batchDeleteLineItemsSettings().build();
+    batchReserveLineItemsSettings = settingsBuilder.batchReserveLineItemsSettings().build();
+    batchReleaseLineItemsSettings = settingsBuilder.batchReleaseLineItemsSettings().build();
+    batchArchiveLineItemsSettings = settingsBuilder.batchArchiveLineItemsSettings().build();
+    batchUnarchiveLineItemsSettings = settingsBuilder.batchUnarchiveLineItemsSettings().build();
   }
 
   @Override
@@ -284,6 +408,36 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
     private final PagedCallSettings.Builder<
             ListLineItemsRequest, ListLineItemsResponse, ListLineItemsPagedResponse>
         listLineItemsSettings;
+    private final UnaryCallSettings.Builder<CreateLineItemRequest, LineItem> createLineItemSettings;
+    private final UnaryCallSettings.Builder<
+            BatchCreateLineItemsRequest, BatchCreateLineItemsResponse>
+        batchCreateLineItemsSettings;
+    private final UnaryCallSettings.Builder<UpdateLineItemRequest, LineItem> updateLineItemSettings;
+    private final UnaryCallSettings.Builder<
+            BatchUpdateLineItemsRequest, BatchUpdateLineItemsResponse>
+        batchUpdateLineItemsSettings;
+    private final UnaryCallSettings.Builder<
+            BatchActivateLineItemsRequest, BatchActivateLineItemsResponse>
+        batchActivateLineItemsSettings;
+    private final UnaryCallSettings.Builder<BatchPauseLineItemsRequest, BatchPauseLineItemsResponse>
+        batchPauseLineItemsSettings;
+    private final UnaryCallSettings.Builder<
+            BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
+        batchResumeLineItemsSettings;
+    private final UnaryCallSettings.Builder<BatchDeleteLineItemsRequest, Empty>
+        batchDeleteLineItemsSettings;
+    private final UnaryCallSettings.Builder<
+            BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
+        batchReserveLineItemsSettings;
+    private final UnaryCallSettings.Builder<
+            BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
+        batchReleaseLineItemsSettings;
+    private final UnaryCallSettings.Builder<
+            BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
+        batchArchiveLineItemsSettings;
+    private final UnaryCallSettings.Builder<
+            BatchUnarchiveLineItemsRequest, BatchUnarchiveLineItemsResponse>
+        batchUnarchiveLineItemsSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -308,15 +462,40 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       getLineItemSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLineItemsSettings = PagedCallSettings.newBuilder(LIST_LINE_ITEMS_PAGE_STR_FACT);
+      createLineItemSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchCreateLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateLineItemSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchUpdateLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchActivateLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchPauseLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchResumeLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchDeleteLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchReserveLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchReleaseLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchArchiveLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      batchUnarchiveLineItemsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getLineItemSettings, listLineItemsSettings);
+              getLineItemSettings,
+              listLineItemsSettings,
+              createLineItemSettings,
+              batchCreateLineItemsSettings,
+              updateLineItemSettings,
+              batchUpdateLineItemsSettings,
+              batchActivateLineItemsSettings,
+              batchPauseLineItemsSettings,
+              batchResumeLineItemsSettings,
+              batchDeleteLineItemsSettings,
+              batchReserveLineItemsSettings,
+              batchReleaseLineItemsSettings,
+              batchArchiveLineItemsSettings,
+              batchUnarchiveLineItemsSettings);
       initDefaults(this);
     }
 
@@ -325,10 +504,35 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
 
       getLineItemSettings = settings.getLineItemSettings.toBuilder();
       listLineItemsSettings = settings.listLineItemsSettings.toBuilder();
+      createLineItemSettings = settings.createLineItemSettings.toBuilder();
+      batchCreateLineItemsSettings = settings.batchCreateLineItemsSettings.toBuilder();
+      updateLineItemSettings = settings.updateLineItemSettings.toBuilder();
+      batchUpdateLineItemsSettings = settings.batchUpdateLineItemsSettings.toBuilder();
+      batchActivateLineItemsSettings = settings.batchActivateLineItemsSettings.toBuilder();
+      batchPauseLineItemsSettings = settings.batchPauseLineItemsSettings.toBuilder();
+      batchResumeLineItemsSettings = settings.batchResumeLineItemsSettings.toBuilder();
+      batchDeleteLineItemsSettings = settings.batchDeleteLineItemsSettings.toBuilder();
+      batchReserveLineItemsSettings = settings.batchReserveLineItemsSettings.toBuilder();
+      batchReleaseLineItemsSettings = settings.batchReleaseLineItemsSettings.toBuilder();
+      batchArchiveLineItemsSettings = settings.batchArchiveLineItemsSettings.toBuilder();
+      batchUnarchiveLineItemsSettings = settings.batchUnarchiveLineItemsSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              getLineItemSettings, listLineItemsSettings);
+              getLineItemSettings,
+              listLineItemsSettings,
+              createLineItemSettings,
+              batchCreateLineItemsSettings,
+              updateLineItemSettings,
+              batchUpdateLineItemsSettings,
+              batchActivateLineItemsSettings,
+              batchPauseLineItemsSettings,
+              batchResumeLineItemsSettings,
+              batchDeleteLineItemsSettings,
+              batchReserveLineItemsSettings,
+              batchReleaseLineItemsSettings,
+              batchArchiveLineItemsSettings,
+              batchUnarchiveLineItemsSettings);
     }
 
     private static Builder createDefault() {
@@ -351,6 +555,66 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
 
       builder
           .listLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createLineItemSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchCreateLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateLineItemSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchUpdateLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchActivateLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchPauseLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchResumeLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchDeleteLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchReserveLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchReleaseLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchArchiveLineItemsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .batchUnarchiveLineItemsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -382,6 +646,77 @@ public class LineItemServiceStubSettings extends StubSettings<LineItemServiceStu
             ListLineItemsRequest, ListLineItemsResponse, ListLineItemsPagedResponse>
         listLineItemsSettings() {
       return listLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createLineItem. */
+    public UnaryCallSettings.Builder<CreateLineItemRequest, LineItem> createLineItemSettings() {
+      return createLineItemSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchCreateLineItems. */
+    public UnaryCallSettings.Builder<BatchCreateLineItemsRequest, BatchCreateLineItemsResponse>
+        batchCreateLineItemsSettings() {
+      return batchCreateLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateLineItem. */
+    public UnaryCallSettings.Builder<UpdateLineItemRequest, LineItem> updateLineItemSettings() {
+      return updateLineItemSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchUpdateLineItems. */
+    public UnaryCallSettings.Builder<BatchUpdateLineItemsRequest, BatchUpdateLineItemsResponse>
+        batchUpdateLineItemsSettings() {
+      return batchUpdateLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchActivateLineItems. */
+    public UnaryCallSettings.Builder<BatchActivateLineItemsRequest, BatchActivateLineItemsResponse>
+        batchActivateLineItemsSettings() {
+      return batchActivateLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchPauseLineItems. */
+    public UnaryCallSettings.Builder<BatchPauseLineItemsRequest, BatchPauseLineItemsResponse>
+        batchPauseLineItemsSettings() {
+      return batchPauseLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchResumeLineItems. */
+    public UnaryCallSettings.Builder<BatchResumeLineItemsRequest, BatchResumeLineItemsResponse>
+        batchResumeLineItemsSettings() {
+      return batchResumeLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchDeleteLineItems. */
+    public UnaryCallSettings.Builder<BatchDeleteLineItemsRequest, Empty>
+        batchDeleteLineItemsSettings() {
+      return batchDeleteLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchReserveLineItems. */
+    public UnaryCallSettings.Builder<BatchReserveLineItemsRequest, BatchReserveLineItemsResponse>
+        batchReserveLineItemsSettings() {
+      return batchReserveLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchReleaseLineItems. */
+    public UnaryCallSettings.Builder<BatchReleaseLineItemsRequest, BatchReleaseLineItemsResponse>
+        batchReleaseLineItemsSettings() {
+      return batchReleaseLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchArchiveLineItems. */
+    public UnaryCallSettings.Builder<BatchArchiveLineItemsRequest, BatchArchiveLineItemsResponse>
+        batchArchiveLineItemsSettings() {
+      return batchArchiveLineItemsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to batchUnarchiveLineItems. */
+    public UnaryCallSettings.Builder<
+            BatchUnarchiveLineItemsRequest, BatchUnarchiveLineItemsResponse>
+        batchUnarchiveLineItemsSettings() {
+      return batchUnarchiveLineItemsSettings;
     }
 
     @Override

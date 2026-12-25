@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -59,7 +60,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
  *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
  *   Channel response = livestreamServiceClient.getChannel(name);
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createChannelAsync(CreateChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createChannelAsync(LocationName parent, Channel channel, String channelId)
  *           <li><p> createChannelAsync(String parent, Channel channel, String channelId)
@@ -144,7 +145,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteChannelAsync(DeleteChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteChannelAsync(ChannelName name)
  *           <li><p> deleteChannelAsync(String name)
@@ -164,7 +165,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateChannelAsync(UpdateChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateChannelAsync(Channel channel, FieldMask updateMask)
  *      </ul>
@@ -183,7 +184,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> startChannelAsync(StartChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startChannelAsync(ChannelName name)
  *           <li><p> startChannelAsync(String name)
@@ -203,7 +204,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> stopChannelAsync(StopChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopChannelAsync(ChannelName name)
  *           <li><p> stopChannelAsync(String name)
@@ -223,7 +224,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> startDistributionAsync(StartDistributionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startDistributionAsync(ChannelName name, List&lt;String&gt; distributionKeys)
  *           <li><p> startDistributionAsync(String name, List&lt;String&gt; distributionKeys)
@@ -243,7 +244,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> stopDistributionAsync(StopDistributionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopDistributionAsync(ChannelName name, List&lt;String&gt; distributionKeys)
  *           <li><p> stopDistributionAsync(String name, List&lt;String&gt; distributionKeys)
@@ -263,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInputAsync(CreateInputRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInputAsync(LocationName parent, Input input, String inputId)
  *           <li><p> createInputAsync(String parent, Input input, String inputId)
@@ -322,7 +323,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInputAsync(DeleteInputRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInputAsync(InputName name)
  *           <li><p> deleteInputAsync(String name)
@@ -342,7 +343,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInputAsync(UpdateInputRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInputAsync(Input input, FieldMask updateMask)
  *      </ul>
@@ -496,7 +497,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createClipAsync(CreateClipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createClipAsync(ChannelName parent, Clip clip, String clipId)
  *           <li><p> createClipAsync(String parent, Clip clip, String clipId)
@@ -516,7 +517,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteClipAsync(DeleteClipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteClipAsync(ClipName name)
  *           <li><p> deleteClipAsync(String name)
@@ -536,7 +537,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDvrSessionAsync(CreateDvrSessionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDvrSessionAsync(ChannelName parent, DvrSession dvrSession, String dvrSessionId)
  *           <li><p> createDvrSessionAsync(String parent, DvrSession dvrSession, String dvrSessionId)
@@ -595,7 +596,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDvrSessionAsync(DeleteDvrSessionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDvrSessionAsync(DvrSessionName name)
  *           <li><p> deleteDvrSessionAsync(String name)
@@ -615,7 +616,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDvrSessionAsync(UpdateDvrSessionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDvrSessionAsync(DvrSession dvrSession, FieldMask updateMask)
  *      </ul>
@@ -634,7 +635,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAssetAsync(CreateAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAssetAsync(LocationName parent, Asset asset, String assetId)
  *           <li><p> createAssetAsync(String parent, Asset asset, String assetId)
@@ -654,7 +655,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAssetAsync(DeleteAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAssetAsync(AssetName name)
  *           <li><p> deleteAssetAsync(String name)
@@ -732,7 +733,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePoolAsync(UpdatePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePoolAsync(Pool pool, FieldMask updateMask)
  *      </ul>
@@ -777,8 +778,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LivestreamServiceSettings to
  * create(). For example:
@@ -790,13 +792,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LivestreamServiceSettings livestreamServiceSettings =
  *     LivestreamServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LivestreamServiceClient livestreamServiceClient =
  *     LivestreamServiceClient.create(livestreamServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * livestreamServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -806,11 +811,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LivestreamServiceSettings livestreamServiceSettings =
  *     LivestreamServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LivestreamServiceClient livestreamServiceClient =
  *     LivestreamServiceClient.create(livestreamServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * livestreamServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -821,11 +829,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LivestreamServiceSettings livestreamServiceSettings =
  *     LivestreamServiceSettings.newHttpJsonBuilder().build();
  * LivestreamServiceClient livestreamServiceClient =
  *     LivestreamServiceClient.create(livestreamServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * livestreamServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -833,7 +843,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LivestreamServiceClient implements BackgroundResource {
-  private final LivestreamServiceSettings settings;
+  private final @Nullable LivestreamServiceSettings settings;
   private final LivestreamServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -881,7 +891,7 @@ public class LivestreamServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final LivestreamServiceSettings getSettings() {
+  public final @Nullable LivestreamServiceSettings getSettings() {
     return settings;
   }
 
@@ -910,6 +920,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a channel with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -917,7 +937,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Channel channel = Channel.newBuilder().build();
@@ -934,10 +954,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> createChannelAsync(
-      LocationName parent, Channel channel, String channelId) {
+      @Nullable LocationName parent, Channel channel, String channelId) {
     CreateChannelRequest request =
         CreateChannelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -951,6 +970,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a channel with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -958,7 +987,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Channel channel = Channel.newBuilder().build();
@@ -975,7 +1004,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> createChannelAsync(
       String parent, Channel channel, String channelId) {
@@ -992,6 +1020,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a channel with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -999,7 +1037,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -1013,7 +1051,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> createChannelAsync(
       CreateChannelRequest request) {
@@ -1022,7 +1059,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a channel with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a channel with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -1031,7 +1077,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -1054,7 +1100,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a channel with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Creates a channel with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -1063,7 +1117,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -1094,7 +1148,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Channel element : livestreamServiceClient.listChannels(parent).iterateAll()) {
@@ -1107,7 +1161,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListChannelsPagedResponse listChannels(LocationName parent) {
+  public final ListChannelsPagedResponse listChannels(@Nullable LocationName parent) {
     ListChannelsRequest request =
         ListChannelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1126,7 +1180,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Channel element : livestreamServiceClient.listChannels(parent).iterateAll()) {
@@ -1155,7 +1209,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -1189,7 +1243,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -1215,7 +1269,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all channels in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChannels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns a list of all channels in the specified region.
    *
    * <p>Sample code:
    *
@@ -1224,7 +1285,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -1265,7 +1326,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Channel response = livestreamServiceClient.getChannel(name);
@@ -1276,7 +1337,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Channel getChannel(ChannelName name) {
+  public final Channel getChannel(@Nullable ChannelName name) {
     GetChannelRequest request =
         GetChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getChannel(request);
@@ -1293,7 +1354,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Channel response = livestreamServiceClient.getChannel(name);
@@ -1320,7 +1381,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetChannelRequest request =
    *       GetChannelRequest.newBuilder()
@@ -1339,7 +1400,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChannel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified channel.
    *
    * <p>Sample code:
    *
@@ -1348,7 +1415,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetChannelRequest request =
    *       GetChannelRequest.newBuilder()
@@ -1368,6 +1435,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1375,7 +1452,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   livestreamServiceClient.deleteChannelAsync(name).get();
@@ -1384,9 +1461,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the channel resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteChannelAsync(ChannelName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteChannelAsync(
+      @Nullable ChannelName name) {
     DeleteChannelRequest request =
         DeleteChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteChannelAsync(request);
@@ -1396,6 +1473,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1403,7 +1490,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   livestreamServiceClient.deleteChannelAsync(name).get();
@@ -1412,7 +1499,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the channel resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteChannelAsync(String name) {
     DeleteChannelRequest request = DeleteChannelRequest.newBuilder().setName(name).build();
@@ -1423,6 +1509,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1430,7 +1526,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -1443,7 +1539,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteChannelAsync(
       DeleteChannelRequest request) {
@@ -1452,7 +1547,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified channel.
    *
    * <p>Sample code:
    *
@@ -1461,7 +1565,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -1483,7 +1587,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Deletes the specified channel.
    *
    * <p>Sample code:
    *
@@ -1492,7 +1604,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -1515,6 +1627,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1522,7 +1644,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   Channel channel = Channel.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1550,7 +1672,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>If the mask is not present, then each field from the list above is updated if the field
    *     appears in the request payload. To unset a field, add the field to the update mask and
    *     remove it from the request payload.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> updateChannelAsync(
       Channel channel, FieldMask updateMask) {
@@ -1563,6 +1684,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1570,7 +1701,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -1583,7 +1714,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> updateChannelAsync(
       UpdateChannelRequest request) {
@@ -1592,7 +1722,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified channel.
    *
    * <p>Sample code:
    *
@@ -1601,7 +1740,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -1623,7 +1762,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Updates the specified channel.
    *
    * <p>Sample code:
    *
@@ -1632,7 +1779,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -1656,6 +1803,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Starts the specified channel. Part of the video pipeline will be created only when the
    * StartChannel request is received by the server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1663,7 +1820,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   ChannelOperationResponse response = livestreamServiceClient.startChannelAsync(name).get();
@@ -1672,10 +1829,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the channel resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> startChannelAsync(
-      ChannelName name) {
+      @Nullable ChannelName name) {
     StartChannelRequest request =
         StartChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return startChannelAsync(request);
@@ -1686,6 +1842,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Starts the specified channel. Part of the video pipeline will be created only when the
    * StartChannel request is received by the server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1693,7 +1859,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   ChannelOperationResponse response = livestreamServiceClient.startChannelAsync(name).get();
@@ -1702,7 +1868,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the channel resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> startChannelAsync(
       String name) {
@@ -1715,6 +1880,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Starts the specified channel. Part of the video pipeline will be created only when the
    * StartChannel request is received by the server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1722,7 +1897,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StartChannelRequest request =
    *       StartChannelRequest.newBuilder()
@@ -1734,7 +1909,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> startChannelAsync(
       StartChannelRequest request) {
@@ -1743,7 +1917,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts the specified channel. Part of the video pipeline will be created only when the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts the specified channel. Part of the video pipeline will be created only when the
    * StartChannel request is received by the server.
    *
    * <p>Sample code:
@@ -1753,7 +1936,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StartChannelRequest request =
    *       StartChannelRequest.newBuilder()
@@ -1774,7 +1957,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts the specified channel. Part of the video pipeline will be created only when the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startChannelAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Starts the specified channel. Part of the video pipeline will be created only when the
    * StartChannel request is received by the server.
    *
    * <p>Sample code:
@@ -1784,7 +1975,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StartChannelRequest request =
    *       StartChannelRequest.newBuilder()
@@ -1807,6 +1998,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Stops the specified channel. Part of the video pipeline will be released when the StopChannel
    * request is received by the server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1814,7 +2015,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   ChannelOperationResponse response = livestreamServiceClient.stopChannelAsync(name).get();
@@ -1823,10 +2024,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the channel resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> stopChannelAsync(
-      ChannelName name) {
+      @Nullable ChannelName name) {
     StopChannelRequest request =
         StopChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return stopChannelAsync(request);
@@ -1837,6 +2037,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Stops the specified channel. Part of the video pipeline will be released when the StopChannel
    * request is received by the server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1844,7 +2054,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   ChannelOperationResponse response = livestreamServiceClient.stopChannelAsync(name).get();
@@ -1853,7 +2063,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the channel resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> stopChannelAsync(
       String name) {
@@ -1866,6 +2075,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Stops the specified channel. Part of the video pipeline will be released when the StopChannel
    * request is received by the server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1873,7 +2092,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StopChannelRequest request =
    *       StopChannelRequest.newBuilder()
@@ -1885,7 +2104,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> stopChannelAsync(
       StopChannelRequest request) {
@@ -1894,8 +2112,17 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops the specified channel. Part of the video pipeline will be released when the StopChannel
-   * request is received by the server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stops the specified channel. Part of the video pipeline will be released when the
+   * StopChannel request is received by the server.
    *
    * <p>Sample code:
    *
@@ -1904,7 +2131,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StopChannelRequest request =
    *       StopChannelRequest.newBuilder()
@@ -1925,8 +2152,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops the specified channel. Part of the video pipeline will be released when the StopChannel
-   * request is received by the server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopChannelAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Stops the specified channel. Part of the video pipeline will be released when the
+   * StopChannel request is received by the server.
    *
    * <p>Sample code:
    *
@@ -1935,7 +2170,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StopChannelRequest request =
    *       StopChannelRequest.newBuilder()
@@ -1958,6 +2193,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Starts distribution which delivers outputs to the destination indicated by the Distribution
    * configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1965,7 +2210,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   List<String> distributionKeys = new ArrayList<>();
@@ -1979,10 +2224,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    * @param distributionKeys Optional. A list of keys to identify the distribution configuration in
    *     the channel resource. If left empty, all the distributions in the channel specification
    *     will be started.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> startDistributionAsync(
-      ChannelName name, List<String> distributionKeys) {
+      @Nullable ChannelName name, List<String> distributionKeys) {
     StartDistributionRequest request =
         StartDistributionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1996,6 +2240,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Starts distribution which delivers outputs to the destination indicated by the Distribution
    * configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2003,7 +2257,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   List<String> distributionKeys = new ArrayList<>();
@@ -2017,7 +2271,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * @param distributionKeys Optional. A list of keys to identify the distribution configuration in
    *     the channel resource. If left empty, all the distributions in the channel specification
    *     will be started.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> startDistributionAsync(
       String name, List<String> distributionKeys) {
@@ -2034,6 +2287,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Starts distribution which delivers outputs to the destination indicated by the Distribution
    * configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2041,7 +2304,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StartDistributionRequest request =
    *       StartDistributionRequest.newBuilder()
@@ -2055,7 +2318,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> startDistributionAsync(
       StartDistributionRequest request) {
@@ -2064,7 +2326,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts distribution which delivers outputs to the destination indicated by the Distribution
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startDistributionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts distribution which delivers outputs to the destination indicated by the Distribution
    * configuration.
    *
    * <p>Sample code:
@@ -2074,7 +2345,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StartDistributionRequest request =
    *       StartDistributionRequest.newBuilder()
@@ -2097,7 +2368,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts distribution which delivers outputs to the destination indicated by the Distribution
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startDistributionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Starts distribution which delivers outputs to the destination indicated by the Distribution
    * configuration.
    *
    * <p>Sample code:
@@ -2107,7 +2386,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StartDistributionRequest request =
    *       StartDistributionRequest.newBuilder()
@@ -2130,6 +2409,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Stops the specified distribution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2137,7 +2426,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   List<String> distributionKeys = new ArrayList<>();
@@ -2151,10 +2440,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    * @param distributionKeys Optional. A list of key to identify the distribution configuration in
    *     the channel resource. If left empty, all the distributions in the channel specification
    *     will be stopped.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> stopDistributionAsync(
-      ChannelName name, List<String> distributionKeys) {
+      @Nullable ChannelName name, List<String> distributionKeys) {
     StopDistributionRequest request =
         StopDistributionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2167,6 +2455,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Stops the specified distribution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2174,7 +2472,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   List<String> distributionKeys = new ArrayList<>();
@@ -2188,7 +2486,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * @param distributionKeys Optional. A list of key to identify the distribution configuration in
    *     the channel resource. If left empty, all the distributions in the channel specification
    *     will be stopped.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> stopDistributionAsync(
       String name, List<String> distributionKeys) {
@@ -2204,6 +2501,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Stops the specified distribution.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2211,7 +2518,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StopDistributionRequest request =
    *       StopDistributionRequest.newBuilder()
@@ -2225,7 +2532,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelOperationResponse, OperationMetadata> stopDistributionAsync(
       StopDistributionRequest request) {
@@ -2234,7 +2540,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops the specified distribution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopDistributionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stops the specified distribution.
    *
    * <p>Sample code:
    *
@@ -2243,7 +2558,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StopDistributionRequest request =
    *       StopDistributionRequest.newBuilder()
@@ -2266,7 +2581,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops the specified distribution.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopDistributionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Stops the specified distribution.
    *
    * <p>Sample code:
    *
@@ -2275,7 +2598,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   StopDistributionRequest request =
    *       StopDistributionRequest.newBuilder()
@@ -2298,6 +2621,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates an input with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2305,7 +2638,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Input input = Input.newBuilder().build();
@@ -2321,10 +2654,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Input, OperationMetadata> createInputAsync(
-      LocationName parent, Input input, String inputId) {
+      @Nullable LocationName parent, Input input, String inputId) {
     CreateInputRequest request =
         CreateInputRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2338,6 +2670,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates an input with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2345,7 +2687,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Input input = Input.newBuilder().build();
@@ -2361,7 +2703,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Input, OperationMetadata> createInputAsync(
       String parent, Input input, String inputId) {
@@ -2378,6 +2719,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates an input with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2385,7 +2736,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateInputRequest request =
    *       CreateInputRequest.newBuilder()
@@ -2399,7 +2750,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Input, OperationMetadata> createInputAsync(
       CreateInputRequest request) {
@@ -2408,7 +2758,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an input with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInputAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an input with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -2417,7 +2776,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateInputRequest request =
    *       CreateInputRequest.newBuilder()
@@ -2440,7 +2799,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an input with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInputAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Creates an input with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -2449,7 +2816,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateInputRequest request =
    *       CreateInputRequest.newBuilder()
@@ -2480,7 +2847,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Input element : livestreamServiceClient.listInputs(parent).iterateAll()) {
@@ -2493,7 +2860,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListInputsPagedResponse listInputs(LocationName parent) {
+  public final ListInputsPagedResponse listInputs(@Nullable LocationName parent) {
     ListInputsRequest request =
         ListInputsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listInputs(request);
@@ -2510,7 +2877,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Input element : livestreamServiceClient.listInputs(parent).iterateAll()) {
@@ -2539,7 +2906,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListInputsRequest request =
    *       ListInputsRequest.newBuilder()
@@ -2573,7 +2940,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListInputsRequest request =
    *       ListInputsRequest.newBuilder()
@@ -2598,7 +2965,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all inputs in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInputs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns a list of all inputs in the specified region.
    *
    * <p>Sample code:
    *
@@ -2607,7 +2981,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListInputsRequest request =
    *       ListInputsRequest.newBuilder()
@@ -2647,7 +3021,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   InputName name = InputName.of("[PROJECT]", "[LOCATION]", "[INPUT]");
    *   Input response = livestreamServiceClient.getInput(name);
@@ -2658,7 +3032,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/inputs/{inputId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Input getInput(InputName name) {
+  public final Input getInput(@Nullable InputName name) {
     GetInputRequest request =
         GetInputRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getInput(request);
@@ -2675,7 +3049,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = InputName.of("[PROJECT]", "[LOCATION]", "[INPUT]").toString();
    *   Input response = livestreamServiceClient.getInput(name);
@@ -2702,7 +3076,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetInputRequest request =
    *       GetInputRequest.newBuilder()
@@ -2721,7 +3095,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInput(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified input.
    *
    * <p>Sample code:
    *
@@ -2730,7 +3110,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetInputRequest request =
    *       GetInputRequest.newBuilder()
@@ -2750,6 +3130,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified input.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2757,7 +3147,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   InputName name = InputName.of("[PROJECT]", "[LOCATION]", "[INPUT]");
    *   livestreamServiceClient.deleteInputAsync(name).get();
@@ -2766,9 +3156,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the input resource, in the form of:
    *     `projects/{project}/locations/{location}/inputs/{inputId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteInputAsync(InputName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteInputAsync(
+      @Nullable InputName name) {
     DeleteInputRequest request =
         DeleteInputRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteInputAsync(request);
@@ -2778,6 +3168,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified input.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2785,7 +3185,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = InputName.of("[PROJECT]", "[LOCATION]", "[INPUT]").toString();
    *   livestreamServiceClient.deleteInputAsync(name).get();
@@ -2794,7 +3194,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the input resource, in the form of:
    *     `projects/{project}/locations/{location}/inputs/{inputId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInputAsync(String name) {
     DeleteInputRequest request = DeleteInputRequest.newBuilder().setName(name).build();
@@ -2805,6 +3204,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified input.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2812,7 +3221,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteInputRequest request =
    *       DeleteInputRequest.newBuilder()
@@ -2824,7 +3233,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInputAsync(
       DeleteInputRequest request) {
@@ -2833,7 +3241,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInputAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified input.
    *
    * <p>Sample code:
    *
@@ -2842,7 +3259,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteInputRequest request =
    *       DeleteInputRequest.newBuilder()
@@ -2863,7 +3280,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInputAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Deletes the specified input.
    *
    * <p>Sample code:
    *
@@ -2872,7 +3297,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteInputRequest request =
    *       DeleteInputRequest.newBuilder()
@@ -2894,6 +3319,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified input.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2901,7 +3336,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   Input input = Input.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2922,7 +3357,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>If the mask is not present, then each field from the list above is updated if the field
    *     appears in the request payload. To unset a field, add the field to the update mask and
    *     remove it from the request payload.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Input, OperationMetadata> updateInputAsync(
       Input input, FieldMask updateMask) {
@@ -2935,6 +3369,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified input.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2942,7 +3386,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateInputRequest request =
    *       UpdateInputRequest.newBuilder()
@@ -2955,7 +3399,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Input, OperationMetadata> updateInputAsync(
       UpdateInputRequest request) {
@@ -2964,7 +3407,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInputAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified input.
    *
    * <p>Sample code:
    *
@@ -2973,7 +3425,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateInputRequest request =
    *       UpdateInputRequest.newBuilder()
@@ -2995,7 +3447,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInputAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Updates the specified input.
    *
    * <p>Sample code:
    *
@@ -3004,7 +3464,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateInputRequest request =
    *       UpdateInputRequest.newBuilder()
@@ -3034,7 +3494,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   InputName name = InputName.of("[PROJECT]", "[LOCATION]", "[INPUT]");
    *   PreviewInputResponse response = livestreamServiceClient.previewInput(name);
@@ -3045,7 +3505,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/inputs/{inputId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PreviewInputResponse previewInput(InputName name) {
+  public final PreviewInputResponse previewInput(@Nullable InputName name) {
     PreviewInputRequest request =
         PreviewInputRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return previewInput(request);
@@ -3062,7 +3522,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = InputName.of("[PROJECT]", "[LOCATION]", "[INPUT]").toString();
    *   PreviewInputResponse response = livestreamServiceClient.previewInput(name);
@@ -3089,7 +3549,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   PreviewInputRequest request =
    *       PreviewInputRequest.newBuilder()
@@ -3108,7 +3568,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Preview the streaming content of the specified input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code previewInput(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Preview the streaming content of the specified input.
    *
    * <p>Sample code:
    *
@@ -3117,7 +3583,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   PreviewInputRequest request =
    *       PreviewInputRequest.newBuilder()
@@ -3145,7 +3611,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Event event = Event.newBuilder().build();
@@ -3163,7 +3629,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Event createEvent(ChannelName parent, Event event, String eventId) {
+  public final Event createEvent(@Nullable ChannelName parent, Event event, String eventId) {
     CreateEventRequest request =
         CreateEventRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3184,7 +3650,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Event event = Event.newBuilder().build();
@@ -3223,7 +3689,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateEventRequest request =
    *       CreateEventRequest.newBuilder()
@@ -3245,7 +3711,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an event with the provided unique ID in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Creates an event with the provided unique ID in the specified channel.
    *
    * <p>Sample code:
    *
@@ -3254,7 +3726,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateEventRequest request =
    *       CreateEventRequest.newBuilder()
@@ -3284,7 +3756,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   for (Event element : livestreamServiceClient.listEvents(parent).iterateAll()) {
@@ -3297,7 +3769,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/channels/{channelId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEventsPagedResponse listEvents(ChannelName parent) {
+  public final ListEventsPagedResponse listEvents(@Nullable ChannelName parent) {
     ListEventsRequest request =
         ListEventsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listEvents(request);
@@ -3314,7 +3786,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   for (Event element : livestreamServiceClient.listEvents(parent).iterateAll()) {
@@ -3343,7 +3815,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListEventsRequest request =
    *       ListEventsRequest.newBuilder()
@@ -3377,7 +3849,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListEventsRequest request =
    *       ListEventsRequest.newBuilder()
@@ -3402,7 +3874,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all events in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns a list of all events in the specified channel.
    *
    * <p>Sample code:
    *
@@ -3411,7 +3890,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListEventsRequest request =
    *       ListEventsRequest.newBuilder()
@@ -3451,7 +3930,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   EventName name = EventName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[EVENT]");
    *   Event response = livestreamServiceClient.getEvent(name);
@@ -3462,7 +3941,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/channels/{channelId}/events/{eventId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Event getEvent(EventName name) {
+  public final Event getEvent(@Nullable EventName name) {
     GetEventRequest request =
         GetEventRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEvent(request);
@@ -3479,7 +3958,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = EventName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[EVENT]").toString();
    *   Event response = livestreamServiceClient.getEvent(name);
@@ -3506,7 +3985,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetEventRequest request =
    *       GetEventRequest.newBuilder()
@@ -3525,7 +4004,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEvent(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified event.
    *
    * <p>Sample code:
    *
@@ -3534,7 +4019,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetEventRequest request =
    *       GetEventRequest.newBuilder()
@@ -3561,7 +4046,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   EventName name = EventName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[EVENT]");
    *   livestreamServiceClient.deleteEvent(name);
@@ -3572,7 +4057,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/channels/{channelId}/events/{eventId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteEvent(EventName name) {
+  public final void deleteEvent(@Nullable EventName name) {
     DeleteEventRequest request =
         DeleteEventRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteEvent(request);
@@ -3589,7 +4074,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = EventName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[EVENT]").toString();
    *   livestreamServiceClient.deleteEvent(name);
@@ -3616,7 +4101,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteEventRequest request =
    *       DeleteEventRequest.newBuilder()
@@ -3636,7 +4121,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Deletes the specified event.
    *
    * <p>Sample code:
    *
@@ -3645,7 +4136,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteEventRequest request =
    *       DeleteEventRequest.newBuilder()
@@ -3673,7 +4164,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   for (Clip element : livestreamServiceClient.listClips(parent).iterateAll()) {
@@ -3685,7 +4176,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * @param parent Required. Parent value for ListClipsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListClipsPagedResponse listClips(ChannelName parent) {
+  public final ListClipsPagedResponse listClips(@Nullable ChannelName parent) {
     ListClipsRequest request =
         ListClipsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listClips(request);
@@ -3702,7 +4193,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   for (Clip element : livestreamServiceClient.listClips(parent).iterateAll()) {
@@ -3730,7 +4221,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListClipsRequest request =
    *       ListClipsRequest.newBuilder()
@@ -3764,7 +4255,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListClipsRequest request =
    *       ListClipsRequest.newBuilder()
@@ -3788,7 +4279,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all clips in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listClips(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns a list of all clips in the specified channel.
    *
    * <p>Sample code:
    *
@@ -3797,7 +4295,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListClipsRequest request =
    *       ListClipsRequest.newBuilder()
@@ -3837,7 +4335,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ClipName name = ClipName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[CLIP]");
    *   Clip response = livestreamServiceClient.getClip(name);
@@ -3848,7 +4346,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/channels/{channel}/clips/{clip}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Clip getClip(ClipName name) {
+  public final Clip getClip(@Nullable ClipName name) {
     GetClipRequest request =
         GetClipRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getClip(request);
@@ -3865,7 +4363,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ClipName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[CLIP]").toString();
    *   Clip response = livestreamServiceClient.getClip(name);
@@ -3892,7 +4390,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetClipRequest request =
    *       GetClipRequest.newBuilder()
@@ -3911,7 +4409,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified clip.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getClip(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified clip.
    *
    * <p>Sample code:
    *
@@ -3920,7 +4424,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetClipRequest request =
    *       GetClipRequest.newBuilder()
@@ -3940,6 +4444,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a clip with the provided clip ID in the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3947,7 +4461,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Clip clip = Clip.newBuilder().build();
@@ -3963,10 +4477,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Clip, OperationMetadata> createClipAsync(
-      ChannelName parent, Clip clip, String clipId) {
+      @Nullable ChannelName parent, Clip clip, String clipId) {
     CreateClipRequest request =
         CreateClipRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3980,6 +4493,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a clip with the provided clip ID in the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3987,7 +4510,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Clip clip = Clip.newBuilder().build();
@@ -4003,7 +4526,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Clip, OperationMetadata> createClipAsync(
       String parent, Clip clip, String clipId) {
@@ -4016,6 +4538,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a clip with the provided clip ID in the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4023,7 +4555,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateClipRequest request =
    *       CreateClipRequest.newBuilder()
@@ -4037,7 +4569,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Clip, OperationMetadata> createClipAsync(CreateClipRequest request) {
     return createClipOperationCallable().futureCall(request);
@@ -4045,7 +4576,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a clip with the provided clip ID in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createClipAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a clip with the provided clip ID in the specified channel.
    *
    * <p>Sample code:
    *
@@ -4054,7 +4594,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateClipRequest request =
    *       CreateClipRequest.newBuilder()
@@ -4077,7 +4617,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a clip with the provided clip ID in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createClipAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Creates a clip with the provided clip ID in the specified channel.
    *
    * <p>Sample code:
    *
@@ -4086,7 +4634,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateClipRequest request =
    *       CreateClipRequest.newBuilder()
@@ -4111,6 +4659,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Deletes the specified clip job resource. This method only deletes the clip job and does not
    * delete the VOD clip stored in Cloud Storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4118,7 +4676,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ClipName name = ClipName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[CLIP]");
    *   livestreamServiceClient.deleteClipAsync(name).get();
@@ -4127,9 +4685,8 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the clip resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}/clips/{clipId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteClipAsync(ClipName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteClipAsync(@Nullable ClipName name) {
     DeleteClipRequest request =
         DeleteClipRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteClipAsync(request);
@@ -4140,6 +4697,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Deletes the specified clip job resource. This method only deletes the clip job and does not
    * delete the VOD clip stored in Cloud Storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4147,7 +4714,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = ClipName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[CLIP]").toString();
    *   livestreamServiceClient.deleteClipAsync(name).get();
@@ -4156,7 +4723,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the clip resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}/clips/{clipId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteClipAsync(String name) {
     DeleteClipRequest request = DeleteClipRequest.newBuilder().setName(name).build();
@@ -4168,6 +4734,16 @@ public class LivestreamServiceClient implements BackgroundResource {
    * Deletes the specified clip job resource. This method only deletes the clip job and does not
    * delete the VOD clip stored in Cloud Storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4175,7 +4751,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteClipRequest request =
    *       DeleteClipRequest.newBuilder()
@@ -4187,7 +4763,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteClipAsync(
       DeleteClipRequest request) {
@@ -4196,7 +4771,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified clip job resource. This method only deletes the clip job and does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteClipAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified clip job resource. This method only deletes the clip job and does not
    * delete the VOD clip stored in Cloud Storage.
    *
    * <p>Sample code:
@@ -4206,7 +4790,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteClipRequest request =
    *       DeleteClipRequest.newBuilder()
@@ -4227,7 +4811,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified clip job resource. This method only deletes the clip job and does not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteClipAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Deletes the specified clip job resource. This method only deletes the clip job and does not
    * delete the VOD clip stored in Cloud Storage.
    *
    * <p>Sample code:
@@ -4237,7 +4829,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteClipRequest request =
    *       DeleteClipRequest.newBuilder()
@@ -4259,6 +4851,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a DVR session with the provided unique ID in the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4266,7 +4868,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   DvrSession dvrSession = DvrSession.newBuilder().build();
@@ -4283,10 +4885,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DvrSession, OperationMetadata> createDvrSessionAsync(
-      ChannelName parent, DvrSession dvrSession, String dvrSessionId) {
+      @Nullable ChannelName parent, DvrSession dvrSession, String dvrSessionId) {
     CreateDvrSessionRequest request =
         CreateDvrSessionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4300,6 +4901,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a DVR session with the provided unique ID in the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4307,7 +4918,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   DvrSession dvrSession = DvrSession.newBuilder().build();
@@ -4324,7 +4935,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DvrSession, OperationMetadata> createDvrSessionAsync(
       String parent, DvrSession dvrSession, String dvrSessionId) {
@@ -4341,6 +4951,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a DVR session with the provided unique ID in the specified channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4348,7 +4968,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateDvrSessionRequest request =
    *       CreateDvrSessionRequest.newBuilder()
@@ -4362,7 +4982,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DvrSession, OperationMetadata> createDvrSessionAsync(
       CreateDvrSessionRequest request) {
@@ -4371,7 +4990,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DVR session with the provided unique ID in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDvrSessionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a DVR session with the provided unique ID in the specified channel.
    *
    * <p>Sample code:
    *
@@ -4380,7 +5008,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateDvrSessionRequest request =
    *       CreateDvrSessionRequest.newBuilder()
@@ -4403,7 +5031,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a DVR session with the provided unique ID in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDvrSessionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Creates a DVR session with the provided unique ID in the specified channel.
    *
    * <p>Sample code:
    *
@@ -4412,7 +5048,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateDvrSessionRequest request =
    *       CreateDvrSessionRequest.newBuilder()
@@ -4443,7 +5079,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ChannelName parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   for (DvrSession element : livestreamServiceClient.listDvrSessions(parent).iterateAll()) {
@@ -4455,7 +5091,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * @param parent Required. Parent value for ListDvrSessionsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDvrSessionsPagedResponse listDvrSessions(ChannelName parent) {
+  public final ListDvrSessionsPagedResponse listDvrSessions(@Nullable ChannelName parent) {
     ListDvrSessionsRequest request =
         ListDvrSessionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4474,7 +5110,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   for (DvrSession element : livestreamServiceClient.listDvrSessions(parent).iterateAll()) {
@@ -4502,7 +5138,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListDvrSessionsRequest request =
    *       ListDvrSessionsRequest.newBuilder()
@@ -4536,7 +5172,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListDvrSessionsRequest request =
    *       ListDvrSessionsRequest.newBuilder()
@@ -4562,7 +5198,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all DVR sessions in the specified channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDvrSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns a list of all DVR sessions in the specified channel.
    *
    * <p>Sample code:
    *
@@ -4571,7 +5214,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListDvrSessionsRequest request =
    *       ListDvrSessionsRequest.newBuilder()
@@ -4613,7 +5256,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DvrSessionName name =
    *       DvrSessionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[DVR_SESSION]");
@@ -4625,7 +5268,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/channels/{channelId}/dvrSessions/{dvrSessionId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DvrSession getDvrSession(DvrSessionName name) {
+  public final DvrSession getDvrSession(@Nullable DvrSessionName name) {
     GetDvrSessionRequest request =
         GetDvrSessionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDvrSession(request);
@@ -4642,7 +5285,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name =
    *       DvrSessionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[DVR_SESSION]").toString();
@@ -4670,7 +5313,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetDvrSessionRequest request =
    *       GetDvrSessionRequest.newBuilder()
@@ -4691,7 +5334,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified DVR session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDvrSession(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified DVR session.
    *
    * <p>Sample code:
    *
@@ -4700,7 +5349,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetDvrSessionRequest request =
    *       GetDvrSessionRequest.newBuilder()
@@ -4723,6 +5372,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified DVR session.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4730,7 +5389,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DvrSessionName name =
    *       DvrSessionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[DVR_SESSION]");
@@ -4740,10 +5399,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the event resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}/dvrSessions/{dvrSessionId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDvrSessionAsync(
-      DvrSessionName name) {
+      @Nullable DvrSessionName name) {
     DeleteDvrSessionRequest request =
         DeleteDvrSessionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteDvrSessionAsync(request);
@@ -4753,6 +5411,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified DVR session.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4760,7 +5428,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name =
    *       DvrSessionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]", "[DVR_SESSION]").toString();
@@ -4770,7 +5438,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the event resource, in the form of:
    *     `projects/{project}/locations/{location}/channels/{channelId}/dvrSessions/{dvrSessionId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDvrSessionAsync(String name) {
     DeleteDvrSessionRequest request = DeleteDvrSessionRequest.newBuilder().setName(name).build();
@@ -4781,6 +5448,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified DVR session.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4788,7 +5465,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteDvrSessionRequest request =
    *       DeleteDvrSessionRequest.newBuilder()
@@ -4802,7 +5479,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDvrSessionAsync(
       DeleteDvrSessionRequest request) {
@@ -4811,7 +5487,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified DVR session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDvrSessionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified DVR session.
    *
    * <p>Sample code:
    *
@@ -4820,7 +5505,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteDvrSessionRequest request =
    *       DeleteDvrSessionRequest.newBuilder()
@@ -4843,7 +5528,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified DVR session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDvrSessionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Deletes the specified DVR session.
    *
    * <p>Sample code:
    *
@@ -4852,7 +5545,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteDvrSessionRequest request =
    *       DeleteDvrSessionRequest.newBuilder()
@@ -4876,6 +5569,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified DVR session.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4883,7 +5586,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DvrSession dvrSession = DvrSession.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4900,7 +5603,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     </ul>
    *     <p>The fields specified in the update_mask are relative to the resource, not the full
    *     request. A field will be overwritten if it is in the mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DvrSession, OperationMetadata> updateDvrSessionAsync(
       DvrSession dvrSession, FieldMask updateMask) {
@@ -4916,6 +5618,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified DVR session.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4923,7 +5635,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateDvrSessionRequest request =
    *       UpdateDvrSessionRequest.newBuilder()
@@ -4936,7 +5648,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DvrSession, OperationMetadata> updateDvrSessionAsync(
       UpdateDvrSessionRequest request) {
@@ -4945,7 +5656,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified DVR session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDvrSessionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified DVR session.
    *
    * <p>Sample code:
    *
@@ -4954,7 +5674,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateDvrSessionRequest request =
    *       UpdateDvrSessionRequest.newBuilder()
@@ -4976,7 +5696,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified DVR session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDvrSessionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Updates the specified DVR session.
    *
    * <p>Sample code:
    *
@@ -4985,7 +5713,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdateDvrSessionRequest request =
    *       UpdateDvrSessionRequest.newBuilder()
@@ -5008,6 +5736,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a Asset with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5015,7 +5753,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Asset asset = Asset.newBuilder().build();
@@ -5031,10 +5769,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Asset, OperationMetadata> createAssetAsync(
-      LocationName parent, Asset asset, String assetId) {
+      @Nullable LocationName parent, Asset asset, String assetId) {
     CreateAssetRequest request =
         CreateAssetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5048,6 +5785,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a Asset with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5055,7 +5802,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Asset asset = Asset.newBuilder().build();
@@ -5071,7 +5818,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     <p>This value must be 1-63 characters, begin and end with a lower-case letter or a number,
    *     and consist of only lower-case letters, numbers, and hyphens. In other words, it must match
    *     the following regex: `^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Asset, OperationMetadata> createAssetAsync(
       String parent, Asset asset, String assetId) {
@@ -5088,6 +5834,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Creates a Asset with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5095,7 +5851,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -5109,7 +5865,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Asset, OperationMetadata> createAssetAsync(
       CreateAssetRequest request) {
@@ -5118,7 +5873,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Asset with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Asset with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -5127,7 +5891,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -5150,7 +5914,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Asset with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAssetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Creates a Asset with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -5159,7 +5931,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -5183,6 +5955,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified asset if it is not used.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5190,7 +5972,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
    *   livestreamServiceClient.deleteAssetAsync(name).get();
@@ -5199,9 +5981,9 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the asset resource, in the form of:
    *     `projects/{project}/locations/{location}/assets/{assetId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteAssetAsync(AssetName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteAssetAsync(
+      @Nullable AssetName name) {
     DeleteAssetRequest request =
         DeleteAssetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteAssetAsync(request);
@@ -5211,6 +5993,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified asset if it is not used.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5218,7 +6010,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]").toString();
    *   livestreamServiceClient.deleteAssetAsync(name).get();
@@ -5227,7 +6019,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the asset resource, in the form of:
    *     `projects/{project}/locations/{location}/assets/{assetId}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAssetAsync(String name) {
     DeleteAssetRequest request = DeleteAssetRequest.newBuilder().setName(name).build();
@@ -5238,6 +6029,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Deletes the specified asset if it is not used.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5245,7 +6046,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -5257,7 +6058,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAssetAsync(
       DeleteAssetRequest request) {
@@ -5266,7 +6066,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified asset if it is not used.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified asset if it is not used.
    *
    * <p>Sample code:
    *
@@ -5275,7 +6084,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -5296,7 +6105,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified asset if it is not used.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAssetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Deletes the specified asset if it is not used.
    *
    * <p>Sample code:
    *
@@ -5305,7 +6122,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -5334,7 +6151,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]");
    *   Asset response = livestreamServiceClient.getAsset(name);
@@ -5345,7 +6162,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/assets/{asset}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Asset getAsset(AssetName name) {
+  public final Asset getAsset(@Nullable AssetName name) {
     GetAssetRequest request =
         GetAssetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAsset(request);
@@ -5362,7 +6179,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = AssetName.of("[PROJECT]", "[LOCATION]", "[ASSET]").toString();
    *   Asset response = livestreamServiceClient.getAsset(name);
@@ -5389,7 +6206,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -5408,7 +6225,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAsset(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified asset.
    *
    * <p>Sample code:
    *
@@ -5417,7 +6240,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -5444,7 +6267,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Asset element : livestreamServiceClient.listAssets(parent).iterateAll()) {
@@ -5457,7 +6280,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAssetsPagedResponse listAssets(LocationName parent) {
+  public final ListAssetsPagedResponse listAssets(@Nullable LocationName parent) {
     ListAssetsRequest request =
         ListAssetsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listAssets(request);
@@ -5474,7 +6297,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Asset element : livestreamServiceClient.listAssets(parent).iterateAll()) {
@@ -5503,7 +6326,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -5537,7 +6360,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -5562,7 +6385,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all assets in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns a list of all assets in the specified region.
    *
    * <p>Sample code:
    *
@@ -5571,7 +6401,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -5611,7 +6441,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   PoolName name = PoolName.of("[PROJECT]", "[LOCATION]", "[POOL]");
    *   Pool response = livestreamServiceClient.getPool(name);
@@ -5622,7 +6452,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/pools/{poolId}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Pool getPool(PoolName name) {
+  public final Pool getPool(@Nullable PoolName name) {
     GetPoolRequest request =
         GetPoolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPool(request);
@@ -5639,7 +6469,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   String name = PoolName.of("[PROJECT]", "[LOCATION]", "[POOL]").toString();
    *   Pool response = livestreamServiceClient.getPool(name);
@@ -5666,7 +6496,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetPoolRequest request =
    *       GetPoolRequest.newBuilder()
@@ -5685,7 +6515,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPool(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Returns the specified pool.
    *
    * <p>Sample code:
    *
@@ -5694,7 +6530,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetPoolRequest request =
    *       GetPoolRequest.newBuilder()
@@ -5714,6 +6550,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5721,7 +6567,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   Pool pool = Pool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5737,7 +6583,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    *     </ul>
    *     <p>The fields specified in the update_mask are relative to the resource, not the full
    *     request. A field will be overwritten if it is in the mask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pool, OperationMetadata> updatePoolAsync(
       Pool pool, FieldMask updateMask) {
@@ -5750,6 +6595,16 @@ public class LivestreamServiceClient implements BackgroundResource {
   /**
    * Updates the specified pool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5757,7 +6612,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdatePoolRequest request =
    *       UpdatePoolRequest.newBuilder()
@@ -5770,7 +6625,6 @@ public class LivestreamServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pool, OperationMetadata> updatePoolAsync(UpdatePoolRequest request) {
     return updatePoolOperationCallable().futureCall(request);
@@ -5778,7 +6632,16 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified pool.
    *
    * <p>Sample code:
    *
@@ -5787,7 +6650,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdatePoolRequest request =
    *       UpdatePoolRequest.newBuilder()
@@ -5809,7 +6672,15 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePoolAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LivestreamServiceSettings}.
+   *
+   * <p>Updates the specified pool.
    *
    * <p>Sample code:
    *
@@ -5818,7 +6689,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   UpdatePoolRequest request =
    *       UpdatePoolRequest.newBuilder()
@@ -5848,7 +6719,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5881,7 +6752,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5906,7 +6777,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LivestreamServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -5915,7 +6793,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5955,7 +6833,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = livestreamServiceClient.getLocation(request);
@@ -5971,7 +6849,13 @@ public class LivestreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LivestreamServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -5980,7 +6864,7 @@ public class LivestreamServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LivestreamServiceClient livestreamServiceClient = LivestreamServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -6052,8 +6936,8 @@ public class LivestreamServiceClient implements BackgroundResource {
       extends AbstractPage<ListChannelsRequest, ListChannelsResponse, Channel, ListChannelsPage> {
 
     private ListChannelsPage(
-        PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
-        ListChannelsResponse response) {
+        @Nullable PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
+        @Nullable ListChannelsResponse response) {
       super(context, response);
     }
 
@@ -6063,14 +6947,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelsPage createPage(
-        PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
-        ListChannelsResponse response) {
+        @Nullable PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
+        @Nullable ListChannelsResponse response) {
       return new ListChannelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChannelsPage> createPageAsync(
-        PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
+        @Nullable PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
         ApiFuture<ListChannelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6084,7 +6968,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListChannelsPage,
           ListChannelsFixedSizeCollection> {
 
-    private ListChannelsFixedSizeCollection(List<ListChannelsPage> pages, int collectionSize) {
+    private ListChannelsFixedSizeCollection(
+        @Nullable List<ListChannelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6094,7 +6979,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelsFixedSizeCollection createCollection(
-        List<ListChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelsPage> pages, int collectionSize) {
       return new ListChannelsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6125,8 +7010,8 @@ public class LivestreamServiceClient implements BackgroundResource {
       extends AbstractPage<ListInputsRequest, ListInputsResponse, Input, ListInputsPage> {
 
     private ListInputsPage(
-        PageContext<ListInputsRequest, ListInputsResponse, Input> context,
-        ListInputsResponse response) {
+        @Nullable PageContext<ListInputsRequest, ListInputsResponse, Input> context,
+        @Nullable ListInputsResponse response) {
       super(context, response);
     }
 
@@ -6136,14 +7021,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListInputsPage createPage(
-        PageContext<ListInputsRequest, ListInputsResponse, Input> context,
-        ListInputsResponse response) {
+        @Nullable PageContext<ListInputsRequest, ListInputsResponse, Input> context,
+        @Nullable ListInputsResponse response) {
       return new ListInputsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInputsPage> createPageAsync(
-        PageContext<ListInputsRequest, ListInputsResponse, Input> context,
+        @Nullable PageContext<ListInputsRequest, ListInputsResponse, Input> context,
         ApiFuture<ListInputsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6157,7 +7042,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListInputsPage,
           ListInputsFixedSizeCollection> {
 
-    private ListInputsFixedSizeCollection(List<ListInputsPage> pages, int collectionSize) {
+    private ListInputsFixedSizeCollection(
+        @Nullable List<ListInputsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6167,7 +7053,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListInputsFixedSizeCollection createCollection(
-        List<ListInputsPage> pages, int collectionSize) {
+        @Nullable List<ListInputsPage> pages, int collectionSize) {
       return new ListInputsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6198,8 +7084,8 @@ public class LivestreamServiceClient implements BackgroundResource {
       extends AbstractPage<ListEventsRequest, ListEventsResponse, Event, ListEventsPage> {
 
     private ListEventsPage(
-        PageContext<ListEventsRequest, ListEventsResponse, Event> context,
-        ListEventsResponse response) {
+        @Nullable PageContext<ListEventsRequest, ListEventsResponse, Event> context,
+        @Nullable ListEventsResponse response) {
       super(context, response);
     }
 
@@ -6209,14 +7095,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListEventsPage createPage(
-        PageContext<ListEventsRequest, ListEventsResponse, Event> context,
-        ListEventsResponse response) {
+        @Nullable PageContext<ListEventsRequest, ListEventsResponse, Event> context,
+        @Nullable ListEventsResponse response) {
       return new ListEventsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEventsPage> createPageAsync(
-        PageContext<ListEventsRequest, ListEventsResponse, Event> context,
+        @Nullable PageContext<ListEventsRequest, ListEventsResponse, Event> context,
         ApiFuture<ListEventsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6230,7 +7116,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListEventsPage,
           ListEventsFixedSizeCollection> {
 
-    private ListEventsFixedSizeCollection(List<ListEventsPage> pages, int collectionSize) {
+    private ListEventsFixedSizeCollection(
+        @Nullable List<ListEventsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6240,7 +7127,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListEventsFixedSizeCollection createCollection(
-        List<ListEventsPage> pages, int collectionSize) {
+        @Nullable List<ListEventsPage> pages, int collectionSize) {
       return new ListEventsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6267,8 +7154,8 @@ public class LivestreamServiceClient implements BackgroundResource {
       extends AbstractPage<ListClipsRequest, ListClipsResponse, Clip, ListClipsPage> {
 
     private ListClipsPage(
-        PageContext<ListClipsRequest, ListClipsResponse, Clip> context,
-        ListClipsResponse response) {
+        @Nullable PageContext<ListClipsRequest, ListClipsResponse, Clip> context,
+        @Nullable ListClipsResponse response) {
       super(context, response);
     }
 
@@ -6278,14 +7165,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListClipsPage createPage(
-        PageContext<ListClipsRequest, ListClipsResponse, Clip> context,
-        ListClipsResponse response) {
+        @Nullable PageContext<ListClipsRequest, ListClipsResponse, Clip> context,
+        @Nullable ListClipsResponse response) {
       return new ListClipsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListClipsPage> createPageAsync(
-        PageContext<ListClipsRequest, ListClipsResponse, Clip> context,
+        @Nullable PageContext<ListClipsRequest, ListClipsResponse, Clip> context,
         ApiFuture<ListClipsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6295,7 +7182,7 @@ public class LivestreamServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListClipsRequest, ListClipsResponse, Clip, ListClipsPage, ListClipsFixedSizeCollection> {
 
-    private ListClipsFixedSizeCollection(List<ListClipsPage> pages, int collectionSize) {
+    private ListClipsFixedSizeCollection(@Nullable List<ListClipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6305,7 +7192,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListClipsFixedSizeCollection createCollection(
-        List<ListClipsPage> pages, int collectionSize) {
+        @Nullable List<ListClipsPage> pages, int collectionSize) {
       return new ListClipsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6339,8 +7226,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession, ListDvrSessionsPage> {
 
     private ListDvrSessionsPage(
-        PageContext<ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession> context,
-        ListDvrSessionsResponse response) {
+        @Nullable PageContext<ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession> context,
+        @Nullable ListDvrSessionsResponse response) {
       super(context, response);
     }
 
@@ -6350,14 +7237,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListDvrSessionsPage createPage(
-        PageContext<ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession> context,
-        ListDvrSessionsResponse response) {
+        @Nullable PageContext<ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession> context,
+        @Nullable ListDvrSessionsResponse response) {
       return new ListDvrSessionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDvrSessionsPage> createPageAsync(
-        PageContext<ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession> context,
+        @Nullable PageContext<ListDvrSessionsRequest, ListDvrSessionsResponse, DvrSession> context,
         ApiFuture<ListDvrSessionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6372,7 +7259,7 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListDvrSessionsFixedSizeCollection> {
 
     private ListDvrSessionsFixedSizeCollection(
-        List<ListDvrSessionsPage> pages, int collectionSize) {
+        @Nullable List<ListDvrSessionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6382,7 +7269,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListDvrSessionsFixedSizeCollection createCollection(
-        List<ListDvrSessionsPage> pages, int collectionSize) {
+        @Nullable List<ListDvrSessionsPage> pages, int collectionSize) {
       return new ListDvrSessionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6413,8 +7300,8 @@ public class LivestreamServiceClient implements BackgroundResource {
       extends AbstractPage<ListAssetsRequest, ListAssetsResponse, Asset, ListAssetsPage> {
 
     private ListAssetsPage(
-        PageContext<ListAssetsRequest, ListAssetsResponse, Asset> context,
-        ListAssetsResponse response) {
+        @Nullable PageContext<ListAssetsRequest, ListAssetsResponse, Asset> context,
+        @Nullable ListAssetsResponse response) {
       super(context, response);
     }
 
@@ -6424,14 +7311,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListAssetsPage createPage(
-        PageContext<ListAssetsRequest, ListAssetsResponse, Asset> context,
-        ListAssetsResponse response) {
+        @Nullable PageContext<ListAssetsRequest, ListAssetsResponse, Asset> context,
+        @Nullable ListAssetsResponse response) {
       return new ListAssetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAssetsPage> createPageAsync(
-        PageContext<ListAssetsRequest, ListAssetsResponse, Asset> context,
+        @Nullable PageContext<ListAssetsRequest, ListAssetsResponse, Asset> context,
         ApiFuture<ListAssetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6445,7 +7332,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListAssetsPage,
           ListAssetsFixedSizeCollection> {
 
-    private ListAssetsFixedSizeCollection(List<ListAssetsPage> pages, int collectionSize) {
+    private ListAssetsFixedSizeCollection(
+        @Nullable List<ListAssetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6455,7 +7343,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListAssetsFixedSizeCollection createCollection(
-        List<ListAssetsPage> pages, int collectionSize) {
+        @Nullable List<ListAssetsPage> pages, int collectionSize) {
       return new ListAssetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6489,8 +7377,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -6500,14 +7388,14 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6521,7 +7409,8 @@ public class LivestreamServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6531,7 +7420,7 @@ public class LivestreamServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

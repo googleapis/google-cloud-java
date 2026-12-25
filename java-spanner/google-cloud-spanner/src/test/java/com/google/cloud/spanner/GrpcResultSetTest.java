@@ -20,22 +20,32 @@ import static com.google.common.testing.SerializableTester.reserialize;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
+import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.grpc.GrpcCallContext;
+import com.google.api.gax.retrying.RetrySettings;
 import com.google.api.gax.rpc.ApiCallContext;
 import com.google.cloud.ByteArray;
 import com.google.cloud.Date;
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.SingerProto.Genre;
 import com.google.cloud.spanner.SingerProto.SingerInfo;
+import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.base.Function;
 import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
+import com.google.common.util.concurrent.Uninterruptibles;
 import com.google.protobuf.ByteString;
+import com.google.protobuf.ListValue;
+import com.google.protobuf.NullValue;
 import com.google.spanner.v1.ExecuteSqlRequest.QueryMode;
 import com.google.spanner.v1.MultiplexedSessionPrecommitToken;
 import com.google.spanner.v1.PartialResultSet;
@@ -43,6 +53,8 @@ import com.google.spanner.v1.QueryPlan;
 import com.google.spanner.v1.ResultSetMetadata;
 import com.google.spanner.v1.ResultSetStats;
 import com.google.spanner.v1.Transaction;
+import io.opencensus.trace.Tracing;
+import io.opentelemetry.api.OpenTelemetry;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
@@ -53,7 +65,17 @@ import java.util.Base64;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import javax.annotation.Nullable;
 import org.junit.Before;
 import org.junit.Test;
@@ -89,10 +111,16 @@ public class GrpcResultSetTest {
 
   @Before
   public void setUp() {
-    stream =
+    stream = createStream(10);
+    consumer = stream.consumer();
+    resultSet = new GrpcResultSet(stream, new NoOpListener());
+  }
+
+  private GrpcStreamIterator createStream(int prefetchChunks) {
+    GrpcStreamIterator streamIterator =
         new GrpcStreamIterator(
-            /* lastStatement= */ false, 10, /* cancelQueryWhenClientIsClosed= */ false);
-    stream.setCall(
+            /* lastStatement= */ false, prefetchChunks, /* cancelQueryWhenClientIsClosed= */ false);
+    streamIterator.setCall(
         new SpannerRpc.StreamingCall() {
           @Override
           public ApiCallContext getCallContext() {
@@ -104,10 +132,8 @@ public class GrpcResultSetTest {
 
           @Override
           public void request(int numMessages) {}
-        },
-        false);
-    consumer = stream.consumer();
-    resultSet = new GrpcResultSet(stream, new NoOpListener());
+        });
+    return streamIterator;
   }
 
   public GrpcResultSet resultSetWithMode(QueryMode queryMode) {
@@ -393,6 +419,182 @@ public class GrpcResultSetTest {
         elementType,
         input -> Value.structArray(elementType, input).toProto(),
         input -> input.getStructList(0));
+  }
+
+  private static com.google.protobuf.Value protoList(com.google.protobuf.Value... elements) {
+    ListValue.Builder listBuilder = ListValue.newBuilder();
+    for (com.google.protobuf.Value element : elements) {
+      listBuilder.addValues(element);
+    }
+    return com.google.protobuf.Value.newBuilder().setListValue(listBuilder).build();
+  }
+
+  private static com.google.protobuf.Value protoString(String value) {
+    return Value.string(value).toProto();
+  }
+
+  private static com.google.protobuf.Value protoInt64(long value) {
+    return Value.int64(value).toProto();
+  }
+
+  private static com.google.protobuf.Value protoNull() {
+    return com.google.protobuf.Value.newBuilder().setNullValue(NullValue.NULL_VALUE).build();
+  }
+
+  private static void addChunk(
+      SpannerRpc.ResultStreamConsumer target,
+      @Nullable Type fieldType,
+      boolean chunkedValue,
+      com.google.protobuf.Value... values) {
+    PartialResultSet.Builder builder = PartialResultSet.newBuilder().setChunkedValue(chunkedValue);
+    if (fieldType != null) {
+      builder.setMetadata(makeMetadata(Type.struct(Type.StructField.of("f", fieldType))));
+    }
+    for (com.google.protobuf.Value value : values) {
+      builder.addValues(value);
+    }
+    target.onPartialResultSet(builder.build());
+  }
+
+  private static void addChunk(
+      SpannerRpc.ResultStreamConsumer target,
+      boolean chunkedValue,
+      com.google.protobuf.Value... values) {
+    addChunk(target, /* fieldType= */ null, chunkedValue, values);
+  }
+
+  @Test
+  public void multiResponseChunkingStringsAcrossManyChunksAndTwoChunkFastPaths() {
+    int chunkCount = 1000;
+    GrpcStreamIterator localStream = createStream(chunkCount + 5);
+    SpannerRpc.ResultStreamConsumer localConsumer = localStream.consumer();
+    StringBuilder expectedFirst = new StringBuilder();
+    addChunk(localConsumer, Type.string(), true, protoString("before"), protoString("0:"));
+    expectedFirst.append("0:");
+    for (int index = 1; index < chunkCount - 1; index++) {
+      String piece = index + ":";
+      expectedFirst.append(piece);
+      addChunk(localConsumer, true, protoString(piece));
+    }
+    expectedFirst.append("end");
+    // Final piece of the 1,000-chunk string and start of a 2-chunk string in the same message,
+    // followed by 2-chunk empty-first and empty-second fast paths.
+    addChunk(localConsumer, true, protoString("end"), protoString("second_part1_"));
+    addChunk(localConsumer, true, protoString("second_part2"), protoString(""));
+    addChunk(localConsumer, true, protoString("only_second"), protoString("only_first"));
+    addChunk(localConsumer, false, protoString(""), protoString("after"));
+    localConsumer.onCompleted();
+
+    try (GrpcResultSet localResultSet = new GrpcResultSet(localStream, new NoOpListener())) {
+      List<String> actual = new ArrayList<>();
+      while (localResultSet.next()) {
+        actual.add(localResultSet.getString(0));
+      }
+      assertEquals(
+          Arrays.asList(
+              "before",
+              expectedFirst.toString(),
+              "second_part1_second_part2",
+              "only_second",
+              "only_first",
+              "after"),
+          actual);
+    }
+  }
+
+  @Test
+  public void multiResponseChunkingStringArrayWithEmptyChunksAndBoundaryEdgeCases() {
+    GrpcStreamIterator localStream = createStream(20);
+    SpannerRpc.ResultStreamConsumer localConsumer = localStream.consumer();
+    // Row 1: empty initial/intermediate lists, 3-chunk string flushed by null, empty "" boundary
+    // markers, 2-chunk concat with nextCount > 1, null boundaries, and ending on an open 3-chunk
+    // string so ChunkedListBuilder.build() flushes trailingString.
+    addChunk(localConsumer, Type.array(Type.string()), true, protoList());
+    addChunk(localConsumer, true, protoList(protoString("a"), protoString("b1_")));
+    addChunk(localConsumer, true, protoList());
+    addChunk(localConsumer, true, protoList(protoString("b2_")));
+    addChunk(localConsumer, true, protoList(protoString("b3")));
+    addChunk(localConsumer, true, protoList(protoNull(), protoString("c")));
+    addChunk(localConsumer, true, protoList(protoString(""), protoString("")));
+    addChunk(localConsumer, true, protoList(protoString("d")));
+    addChunk(localConsumer, true, protoList(protoString("_e"), protoNull()));
+    addChunk(localConsumer, true, protoList(protoNull()));
+    addChunk(localConsumer, true, protoList(protoString("f1_")));
+    addChunk(localConsumer, true, protoList(protoString("f2_")));
+    addChunk(localConsumer, false, protoList(protoString("f3")));
+    // Row 2: 2-chunk list ending on a 1-element string (exercises isFinal -> concat fast path).
+    addChunk(localConsumer, true, protoList(protoString("x"), protoString("y1_")));
+    addChunk(localConsumer, false, protoList(protoString("y2")));
+    localConsumer.onCompleted();
+
+    try (GrpcResultSet localResultSet = new GrpcResultSet(localStream, new NoOpListener())) {
+      assertTrue(localResultSet.next());
+      assertEquals(
+          Arrays.asList("a", "b1_b2_b3", null, "c", "d_e", null, null, "f1_f2_f3"),
+          localResultSet.getStringList(0));
+      assertTrue(localResultSet.next());
+      assertEquals(Arrays.asList("x", "y1_y2"), localResultSet.getStringList(0));
+      assertFalse(localResultSet.next());
+    }
+  }
+
+  @Test
+  public void multiResponseChunkingStructArrayWithMultiChunkFieldsAndBoundaryEdgeCases() {
+    Type elementType =
+        Type.struct(
+            Type.StructField.of("a", Type.string()), Type.StructField.of("b", Type.int64()));
+    GrpcStreamIterator localStream = createStream(20);
+    SpannerRpc.ResultStreamConsumer localConsumer = localStream.consumer();
+    // Row 1: 3-chunk struct flushed by null, 3-chunk struct flushed by nextCount > 1, empty
+    // leading/trailing nested lists, and ending on an open 3-chunk struct so
+    // ChunkedListBuilder.build() flushes trailingList.
+    addChunk(
+        localConsumer,
+        Type.array(elementType),
+        true,
+        protoList(
+            protoList(protoString("first"), protoInt64(1L)), protoList(protoString("multi_1_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("multi_2_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("multi_3"), protoInt64(2L))));
+    addChunk(localConsumer, true, protoList(protoNull(), protoList(protoString("s3_1_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("s3_2_"))));
+    addChunk(
+        localConsumer,
+        true,
+        protoList(
+            protoList(protoString("s3_3"), protoInt64(3L)),
+            protoList(protoString("s4"), protoInt64(4L))));
+    addChunk(localConsumer, true, protoList(protoList()));
+    addChunk(localConsumer, true, protoList(protoNull(), protoList()));
+    addChunk(
+        localConsumer,
+        true,
+        protoList(protoList(protoString("s5"), protoInt64(5L)), protoList(protoString("end_1_"))));
+    addChunk(localConsumer, true, protoList(protoList(protoString("end_2_"))));
+    addChunk(localConsumer, false, protoList(protoList(protoString("end_3"), protoInt64(6L))));
+    // Row 2: 2-chunk nested struct where both outer and inner have nextCount == 1 and isFinal ==
+    // true (exercises isFinal propagation into nested trailingList -> concat fast path).
+    addChunk(localConsumer, true, protoList(protoList(protoString("r2"), protoInt64(10L))));
+    addChunk(localConsumer, false, protoList(protoList(protoString("20"))));
+    localConsumer.onCompleted();
+
+    try (GrpcResultSet localResultSet = new GrpcResultSet(localStream, new NoOpListener())) {
+      assertTrue(localResultSet.next());
+      assertEquals(
+          Arrays.asList(
+              s("first", 1L),
+              s("multi_1_multi_2_multi_3", 2L),
+              null,
+              s("s3_1_s3_2_s3_3", 3L),
+              s("s4", 4L),
+              null,
+              s("s5", 5L),
+              s("end_1_end_2_end_3", 6L)),
+          localResultSet.getStructList(0));
+      assertTrue(localResultSet.next());
+      assertEquals(Collections.singletonList(s("r2", 1020L)), localResultSet.getStructList(0));
+      assertFalse(localResultSet.next());
+    }
   }
 
   @Test
@@ -1253,5 +1455,605 @@ public class GrpcResultSetTest {
             });
     assertEquals("DEADLINE_EXCEEDED: stream wait timeout", spannerException.getMessage());
     consumer.onCompleted();
+  }
+
+  @Test
+  public void testClosePreservesWithBeginTransactionForListener() {
+    AtomicBoolean listenerReceivedWithBeginTransaction = new AtomicBoolean();
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            listenerReceivedWithBeginTransaction.set(withBeginTransaction);
+          }
+        };
+    AbstractResultSet.CloseableIterator<PartialResultSet> iterator =
+        new AbstractResultSet.CloseableIterator<PartialResultSet>() {
+          private boolean closed;
+
+          @Override
+          public void close(@Nullable String message) {
+            this.closed = true;
+          }
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            // Emulate ResumableStreamIterator: stream is nulled upon close,
+            // so isWithBeginTransaction() returns false once closed.
+            return !closed;
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return false;
+          }
+
+          @Override
+          public boolean hasNext() {
+            return false;
+          }
+
+          @Override
+          public PartialResultSet next() {
+            throw new java.util.NoSuchElementException();
+          }
+        };
+
+    GrpcResultSet resultSet = new GrpcResultSet(iterator, listener);
+    resultSet.close();
+    assertTrue(listenerReceivedWithBeginTransaction.get());
+  }
+
+  @Test
+  public void testIsDataAvailable() {
+    assertFalse(resultSet.isDataAvailable());
+
+    consumer.onPartialResultSet(
+        PartialResultSet.newBuilder()
+            .setMetadata(makeMetadata(Type.struct(Type.StructField.of("f", Type.string()))))
+            .addValues(Value.string("val1").toProto())
+            .addValues(Value.string("val2").toProto())
+            .build());
+
+    assertTrue(resultSet.isDataAvailable());
+    assertTrue(resultSet.next());
+    assertEquals("val1", resultSet.getString(0));
+
+    assertTrue(resultSet.isDataAvailable());
+    assertTrue(resultSet.next());
+    assertEquals("val2", resultSet.getString(0));
+
+    assertFalse(resultSet.isDataAvailable());
+    consumer.onCompleted();
+    assertTrue(resultSet.isDataAvailable());
+    assertFalse(resultSet.next());
+  }
+
+  @Test
+  public void testIsDataAvailableWhenClosed() {
+    assertFalse(resultSet.isDataAvailable());
+    resultSet.close();
+    assertTrue(resultSet.isDataAvailable());
+    assertThrows(SpannerException.class, resultSet::next);
+  }
+
+  @Test
+  public void testIsDataAvailableWhenClosedMidStream() {
+    consumer.onPartialResultSet(
+        PartialResultSet.newBuilder()
+            .setMetadata(makeMetadata(Type.struct(Type.StructField.of("f", Type.string()))))
+            .addValues(Value.string("val1").toProto())
+            .build());
+
+    assertTrue(resultSet.isDataAvailable());
+    assertTrue(resultSet.next());
+    assertEquals("val1", resultSet.getString(0));
+
+    // Mid-stream with no further chunks buffered yet
+    assertFalse(resultSet.isDataAvailable());
+    resultSet.close();
+
+    // After close, isDataAvailable returns true and next() returns false immediately
+    assertTrue(resultSet.isDataAvailable());
+    assertFalse(resultSet.next());
+    assertThrows(IllegalStateException.class, () -> resultSet.getString(0));
+  }
+
+  @Test
+  public void testInitiateStreamingDelegation() {
+    @SuppressWarnings("unchecked")
+    AbstractResultSet.CloseableIterator<PartialResultSet> mockStream =
+        mock(AbstractResultSet.CloseableIterator.class);
+    AsyncResultSet.StreamMessageListener listener =
+        mock(AsyncResultSet.StreamMessageListener.class);
+    when(mockStream.initiateStreaming(listener)).thenReturn(true);
+
+    try (GrpcResultSet streamingResultSet = new GrpcResultSet(mockStream, new NoOpListener())) {
+      assertTrue(streamingResultSet.initiateStreaming(listener));
+      verify(mockStream).initiateStreaming(listener);
+    }
+
+    assertFalse(resultSet.initiateStreaming(listener));
+  }
+
+  @Test(timeout = 10_000)
+  public void closeRaceCompletesTransactionIdFuture() throws Exception {
+    SettableApiFuture<ByteString> transactionIdFuture = SettableApiFuture.create();
+    CountDownLatch preCloseCheckReturnedFalse = new CountDownLatch(1);
+    CountDownLatch attachAttempted = new CountDownLatch(1);
+    AtomicReference<Thread> closerThread = new AtomicReference<>();
+
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            if (withBeginTransaction) {
+              transactionIdFuture.setException(
+                  SpannerExceptionFactory.newSpannerException(
+                      ErrorCode.FAILED_PRECONDITION,
+                      AbstractReadContext.RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE));
+            }
+          }
+        };
+
+    AtomicBoolean closed = new AtomicBoolean();
+    AtomicBoolean attached = new AtomicBoolean();
+
+    AbstractResultSet.CloseableIterator<PartialResultSet> iterator =
+        new AbstractResultSet.CloseableIterator<PartialResultSet>() {
+          @Override
+          public void close(@Nullable String message) {
+            if (Thread.currentThread() == closerThread.get()) {
+              preCloseCheckReturnedFalse.countDown();
+              Uninterruptibles.awaitUninterruptibly(attachAttempted, 5, TimeUnit.SECONDS);
+            }
+            closed.set(true);
+          }
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            return attached.get();
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return false;
+          }
+
+          @Override
+          public boolean hasNext() {
+            return false;
+          }
+
+          @Override
+          public PartialResultSet next() {
+            throw new NoSuchElementException();
+          }
+        };
+
+    try (GrpcResultSet resultSet = new GrpcResultSet(iterator, listener)) {
+      Thread closer = new Thread(resultSet::close, "closer");
+      closerThread.set(closer);
+      closer.start();
+      assertTrue(preCloseCheckReturnedFalse.await(5, TimeUnit.SECONDS));
+
+      // After the initial pre-close isWithBeginTransaction() returned false and before
+      // iterator.close() finishes, simulate a concurrent thread attaching a stream with
+      // withBeginTransaction=true.
+      attached.set(true);
+      attachAttempted.countDown();
+      closer.join(5_000);
+    }
+
+    assertTrue(closed.get());
+    assertTrue(
+        "transactionIdFuture was never completed when closed raced with stream attachment",
+        transactionIdFuture.isDone());
+  }
+
+  @Test(timeout = 10_000)
+  public void closeWhileStreamIsStartingInvokesOnDoneSynchronously() throws Exception {
+    AtomicInteger onDoneCalls = new AtomicInteger();
+    AtomicBoolean observedWithBeginTransaction = new AtomicBoolean();
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            observedWithBeginTransaction.set(withBeginTransaction);
+            onDoneCalls.incrementAndGet();
+          }
+        };
+
+    CountDownLatch startStreamEntered = new CountDownLatch(1);
+    CountDownLatch allowStartStreamToComplete = new CountDownLatch(1);
+
+    // The active tracing framework is JVM-global state that other test classes may have set.
+    // Create the parent span through the TraceWrapper, so its type always matches the active
+    // tracing framework.
+    TraceWrapper tracer =
+        new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false);
+    ResumableStreamIterator resumableStreamIterator =
+        new ResumableStreamIterator(
+            10,
+            "",
+            tracer.getBlankSpan(),
+            tracer,
+            RetrySettings.newBuilder().build(),
+            Collections.emptySet(),
+            NoopRequestIdCreator.INSTANCE) {
+          @Override
+          AbstractResultSet.CloseableIterator<PartialResultSet> startStream(
+              @Nullable ByteString resumeToken,
+              @Nullable AsyncResultSet.StreamMessageListener streamListener,
+              XGoogSpannerRequestId requestId) {
+            AbstractResultSet.CloseableIterator<PartialResultSet> stream =
+                mock(AbstractResultSet.CloseableIterator.class);
+            when(stream.isWithBeginTransaction()).thenReturn(true);
+            setStream(stream);
+            startStreamEntered.countDown();
+            Uninterruptibles.awaitUninterruptibly(allowStartStreamToComplete, 5, TimeUnit.SECONDS);
+            return stream;
+          }
+        };
+
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    try (GrpcResultSet resultSet = new GrpcResultSet(resumableStreamIterator, listener)) {
+      Future<?> streamInitFuture = executor.submit(resultSet::next);
+      assertTrue(startStreamEntered.await(5, TimeUnit.SECONDS));
+
+      // Close while startStream is in progress.
+      // onDone() must be invoked synchronously during close() with the correct withBeginTransaction
+      // value.
+      resultSet.close();
+      assertEquals(1, onDoneCalls.get());
+      assertTrue(observedWithBeginTransaction.get());
+
+      // Allow startStream to finish.
+      allowStartStreamToComplete.countDown();
+      assertThrows(Exception.class, streamInitFuture::get);
+
+      // onDone() was not invoked a second time.
+      assertEquals(1, onDoneCalls.get());
+    } finally {
+      executor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void concurrentCloseDuringYieldErrorDoesNotInvokeOnDoneBeforeOnErrorCompletes()
+      throws Exception {
+    CountDownLatch onErrorEntered = new CountDownLatch(1);
+    CountDownLatch allowOnErrorToFinish = new CountDownLatch(1);
+    SettableApiFuture<ByteString> transactionIdFuture = SettableApiFuture.create();
+    List<String> callbackOrder = Collections.synchronizedList(new ArrayList<>());
+    AtomicInteger onDoneCalls = new AtomicInteger();
+
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public SpannerException onError(
+              SpannerException exception, boolean withBeginTransaction, boolean lastStatement) {
+            onErrorEntered.countDown();
+            Uninterruptibles.awaitUninterruptibly(allowOnErrorToFinish, 5, TimeUnit.SECONDS);
+            callbackOrder.add("onError");
+            if (withBeginTransaction && !transactionIdFuture.isDone()) {
+              transactionIdFuture.setException(exception);
+            }
+            return exception;
+          }
+
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            callbackOrder.add("onDone");
+            onDoneCalls.incrementAndGet();
+            if (withBeginTransaction && !transactionIdFuture.isDone()) {
+              transactionIdFuture.setException(
+                  SpannerExceptionFactory.newSpannerException(
+                      ErrorCode.FAILED_PRECONDITION,
+                      AbstractReadContext.RESULT_SET_CLOSED_BEFORE_ID_RETURNED_MESSAGE));
+            }
+          }
+        };
+
+    AbstractResultSet.CloseableIterator<PartialResultSet> failingIterator =
+        new AbstractResultSet.CloseableIterator<PartialResultSet>() {
+          @Override
+          public void close(@Nullable String message) {}
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            return true;
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return false;
+          }
+
+          @Override
+          public boolean hasNext() {
+            throw SpannerExceptionFactory.newSpannerException(
+                ErrorCode.INVALID_ARGUMENT, "invalid sql");
+          }
+
+          @Override
+          public PartialResultSet next() {
+            throw new NoSuchElementException();
+          }
+        };
+
+    ExecutorService executor = Executors.newSingleThreadExecutor();
+    try (GrpcResultSet resultSet = new GrpcResultSet(failingIterator, listener)) {
+      Future<?> nextFuture = executor.submit(resultSet::next);
+      assertTrue(onErrorEntered.await(5, TimeUnit.SECONDS));
+
+      // Concurrent close() while yieldError() is inside listener.onError().
+      // close() must not invoke listener.onDone() before listener.onError() completes.
+      resultSet.close();
+      assertEquals(0, onDoneCalls.get());
+
+      allowOnErrorToFinish.countDown();
+      ExecutionException nextException =
+          assertThrows(ExecutionException.class, () -> nextFuture.get(5, TimeUnit.SECONDS));
+      assertTrue(nextException.getCause() instanceof SpannerException);
+      assertEquals(
+          ErrorCode.INVALID_ARGUMENT, ((SpannerException) nextException.getCause()).getErrorCode());
+
+      assertEquals(Arrays.asList("onError", "onDone"), callbackOrder);
+      assertEquals(1, onDoneCalls.get());
+
+      ExecutionException futureException =
+          assertThrows(
+              ExecutionException.class, () -> transactionIdFuture.get(5, TimeUnit.SECONDS));
+      assertTrue(futureException.getCause() instanceof SpannerException);
+      assertEquals(
+          ErrorCode.INVALID_ARGUMENT,
+          ((SpannerException) futureException.getCause()).getErrorCode());
+
+      // Subsequent next() on another thread observes the volatile error.
+      SpannerException repeatedException = assertThrows(SpannerException.class, resultSet::next);
+      assertEquals(ErrorCode.INVALID_ARGUMENT, repeatedException.getErrorCode());
+    } finally {
+      executor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void initiateStreamingFailureFailsInlinedBeginTransactionAndPreventsSecondRpcOnNext()
+      throws Exception {
+    SettableApiFuture<ByteString> transactionIdFuture = SettableApiFuture.create();
+    AtomicInteger onErrorCalls = new AtomicInteger();
+    AtomicInteger onDoneCalls = new AtomicInteger();
+    AtomicBoolean onErrorObservedWithBeginTransaction = new AtomicBoolean();
+
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public SpannerException onError(
+              SpannerException exception, boolean withBeginTransaction, boolean lastStatement) {
+            onErrorCalls.incrementAndGet();
+            onErrorObservedWithBeginTransaction.set(withBeginTransaction);
+            if (withBeginTransaction && !transactionIdFuture.isDone()) {
+              transactionIdFuture.setException(exception);
+            }
+            return exception;
+          }
+
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            onDoneCalls.incrementAndGet();
+          }
+        };
+
+    AtomicInteger initiateStreamingCalls = new AtomicInteger();
+    AtomicInteger hasNextCalls = new AtomicInteger();
+    AbstractResultSet.CloseableIterator<PartialResultSet> failingIterator =
+        new AbstractResultSet.CloseableIterator<PartialResultSet>() {
+          @Override
+          public void close(@Nullable String message) {}
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            return true;
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return false;
+          }
+
+          @Override
+          public boolean initiateStreaming(
+              AsyncResultSet.StreamMessageListener streamMessageListener) {
+            initiateStreamingCalls.incrementAndGet();
+            throw SpannerExceptionFactory.newSpannerException(
+                ErrorCode.UNAVAILABLE, "stream startup failed");
+          }
+
+          @Override
+          public boolean hasNext() {
+            hasNextCalls.incrementAndGet();
+            throw SpannerExceptionFactory.newSpannerException(
+                ErrorCode.UNAVAILABLE, "stream startup failed");
+          }
+
+          @Override
+          public PartialResultSet next() {
+            throw new NoSuchElementException();
+          }
+        };
+
+    try (GrpcResultSet resultSet = new GrpcResultSet(failingIterator, listener)) {
+      SpannerException initiateException =
+          assertThrows(
+              SpannerException.class,
+              () -> resultSet.initiateStreaming(mock(AsyncResultSet.StreamMessageListener.class)));
+      assertEquals(ErrorCode.UNAVAILABLE, initiateException.getErrorCode());
+      assertEquals(1, initiateStreamingCalls.get());
+      assertEquals(0, onErrorCalls.get());
+      assertEquals(0, onDoneCalls.get());
+
+      // Calling next() on the failed result set calls yieldError, notifying listener
+      SpannerException nextException = assertThrows(SpannerException.class, resultSet::next);
+      assertEquals(ErrorCode.UNAVAILABLE, nextException.getErrorCode());
+      assertEquals(1, hasNextCalls.get());
+      assertEquals(1, onErrorCalls.get());
+      assertTrue(onErrorObservedWithBeginTransaction.get());
+      assertEquals(1, onDoneCalls.get());
+
+      // Subsequent next() immediately rethrows the cached error without invoking hasNext() again
+      SpannerException cachedException = assertThrows(SpannerException.class, resultSet::next);
+      assertSame(nextException, cachedException);
+      assertEquals(1, hasNextCalls.get());
+
+      // onDone() was not called a second time
+      assertEquals(1, onDoneCalls.get());
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void yieldErrorDoesNotInvokeOnErrorOrOnDoneTwiceWhenAlreadyClosed() {
+    AtomicInteger onErrorCalls = new AtomicInteger();
+    AtomicInteger onDoneCalls = new AtomicInteger();
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public SpannerException onError(
+              SpannerException exception, boolean withBeginTransaction, boolean lastStatement) {
+            onErrorCalls.incrementAndGet();
+            return exception;
+          }
+
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            onDoneCalls.incrementAndGet();
+          }
+        };
+
+    AbstractResultSet.CloseableIterator<PartialResultSet> failingIterator =
+        new AbstractResultSet.CloseableIterator<PartialResultSet>() {
+          @Override
+          public void close(@Nullable String message) {}
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            return false;
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return false;
+          }
+
+          @Override
+          public boolean hasNext() {
+            throw SpannerExceptionFactory.newSpannerException(ErrorCode.INTERNAL, "first error");
+          }
+
+          @Override
+          public PartialResultSet next() {
+            throw new NoSuchElementException();
+          }
+        };
+
+    try (GrpcResultSet resultSet = new GrpcResultSet(failingIterator, listener)) {
+      assertThrows(SpannerException.class, resultSet::next);
+      assertEquals(1, onErrorCalls.get());
+      assertEquals(1, onDoneCalls.get());
+
+      // Subsequent next() returns the cached error and does NOT call onError or onDone again
+      assertThrows(SpannerException.class, resultSet::next);
+      assertEquals(1, onErrorCalls.get());
+      assertEquals(1, onDoneCalls.get());
+
+      // Explicit close() does not invoke onDone() again
+      resultSet.close();
+      assertEquals(1, onDoneCalls.get());
+    }
+  }
+
+  @Test
+  public void errorOccurringWhileClosedCachesErrorAndSubsequentNextCallsThrow() {
+    AtomicInteger onErrorCalls = new AtomicInteger();
+    AtomicInteger onDoneCalls = new AtomicInteger();
+    AbstractResultSet.Listener listener =
+        new NoOpListener() {
+          @Override
+          public SpannerException onError(
+              SpannerException e, boolean withBeginTransaction, boolean lastStatement) {
+            onErrorCalls.incrementAndGet();
+            return e;
+          }
+
+          @Override
+          public void onDone(boolean withBeginTransaction) {
+            onDoneCalls.incrementAndGet();
+          }
+        };
+
+    List<PartialResultSet> results =
+        ImmutableList.of(
+            PartialResultSet.newBuilder()
+                .setMetadata(makeMetadata(Type.struct(Type.StructField.of("col", Type.string()))))
+                .addValues(com.google.protobuf.Value.newBuilder().setStringValue("val1").build())
+                .build());
+
+    AtomicReference<GrpcResultSet> resultSetRef = new AtomicReference<>();
+    AbstractResultSet.CloseableIterator<PartialResultSet> iterator =
+        new AbstractResultSet.CloseableIterator<PartialResultSet>() {
+          private int index = 0;
+
+          @Override
+          public void close(@Nullable String message) {}
+
+          @Override
+          public boolean isWithBeginTransaction() {
+            return false;
+          }
+
+          @Override
+          public boolean isLastStatement() {
+            return false;
+          }
+
+          @Override
+          public boolean hasNext() {
+            if (index == 0) {
+              return true;
+            }
+            // Simulate a concurrent close() happening just before yieldError handles the failure
+            resultSetRef.get().close();
+            throw SpannerExceptionFactory.newSpannerException(
+                ErrorCode.UNAVAILABLE, "Stream unavailable");
+          }
+
+          @Override
+          public PartialResultSet next() {
+            if (index < results.size()) {
+              return results.get(index++);
+            }
+            throw new NoSuchElementException();
+          }
+        };
+
+    GrpcResultSet testResultSet = new GrpcResultSet(iterator, listener);
+    resultSetRef.set(testResultSet);
+
+    // First next() consumes the first row successfully
+    assertTrue(testResultSet.next());
+    assertEquals("val1", testResultSet.getString("col"));
+
+    // Next next() call encounters error while close() was triggered
+    SpannerException firstException = assertThrows(SpannerException.class, testResultSet::next);
+    assertEquals(ErrorCode.UNAVAILABLE, firstException.getErrorCode());
+    // onError was skipped because onDone was already dispatched during close()
+    assertEquals(0, onErrorCalls.get());
+    assertEquals(1, onDoneCalls.get());
+
+    // Subsequent next() calls continue to throw the cached error rather than returning false
+    SpannerException secondException = assertThrows(SpannerException.class, testResultSet::next);
+    assertSame(firstException, secondException);
+    assertEquals(0, onErrorCalls.get());
+    assertEquals(1, onDoneCalls.get());
   }
 }

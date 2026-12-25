@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
  *   GetJobMetricsRequest request =
  *       GetJobMetricsRequest.newBuilder()
@@ -121,8 +122,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MetricsV1Beta3Settings to
  * create(). For example:
@@ -134,12 +136,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MetricsV1Beta3Settings metricsV1Beta3Settings =
  *     MetricsV1Beta3Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create(metricsV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricsV1Beta3Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -149,10 +154,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MetricsV1Beta3Settings metricsV1Beta3Settings =
  *     MetricsV1Beta3Settings.newBuilder().setEndpoint(myEndpoint).build();
  * MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create(metricsV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricsV1Beta3Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -163,10 +171,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MetricsV1Beta3Settings metricsV1Beta3Settings =
  *     MetricsV1Beta3Settings.newHttpJsonBuilder().build();
  * MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create(metricsV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricsV1Beta3Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -175,7 +185,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class MetricsV1Beta3Client implements BackgroundResource {
-  private final MetricsV1Beta3Settings settings;
+  private final @Nullable MetricsV1Beta3Settings settings;
   private final MetricsV1Beta3Stub stub;
 
   /** Constructs an instance of MetricsV1Beta3Client with default settings. */
@@ -215,7 +225,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MetricsV1Beta3Settings getSettings() {
+  public final @Nullable MetricsV1Beta3Settings getSettings() {
     return settings;
   }
 
@@ -239,7 +249,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetJobMetricsRequest request =
    *       GetJobMetricsRequest.newBuilder()
@@ -261,7 +271,13 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request the job status.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJobMetrics(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MetricsV1Beta3Settings}.
+   *
+   * <p>Request the job status.
    *
    * <p>To request the status of a job, we recommend using `projects.locations.jobs.getMetrics` with
    * a [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints).
@@ -275,7 +291,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetJobMetricsRequest request =
    *       GetJobMetricsRequest.newBuilder()
@@ -308,7 +324,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetJobExecutionDetailsRequest request =
    *       GetJobExecutionDetailsRequest.newBuilder()
@@ -346,7 +362,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetJobExecutionDetailsRequest request =
    *       GetJobExecutionDetailsRequest.newBuilder()
@@ -372,7 +388,14 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request detailed information about the execution status of the job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code getJobExecutionDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricsV1Beta3Settings}.
+   *
+   * <p>Request detailed information about the execution status of the job.
    *
    * <p>EXPERIMENTAL. This API is subject to change or removal without notice.
    *
@@ -383,7 +406,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetJobExecutionDetailsRequest request =
    *       GetJobExecutionDetailsRequest.newBuilder()
@@ -427,7 +450,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetStageExecutionDetailsRequest request =
    *       GetStageExecutionDetailsRequest.newBuilder()
@@ -468,7 +491,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetStageExecutionDetailsRequest request =
    *       GetStageExecutionDetailsRequest.newBuilder()
@@ -497,7 +520,14 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Request detailed information about the execution status of a stage of the job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code getStageExecutionDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricsV1Beta3Settings}.
+   *
+   * <p>Request detailed information about the execution status of a stage of the job.
    *
    * <p>EXPERIMENTAL. This API is subject to change or removal without notice.
    *
@@ -508,7 +538,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsV1Beta3Client metricsV1Beta3Client = MetricsV1Beta3Client.create()) {
    *   GetStageExecutionDetailsRequest request =
    *       GetStageExecutionDetailsRequest.newBuilder()
@@ -604,8 +634,9 @@ public class MetricsV1Beta3Client implements BackgroundResource {
           GetJobExecutionDetailsPage> {
 
     private GetJobExecutionDetailsPage(
-        PageContext<GetJobExecutionDetailsRequest, JobExecutionDetails, StageSummary> context,
-        JobExecutionDetails response) {
+        @Nullable PageContext<GetJobExecutionDetailsRequest, JobExecutionDetails, StageSummary>
+            context,
+        @Nullable JobExecutionDetails response) {
       super(context, response);
     }
 
@@ -615,14 +646,16 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected GetJobExecutionDetailsPage createPage(
-        PageContext<GetJobExecutionDetailsRequest, JobExecutionDetails, StageSummary> context,
-        JobExecutionDetails response) {
+        @Nullable PageContext<GetJobExecutionDetailsRequest, JobExecutionDetails, StageSummary>
+            context,
+        @Nullable JobExecutionDetails response) {
       return new GetJobExecutionDetailsPage(context, response);
     }
 
     @Override
     public ApiFuture<GetJobExecutionDetailsPage> createPageAsync(
-        PageContext<GetJobExecutionDetailsRequest, JobExecutionDetails, StageSummary> context,
+        @Nullable PageContext<GetJobExecutionDetailsRequest, JobExecutionDetails, StageSummary>
+            context,
         ApiFuture<JobExecutionDetails> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -637,7 +670,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
           GetJobExecutionDetailsFixedSizeCollection> {
 
     private GetJobExecutionDetailsFixedSizeCollection(
-        List<GetJobExecutionDetailsPage> pages, int collectionSize) {
+        @Nullable List<GetJobExecutionDetailsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -647,7 +680,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected GetJobExecutionDetailsFixedSizeCollection createCollection(
-        List<GetJobExecutionDetailsPage> pages, int collectionSize) {
+        @Nullable List<GetJobExecutionDetailsPage> pages, int collectionSize) {
       return new GetJobExecutionDetailsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -684,8 +717,9 @@ public class MetricsV1Beta3Client implements BackgroundResource {
           GetStageExecutionDetailsPage> {
 
     private GetStageExecutionDetailsPage(
-        PageContext<GetStageExecutionDetailsRequest, StageExecutionDetails, WorkerDetails> context,
-        StageExecutionDetails response) {
+        @Nullable PageContext<GetStageExecutionDetailsRequest, StageExecutionDetails, WorkerDetails>
+            context,
+        @Nullable StageExecutionDetails response) {
       super(context, response);
     }
 
@@ -695,14 +729,16 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected GetStageExecutionDetailsPage createPage(
-        PageContext<GetStageExecutionDetailsRequest, StageExecutionDetails, WorkerDetails> context,
-        StageExecutionDetails response) {
+        @Nullable PageContext<GetStageExecutionDetailsRequest, StageExecutionDetails, WorkerDetails>
+            context,
+        @Nullable StageExecutionDetails response) {
       return new GetStageExecutionDetailsPage(context, response);
     }
 
     @Override
     public ApiFuture<GetStageExecutionDetailsPage> createPageAsync(
-        PageContext<GetStageExecutionDetailsRequest, StageExecutionDetails, WorkerDetails> context,
+        @Nullable PageContext<GetStageExecutionDetailsRequest, StageExecutionDetails, WorkerDetails>
+            context,
         ApiFuture<StageExecutionDetails> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -717,7 +753,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
           GetStageExecutionDetailsFixedSizeCollection> {
 
     private GetStageExecutionDetailsFixedSizeCollection(
-        List<GetStageExecutionDetailsPage> pages, int collectionSize) {
+        @Nullable List<GetStageExecutionDetailsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -727,7 +763,7 @@ public class MetricsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected GetStageExecutionDetailsFixedSizeCollection createCollection(
-        List<GetStageExecutionDetailsPage> pages, int collectionSize) {
+        @Nullable List<GetStageExecutionDetailsPage> pages, int collectionSize) {
       return new GetStageExecutionDetailsFixedSizeCollection(pages, collectionSize);
     }
   }

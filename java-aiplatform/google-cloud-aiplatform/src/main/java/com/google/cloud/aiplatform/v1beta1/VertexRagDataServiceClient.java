@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VertexRagDataServiceClient vertexRagDataServiceClient =
  *     VertexRagDataServiceClient.create()) {
  *   RagCorpusName name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -87,7 +88,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRagCorpusAsync(CreateRagCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRagCorpusAsync(LocationName parent, RagCorpus ragCorpus)
  *           <li><p> createRagCorpusAsync(String parent, RagCorpus ragCorpus)
@@ -107,7 +108,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRagCorpusAsync(UpdateRagCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRagCorpusAsync(RagCorpus ragCorpus)
  *      </ul>
@@ -165,7 +166,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRagCorpusAsync(DeleteRagCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRagCorpusAsync(RagCorpusName name)
  *           <li><p> deleteRagCorpusAsync(String name)
@@ -204,7 +205,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> importRagFilesAsync(ImportRagFilesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importRagFilesAsync(RagCorpusName parent, ImportRagFilesConfig importRagFilesConfig)
  *           <li><p> importRagFilesAsync(String parent, ImportRagFilesConfig importRagFilesConfig)
@@ -263,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRagFileAsync(DeleteRagFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRagFileAsync(RagFileName name)
  *           <li><p> deleteRagFileAsync(String name)
@@ -283,7 +284,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRagEngineConfigAsync(UpdateRagEngineConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRagEngineConfigAsync(RagEngineConfig ragEngineConfig)
  *      </ul>
@@ -623,8 +624,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VertexRagDataServiceSettings
  * to create(). For example:
@@ -636,13 +638,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VertexRagDataServiceSettings vertexRagDataServiceSettings =
  *     VertexRagDataServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VertexRagDataServiceClient vertexRagDataServiceClient =
  *     VertexRagDataServiceClient.create(vertexRagDataServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vertexRagDataServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -652,11 +657,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VertexRagDataServiceSettings vertexRagDataServiceSettings =
  *     VertexRagDataServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VertexRagDataServiceClient vertexRagDataServiceClient =
  *     VertexRagDataServiceClient.create(vertexRagDataServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vertexRagDataServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -665,7 +673,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class VertexRagDataServiceClient implements BackgroundResource {
-  private final VertexRagDataServiceSettings settings;
+  private final @Nullable VertexRagDataServiceSettings settings;
   private final VertexRagDataServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -708,7 +716,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final VertexRagDataServiceSettings getSettings() {
+  public final @Nullable VertexRagDataServiceSettings getSettings() {
     return settings;
   }
 
@@ -728,6 +736,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Creates a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -735,7 +753,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -747,10 +765,9 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the Location to create the RagCorpus in. Format:
    *     `projects/{project}/locations/{location}`
    * @param ragCorpus Required. The RagCorpus to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagCorpus, CreateRagCorpusOperationMetadata> createRagCorpusAsync(
-      LocationName parent, RagCorpus ragCorpus) {
+      @Nullable LocationName parent, RagCorpus ragCorpus) {
     CreateRagCorpusRequest request =
         CreateRagCorpusRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -763,6 +780,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Creates a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -770,7 +797,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -782,7 +809,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the Location to create the RagCorpus in. Format:
    *     `projects/{project}/locations/{location}`
    * @param ragCorpus Required. The RagCorpus to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagCorpus, CreateRagCorpusOperationMetadata> createRagCorpusAsync(
       String parent, RagCorpus ragCorpus) {
@@ -795,6 +821,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Creates a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -802,7 +838,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagCorpusRequest request =
@@ -815,7 +851,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagCorpus, CreateRagCorpusOperationMetadata> createRagCorpusAsync(
       CreateRagCorpusRequest request) {
@@ -824,7 +859,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRagCorpusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -833,7 +877,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagCorpusRequest request =
@@ -856,7 +900,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRagCorpusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Creates a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -865,7 +917,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagCorpusRequest request =
@@ -888,6 +940,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Updates a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -895,7 +957,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpus ragCorpus = RagCorpus.newBuilder().build();
@@ -904,7 +966,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param ragCorpus Required. The RagCorpus which replaces the resource on the server.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagCorpus, UpdateRagCorpusOperationMetadata> updateRagCorpusAsync(
       RagCorpus ragCorpus) {
@@ -917,6 +978,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Updates a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -924,7 +995,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagCorpusRequest request =
@@ -934,7 +1005,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagCorpus, UpdateRagCorpusOperationMetadata> updateRagCorpusAsync(
       UpdateRagCorpusRequest request) {
@@ -943,7 +1013,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRagCorpusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -952,7 +1031,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagCorpusRequest request =
@@ -972,7 +1051,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRagCorpusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Updates a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -981,7 +1068,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagCorpusRequest request =
@@ -1008,7 +1095,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1020,7 +1107,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RagCorpus getRagCorpus(RagCorpusName name) {
+  public final RagCorpus getRagCorpus(@Nullable RagCorpusName name) {
     GetRagCorpusRequest request =
         GetRagCorpusRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRagCorpus(request);
@@ -1037,7 +1124,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1065,7 +1152,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagCorpusRequest request =
@@ -1085,7 +1172,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRagCorpus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -1094,7 +1187,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagCorpusRequest request =
@@ -1123,7 +1216,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1137,7 +1230,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRagCorporaPagedResponse listRagCorpora(LocationName parent) {
+  public final ListRagCorporaPagedResponse listRagCorpora(@Nullable LocationName parent) {
     ListRagCorporaRequest request =
         ListRagCorporaRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1156,7 +1249,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1186,7 +1279,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagCorporaRequest request =
@@ -1219,7 +1312,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagCorporaRequest request =
@@ -1244,7 +1337,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RagCorpora in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRagCorpora(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Lists RagCorpora in a Location.
    *
    * <p>Sample code:
    *
@@ -1253,7 +1353,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagCorporaRequest request =
@@ -1287,6 +1387,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Deletes a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1294,7 +1404,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1304,10 +1414,9 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the RagCorpus resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteRagCorpusAsync(
-      RagCorpusName name) {
+      @Nullable RagCorpusName name) {
     DeleteRagCorpusRequest request =
         DeleteRagCorpusRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRagCorpusAsync(request);
@@ -1317,6 +1426,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Deletes a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1324,7 +1443,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1334,7 +1453,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the RagCorpus resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteRagCorpusAsync(String name) {
     DeleteRagCorpusRequest request = DeleteRagCorpusRequest.newBuilder().setName(name).build();
@@ -1345,6 +1463,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Deletes a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1352,7 +1480,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagCorpusRequest request =
@@ -1366,7 +1494,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteRagCorpusAsync(
       DeleteRagCorpusRequest request) {
@@ -1375,7 +1502,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRagCorpusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -1384,7 +1520,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagCorpusRequest request =
@@ -1407,7 +1543,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRagCorpusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Deletes a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -1416,7 +1560,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagCorpusRequest request =
@@ -1447,7 +1591,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1467,7 +1611,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UploadRagFileResponse uploadRagFile(
-      RagCorpusName parent, RagFile ragFile, UploadRagFileConfig uploadRagFileConfig) {
+      @Nullable RagCorpusName parent, RagFile ragFile, UploadRagFileConfig uploadRagFileConfig) {
     UploadRagFileRequest request =
         UploadRagFileRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1488,7 +1632,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1529,7 +1673,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UploadRagFileRequest request =
@@ -1551,7 +1695,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upload a file into a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadRagFile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Upload a file into a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -1560,7 +1710,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UploadRagFileRequest request =
@@ -1584,6 +1734,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Import files from Google Cloud Storage or Google Drive into a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1591,7 +1751,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1606,10 +1766,10 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @param importRagFilesConfig Required. The config for the RagFiles to be synced and imported
    *     into the RagCorpus.
    *     [VertexRagDataService.ImportRagFiles][google.cloud.aiplatform.v1beta1.VertexRagDataService.ImportRagFiles].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportRagFilesResponse, ImportRagFilesOperationMetadata>
-      importRagFilesAsync(RagCorpusName parent, ImportRagFilesConfig importRagFilesConfig) {
+      importRagFilesAsync(
+          @Nullable RagCorpusName parent, ImportRagFilesConfig importRagFilesConfig) {
     ImportRagFilesRequest request =
         ImportRagFilesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1622,6 +1782,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Import files from Google Cloud Storage or Google Drive into a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1629,7 +1799,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1644,7 +1814,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @param importRagFilesConfig Required. The config for the RagFiles to be synced and imported
    *     into the RagCorpus.
    *     [VertexRagDataService.ImportRagFiles][google.cloud.aiplatform.v1beta1.VertexRagDataService.ImportRagFiles].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportRagFilesResponse, ImportRagFilesOperationMetadata>
       importRagFilesAsync(String parent, ImportRagFilesConfig importRagFilesConfig) {
@@ -1660,6 +1829,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Import files from Google Cloud Storage or Google Drive into a RagCorpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1667,7 +1846,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ImportRagFilesRequest request =
@@ -1681,7 +1860,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportRagFilesResponse, ImportRagFilesOperationMetadata>
       importRagFilesAsync(ImportRagFilesRequest request) {
@@ -1690,7 +1868,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Import files from Google Cloud Storage or Google Drive into a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importRagFilesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Import files from Google Cloud Storage or Google Drive into a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -1699,7 +1886,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ImportRagFilesRequest request =
@@ -1722,7 +1909,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Import files from Google Cloud Storage or Google Drive into a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importRagFilesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Import files from Google Cloud Storage or Google Drive into a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -1731,7 +1926,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ImportRagFilesRequest request =
@@ -1761,7 +1956,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName name = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -1773,7 +1968,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragFiles/{rag_file}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RagFile getRagFile(RagFileName name) {
+  public final RagFile getRagFile(@Nullable RagFileName name) {
     GetRagFileRequest request =
         GetRagFileRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRagFile(request);
@@ -1790,7 +1985,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -1819,7 +2014,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagFileRequest request =
@@ -1841,7 +2036,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a RagFile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRagFile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets a RagFile.
    *
    * <p>Sample code:
    *
@@ -1850,7 +2051,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagFileRequest request =
@@ -1881,7 +2082,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1895,7 +2096,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRagFilesPagedResponse listRagFiles(RagCorpusName parent) {
+  public final ListRagFilesPagedResponse listRagFiles(@Nullable RagCorpusName parent) {
     ListRagFilesRequest request =
         ListRagFilesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1914,7 +2115,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1944,7 +2145,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagFilesRequest request =
@@ -1977,7 +2178,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagFilesRequest request =
@@ -2002,7 +2203,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RagFiles in a RagCorpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRagFiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Lists RagFiles in a RagCorpus.
    *
    * <p>Sample code:
    *
@@ -2011,7 +2219,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagFilesRequest request =
@@ -2044,6 +2252,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Deletes a RagFile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2051,7 +2269,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName name = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -2061,10 +2279,9 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the RagFile resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragFiles/{rag_file}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteRagFileAsync(
-      RagFileName name) {
+      @Nullable RagFileName name) {
     DeleteRagFileRequest request =
         DeleteRagFileRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRagFileAsync(request);
@@ -2074,6 +2291,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Deletes a RagFile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2081,7 +2308,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -2092,7 +2319,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the RagFile resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragFiles/{rag_file}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteRagFileAsync(String name) {
     DeleteRagFileRequest request = DeleteRagFileRequest.newBuilder().setName(name).build();
@@ -2103,6 +2329,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Deletes a RagFile.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2110,7 +2346,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagFileRequest request =
@@ -2125,7 +2361,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteRagFileAsync(
       DeleteRagFileRequest request) {
@@ -2134,7 +2369,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RagFile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRagFileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a RagFile.
    *
    * <p>Sample code:
    *
@@ -2143,7 +2387,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagFileRequest request =
@@ -2167,7 +2411,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RagFile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRagFileAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Deletes a RagFile.
    *
    * <p>Sample code:
    *
@@ -2176,7 +2428,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagFileRequest request =
@@ -2201,6 +2453,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Updates a RagEngineConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2208,7 +2470,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagEngineConfig ragEngineConfig = RagEngineConfig.newBuilder().build();
@@ -2220,7 +2482,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @param ragEngineConfig Required. The updated RagEngineConfig.
    *     <p>NOTE: Downgrading your RagManagedDb's ComputeTier could temporarily increase request
    *     latencies until the operation is fully complete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagEngineConfig, UpdateRagEngineConfigOperationMetadata>
       updateRagEngineConfigAsync(RagEngineConfig ragEngineConfig) {
@@ -2233,6 +2494,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Updates a RagEngineConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2240,7 +2511,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagEngineConfigRequest request =
@@ -2253,7 +2524,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RagEngineConfig, UpdateRagEngineConfigOperationMetadata>
       updateRagEngineConfigAsync(UpdateRagEngineConfigRequest request) {
@@ -2262,7 +2532,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a RagEngineConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRagEngineConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a RagEngineConfig.
    *
    * <p>Sample code:
    *
@@ -2271,7 +2550,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagEngineConfigRequest request =
@@ -2293,7 +2572,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a RagEngineConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRagEngineConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Updates a RagEngineConfig.
    *
    * <p>Sample code:
    *
@@ -2302,7 +2589,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagEngineConfigRequest request =
@@ -2332,7 +2619,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagEngineConfigName name = RagEngineConfigName.of("[PROJECT]", "[LOCATION]");
@@ -2344,7 +2631,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragEngineConfig`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RagEngineConfig getRagEngineConfig(RagEngineConfigName name) {
+  public final RagEngineConfig getRagEngineConfig(@Nullable RagEngineConfigName name) {
     GetRagEngineConfigRequest request =
         GetRagEngineConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2363,7 +2650,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name = RagEngineConfigName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2392,7 +2679,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagEngineConfigRequest request =
@@ -2412,7 +2699,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a RagEngineConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRagEngineConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets a RagEngineConfig.
    *
    * <p>Sample code:
    *
@@ -2421,7 +2715,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagEngineConfigRequest request =
@@ -2451,7 +2745,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -2473,7 +2767,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RagDataSchema createRagDataSchema(
-      RagCorpusName parent, RagDataSchema ragDataSchema, String ragDataSchemaId) {
+      @Nullable RagCorpusName parent, RagDataSchema ragDataSchema, String ragDataSchemaId) {
     CreateRagDataSchemaRequest request =
         CreateRagDataSchemaRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2494,7 +2788,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -2537,7 +2831,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagDataSchemaRequest request =
@@ -2559,7 +2853,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a RagDataSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRagDataSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Creates a RagDataSchema.
    *
    * <p>Sample code:
    *
@@ -2568,7 +2869,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagDataSchemaRequest request =
@@ -2593,6 +2894,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Batch Create one or more RagDataSchemas
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2600,7 +2911,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagDataSchemasRequest request =
@@ -2614,7 +2925,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchCreateRagDataSchemasResponse, BatchCreateRagDataSchemasOperationMetadata>
@@ -2624,7 +2934,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Create one or more RagDataSchemas
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchCreateRagDataSchemasAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch Create one or more RagDataSchemas
    *
    * <p>Sample code:
    *
@@ -2633,7 +2952,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagDataSchemasRequest request =
@@ -2661,7 +2980,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Create one or more RagDataSchemas
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchCreateRagDataSchemasAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Batch Create one or more RagDataSchemas
    *
    * <p>Sample code:
    *
@@ -2670,7 +2998,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagDataSchemasRequest request =
@@ -2701,7 +3029,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagDataSchemaName name =
@@ -2714,7 +3042,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragDataSchemas/{rag_data_schema}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RagDataSchema getRagDataSchema(RagDataSchemaName name) {
+  public final RagDataSchema getRagDataSchema(@Nullable RagDataSchemaName name) {
     GetRagDataSchemaRequest request =
         GetRagDataSchemaRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRagDataSchema(request);
@@ -2731,7 +3059,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -2761,7 +3089,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagDataSchemaRequest request =
@@ -2784,7 +3112,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a RagDataSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRagDataSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets a RagDataSchema.
    *
    * <p>Sample code:
    *
@@ -2793,7 +3128,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagDataSchemaRequest request =
@@ -2825,7 +3160,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -2840,7 +3175,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     RagDataSchemas. Format: `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRagDataSchemasPagedResponse listRagDataSchemas(RagCorpusName parent) {
+  public final ListRagDataSchemasPagedResponse listRagDataSchemas(@Nullable RagCorpusName parent) {
     ListRagDataSchemasRequest request =
         ListRagDataSchemasRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2859,7 +3194,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -2891,7 +3226,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagDataSchemasRequest request =
@@ -2926,7 +3261,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagDataSchemasRequest request =
@@ -2951,7 +3286,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RagDataSchemas in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRagDataSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Lists RagDataSchemas in a Location.
    *
    * <p>Sample code:
    *
@@ -2960,7 +3302,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagDataSchemasRequest request =
@@ -3001,7 +3343,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagDataSchemaName name =
@@ -3014,7 +3356,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragDataSchemas/{rag_data_schema}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRagDataSchema(RagDataSchemaName name) {
+  public final void deleteRagDataSchema(@Nullable RagDataSchemaName name) {
     DeleteRagDataSchemaRequest request =
         DeleteRagDataSchemaRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3033,7 +3375,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -3064,7 +3406,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagDataSchemaRequest request =
@@ -3087,7 +3429,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RagDataSchema.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRagDataSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Deletes a RagDataSchema.
    *
    * <p>Sample code:
    *
@@ -3096,7 +3445,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagDataSchemaRequest request =
@@ -3121,6 +3470,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Batch Deletes one or more RagDataSchemas
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3128,7 +3487,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagDataSchemasRequest request =
@@ -3141,7 +3500,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> batchDeleteRagDataSchemasAsync(
       BatchDeleteRagDataSchemasRequest request) {
@@ -3150,7 +3508,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Deletes one or more RagDataSchemas
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchDeleteRagDataSchemasAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch Deletes one or more RagDataSchemas
    *
    * <p>Sample code:
    *
@@ -3159,7 +3526,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagDataSchemasRequest request =
@@ -3183,7 +3550,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Deletes one or more RagDataSchemas
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchDeleteRagDataSchemasAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Batch Deletes one or more RagDataSchemas
    *
    * <p>Sample code:
    *
@@ -3192,7 +3568,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagDataSchemasRequest request =
@@ -3223,7 +3599,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName parent = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -3245,7 +3621,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RagMetadata createRagMetadata(
-      RagFileName parent, RagMetadata ragMetadata, String ragMetadataId) {
+      @Nullable RagFileName parent, RagMetadata ragMetadata, String ragMetadataId) {
     CreateRagMetadataRequest request =
         CreateRagMetadataRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3266,7 +3642,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent =
@@ -3310,7 +3686,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagMetadataRequest request =
@@ -3334,7 +3710,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a RagMetadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRagMetadata(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Creates a RagMetadata.
    *
    * <p>Sample code:
    *
@@ -3343,7 +3726,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagMetadataRequest request =
@@ -3369,6 +3752,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Batch Create one or more RagMetadatas
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3376,7 +3769,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagMetadataRequest request =
@@ -3392,7 +3785,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchCreateRagMetadataResponse, BatchCreateRagMetadataOperationMetadata>
@@ -3402,7 +3794,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Create one or more RagMetadatas
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchCreateRagMetadataAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch Create one or more RagMetadatas
    *
    * <p>Sample code:
    *
@@ -3411,7 +3812,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagMetadataRequest request =
@@ -3441,7 +3842,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Create one or more RagMetadatas
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchCreateRagMetadataAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Batch Create one or more RagMetadatas
    *
    * <p>Sample code:
    *
@@ -3450,7 +3859,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagMetadataRequest request =
@@ -3483,7 +3892,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagMetadata ragMetadata = RagMetadata.newBuilder().build();
@@ -3511,7 +3920,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagMetadataRequest request =
@@ -3531,7 +3940,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a RagMetadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRagMetadata(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Updates a RagMetadata.
    *
    * <p>Sample code:
    *
@@ -3540,7 +3956,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagMetadataRequest request =
@@ -3569,7 +3985,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagMetadataName name =
@@ -3583,7 +3999,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragFiles/{rag_file}/ragMetadata/{rag_metadata}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RagMetadata getRagMetadata(RagMetadataName name) {
+  public final RagMetadata getRagMetadata(@Nullable RagMetadataName name) {
     GetRagMetadataRequest request =
         GetRagMetadataRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRagMetadata(request);
@@ -3600,7 +4016,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -3631,7 +4047,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagMetadataRequest request =
@@ -3654,7 +4070,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a RagMetadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRagMetadata(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets a RagMetadata.
    *
    * <p>Sample code:
    *
@@ -3663,7 +4085,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagMetadataRequest request =
@@ -3695,7 +4117,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName parent = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -3710,7 +4132,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragFiles/{rag_file}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRagMetadataPagedResponse listRagMetadata(RagFileName parent) {
+  public final ListRagMetadataPagedResponse listRagMetadata(@Nullable RagFileName parent) {
     ListRagMetadataRequest request =
         ListRagMetadataRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3729,7 +4151,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent =
@@ -3761,7 +4183,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagMetadataRequest request =
@@ -3796,7 +4218,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagMetadataRequest request =
@@ -3823,7 +4245,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RagMetadata in a RagFile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRagMetadata(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Lists RagMetadata in a RagFile.
    *
    * <p>Sample code:
    *
@@ -3832,7 +4261,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagMetadataRequest request =
@@ -3875,7 +4304,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagMetadataName name =
@@ -3889,7 +4318,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}/ragFiles/{rag_file}/ragMetadata/{rag_metadata}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRagMetadata(RagMetadataName name) {
+  public final void deleteRagMetadata(@Nullable RagMetadataName name) {
     DeleteRagMetadataRequest request =
         DeleteRagMetadataRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3908,7 +4337,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -3939,7 +4368,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagMetadataRequest request =
@@ -3962,7 +4391,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a RagMetadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRagMetadata(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Deletes a RagMetadata.
    *
    * <p>Sample code:
    *
@@ -3971,7 +4407,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagMetadataRequest request =
@@ -3996,6 +4432,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
   /**
    * Batch Deletes one or more RagMetadata.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4003,7 +4449,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagMetadataRequest request =
@@ -4018,7 +4464,6 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> batchDeleteRagMetadataAsync(
       BatchDeleteRagMetadataRequest request) {
@@ -4027,7 +4472,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Deletes one or more RagMetadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchDeleteRagMetadataAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch Deletes one or more RagMetadata.
    *
    * <p>Sample code:
    *
@@ -4036,7 +4490,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagMetadataRequest request =
@@ -4060,7 +4514,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch Deletes one or more RagMetadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchDeleteRagMetadataAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VertexRagDataServiceSettings}.
+   *
+   * <p>Batch Deletes one or more RagMetadata.
    *
    * <p>Sample code:
    *
@@ -4069,7 +4531,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagMetadataRequest request =
@@ -4102,7 +4564,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4136,7 +4598,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4162,7 +4624,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -4171,7 +4640,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4212,7 +4681,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4229,7 +4698,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4238,7 +4713,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4266,7 +4741,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4291,7 +4766,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -4302,7 +4783,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4337,7 +4818,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4361,7 +4842,13 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -4371,7 +4858,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4409,7 +4896,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -4433,8 +4920,15 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VertexRagDataServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -4447,7 +4941,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -4529,8 +5023,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus, ListRagCorporaPage> {
 
     private ListRagCorporaPage(
-        PageContext<ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus> context,
-        ListRagCorporaResponse response) {
+        @Nullable PageContext<ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus> context,
+        @Nullable ListRagCorporaResponse response) {
       super(context, response);
     }
 
@@ -4540,14 +5034,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagCorporaPage createPage(
-        PageContext<ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus> context,
-        ListRagCorporaResponse response) {
+        @Nullable PageContext<ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus> context,
+        @Nullable ListRagCorporaResponse response) {
       return new ListRagCorporaPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRagCorporaPage> createPageAsync(
-        PageContext<ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus> context,
+        @Nullable PageContext<ListRagCorporaRequest, ListRagCorporaResponse, RagCorpus> context,
         ApiFuture<ListRagCorporaResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4561,7 +5055,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagCorporaPage,
           ListRagCorporaFixedSizeCollection> {
 
-    private ListRagCorporaFixedSizeCollection(List<ListRagCorporaPage> pages, int collectionSize) {
+    private ListRagCorporaFixedSizeCollection(
+        @Nullable List<ListRagCorporaPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4571,7 +5066,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagCorporaFixedSizeCollection createCollection(
-        List<ListRagCorporaPage> pages, int collectionSize) {
+        @Nullable List<ListRagCorporaPage> pages, int collectionSize) {
       return new ListRagCorporaFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4604,8 +5099,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
       extends AbstractPage<ListRagFilesRequest, ListRagFilesResponse, RagFile, ListRagFilesPage> {
 
     private ListRagFilesPage(
-        PageContext<ListRagFilesRequest, ListRagFilesResponse, RagFile> context,
-        ListRagFilesResponse response) {
+        @Nullable PageContext<ListRagFilesRequest, ListRagFilesResponse, RagFile> context,
+        @Nullable ListRagFilesResponse response) {
       super(context, response);
     }
 
@@ -4615,14 +5110,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagFilesPage createPage(
-        PageContext<ListRagFilesRequest, ListRagFilesResponse, RagFile> context,
-        ListRagFilesResponse response) {
+        @Nullable PageContext<ListRagFilesRequest, ListRagFilesResponse, RagFile> context,
+        @Nullable ListRagFilesResponse response) {
       return new ListRagFilesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRagFilesPage> createPageAsync(
-        PageContext<ListRagFilesRequest, ListRagFilesResponse, RagFile> context,
+        @Nullable PageContext<ListRagFilesRequest, ListRagFilesResponse, RagFile> context,
         ApiFuture<ListRagFilesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4636,7 +5131,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagFilesPage,
           ListRagFilesFixedSizeCollection> {
 
-    private ListRagFilesFixedSizeCollection(List<ListRagFilesPage> pages, int collectionSize) {
+    private ListRagFilesFixedSizeCollection(
+        @Nullable List<ListRagFilesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4646,7 +5142,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagFilesFixedSizeCollection createCollection(
-        List<ListRagFilesPage> pages, int collectionSize) {
+        @Nullable List<ListRagFilesPage> pages, int collectionSize) {
       return new ListRagFilesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4683,8 +5179,9 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagDataSchemasPage> {
 
     private ListRagDataSchemasPage(
-        PageContext<ListRagDataSchemasRequest, ListRagDataSchemasResponse, RagDataSchema> context,
-        ListRagDataSchemasResponse response) {
+        @Nullable PageContext<ListRagDataSchemasRequest, ListRagDataSchemasResponse, RagDataSchema>
+            context,
+        @Nullable ListRagDataSchemasResponse response) {
       super(context, response);
     }
 
@@ -4694,14 +5191,16 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagDataSchemasPage createPage(
-        PageContext<ListRagDataSchemasRequest, ListRagDataSchemasResponse, RagDataSchema> context,
-        ListRagDataSchemasResponse response) {
+        @Nullable PageContext<ListRagDataSchemasRequest, ListRagDataSchemasResponse, RagDataSchema>
+            context,
+        @Nullable ListRagDataSchemasResponse response) {
       return new ListRagDataSchemasPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRagDataSchemasPage> createPageAsync(
-        PageContext<ListRagDataSchemasRequest, ListRagDataSchemasResponse, RagDataSchema> context,
+        @Nullable PageContext<ListRagDataSchemasRequest, ListRagDataSchemasResponse, RagDataSchema>
+            context,
         ApiFuture<ListRagDataSchemasResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4716,7 +5215,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagDataSchemasFixedSizeCollection> {
 
     private ListRagDataSchemasFixedSizeCollection(
-        List<ListRagDataSchemasPage> pages, int collectionSize) {
+        @Nullable List<ListRagDataSchemasPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4726,7 +5225,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagDataSchemasFixedSizeCollection createCollection(
-        List<ListRagDataSchemasPage> pages, int collectionSize) {
+        @Nullable List<ListRagDataSchemasPage> pages, int collectionSize) {
       return new ListRagDataSchemasFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4760,8 +5259,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata, ListRagMetadataPage> {
 
     private ListRagMetadataPage(
-        PageContext<ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata> context,
-        ListRagMetadataResponse response) {
+        @Nullable PageContext<ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata> context,
+        @Nullable ListRagMetadataResponse response) {
       super(context, response);
     }
 
@@ -4771,14 +5270,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagMetadataPage createPage(
-        PageContext<ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata> context,
-        ListRagMetadataResponse response) {
+        @Nullable PageContext<ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata> context,
+        @Nullable ListRagMetadataResponse response) {
       return new ListRagMetadataPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRagMetadataPage> createPageAsync(
-        PageContext<ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata> context,
+        @Nullable PageContext<ListRagMetadataRequest, ListRagMetadataResponse, RagMetadata> context,
         ApiFuture<ListRagMetadataResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4793,7 +5292,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListRagMetadataFixedSizeCollection> {
 
     private ListRagMetadataFixedSizeCollection(
-        List<ListRagMetadataPage> pages, int collectionSize) {
+        @Nullable List<ListRagMetadataPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4803,7 +5302,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListRagMetadataFixedSizeCollection createCollection(
-        List<ListRagMetadataPage> pages, int collectionSize) {
+        @Nullable List<ListRagMetadataPage> pages, int collectionSize) {
       return new ListRagMetadataFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4837,8 +5336,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -4848,14 +5347,14 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4869,7 +5368,8 @@ public class VertexRagDataServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4879,7 +5379,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
  *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
  *   PrivateCloud response = vmwareEngineClient.getPrivateCloud(name);
@@ -125,7 +126,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPrivateCloudAsync(CreatePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPrivateCloudAsync(LocationName parent, PrivateCloud privateCloud, String privateCloudId)
  *           <li><p> createPrivateCloudAsync(String parent, PrivateCloud privateCloud, String privateCloudId)
@@ -146,7 +147,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePrivateCloudAsync(UpdatePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePrivateCloudAsync(PrivateCloud privateCloud, FieldMask updateMask)
  *      </ul>
@@ -166,7 +167,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePrivateCloudAsync(DeletePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePrivateCloudAsync(PrivateCloudName name)
  *           <li><p> deletePrivateCloudAsync(String name)
@@ -186,7 +187,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> undeletePrivateCloudAsync(UndeletePrivateCloudRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeletePrivateCloudAsync(PrivateCloudName name)
  *           <li><p> undeletePrivateCloudAsync(String name)
@@ -245,7 +246,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createClusterAsync(CreateClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createClusterAsync(PrivateCloudName parent, Cluster cluster, String clusterId)
  *           <li><p> createClusterAsync(String parent, Cluster cluster, String clusterId)
@@ -266,7 +267,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateClusterAsync(UpdateClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateClusterAsync(Cluster cluster, FieldMask updateMask)
  *      </ul>
@@ -285,7 +286,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteClusterAsync(DeleteClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteClusterAsync(ClusterName name)
  *           <li><p> deleteClusterAsync(String name)
@@ -403,7 +404,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createExternalAddressAsync(CreateExternalAddressRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExternalAddressAsync(PrivateCloudName parent, ExternalAddress externalAddress, String externalAddressId)
  *           <li><p> createExternalAddressAsync(String parent, ExternalAddress externalAddress, String externalAddressId)
@@ -424,7 +425,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateExternalAddressAsync(UpdateExternalAddressRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExternalAddressAsync(ExternalAddress externalAddress, FieldMask updateMask)
  *      </ul>
@@ -443,7 +444,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteExternalAddressAsync(DeleteExternalAddressRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExternalAddressAsync(ExternalAddressName name)
  *           <li><p> deleteExternalAddressAsync(String name)
@@ -503,7 +504,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSubnetAsync(UpdateSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSubnetAsync(Subnet subnet, FieldMask updateMask)
  *      </ul>
@@ -561,7 +562,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createExternalAccessRuleAsync(CreateExternalAccessRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExternalAccessRuleAsync(NetworkPolicyName parent, ExternalAccessRule externalAccessRule, String externalAccessRuleId)
  *           <li><p> createExternalAccessRuleAsync(String parent, ExternalAccessRule externalAccessRule, String externalAccessRuleId)
@@ -581,7 +582,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateExternalAccessRuleAsync(UpdateExternalAccessRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExternalAccessRuleAsync(ExternalAccessRule externalAccessRule, FieldMask updateMask)
  *      </ul>
@@ -600,7 +601,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteExternalAccessRuleAsync(DeleteExternalAccessRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExternalAccessRuleAsync(ExternalAccessRuleName name)
  *           <li><p> deleteExternalAccessRuleAsync(String name)
@@ -659,7 +660,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createLoggingServerAsync(CreateLoggingServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createLoggingServerAsync(PrivateCloudName parent, LoggingServer loggingServer, String loggingServerId)
  *           <li><p> createLoggingServerAsync(String parent, LoggingServer loggingServer, String loggingServerId)
@@ -679,7 +680,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateLoggingServerAsync(UpdateLoggingServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateLoggingServerAsync(LoggingServer loggingServer, FieldMask updateMask)
  *      </ul>
@@ -698,7 +699,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteLoggingServerAsync(DeleteLoggingServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteLoggingServerAsync(LoggingServerName name)
  *           <li><p> deleteLoggingServerAsync(String name)
@@ -795,7 +796,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> resetNsxCredentialsAsync(ResetNsxCredentialsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resetNsxCredentialsAsync(PrivateCloudName privateCloud)
  *           <li><p> resetNsxCredentialsAsync(String privateCloud)
@@ -815,7 +816,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> resetVcenterCredentialsAsync(ResetVcenterCredentialsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resetVcenterCredentialsAsync(PrivateCloudName privateCloud)
  *           <li><p> resetVcenterCredentialsAsync(String privateCloud)
@@ -854,7 +855,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDnsForwardingAsync(UpdateDnsForwardingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDnsForwardingAsync(DnsForwarding dnsForwarding, FieldMask updateMask)
  *      </ul>
@@ -912,7 +913,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createNetworkPeeringAsync(CreateNetworkPeeringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNetworkPeeringAsync(LocationName parent, NetworkPeering networkPeering, String networkPeeringId)
  *           <li><p> createNetworkPeeringAsync(String parent, NetworkPeering networkPeering, String networkPeeringId)
@@ -932,7 +933,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteNetworkPeeringAsync(DeleteNetworkPeeringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNetworkPeeringAsync(NetworkPeeringName name)
  *           <li><p> deleteNetworkPeeringAsync(String name)
@@ -952,7 +953,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateNetworkPeeringAsync(UpdateNetworkPeeringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNetworkPeeringAsync(NetworkPeering networkPeering, FieldMask updateMask)
  *      </ul>
@@ -991,7 +992,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createHcxActivationKeyAsync(CreateHcxActivationKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHcxActivationKeyAsync(PrivateCloudName parent, HcxActivationKey hcxActivationKey, String hcxActivationKeyId)
  *           <li><p> createHcxActivationKeyAsync(String parent, HcxActivationKey hcxActivationKey, String hcxActivationKeyId)
@@ -1089,7 +1090,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createNetworkPolicyAsync(CreateNetworkPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNetworkPolicyAsync(LocationName parent, NetworkPolicy networkPolicy, String networkPolicyId)
  *           <li><p> createNetworkPolicyAsync(String parent, NetworkPolicy networkPolicy, String networkPolicyId)
@@ -1110,7 +1111,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateNetworkPolicyAsync(UpdateNetworkPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNetworkPolicyAsync(NetworkPolicy networkPolicy, FieldMask updateMask)
  *      </ul>
@@ -1129,7 +1130,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteNetworkPolicyAsync(DeleteNetworkPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNetworkPolicyAsync(NetworkPolicyName name)
  *           <li><p> deleteNetworkPolicyAsync(String name)
@@ -1188,7 +1189,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createManagementDnsZoneBindingAsync(CreateManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createManagementDnsZoneBindingAsync(PrivateCloudName parent, ManagementDnsZoneBinding managementDnsZoneBinding, String managementDnsZoneBindingId)
  *           <li><p> createManagementDnsZoneBindingAsync(String parent, ManagementDnsZoneBinding managementDnsZoneBinding, String managementDnsZoneBindingId)
@@ -1208,7 +1209,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateManagementDnsZoneBindingAsync(UpdateManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateManagementDnsZoneBindingAsync(ManagementDnsZoneBinding managementDnsZoneBinding, FieldMask updateMask)
  *      </ul>
@@ -1227,7 +1228,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteManagementDnsZoneBindingAsync(DeleteManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteManagementDnsZoneBindingAsync(ManagementDnsZoneBindingName name)
  *           <li><p> deleteManagementDnsZoneBindingAsync(String name)
@@ -1247,7 +1248,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> repairManagementDnsZoneBindingAsync(RepairManagementDnsZoneBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> repairManagementDnsZoneBindingAsync(ManagementDnsZoneBindingName name)
  *           <li><p> repairManagementDnsZoneBindingAsync(String name)
@@ -1267,7 +1268,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createVmwareEngineNetworkAsync(CreateVmwareEngineNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createVmwareEngineNetworkAsync(LocationName parent, VmwareEngineNetwork vmwareEngineNetwork, String vmwareEngineNetworkId)
  *           <li><p> createVmwareEngineNetworkAsync(String parent, VmwareEngineNetwork vmwareEngineNetwork, String vmwareEngineNetworkId)
@@ -1287,7 +1288,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateVmwareEngineNetworkAsync(UpdateVmwareEngineNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVmwareEngineNetworkAsync(VmwareEngineNetwork vmwareEngineNetwork, FieldMask updateMask)
  *      </ul>
@@ -1306,7 +1307,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteVmwareEngineNetworkAsync(DeleteVmwareEngineNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVmwareEngineNetworkAsync(VmwareEngineNetworkName name)
  *           <li><p> deleteVmwareEngineNetworkAsync(String name)
@@ -1365,7 +1366,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPrivateConnectionAsync(CreatePrivateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPrivateConnectionAsync(LocationName parent, PrivateConnection privateConnection, String privateConnectionId)
  *           <li><p> createPrivateConnectionAsync(String parent, PrivateConnection privateConnection, String privateConnectionId)
@@ -1424,7 +1425,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePrivateConnectionAsync(UpdatePrivateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePrivateConnectionAsync(PrivateConnection privateConnection, FieldMask updateMask)
  *      </ul>
@@ -1443,7 +1444,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePrivateConnectionAsync(DeletePrivateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePrivateConnectionAsync(PrivateConnectionName name)
  *           <li><p> deletePrivateConnectionAsync(String name)
@@ -1483,7 +1484,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> grantDnsBindPermissionAsync(GrantDnsBindPermissionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> grantDnsBindPermissionAsync(DnsBindPermissionName name, Principal principal)
  *           <li><p> grantDnsBindPermissionAsync(String name, Principal principal)
@@ -1522,7 +1523,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> revokeDnsBindPermissionAsync(RevokeDnsBindPermissionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> revokeDnsBindPermissionAsync(DnsBindPermissionName name, Principal principal)
  *           <li><p> revokeDnsBindPermissionAsync(String name, Principal principal)
@@ -1612,8 +1613,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VmwareEngineSettings to
  * create(). For example:
@@ -1625,12 +1627,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VmwareEngineSettings vmwareEngineSettings =
  *     VmwareEngineSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create(vmwareEngineSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmwareEngineClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1640,10 +1645,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VmwareEngineSettings vmwareEngineSettings =
  *     VmwareEngineSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create(vmwareEngineSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmwareEngineClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1654,9 +1662,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * VmwareEngineSettings vmwareEngineSettings = VmwareEngineSettings.newHttpJsonBuilder().build();
  * VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create(vmwareEngineSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmwareEngineClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1664,7 +1674,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class VmwareEngineClient implements BackgroundResource {
-  private final VmwareEngineSettings settings;
+  private final @Nullable VmwareEngineSettings settings;
   private final VmwareEngineStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1711,7 +1721,7 @@ public class VmwareEngineClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final VmwareEngineSettings getSettings() {
+  public final @Nullable VmwareEngineSettings getSettings() {
     return settings;
   }
 
@@ -1747,7 +1757,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PrivateCloud element : vmwareEngineClient.listPrivateClouds(parent).iterateAll()) {
@@ -1762,7 +1772,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPrivateCloudsPagedResponse listPrivateClouds(LocationName parent) {
+  public final ListPrivateCloudsPagedResponse listPrivateClouds(@Nullable LocationName parent) {
     ListPrivateCloudsRequest request =
         ListPrivateCloudsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1781,7 +1791,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PrivateCloud element : vmwareEngineClient.listPrivateClouds(parent).iterateAll()) {
@@ -1813,7 +1823,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateCloudsRequest request =
    *       ListPrivateCloudsRequest.newBuilder()
@@ -1847,7 +1857,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateCloudsRequest request =
    *       ListPrivateCloudsRequest.newBuilder()
@@ -1873,7 +1883,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `PrivateCloud` resources in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateClouds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `PrivateCloud` resources in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1882,7 +1899,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateCloudsRequest request =
    *       ListPrivateCloudsRequest.newBuilder()
@@ -1924,7 +1941,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   PrivateCloud response = vmwareEngineClient.getPrivateCloud(name);
@@ -1937,7 +1954,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PrivateCloud getPrivateCloud(PrivateCloudName name) {
+  public final PrivateCloud getPrivateCloud(@Nullable PrivateCloudName name) {
     GetPrivateCloudRequest request =
         GetPrivateCloudRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPrivateCloud(request);
@@ -1954,7 +1971,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   PrivateCloud response = vmwareEngineClient.getPrivateCloud(name);
@@ -1983,7 +2000,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateCloudRequest request =
    *       GetPrivateCloudRequest.newBuilder()
@@ -2002,7 +2019,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `PrivateCloud` resource by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPrivateCloud(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `PrivateCloud` resource by its resource name.
    *
    * <p>Sample code:
    *
@@ -2011,7 +2034,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateCloudRequest request =
    *       GetPrivateCloudRequest.newBuilder()
@@ -2036,6 +2059,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * cluster](https://cloud.google.com/vmware-engine/docs/concepts-vmware-components) for that
    * private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2043,7 +2076,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PrivateCloud privateCloud = PrivateCloud.newBuilder().build();
@@ -2069,11 +2102,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> createPrivateCloudAsync(
-      LocationName parent, PrivateCloud privateCloud, String privateCloudId) {
+      @Nullable LocationName parent, PrivateCloud privateCloud, String privateCloudId) {
     CreatePrivateCloudRequest request =
         CreatePrivateCloudRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2091,6 +2122,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * cluster](https://cloud.google.com/vmware-engine/docs/concepts-vmware-components) for that
    * private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2098,7 +2139,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PrivateCloud privateCloud = PrivateCloud.newBuilder().build();
@@ -2124,8 +2165,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> createPrivateCloudAsync(
       String parent, PrivateCloud privateCloud, String privateCloudId) {
@@ -2146,6 +2185,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * cluster](https://cloud.google.com/vmware-engine/docs/concepts-vmware-components) for that
    * private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2153,7 +2202,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateCloudRequest request =
    *       CreatePrivateCloudRequest.newBuilder()
@@ -2168,7 +2217,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> createPrivateCloudAsync(
       CreatePrivateCloudRequest request) {
@@ -2177,9 +2225,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `PrivateCloud` resource in a given project and location. Private clouds of type
-   * `STANDARD` and `TIME_LIMITED` are zonal resources, `STRETCHED` private clouds are regional.
-   * Creating a private cloud also creates a [management
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPrivateCloudAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new `PrivateCloud` resource in a given project and location. Private clouds of
+   * type `STANDARD` and `TIME_LIMITED` are zonal resources, `STRETCHED` private clouds are
+   * regional. Creating a private cloud also creates a [management
    * cluster](https://cloud.google.com/vmware-engine/docs/concepts-vmware-components) for that
    * private cloud.
    *
@@ -2190,7 +2247,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateCloudRequest request =
    *       CreatePrivateCloudRequest.newBuilder()
@@ -2214,9 +2271,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `PrivateCloud` resource in a given project and location. Private clouds of type
-   * `STANDARD` and `TIME_LIMITED` are zonal resources, `STRETCHED` private clouds are regional.
-   * Creating a private cloud also creates a [management
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPrivateCloudAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new `PrivateCloud` resource in a given project and location. Private clouds of
+   * type `STANDARD` and `TIME_LIMITED` are zonal resources, `STRETCHED` private clouds are
+   * regional. Creating a private cloud also creates a [management
    * cluster](https://cloud.google.com/vmware-engine/docs/concepts-vmware-components) for that
    * private cloud.
    *
@@ -2227,7 +2292,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateCloudRequest request =
    *       CreatePrivateCloudRequest.newBuilder()
@@ -2257,6 +2322,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2264,7 +2339,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloud privateCloud = PrivateCloud.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2278,7 +2353,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `PrivateCloud` resource by the update. The fields specified in `updateMask` are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> updatePrivateCloudAsync(
       PrivateCloud privateCloud, FieldMask updateMask) {
@@ -2299,6 +2373,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2306,7 +2390,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateCloudRequest request =
    *       UpdatePrivateCloudRequest.newBuilder()
@@ -2319,7 +2403,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> updatePrivateCloudAsync(
       UpdatePrivateCloudRequest request) {
@@ -2328,7 +2411,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `PrivateCloud` resource. Only the following fields can be updated: `description`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePrivateCloudAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modifies a `PrivateCloud` resource. Only the following fields can be updated: `description`.
    * Only fields specified in `updateMask` are applied.
    *
    * <p>During operation processing, the resource is temporarily in the `ACTIVE` state before the
@@ -2342,7 +2434,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateCloudRequest request =
    *       UpdatePrivateCloudRequest.newBuilder()
@@ -2364,7 +2456,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `PrivateCloud` resource. Only the following fields can be updated: `description`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePrivateCloudAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Modifies a `PrivateCloud` resource. Only the following fields can be updated: `description`.
    * Only fields specified in `updateMask` are applied.
    *
    * <p>During operation processing, the resource is temporarily in the `ACTIVE` state before the
@@ -2378,7 +2478,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateCloudRequest request =
    *       UpdatePrivateCloudRequest.newBuilder()
@@ -2412,6 +2512,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * be polled using standard `GET` method for the whole period of deletion and purging. It will not
    * be returned only when it is completely purged.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2419,7 +2529,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   PrivateCloud response = vmwareEngineClient.deletePrivateCloudAsync(name).get();
@@ -2430,10 +2540,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> deletePrivateCloudAsync(
-      PrivateCloudName name) {
+      @Nullable PrivateCloudName name) {
     DeletePrivateCloudRequest request =
         DeletePrivateCloudRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2456,6 +2565,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * be polled using standard `GET` method for the whole period of deletion and purging. It will not
    * be returned only when it is completely purged.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2463,7 +2582,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   PrivateCloud response = vmwareEngineClient.deletePrivateCloudAsync(name).get();
@@ -2474,7 +2593,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> deletePrivateCloudAsync(
       String name) {
@@ -2498,6 +2616,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * be polled using standard `GET` method for the whole period of deletion and purging. It will not
    * be returned only when it is completely purged.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2505,7 +2633,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateCloudRequest request =
    *       DeletePrivateCloudRequest.newBuilder()
@@ -2519,7 +2647,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> deletePrivateCloudAsync(
       DeletePrivateCloudRequest request) {
@@ -2528,7 +2655,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Schedules a `PrivateCloud` resource for deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePrivateCloudAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Schedules a `PrivateCloud` resource for deletion.
    *
    * <p>A `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED`
    * and `expireTime` set to the time when deletion is final and can no longer be reversed. The
@@ -2548,7 +2684,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateCloudRequest request =
    *       DeletePrivateCloudRequest.newBuilder()
@@ -2571,7 +2707,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Schedules a `PrivateCloud` resource for deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePrivateCloudAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Schedules a `PrivateCloud` resource for deletion.
    *
    * <p>A `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED`
    * and `expireTime` set to the time when deletion is final and can no longer be reversed. The
@@ -2591,7 +2735,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateCloudRequest request =
    *       DeletePrivateCloudRequest.newBuilder()
@@ -2617,6 +2761,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
    * `PrivateCloud.expireTime` set to the time when deletion can no longer be reversed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2624,7 +2778,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   PrivateCloud response = vmwareEngineClient.undeletePrivateCloudAsync(name).get();
@@ -2635,10 +2789,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> undeletePrivateCloudAsync(
-      PrivateCloudName name) {
+      @Nullable PrivateCloudName name) {
     UndeletePrivateCloudRequest request =
         UndeletePrivateCloudRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2652,6 +2805,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
    * `PrivateCloud.expireTime` set to the time when deletion can no longer be reversed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2659,7 +2822,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   PrivateCloud response = vmwareEngineClient.undeletePrivateCloudAsync(name).get();
@@ -2670,7 +2833,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> undeletePrivateCloudAsync(
       String name) {
@@ -2685,6 +2847,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
    * `PrivateCloud.expireTime` set to the time when deletion can no longer be reversed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2692,7 +2864,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UndeletePrivateCloudRequest request =
    *       UndeletePrivateCloudRequest.newBuilder()
@@ -2704,7 +2876,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> undeletePrivateCloudAsync(
       UndeletePrivateCloudRequest request) {
@@ -2713,8 +2884,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores a private cloud that was previously scheduled for deletion by `DeletePrivateCloud`. A
-   * `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeletePrivateCloudAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restores a private cloud that was previously scheduled for deletion by `DeletePrivateCloud`.
+   * A `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
    * `PrivateCloud.expireTime` set to the time when deletion can no longer be reversed.
    *
    * <p>Sample code:
@@ -2724,7 +2904,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UndeletePrivateCloudRequest request =
    *       UndeletePrivateCloudRequest.newBuilder()
@@ -2745,8 +2925,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores a private cloud that was previously scheduled for deletion by `DeletePrivateCloud`. A
-   * `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeletePrivateCloudAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Restores a private cloud that was previously scheduled for deletion by `DeletePrivateCloud`.
+   * A `PrivateCloud` resource scheduled for deletion has `PrivateCloud.state` set to `DELETED` and
    * `PrivateCloud.expireTime` set to the time when deletion can no longer be reversed.
    *
    * <p>Sample code:
@@ -2756,7 +2944,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UndeletePrivateCloudRequest request =
    *       UndeletePrivateCloudRequest.newBuilder()
@@ -2786,7 +2974,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (Cluster element : vmwareEngineClient.listClusters(parent).iterateAll()) {
@@ -2801,7 +2989,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListClustersPagedResponse listClusters(PrivateCloudName parent) {
+  public final ListClustersPagedResponse listClusters(@Nullable PrivateCloudName parent) {
     ListClustersRequest request =
         ListClustersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2820,7 +3008,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (Cluster element : vmwareEngineClient.listClusters(parent).iterateAll()) {
@@ -2851,7 +3039,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -2886,7 +3074,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -2913,7 +3101,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `Cluster` resources in a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `Cluster` resources in a given private cloud.
    *
    * <p>Sample code:
    *
@@ -2922,7 +3117,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListClustersRequest request =
    *       ListClustersRequest.newBuilder()
@@ -2963,7 +3158,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]");
    *   Cluster response = vmwareEngineClient.getCluster(name);
@@ -2976,7 +3171,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Cluster getCluster(ClusterName name) {
+  public final Cluster getCluster(@Nullable ClusterName name) {
     GetClusterRequest request =
         GetClusterRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCluster(request);
@@ -2993,7 +3188,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]").toString();
@@ -3023,7 +3218,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -3044,7 +3239,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `Cluster` resource by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCluster(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `Cluster` resource by its resource name.
    *
    * <p>Sample code:
    *
@@ -3053,7 +3254,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetClusterRequest request =
    *       GetClusterRequest.newBuilder()
@@ -3077,6 +3278,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * nodes for use in the parent private cloud and requires sufficient [node
    * quota](https://cloud.google.com/vmware-engine/quotas).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3084,7 +3295,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   Cluster cluster = Cluster.newBuilder().build();
@@ -3108,11 +3319,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> createClusterAsync(
-      PrivateCloudName parent, Cluster cluster, String clusterId) {
+      @Nullable PrivateCloudName parent, Cluster cluster, String clusterId) {
     CreateClusterRequest request =
         CreateClusterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3128,6 +3337,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * nodes for use in the parent private cloud and requires sufficient [node
    * quota](https://cloud.google.com/vmware-engine/quotas).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3135,7 +3354,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   Cluster cluster = Cluster.newBuilder().build();
@@ -3159,8 +3378,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> createClusterAsync(
       String parent, Cluster cluster, String clusterId) {
@@ -3179,6 +3396,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * nodes for use in the parent private cloud and requires sufficient [node
    * quota](https://cloud.google.com/vmware-engine/quotas).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3186,7 +3413,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -3202,7 +3429,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> createClusterAsync(
       CreateClusterRequest request) {
@@ -3211,7 +3437,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new cluster in a given private cloud. Creating a new cluster provides additional
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new cluster in a given private cloud. Creating a new cluster provides additional
    * nodes for use in the parent private cloud and requires sufficient [node
    * quota](https://cloud.google.com/vmware-engine/quotas).
    *
@@ -3222,7 +3457,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -3247,7 +3482,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new cluster in a given private cloud. Creating a new cluster provides additional
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new cluster in a given private cloud. Creating a new cluster provides additional
    * nodes for use in the parent private cloud and requires sufficient [node
    * quota](https://cloud.google.com/vmware-engine/quotas).
    *
@@ -3258,7 +3501,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateClusterRequest request =
    *       CreateClusterRequest.newBuilder()
@@ -3287,6 +3530,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3294,7 +3547,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   Cluster cluster = Cluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3307,7 +3560,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `Cluster` resource by the update. The fields specified in the `updateMask` are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> updateClusterAsync(
       Cluster cluster, FieldMask updateMask) {
@@ -3324,6 +3576,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3331,7 +3593,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -3345,7 +3607,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Cluster, OperationMetadata> updateClusterAsync(
       UpdateClusterRequest request) {
@@ -3354,7 +3615,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `Cluster` resource. Only fields specified in `updateMask` are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modifies a `Cluster` resource. Only fields specified in `updateMask` are applied.
    *
    * <p>During operation processing, the resource is temporarily in the `ACTIVE` state before the
    * operation fully completes. For that period of time, you can't update the resource. Use the
@@ -3367,7 +3637,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -3390,7 +3660,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `Cluster` resource. Only fields specified in `updateMask` are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Modifies a `Cluster` resource. Only fields specified in `updateMask` are applied.
    *
    * <p>During operation processing, the resource is temporarily in the `ACTIVE` state before the
    * operation fully completes. For that period of time, you can't update the resource. Use the
@@ -3403,7 +3681,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateClusterRequest request =
    *       UpdateClusterRequest.newBuilder()
@@ -3428,6 +3706,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * any workloads running on the cluster before deletion. You cannot delete the management cluster
    * of a private cloud using this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3435,7 +3723,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ClusterName name = ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]");
    *   vmwareEngineClient.deleteClusterAsync(name).get();
@@ -3446,9 +3734,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names.
    *     For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteClusterAsync(ClusterName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteClusterAsync(
+      @Nullable ClusterName name) {
     DeleteClusterRequest request =
         DeleteClusterRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteClusterAsync(request);
@@ -3460,6 +3748,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * any workloads running on the cluster before deletion. You cannot delete the management cluster
    * of a private cloud using this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3467,7 +3765,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]").toString();
@@ -3479,7 +3777,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     URIs that follow the conventions in https://cloud.google.com/apis/design/resource_names.
    *     For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteClusterAsync(String name) {
     DeleteClusterRequest request = DeleteClusterRequest.newBuilder().setName(name).build();
@@ -3492,6 +3789,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * any workloads running on the cluster before deletion. You cannot delete the management cluster
    * of a private cloud using this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3499,7 +3806,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -3513,7 +3820,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteClusterAsync(
       DeleteClusterRequest request) {
@@ -3522,7 +3828,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `Cluster` resource. To avoid unintended data loss, migrate or gracefully shut down
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `Cluster` resource. To avoid unintended data loss, migrate or gracefully shut down
    * any workloads running on the cluster before deletion. You cannot delete the management cluster
    * of a private cloud using this method.
    *
@@ -3533,7 +3848,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -3556,7 +3871,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `Cluster` resource. To avoid unintended data loss, migrate or gracefully shut down
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a `Cluster` resource. To avoid unintended data loss, migrate or gracefully shut down
    * any workloads running on the cluster before deletion. You cannot delete the management cluster
    * of a private cloud using this method.
    *
@@ -3567,7 +3890,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteClusterRequest request =
    *       DeleteClusterRequest.newBuilder()
@@ -3597,7 +3920,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ClusterName parent =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]");
@@ -3613,7 +3936,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/clusters/my-cluster`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNodesPagedResponse listNodes(ClusterName parent) {
+  public final ListNodesPagedResponse listNodes(@Nullable ClusterName parent) {
     ListNodesRequest request =
         ListNodesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listNodes(request);
@@ -3630,7 +3953,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       ClusterName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]").toString();
@@ -3662,7 +3985,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -3696,7 +4019,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -3720,7 +4043,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists nodes in a given cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNodes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists nodes in a given cluster.
    *
    * <p>Sample code:
    *
@@ -3729,7 +4059,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodesRequest request =
    *       ListNodesRequest.newBuilder()
@@ -3769,7 +4099,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NodeName name =
    *       NodeName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]", "[NODE]");
@@ -3781,7 +4111,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/privateClouds/{private_cloud}/clusters/{cluster}/nodes/{node}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Node getNode(NodeName name) {
+  public final Node getNode(@Nullable NodeName name) {
     GetNodeRequest request =
         GetNodeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNode(request);
@@ -3798,7 +4128,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       NodeName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[CLUSTER]", "[NODE]")
@@ -3827,7 +4157,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeRequest request =
    *       GetNodeRequest.newBuilder()
@@ -3848,7 +4178,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNode(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of a single node.
    *
    * <p>Sample code:
    *
@@ -3857,7 +4193,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeRequest request =
    *       GetNodeRequest.newBuilder()
@@ -3886,7 +4222,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (ExternalAddress element :
@@ -3902,7 +4238,8 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListExternalAddressesPagedResponse listExternalAddresses(PrivateCloudName parent) {
+  public final ListExternalAddressesPagedResponse listExternalAddresses(
+      @Nullable PrivateCloudName parent) {
     ListExternalAddressesRequest request =
         ListExternalAddressesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3921,7 +4258,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (ExternalAddress element :
@@ -3954,7 +4291,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAddressesRequest request =
    *       ListExternalAddressesRequest.newBuilder()
@@ -3991,7 +4328,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAddressesRequest request =
    *       ListExternalAddressesRequest.newBuilder()
@@ -4018,7 +4355,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists external IP addresses assigned to VMware workload VMs in a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExternalAddresses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists external IP addresses assigned to VMware workload VMs in a given private cloud.
    *
    * <p>Sample code:
    *
@@ -4027,7 +4371,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAddressesRequest request =
    *       ListExternalAddressesRequest.newBuilder()
@@ -4071,7 +4415,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName networkPolicy =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
@@ -4089,7 +4433,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FetchNetworkPolicyExternalAddressesPagedResponse fetchNetworkPolicyExternalAddresses(
-      NetworkPolicyName networkPolicy) {
+      @Nullable NetworkPolicyName networkPolicy) {
     FetchNetworkPolicyExternalAddressesRequest request =
         FetchNetworkPolicyExternalAddressesRequest.newBuilder()
             .setNetworkPolicy(networkPolicy == null ? null : networkPolicy.toString())
@@ -4109,7 +4453,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String networkPolicy =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
@@ -4147,7 +4491,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   FetchNetworkPolicyExternalAddressesRequest request =
    *       FetchNetworkPolicyExternalAddressesRequest.newBuilder()
@@ -4183,7 +4527,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   FetchNetworkPolicyExternalAddressesRequest request =
    *       FetchNetworkPolicyExternalAddressesRequest.newBuilder()
@@ -4210,7 +4554,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists external IP addresses assigned to VMware workload VMs within the scope of the given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchNetworkPolicyExternalAddresses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists external IP addresses assigned to VMware workload VMs within the scope of the given
    * network policy.
    *
    * <p>Sample code:
@@ -4220,7 +4571,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   FetchNetworkPolicyExternalAddressesRequest request =
    *       FetchNetworkPolicyExternalAddressesRequest.newBuilder()
@@ -4262,7 +4613,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAddressName name =
    *       ExternalAddressName.of(
@@ -4277,7 +4628,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-ip`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ExternalAddress getExternalAddress(ExternalAddressName name) {
+  public final ExternalAddress getExternalAddress(@Nullable ExternalAddressName name) {
     GetExternalAddressRequest request =
         GetExternalAddressRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4296,7 +4647,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAddressName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[EXTERNAL_ADDRESS]")
@@ -4328,7 +4679,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAddressRequest request =
    *       GetExternalAddressRequest.newBuilder()
@@ -4350,7 +4701,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single external IP address.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExternalAddress(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of a single external IP address.
    *
    * <p>Sample code:
    *
@@ -4359,7 +4717,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAddressRequest request =
    *       GetExternalAddressRequest.newBuilder()
@@ -4386,6 +4744,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * corresponds to the private cloud must have the external IP address network service enabled
    * (`NetworkPolicy.external_ip`).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4393,7 +4761,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   ExternalAddress externalAddress = ExternalAddress.newBuilder().build();
@@ -4421,11 +4789,11 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAddress, OperationMetadata> createExternalAddressAsync(
-      PrivateCloudName parent, ExternalAddress externalAddress, String externalAddressId) {
+      @Nullable PrivateCloudName parent,
+      ExternalAddress externalAddress,
+      String externalAddressId) {
     CreateExternalAddressRequest request =
         CreateExternalAddressRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4441,6 +4809,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * corresponds to the private cloud must have the external IP address network service enabled
    * (`NetworkPolicy.external_ip`).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4448,7 +4826,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   ExternalAddress externalAddress = ExternalAddress.newBuilder().build();
@@ -4476,8 +4854,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAddress, OperationMetadata> createExternalAddressAsync(
       String parent, ExternalAddress externalAddress, String externalAddressId) {
@@ -4496,6 +4872,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * corresponds to the private cloud must have the external IP address network service enabled
    * (`NetworkPolicy.external_ip`).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4503,7 +4889,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAddressRequest request =
    *       CreateExternalAddressRequest.newBuilder()
@@ -4518,7 +4904,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAddress, OperationMetadata> createExternalAddressAsync(
       CreateExternalAddressRequest request) {
@@ -4527,7 +4912,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `ExternalAddress` resource in a given private cloud. The network policy that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createExternalAddressAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new `ExternalAddress` resource in a given private cloud. The network policy that
    * corresponds to the private cloud must have the external IP address network service enabled
    * (`NetworkPolicy.external_ip`).
    *
@@ -4538,7 +4932,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAddressRequest request =
    *       CreateExternalAddressRequest.newBuilder()
@@ -4562,7 +4956,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `ExternalAddress` resource in a given private cloud. The network policy that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createExternalAddressAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new `ExternalAddress` resource in a given private cloud. The network policy that
    * corresponds to the private cloud must have the external IP address network service enabled
    * (`NetworkPolicy.external_ip`).
    *
@@ -4573,7 +4975,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAddressRequest request =
    *       CreateExternalAddressRequest.newBuilder()
@@ -4604,6 +5006,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4611,7 +5023,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAddress externalAddress = ExternalAddress.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4625,7 +5037,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `ExternalAddress` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAddress, OperationMetadata> updateExternalAddressAsync(
       ExternalAddress externalAddress, FieldMask updateMask) {
@@ -4646,6 +5057,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4653,7 +5074,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAddressRequest request =
    *       UpdateExternalAddressRequest.newBuilder()
@@ -4666,7 +5087,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAddress, OperationMetadata> updateExternalAddressAsync(
       UpdateExternalAddressRequest request) {
@@ -4675,8 +5095,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single external IP address. Only fields specified in `update_mask`
-   * are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateExternalAddressAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single external IP address. Only fields specified in
+   * `update_mask` are applied.
    *
    * <p>During operation processing, the resource is temporarily in the `ACTIVE` state before the
    * operation fully completes. For that period of time, you can't update the resource. Use the
@@ -4689,7 +5118,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAddressRequest request =
    *       UpdateExternalAddressRequest.newBuilder()
@@ -4711,8 +5140,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single external IP address. Only fields specified in `update_mask`
-   * are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateExternalAddressAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Updates the parameters of a single external IP address. Only fields specified in
+   * `update_mask` are applied.
    *
    * <p>During operation processing, the resource is temporarily in the `ACTIVE` state before the
    * operation fully completes. For that period of time, you can't update the resource. Use the
@@ -4725,7 +5162,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAddressRequest request =
    *       UpdateExternalAddressRequest.newBuilder()
@@ -4750,6 +5187,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a single external IP address. When you delete an external IP address, connectivity
    * between the external IP address and the corresponding internal IP address is lost.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4757,7 +5204,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAddressName name =
    *       ExternalAddressName.of(
@@ -4770,10 +5217,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-ip`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExternalAddressAsync(
-      ExternalAddressName name) {
+      @Nullable ExternalAddressName name) {
     DeleteExternalAddressRequest request =
         DeleteExternalAddressRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4786,6 +5232,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a single external IP address. When you delete an external IP address, connectivity
    * between the external IP address and the corresponding internal IP address is lost.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4793,7 +5249,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAddressName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[EXTERNAL_ADDRESS]")
@@ -4806,7 +5262,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/externalAddresses/my-ip`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExternalAddressAsync(String name) {
     DeleteExternalAddressRequest request =
@@ -4819,6 +5274,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a single external IP address. When you delete an external IP address, connectivity
    * between the external IP address and the corresponding internal IP address is lost.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4826,7 +5291,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAddressRequest request =
    *       DeleteExternalAddressRequest.newBuilder()
@@ -4841,7 +5306,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExternalAddressAsync(
       DeleteExternalAddressRequest request) {
@@ -4850,7 +5314,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single external IP address. When you delete an external IP address, connectivity
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteExternalAddressAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single external IP address. When you delete an external IP address, connectivity
    * between the external IP address and the corresponding internal IP address is lost.
    *
    * <p>Sample code:
@@ -4860,7 +5333,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAddressRequest request =
    *       DeleteExternalAddressRequest.newBuilder()
@@ -4884,7 +5357,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single external IP address. When you delete an external IP address, connectivity
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteExternalAddressAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a single external IP address. When you delete an external IP address, connectivity
    * between the external IP address and the corresponding internal IP address is lost.
    *
    * <p>Sample code:
@@ -4894,7 +5375,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAddressRequest request =
    *       DeleteExternalAddressRequest.newBuilder()
@@ -4927,7 +5408,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (Subnet element : vmwareEngineClient.listSubnets(parent).iterateAll()) {
@@ -4942,7 +5423,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSubnetsPagedResponse listSubnets(PrivateCloudName parent) {
+  public final ListSubnetsPagedResponse listSubnets(@Nullable PrivateCloudName parent) {
     ListSubnetsRequest request =
         ListSubnetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4961,7 +5442,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (Subnet element : vmwareEngineClient.listSubnets(parent).iterateAll()) {
@@ -4992,7 +5473,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -5025,7 +5506,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -5049,7 +5530,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists subnets in a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubnets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists subnets in a given private cloud.
    *
    * <p>Sample code:
    *
@@ -5058,7 +5546,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListSubnetsRequest request =
    *       ListSubnetsRequest.newBuilder()
@@ -5097,7 +5585,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   SubnetName name = SubnetName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[SUBNET]");
    *   Subnet response = vmwareEngineClient.getSubnet(name);
@@ -5110,7 +5598,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/subnets/my-subnet`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Subnet getSubnet(SubnetName name) {
+  public final Subnet getSubnet(@Nullable SubnetName name) {
     GetSubnetRequest request =
         GetSubnetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSubnet(request);
@@ -5127,7 +5615,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       SubnetName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[SUBNET]").toString();
@@ -5157,7 +5645,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetSubnetRequest request =
    *       GetSubnetRequest.newBuilder()
@@ -5178,7 +5666,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single subnet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSubnet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of a single subnet.
    *
    * <p>Sample code:
    *
@@ -5187,7 +5681,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetSubnetRequest request =
    *       GetSubnetRequest.newBuilder()
@@ -5213,6 +5707,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `google.longrunning.Operation` (LRO). The returned LRO will only have `done` and `response`
    * fields.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5220,7 +5724,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   Subnet subnet = Subnet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5233,7 +5737,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `Subnet` resource by the update. The fields specified in the `update_mask` are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subnet, OperationMetadata> updateSubnetAsync(
       Subnet subnet, FieldMask updateMask) {
@@ -5250,6 +5753,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `google.longrunning.Operation` (LRO). The returned LRO will only have `done` and `response`
    * fields.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5257,7 +5770,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -5269,7 +5782,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subnet, OperationMetadata> updateSubnetAsync(
       UpdateSubnetRequest request) {
@@ -5278,7 +5790,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single subnet. Only fields specified in `update_mask` are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSubnetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single subnet. Only fields specified in `update_mask` are
+   * applied.
    *
    * <p>&#42;Note&#42;: This API is synchronous and always returns a successful
    * `google.longrunning.Operation` (LRO). The returned LRO will only have `done` and `response`
@@ -5291,7 +5813,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -5312,7 +5834,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single subnet. Only fields specified in `update_mask` are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSubnetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Updates the parameters of a single subnet. Only fields specified in `update_mask` are
+   * applied.
    *
    * <p>&#42;Note&#42;: This API is synchronous and always returns a successful
    * `google.longrunning.Operation` (LRO). The returned LRO will only have `done` and `response`
@@ -5325,7 +5856,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateSubnetRequest request =
    *       UpdateSubnetRequest.newBuilder()
@@ -5353,7 +5884,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
@@ -5371,7 +5902,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListExternalAccessRulesPagedResponse listExternalAccessRules(
-      NetworkPolicyName parent) {
+      @Nullable NetworkPolicyName parent) {
     ListExternalAccessRulesRequest request =
         ListExternalAccessRulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5390,7 +5921,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
@@ -5424,7 +5955,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAccessRulesRequest request =
    *       ListExternalAccessRulesRequest.newBuilder()
@@ -5461,7 +5992,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAccessRulesRequest request =
    *       ListExternalAccessRulesRequest.newBuilder()
@@ -5488,7 +6019,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `ExternalAccessRule` resources in the specified network policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExternalAccessRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `ExternalAccessRule` resources in the specified network policy.
    *
    * <p>Sample code:
    *
@@ -5497,7 +6035,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListExternalAccessRulesRequest request =
    *       ListExternalAccessRulesRequest.newBuilder()
@@ -5540,7 +6078,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAccessRuleName name =
    *       ExternalAccessRuleName.of(
@@ -5555,7 +6093,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ExternalAccessRule getExternalAccessRule(ExternalAccessRuleName name) {
+  public final ExternalAccessRule getExternalAccessRule(@Nullable ExternalAccessRuleName name) {
     GetExternalAccessRuleRequest request =
         GetExternalAccessRuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5574,7 +6112,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAccessRuleName.of(
@@ -5607,7 +6145,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAccessRuleRequest request =
    *       GetExternalAccessRuleRequest.newBuilder()
@@ -5629,7 +6167,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single external access rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExternalAccessRule(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of a single external access rule.
    *
    * <p>Sample code:
    *
@@ -5638,7 +6183,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetExternalAccessRuleRequest request =
    *       GetExternalAccessRuleRequest.newBuilder()
@@ -5663,6 +6208,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new external access rule in a given network policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5670,7 +6225,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
@@ -5699,11 +6254,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAccessRule, OperationMetadata> createExternalAccessRuleAsync(
-      NetworkPolicyName parent,
+      @Nullable NetworkPolicyName parent,
       ExternalAccessRule externalAccessRule,
       String externalAccessRuleId) {
     CreateExternalAccessRuleRequest request =
@@ -5719,6 +6272,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new external access rule in a given network policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5726,7 +6289,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
@@ -5755,8 +6318,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAccessRule, OperationMetadata> createExternalAccessRuleAsync(
       String parent, ExternalAccessRule externalAccessRule, String externalAccessRuleId) {
@@ -5773,6 +6334,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new external access rule in a given network policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5780,7 +6351,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAccessRuleRequest request =
    *       CreateExternalAccessRuleRequest.newBuilder()
@@ -5795,7 +6366,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAccessRule, OperationMetadata> createExternalAccessRuleAsync(
       CreateExternalAccessRuleRequest request) {
@@ -5804,7 +6374,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new external access rule in a given network policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createExternalAccessRuleAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new external access rule in a given network policy.
    *
    * <p>Sample code:
    *
@@ -5813,7 +6392,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAccessRuleRequest request =
    *       CreateExternalAccessRuleRequest.newBuilder()
@@ -5838,7 +6417,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new external access rule in a given network policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createExternalAccessRuleAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new external access rule in a given network policy.
    *
    * <p>Sample code:
    *
@@ -5847,7 +6435,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateExternalAccessRuleRequest request =
    *       CreateExternalAccessRuleRequest.newBuilder()
@@ -5874,6 +6462,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates the parameters of a single external access rule. Only fields specified in `update_mask`
    * are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5881,7 +6479,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAccessRule externalAccessRule = ExternalAccessRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5895,7 +6493,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `ExternalAccessRule` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAccessRule, OperationMetadata> updateExternalAccessRuleAsync(
       ExternalAccessRule externalAccessRule, FieldMask updateMask) {
@@ -5912,6 +6509,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates the parameters of a single external access rule. Only fields specified in `update_mask`
    * are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5919,7 +6526,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAccessRuleRequest request =
    *       UpdateExternalAccessRuleRequest.newBuilder()
@@ -5932,7 +6539,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExternalAccessRule, OperationMetadata> updateExternalAccessRuleAsync(
       UpdateExternalAccessRuleRequest request) {
@@ -5941,8 +6547,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single external access rule. Only fields specified in `update_mask`
-   * are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateExternalAccessRuleAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single external access rule. Only fields specified in
+   * `update_mask` are applied.
    *
    * <p>Sample code:
    *
@@ -5951,7 +6566,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAccessRuleRequest request =
    *       UpdateExternalAccessRuleRequest.newBuilder()
@@ -5974,8 +6589,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single external access rule. Only fields specified in `update_mask`
-   * are applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateExternalAccessRuleAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Updates the parameters of a single external access rule. Only fields specified in
+   * `update_mask` are applied.
    *
    * <p>Sample code:
    *
@@ -5984,7 +6608,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateExternalAccessRuleRequest request =
    *       UpdateExternalAccessRuleRequest.newBuilder()
@@ -6008,6 +6632,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Deletes a single external access rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6015,7 +6649,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ExternalAccessRuleName name =
    *       ExternalAccessRuleName.of(
@@ -6028,10 +6662,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     Resource names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExternalAccessRuleAsync(
-      ExternalAccessRuleName name) {
+      @Nullable ExternalAccessRuleName name) {
     DeleteExternalAccessRuleRequest request =
         DeleteExternalAccessRuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6043,6 +6676,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Deletes a single external access rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6050,7 +6693,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ExternalAccessRuleName.of(
@@ -6064,7 +6707,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     Resource names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1/networkPolicies/my-policy/externalAccessRules/my-rule`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExternalAccessRuleAsync(
       String name) {
@@ -6077,6 +6719,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Deletes a single external access rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6084,7 +6736,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAccessRuleRequest request =
    *       DeleteExternalAccessRuleRequest.newBuilder()
@@ -6099,7 +6751,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExternalAccessRuleAsync(
       DeleteExternalAccessRuleRequest request) {
@@ -6108,7 +6759,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single external access rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteExternalAccessRuleAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single external access rule.
    *
    * <p>Sample code:
    *
@@ -6117,7 +6777,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAccessRuleRequest request =
    *       DeleteExternalAccessRuleRequest.newBuilder()
@@ -6141,7 +6801,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single external access rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteExternalAccessRuleAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a single external access rule.
    *
    * <p>Sample code:
    *
@@ -6150,7 +6819,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteExternalAccessRuleRequest request =
    *       DeleteExternalAccessRuleRequest.newBuilder()
@@ -6183,7 +6852,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (LoggingServer element : vmwareEngineClient.listLoggingServers(parent).iterateAll()) {
@@ -6198,7 +6867,8 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLoggingServersPagedResponse listLoggingServers(PrivateCloudName parent) {
+  public final ListLoggingServersPagedResponse listLoggingServers(
+      @Nullable PrivateCloudName parent) {
     ListLoggingServersRequest request =
         ListLoggingServersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6217,7 +6887,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (LoggingServer element : vmwareEngineClient.listLoggingServers(parent).iterateAll()) {
@@ -6249,7 +6919,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLoggingServersRequest request =
    *       ListLoggingServersRequest.newBuilder()
@@ -6285,7 +6955,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLoggingServersRequest request =
    *       ListLoggingServersRequest.newBuilder()
@@ -6312,7 +6982,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists logging servers configured for a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLoggingServers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists logging servers configured for a given private cloud.
    *
    * <p>Sample code:
    *
@@ -6321,7 +6998,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLoggingServersRequest request =
    *       ListLoggingServersRequest.newBuilder()
@@ -6364,7 +7041,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LoggingServerName name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]");
@@ -6378,7 +7055,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/loggingServers/my-logging-server`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LoggingServer getLoggingServer(LoggingServerName name) {
+  public final LoggingServer getLoggingServer(@Nullable LoggingServerName name) {
     GetLoggingServerRequest request =
         GetLoggingServerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getLoggingServer(request);
@@ -6395,7 +7072,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]")
@@ -6426,7 +7103,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLoggingServerRequest request =
    *       GetLoggingServerRequest.newBuilder()
@@ -6448,7 +7125,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a logging server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLoggingServer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of a logging server.
    *
    * <p>Sample code:
    *
@@ -6457,7 +7141,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLoggingServerRequest request =
    *       GetLoggingServerRequest.newBuilder()
@@ -6481,6 +7165,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Create a new logging server for a given private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6488,7 +7182,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   LoggingServer loggingServer = LoggingServer.newBuilder().build();
@@ -6514,11 +7208,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LoggingServer, OperationMetadata> createLoggingServerAsync(
-      PrivateCloudName parent, LoggingServer loggingServer, String loggingServerId) {
+      @Nullable PrivateCloudName parent, LoggingServer loggingServer, String loggingServerId) {
     CreateLoggingServerRequest request =
         CreateLoggingServerRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6532,6 +7224,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Create a new logging server for a given private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6539,7 +7241,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   LoggingServer loggingServer = LoggingServer.newBuilder().build();
@@ -6565,8 +7267,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LoggingServer, OperationMetadata> createLoggingServerAsync(
       String parent, LoggingServer loggingServer, String loggingServerId) {
@@ -6583,6 +7283,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Create a new logging server for a given private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6590,7 +7300,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateLoggingServerRequest request =
    *       CreateLoggingServerRequest.newBuilder()
@@ -6605,7 +7315,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LoggingServer, OperationMetadata> createLoggingServerAsync(
       CreateLoggingServerRequest request) {
@@ -6614,7 +7323,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new logging server for a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createLoggingServerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new logging server for a given private cloud.
    *
    * <p>Sample code:
    *
@@ -6623,7 +7341,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateLoggingServerRequest request =
    *       CreateLoggingServerRequest.newBuilder()
@@ -6647,7 +7365,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new logging server for a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createLoggingServerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Create a new logging server for a given private cloud.
    *
    * <p>Sample code:
    *
@@ -6656,7 +7382,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateLoggingServerRequest request =
    *       CreateLoggingServerRequest.newBuilder()
@@ -6682,6 +7408,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates the parameters of a single logging server. Only fields specified in `update_mask` are
    * applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6689,7 +7425,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LoggingServer loggingServer = LoggingServer.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6703,7 +7439,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `LoggingServer` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LoggingServer, OperationMetadata> updateLoggingServerAsync(
       LoggingServer loggingServer, FieldMask updateMask) {
@@ -6720,6 +7455,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates the parameters of a single logging server. Only fields specified in `update_mask` are
    * applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6727,7 +7472,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateLoggingServerRequest request =
    *       UpdateLoggingServerRequest.newBuilder()
@@ -6740,7 +7485,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LoggingServer, OperationMetadata> updateLoggingServerAsync(
       UpdateLoggingServerRequest request) {
@@ -6749,8 +7493,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single logging server. Only fields specified in `update_mask` are
-   * applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateLoggingServerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single logging server. Only fields specified in `update_mask`
+   * are applied.
    *
    * <p>Sample code:
    *
@@ -6759,7 +7512,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateLoggingServerRequest request =
    *       UpdateLoggingServerRequest.newBuilder()
@@ -6781,8 +7534,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single logging server. Only fields specified in `update_mask` are
-   * applied.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateLoggingServerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Updates the parameters of a single logging server. Only fields specified in `update_mask`
+   * are applied.
    *
    * <p>Sample code:
    *
@@ -6791,7 +7552,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateLoggingServerRequest request =
    *       UpdateLoggingServerRequest.newBuilder()
@@ -6814,6 +7575,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Deletes a single logging server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6821,7 +7592,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LoggingServerName name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]");
@@ -6833,10 +7604,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/loggingServers/my-logging-server`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteLoggingServerAsync(
-      LoggingServerName name) {
+      @Nullable LoggingServerName name) {
     DeleteLoggingServerRequest request =
         DeleteLoggingServerRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6848,6 +7618,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Deletes a single logging server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6855,7 +7635,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       LoggingServerName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]", "[LOGGING_SERVER]")
@@ -6868,7 +7648,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/loggingServers/my-logging-server`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteLoggingServerAsync(String name) {
     DeleteLoggingServerRequest request =
@@ -6880,6 +7659,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Deletes a single logging server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6887,7 +7676,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteLoggingServerRequest request =
    *       DeleteLoggingServerRequest.newBuilder()
@@ -6902,7 +7691,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteLoggingServerAsync(
       DeleteLoggingServerRequest request) {
@@ -6911,7 +7699,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single logging server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteLoggingServerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single logging server.
    *
    * <p>Sample code:
    *
@@ -6920,7 +7717,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteLoggingServerRequest request =
    *       DeleteLoggingServerRequest.newBuilder()
@@ -6944,7 +7741,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single logging server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteLoggingServerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a single logging server.
    *
    * <p>Sample code:
    *
@@ -6953,7 +7758,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteLoggingServerRequest request =
    *       DeleteLoggingServerRequest.newBuilder()
@@ -6985,7 +7790,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NodeType element : vmwareEngineClient.listNodeTypes(parent).iterateAll()) {
@@ -7000,7 +7805,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNodeTypesPagedResponse listNodeTypes(LocationName parent) {
+  public final ListNodeTypesPagedResponse listNodeTypes(@Nullable LocationName parent) {
     ListNodeTypesRequest request =
         ListNodeTypesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7019,7 +7824,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NodeType element : vmwareEngineClient.listNodeTypes(parent).iterateAll()) {
@@ -7050,7 +7855,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodeTypesRequest request =
    *       ListNodeTypesRequest.newBuilder()
@@ -7083,7 +7888,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodeTypesRequest request =
    *       ListNodeTypesRequest.newBuilder()
@@ -7108,7 +7913,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists node types
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNodeTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists node types
    *
    * <p>Sample code:
    *
@@ -7117,7 +7929,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNodeTypesRequest request =
    *       ListNodeTypesRequest.newBuilder()
@@ -7156,7 +7968,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NodeTypeName name = NodeTypeName.of("[PROJECT]", "[LOCATION]", "[NODE_TYPE]");
    *   NodeType response = vmwareEngineClient.getNodeType(name);
@@ -7169,7 +7981,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-proj/locations/us-central1-a/nodeTypes/standard-72`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NodeType getNodeType(NodeTypeName name) {
+  public final NodeType getNodeType(@Nullable NodeTypeName name) {
     GetNodeTypeRequest request =
         GetNodeTypeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNodeType(request);
@@ -7186,7 +7998,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = NodeTypeName.of("[PROJECT]", "[LOCATION]", "[NODE_TYPE]").toString();
    *   NodeType response = vmwareEngineClient.getNodeType(name);
@@ -7215,7 +8027,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeTypeRequest request =
    *       GetNodeTypeRequest.newBuilder()
@@ -7234,7 +8046,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single `NodeType`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNodeType(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of a single `NodeType`.
    *
    * <p>Sample code:
    *
@@ -7243,7 +8061,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNodeTypeRequest request =
    *       GetNodeTypeRequest.newBuilder()
@@ -7270,7 +8088,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7284,7 +8102,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Credentials showNsxCredentials(PrivateCloudName privateCloud) {
+  public final Credentials showNsxCredentials(@Nullable PrivateCloudName privateCloud) {
     ShowNsxCredentialsRequest request =
         ShowNsxCredentialsRequest.newBuilder()
             .setPrivateCloud(privateCloud == null ? null : privateCloud.toString())
@@ -7303,7 +8121,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7334,7 +8152,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowNsxCredentialsRequest request =
    *       ShowNsxCredentialsRequest.newBuilder()
@@ -7354,7 +8172,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of credentials for NSX appliance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code showNsxCredentials(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of credentials for NSX appliance.
    *
    * <p>Sample code:
    *
@@ -7363,7 +8188,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowNsxCredentialsRequest request =
    *       ShowNsxCredentialsRequest.newBuilder()
@@ -7392,7 +8217,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7406,7 +8231,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Credentials showVcenterCredentials(PrivateCloudName privateCloud) {
+  public final Credentials showVcenterCredentials(@Nullable PrivateCloudName privateCloud) {
     ShowVcenterCredentialsRequest request =
         ShowVcenterCredentialsRequest.newBuilder()
             .setPrivateCloud(privateCloud == null ? null : privateCloud.toString())
@@ -7425,7 +8250,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7456,7 +8281,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowVcenterCredentialsRequest request =
    *       ShowVcenterCredentialsRequest.newBuilder()
@@ -7477,7 +8302,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of credentials for Vcenter appliance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code showVcenterCredentials(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of credentials for Vcenter appliance.
    *
    * <p>Sample code:
    *
@@ -7486,7 +8318,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ShowVcenterCredentialsRequest request =
    *       ShowVcenterCredentialsRequest.newBuilder()
@@ -7510,6 +8342,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Resets credentials of the NSX appliance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7517,7 +8359,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7529,10 +8371,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     Resource names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> resetNsxCredentialsAsync(
-      PrivateCloudName privateCloud) {
+      @Nullable PrivateCloudName privateCloud) {
     ResetNsxCredentialsRequest request =
         ResetNsxCredentialsRequest.newBuilder()
             .setPrivateCloud(privateCloud == null ? null : privateCloud.toString())
@@ -7544,6 +8385,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Resets credentials of the NSX appliance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7551,7 +8402,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7563,7 +8414,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     Resource names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> resetNsxCredentialsAsync(
       String privateCloud) {
@@ -7576,6 +8426,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Resets credentials of the NSX appliance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7583,7 +8443,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetNsxCredentialsRequest request =
    *       ResetNsxCredentialsRequest.newBuilder()
@@ -7596,7 +8456,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> resetNsxCredentialsAsync(
       ResetNsxCredentialsRequest request) {
@@ -7605,7 +8464,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets credentials of the NSX appliance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code resetNsxCredentialsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Resets credentials of the NSX appliance.
    *
    * <p>Sample code:
    *
@@ -7614,7 +8482,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetNsxCredentialsRequest request =
    *       ResetNsxCredentialsRequest.newBuilder()
@@ -7636,7 +8504,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets credentials of the NSX appliance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code resetNsxCredentialsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Resets credentials of the NSX appliance.
    *
    * <p>Sample code:
    *
@@ -7645,7 +8521,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetNsxCredentialsRequest request =
    *       ResetNsxCredentialsRequest.newBuilder()
@@ -7668,6 +8544,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Resets credentials of the Vcenter appliance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7675,7 +8561,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
@@ -7687,10 +8573,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     Resource names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> resetVcenterCredentialsAsync(
-      PrivateCloudName privateCloud) {
+      @Nullable PrivateCloudName privateCloud) {
     ResetVcenterCredentialsRequest request =
         ResetVcenterCredentialsRequest.newBuilder()
             .setPrivateCloud(privateCloud == null ? null : privateCloud.toString())
@@ -7702,6 +8587,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Resets credentials of the Vcenter appliance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7709,7 +8604,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String privateCloud =
    *       PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
@@ -7721,7 +8616,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     Resource names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> resetVcenterCredentialsAsync(
       String privateCloud) {
@@ -7734,6 +8628,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Resets credentials of the Vcenter appliance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7741,7 +8645,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetVcenterCredentialsRequest request =
    *       ResetVcenterCredentialsRequest.newBuilder()
@@ -7755,7 +8659,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateCloud, OperationMetadata> resetVcenterCredentialsAsync(
       ResetVcenterCredentialsRequest request) {
@@ -7764,7 +8667,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets credentials of the Vcenter appliance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code resetVcenterCredentialsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Resets credentials of the Vcenter appliance.
    *
    * <p>Sample code:
    *
@@ -7773,7 +8685,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetVcenterCredentialsRequest request =
    *       ResetVcenterCredentialsRequest.newBuilder()
@@ -7796,7 +8708,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets credentials of the Vcenter appliance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code resetVcenterCredentialsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Resets credentials of the Vcenter appliance.
    *
    * <p>Sample code:
    *
@@ -7805,7 +8726,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ResetVcenterCredentialsRequest request =
    *       ResetVcenterCredentialsRequest.newBuilder()
@@ -7837,7 +8758,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsForwardingName name = DnsForwardingName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   DnsForwarding response = vmwareEngineClient.getDnsForwarding(name);
@@ -7850,7 +8771,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/dnsForwarding`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DnsForwarding getDnsForwarding(DnsForwardingName name) {
+  public final DnsForwarding getDnsForwarding(@Nullable DnsForwardingName name) {
     GetDnsForwardingRequest request =
         GetDnsForwardingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDnsForwarding(request);
@@ -7867,7 +8788,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsForwardingName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   DnsForwarding response = vmwareEngineClient.getDnsForwarding(name);
@@ -7896,7 +8817,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsForwardingRequest request =
    *       GetDnsForwardingRequest.newBuilder()
@@ -7916,7 +8837,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of the `DnsForwarding` config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDnsForwarding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets details of the `DnsForwarding` config.
    *
    * <p>Sample code:
    *
@@ -7925,7 +8853,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsForwardingRequest request =
    *       GetDnsForwardingRequest.newBuilder()
@@ -7948,6 +8876,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates the parameters of the `DnsForwarding` config, like associated domains. Only fields
    * specified in `update_mask` are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7955,7 +8893,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsForwarding dnsForwarding = DnsForwarding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7969,7 +8907,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `DnsForwarding` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsForwarding, OperationMetadata> updateDnsForwardingAsync(
       DnsForwarding dnsForwarding, FieldMask updateMask) {
@@ -7986,6 +8923,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates the parameters of the `DnsForwarding` config, like associated domains. Only fields
    * specified in `update_mask` are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7993,7 +8940,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateDnsForwardingRequest request =
    *       UpdateDnsForwardingRequest.newBuilder()
@@ -8006,7 +8953,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsForwarding, OperationMetadata> updateDnsForwardingAsync(
       UpdateDnsForwardingRequest request) {
@@ -8015,7 +8961,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of the `DnsForwarding` config, like associated domains. Only fields
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDnsForwardingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of the `DnsForwarding` config, like associated domains. Only fields
    * specified in `update_mask` are applied.
    *
    * <p>Sample code:
@@ -8025,7 +8980,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateDnsForwardingRequest request =
    *       UpdateDnsForwardingRequest.newBuilder()
@@ -8047,7 +9002,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of the `DnsForwarding` config, like associated domains. Only fields
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDnsForwardingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Updates the parameters of the `DnsForwarding` config, like associated domains. Only fields
    * specified in `update_mask` are applied.
    *
    * <p>Sample code:
@@ -8057,7 +9020,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateDnsForwardingRequest request =
    *       UpdateDnsForwardingRequest.newBuilder()
@@ -8089,7 +9052,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeeringName name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]");
@@ -8103,7 +9066,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/networkPeerings/my-peering`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NetworkPeering getNetworkPeering(NetworkPeeringName name) {
+  public final NetworkPeering getNetworkPeering(@Nullable NetworkPeeringName name) {
     GetNetworkPeeringRequest request =
         GetNetworkPeeringRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8124,7 +9087,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]").toString();
@@ -8156,7 +9119,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPeeringRequest request =
    *       GetNetworkPeeringRequest.newBuilder()
@@ -8176,7 +9139,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `NetworkPeering` resource by its resource name. The resource contains details of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNetworkPeering(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `NetworkPeering` resource by its resource name. The resource contains details of
    * the network peering, such as peered networks, import and export custom route configurations,
    * and peering state. NetworkPeering is a global resource and location can only be global.
    *
@@ -8187,7 +9157,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPeeringRequest request =
    *       GetNetworkPeeringRequest.newBuilder()
@@ -8217,7 +9187,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NetworkPeering element : vmwareEngineClient.listNetworkPeerings(parent).iterateAll()) {
@@ -8232,7 +9202,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNetworkPeeringsPagedResponse listNetworkPeerings(LocationName parent) {
+  public final ListNetworkPeeringsPagedResponse listNetworkPeerings(@Nullable LocationName parent) {
     ListNetworkPeeringsRequest request =
         ListNetworkPeeringsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8252,7 +9222,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NetworkPeering element : vmwareEngineClient.listNetworkPeerings(parent).iterateAll()) {
@@ -8285,7 +9255,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPeeringsRequest request =
    *       ListNetworkPeeringsRequest.newBuilder()
@@ -8321,7 +9291,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPeeringsRequest request =
    *       ListNetworkPeeringsRequest.newBuilder()
@@ -8347,7 +9317,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `NetworkPeering` resources in a given project. NetworkPeering is a global resource and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNetworkPeerings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `NetworkPeering` resources in a given project. NetworkPeering is a global resource and
    * location can only be global.
    *
    * <p>Sample code:
@@ -8357,7 +9334,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPeeringsRequest request =
    *       ListNetworkPeeringsRequest.newBuilder()
@@ -8393,6 +9370,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Creates a new network peering between the peer network and VMware Engine network provided in a
    * `NetworkPeering` resource. NetworkPeering is a global resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8400,7 +9387,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   NetworkPeering networkPeering = NetworkPeering.newBuilder().build();
@@ -8429,11 +9416,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPeering, OperationMetadata> createNetworkPeeringAsync(
-      LocationName parent, NetworkPeering networkPeering, String networkPeeringId) {
+      @Nullable LocationName parent, NetworkPeering networkPeering, String networkPeeringId) {
     CreateNetworkPeeringRequest request =
         CreateNetworkPeeringRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8448,6 +9433,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Creates a new network peering between the peer network and VMware Engine network provided in a
    * `NetworkPeering` resource. NetworkPeering is a global resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8455,7 +9450,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   NetworkPeering networkPeering = NetworkPeering.newBuilder().build();
@@ -8484,8 +9479,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPeering, OperationMetadata> createNetworkPeeringAsync(
       String parent, NetworkPeering networkPeering, String networkPeeringId) {
@@ -8503,6 +9496,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Creates a new network peering between the peer network and VMware Engine network provided in a
    * `NetworkPeering` resource. NetworkPeering is a global resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8510,7 +9513,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPeeringRequest request =
    *       CreateNetworkPeeringRequest.newBuilder()
@@ -8524,7 +9527,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPeering, OperationMetadata> createNetworkPeeringAsync(
       CreateNetworkPeeringRequest request) {
@@ -8533,8 +9535,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new network peering between the peer network and VMware Engine network provided in a
-   * `NetworkPeering` resource. NetworkPeering is a global resource and location can only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createNetworkPeeringAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new network peering between the peer network and VMware Engine network provided in
+   * a `NetworkPeering` resource. NetworkPeering is a global resource and location can only be
+   * global.
    *
    * <p>Sample code:
    *
@@ -8543,7 +9555,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPeeringRequest request =
    *       CreateNetworkPeeringRequest.newBuilder()
@@ -8566,8 +9578,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new network peering between the peer network and VMware Engine network provided in a
-   * `NetworkPeering` resource. NetworkPeering is a global resource and location can only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createNetworkPeeringAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new network peering between the peer network and VMware Engine network provided in
+   * a `NetworkPeering` resource. NetworkPeering is a global resource and location can only be
+   * global.
    *
    * <p>Sample code:
    *
@@ -8576,7 +9597,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPeeringRequest request =
    *       CreateNetworkPeeringRequest.newBuilder()
@@ -8603,6 +9624,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * network, the peer network becomes inaccessible to that VMware Engine network. NetworkPeering is
    * a global resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8610,7 +9641,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeeringName name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]");
@@ -8622,10 +9653,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/global/networkPeerings/my-peering`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteNetworkPeeringAsync(
-      NetworkPeeringName name) {
+      @Nullable NetworkPeeringName name) {
     DeleteNetworkPeeringRequest request =
         DeleteNetworkPeeringRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8639,6 +9669,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * network, the peer network becomes inaccessible to that VMware Engine network. NetworkPeering is
    * a global resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8646,7 +9686,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]").toString();
@@ -8658,7 +9698,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/global/networkPeerings/my-peering`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteNetworkPeeringAsync(String name) {
     DeleteNetworkPeeringRequest request =
@@ -8672,6 +9711,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * network, the peer network becomes inaccessible to that VMware Engine network. NetworkPeering is
    * a global resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8679,7 +9728,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPeeringRequest request =
    *       DeleteNetworkPeeringRequest.newBuilder()
@@ -8692,7 +9741,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteNetworkPeeringAsync(
       DeleteNetworkPeeringRequest request) {
@@ -8701,7 +9749,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `NetworkPeering` resource. When a network peering is deleted for a VMware Engine
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteNetworkPeeringAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `NetworkPeering` resource. When a network peering is deleted for a VMware Engine
    * network, the peer network becomes inaccessible to that VMware Engine network. NetworkPeering is
    * a global resource and location can only be global.
    *
@@ -8712,7 +9769,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPeeringRequest request =
    *       DeleteNetworkPeeringRequest.newBuilder()
@@ -8734,7 +9791,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `NetworkPeering` resource. When a network peering is deleted for a VMware Engine
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteNetworkPeeringAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a `NetworkPeering` resource. When a network peering is deleted for a VMware Engine
    * network, the peer network becomes inaccessible to that VMware Engine network. NetworkPeering is
    * a global resource and location can only be global.
    *
@@ -8745,7 +9810,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPeeringRequest request =
    *       DeleteNetworkPeeringRequest.newBuilder()
@@ -8771,6 +9836,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * specified in `updateMask` are applied. NetworkPeering is a global resource and location can
    * only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8778,7 +9853,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeering networkPeering = NetworkPeering.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8792,7 +9867,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `NetworkPeering` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPeering, OperationMetadata> updateNetworkPeeringAsync(
       NetworkPeering networkPeering, FieldMask updateMask) {
@@ -8810,6 +9884,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * specified in `updateMask` are applied. NetworkPeering is a global resource and location can
    * only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8817,7 +9901,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPeeringRequest request =
    *       UpdateNetworkPeeringRequest.newBuilder()
@@ -8830,7 +9914,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPeering, OperationMetadata> updateNetworkPeeringAsync(
       UpdateNetworkPeeringRequest request) {
@@ -8839,9 +9922,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `NetworkPeering` resource. Only the `description` field can be updated. Only fields
-   * specified in `updateMask` are applied. NetworkPeering is a global resource and location can
-   * only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateNetworkPeeringAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modifies a `NetworkPeering` resource. Only the `description` field can be updated. Only
+   * fields specified in `updateMask` are applied. NetworkPeering is a global resource and location
+   * can only be global.
    *
    * <p>Sample code:
    *
@@ -8850,7 +9942,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPeeringRequest request =
    *       UpdateNetworkPeeringRequest.newBuilder()
@@ -8872,9 +9964,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `NetworkPeering` resource. Only the `description` field can be updated. Only fields
-   * specified in `updateMask` are applied. NetworkPeering is a global resource and location can
-   * only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateNetworkPeeringAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Modifies a `NetworkPeering` resource. Only the `description` field can be updated. Only
+   * fields specified in `updateMask` are applied. NetworkPeering is a global resource and location
+   * can only be global.
    *
    * <p>Sample code:
    *
@@ -8883,7 +9983,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPeeringRequest request =
    *       UpdateNetworkPeeringRequest.newBuilder()
@@ -8915,7 +10015,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPeeringName parent =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]");
@@ -8931,7 +10031,8 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/networkPeerings/my-peering`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPeeringRoutesPagedResponse listPeeringRoutes(NetworkPeeringName parent) {
+  public final ListPeeringRoutesPagedResponse listPeeringRoutes(
+      @Nullable NetworkPeeringName parent) {
     ListPeeringRoutesRequest request =
         ListPeeringRoutesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8951,7 +10052,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       NetworkPeeringName.of("[PROJECT]", "[LOCATION]", "[NETWORK_PEERING]").toString();
@@ -8985,7 +10086,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPeeringRoutesRequest request =
    *       ListPeeringRoutesRequest.newBuilder()
@@ -9020,7 +10121,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPeeringRoutesRequest request =
    *       ListPeeringRoutesRequest.newBuilder()
@@ -9046,7 +10147,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the network peering routes exchanged over a peering connection. NetworkPeering is a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPeeringRoutes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists the network peering routes exchanged over a peering connection. NetworkPeering is a
    * global resource and location can only be global.
    *
    * <p>Sample code:
@@ -9056,7 +10164,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPeeringRoutesRequest request =
    *       ListPeeringRoutesRequest.newBuilder()
@@ -9091,6 +10199,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new HCX activation key in a given private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9098,7 +10216,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   HcxActivationKey hcxActivationKey = HcxActivationKey.newBuilder().build();
@@ -9127,11 +10245,11 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HcxActivationKey, OperationMetadata> createHcxActivationKeyAsync(
-      PrivateCloudName parent, HcxActivationKey hcxActivationKey, String hcxActivationKeyId) {
+      @Nullable PrivateCloudName parent,
+      HcxActivationKey hcxActivationKey,
+      String hcxActivationKeyId) {
     CreateHcxActivationKeyRequest request =
         CreateHcxActivationKeyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9145,6 +10263,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new HCX activation key in a given private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9152,7 +10280,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   HcxActivationKey hcxActivationKey = HcxActivationKey.newBuilder().build();
@@ -9181,8 +10309,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HcxActivationKey, OperationMetadata> createHcxActivationKeyAsync(
       String parent, HcxActivationKey hcxActivationKey, String hcxActivationKeyId) {
@@ -9199,6 +10325,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new HCX activation key in a given private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9206,7 +10342,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateHcxActivationKeyRequest request =
    *       CreateHcxActivationKeyRequest.newBuilder()
@@ -9221,7 +10357,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HcxActivationKey, OperationMetadata> createHcxActivationKeyAsync(
       CreateHcxActivationKeyRequest request) {
@@ -9230,7 +10365,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new HCX activation key in a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createHcxActivationKeyAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new HCX activation key in a given private cloud.
    *
    * <p>Sample code:
    *
@@ -9239,7 +10383,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateHcxActivationKeyRequest request =
    *       CreateHcxActivationKeyRequest.newBuilder()
@@ -9263,7 +10407,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new HCX activation key in a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createHcxActivationKeyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new HCX activation key in a given private cloud.
    *
    * <p>Sample code:
    *
@@ -9272,7 +10424,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateHcxActivationKeyRequest request =
    *       CreateHcxActivationKeyRequest.newBuilder()
@@ -9305,7 +10457,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (HcxActivationKey element :
@@ -9321,7 +10473,8 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/privateClouds/my-cloud`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListHcxActivationKeysPagedResponse listHcxActivationKeys(PrivateCloudName parent) {
+  public final ListHcxActivationKeysPagedResponse listHcxActivationKeys(
+      @Nullable PrivateCloudName parent) {
     ListHcxActivationKeysRequest request =
         ListHcxActivationKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9340,7 +10493,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (HcxActivationKey element :
@@ -9373,7 +10526,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListHcxActivationKeysRequest request =
    *       ListHcxActivationKeysRequest.newBuilder()
@@ -9408,7 +10561,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListHcxActivationKeysRequest request =
    *       ListHcxActivationKeysRequest.newBuilder()
@@ -9433,7 +10586,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `HcxActivationKey` resources in a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHcxActivationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `HcxActivationKey` resources in a given private cloud.
    *
    * <p>Sample code:
    *
@@ -9442,7 +10602,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListHcxActivationKeysRequest request =
    *       ListHcxActivationKeysRequest.newBuilder()
@@ -9483,7 +10643,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   HcxActivationKeyName name =
    *       HcxActivationKeyName.of(
@@ -9498,7 +10658,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/privateClouds/my-cloud/hcxActivationKeys/my-key`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final HcxActivationKey getHcxActivationKey(HcxActivationKeyName name) {
+  public final HcxActivationKey getHcxActivationKey(@Nullable HcxActivationKeyName name) {
     GetHcxActivationKeyRequest request =
         GetHcxActivationKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9517,7 +10677,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       HcxActivationKeyName.of(
@@ -9550,7 +10710,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetHcxActivationKeyRequest request =
    *       GetHcxActivationKeyRequest.newBuilder()
@@ -9572,7 +10732,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `HcxActivationKey` resource by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHcxActivationKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `HcxActivationKey` resource by its resource name.
    *
    * <p>Sample code:
    *
@@ -9581,7 +10748,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetHcxActivationKeyRequest request =
    *       GetHcxActivationKeyRequest.newBuilder()
@@ -9613,7 +10780,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
    *   NetworkPolicy response = vmwareEngineClient.getNetworkPolicy(name);
@@ -9626,7 +10793,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/networkPolicies/my-network-policy`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NetworkPolicy getNetworkPolicy(NetworkPolicyName name) {
+  public final NetworkPolicy getNetworkPolicy(@Nullable NetworkPolicyName name) {
     GetNetworkPolicyRequest request =
         GetNetworkPolicyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNetworkPolicy(request);
@@ -9643,7 +10810,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
    *   NetworkPolicy response = vmwareEngineClient.getNetworkPolicy(name);
@@ -9672,7 +10839,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPolicyRequest request =
    *       GetNetworkPolicyRequest.newBuilder()
@@ -9692,7 +10859,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `NetworkPolicy` resource by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNetworkPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `NetworkPolicy` resource by its resource name.
    *
    * <p>Sample code:
    *
@@ -9701,7 +10875,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetNetworkPolicyRequest request =
    *       GetNetworkPolicyRequest.newBuilder()
@@ -9730,7 +10904,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NetworkPolicy element : vmwareEngineClient.listNetworkPolicies(parent).iterateAll()) {
@@ -9745,7 +10919,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNetworkPoliciesPagedResponse listNetworkPolicies(LocationName parent) {
+  public final ListNetworkPoliciesPagedResponse listNetworkPolicies(@Nullable LocationName parent) {
     ListNetworkPoliciesRequest request =
         ListNetworkPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9764,7 +10938,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NetworkPolicy element : vmwareEngineClient.listNetworkPolicies(parent).iterateAll()) {
@@ -9796,7 +10970,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPoliciesRequest request =
    *       ListNetworkPoliciesRequest.newBuilder()
@@ -9831,7 +11005,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPoliciesRequest request =
    *       ListNetworkPoliciesRequest.newBuilder()
@@ -9857,7 +11031,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `NetworkPolicy` resources in a specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNetworkPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `NetworkPolicy` resources in a specified project and location.
    *
    * <p>Sample code:
    *
@@ -9866,7 +11047,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListNetworkPoliciesRequest request =
    *       ListNetworkPoliciesRequest.newBuilder()
@@ -9903,6 +11084,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * (region). A new network policy cannot be created if another network policy already exists in
    * the same scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9910,7 +11101,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   NetworkPolicy networkPolicy = NetworkPolicy.newBuilder().build();
@@ -9936,11 +11127,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPolicy, OperationMetadata> createNetworkPolicyAsync(
-      LocationName parent, NetworkPolicy networkPolicy, String networkPolicyId) {
+      @Nullable LocationName parent, NetworkPolicy networkPolicy, String networkPolicyId) {
     CreateNetworkPolicyRequest request =
         CreateNetworkPolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9956,6 +11145,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * (region). A new network policy cannot be created if another network policy already exists in
    * the same scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9963,7 +11162,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   NetworkPolicy networkPolicy = NetworkPolicy.newBuilder().build();
@@ -9989,8 +11188,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPolicy, OperationMetadata> createNetworkPolicyAsync(
       String parent, NetworkPolicy networkPolicy, String networkPolicyId) {
@@ -10009,6 +11206,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * (region). A new network policy cannot be created if another network policy already exists in
    * the same scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10016,7 +11223,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPolicyRequest request =
    *       CreateNetworkPolicyRequest.newBuilder()
@@ -10030,7 +11237,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPolicy, OperationMetadata> createNetworkPolicyAsync(
       CreateNetworkPolicyRequest request) {
@@ -10039,7 +11245,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new network policy in a given VMware Engine network of a project and location
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createNetworkPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new network policy in a given VMware Engine network of a project and location
    * (region). A new network policy cannot be created if another network policy already exists in
    * the same scope.
    *
@@ -10050,7 +11265,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPolicyRequest request =
    *       CreateNetworkPolicyRequest.newBuilder()
@@ -10073,7 +11288,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new network policy in a given VMware Engine network of a project and location
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createNetworkPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new network policy in a given VMware Engine network of a project and location
    * (region). A new network policy cannot be created if another network policy already exists in
    * the same scope.
    *
@@ -10084,7 +11307,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateNetworkPolicyRequest request =
    *       CreateNetworkPolicyRequest.newBuilder()
@@ -10116,6 +11339,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10123,7 +11356,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicy networkPolicy = NetworkPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10137,7 +11370,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `NetworkPolicy` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPolicy, OperationMetadata> updateNetworkPolicyAsync(
       NetworkPolicy networkPolicy, FieldMask updateMask) {
@@ -10161,6 +11393,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * operation fully completes. For that period of time, you can't update the resource. Use the
    * operation status to determine when the processing fully completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10168,7 +11410,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPolicyRequest request =
    *       UpdateNetworkPolicyRequest.newBuilder()
@@ -10181,7 +11423,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<NetworkPolicy, OperationMetadata> updateNetworkPolicyAsync(
       UpdateNetworkPolicyRequest request) {
@@ -10190,7 +11431,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `NetworkPolicy` resource. Only the following fields can be updated:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateNetworkPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modifies a `NetworkPolicy` resource. Only the following fields can be updated:
    * `internet_access`, `external_ip`, `edge_services_cidr`. Only fields specified in `updateMask`
    * are applied. When updating a network policy, the external IP network service can only be
    * disabled if there are no external IP addresses present in the scope of the policy. Also, a
@@ -10207,7 +11457,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPolicyRequest request =
    *       UpdateNetworkPolicyRequest.newBuilder()
@@ -10229,7 +11479,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `NetworkPolicy` resource. Only the following fields can be updated:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateNetworkPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Modifies a `NetworkPolicy` resource. Only the following fields can be updated:
    * `internet_access`, `external_ip`, `edge_services_cidr`. Only fields specified in `updateMask`
    * are applied. When updating a network policy, the external IP network service can only be
    * disabled if there are no external IP addresses present in the scope of the policy. Also, a
@@ -10246,7 +11504,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateNetworkPolicyRequest request =
    *       UpdateNetworkPolicyRequest.newBuilder()
@@ -10271,6 +11529,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `NetworkService.state` is set to `RECONCILING` for either its external IP or internet access
    * service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10278,7 +11546,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   NetworkPolicyName name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]");
    *   vmwareEngineClient.deleteNetworkPolicyAsync(name).get();
@@ -10289,10 +11557,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1/networkPolicies/my-network-policy`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteNetworkPolicyAsync(
-      NetworkPolicyName name) {
+      @Nullable NetworkPolicyName name) {
     DeleteNetworkPolicyRequest request =
         DeleteNetworkPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10306,6 +11573,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `NetworkService.state` is set to `RECONCILING` for either its external IP or internet access
    * service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10313,7 +11590,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = NetworkPolicyName.of("[PROJECT]", "[LOCATION]", "[NETWORK_POLICY]").toString();
    *   vmwareEngineClient.deleteNetworkPolicyAsync(name).get();
@@ -10324,7 +11601,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1/networkPolicies/my-network-policy`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteNetworkPolicyAsync(String name) {
     DeleteNetworkPolicyRequest request =
@@ -10338,6 +11614,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * `NetworkService.state` is set to `RECONCILING` for either its external IP or internet access
    * service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10345,7 +11631,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPolicyRequest request =
    *       DeleteNetworkPolicyRequest.newBuilder()
@@ -10358,7 +11644,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteNetworkPolicyAsync(
       DeleteNetworkPolicyRequest request) {
@@ -10367,7 +11652,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `NetworkPolicy` resource. A network policy cannot be deleted when
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteNetworkPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `NetworkPolicy` resource. A network policy cannot be deleted when
    * `NetworkService.state` is set to `RECONCILING` for either its external IP or internet access
    * service.
    *
@@ -10378,7 +11672,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPolicyRequest request =
    *       DeleteNetworkPolicyRequest.newBuilder()
@@ -10400,7 +11694,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `NetworkPolicy` resource. A network policy cannot be deleted when
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteNetworkPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a `NetworkPolicy` resource. A network policy cannot be deleted when
    * `NetworkService.state` is set to `RECONCILING` for either its external IP or internet access
    * service.
    *
@@ -10411,7 +11713,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteNetworkPolicyRequest request =
    *       DeleteNetworkPolicyRequest.newBuilder()
@@ -10441,7 +11743,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   for (ManagementDnsZoneBinding element :
@@ -10458,7 +11760,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListManagementDnsZoneBindingsPagedResponse listManagementDnsZoneBindings(
-      PrivateCloudName parent) {
+      @Nullable PrivateCloudName parent) {
     ListManagementDnsZoneBindingsRequest request =
         ListManagementDnsZoneBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -10477,7 +11779,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   for (ManagementDnsZoneBinding element :
@@ -10511,7 +11813,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListManagementDnsZoneBindingsRequest request =
    *       ListManagementDnsZoneBindingsRequest.newBuilder()
@@ -10548,7 +11850,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListManagementDnsZoneBindingsRequest request =
    *       ListManagementDnsZoneBindingsRequest.newBuilder()
@@ -10576,7 +11878,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Consumer VPCs bound to Management DNS Zone of a given private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listManagementDnsZoneBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists Consumer VPCs bound to Management DNS Zone of a given private cloud.
    *
    * <p>Sample code:
    *
@@ -10585,7 +11894,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListManagementDnsZoneBindingsRequest request =
    *       ListManagementDnsZoneBindingsRequest.newBuilder()
@@ -10629,7 +11938,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBindingName name =
    *       ManagementDnsZoneBindingName.of(
@@ -10645,7 +11954,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ManagementDnsZoneBinding getManagementDnsZoneBinding(
-      ManagementDnsZoneBindingName name) {
+      @Nullable ManagementDnsZoneBindingName name) {
     GetManagementDnsZoneBindingRequest request =
         GetManagementDnsZoneBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10664,7 +11973,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ManagementDnsZoneBindingName.of(
@@ -10697,7 +12006,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetManagementDnsZoneBindingRequest request =
    *       GetManagementDnsZoneBindingRequest.newBuilder()
@@ -10723,7 +12032,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a 'ManagementDnsZoneBinding' resource by its resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getManagementDnsZoneBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a 'ManagementDnsZoneBinding' resource by its resource name.
    *
    * <p>Sample code:
    *
@@ -10732,7 +12048,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetManagementDnsZoneBindingRequest request =
    *       GetManagementDnsZoneBindingRequest.newBuilder()
@@ -10764,6 +12080,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * VMware Engine creates for each private cloud. It contains FQDNs and corresponding IP addresses
    * for the private cloud's ESXi hosts and management VM appliances like vCenter and NSX Manager.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10771,7 +12097,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateCloudName parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]");
    *   ManagementDnsZoneBinding managementDnsZoneBinding =
@@ -10802,12 +12128,10 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       createManagementDnsZoneBindingAsync(
-          PrivateCloudName parent,
+          @Nullable PrivateCloudName parent,
           ManagementDnsZoneBinding managementDnsZoneBinding,
           String managementDnsZoneBindingId) {
     CreateManagementDnsZoneBindingRequest request =
@@ -10827,6 +12151,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * VMware Engine creates for each private cloud. It contains FQDNs and corresponding IP addresses
    * for the private cloud's ESXi hosts and management VM appliances like vCenter and NSX Manager.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10834,7 +12168,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = PrivateCloudName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CLOUD]").toString();
    *   ManagementDnsZoneBinding managementDnsZoneBinding =
@@ -10865,8 +12199,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       createManagementDnsZoneBindingAsync(
@@ -10890,6 +12222,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * VMware Engine creates for each private cloud. It contains FQDNs and corresponding IP addresses
    * for the private cloud's ESXi hosts and management VM appliances like vCenter and NSX Manager.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10897,7 +12239,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateManagementDnsZoneBindingRequest request =
    *       CreateManagementDnsZoneBindingRequest.newBuilder()
@@ -10913,7 +12255,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       createManagementDnsZoneBindingAsync(CreateManagementDnsZoneBindingRequest request) {
@@ -10922,8 +12263,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `ManagementDnsZoneBinding` resource in a private cloud. This RPC creates the DNS
-   * binding and the resource that represents the DNS binding of the consumer VPC network to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createManagementDnsZoneBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new `ManagementDnsZoneBinding` resource in a private cloud. This RPC creates the
+   * DNS binding and the resource that represents the DNS binding of the consumer VPC network to the
    * management DNS zone. A management DNS zone is the Cloud DNS cross-project binding zone that
    * VMware Engine creates for each private cloud. It contains FQDNs and corresponding IP addresses
    * for the private cloud's ESXi hosts and management VM appliances like vCenter and NSX Manager.
@@ -10935,7 +12285,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateManagementDnsZoneBindingRequest request =
    *       CreateManagementDnsZoneBindingRequest.newBuilder()
@@ -10960,8 +12310,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `ManagementDnsZoneBinding` resource in a private cloud. This RPC creates the DNS
-   * binding and the resource that represents the DNS binding of the consumer VPC network to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createManagementDnsZoneBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new `ManagementDnsZoneBinding` resource in a private cloud. This RPC creates the
+   * DNS binding and the resource that represents the DNS binding of the consumer VPC network to the
    * management DNS zone. A management DNS zone is the Cloud DNS cross-project binding zone that
    * VMware Engine creates for each private cloud. It contains FQDNs and corresponding IP addresses
    * for the private cloud's ESXi hosts and management VM appliances like vCenter and NSX Manager.
@@ -10973,7 +12332,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateManagementDnsZoneBindingRequest request =
    *       CreateManagementDnsZoneBindingRequest.newBuilder()
@@ -11000,6 +12359,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates a `ManagementDnsZoneBinding` resource. Only fields specified in `update_mask` are
    * applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11007,7 +12376,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBinding managementDnsZoneBinding =
    *       ManagementDnsZoneBinding.newBuilder().build();
@@ -11026,7 +12395,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `update_mask` are relative to the resource, not the full request. A field will be
    *     overwritten if it is in the mask. If the user does not provide a mask then all fields will
    *     be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       updateManagementDnsZoneBindingAsync(
@@ -11044,6 +12412,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Updates a `ManagementDnsZoneBinding` resource. Only fields specified in `update_mask` are
    * applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11051,7 +12429,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateManagementDnsZoneBindingRequest request =
    *       UpdateManagementDnsZoneBindingRequest.newBuilder()
@@ -11065,7 +12443,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       updateManagementDnsZoneBindingAsync(UpdateManagementDnsZoneBindingRequest request) {
@@ -11074,7 +12451,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `ManagementDnsZoneBinding` resource. Only fields specified in `update_mask` are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateManagementDnsZoneBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `ManagementDnsZoneBinding` resource. Only fields specified in `update_mask` are
    * applied.
    *
    * <p>Sample code:
@@ -11084,7 +12470,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateManagementDnsZoneBindingRequest request =
    *       UpdateManagementDnsZoneBindingRequest.newBuilder()
@@ -11107,7 +12493,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `ManagementDnsZoneBinding` resource. Only fields specified in `update_mask` are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateManagementDnsZoneBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Updates a `ManagementDnsZoneBinding` resource. Only fields specified in `update_mask` are
    * applied.
    *
    * <p>Sample code:
@@ -11117,7 +12512,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateManagementDnsZoneBindingRequest request =
    *       UpdateManagementDnsZoneBindingRequest.newBuilder()
@@ -11142,6 +12537,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is deleted,
    * the corresponding consumer VPC network is no longer bound to the management DNS zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11149,7 +12554,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBindingName name =
    *       ManagementDnsZoneBindingName.of(
@@ -11162,10 +12567,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteManagementDnsZoneBindingAsync(
-      ManagementDnsZoneBindingName name) {
+      @Nullable ManagementDnsZoneBindingName name) {
     DeleteManagementDnsZoneBindingRequest request =
         DeleteManagementDnsZoneBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -11178,6 +12582,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is deleted,
    * the corresponding consumer VPC network is no longer bound to the management DNS zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11185,7 +12599,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ManagementDnsZoneBindingName.of(
@@ -11199,7 +12613,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteManagementDnsZoneBindingAsync(
       String name) {
@@ -11213,6 +12626,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is deleted,
    * the corresponding consumer VPC network is no longer bound to the management DNS zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11220,7 +12643,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteManagementDnsZoneBindingRequest request =
    *       DeleteManagementDnsZoneBindingRequest.newBuilder()
@@ -11238,7 +12661,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteManagementDnsZoneBindingAsync(
       DeleteManagementDnsZoneBindingRequest request) {
@@ -11247,8 +12669,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is deleted,
-   * the corresponding consumer VPC network is no longer bound to the management DNS zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteManagementDnsZoneBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is
+   * deleted, the corresponding consumer VPC network is no longer bound to the management DNS zone.
    *
    * <p>Sample code:
    *
@@ -11257,7 +12688,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteManagementDnsZoneBindingRequest request =
    *       DeleteManagementDnsZoneBindingRequest.newBuilder()
@@ -11284,8 +12715,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is deleted,
-   * the corresponding consumer VPC network is no longer bound to the management DNS zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteManagementDnsZoneBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a `ManagementDnsZoneBinding` resource. When a management DNS zone binding is
+   * deleted, the corresponding consumer VPC network is no longer bound to the management DNS zone.
    *
    * <p>Sample code:
    *
@@ -11294,7 +12734,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteManagementDnsZoneBindingRequest request =
    *       DeleteManagementDnsZoneBindingRequest.newBuilder()
@@ -11323,6 +12763,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11330,7 +12780,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ManagementDnsZoneBindingName name =
    *       ManagementDnsZoneBindingName.of(
@@ -11344,10 +12794,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
-      repairManagementDnsZoneBindingAsync(ManagementDnsZoneBindingName name) {
+      repairManagementDnsZoneBindingAsync(@Nullable ManagementDnsZoneBindingName name) {
     RepairManagementDnsZoneBindingRequest request =
         RepairManagementDnsZoneBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -11359,6 +12808,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11366,7 +12825,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       ManagementDnsZoneBindingName.of(
@@ -11381,7 +12840,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/managementDnsZoneBindings/my-management-dns-zone-binding`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       repairManagementDnsZoneBindingAsync(String name) {
@@ -11394,6 +12852,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11401,7 +12869,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RepairManagementDnsZoneBindingRequest request =
    *       RepairManagementDnsZoneBindingRequest.newBuilder()
@@ -11420,7 +12888,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ManagementDnsZoneBinding, OperationMetadata>
       repairManagementDnsZoneBindingAsync(RepairManagementDnsZoneBindingRequest request) {
@@ -11429,7 +12896,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code repairManagementDnsZoneBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
    *
    * <p>Sample code:
    *
@@ -11438,7 +12914,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RepairManagementDnsZoneBindingRequest request =
    *       RepairManagementDnsZoneBindingRequest.newBuilder()
@@ -11466,7 +12942,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code repairManagementDnsZoneBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Retries to create a `ManagementDnsZoneBinding` resource that is in failed state.
    *
    * <p>Sample code:
    *
@@ -11475,7 +12960,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RepairManagementDnsZoneBindingRequest request =
    *       RepairManagementDnsZoneBindingRequest.newBuilder()
@@ -11504,6 +12989,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new VMware Engine network that can be used by a private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11511,7 +13006,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   VmwareEngineNetwork vmwareEngineNetwork = VmwareEngineNetwork.newBuilder().build();
@@ -11543,12 +13038,10 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VmwareEngineNetwork, OperationMetadata>
       createVmwareEngineNetworkAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           VmwareEngineNetwork vmwareEngineNetwork,
           String vmwareEngineNetworkId) {
     CreateVmwareEngineNetworkRequest request =
@@ -11564,6 +13057,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new VMware Engine network that can be used by a private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11571,7 +13074,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   VmwareEngineNetwork vmwareEngineNetwork = VmwareEngineNetwork.newBuilder().build();
@@ -11603,8 +13106,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VmwareEngineNetwork, OperationMetadata>
       createVmwareEngineNetworkAsync(
@@ -11622,6 +13123,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new VMware Engine network that can be used by a private cloud.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11629,7 +13140,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateVmwareEngineNetworkRequest request =
    *       CreateVmwareEngineNetworkRequest.newBuilder()
@@ -11644,7 +13155,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VmwareEngineNetwork, OperationMetadata>
       createVmwareEngineNetworkAsync(CreateVmwareEngineNetworkRequest request) {
@@ -11653,7 +13163,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new VMware Engine network that can be used by a private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createVmwareEngineNetworkAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new VMware Engine network that can be used by a private cloud.
    *
    * <p>Sample code:
    *
@@ -11662,7 +13181,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateVmwareEngineNetworkRequest request =
    *       CreateVmwareEngineNetworkRequest.newBuilder()
@@ -11686,7 +13205,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new VMware Engine network that can be used by a private cloud.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createVmwareEngineNetworkAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new VMware Engine network that can be used by a private cloud.
    *
    * <p>Sample code:
    *
@@ -11695,7 +13223,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreateVmwareEngineNetworkRequest request =
    *       CreateVmwareEngineNetworkRequest.newBuilder()
@@ -11721,6 +13249,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Modifies a VMware Engine network resource. Only the following fields can be updated:
    * `description`. Only fields specified in `updateMask` are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11728,7 +13266,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   VmwareEngineNetwork vmwareEngineNetwork = VmwareEngineNetwork.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -11743,7 +13281,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten. Only the
    *     following fields can be updated: `description`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VmwareEngineNetwork, OperationMetadata>
       updateVmwareEngineNetworkAsync(
@@ -11761,6 +13298,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Modifies a VMware Engine network resource. Only the following fields can be updated:
    * `description`. Only fields specified in `updateMask` are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11768,7 +13315,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateVmwareEngineNetworkRequest request =
    *       UpdateVmwareEngineNetworkRequest.newBuilder()
@@ -11782,7 +13329,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VmwareEngineNetwork, OperationMetadata>
       updateVmwareEngineNetworkAsync(UpdateVmwareEngineNetworkRequest request) {
@@ -11791,7 +13337,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a VMware Engine network resource. Only the following fields can be updated:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateVmwareEngineNetworkAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modifies a VMware Engine network resource. Only the following fields can be updated:
    * `description`. Only fields specified in `updateMask` are applied.
    *
    * <p>Sample code:
@@ -11801,7 +13356,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateVmwareEngineNetworkRequest request =
    *       UpdateVmwareEngineNetworkRequest.newBuilder()
@@ -11824,7 +13379,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a VMware Engine network resource. Only the following fields can be updated:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateVmwareEngineNetworkAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Modifies a VMware Engine network resource. Only the following fields can be updated:
    * `description`. Only fields specified in `updateMask` are applied.
    *
    * <p>Sample code:
@@ -11834,7 +13398,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdateVmwareEngineNetworkRequest request =
    *       UpdateVmwareEngineNetworkRequest.newBuilder()
@@ -11860,6 +13424,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * resources that refer to it are deleted. For example, a private cloud, a network peering, and a
    * network policy can all refer to the same VMware Engine network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11867,7 +13441,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   VmwareEngineNetworkName name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]");
@@ -11879,10 +13453,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/global/vmwareEngineNetworks/my-network`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVmwareEngineNetworkAsync(
-      VmwareEngineNetworkName name) {
+      @Nullable VmwareEngineNetworkName name) {
     DeleteVmwareEngineNetworkRequest request =
         DeleteVmwareEngineNetworkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -11896,6 +13469,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * resources that refer to it are deleted. For example, a private cloud, a network peering, and a
    * network policy can all refer to the same VMware Engine network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11903,7 +13486,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]")
@@ -11916,7 +13499,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     names are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/global/vmwareEngineNetworks/my-network`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVmwareEngineNetworkAsync(
       String name) {
@@ -11931,6 +13513,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * resources that refer to it are deleted. For example, a private cloud, a network peering, and a
    * network policy can all refer to the same VMware Engine network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11938,7 +13530,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteVmwareEngineNetworkRequest request =
    *       DeleteVmwareEngineNetworkRequest.newBuilder()
@@ -11953,7 +13545,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVmwareEngineNetworkAsync(
       DeleteVmwareEngineNetworkRequest request) {
@@ -11962,9 +13553,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `VmwareEngineNetwork` resource. You can only delete a VMware Engine network after all
-   * resources that refer to it are deleted. For example, a private cloud, a network peering, and a
-   * network policy can all refer to the same VMware Engine network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteVmwareEngineNetworkAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `VmwareEngineNetwork` resource. You can only delete a VMware Engine network after
+   * all resources that refer to it are deleted. For example, a private cloud, a network peering,
+   * and a network policy can all refer to the same VMware Engine network.
    *
    * <p>Sample code:
    *
@@ -11973,7 +13573,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteVmwareEngineNetworkRequest request =
    *       DeleteVmwareEngineNetworkRequest.newBuilder()
@@ -11997,9 +13597,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `VmwareEngineNetwork` resource. You can only delete a VMware Engine network after all
-   * resources that refer to it are deleted. For example, a private cloud, a network peering, and a
-   * network policy can all refer to the same VMware Engine network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteVmwareEngineNetworkAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a `VmwareEngineNetwork` resource. You can only delete a VMware Engine network after
+   * all resources that refer to it are deleted. For example, a private cloud, a network peering,
+   * and a network policy can all refer to the same VMware Engine network.
    *
    * <p>Sample code:
    *
@@ -12008,7 +13617,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeleteVmwareEngineNetworkRequest request =
    *       DeleteVmwareEngineNetworkRequest.newBuilder()
@@ -12043,7 +13652,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   VmwareEngineNetworkName name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]");
@@ -12057,7 +13666,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/vmwareEngineNetworks/my-network`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VmwareEngineNetwork getVmwareEngineNetwork(VmwareEngineNetworkName name) {
+  public final VmwareEngineNetwork getVmwareEngineNetwork(@Nullable VmwareEngineNetworkName name) {
     GetVmwareEngineNetworkRequest request =
         GetVmwareEngineNetworkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -12078,7 +13687,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       VmwareEngineNetworkName.of("[PROJECT]", "[LOCATION]", "[VMWARE_ENGINE_NETWORK]")
@@ -12112,7 +13721,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetVmwareEngineNetworkRequest request =
    *       GetVmwareEngineNetworkRequest.newBuilder()
@@ -12133,9 +13742,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `VmwareEngineNetwork` resource by its resource name. The resource contains details
-   * of the VMware Engine network, such as its VMware Engine network type, peered networks in a
-   * service project, and state (for example, `CREATING`, `ACTIVE`, `DELETING`).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVmwareEngineNetwork(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `VmwareEngineNetwork` resource by its resource name. The resource contains
+   * details of the VMware Engine network, such as its VMware Engine network type, peered networks
+   * in a service project, and state (for example, `CREATING`, `ACTIVE`, `DELETING`).
    *
    * <p>Sample code:
    *
@@ -12144,7 +13760,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetVmwareEngineNetworkRequest request =
    *       GetVmwareEngineNetworkRequest.newBuilder()
@@ -12175,7 +13791,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (VmwareEngineNetwork element :
@@ -12191,7 +13807,8 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVmwareEngineNetworksPagedResponse listVmwareEngineNetworks(LocationName parent) {
+  public final ListVmwareEngineNetworksPagedResponse listVmwareEngineNetworks(
+      @Nullable LocationName parent) {
     ListVmwareEngineNetworksRequest request =
         ListVmwareEngineNetworksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -12210,7 +13827,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (VmwareEngineNetwork element :
@@ -12243,7 +13860,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListVmwareEngineNetworksRequest request =
    *       ListVmwareEngineNetworksRequest.newBuilder()
@@ -12279,7 +13896,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListVmwareEngineNetworksRequest request =
    *       ListVmwareEngineNetworksRequest.newBuilder()
@@ -12305,7 +13922,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `VmwareEngineNetwork` resources in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVmwareEngineNetworks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `VmwareEngineNetwork` resources in a given project and location.
    *
    * <p>Sample code:
    *
@@ -12314,7 +13938,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListVmwareEngineNetworksRequest request =
    *       ListVmwareEngineNetworksRequest.newBuilder()
@@ -12349,6 +13973,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new private connection that can be used for accessing private Clouds.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12356,7 +13990,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PrivateConnection privateConnection = PrivateConnection.newBuilder().build();
@@ -12384,11 +14018,11 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateConnection, OperationMetadata> createPrivateConnectionAsync(
-      LocationName parent, PrivateConnection privateConnection, String privateConnectionId) {
+      @Nullable LocationName parent,
+      PrivateConnection privateConnection,
+      String privateConnectionId) {
     CreatePrivateConnectionRequest request =
         CreatePrivateConnectionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -12402,6 +14036,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new private connection that can be used for accessing private Clouds.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12409,7 +14053,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PrivateConnection privateConnection = PrivateConnection.newBuilder().build();
@@ -12437,8 +14081,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *       <li>Not formatted as a UUID
    *       <li>Complies with [RFC 1034](https://datatracker.ietf.org/doc/html/rfc1034) (section 3.5)
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateConnection, OperationMetadata> createPrivateConnectionAsync(
       String parent, PrivateConnection privateConnection, String privateConnectionId) {
@@ -12455,6 +14097,16 @@ public class VmwareEngineClient implements BackgroundResource {
   /**
    * Creates a new private connection that can be used for accessing private Clouds.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12462,7 +14114,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateConnectionRequest request =
    *       CreatePrivateConnectionRequest.newBuilder()
@@ -12476,7 +14128,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateConnection, OperationMetadata> createPrivateConnectionAsync(
       CreatePrivateConnectionRequest request) {
@@ -12485,7 +14136,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new private connection that can be used for accessing private Clouds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPrivateConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new private connection that can be used for accessing private Clouds.
    *
    * <p>Sample code:
    *
@@ -12494,7 +14154,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateConnectionRequest request =
    *       CreatePrivateConnectionRequest.newBuilder()
@@ -12518,7 +14178,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new private connection that can be used for accessing private Clouds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPrivateConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Creates a new private connection that can be used for accessing private Clouds.
    *
    * <p>Sample code:
    *
@@ -12527,7 +14196,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   CreatePrivateConnectionRequest request =
    *       CreatePrivateConnectionRequest.newBuilder()
@@ -12560,7 +14229,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnectionName name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]");
@@ -12574,7 +14243,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/privateConnections/my-connection`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PrivateConnection getPrivateConnection(PrivateConnectionName name) {
+  public final PrivateConnection getPrivateConnection(@Nullable PrivateConnectionName name) {
     GetPrivateConnectionRequest request =
         GetPrivateConnectionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -12594,7 +14263,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]").toString();
@@ -12626,7 +14295,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateConnectionRequest request =
    *       GetPrivateConnectionRequest.newBuilder()
@@ -12647,8 +14316,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `PrivateConnection` resource by its resource name. The resource contains details of
-   * the private connection, such as connected network, routing mode and state.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPrivateConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Retrieves a `PrivateConnection` resource by its resource name. The resource contains details
+   * of the private connection, such as connected network, routing mode and state.
    *
    * <p>Sample code:
    *
@@ -12657,7 +14333,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetPrivateConnectionRequest request =
    *       GetPrivateConnectionRequest.newBuilder()
@@ -12688,7 +14364,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PrivateConnection element :
@@ -12704,7 +14380,8 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPrivateConnectionsPagedResponse listPrivateConnections(LocationName parent) {
+  public final ListPrivateConnectionsPagedResponse listPrivateConnections(
+      @Nullable LocationName parent) {
     ListPrivateConnectionsRequest request =
         ListPrivateConnectionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -12723,7 +14400,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PrivateConnection element :
@@ -12756,7 +14433,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionsRequest request =
    *       ListPrivateConnectionsRequest.newBuilder()
@@ -12792,7 +14469,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionsRequest request =
    *       ListPrivateConnectionsRequest.newBuilder()
@@ -12818,7 +14495,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `PrivateConnection` resources in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists `PrivateConnection` resources in a given project and location.
    *
    * <p>Sample code:
    *
@@ -12827,7 +14511,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionsRequest request =
    *       ListPrivateConnectionsRequest.newBuilder()
@@ -12863,6 +14547,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Modifies a `PrivateConnection` resource. Only `description` and `routing_mode` fields can be
    * updated. Only fields specified in `updateMask` are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12870,7 +14564,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnection privateConnection = PrivateConnection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -12884,7 +14578,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `PrivateConnection` resource by the update. The fields specified in the `update_mask` are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateConnection, OperationMetadata> updatePrivateConnectionAsync(
       PrivateConnection privateConnection, FieldMask updateMask) {
@@ -12901,6 +14594,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Modifies a `PrivateConnection` resource. Only `description` and `routing_mode` fields can be
    * updated. Only fields specified in `updateMask` are applied.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12908,7 +14611,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateConnectionRequest request =
    *       UpdatePrivateConnectionRequest.newBuilder()
@@ -12921,7 +14624,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PrivateConnection, OperationMetadata> updatePrivateConnectionAsync(
       UpdatePrivateConnectionRequest request) {
@@ -12930,7 +14632,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `PrivateConnection` resource. Only `description` and `routing_mode` fields can be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePrivateConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Modifies a `PrivateConnection` resource. Only `description` and `routing_mode` fields can be
    * updated. Only fields specified in `updateMask` are applied.
    *
    * <p>Sample code:
@@ -12940,7 +14651,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateConnectionRequest request =
    *       UpdatePrivateConnectionRequest.newBuilder()
@@ -12963,7 +14674,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Modifies a `PrivateConnection` resource. Only `description` and `routing_mode` fields can be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePrivateConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Modifies a `PrivateConnection` resource. Only `description` and `routing_mode` fields can be
    * updated. Only fields specified in `updateMask` are applied.
    *
    * <p>Sample code:
@@ -12973,7 +14693,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   UpdatePrivateConnectionRequest request =
    *       UpdatePrivateConnectionRequest.newBuilder()
@@ -12998,6 +14718,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
    * Engine network, the connected network becomes inaccessible to that VMware Engine network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13005,7 +14735,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnectionName name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]");
@@ -13017,10 +14747,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1/privateConnections/my-connection`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePrivateConnectionAsync(
-      PrivateConnectionName name) {
+      @Nullable PrivateConnectionName name) {
     DeletePrivateConnectionRequest request =
         DeletePrivateConnectionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -13033,6 +14762,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
    * Engine network, the connected network becomes inaccessible to that VMware Engine network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13040,7 +14779,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]").toString();
@@ -13052,7 +14791,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     are schemeless URIs that follow the conventions in
    *     https://cloud.google.com/apis/design/resource_names. For example:
    *     `projects/my-project/locations/us-central1/privateConnections/my-connection`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePrivateConnectionAsync(String name) {
     DeletePrivateConnectionRequest request =
@@ -13065,6 +14803,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
    * Engine network, the connected network becomes inaccessible to that VMware Engine network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13072,7 +14820,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateConnectionRequest request =
    *       DeletePrivateConnectionRequest.newBuilder()
@@ -13086,7 +14834,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePrivateConnectionAsync(
       DeletePrivateConnectionRequest request) {
@@ -13095,7 +14842,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePrivateConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
    * Engine network, the connected network becomes inaccessible to that VMware Engine network.
    *
    * <p>Sample code:
@@ -13105,7 +14861,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateConnectionRequest request =
    *       DeletePrivateConnectionRequest.newBuilder()
@@ -13128,7 +14884,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePrivateConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Deletes a `PrivateConnection` resource. When a private connection is deleted for a VMware
    * Engine network, the connected network becomes inaccessible to that VMware Engine network.
    *
    * <p>Sample code:
@@ -13138,7 +14903,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DeletePrivateConnectionRequest request =
    *       DeletePrivateConnectionRequest.newBuilder()
@@ -13170,7 +14935,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   PrivateConnectionName parent =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]");
@@ -13188,7 +14953,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListPrivateConnectionPeeringRoutesPagedResponse listPrivateConnectionPeeringRoutes(
-      PrivateConnectionName parent) {
+      @Nullable PrivateConnectionName parent) {
     ListPrivateConnectionPeeringRoutesRequest request =
         ListPrivateConnectionPeeringRoutesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -13207,7 +14972,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String parent =
    *       PrivateConnectionName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_CONNECTION]").toString();
@@ -13242,7 +15007,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionPeeringRoutesRequest request =
    *       ListPrivateConnectionPeeringRoutesRequest.newBuilder()
@@ -13278,7 +15043,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionPeeringRoutesRequest request =
    *       ListPrivateConnectionPeeringRoutesRequest.newBuilder()
@@ -13306,7 +15071,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the private connection routes exchanged over a peering connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateConnectionPeeringRoutes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists the private connection routes exchanged over a peering connection.
    *
    * <p>Sample code:
    *
@@ -13315,7 +15087,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListPrivateConnectionPeeringRoutesRequest request =
    *       ListPrivateConnectionPeeringRoutesRequest.newBuilder()
@@ -13353,6 +15125,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a global
    * resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13360,7 +15142,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsBindPermissionName name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]");
    *   Principal principal = Principal.newBuilder().build();
@@ -13376,10 +15158,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/dnsBindPermission`
    * @param principal Required. The consumer provided user/service account which needs to be granted
    *     permission to bind with the intranet VPC corresponding to the consumer project.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsBindPermission, OperationMetadata> grantDnsBindPermissionAsync(
-      DnsBindPermissionName name, Principal principal) {
+      @Nullable DnsBindPermissionName name, Principal principal) {
     GrantDnsBindPermissionRequest request =
         GrantDnsBindPermissionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -13394,6 +15175,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a global
    * resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13401,7 +15192,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]").toString();
    *   Principal principal = Principal.newBuilder().build();
@@ -13417,7 +15208,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/dnsBindPermission`
    * @param principal Required. The consumer provided user/service account which needs to be granted
    *     permission to bind with the intranet VPC corresponding to the consumer project.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsBindPermission, OperationMetadata> grantDnsBindPermissionAsync(
       String name, Principal principal) {
@@ -13432,6 +15222,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a global
    * resource and location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13439,7 +15239,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GrantDnsBindPermissionRequest request =
    *       GrantDnsBindPermissionRequest.newBuilder()
@@ -13452,7 +15252,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsBindPermission, OperationMetadata> grantDnsBindPermissionAsync(
       GrantDnsBindPermissionRequest request) {
@@ -13461,9 +15260,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Grants the bind permission to the customer provided principal(user / service account) to bind
-   * their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a global
-   * resource and location can only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code grantDnsBindPermissionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Grants the bind permission to the customer provided principal(user / service account) to
+   * bind their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a
+   * global resource and location can only be global.
    *
    * <p>Sample code:
    *
@@ -13472,7 +15280,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GrantDnsBindPermissionRequest request =
    *       GrantDnsBindPermissionRequest.newBuilder()
@@ -13495,9 +15303,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Grants the bind permission to the customer provided principal(user / service account) to bind
-   * their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a global
-   * resource and location can only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code grantDnsBindPermissionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Grants the bind permission to the customer provided principal(user / service account) to
+   * bind their DNS zone with the intranet VPC associated with the project. DnsBindPermission is a
+   * global resource and location can only be global.
    *
    * <p>Sample code:
    *
@@ -13506,7 +15322,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GrantDnsBindPermissionRequest request =
    *       GrantDnsBindPermissionRequest.newBuilder()
@@ -13539,7 +15355,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsBindPermissionName name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]");
    *   DnsBindPermission response = vmwareEngineClient.getDnsBindPermission(name);
@@ -13553,7 +15369,7 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/dnsBindPermission`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DnsBindPermission getDnsBindPermission(DnsBindPermissionName name) {
+  public final DnsBindPermission getDnsBindPermission(@Nullable DnsBindPermissionName name) {
     GetDnsBindPermissionRequest request =
         GetDnsBindPermissionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -13574,7 +15390,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]").toString();
    *   DnsBindPermission response = vmwareEngineClient.getDnsBindPermission(name);
@@ -13607,7 +15423,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsBindPermissionRequest request =
    *       GetDnsBindPermissionRequest.newBuilder()
@@ -13626,9 +15442,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets all the principals having bind permission on the intranet VPC associated with the consumer
-   * project granted by the Grant API. DnsBindPermission is a global resource and location can only
-   * be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDnsBindPermission(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Gets all the principals having bind permission on the intranet VPC associated with the
+   * consumer project granted by the Grant API. DnsBindPermission is a global resource and location
+   * can only be global.
    *
    * <p>Sample code:
    *
@@ -13637,7 +15460,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetDnsBindPermissionRequest request =
    *       GetDnsBindPermissionRequest.newBuilder()
@@ -13661,6 +15484,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * intranet VPC associated with the consumer project. DnsBindPermission is a global resource and
    * location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13668,7 +15501,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   DnsBindPermissionName name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]");
    *   Principal principal = Principal.newBuilder().build();
@@ -13684,10 +15517,9 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/dnsBindPermission`
    * @param principal Required. The consumer provided user/service account which needs to be granted
    *     permission to bind with the intranet VPC corresponding to the consumer project.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsBindPermission, OperationMetadata> revokeDnsBindPermissionAsync(
-      DnsBindPermissionName name, Principal principal) {
+      @Nullable DnsBindPermissionName name, Principal principal) {
     RevokeDnsBindPermissionRequest request =
         RevokeDnsBindPermissionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -13702,6 +15534,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * intranet VPC associated with the consumer project. DnsBindPermission is a global resource and
    * location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13709,7 +15551,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   String name = DnsBindPermissionName.of("[PROJECT]", "[LOCATION]").toString();
    *   Principal principal = Principal.newBuilder().build();
@@ -13725,7 +15567,6 @@ public class VmwareEngineClient implements BackgroundResource {
    *     `projects/my-project/locations/global/dnsBindPermission`
    * @param principal Required. The consumer provided user/service account which needs to be granted
    *     permission to bind with the intranet VPC corresponding to the consumer project.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsBindPermission, OperationMetadata> revokeDnsBindPermissionAsync(
       String name, Principal principal) {
@@ -13740,6 +15581,16 @@ public class VmwareEngineClient implements BackgroundResource {
    * intranet VPC associated with the consumer project. DnsBindPermission is a global resource and
    * location can only be global.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -13747,7 +15598,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RevokeDnsBindPermissionRequest request =
    *       RevokeDnsBindPermissionRequest.newBuilder()
@@ -13760,7 +15611,6 @@ public class VmwareEngineClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsBindPermission, OperationMetadata> revokeDnsBindPermissionAsync(
       RevokeDnsBindPermissionRequest request) {
@@ -13769,9 +15619,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revokes the bind permission from the customer provided principal(user / service account) on the
-   * intranet VPC associated with the consumer project. DnsBindPermission is a global resource and
-   * location can only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code revokeDnsBindPermissionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Revokes the bind permission from the customer provided principal(user / service account) on
+   * the intranet VPC associated with the consumer project. DnsBindPermission is a global resource
+   * and location can only be global.
    *
    * <p>Sample code:
    *
@@ -13780,7 +15639,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RevokeDnsBindPermissionRequest request =
    *       RevokeDnsBindPermissionRequest.newBuilder()
@@ -13803,9 +15662,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revokes the bind permission from the customer provided principal(user / service account) on the
-   * intranet VPC associated with the consumer project. DnsBindPermission is a global resource and
-   * location can only be global.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code revokeDnsBindPermissionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmwareEngineSettings}.
+   *
+   * <p>Revokes the bind permission from the customer provided principal(user / service account) on
+   * the intranet VPC associated with the consumer project. DnsBindPermission is a global resource
+   * and location can only be global.
    *
    * <p>Sample code:
    *
@@ -13814,7 +15682,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   RevokeDnsBindPermissionRequest request =
    *       RevokeDnsBindPermissionRequest.newBuilder()
@@ -13845,7 +15713,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13878,7 +15746,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13903,7 +15771,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -13912,7 +15787,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13951,7 +15826,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = vmwareEngineClient.getLocation(request);
@@ -13967,7 +15842,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -13976,7 +15857,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = vmwareEngineClient.getLocationCallable().futureCall(request);
@@ -14002,7 +15883,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -14025,7 +15906,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -14036,7 +15923,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -14068,7 +15955,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -14090,7 +15977,13 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmwareEngineSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -14100,7 +15993,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -14135,7 +16028,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -14157,8 +16050,15 @@ public class VmwareEngineClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmwareEngineSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -14171,7 +16071,7 @@ public class VmwareEngineClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmwareEngineClient vmwareEngineClient = VmwareEngineClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -14254,8 +16154,9 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPrivateCloudsPage> {
 
     private ListPrivateCloudsPage(
-        PageContext<ListPrivateCloudsRequest, ListPrivateCloudsResponse, PrivateCloud> context,
-        ListPrivateCloudsResponse response) {
+        @Nullable PageContext<ListPrivateCloudsRequest, ListPrivateCloudsResponse, PrivateCloud>
+            context,
+        @Nullable ListPrivateCloudsResponse response) {
       super(context, response);
     }
 
@@ -14265,14 +16166,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPrivateCloudsPage createPage(
-        PageContext<ListPrivateCloudsRequest, ListPrivateCloudsResponse, PrivateCloud> context,
-        ListPrivateCloudsResponse response) {
+        @Nullable PageContext<ListPrivateCloudsRequest, ListPrivateCloudsResponse, PrivateCloud>
+            context,
+        @Nullable ListPrivateCloudsResponse response) {
       return new ListPrivateCloudsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPrivateCloudsPage> createPageAsync(
-        PageContext<ListPrivateCloudsRequest, ListPrivateCloudsResponse, PrivateCloud> context,
+        @Nullable PageContext<ListPrivateCloudsRequest, ListPrivateCloudsResponse, PrivateCloud>
+            context,
         ApiFuture<ListPrivateCloudsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -14287,7 +16190,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPrivateCloudsFixedSizeCollection> {
 
     private ListPrivateCloudsFixedSizeCollection(
-        List<ListPrivateCloudsPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateCloudsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14297,7 +16200,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPrivateCloudsFixedSizeCollection createCollection(
-        List<ListPrivateCloudsPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateCloudsPage> pages, int collectionSize) {
       return new ListPrivateCloudsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14330,8 +16233,8 @@ public class VmwareEngineClient implements BackgroundResource {
       extends AbstractPage<ListClustersRequest, ListClustersResponse, Cluster, ListClustersPage> {
 
     private ListClustersPage(
-        PageContext<ListClustersRequest, ListClustersResponse, Cluster> context,
-        ListClustersResponse response) {
+        @Nullable PageContext<ListClustersRequest, ListClustersResponse, Cluster> context,
+        @Nullable ListClustersResponse response) {
       super(context, response);
     }
 
@@ -14341,14 +16244,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListClustersPage createPage(
-        PageContext<ListClustersRequest, ListClustersResponse, Cluster> context,
-        ListClustersResponse response) {
+        @Nullable PageContext<ListClustersRequest, ListClustersResponse, Cluster> context,
+        @Nullable ListClustersResponse response) {
       return new ListClustersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListClustersPage> createPageAsync(
-        PageContext<ListClustersRequest, ListClustersResponse, Cluster> context,
+        @Nullable PageContext<ListClustersRequest, ListClustersResponse, Cluster> context,
         ApiFuture<ListClustersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -14362,7 +16265,8 @@ public class VmwareEngineClient implements BackgroundResource {
           ListClustersPage,
           ListClustersFixedSizeCollection> {
 
-    private ListClustersFixedSizeCollection(List<ListClustersPage> pages, int collectionSize) {
+    private ListClustersFixedSizeCollection(
+        @Nullable List<ListClustersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14372,7 +16276,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListClustersFixedSizeCollection createCollection(
-        List<ListClustersPage> pages, int collectionSize) {
+        @Nullable List<ListClustersPage> pages, int collectionSize) {
       return new ListClustersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14399,8 +16303,8 @@ public class VmwareEngineClient implements BackgroundResource {
       extends AbstractPage<ListNodesRequest, ListNodesResponse, Node, ListNodesPage> {
 
     private ListNodesPage(
-        PageContext<ListNodesRequest, ListNodesResponse, Node> context,
-        ListNodesResponse response) {
+        @Nullable PageContext<ListNodesRequest, ListNodesResponse, Node> context,
+        @Nullable ListNodesResponse response) {
       super(context, response);
     }
 
@@ -14410,14 +16314,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNodesPage createPage(
-        PageContext<ListNodesRequest, ListNodesResponse, Node> context,
-        ListNodesResponse response) {
+        @Nullable PageContext<ListNodesRequest, ListNodesResponse, Node> context,
+        @Nullable ListNodesResponse response) {
       return new ListNodesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNodesPage> createPageAsync(
-        PageContext<ListNodesRequest, ListNodesResponse, Node> context,
+        @Nullable PageContext<ListNodesRequest, ListNodesResponse, Node> context,
         ApiFuture<ListNodesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -14427,7 +16331,7 @@ public class VmwareEngineClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListNodesRequest, ListNodesResponse, Node, ListNodesPage, ListNodesFixedSizeCollection> {
 
-    private ListNodesFixedSizeCollection(List<ListNodesPage> pages, int collectionSize) {
+    private ListNodesFixedSizeCollection(@Nullable List<ListNodesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14437,7 +16341,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNodesFixedSizeCollection createCollection(
-        List<ListNodesPage> pages, int collectionSize) {
+        @Nullable List<ListNodesPage> pages, int collectionSize) {
       return new ListNodesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14475,9 +16379,11 @@ public class VmwareEngineClient implements BackgroundResource {
           ListExternalAddressesPage> {
 
     private ListExternalAddressesPage(
-        PageContext<ListExternalAddressesRequest, ListExternalAddressesResponse, ExternalAddress>
+        @Nullable
+            PageContext<
+                ListExternalAddressesRequest, ListExternalAddressesResponse, ExternalAddress>
             context,
-        ListExternalAddressesResponse response) {
+        @Nullable ListExternalAddressesResponse response) {
       super(context, response);
     }
 
@@ -14487,15 +16393,19 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListExternalAddressesPage createPage(
-        PageContext<ListExternalAddressesRequest, ListExternalAddressesResponse, ExternalAddress>
+        @Nullable
+            PageContext<
+                ListExternalAddressesRequest, ListExternalAddressesResponse, ExternalAddress>
             context,
-        ListExternalAddressesResponse response) {
+        @Nullable ListExternalAddressesResponse response) {
       return new ListExternalAddressesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExternalAddressesPage> createPageAsync(
-        PageContext<ListExternalAddressesRequest, ListExternalAddressesResponse, ExternalAddress>
+        @Nullable
+            PageContext<
+                ListExternalAddressesRequest, ListExternalAddressesResponse, ExternalAddress>
             context,
         ApiFuture<ListExternalAddressesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -14511,7 +16421,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListExternalAddressesFixedSizeCollection> {
 
     private ListExternalAddressesFixedSizeCollection(
-        List<ListExternalAddressesPage> pages, int collectionSize) {
+        @Nullable List<ListExternalAddressesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14521,7 +16431,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListExternalAddressesFixedSizeCollection createCollection(
-        List<ListExternalAddressesPage> pages, int collectionSize) {
+        @Nullable List<ListExternalAddressesPage> pages, int collectionSize) {
       return new ListExternalAddressesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14564,12 +16474,13 @@ public class VmwareEngineClient implements BackgroundResource {
           FetchNetworkPolicyExternalAddressesPage> {
 
     private FetchNetworkPolicyExternalAddressesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchNetworkPolicyExternalAddressesRequest,
                 FetchNetworkPolicyExternalAddressesResponse,
                 ExternalAddress>
             context,
-        FetchNetworkPolicyExternalAddressesResponse response) {
+        @Nullable FetchNetworkPolicyExternalAddressesResponse response) {
       super(context, response);
     }
 
@@ -14579,18 +16490,20 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected FetchNetworkPolicyExternalAddressesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchNetworkPolicyExternalAddressesRequest,
                 FetchNetworkPolicyExternalAddressesResponse,
                 ExternalAddress>
             context,
-        FetchNetworkPolicyExternalAddressesResponse response) {
+        @Nullable FetchNetworkPolicyExternalAddressesResponse response) {
       return new FetchNetworkPolicyExternalAddressesPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchNetworkPolicyExternalAddressesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchNetworkPolicyExternalAddressesRequest,
                 FetchNetworkPolicyExternalAddressesResponse,
                 ExternalAddress>
@@ -14609,7 +16522,7 @@ public class VmwareEngineClient implements BackgroundResource {
           FetchNetworkPolicyExternalAddressesFixedSizeCollection> {
 
     private FetchNetworkPolicyExternalAddressesFixedSizeCollection(
-        List<FetchNetworkPolicyExternalAddressesPage> pages, int collectionSize) {
+        @Nullable List<FetchNetworkPolicyExternalAddressesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14619,7 +16532,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected FetchNetworkPolicyExternalAddressesFixedSizeCollection createCollection(
-        List<FetchNetworkPolicyExternalAddressesPage> pages, int collectionSize) {
+        @Nullable List<FetchNetworkPolicyExternalAddressesPage> pages, int collectionSize) {
       return new FetchNetworkPolicyExternalAddressesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14650,8 +16563,8 @@ public class VmwareEngineClient implements BackgroundResource {
       extends AbstractPage<ListSubnetsRequest, ListSubnetsResponse, Subnet, ListSubnetsPage> {
 
     private ListSubnetsPage(
-        PageContext<ListSubnetsRequest, ListSubnetsResponse, Subnet> context,
-        ListSubnetsResponse response) {
+        @Nullable PageContext<ListSubnetsRequest, ListSubnetsResponse, Subnet> context,
+        @Nullable ListSubnetsResponse response) {
       super(context, response);
     }
 
@@ -14661,14 +16574,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListSubnetsPage createPage(
-        PageContext<ListSubnetsRequest, ListSubnetsResponse, Subnet> context,
-        ListSubnetsResponse response) {
+        @Nullable PageContext<ListSubnetsRequest, ListSubnetsResponse, Subnet> context,
+        @Nullable ListSubnetsResponse response) {
       return new ListSubnetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSubnetsPage> createPageAsync(
-        PageContext<ListSubnetsRequest, ListSubnetsResponse, Subnet> context,
+        @Nullable PageContext<ListSubnetsRequest, ListSubnetsResponse, Subnet> context,
         ApiFuture<ListSubnetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -14682,7 +16595,8 @@ public class VmwareEngineClient implements BackgroundResource {
           ListSubnetsPage,
           ListSubnetsFixedSizeCollection> {
 
-    private ListSubnetsFixedSizeCollection(List<ListSubnetsPage> pages, int collectionSize) {
+    private ListSubnetsFixedSizeCollection(
+        @Nullable List<ListSubnetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14692,7 +16606,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListSubnetsFixedSizeCollection createCollection(
-        List<ListSubnetsPage> pages, int collectionSize) {
+        @Nullable List<ListSubnetsPage> pages, int collectionSize) {
       return new ListSubnetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14731,10 +16645,11 @@ public class VmwareEngineClient implements BackgroundResource {
           ListExternalAccessRulesPage> {
 
     private ListExternalAccessRulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListExternalAccessRulesRequest, ListExternalAccessRulesResponse, ExternalAccessRule>
             context,
-        ListExternalAccessRulesResponse response) {
+        @Nullable ListExternalAccessRulesResponse response) {
       super(context, response);
     }
 
@@ -14744,16 +16659,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListExternalAccessRulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListExternalAccessRulesRequest, ListExternalAccessRulesResponse, ExternalAccessRule>
             context,
-        ListExternalAccessRulesResponse response) {
+        @Nullable ListExternalAccessRulesResponse response) {
       return new ListExternalAccessRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExternalAccessRulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListExternalAccessRulesRequest, ListExternalAccessRulesResponse, ExternalAccessRule>
             context,
         ApiFuture<ListExternalAccessRulesResponse> futureResponse) {
@@ -14770,7 +16687,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListExternalAccessRulesFixedSizeCollection> {
 
     private ListExternalAccessRulesFixedSizeCollection(
-        List<ListExternalAccessRulesPage> pages, int collectionSize) {
+        @Nullable List<ListExternalAccessRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14780,7 +16697,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListExternalAccessRulesFixedSizeCollection createCollection(
-        List<ListExternalAccessRulesPage> pages, int collectionSize) {
+        @Nullable List<ListExternalAccessRulesPage> pages, int collectionSize) {
       return new ListExternalAccessRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14817,8 +16734,9 @@ public class VmwareEngineClient implements BackgroundResource {
           ListLoggingServersPage> {
 
     private ListLoggingServersPage(
-        PageContext<ListLoggingServersRequest, ListLoggingServersResponse, LoggingServer> context,
-        ListLoggingServersResponse response) {
+        @Nullable PageContext<ListLoggingServersRequest, ListLoggingServersResponse, LoggingServer>
+            context,
+        @Nullable ListLoggingServersResponse response) {
       super(context, response);
     }
 
@@ -14828,14 +16746,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListLoggingServersPage createPage(
-        PageContext<ListLoggingServersRequest, ListLoggingServersResponse, LoggingServer> context,
-        ListLoggingServersResponse response) {
+        @Nullable PageContext<ListLoggingServersRequest, ListLoggingServersResponse, LoggingServer>
+            context,
+        @Nullable ListLoggingServersResponse response) {
       return new ListLoggingServersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLoggingServersPage> createPageAsync(
-        PageContext<ListLoggingServersRequest, ListLoggingServersResponse, LoggingServer> context,
+        @Nullable PageContext<ListLoggingServersRequest, ListLoggingServersResponse, LoggingServer>
+            context,
         ApiFuture<ListLoggingServersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -14850,7 +16770,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListLoggingServersFixedSizeCollection> {
 
     private ListLoggingServersFixedSizeCollection(
-        List<ListLoggingServersPage> pages, int collectionSize) {
+        @Nullable List<ListLoggingServersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14860,7 +16780,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListLoggingServersFixedSizeCollection createCollection(
-        List<ListLoggingServersPage> pages, int collectionSize) {
+        @Nullable List<ListLoggingServersPage> pages, int collectionSize) {
       return new ListLoggingServersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14894,8 +16814,8 @@ public class VmwareEngineClient implements BackgroundResource {
           ListNodeTypesRequest, ListNodeTypesResponse, NodeType, ListNodeTypesPage> {
 
     private ListNodeTypesPage(
-        PageContext<ListNodeTypesRequest, ListNodeTypesResponse, NodeType> context,
-        ListNodeTypesResponse response) {
+        @Nullable PageContext<ListNodeTypesRequest, ListNodeTypesResponse, NodeType> context,
+        @Nullable ListNodeTypesResponse response) {
       super(context, response);
     }
 
@@ -14905,14 +16825,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNodeTypesPage createPage(
-        PageContext<ListNodeTypesRequest, ListNodeTypesResponse, NodeType> context,
-        ListNodeTypesResponse response) {
+        @Nullable PageContext<ListNodeTypesRequest, ListNodeTypesResponse, NodeType> context,
+        @Nullable ListNodeTypesResponse response) {
       return new ListNodeTypesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNodeTypesPage> createPageAsync(
-        PageContext<ListNodeTypesRequest, ListNodeTypesResponse, NodeType> context,
+        @Nullable PageContext<ListNodeTypesRequest, ListNodeTypesResponse, NodeType> context,
         ApiFuture<ListNodeTypesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -14926,7 +16846,8 @@ public class VmwareEngineClient implements BackgroundResource {
           ListNodeTypesPage,
           ListNodeTypesFixedSizeCollection> {
 
-    private ListNodeTypesFixedSizeCollection(List<ListNodeTypesPage> pages, int collectionSize) {
+    private ListNodeTypesFixedSizeCollection(
+        @Nullable List<ListNodeTypesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -14936,7 +16857,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNodeTypesFixedSizeCollection createCollection(
-        List<ListNodeTypesPage> pages, int collectionSize) {
+        @Nullable List<ListNodeTypesPage> pages, int collectionSize) {
       return new ListNodeTypesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -14974,9 +16895,10 @@ public class VmwareEngineClient implements BackgroundResource {
           ListNetworkPeeringsPage> {
 
     private ListNetworkPeeringsPage(
-        PageContext<ListNetworkPeeringsRequest, ListNetworkPeeringsResponse, NetworkPeering>
+        @Nullable
+            PageContext<ListNetworkPeeringsRequest, ListNetworkPeeringsResponse, NetworkPeering>
             context,
-        ListNetworkPeeringsResponse response) {
+        @Nullable ListNetworkPeeringsResponse response) {
       super(context, response);
     }
 
@@ -14986,15 +16908,17 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNetworkPeeringsPage createPage(
-        PageContext<ListNetworkPeeringsRequest, ListNetworkPeeringsResponse, NetworkPeering>
+        @Nullable
+            PageContext<ListNetworkPeeringsRequest, ListNetworkPeeringsResponse, NetworkPeering>
             context,
-        ListNetworkPeeringsResponse response) {
+        @Nullable ListNetworkPeeringsResponse response) {
       return new ListNetworkPeeringsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNetworkPeeringsPage> createPageAsync(
-        PageContext<ListNetworkPeeringsRequest, ListNetworkPeeringsResponse, NetworkPeering>
+        @Nullable
+            PageContext<ListNetworkPeeringsRequest, ListNetworkPeeringsResponse, NetworkPeering>
             context,
         ApiFuture<ListNetworkPeeringsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -15010,7 +16934,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListNetworkPeeringsFixedSizeCollection> {
 
     private ListNetworkPeeringsFixedSizeCollection(
-        List<ListNetworkPeeringsPage> pages, int collectionSize) {
+        @Nullable List<ListNetworkPeeringsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15020,7 +16944,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNetworkPeeringsFixedSizeCollection createCollection(
-        List<ListNetworkPeeringsPage> pages, int collectionSize) {
+        @Nullable List<ListNetworkPeeringsPage> pages, int collectionSize) {
       return new ListNetworkPeeringsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15057,8 +16981,9 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPeeringRoutesPage> {
 
     private ListPeeringRoutesPage(
-        PageContext<ListPeeringRoutesRequest, ListPeeringRoutesResponse, PeeringRoute> context,
-        ListPeeringRoutesResponse response) {
+        @Nullable PageContext<ListPeeringRoutesRequest, ListPeeringRoutesResponse, PeeringRoute>
+            context,
+        @Nullable ListPeeringRoutesResponse response) {
       super(context, response);
     }
 
@@ -15068,14 +16993,16 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPeeringRoutesPage createPage(
-        PageContext<ListPeeringRoutesRequest, ListPeeringRoutesResponse, PeeringRoute> context,
-        ListPeeringRoutesResponse response) {
+        @Nullable PageContext<ListPeeringRoutesRequest, ListPeeringRoutesResponse, PeeringRoute>
+            context,
+        @Nullable ListPeeringRoutesResponse response) {
       return new ListPeeringRoutesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPeeringRoutesPage> createPageAsync(
-        PageContext<ListPeeringRoutesRequest, ListPeeringRoutesResponse, PeeringRoute> context,
+        @Nullable PageContext<ListPeeringRoutesRequest, ListPeeringRoutesResponse, PeeringRoute>
+            context,
         ApiFuture<ListPeeringRoutesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -15090,7 +17017,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPeeringRoutesFixedSizeCollection> {
 
     private ListPeeringRoutesFixedSizeCollection(
-        List<ListPeeringRoutesPage> pages, int collectionSize) {
+        @Nullable List<ListPeeringRoutesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15100,7 +17027,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPeeringRoutesFixedSizeCollection createCollection(
-        List<ListPeeringRoutesPage> pages, int collectionSize) {
+        @Nullable List<ListPeeringRoutesPage> pages, int collectionSize) {
       return new ListPeeringRoutesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15138,9 +17065,11 @@ public class VmwareEngineClient implements BackgroundResource {
           ListHcxActivationKeysPage> {
 
     private ListHcxActivationKeysPage(
-        PageContext<ListHcxActivationKeysRequest, ListHcxActivationKeysResponse, HcxActivationKey>
+        @Nullable
+            PageContext<
+                ListHcxActivationKeysRequest, ListHcxActivationKeysResponse, HcxActivationKey>
             context,
-        ListHcxActivationKeysResponse response) {
+        @Nullable ListHcxActivationKeysResponse response) {
       super(context, response);
     }
 
@@ -15150,15 +17079,19 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListHcxActivationKeysPage createPage(
-        PageContext<ListHcxActivationKeysRequest, ListHcxActivationKeysResponse, HcxActivationKey>
+        @Nullable
+            PageContext<
+                ListHcxActivationKeysRequest, ListHcxActivationKeysResponse, HcxActivationKey>
             context,
-        ListHcxActivationKeysResponse response) {
+        @Nullable ListHcxActivationKeysResponse response) {
       return new ListHcxActivationKeysPage(context, response);
     }
 
     @Override
     public ApiFuture<ListHcxActivationKeysPage> createPageAsync(
-        PageContext<ListHcxActivationKeysRequest, ListHcxActivationKeysResponse, HcxActivationKey>
+        @Nullable
+            PageContext<
+                ListHcxActivationKeysRequest, ListHcxActivationKeysResponse, HcxActivationKey>
             context,
         ApiFuture<ListHcxActivationKeysResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -15174,7 +17107,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListHcxActivationKeysFixedSizeCollection> {
 
     private ListHcxActivationKeysFixedSizeCollection(
-        List<ListHcxActivationKeysPage> pages, int collectionSize) {
+        @Nullable List<ListHcxActivationKeysPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15184,7 +17117,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListHcxActivationKeysFixedSizeCollection createCollection(
-        List<ListHcxActivationKeysPage> pages, int collectionSize) {
+        @Nullable List<ListHcxActivationKeysPage> pages, int collectionSize) {
       return new ListHcxActivationKeysFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15221,8 +17154,10 @@ public class VmwareEngineClient implements BackgroundResource {
           ListNetworkPoliciesPage> {
 
     private ListNetworkPoliciesPage(
-        PageContext<ListNetworkPoliciesRequest, ListNetworkPoliciesResponse, NetworkPolicy> context,
-        ListNetworkPoliciesResponse response) {
+        @Nullable
+            PageContext<ListNetworkPoliciesRequest, ListNetworkPoliciesResponse, NetworkPolicy>
+            context,
+        @Nullable ListNetworkPoliciesResponse response) {
       super(context, response);
     }
 
@@ -15232,14 +17167,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNetworkPoliciesPage createPage(
-        PageContext<ListNetworkPoliciesRequest, ListNetworkPoliciesResponse, NetworkPolicy> context,
-        ListNetworkPoliciesResponse response) {
+        @Nullable
+            PageContext<ListNetworkPoliciesRequest, ListNetworkPoliciesResponse, NetworkPolicy>
+            context,
+        @Nullable ListNetworkPoliciesResponse response) {
       return new ListNetworkPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNetworkPoliciesPage> createPageAsync(
-        PageContext<ListNetworkPoliciesRequest, ListNetworkPoliciesResponse, NetworkPolicy> context,
+        @Nullable
+            PageContext<ListNetworkPoliciesRequest, ListNetworkPoliciesResponse, NetworkPolicy>
+            context,
         ApiFuture<ListNetworkPoliciesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -15254,7 +17193,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListNetworkPoliciesFixedSizeCollection> {
 
     private ListNetworkPoliciesFixedSizeCollection(
-        List<ListNetworkPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListNetworkPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15264,7 +17203,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListNetworkPoliciesFixedSizeCollection createCollection(
-        List<ListNetworkPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListNetworkPoliciesPage> pages, int collectionSize) {
       return new ListNetworkPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15306,12 +17245,13 @@ public class VmwareEngineClient implements BackgroundResource {
           ListManagementDnsZoneBindingsPage> {
 
     private ListManagementDnsZoneBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListManagementDnsZoneBindingsRequest,
                 ListManagementDnsZoneBindingsResponse,
                 ManagementDnsZoneBinding>
             context,
-        ListManagementDnsZoneBindingsResponse response) {
+        @Nullable ListManagementDnsZoneBindingsResponse response) {
       super(context, response);
     }
 
@@ -15321,18 +17261,20 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListManagementDnsZoneBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListManagementDnsZoneBindingsRequest,
                 ListManagementDnsZoneBindingsResponse,
                 ManagementDnsZoneBinding>
             context,
-        ListManagementDnsZoneBindingsResponse response) {
+        @Nullable ListManagementDnsZoneBindingsResponse response) {
       return new ListManagementDnsZoneBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListManagementDnsZoneBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListManagementDnsZoneBindingsRequest,
                 ListManagementDnsZoneBindingsResponse,
                 ManagementDnsZoneBinding>
@@ -15351,7 +17293,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListManagementDnsZoneBindingsFixedSizeCollection> {
 
     private ListManagementDnsZoneBindingsFixedSizeCollection(
-        List<ListManagementDnsZoneBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListManagementDnsZoneBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15361,7 +17303,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListManagementDnsZoneBindingsFixedSizeCollection createCollection(
-        List<ListManagementDnsZoneBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListManagementDnsZoneBindingsPage> pages, int collectionSize) {
       return new ListManagementDnsZoneBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15402,12 +17344,13 @@ public class VmwareEngineClient implements BackgroundResource {
           ListVmwareEngineNetworksPage> {
 
     private ListVmwareEngineNetworksPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListVmwareEngineNetworksRequest,
                 ListVmwareEngineNetworksResponse,
                 VmwareEngineNetwork>
             context,
-        ListVmwareEngineNetworksResponse response) {
+        @Nullable ListVmwareEngineNetworksResponse response) {
       super(context, response);
     }
 
@@ -15417,18 +17360,20 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListVmwareEngineNetworksPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListVmwareEngineNetworksRequest,
                 ListVmwareEngineNetworksResponse,
                 VmwareEngineNetwork>
             context,
-        ListVmwareEngineNetworksResponse response) {
+        @Nullable ListVmwareEngineNetworksResponse response) {
       return new ListVmwareEngineNetworksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVmwareEngineNetworksPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListVmwareEngineNetworksRequest,
                 ListVmwareEngineNetworksResponse,
                 VmwareEngineNetwork>
@@ -15447,7 +17392,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListVmwareEngineNetworksFixedSizeCollection> {
 
     private ListVmwareEngineNetworksFixedSizeCollection(
-        List<ListVmwareEngineNetworksPage> pages, int collectionSize) {
+        @Nullable List<ListVmwareEngineNetworksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15457,7 +17402,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListVmwareEngineNetworksFixedSizeCollection createCollection(
-        List<ListVmwareEngineNetworksPage> pages, int collectionSize) {
+        @Nullable List<ListVmwareEngineNetworksPage> pages, int collectionSize) {
       return new ListVmwareEngineNetworksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15496,10 +17441,11 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPrivateConnectionsPage> {
 
     private ListPrivateConnectionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPrivateConnectionsRequest, ListPrivateConnectionsResponse, PrivateConnection>
             context,
-        ListPrivateConnectionsResponse response) {
+        @Nullable ListPrivateConnectionsResponse response) {
       super(context, response);
     }
 
@@ -15509,16 +17455,18 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPrivateConnectionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPrivateConnectionsRequest, ListPrivateConnectionsResponse, PrivateConnection>
             context,
-        ListPrivateConnectionsResponse response) {
+        @Nullable ListPrivateConnectionsResponse response) {
       return new ListPrivateConnectionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPrivateConnectionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPrivateConnectionsRequest, ListPrivateConnectionsResponse, PrivateConnection>
             context,
         ApiFuture<ListPrivateConnectionsResponse> futureResponse) {
@@ -15535,7 +17483,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPrivateConnectionsFixedSizeCollection> {
 
     private ListPrivateConnectionsFixedSizeCollection(
-        List<ListPrivateConnectionsPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateConnectionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15545,7 +17493,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPrivateConnectionsFixedSizeCollection createCollection(
-        List<ListPrivateConnectionsPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateConnectionsPage> pages, int collectionSize) {
       return new ListPrivateConnectionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15588,12 +17536,13 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPrivateConnectionPeeringRoutesPage> {
 
     private ListPrivateConnectionPeeringRoutesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPrivateConnectionPeeringRoutesRequest,
                 ListPrivateConnectionPeeringRoutesResponse,
                 PeeringRoute>
             context,
-        ListPrivateConnectionPeeringRoutesResponse response) {
+        @Nullable ListPrivateConnectionPeeringRoutesResponse response) {
       super(context, response);
     }
 
@@ -15603,18 +17552,20 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPrivateConnectionPeeringRoutesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPrivateConnectionPeeringRoutesRequest,
                 ListPrivateConnectionPeeringRoutesResponse,
                 PeeringRoute>
             context,
-        ListPrivateConnectionPeeringRoutesResponse response) {
+        @Nullable ListPrivateConnectionPeeringRoutesResponse response) {
       return new ListPrivateConnectionPeeringRoutesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPrivateConnectionPeeringRoutesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPrivateConnectionPeeringRoutesRequest,
                 ListPrivateConnectionPeeringRoutesResponse,
                 PeeringRoute>
@@ -15633,7 +17584,7 @@ public class VmwareEngineClient implements BackgroundResource {
           ListPrivateConnectionPeeringRoutesFixedSizeCollection> {
 
     private ListPrivateConnectionPeeringRoutesFixedSizeCollection(
-        List<ListPrivateConnectionPeeringRoutesPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateConnectionPeeringRoutesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15643,7 +17594,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListPrivateConnectionPeeringRoutesFixedSizeCollection createCollection(
-        List<ListPrivateConnectionPeeringRoutesPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateConnectionPeeringRoutesPage> pages, int collectionSize) {
       return new ListPrivateConnectionPeeringRoutesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -15677,8 +17628,8 @@ public class VmwareEngineClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -15688,14 +17639,14 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -15709,7 +17660,8 @@ public class VmwareEngineClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -15719,7 +17671,7 @@ public class VmwareEngineClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

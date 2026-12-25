@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -62,7 +63,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
  *     ModelMonitoringServiceClient.create()) {
  *   ModelMonitorName name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -89,7 +90,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createModelMonitorAsync(CreateModelMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createModelMonitorAsync(LocationName parent, ModelMonitor modelMonitor)
  *           <li><p> createModelMonitorAsync(String parent, ModelMonitor modelMonitor)
@@ -109,7 +110,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateModelMonitorAsync(UpdateModelMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateModelMonitorAsync(ModelMonitor modelMonitor, FieldMask updateMask)
  *      </ul>
@@ -167,7 +168,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteModelMonitorAsync(DeleteModelMonitorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteModelMonitorAsync(ModelMonitorName name)
  *           <li><p> deleteModelMonitorAsync(String name)
@@ -245,7 +246,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteModelMonitoringJobAsync(DeleteModelMonitoringJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteModelMonitoringJobAsync(ModelMonitoringJobName name)
  *           <li><p> deleteModelMonitoringJobAsync(String name)
@@ -375,8 +376,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ModelMonitoringServiceSettings
  * to create(). For example:
@@ -388,13 +390,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ModelMonitoringServiceSettings modelMonitoringServiceSettings =
  *     ModelMonitoringServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ModelMonitoringServiceClient modelMonitoringServiceClient =
  *     ModelMonitoringServiceClient.create(modelMonitoringServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelMonitoringServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -404,11 +409,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ModelMonitoringServiceSettings modelMonitoringServiceSettings =
  *     ModelMonitoringServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ModelMonitoringServiceClient modelMonitoringServiceClient =
  *     ModelMonitoringServiceClient.create(modelMonitoringServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelMonitoringServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -417,7 +425,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ModelMonitoringServiceClient implements BackgroundResource {
-  private final ModelMonitoringServiceSettings settings;
+  private final @Nullable ModelMonitoringServiceSettings settings;
   private final ModelMonitoringServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -461,7 +469,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final ModelMonitoringServiceSettings getSettings() {
+  public final @Nullable ModelMonitoringServiceSettings getSettings() {
     return settings;
   }
 
@@ -481,6 +489,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Creates a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -488,7 +506,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -501,10 +519,9 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the Location to create the ModelMonitor in.
    *     Format: `projects/{project}/locations/{location}`
    * @param modelMonitor Required. The ModelMonitor to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ModelMonitor, CreateModelMonitorOperationMetadata>
-      createModelMonitorAsync(LocationName parent, ModelMonitor modelMonitor) {
+      createModelMonitorAsync(@Nullable LocationName parent, ModelMonitor modelMonitor) {
     CreateModelMonitorRequest request =
         CreateModelMonitorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -517,6 +534,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Creates a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -524,7 +551,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -537,7 +564,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the Location to create the ModelMonitor in.
    *     Format: `projects/{project}/locations/{location}`
    * @param modelMonitor Required. The ModelMonitor to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ModelMonitor, CreateModelMonitorOperationMetadata>
       createModelMonitorAsync(String parent, ModelMonitor modelMonitor) {
@@ -553,6 +579,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Creates a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -560,7 +596,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitorRequest request =
@@ -574,7 +610,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ModelMonitor, CreateModelMonitorOperationMetadata>
       createModelMonitorAsync(CreateModelMonitorRequest request) {
@@ -583,7 +618,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createModelMonitorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -592,7 +636,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitorRequest request =
@@ -616,7 +660,15 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createModelMonitorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}.
+   *
+   * <p>Creates a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -625,7 +677,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitorRequest request =
@@ -649,6 +701,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Updates a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -656,7 +718,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitor modelMonitor = ModelMonitor.newBuilder().build();
@@ -669,7 +731,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @param modelMonitor Required. The model monitoring configuration which replaces the resource on
    *     the server.
    * @param updateMask Required. Mask specifying which fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ModelMonitor, UpdateModelMonitorOperationMetadata>
       updateModelMonitorAsync(ModelMonitor modelMonitor, FieldMask updateMask) {
@@ -685,6 +746,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Updates a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -692,7 +763,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   UpdateModelMonitorRequest request =
@@ -705,7 +776,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ModelMonitor, UpdateModelMonitorOperationMetadata>
       updateModelMonitorAsync(UpdateModelMonitorRequest request) {
@@ -714,7 +784,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateModelMonitorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -723,7 +802,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   UpdateModelMonitorRequest request =
@@ -746,7 +825,15 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateModelMonitorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}.
+   *
+   * <p>Updates a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -755,7 +842,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   UpdateModelMonitorRequest request =
@@ -785,7 +872,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -797,7 +884,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/modelMonitors/{model_monitor}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ModelMonitor getModelMonitor(ModelMonitorName name) {
+  public final ModelMonitor getModelMonitor(@Nullable ModelMonitorName name) {
     GetModelMonitorRequest request =
         GetModelMonitorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getModelMonitor(request);
@@ -814,7 +901,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -842,7 +929,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitorRequest request =
@@ -862,7 +949,13 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getModelMonitor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Gets a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -871,7 +964,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitorRequest request =
@@ -900,7 +993,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -915,7 +1008,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListModelMonitorsPagedResponse listModelMonitors(LocationName parent) {
+  public final ListModelMonitorsPagedResponse listModelMonitors(@Nullable LocationName parent) {
     ListModelMonitorsRequest request =
         ListModelMonitorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -934,7 +1027,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -966,7 +1059,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitorsRequest request =
@@ -1002,7 +1095,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitorsRequest request =
@@ -1029,7 +1122,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ModelMonitors in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listModelMonitors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Lists ModelMonitors in a Location.
    *
    * <p>Sample code:
    *
@@ -1038,7 +1138,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitorsRequest request =
@@ -1074,6 +1174,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1081,7 +1191,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -1091,10 +1201,9 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the ModelMonitor resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/modelMonitords/{model_monitor}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteModelMonitorAsync(
-      ModelMonitorName name) {
+      @Nullable ModelMonitorName name) {
     DeleteModelMonitorRequest request =
         DeleteModelMonitorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1106,6 +1215,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1113,7 +1232,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -1123,7 +1242,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the ModelMonitor resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/modelMonitords/{model_monitor}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteModelMonitorAsync(
       String name) {
@@ -1136,6 +1254,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelMonitor.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1143,7 +1271,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitorRequest request =
@@ -1156,7 +1284,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteModelMonitorAsync(
       DeleteModelMonitorRequest request) {
@@ -1165,7 +1292,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteModelMonitorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -1174,7 +1310,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitorRequest request =
@@ -1196,7 +1332,15 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ModelMonitor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteModelMonitorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}.
+   *
+   * <p>Deletes a ModelMonitor.
    *
    * <p>Sample code:
    *
@@ -1205,7 +1349,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitorRequest request =
@@ -1235,7 +1379,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -1251,7 +1395,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ModelMonitoringJob createModelMonitoringJob(
-      ModelMonitorName parent, ModelMonitoringJob modelMonitoringJob) {
+      @Nullable ModelMonitorName parent, ModelMonitoringJob modelMonitoringJob) {
     CreateModelMonitoringJobRequest request =
         CreateModelMonitoringJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1271,7 +1415,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -1307,7 +1451,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitoringJobRequest request =
@@ -1331,7 +1475,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ModelMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createModelMonitoringJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Creates a ModelMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -1340,7 +1491,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   CreateModelMonitoringJobRequest request =
@@ -1373,7 +1524,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitoringJobName name =
@@ -1387,7 +1538,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/modelMonitors/{model_monitor}/modelMonitoringJobs/{model_monitoring_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ModelMonitoringJob getModelMonitoringJob(ModelMonitoringJobName name) {
+  public final ModelMonitoringJob getModelMonitoringJob(@Nullable ModelMonitoringJobName name) {
     GetModelMonitoringJobRequest request =
         GetModelMonitoringJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1406,7 +1557,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name =
@@ -1438,7 +1589,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitoringJobRequest request =
@@ -1461,7 +1612,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ModelMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getModelMonitoringJob(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Gets a ModelMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -1470,7 +1628,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetModelMonitoringJobRequest request =
@@ -1506,7 +1664,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]");
@@ -1522,7 +1680,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListModelMonitoringJobsPagedResponse listModelMonitoringJobs(
-      ModelMonitorName parent) {
+      @Nullable ModelMonitorName parent) {
     ListModelMonitoringJobsRequest request =
         ListModelMonitoringJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1544,7 +1702,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String parent = ModelMonitorName.of("[PROJECT]", "[LOCATION]", "[MODEL_MONITOR]").toString();
@@ -1579,7 +1737,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitoringJobsRequest request =
@@ -1620,7 +1778,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitoringJobsRequest request =
@@ -1648,7 +1806,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ModelMonitoringJobs. Callers may choose to read across multiple Monitors as per
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listModelMonitoringJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Lists ModelMonitoringJobs. Callers may choose to read across multiple Monitors as per
    * [AIP-159](https://google.aip.dev/159) by using '-' (the hyphen or dash character) as a wildcard
    * character instead of modelMonitor id in the parent. Format
    * `projects/{project_id}/locations/{location}/moodelMonitors/-/modelMonitoringJobs`
@@ -1660,7 +1825,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListModelMonitoringJobsRequest request =
@@ -1697,6 +1862,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1704,7 +1879,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitoringJobName name =
@@ -1716,10 +1891,9 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the model monitoring job to delete. Format:
    *     `projects/{project}/locations/{location}/modelMonitors/{model_monitor}/modelMonitoringJobs/{model_monitoring_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteModelMonitoringJobAsync(
-      ModelMonitoringJobName name) {
+      @Nullable ModelMonitoringJobName name) {
     DeleteModelMonitoringJobRequest request =
         DeleteModelMonitoringJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1731,6 +1905,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1738,7 +1922,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String name =
@@ -1751,7 +1935,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the model monitoring job to delete. Format:
    *     `projects/{project}/locations/{location}/modelMonitors/{model_monitor}/modelMonitoringJobs/{model_monitoring_job}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteModelMonitoringJobAsync(
       String name) {
@@ -1764,6 +1947,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
   /**
    * Deletes a ModelMonitoringJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1771,7 +1964,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitoringJobRequest request =
@@ -1786,7 +1979,6 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteModelMonitoringJobAsync(
       DeleteModelMonitoringJobRequest request) {
@@ -1795,7 +1987,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ModelMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteModelMonitoringJobAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a ModelMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -1804,7 +2005,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitoringJobRequest request =
@@ -1830,7 +2031,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ModelMonitoringJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteModelMonitoringJobAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ModelMonitoringServiceSettings}.
+   *
+   * <p>Deletes a ModelMonitoringJob.
    *
    * <p>Sample code:
    *
@@ -1839,7 +2049,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   DeleteModelMonitoringJobRequest request =
@@ -1872,7 +2082,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName modelMonitor =
@@ -1889,7 +2099,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchModelMonitoringStatsPagedResponse searchModelMonitoringStats(
-      ModelMonitorName modelMonitor) {
+      @Nullable ModelMonitorName modelMonitor) {
     SearchModelMonitoringStatsRequest request =
         SearchModelMonitoringStatsRequest.newBuilder()
             .setModelMonitor(modelMonitor == null ? null : modelMonitor.toString())
@@ -1908,7 +2118,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String modelMonitor =
@@ -1942,7 +2152,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringStatsRequest request =
@@ -1980,7 +2190,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringStatsRequest request =
@@ -2011,7 +2221,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches Model Monitoring Stats generated within a given time window.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchModelMonitoringStats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Searches Model Monitoring Stats generated within a given time window.
    *
    * <p>Sample code:
    *
@@ -2020,7 +2237,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringStatsRequest request =
@@ -2064,7 +2281,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ModelMonitorName modelMonitor =
@@ -2081,7 +2298,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchModelMonitoringAlertsPagedResponse searchModelMonitoringAlerts(
-      ModelMonitorName modelMonitor) {
+      @Nullable ModelMonitorName modelMonitor) {
     SearchModelMonitoringAlertsRequest request =
         SearchModelMonitoringAlertsRequest.newBuilder()
             .setModelMonitor(modelMonitor == null ? null : modelMonitor.toString())
@@ -2100,7 +2317,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   String modelMonitor =
@@ -2134,7 +2351,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringAlertsRequest request =
@@ -2174,7 +2391,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringAlertsRequest request =
@@ -2207,7 +2424,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Model Monitoring alerts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchModelMonitoringAlerts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Returns the Model Monitoring alerts.
    *
    * <p>Sample code:
    *
@@ -2216,7 +2440,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SearchModelMonitoringAlertsRequest request =
@@ -2263,7 +2487,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2297,7 +2521,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2323,7 +2547,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2332,7 +2563,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2373,7 +2604,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2390,7 +2621,13 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2399,7 +2636,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2427,7 +2664,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2452,7 +2689,13 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -2463,7 +2706,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2498,7 +2741,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2522,7 +2765,13 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -2532,7 +2781,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2570,7 +2819,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -2595,8 +2844,15 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ModelMonitoringServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -2609,7 +2865,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelMonitoringServiceClient modelMonitoringServiceClient =
    *     ModelMonitoringServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -2694,8 +2950,9 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           ListModelMonitorsPage> {
 
     private ListModelMonitorsPage(
-        PageContext<ListModelMonitorsRequest, ListModelMonitorsResponse, ModelMonitor> context,
-        ListModelMonitorsResponse response) {
+        @Nullable PageContext<ListModelMonitorsRequest, ListModelMonitorsResponse, ModelMonitor>
+            context,
+        @Nullable ListModelMonitorsResponse response) {
       super(context, response);
     }
 
@@ -2705,14 +2962,16 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelMonitorsPage createPage(
-        PageContext<ListModelMonitorsRequest, ListModelMonitorsResponse, ModelMonitor> context,
-        ListModelMonitorsResponse response) {
+        @Nullable PageContext<ListModelMonitorsRequest, ListModelMonitorsResponse, ModelMonitor>
+            context,
+        @Nullable ListModelMonitorsResponse response) {
       return new ListModelMonitorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListModelMonitorsPage> createPageAsync(
-        PageContext<ListModelMonitorsRequest, ListModelMonitorsResponse, ModelMonitor> context,
+        @Nullable PageContext<ListModelMonitorsRequest, ListModelMonitorsResponse, ModelMonitor>
+            context,
         ApiFuture<ListModelMonitorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2727,7 +2986,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           ListModelMonitorsFixedSizeCollection> {
 
     private ListModelMonitorsFixedSizeCollection(
-        List<ListModelMonitorsPage> pages, int collectionSize) {
+        @Nullable List<ListModelMonitorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2737,7 +2996,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelMonitorsFixedSizeCollection createCollection(
-        List<ListModelMonitorsPage> pages, int collectionSize) {
+        @Nullable List<ListModelMonitorsPage> pages, int collectionSize) {
       return new ListModelMonitorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2776,10 +3035,11 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           ListModelMonitoringJobsPage> {
 
     private ListModelMonitoringJobsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListModelMonitoringJobsRequest, ListModelMonitoringJobsResponse, ModelMonitoringJob>
             context,
-        ListModelMonitoringJobsResponse response) {
+        @Nullable ListModelMonitoringJobsResponse response) {
       super(context, response);
     }
 
@@ -2789,16 +3049,18 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelMonitoringJobsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListModelMonitoringJobsRequest, ListModelMonitoringJobsResponse, ModelMonitoringJob>
             context,
-        ListModelMonitoringJobsResponse response) {
+        @Nullable ListModelMonitoringJobsResponse response) {
       return new ListModelMonitoringJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListModelMonitoringJobsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListModelMonitoringJobsRequest, ListModelMonitoringJobsResponse, ModelMonitoringJob>
             context,
         ApiFuture<ListModelMonitoringJobsResponse> futureResponse) {
@@ -2815,7 +3077,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           ListModelMonitoringJobsFixedSizeCollection> {
 
     private ListModelMonitoringJobsFixedSizeCollection(
-        List<ListModelMonitoringJobsPage> pages, int collectionSize) {
+        @Nullable List<ListModelMonitoringJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2825,7 +3087,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelMonitoringJobsFixedSizeCollection createCollection(
-        List<ListModelMonitoringJobsPage> pages, int collectionSize) {
+        @Nullable List<ListModelMonitoringJobsPage> pages, int collectionSize) {
       return new ListModelMonitoringJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2866,12 +3128,13 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           SearchModelMonitoringStatsPage> {
 
     private SearchModelMonitoringStatsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelMonitoringStatsRequest,
                 SearchModelMonitoringStatsResponse,
                 ModelMonitoringStats>
             context,
-        SearchModelMonitoringStatsResponse response) {
+        @Nullable SearchModelMonitoringStatsResponse response) {
       super(context, response);
     }
 
@@ -2881,18 +3144,20 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected SearchModelMonitoringStatsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelMonitoringStatsRequest,
                 SearchModelMonitoringStatsResponse,
                 ModelMonitoringStats>
             context,
-        SearchModelMonitoringStatsResponse response) {
+        @Nullable SearchModelMonitoringStatsResponse response) {
       return new SearchModelMonitoringStatsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchModelMonitoringStatsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelMonitoringStatsRequest,
                 SearchModelMonitoringStatsResponse,
                 ModelMonitoringStats>
@@ -2911,7 +3176,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           SearchModelMonitoringStatsFixedSizeCollection> {
 
     private SearchModelMonitoringStatsFixedSizeCollection(
-        List<SearchModelMonitoringStatsPage> pages, int collectionSize) {
+        @Nullable List<SearchModelMonitoringStatsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2921,7 +3186,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected SearchModelMonitoringStatsFixedSizeCollection createCollection(
-        List<SearchModelMonitoringStatsPage> pages, int collectionSize) {
+        @Nullable List<SearchModelMonitoringStatsPage> pages, int collectionSize) {
       return new SearchModelMonitoringStatsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2963,12 +3228,13 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           SearchModelMonitoringAlertsPage> {
 
     private SearchModelMonitoringAlertsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelMonitoringAlertsRequest,
                 SearchModelMonitoringAlertsResponse,
                 ModelMonitoringAlert>
             context,
-        SearchModelMonitoringAlertsResponse response) {
+        @Nullable SearchModelMonitoringAlertsResponse response) {
       super(context, response);
     }
 
@@ -2978,18 +3244,20 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected SearchModelMonitoringAlertsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelMonitoringAlertsRequest,
                 SearchModelMonitoringAlertsResponse,
                 ModelMonitoringAlert>
             context,
-        SearchModelMonitoringAlertsResponse response) {
+        @Nullable SearchModelMonitoringAlertsResponse response) {
       return new SearchModelMonitoringAlertsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchModelMonitoringAlertsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchModelMonitoringAlertsRequest,
                 SearchModelMonitoringAlertsResponse,
                 ModelMonitoringAlert>
@@ -3008,7 +3276,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           SearchModelMonitoringAlertsFixedSizeCollection> {
 
     private SearchModelMonitoringAlertsFixedSizeCollection(
-        List<SearchModelMonitoringAlertsPage> pages, int collectionSize) {
+        @Nullable List<SearchModelMonitoringAlertsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3018,7 +3286,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected SearchModelMonitoringAlertsFixedSizeCollection createCollection(
-        List<SearchModelMonitoringAlertsPage> pages, int collectionSize) {
+        @Nullable List<SearchModelMonitoringAlertsPage> pages, int collectionSize) {
       return new SearchModelMonitoringAlertsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3052,8 +3320,8 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3063,14 +3331,14 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3084,7 +3352,8 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3094,7 +3363,7 @@ public class ModelMonitoringServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

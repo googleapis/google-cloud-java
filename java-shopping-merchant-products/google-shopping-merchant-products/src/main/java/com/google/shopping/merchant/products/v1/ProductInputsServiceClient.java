@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,7 +40,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProductInputsServiceClient productInputsServiceClient =
  *     ProductInputsServiceClient.create()) {
  *   InsertProductInputRequest request =
@@ -123,8 +124,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProductInputsServiceSettings
  * to create(). For example:
@@ -136,13 +138,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProductInputsServiceSettings productInputsServiceSettings =
  *     ProductInputsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProductInputsServiceClient productInputsServiceClient =
  *     ProductInputsServiceClient.create(productInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productInputsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -152,11 +157,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProductInputsServiceSettings productInputsServiceSettings =
  *     ProductInputsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProductInputsServiceClient productInputsServiceClient =
  *     ProductInputsServiceClient.create(productInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productInputsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -167,11 +175,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProductInputsServiceSettings productInputsServiceSettings =
  *     ProductInputsServiceSettings.newHttpJsonBuilder().build();
  * ProductInputsServiceClient productInputsServiceClient =
  *     ProductInputsServiceClient.create(productInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productInputsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -179,7 +189,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ProductInputsServiceClient implements BackgroundResource {
-  private final ProductInputsServiceSettings settings;
+  private final @Nullable ProductInputsServiceSettings settings;
   private final ProductInputsServiceStub stub;
 
   /** Constructs an instance of ProductInputsServiceClient with default settings. */
@@ -219,7 +229,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ProductInputsServiceSettings getSettings() {
+  public final @Nullable ProductInputsServiceSettings getSettings() {
     return settings;
   }
 
@@ -248,7 +258,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   InsertProductInputRequest request =
@@ -270,7 +280,14 @@ public class ProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * [Uploads a product input to your Merchant Center
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertProductInput(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductInputsServiceSettings}.
+   *
+   * <p>[Uploads a product input to your Merchant Center
    * account](/merchant/api/guides/products/add-manage#add_a_product). You must have a products
    * [data source](/merchant/api/guides/data-sources/api-sources#create-primary-data-source) to be
    * able to insert a product. The unique identifier of the data source is passed as a query
@@ -289,7 +306,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   InsertProductInputRequest request =
@@ -324,7 +341,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   ProductInput productInput = ProductInput.newBuilder().build();
@@ -373,7 +390,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   UpdateProductInputRequest request =
@@ -395,7 +412,14 @@ public class ProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the existing product input in your Merchant Center account. The name of the product
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProductInput(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductInputsServiceSettings}.
+   *
+   * <p>Updates the existing product input in your Merchant Center account. The name of the product
    * input to update is taken from the `name` field within the `ProductInput` resource.
    *
    * <p>After inserting, updating, or deleting a product input, it may take several minutes before
@@ -408,7 +432,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   UpdateProductInputRequest request =
@@ -442,7 +466,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   ProductInputName name = ProductInputName.of("[ACCOUNT]", "[PRODUCTINPUT]");
@@ -477,7 +501,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    *     formats.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteProductInput(ProductInputName name) {
+  public final void deleteProductInput(@Nullable ProductInputName name) {
     DeleteProductInputRequest request =
         DeleteProductInputRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -499,7 +523,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   String name = ProductInputName.of("[ACCOUNT]", "[PRODUCTINPUT]").toString();
@@ -554,7 +578,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   DeleteProductInputRequest request =
@@ -575,7 +599,14 @@ public class ProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a product input from your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteProductInput(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductInputsServiceSettings}.
+   *
+   * <p>Deletes a product input from your Merchant Center account.
    *
    * <p>After inserting, updating, or deleting a product input, it may take several minutes before
    * the processed product can be retrieved.
@@ -587,7 +618,7 @@ public class ProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductInputsServiceClient productInputsServiceClient =
    *     ProductInputsServiceClient.create()) {
    *   DeleteProductInputRequest request =

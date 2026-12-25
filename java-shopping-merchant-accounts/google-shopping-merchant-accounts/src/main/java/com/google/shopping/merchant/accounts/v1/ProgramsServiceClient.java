@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -44,6 +45,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>This service exposes methods to retrieve a business's participation in all available programs,
  * in addition to methods for explicitly enabling or disabling participation in each program.
  *
+ * <p>For more information, see [Manage
+ * programs](https://developers.google.com/merchant/api/guides/programs/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -52,7 +56,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
  *   ProgramName name = ProgramName.of("[ACCOUNT]", "[PROGRAM]");
  *   Program response = programsServiceClient.getProgram(name);
@@ -111,7 +115,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> EnableProgram</td>
- *      <td><p> Enable participation in the specified program for the account.</td>
+ *      <td><p> Enable participation in the specified program for the account.
+ * <p>  Executing this method requires administrator access. If the program is already enabled, this method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without making changes.
+ * <p>  Before calling this method, check eligibility with [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account isn't eligible to participate in the program (for example, [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method returns a `FAILED_PRECONDITION` error. For more information about error response formats and error reasons, see [Handle error responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error messages](https://developers.google.com/merchant/api/guides/error-messages).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -152,8 +158,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProgramsServiceSettings to
  * create(). For example:
@@ -165,13 +172,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProgramsServiceSettings programsServiceSettings =
  *     ProgramsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProgramsServiceClient programsServiceClient =
  *     ProgramsServiceClient.create(programsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * programsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -181,11 +191,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProgramsServiceSettings programsServiceSettings =
  *     ProgramsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProgramsServiceClient programsServiceClient =
  *     ProgramsServiceClient.create(programsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * programsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -196,11 +209,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProgramsServiceSettings programsServiceSettings =
  *     ProgramsServiceSettings.newHttpJsonBuilder().build();
  * ProgramsServiceClient programsServiceClient =
  *     ProgramsServiceClient.create(programsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * programsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -208,7 +223,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ProgramsServiceClient implements BackgroundResource {
-  private final ProgramsServiceSettings settings;
+  private final @Nullable ProgramsServiceSettings settings;
   private final ProgramsServiceStub stub;
 
   /** Constructs an instance of ProgramsServiceClient with default settings. */
@@ -248,7 +263,7 @@ public class ProgramsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ProgramsServiceSettings getSettings() {
+  public final @Nullable ProgramsServiceSettings getSettings() {
     return settings;
   }
 
@@ -267,7 +282,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   ProgramName name = ProgramName.of("[ACCOUNT]", "[PROGRAM]");
    *   Program response = programsServiceClient.getProgram(name);
@@ -279,7 +294,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    *     `accounts/123456/programs/free-listings`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Program getProgram(ProgramName name) {
+  public final Program getProgram(@Nullable ProgramName name) {
     GetProgramRequest request =
         GetProgramRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProgram(request);
@@ -296,7 +311,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   String name = ProgramName.of("[ACCOUNT]", "[PROGRAM]").toString();
    *   Program response = programsServiceClient.getProgram(name);
@@ -324,7 +339,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   GetProgramRequest request =
    *       GetProgramRequest.newBuilder()
@@ -343,7 +358,13 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified program for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProgram(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProgramsServiceSettings}.
+   *
+   * <p>Retrieves the specified program for the account.
    *
    * <p>Sample code:
    *
@@ -352,7 +373,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   GetProgramRequest request =
    *       GetProgramRequest.newBuilder()
@@ -379,7 +400,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (Program element : programsServiceClient.listPrograms(parent).iterateAll()) {
@@ -392,7 +413,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProgramsPagedResponse listPrograms(AccountName parent) {
+  public final ListProgramsPagedResponse listPrograms(@Nullable AccountName parent) {
     ListProgramsRequest request =
         ListProgramsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -411,7 +432,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (Program element : programsServiceClient.listPrograms(parent).iterateAll()) {
@@ -440,7 +461,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   ListProgramsRequest request =
    *       ListProgramsRequest.newBuilder()
@@ -472,7 +493,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   ListProgramsRequest request =
    *       ListProgramsRequest.newBuilder()
@@ -496,7 +517,14 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves all programs for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrograms(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProgramsServiceSettings}.
+   *
+   * <p>Retrieves all programs for the account.
    *
    * <p>Sample code:
    *
@@ -505,7 +533,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   ListProgramsRequest request =
    *       ListProgramsRequest.newBuilder()
@@ -536,6 +564,19 @@ public class ProgramsServiceClient implements BackgroundResource {
   /**
    * Enable participation in the specified program for the account.
    *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -543,7 +584,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   ProgramName name = ProgramName.of("[ACCOUNT]", "[PROGRAM]");
    *   Program response = programsServiceClient.enableProgram(name);
@@ -555,7 +596,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    *     `accounts/123456/programs/free-listings`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Program enableProgram(ProgramName name) {
+  public final Program enableProgram(@Nullable ProgramName name) {
     EnableProgramRequest request =
         EnableProgramRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return enableProgram(request);
@@ -565,6 +606,19 @@ public class ProgramsServiceClient implements BackgroundResource {
   /**
    * Enable participation in the specified program for the account.
    *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -572,7 +626,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   String name = ProgramName.of("[ACCOUNT]", "[PROGRAM]").toString();
    *   Program response = programsServiceClient.enableProgram(name);
@@ -593,6 +647,19 @@ public class ProgramsServiceClient implements BackgroundResource {
   /**
    * Enable participation in the specified program for the account.
    *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -600,7 +667,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   EnableProgramRequest request =
    *       EnableProgramRequest.newBuilder()
@@ -619,7 +686,26 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable participation in the specified program for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableProgram(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProgramsServiceSettings}.
+   *
+   * <p>Enable participation in the specified program for the account.
+   *
+   * <p>Executing this method requires administrator access. If the program is already enabled, this
+   * method returns the current [Program][google.shopping.merchant.accounts.v1.Program] without
+   * making changes.
+   *
+   * <p>Before calling this method, check eligibility with
+   * [GetProgram][google.shopping.merchant.accounts.v1.ProgramsService.GetProgram]. If the account
+   * isn't eligible to participate in the program (for example,
+   * [state][google.shopping.merchant.accounts.v1.Program.state] is `NOT_ELIGIBLE`), this method
+   * returns a `FAILED_PRECONDITION` error. For more information about error response formats and
+   * error reasons, see [Handle error
+   * responses](https://developers.google.com/merchant/api/guides/error-handling) and [Error
+   * messages](https://developers.google.com/merchant/api/guides/error-messages).
    *
    * <p>Sample code:
    *
@@ -628,7 +714,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   EnableProgramRequest request =
    *       EnableProgramRequest.newBuilder()
@@ -655,7 +741,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   ProgramName name = ProgramName.of("[ACCOUNT]", "[PROGRAM]");
    *   Program response = programsServiceClient.disableProgram(name);
@@ -667,7 +753,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    *     `accounts/123456/programs/free-listings`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Program disableProgram(ProgramName name) {
+  public final Program disableProgram(@Nullable ProgramName name) {
     DisableProgramRequest request =
         DisableProgramRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return disableProgram(request);
@@ -684,7 +770,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   String name = ProgramName.of("[ACCOUNT]", "[PROGRAM]").toString();
    *   Program response = programsServiceClient.disableProgram(name);
@@ -712,7 +798,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   DisableProgramRequest request =
    *       DisableProgramRequest.newBuilder()
@@ -731,7 +817,13 @@ public class ProgramsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable participation in the specified program for the account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableProgram(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProgramsServiceSettings}.
+   *
+   * <p>Disable participation in the specified program for the account.
    *
    * <p>Sample code:
    *
@@ -740,7 +832,7 @@ public class ProgramsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
    *   DisableProgramRequest request =
    *       DisableProgramRequest.newBuilder()
@@ -815,8 +907,8 @@ public class ProgramsServiceClient implements BackgroundResource {
       extends AbstractPage<ListProgramsRequest, ListProgramsResponse, Program, ListProgramsPage> {
 
     private ListProgramsPage(
-        PageContext<ListProgramsRequest, ListProgramsResponse, Program> context,
-        ListProgramsResponse response) {
+        @Nullable PageContext<ListProgramsRequest, ListProgramsResponse, Program> context,
+        @Nullable ListProgramsResponse response) {
       super(context, response);
     }
 
@@ -826,14 +918,14 @@ public class ProgramsServiceClient implements BackgroundResource {
 
     @Override
     protected ListProgramsPage createPage(
-        PageContext<ListProgramsRequest, ListProgramsResponse, Program> context,
-        ListProgramsResponse response) {
+        @Nullable PageContext<ListProgramsRequest, ListProgramsResponse, Program> context,
+        @Nullable ListProgramsResponse response) {
       return new ListProgramsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProgramsPage> createPageAsync(
-        PageContext<ListProgramsRequest, ListProgramsResponse, Program> context,
+        @Nullable PageContext<ListProgramsRequest, ListProgramsResponse, Program> context,
         ApiFuture<ListProgramsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -847,7 +939,8 @@ public class ProgramsServiceClient implements BackgroundResource {
           ListProgramsPage,
           ListProgramsFixedSizeCollection> {
 
-    private ListProgramsFixedSizeCollection(List<ListProgramsPage> pages, int collectionSize) {
+    private ListProgramsFixedSizeCollection(
+        @Nullable List<ListProgramsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -857,7 +950,7 @@ public class ProgramsServiceClient implements BackgroundResource {
 
     @Override
     protected ListProgramsFixedSizeCollection createCollection(
-        List<ListProgramsPage> pages, int collectionSize) {
+        @Nullable List<ListProgramsPage> pages, int collectionSize) {
       return new ListProgramsFixedSizeCollection(pages, collectionSize);
     }
   }

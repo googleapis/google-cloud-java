@@ -32,12 +32,15 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Google BigQuery Dataset information. A dataset is a grouping mechanism that holds zero or more
- * tables. Datasets are the lowest level unit of access control; you cannot control access at the
- * table level.
+ * tables. Access controls can be configured at the dataset level as well as on individual resources
+ * such as tables and views.
  *
+ * @see <a href="https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam">
+ *     Control access to resources with IAM</a>
  * @see <a href="https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#datasets">
  *     Managing Jobs, Datasets, and Projects</a>
  */
@@ -78,6 +81,7 @@ public class DatasetInfo implements Serializable {
   private final String storageBillingModel;
   private final Long maxTimeTravelHours;
   private final Annotations resourceTags;
+  private final @Nullable Boolean isCaseInsensitive;
 
   /** A builder for {@code DatasetInfo} objects. */
   public abstract static class Builder {
@@ -88,7 +92,7 @@ public class DatasetInfo implements Serializable {
     /**
      * Sets the dataset's access control configuration.
      *
-     * @see <a href="https://cloud.google.com/bigquery/access-control">Access Control</a>
+     * @see <a href="https://docs.cloud.google.com/bigquery/docs/access-control">Access Control</a>
      */
     public abstract Builder setAcl(List<Acl> acl);
 
@@ -123,7 +127,8 @@ public class DatasetInfo implements Serializable {
      * Sets the geographic location where the dataset should reside. This property is experimental
      * and might be subject to change or removed.
      *
-     * @see <a href="https://cloud.google.com/bigquery/docs/reference/v2/datasets#location">Dataset
+     * @see <a
+     *     href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#Dataset.FIELDS.location">Dataset
      *     Location</a>
      */
     public abstract Builder setLocation(String location);
@@ -180,24 +185,46 @@ public class DatasetInfo implements Serializable {
      * do not have explicit collation specified. A change to this field affects only tables created
      * afterwards, and does not alter the existing tables. The following values are supported:
      *
-     * <p>* 'und:ci': undetermined locale, case insensitive. * '': empty string. Default to
-     * case-sensitive behavior. (-- A wrapper is used here because it is possible to set the value
-     * to the empty string. --) (-- api-linter: standard-fields=disabled --)
+     * <ul>
+     *   <li>{@code 'und:ci'}: undetermined locale, case insensitive.
+     *   <li>{@code ''}: empty string. Default to case-sensitive behavior.
+     * </ul>
      */
     public abstract Builder setDefaultCollation(String defaultCollation);
 
     /**
-     * Optional. The <a href="https://cloud.google.com/bigquery/docs/tags">tags</a> attached to this
-     * dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format,
-     * for example "123456789012/environment" where 123456789012 is the ID of the parent
+     * Optional. The <a href="https://docs.cloud.google.com/bigquery/docs/tags">tags</a> attached to
+     * this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced
+     * format, for example "123456789012/environment" where 123456789012 is the ID of the parent
      * organization or project resource for this tag key. Tag value is expected to be the short
      * name, for example "Production".
      *
-     * @see <a href="https://cloud.google.com/iam/docs/tags-access-control#definitions">Tag
+     * @see <a href="https://docs.cloud.google.com/iam/docs/tags-access-control#definitions">Tag
      *     definitions</a> for more details.
      * @param resourceTags resourceTags or {@code null} for none
      */
     public abstract Builder setResourceTags(Map<String, String> resourceTags);
+
+    /**
+     * Optional. Sets whether the dataset and its table names are case-insensitive. By default,
+     * BigQuery treats dataset and table names as case-sensitive ({@code false}). This field does
+     * not affect routine references.
+     *
+     * <p>Passing {@code null} clears any value previously set on this builder (so {@link
+     * DatasetInfo#getIsCaseInsensitive()} returns {@code null}) and omits the field from requests.
+     * With {@link BigQuery#create(DatasetInfo, BigQuery.DatasetOption[])}, omitting the field uses
+     * BigQuery's default ({@code false}).
+     *
+     * <p>With {@link BigQuery#update(DatasetInfo, BigQuery.DatasetOption[])} or {@link
+     * com.google.cloud.bigquery.Dataset#update(BigQuery.DatasetOption[])}, omitting it leaves the
+     * dataset's existing setting in BigQuery unchanged. Pass {@code false} to explicitly request
+     * case-sensitive behavior.
+     *
+     * @param isCaseInsensitive {@code true} for case-insensitive, {@code false} for case-sensitive,
+     *     or {@code null} to clear the value on this builder and omit the field from requests
+     * @return this builder
+     */
+    public abstract Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive);
 
     /** Creates a {@code DatasetInfo} object. */
     public abstract DatasetInfo build();
@@ -224,6 +251,7 @@ public class DatasetInfo implements Serializable {
     private String storageBillingModel;
     private Long maxTimeTravelHours;
     private Annotations resourceTags = Annotations.ZERO;
+    private @Nullable Boolean isCaseInsensitive;
 
     BuilderImpl() {}
 
@@ -247,6 +275,7 @@ public class DatasetInfo implements Serializable {
       this.storageBillingModel = datasetInfo.storageBillingModel;
       this.maxTimeTravelHours = datasetInfo.maxTimeTravelHours;
       this.resourceTags = datasetInfo.resourceTags;
+      this.isCaseInsensitive = datasetInfo.isCaseInsensitive;
     }
 
     BuilderImpl(com.google.api.services.bigquery.model.Dataset datasetPb) {
@@ -288,6 +317,7 @@ public class DatasetInfo implements Serializable {
       this.storageBillingModel = datasetPb.getStorageBillingModel();
       this.maxTimeTravelHours = datasetPb.getMaxTimeTravelHours();
       this.resourceTags = Annotations.fromPb(datasetPb.getResourceTags());
+      this.isCaseInsensitive = datasetPb.getIsCaseInsensitive();
     }
 
     @Override
@@ -413,6 +443,12 @@ public class DatasetInfo implements Serializable {
     }
 
     @Override
+    public Builder setIsCaseInsensitive(@Nullable Boolean isCaseInsensitive) {
+      this.isCaseInsensitive = isCaseInsensitive;
+      return this;
+    }
+
+    @Override
     public DatasetInfo build() {
       return new DatasetInfo(this);
     }
@@ -438,6 +474,7 @@ public class DatasetInfo implements Serializable {
     storageBillingModel = builder.storageBillingModel;
     maxTimeTravelHours = builder.maxTimeTravelHours;
     resourceTags = builder.resourceTags;
+    isCaseInsensitive = builder.isCaseInsensitive;
   }
 
   /** Returns the dataset identity. */
@@ -448,7 +485,16 @@ public class DatasetInfo implements Serializable {
   /**
    * Returns the dataset's access control configuration.
    *
-   * <p>Update the ACLs for a dataset.
+   * <p>Each {@link Acl} entry is immutable. Calling {@code acls.add(...)} appends a new entry to
+   * the dataset's access list; to modify an existing {@link Acl} (for example, to change its {@link
+   * Acl.Role} or {@link Acl.Expr} condition), remove the existing entry from the copied list and
+   * add a new {@link Acl}.
+   *
+   * <p>Apply the updated list via {@link BigQuery#update(DatasetInfo, BigQuery.DatasetOption[])}.
+   * When reading or updating conditional ACLs ({@link Acl.Expr}), pass {@link
+   * BigQuery.DatasetOption#accessPolicyVersion(Integer)} to {@code getDataset} and {@code update}.
+   *
+   * <p>Append a new ACL entry to a dataset:
    *
    * <pre>{@code
    * Dataset dataset = bigquery.getDataset(DatasetId.of("my_dataset"));
@@ -463,7 +509,9 @@ public class DatasetInfo implements Serializable {
    * bigquery.update(builder.build());  // API request.
    * }</pre>
    *
-   * @see <a href="https://cloud.google.com/bigquery/access-control">Access Control</a>
+   * @see <a href="https://docs.cloud.google.com/bigquery/docs/access-control">Access Control</a>
+   * @see <a href="https://docs.cloud.google.com/bigquery/docs/conditions">Control access with IAM
+   *     Conditions</a>
    */
   public List<Acl> getAcl() {
     return acl;
@@ -530,9 +578,7 @@ public class DatasetInfo implements Serializable {
   /**
    * Returns the geographic location where the dataset should reside.
    *
-   * @see <a
-   *     href="https://cloud.google.com/bigquery/docs/managing_jobs_datasets_projects#dataset-location">
-   *     Dataset Location</a>
+   * @see <a href="https://docs.cloud.google.com/bigquery/docs/locations">Dataset Location</a>
    */
   public String getLocation() {
     return location;
@@ -549,7 +595,8 @@ public class DatasetInfo implements Serializable {
   /**
    * Return a map for labels applied to the dataset.
    *
-   * @see <a href="https://cloud.google.com/bigquery/docs/labeling-datasets">Labeling Datasets</a>
+   * @see <a href="https://docs.cloud.google.com/bigquery/docs/adding-labels#adding_dataset_labels">
+   *     Labeling Datasets</a>
    */
   public Map<String, String> getLabels() {
     return labels.userMap();
@@ -580,18 +627,33 @@ public class DatasetInfo implements Serializable {
   }
 
   /**
-   * Optional. The <a href="https://cloud.google.com/bigquery/docs/tags">tags</a> attached to this
-   * dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format, for
-   * example "123456789012/environment" where 123456789012 is the ID of the parent organization or
-   * project resource for this tag key. Tag value is expected to be the short name, for example
+   * Optional. The <a href="https://docs.cloud.google.com/bigquery/docs/tags">tags</a> attached to
+   * this dataset. Tag keys are globally unique. Tag key is expected to be in the namespaced format,
+   * for example "123456789012/environment" where 123456789012 is the ID of the parent organization
+   * or project resource for this tag key. Tag value is expected to be the short name, for example
    * "Production".
    *
-   * @see <a href="https://cloud.google.com/iam/docs/tags-access-control#definitions">Tag
+   * @see <a href="https://docs.cloud.google.com/iam/docs/tags-access-control#definitions">Tag
    *     definitions</a> for more details.
    * @return value or {@code null} for none
    */
   public Map<String, String> getResourceTags() {
     return resourceTags.userMap();
+  }
+
+  /**
+   * Returns whether the dataset and its table names are case-insensitive. Defaults to {@code false}
+   * in BigQuery. This field does not affect routine references.
+   *
+   * <p>Callers that require this value should fetch the dataset with {@link BigQuery#getDataset}
+   * (including {@link BigQuery.DatasetField#IS_CASE_INSENSITIVE} when projecting fields).
+   *
+   * @return {@code true} if case-insensitive, {@code false} if case-sensitive, or {@code null} if
+   *     unset or not returned by the service (for example, when excluded by a field projection or
+   *     returned by {@link BigQuery#listDatasets})
+   */
+  public @Nullable Boolean getIsCaseInsensitive() {
+    return isCaseInsensitive;
   }
 
   /**
@@ -629,6 +691,7 @@ public class DatasetInfo implements Serializable {
         .add("storageBillingModel", storageBillingModel)
         .add("maxTimeTravelHours", maxTimeTravelHours)
         .add("resourceTags", resourceTags)
+        .add("isCaseInsensitive", isCaseInsensitive)
         .toString();
   }
 
@@ -717,6 +780,9 @@ public class DatasetInfo implements Serializable {
       datasetPb.setMaxTimeTravelHours(maxTimeTravelHours);
     }
     datasetPb.setResourceTags(resourceTags.toPb());
+    if (isCaseInsensitive != null) {
+      datasetPb.setIsCaseInsensitive(isCaseInsensitive);
+    }
     return datasetPb;
   }
 

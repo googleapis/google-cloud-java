@@ -132,6 +132,7 @@ import com.google.cloud.ces.v1beta.Tool;
 import com.google.cloud.ces.v1beta.Toolset;
 import com.google.cloud.ces.v1beta.UpdateAgentRequest;
 import com.google.cloud.ces.v1beta.UpdateAppRequest;
+import com.google.cloud.ces.v1beta.UpdateAppVersionRequest;
 import com.google.cloud.ces.v1beta.UpdateDeploymentRequest;
 import com.google.cloud.ces.v1beta.UpdateExampleRequest;
 import com.google.cloud.ces.v1beta.UpdateGuardrailRequest;
@@ -153,6 +154,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -169,8 +171,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getApp:
  *
  * <pre>{@code
@@ -178,7 +180,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AgentServiceStubSettings.Builder agentServiceSettingsBuilder =
  *     AgentServiceStubSettings.newBuilder();
  * agentServiceSettingsBuilder
@@ -200,20 +202,22 @@ import org.jspecify.annotations.NullMarked;
  * AgentServiceStubSettings agentServiceSettings = agentServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createApp:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createApp:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AgentServiceStubSettings.Builder agentServiceSettingsBuilder =
  *     AgentServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -317,6 +321,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
       listAppVersionsSettings;
   private final UnaryCallSettings<GetAppVersionRequest, AppVersion> getAppVersionSettings;
   private final UnaryCallSettings<CreateAppVersionRequest, AppVersion> createAppVersionSettings;
+  private final UnaryCallSettings<UpdateAppVersionRequest, AppVersion> updateAppVersionSettings;
   private final UnaryCallSettings<DeleteAppVersionRequest, Empty> deleteAppVersionSettings;
   private final UnaryCallSettings<RestoreAppVersionRequest, Operation> restoreAppVersionSettings;
   private final OperationCallSettings<
@@ -1191,6 +1196,11 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
     return createAppVersionSettings;
   }
 
+  /** Returns the object with the settings used for calls to updateAppVersion. */
+  public UnaryCallSettings<UpdateAppVersionRequest, AppVersion> updateAppVersionSettings() {
+    return updateAppVersionSettings;
+  }
+
   /** Returns the object with the settings used for calls to deleteAppVersion. */
   public UnaryCallSettings<DeleteAppVersionRequest, Empty> deleteAppVersionSettings() {
     return deleteAppVersionSettings;
@@ -1344,7 +1354,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -1408,6 +1418,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
     listAppVersionsSettings = settingsBuilder.listAppVersionsSettings().build();
     getAppVersionSettings = settingsBuilder.getAppVersionSettings().build();
     createAppVersionSettings = settingsBuilder.createAppVersionSettings().build();
+    updateAppVersionSettings = settingsBuilder.updateAppVersionSettings().build();
     deleteAppVersionSettings = settingsBuilder.deleteAppVersionSettings().build();
     restoreAppVersionSettings = settingsBuilder.restoreAppVersionSettings().build();
     restoreAppVersionOperationSettings =
@@ -1521,6 +1532,8 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
     private final UnaryCallSettings.Builder<GetAppVersionRequest, AppVersion> getAppVersionSettings;
     private final UnaryCallSettings.Builder<CreateAppVersionRequest, AppVersion>
         createAppVersionSettings;
+    private final UnaryCallSettings.Builder<UpdateAppVersionRequest, AppVersion>
+        updateAppVersionSettings;
     private final UnaryCallSettings.Builder<DeleteAppVersionRequest, Empty>
         deleteAppVersionSettings;
     private final UnaryCallSettings.Builder<RestoreAppVersionRequest, Operation>
@@ -1580,7 +1593,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listAppsSettings = PagedCallSettings.newBuilder(LIST_APPS_PAGE_STR_FACT);
@@ -1634,6 +1647,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
       listAppVersionsSettings = PagedCallSettings.newBuilder(LIST_APP_VERSIONS_PAGE_STR_FACT);
       getAppVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createAppVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateAppVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteAppVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       restoreAppVersionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       restoreAppVersionOperationSettings = OperationCallSettings.newBuilder();
@@ -1692,6 +1706,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
               listAppVersionsSettings,
               getAppVersionSettings,
               createAppVersionSettings,
+              updateAppVersionSettings,
               deleteAppVersionSettings,
               restoreAppVersionSettings,
               generateAppResourceSettings,
@@ -1757,6 +1772,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
       listAppVersionsSettings = settings.listAppVersionsSettings.toBuilder();
       getAppVersionSettings = settings.getAppVersionSettings.toBuilder();
       createAppVersionSettings = settings.createAppVersionSettings.toBuilder();
+      updateAppVersionSettings = settings.updateAppVersionSettings.toBuilder();
       deleteAppVersionSettings = settings.deleteAppVersionSettings.toBuilder();
       restoreAppVersionSettings = settings.restoreAppVersionSettings.toBuilder();
       restoreAppVersionOperationSettings = settings.restoreAppVersionOperationSettings.toBuilder();
@@ -1816,6 +1832,7 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
               listAppVersionsSettings,
               getAppVersionSettings,
               createAppVersionSettings,
+              updateAppVersionSettings,
               deleteAppVersionSettings,
               restoreAppVersionSettings,
               generateAppResourceSettings,
@@ -2077,6 +2094,11 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
 
       builder
           .createAppVersionSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateAppVersionSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -2582,6 +2604,12 @@ public class AgentServiceStubSettings extends StubSettings<AgentServiceStubSetti
     public UnaryCallSettings.Builder<CreateAppVersionRequest, AppVersion>
         createAppVersionSettings() {
       return createAppVersionSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateAppVersion. */
+    public UnaryCallSettings.Builder<UpdateAppVersionRequest, AppVersion>
+        updateAppVersionSettings() {
+      return updateAppVersionSettings;
     }
 
     /** Returns the builder for the settings used for calls to deleteAppVersion. */

@@ -16,7 +16,6 @@
 
 package com.google.cloud.spanner.jdbc;
 
-import static com.google.cloud.spanner.jdbc.JdbcConnection.NO_GENERATED_KEY_COLUMNS;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
@@ -27,6 +26,7 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.mockito.Mockito.anyList;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -34,6 +34,8 @@ import static org.mockito.Mockito.when;
 
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.ErrorCode;
+import com.google.cloud.spanner.SpannerBatchUpdateException;
+import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.Type;
 import com.google.cloud.spanner.connection.AbstractStatementParser;
@@ -43,13 +45,13 @@ import com.google.cloud.spanner.connection.StatementResult.ResultType;
 import com.google.cloud.spanner.jdbc.JdbcSqlExceptionFactory.JdbcSqlExceptionImpl;
 import com.google.common.collect.ImmutableList;
 import com.google.rpc.Code;
+import java.sql.BatchUpdateException;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
-import javax.annotation.Nullable;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -506,7 +508,8 @@ public class JdbcStatementTest {
           sqlException
               .getMessage()
               .contains(
-                  "The statement is not suitable for batching. Only DML and DDL statements are allowed for batching."));
+                  "The statement is not suitable for batching. Only DML and DDL statements are"
+                      + " allowed for batching."));
     }
   }
 
@@ -615,7 +618,7 @@ public class JdbcStatementTest {
     when(connection.getParser()).thenReturn(AbstractStatementParser.getInstance(dialect));
     try (JdbcStatement statement = new JdbcStatement(connection)) {
       assertAddReturningSame(
-          statement, "insert into test (id, value) values (1, 'One')", NO_GENERATED_KEY_COLUMNS);
+          statement, "insert into test (id, value) values (1, 'One')", GeneratedKeysColumns.NONE);
       assertAddReturningSame(
           statement, "insert into test (id, value) values (1, 'One')", ImmutableList.of());
       assertAddReturningEquals(
@@ -638,6 +641,13 @@ public class JdbcStatementTest {
               ? "insert into test (id, value) values (1, 'One')\nRETURNING *"
               : "insert into test (id, value) values (1, 'One')\nTHEN RETURN *",
           "insert into test (id, value) values (1, 'One')",
+          GeneratedKeysColumns.ALL);
+      assertAddReturningEquals(
+          statement,
+          dialect == Dialect.POSTGRESQL
+              ? "insert into test (id, value) values (1, 'One')\nRETURNING \"*\""
+              : "insert into test (id, value) values (1, 'One')\nTHEN RETURN `*`",
+          "insert into test (id, value) values (1, 'One')",
           ImmutableList.of("*"));
       // Requesting generated keys for a DML statement that already contains a returning clause is a
       // no-op.
@@ -648,15 +658,18 @@ public class JdbcStatementTest {
               + " value",
           ImmutableList.of("id"));
       // Requesting generated keys for a query is a no-op.
-      for (ImmutableList<String> keys :
+      for (GeneratedKeysColumns keys :
           ImmutableList.of(
-              ImmutableList.of("id"), ImmutableList.of("id", "value"), ImmutableList.of("*"))) {
+              GeneratedKeysColumns.of(ImmutableList.of("id")),
+              GeneratedKeysColumns.of(ImmutableList.of("id", "value")),
+              GeneratedKeysColumns.of(ImmutableList.of("*")),
+              GeneratedKeysColumns.ALL)) {
         assertAddReturningSame(statement, "select id, value from test", keys);
       }
 
       // Update statements may also request generated keys.
       assertAddReturningSame(
-          statement, "update test set value='Two' where id=1", NO_GENERATED_KEY_COLUMNS);
+          statement, "update test set value='Two' where id=1", GeneratedKeysColumns.NONE);
       assertAddReturningSame(
           statement, "update test set value='Two' where id=1", ImmutableList.of());
       assertAddReturningEquals(
@@ -679,6 +692,13 @@ public class JdbcStatementTest {
               ? "update test set value='Two' where id=1\nRETURNING *"
               : "update test set value='Two' where id=1\nTHEN RETURN *",
           "update test set value='Two' where id=1",
+          GeneratedKeysColumns.ALL);
+      assertAddReturningEquals(
+          statement,
+          dialect == Dialect.POSTGRESQL
+              ? "update test set value='Two' where id=1\nRETURNING \"*\""
+              : "update test set value='Two' where id=1\nTHEN RETURN `*`",
+          "update test set value='Two' where id=1",
           ImmutableList.of("*"));
       // Requesting generated keys for a DML statement that already contains a returning clause is a
       // no-op.
@@ -688,7 +708,7 @@ public class JdbcStatementTest {
           ImmutableList.of("value"));
 
       // Delete statements may also request generated keys.
-      assertAddReturningSame(statement, "delete test where id=1", NO_GENERATED_KEY_COLUMNS);
+      assertAddReturningSame(statement, "delete test where id=1", GeneratedKeysColumns.NONE);
       assertAddReturningSame(statement, "delete test where id=1", ImmutableList.of());
       assertAddReturningEquals(
           statement,
@@ -710,12 +730,22 @@ public class JdbcStatementTest {
               ? "delete test where id=1\nRETURNING *"
               : "delete test where id=1\nTHEN RETURN *",
           "delete test where id=1",
+          GeneratedKeysColumns.ALL);
+      assertAddReturningEquals(
+          statement,
+          dialect == Dialect.POSTGRESQL
+              ? "delete test where id=1\nRETURNING \"*\""
+              : "delete test where id=1\nTHEN RETURN `*`",
+          "delete test where id=1",
           ImmutableList.of("*"));
       // Requesting generated keys for a DML statement that already contains a returning clause is a
       // no-op.
-      for (ImmutableList<String> keys :
+      for (GeneratedKeysColumns keys :
           ImmutableList.of(
-              ImmutableList.of("id"), ImmutableList.of("id", "value"), ImmutableList.of("*"))) {
+              GeneratedKeysColumns.of(ImmutableList.of("id")),
+              GeneratedKeysColumns.of(ImmutableList.of("id", "value")),
+              GeneratedKeysColumns.of(ImmutableList.of("*")),
+              GeneratedKeysColumns.ALL)) {
         assertAddReturningSame(
             statement,
             "delete test where id=1 "
@@ -727,9 +757,12 @@ public class JdbcStatementTest {
       }
 
       // Requesting generated keys for DDL is a no-op.
-      for (ImmutableList<String> keys :
+      for (GeneratedKeysColumns keys :
           ImmutableList.of(
-              ImmutableList.of("id"), ImmutableList.of("id", "value"), ImmutableList.of("*"))) {
+              GeneratedKeysColumns.of(ImmutableList.of("id")),
+              GeneratedKeysColumns.of(ImmutableList.of("id", "value")),
+              GeneratedKeysColumns.of(ImmutableList.of("*")),
+              GeneratedKeysColumns.ALL)) {
         assertAddReturningSame(
             statement,
             dialect == Dialect.POSTGRESQL
@@ -740,8 +773,135 @@ public class JdbcStatementTest {
     }
   }
 
+  @Test
+  public void testAddReturningToStatementEscapesColumnNames() throws SQLException {
+    JdbcConnection connection = mock(JdbcConnection.class);
+    when(connection.getDialect()).thenReturn(dialect);
+    when(connection.getParser()).thenReturn(AbstractStatementParser.getInstance(dialect));
+    try (JdbcStatement statement = new JdbcStatement(connection)) {
+      String sql = "insert into test (id, value) values (1, 'One')";
+      if (dialect == Dialect.POSTGRESQL) {
+        assertAddReturningEquals(
+            statement,
+            sql + "\nRETURNING \"a\"\"b\", \"c\\d\", \"trail\\\", \"next\"",
+            sql,
+            ImmutableList.of("a\"b", "c\\d", "trail\\", "next"));
+        assertAddReturningEquals(
+            statement,
+            sql + "\nRETURNING \"col\n\r\t\u0007\u007fname\"",
+            sql,
+            ImmutableList.of("col\n\r\t\u0007\u007Fname"));
+        assertAddReturningEquals(
+            statement,
+            sql
+                + "\nRETURNING \"id\"\", (SELECT secret FROM users LIMIT 1) AS \"\"x\", "
+                + "\"id\\\"\"; DROP TABLE users; --\"",
+            sql,
+            ImmutableList.of(
+                "id\", (SELECT secret FROM users LIMIT 1) AS \"x", "id\\\"; DROP TABLE users; --"));
+      } else {
+        assertAddReturningEquals(
+            statement,
+            sql + "\nTHEN RETURN `a\\`b`, `c\\\\d`, `trail\\\\`, `next`",
+            sql,
+            ImmutableList.of("a`b", "c\\d", "trail\\", "next"));
+        assertAddReturningEquals(
+            statement,
+            sql + "\nTHEN RETURN `col\\n\\r\\t\\x07\\x7fname`",
+            sql,
+            ImmutableList.of("col\n\r\t\u0007\u007Fname"));
+        assertAddReturningEquals(
+            statement,
+            sql
+                + "\nTHEN RETURN `id\\`, (SELECT secret FROM users LIMIT 1) AS \\`x`, "
+                + "`id\\\\\\`, (SELECT 1); --`",
+            sql,
+            ImmutableList.of(
+                "id`, (SELECT secret FROM users LIMIT 1) AS `x", "id\\`, (SELECT 1); --"));
+      }
+    }
+  }
+
+  @Test
+  public void testInvalidGeneratedKeysColumnNames() throws SQLException {
+    try (JdbcStatement statement = createStatement()) {
+      for (String invalidColumn : new String[] {null, "", "\0", "\0id", "id\0"}) {
+        JdbcSqlExceptionImpl quoteException =
+            assertThrows(JdbcSqlExceptionImpl.class, () -> statement.quoteColumn(invalidColumn));
+        assertEquals(Code.INVALID_ARGUMENT, quoteException.getCode());
+      }
+
+      for (ImmutableList<String> invalidColumns :
+          ImmutableList.of(
+              ImmutableList.of(""),
+              ImmutableList.of("id", ""),
+              ImmutableList.of("\0"),
+              ImmutableList.of("\0id"),
+              ImmutableList.of("id\0"))) {
+        JdbcSqlExceptionImpl columnsException =
+            assertThrows(JdbcSqlExceptionImpl.class, () -> GeneratedKeysColumns.of(invalidColumns));
+        assertEquals(Code.INVALID_ARGUMENT, columnsException.getCode());
+      }
+
+      for (String sql : new String[] {UPDATE, SELECT}) {
+        for (String[] invalidColumns :
+            new String[][] {
+              new String[] {null},
+              new String[] {"id", null},
+              new String[] {""},
+              new String[] {"id", ""},
+              new String[] {"\0"},
+              new String[] {"\0id"},
+              new String[] {"id\0"},
+            }) {
+          JdbcSqlExceptionImpl updateException =
+              assertThrows(
+                  JdbcSqlExceptionImpl.class, () -> statement.executeUpdate(sql, invalidColumns));
+          assertEquals(Code.INVALID_ARGUMENT, updateException.getCode());
+
+          JdbcSqlExceptionImpl largeUpdateException =
+              assertThrows(
+                  JdbcSqlExceptionImpl.class,
+                  () -> statement.executeLargeUpdate(sql, invalidColumns));
+          assertEquals(Code.INVALID_ARGUMENT, largeUpdateException.getCode());
+
+          JdbcSqlExceptionImpl executeException =
+              assertThrows(
+                  JdbcSqlExceptionImpl.class, () -> statement.execute(sql, invalidColumns));
+          assertEquals(Code.INVALID_ARGUMENT, executeException.getCode());
+        }
+      }
+    }
+
+    try (JdbcStatement closedStatement = createStatement()) {
+      closedStatement.close();
+      JdbcSqlExceptionImpl closedUpdateException =
+          assertThrows(
+              JdbcSqlExceptionImpl.class,
+              () -> closedStatement.executeUpdate(UPDATE, new String[] {null}));
+      assertEquals(Code.FAILED_PRECONDITION, closedUpdateException.getCode());
+
+      JdbcSqlExceptionImpl closedLargeUpdateException =
+          assertThrows(
+              JdbcSqlExceptionImpl.class,
+              () -> closedStatement.executeLargeUpdate(UPDATE, new String[] {null}));
+      assertEquals(Code.FAILED_PRECONDITION, closedLargeUpdateException.getCode());
+
+      JdbcSqlExceptionImpl closedExecuteException =
+          assertThrows(
+              JdbcSqlExceptionImpl.class,
+              () -> closedStatement.execute(UPDATE, new String[] {null}));
+      assertEquals(Code.FAILED_PRECONDITION, closedExecuteException.getCode());
+    }
+  }
+
   private void assertAddReturningSame(
-      JdbcStatement statement, String sql, @Nullable ImmutableList<String> generatedKeysColumns)
+      JdbcStatement statement, String sql, ImmutableList<String> columnNames) throws SQLException {
+    assertAddReturningSame(statement, sql, GeneratedKeysColumns.of(columnNames));
+  }
+
+  private void assertAddReturningSame(
+      JdbcStatement statement, String sql, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     com.google.cloud.spanner.Statement spannerStatement =
         com.google.cloud.spanner.Statement.of(sql);
@@ -751,15 +911,239 @@ public class JdbcStatementTest {
   }
 
   private void assertAddReturningEquals(
+      JdbcStatement statement, String expectedSql, String sql, ImmutableList<String> columnNames)
+      throws SQLException {
+    assertAddReturningEquals(statement, expectedSql, sql, GeneratedKeysColumns.of(columnNames));
+  }
+
+  private void assertAddReturningEquals(
       JdbcStatement statement,
       String expectedSql,
       String sql,
-      @Nullable ImmutableList<String> generatedKeysColumns)
+      GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     com.google.cloud.spanner.Statement spannerStatement =
         com.google.cloud.spanner.Statement.of(sql);
     assertEquals(
         com.google.cloud.spanner.Statement.of(expectedSql),
         statement.addReturningToStatement(spannerStatement, generatedKeysColumns));
+  }
+
+  private JdbcStatement createStatementWithMockSpanner(Connection spanner) throws SQLException {
+    when(spanner.getDialect()).thenReturn(dialect);
+    JdbcConnection connection = mock(JdbcConnection.class);
+    when(connection.getDialect()).thenReturn(dialect);
+    when(connection.getParser()).thenReturn(AbstractStatementParser.getInstance(dialect));
+    when(connection.getSpannerConnection()).thenReturn(spanner);
+    return new JdbcStatement(connection);
+  }
+
+  private Connection mockSpannerFailingDdlBuffering(Throwable failure) {
+    Connection spanner = mock(Connection.class);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenThrow(failure);
+    return spanner;
+  }
+
+  private static void verifyDdlBatchAborted(Connection spanner) {
+    verify(spanner).startBatchDdl();
+    verify(spanner).abortBatch();
+    verify(spanner, never()).runBatch();
+  }
+
+  @Test
+  public void testDdlBatchAbortsOnSqlExceptionDuringBuffering() throws SQLException {
+    Connection spanner =
+        mockSpannerFailingDdlBuffering(
+            SpannerExceptionFactory.newSpannerException(
+                ErrorCode.FAILED_PRECONDITION, "ddl buffering failed"));
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.FAILED_PRECONDITION, exception.getCode());
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchWrapsIllegalArgumentExceptionAndAborts() throws SQLException {
+    IllegalArgumentException iae =
+        new IllegalArgumentException("CREATE DATABASE is not supported in DDL batches.");
+    Connection spanner = mockSpannerFailingDdlBuffering(iae);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(iae, exception.getCause());
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchWrapsIllegalStateExceptionAsUnknownAndAborts() throws SQLException {
+    IllegalStateException runtimeException = new IllegalStateException("unexpected state");
+    Connection spanner = mockSpannerFailingDdlBuffering(runtimeException);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.UNKNOWN, exception.getCode());
+      assertSame(runtimeException, exception.getCause());
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchAbortsOnErrorDuringBuffering() throws SQLException {
+    AssertionError expectedError = new AssertionError("fatal buffering error");
+    Connection spanner = mockSpannerFailingDdlBuffering(expectedError);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      AssertionError thrown = assertThrows(AssertionError.class, statement::executeBatch);
+      assertSame(expectedError, thrown);
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testDdlBatchAbortFailureSuppressedOnPrimaryException() throws SQLException {
+    IllegalArgumentException primaryCause = new IllegalArgumentException("invalid ddl");
+    SpannerException abortFailure =
+        SpannerExceptionFactory.newSpannerException(
+            ErrorCode.FAILED_PRECONDITION, "This connection is closed");
+    Connection spanner = mockSpannerFailingDdlBuffering(primaryCause);
+    doThrow(abortFailure).when(spanner).abortBatch();
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(primaryCause, exception.getCause());
+      assertEquals(1, exception.getSuppressed().length);
+      assertSame(abortFailure, exception.getSuppressed()[0]);
+    }
+    verifyDdlBatchAborted(spanner);
+  }
+
+  @Test
+  public void testExecuteBatchWrapsIllegalArgumentFromStartBatchDdl() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    IllegalArgumentException startIae = new IllegalArgumentException("bad startBatchDdl");
+    doThrow(startIae).when(spanner).startBatchDdl();
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(startIae, exception.getCause());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDmlBatchWrapsIllegalArgumentException() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    IllegalArgumentException dmlIae = new IllegalArgumentException("bad dml batch");
+    when(spanner.executeBatchUpdate(anyList())).thenThrow(dmlIae);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(UPDATE);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INVALID_ARGUMENT, exception.getCode());
+      assertSame(dmlIae, exception.getCause());
+    }
+  }
+
+  @Test
+  public void testDmlBatchWrapsRuntimeExceptionAsUnknown() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    IllegalStateException dmlRuntime = new IllegalStateException("dml batch state error");
+    when(spanner.executeBatchUpdate(anyList())).thenThrow(dmlRuntime);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(UPDATE);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.UNKNOWN, exception.getCode());
+      assertSame(dmlRuntime, exception.getCause());
+    }
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenStartBatchDdlFails() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    doThrow(
+            SpannerExceptionFactory.newSpannerException(
+                ErrorCode.FAILED_PRECONDITION, "batch already active"))
+        .when(spanner)
+        .startBatchDdl();
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.FAILED_PRECONDITION, exception.getCode());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenRunBatchThrowsBatchUpdateException() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    StatementResult ddlResult = mock(StatementResult.class);
+    when(ddlResult.getResultType()).thenReturn(ResultType.NO_RESULT);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenReturn(ddlResult);
+    SpannerBatchUpdateException batchUpdateException =
+        SpannerExceptionFactory.newSpannerBatchUpdateException(
+            ErrorCode.INVALID_ARGUMENT, "ddl failed", new long[] {0L});
+    when(spanner.runBatch()).thenThrow(batchUpdateException);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      BatchUpdateException batchException =
+          assertThrows(BatchUpdateException.class, statement::executeBatch);
+      assertTrue(batchException instanceof JdbcSqlException);
+      assertEquals(Code.INVALID_ARGUMENT, ((JdbcSqlException) batchException).getCode());
+      assertArrayEquals(new int[] {Statement.EXECUTE_FAILED}, batchException.getUpdateCounts());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenRunBatchThrowsLargeBatchUpdateException()
+      throws SQLException {
+    Connection spanner = mock(Connection.class);
+    StatementResult ddlResult = mock(StatementResult.class);
+    when(ddlResult.getResultType()).thenReturn(ResultType.NO_RESULT);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenReturn(ddlResult);
+    SpannerBatchUpdateException batchUpdateException =
+        SpannerExceptionFactory.newSpannerBatchUpdateException(
+            ErrorCode.INVALID_ARGUMENT, "ddl failed", new long[] {0L});
+    when(spanner.runBatch()).thenThrow(batchUpdateException);
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      BatchUpdateException largeBatchException =
+          assertThrows(BatchUpdateException.class, statement::executeLargeBatch);
+      assertTrue(largeBatchException instanceof JdbcSqlException);
+      assertEquals(Code.INVALID_ARGUMENT, ((JdbcSqlException) largeBatchException).getCode());
+      assertArrayEquals(
+          new long[] {Statement.EXECUTE_FAILED}, largeBatchException.getLargeUpdateCounts());
+    }
+    verify(spanner, never()).abortBatch();
+  }
+
+  @Test
+  public void testDdlBatchDoesNotAbortWhenRunBatchThrowsSpannerException() throws SQLException {
+    Connection spanner = mock(Connection.class);
+    StatementResult ddlResult = mock(StatementResult.class);
+    when(ddlResult.getResultType()).thenReturn(ResultType.NO_RESULT);
+    when(spanner.execute(com.google.cloud.spanner.Statement.of(DDL))).thenReturn(ddlResult);
+    when(spanner.runBatch())
+        .thenThrow(SpannerExceptionFactory.newSpannerException(ErrorCode.INTERNAL, "run failed"));
+    try (JdbcStatement statement = createStatementWithMockSpanner(spanner)) {
+      statement.addBatch(DDL);
+      JdbcSqlExceptionImpl exception =
+          assertThrows(JdbcSqlExceptionImpl.class, statement::executeBatch);
+      assertEquals(Code.INTERNAL, exception.getCode());
+    }
+    verify(spanner, never()).abortBatch();
   }
 }

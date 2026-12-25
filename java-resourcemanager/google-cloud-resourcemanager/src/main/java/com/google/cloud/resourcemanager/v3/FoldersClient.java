@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -58,7 +59,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FoldersClient foldersClient = FoldersClient.create()) {
  *   FolderName name = FolderName.of("[FOLDER]");
  *   Folder response = foldersClient.getFolder(name);
@@ -146,7 +147,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFolderAsync(CreateFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFolderAsync(Folder folder)
  *      </ul>
@@ -167,7 +168,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFolderAsync(UpdateFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFolderAsync(Folder folder, FieldMask updateMask)
  *      </ul>
@@ -186,7 +187,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> moveFolderAsync(MoveFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveFolderAsync(FolderName name, ResourceName destinationParent)
  *           <li><p> moveFolderAsync(FolderName name, String destinationParent)
@@ -208,7 +209,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFolderAsync(DeleteFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFolderAsync(FolderName name)
  *           <li><p> deleteFolderAsync(String name)
@@ -228,7 +229,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> undeleteFolderAsync(UndeleteFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeleteFolderAsync(FolderName name)
  *           <li><p> undeleteFolderAsync(String name)
@@ -303,8 +304,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FoldersSettings to create().
  * For example:
@@ -316,12 +318,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FoldersSettings foldersSettings =
  *     FoldersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FoldersClient foldersClient = FoldersClient.create(foldersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * foldersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -331,9 +336,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FoldersSettings foldersSettings = FoldersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FoldersClient foldersClient = FoldersClient.create(foldersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * foldersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -344,9 +352,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FoldersSettings foldersSettings = FoldersSettings.newHttpJsonBuilder().build();
  * FoldersClient foldersClient = FoldersClient.create(foldersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * foldersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -354,7 +364,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class FoldersClient implements BackgroundResource {
-  private final FoldersSettings settings;
+  private final @Nullable FoldersSettings settings;
   private final FoldersStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -400,7 +410,7 @@ public class FoldersClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final FoldersSettings getSettings() {
+  public final @Nullable FoldersSettings getSettings() {
     return settings;
   }
 
@@ -438,7 +448,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   FolderName name = FolderName.of("[FOLDER]");
    *   Folder response = foldersClient.getFolder(name);
@@ -449,7 +459,7 @@ public class FoldersClient implements BackgroundResource {
    *     `folders/{folder_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Folder getFolder(FolderName name) {
+  public final Folder getFolder(@Nullable FolderName name) {
     GetFolderRequest request =
         GetFolderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFolder(request);
@@ -468,7 +478,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String name = FolderName.of("[FOLDER]").toString();
    *   Folder response = foldersClient.getFolder(name);
@@ -497,7 +507,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   GetFolderRequest request =
    *       GetFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -514,8 +524,14 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a folder identified by the supplied resource name. Valid folder resource names have
-   * the format `folders/{folder_id}` (for example, `folders/1234`). The caller must have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFolder(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FoldersSettings}.
+   *
+   * <p>Retrieves a folder identified by the supplied resource name. Valid folder resource names
+   * have the format `folders/{folder_id}` (for example, `folders/1234`). The caller must have
    * `resourcemanager.folders.get` permission on the identified folder.
    *
    * <p>Sample code:
@@ -525,7 +541,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   GetFolderRequest request =
    *       GetFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -553,7 +569,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ResourceName parent = FolderName.of("[FOLDER]");
    *   for (Folder element : foldersClient.listFolders(parent).iterateAll()) {
@@ -570,7 +586,7 @@ public class FoldersClient implements BackgroundResource {
    *     permission on the `parent`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFoldersPagedResponse listFolders(ResourceName parent) {
+  public final ListFoldersPagedResponse listFolders(@Nullable ResourceName parent) {
     ListFoldersRequest request =
         ListFoldersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -592,7 +608,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String parent = FolderName.of("[FOLDER]").toString();
    *   for (Folder element : foldersClient.listFolders(parent).iterateAll()) {
@@ -628,7 +644,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ListFoldersRequest request =
    *       ListFoldersRequest.newBuilder()
@@ -664,7 +680,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ListFoldersRequest request =
    *       ListFoldersRequest.newBuilder()
@@ -688,8 +704,15 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the folders that are direct descendants of supplied parent resource. `list()` provides a
-   * strongly consistent view of the folders underneath the specified parent resource. `list()`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFolders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FoldersSettings}.
+   *
+   * <p>Lists the folders that are direct descendants of supplied parent resource. `list()` provides
+   * a strongly consistent view of the folders underneath the specified parent resource. `list()`
    * returns folders sorted based upon the (ascending) lexical ordering of their display_name. The
    * caller must have `resourcemanager.folders.list` permission on the identified parent.
    *
@@ -700,7 +723,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ListFoldersRequest request =
    *       ListFoldersRequest.newBuilder()
@@ -743,7 +766,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String query = "query107944136";
    *   for (Folder element : foldersClient.searchFolders(query).iterateAll()) {
@@ -798,7 +821,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   SearchFoldersRequest request =
    *       SearchFoldersRequest.newBuilder()
@@ -834,7 +857,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   SearchFoldersRequest request =
    *       SearchFoldersRequest.newBuilder()
@@ -857,7 +880,14 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search for folders that match specific filter criteria. `search()` provides an eventually
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchFolders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FoldersSettings}.
+   *
+   * <p>Search for folders that match specific filter criteria. `search()` provides an eventually
    * consistent view of the folders a user has access to which meet the specified filter criteria.
    *
    * <p>This will only return folders on which the caller has the permission
@@ -870,7 +900,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   SearchFoldersRequest request =
    *       SearchFoldersRequest.newBuilder()
@@ -919,6 +949,16 @@ public class FoldersClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.folders.create` permission on the identified parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -926,7 +966,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   Folder folder = Folder.newBuilder().build();
    *   Folder response = foldersClient.createFolderAsync(folder).get();
@@ -935,7 +975,6 @@ public class FoldersClient implements BackgroundResource {
    *
    * @param folder Required. The folder being created, only the display name and parent will be
    *     consulted. All other fields will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, CreateFolderMetadata> createFolderAsync(Folder folder) {
     CreateFolderRequest request = CreateFolderRequest.newBuilder().setFolder(folder).build();
@@ -964,6 +1003,16 @@ public class FoldersClient implements BackgroundResource {
    *
    * <p>The caller must have `resourcemanager.folders.create` permission on the identified parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -971,7 +1020,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder().setFolder(Folder.newBuilder().build()).build();
@@ -980,7 +1029,6 @@ public class FoldersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, CreateFolderMetadata> createFolderAsync(
       CreateFolderRequest request) {
@@ -989,9 +1037,18 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a folder in the resource hierarchy. Returns an `Operation` which can be used to track
-   * the progress of the folder creation workflow. Upon success, the `Operation.response` field will
-   * be populated with the created Folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFolderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a folder in the resource hierarchy. Returns an `Operation` which can be used to
+   * track the progress of the folder creation workflow. Upon success, the `Operation.response`
+   * field will be populated with the created Folder.
    *
    * <p>In order to succeed, the addition of this new folder must not violate the folder naming,
    * height, or fanout constraints.
@@ -1016,7 +1073,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder().setFolder(Folder.newBuilder().build()).build();
@@ -1034,9 +1091,17 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a folder in the resource hierarchy. Returns an `Operation` which can be used to track
-   * the progress of the folder creation workflow. Upon success, the `Operation.response` field will
-   * be populated with the created Folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFolderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}.
+   *
+   * <p>Creates a folder in the resource hierarchy. Returns an `Operation` which can be used to
+   * track the progress of the folder creation workflow. Upon success, the `Operation.response`
+   * field will be populated with the created Folder.
    *
    * <p>In order to succeed, the addition of this new folder must not violate the folder naming,
    * height, or fanout constraints.
@@ -1061,7 +1126,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder().setFolder(Folder.newBuilder().build()).build();
@@ -1091,6 +1156,16 @@ public class FoldersClient implements BackgroundResource {
    * <p>If the update fails due to the unique name constraint then a `PreconditionFailure`
    * explaining this violation will be returned in the Status.details field.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1098,7 +1173,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   Folder folder = Folder.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1109,7 +1184,6 @@ public class FoldersClient implements BackgroundResource {
    * @param folder Required. The new definition of the Folder. It must include the `name` field,
    *     which cannot be changed.
    * @param updateMask Required. Fields to be updated. Only the `display_name` can be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, UpdateFolderMetadata> updateFolderAsync(
       Folder folder, FieldMask updateMask) {
@@ -1134,6 +1208,16 @@ public class FoldersClient implements BackgroundResource {
    * <p>If the update fails due to the unique name constraint then a `PreconditionFailure`
    * explaining this violation will be returned in the Status.details field.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1141,7 +1225,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   UpdateFolderRequest request =
    *       UpdateFolderRequest.newBuilder()
@@ -1153,7 +1237,6 @@ public class FoldersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, UpdateFolderMetadata> updateFolderAsync(
       UpdateFolderRequest request) {
@@ -1162,7 +1245,16 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a folder, changing its `display_name`. Changes to the folder `display_name` will be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFolderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a folder, changing its `display_name`. Changes to the folder `display_name` will be
    * rejected if they violate either the `display_name` formatting rules or the naming constraints
    * described in the [CreateFolder][google.cloud.resourcemanager.v3.Folders.CreateFolder]
    * documentation.
@@ -1183,7 +1275,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   UpdateFolderRequest request =
    *       UpdateFolderRequest.newBuilder()
@@ -1204,7 +1296,15 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a folder, changing its `display_name`. Changes to the folder `display_name` will be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFolderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}.
+   *
+   * <p>Updates a folder, changing its `display_name`. Changes to the folder `display_name` will be
    * rejected if they violate either the `display_name` formatting rules or the naming constraints
    * described in the [CreateFolder][google.cloud.resourcemanager.v3.Folders.CreateFolder]
    * documentation.
@@ -1225,7 +1325,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   UpdateFolderRequest request =
    *       UpdateFolderRequest.newBuilder()
@@ -1257,6 +1357,16 @@ public class FoldersClient implements BackgroundResource {
    * must have `resourcemanager.folders.move` permission on the folder's current and proposed new
    * parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1264,7 +1374,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   FolderName name = FolderName.of("[FOLDER]");
    *   ResourceName destinationParent = FolderName.of("[FOLDER]");
@@ -1277,10 +1387,9 @@ public class FoldersClient implements BackgroundResource {
    * @param destinationParent Required. The resource name of the folder or organization which should
    *     be the folder's new parent. Must be of the form `folders/{folder_id}` or
    *     `organizations/{org_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, MoveFolderMetadata> moveFolderAsync(
-      FolderName name, ResourceName destinationParent) {
+      @Nullable FolderName name, @Nullable ResourceName destinationParent) {
     MoveFolderRequest request =
         MoveFolderRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1304,6 +1413,16 @@ public class FoldersClient implements BackgroundResource {
    * must have `resourcemanager.folders.move` permission on the folder's current and proposed new
    * parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1311,7 +1430,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   FolderName name = FolderName.of("[FOLDER]");
    *   String destinationParent = FolderName.of("[FOLDER]").toString();
@@ -1324,10 +1443,9 @@ public class FoldersClient implements BackgroundResource {
    * @param destinationParent Required. The resource name of the folder or organization which should
    *     be the folder's new parent. Must be of the form `folders/{folder_id}` or
    *     `organizations/{org_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, MoveFolderMetadata> moveFolderAsync(
-      FolderName name, String destinationParent) {
+      @Nullable FolderName name, String destinationParent) {
     MoveFolderRequest request =
         MoveFolderRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1351,6 +1469,16 @@ public class FoldersClient implements BackgroundResource {
    * must have `resourcemanager.folders.move` permission on the folder's current and proposed new
    * parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1358,7 +1486,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String name = FolderName.of("[FOLDER]").toString();
    *   ResourceName destinationParent = FolderName.of("[FOLDER]");
@@ -1371,10 +1499,9 @@ public class FoldersClient implements BackgroundResource {
    * @param destinationParent Required. The resource name of the folder or organization which should
    *     be the folder's new parent. Must be of the form `folders/{folder_id}` or
    *     `organizations/{org_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, MoveFolderMetadata> moveFolderAsync(
-      String name, ResourceName destinationParent) {
+      String name, @Nullable ResourceName destinationParent) {
     MoveFolderRequest request =
         MoveFolderRequest.newBuilder()
             .setName(name)
@@ -1398,6 +1525,16 @@ public class FoldersClient implements BackgroundResource {
    * must have `resourcemanager.folders.move` permission on the folder's current and proposed new
    * parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1405,7 +1542,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String name = FolderName.of("[FOLDER]").toString();
    *   String destinationParent = FolderName.of("[FOLDER]").toString();
@@ -1418,7 +1555,6 @@ public class FoldersClient implements BackgroundResource {
    * @param destinationParent Required. The resource name of the folder or organization which should
    *     be the folder's new parent. Must be of the form `folders/{folder_id}` or
    *     `organizations/{org_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, MoveFolderMetadata> moveFolderAsync(
       String name, String destinationParent) {
@@ -1445,6 +1581,16 @@ public class FoldersClient implements BackgroundResource {
    * must have `resourcemanager.folders.move` permission on the folder's current and proposed new
    * parent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1452,7 +1598,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   MoveFolderRequest request =
    *       MoveFolderRequest.newBuilder()
@@ -1464,7 +1610,6 @@ public class FoldersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, MoveFolderMetadata> moveFolderAsync(
       MoveFolderRequest request) {
@@ -1473,10 +1618,19 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves a folder under a new resource parent. Returns an `Operation` which can be used to track
-   * the progress of the folder move workflow. Upon success, the `Operation.response` field will be
-   * populated with the moved folder. Upon failure, a `FolderOperationError` categorizing the
-   * failure cause will be returned - if the failure occurs synchronously then the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code moveFolderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Moves a folder under a new resource parent. Returns an `Operation` which can be used to
+   * track the progress of the folder move workflow. Upon success, the `Operation.response` field
+   * will be populated with the moved folder. Upon failure, a `FolderOperationError` categorizing
+   * the failure cause will be returned - if the failure occurs synchronously then the
    * `FolderOperationError` will be returned in the `Status.details` field. If it occurs
    * asynchronously, then the FolderOperation will be returned in the `Operation.error` field. In
    * addition, the `Operation.metadata` field will be populated with a `FolderOperation` message as
@@ -1493,7 +1647,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   MoveFolderRequest request =
    *       MoveFolderRequest.newBuilder()
@@ -1514,10 +1668,18 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves a folder under a new resource parent. Returns an `Operation` which can be used to track
-   * the progress of the folder move workflow. Upon success, the `Operation.response` field will be
-   * populated with the moved folder. Upon failure, a `FolderOperationError` categorizing the
-   * failure cause will be returned - if the failure occurs synchronously then the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code moveFolderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}.
+   *
+   * <p>Moves a folder under a new resource parent. Returns an `Operation` which can be used to
+   * track the progress of the folder move workflow. Upon success, the `Operation.response` field
+   * will be populated with the moved folder. Upon failure, a `FolderOperationError` categorizing
+   * the failure cause will be returned - if the failure occurs synchronously then the
    * `FolderOperationError` will be returned in the `Status.details` field. If it occurs
    * asynchronously, then the FolderOperation will be returned in the `Operation.error` field. In
    * addition, the `Operation.metadata` field will be populated with a `FolderOperation` message as
@@ -1534,7 +1696,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   MoveFolderRequest request =
    *       MoveFolderRequest.newBuilder()
@@ -1562,6 +1724,16 @@ public class FoldersClient implements BackgroundResource {
    * operation will result in a no-op success. The caller must have `resourcemanager.folders.delete`
    * permission on the identified folder.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1569,7 +1741,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   FolderName name = FolderName.of("[FOLDER]");
    *   Folder response = foldersClient.deleteFolderAsync(name).get();
@@ -1578,9 +1750,9 @@ public class FoldersClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the folder to be deleted. Must be of the form
    *     `folders/{folder_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Folder, DeleteFolderMetadata> deleteFolderAsync(FolderName name) {
+  public final OperationFuture<Folder, DeleteFolderMetadata> deleteFolderAsync(
+      @Nullable FolderName name) {
     DeleteFolderRequest request =
         DeleteFolderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteFolderAsync(request);
@@ -1597,6 +1769,16 @@ public class FoldersClient implements BackgroundResource {
    * operation will result in a no-op success. The caller must have `resourcemanager.folders.delete`
    * permission on the identified folder.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1604,7 +1786,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String name = FolderName.of("[FOLDER]").toString();
    *   Folder response = foldersClient.deleteFolderAsync(name).get();
@@ -1613,7 +1795,6 @@ public class FoldersClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the folder to be deleted. Must be of the form
    *     `folders/{folder_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, DeleteFolderMetadata> deleteFolderAsync(String name) {
     DeleteFolderRequest request = DeleteFolderRequest.newBuilder().setName(name).build();
@@ -1631,6 +1812,16 @@ public class FoldersClient implements BackgroundResource {
    * operation will result in a no-op success. The caller must have `resourcemanager.folders.delete`
    * permission on the identified folder.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1638,7 +1829,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -1647,7 +1838,6 @@ public class FoldersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, DeleteFolderMetadata> deleteFolderAsync(
       DeleteFolderRequest request) {
@@ -1656,7 +1846,16 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests deletion of a folder. The folder is moved into the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFolderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Requests deletion of a folder. The folder is moved into the
    * [DELETE_REQUESTED][google.cloud.resourcemanager.v3.Folder.State.DELETE_REQUESTED] state
    * immediately, and is deleted approximately 30 days later. This method may only be called on an
    * empty folder, where a folder is empty if it doesn't contain any folders or projects in the
@@ -1672,7 +1871,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -1690,7 +1889,15 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests deletion of a folder. The folder is moved into the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFolderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}.
+   *
+   * <p>Requests deletion of a folder. The folder is moved into the
    * [DELETE_REQUESTED][google.cloud.resourcemanager.v3.Folder.State.DELETE_REQUESTED] state
    * immediately, and is deleted approximately 30 days later. This method may only be called on an
    * empty folder, where a folder is empty if it doesn't contain any folders or projects in the
@@ -1706,7 +1913,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -1731,6 +1938,16 @@ public class FoldersClient implements BackgroundResource {
    * documentation. The caller must have `resourcemanager.folders.undelete` permission on the
    * identified folder.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1738,7 +1955,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   FolderName name = FolderName.of("[FOLDER]");
    *   Folder response = foldersClient.undeleteFolderAsync(name).get();
@@ -1747,10 +1964,9 @@ public class FoldersClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the folder to undelete. Must be of the form
    *     `folders/{folder_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, UndeleteFolderMetadata> undeleteFolderAsync(
-      FolderName name) {
+      @Nullable FolderName name) {
     UndeleteFolderRequest request =
         UndeleteFolderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return undeleteFolderAsync(request);
@@ -1767,6 +1983,16 @@ public class FoldersClient implements BackgroundResource {
    * documentation. The caller must have `resourcemanager.folders.undelete` permission on the
    * identified folder.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1774,7 +2000,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String name = FolderName.of("[FOLDER]").toString();
    *   Folder response = foldersClient.undeleteFolderAsync(name).get();
@@ -1783,7 +2009,6 @@ public class FoldersClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the folder to undelete. Must be of the form
    *     `folders/{folder_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, UndeleteFolderMetadata> undeleteFolderAsync(String name) {
     UndeleteFolderRequest request = UndeleteFolderRequest.newBuilder().setName(name).build();
@@ -1801,6 +2026,16 @@ public class FoldersClient implements BackgroundResource {
    * documentation. The caller must have `resourcemanager.folders.undelete` permission on the
    * identified folder.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1808,7 +2043,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   UndeleteFolderRequest request =
    *       UndeleteFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -1817,7 +2052,6 @@ public class FoldersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, UndeleteFolderMetadata> undeleteFolderAsync(
       UndeleteFolderRequest request) {
@@ -1826,14 +2060,23 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the deletion request for a folder. This method may be called on a folder in any state.
-   * If the folder is in the [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE] state the
-   * result will be a no-op success. In order to succeed, the folder's parent must be in the
-   * [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE] state. In addition, reintroducing
-   * the folder into the tree must not violate folder naming, height, and fanout constraints
-   * described in the [CreateFolder][google.cloud.resourcemanager.v3.Folders.CreateFolder]
-   * documentation. The caller must have `resourcemanager.folders.undelete` permission on the
-   * identified folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeleteFolderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Cancels the deletion request for a folder. This method may be called on a folder in any
+   * state. If the folder is in the [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE]
+   * state the result will be a no-op success. In order to succeed, the folder's parent must be in
+   * the [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE] state. In addition,
+   * reintroducing the folder into the tree must not violate folder naming, height, and fanout
+   * constraints described in the
+   * [CreateFolder][google.cloud.resourcemanager.v3.Folders.CreateFolder] documentation. The caller
+   * must have `resourcemanager.folders.undelete` permission on the identified folder.
    *
    * <p>Sample code:
    *
@@ -1842,7 +2085,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   UndeleteFolderRequest request =
    *       UndeleteFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -1860,14 +2103,22 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the deletion request for a folder. This method may be called on a folder in any state.
-   * If the folder is in the [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE] state the
-   * result will be a no-op success. In order to succeed, the folder's parent must be in the
-   * [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE] state. In addition, reintroducing
-   * the folder into the tree must not violate folder naming, height, and fanout constraints
-   * described in the [CreateFolder][google.cloud.resourcemanager.v3.Folders.CreateFolder]
-   * documentation. The caller must have `resourcemanager.folders.undelete` permission on the
-   * identified folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeleteFolderAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FoldersSettings}.
+   *
+   * <p>Cancels the deletion request for a folder. This method may be called on a folder in any
+   * state. If the folder is in the [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE]
+   * state the result will be a no-op success. In order to succeed, the folder's parent must be in
+   * the [ACTIVE][google.cloud.resourcemanager.v3.Folder.State.ACTIVE] state. In addition,
+   * reintroducing the folder into the tree must not violate folder naming, height, and fanout
+   * constraints described in the
+   * [CreateFolder][google.cloud.resourcemanager.v3.Folders.CreateFolder] documentation. The caller
+   * must have `resourcemanager.folders.undelete` permission on the identified folder.
    *
    * <p>Sample code:
    *
@@ -1876,7 +2127,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   UndeleteFolderRequest request =
    *       UndeleteFolderRequest.newBuilder().setName(FolderName.of("[FOLDER]").toString()).build();
@@ -1904,7 +2155,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ResourceName resource = FolderName.of("[FOLDER]");
    *   Policy response = foldersClient.getIamPolicy(resource);
@@ -1915,7 +2166,7 @@ public class FoldersClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -1937,7 +2188,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy response = foldersClient.getIamPolicy(resource);
@@ -1967,7 +2218,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1987,10 +2238,16 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a folder. The returned policy may be empty if no such policy
-   * or resource exists. The `resource` field should be the folder's resource name, for example:
-   * "folders/1234". The caller must have `resourcemanager.folders.getIamPolicy` permission on the
-   * identified folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FoldersSettings}.
+   *
+   * <p>Gets the access control policy for a folder. The returned policy may be empty if no such
+   * policy or resource exists. The `resource` field should be the folder's resource name, for
+   * example: "folders/1234". The caller must have `resourcemanager.folders.getIamPolicy` permission
+   * on the identified folder.
    *
    * <p>Sample code:
    *
@@ -1999,7 +2256,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2029,7 +2286,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ResourceName resource = FolderName.of("[FOLDER]");
    *   Policy policy = Policy.newBuilder().build();
@@ -2044,7 +2301,7 @@ public class FoldersClient implements BackgroundResource {
    *     Platform services (such as Projects) might reject them.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource, Policy policy) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2066,7 +2323,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -2100,7 +2357,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2121,8 +2378,14 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on a folder, replacing any existing policy. The `resource` field
-   * should be the folder's resource name, for example: "folders/1234". The caller must have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FoldersSettings}.
+   *
+   * <p>Sets the access control policy on a folder, replacing any existing policy. The `resource`
+   * field should be the folder's resource name, for example: "folders/1234". The caller must have
    * `resourcemanager.folders.setIamPolicy` permission on the identified folder.
    *
    * <p>Sample code:
@@ -2132,7 +2395,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2164,7 +2427,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   ResourceName resource = FolderName.of("[FOLDER]");
    *   List<String> permissions = new ArrayList<>();
@@ -2180,7 +2443,7 @@ public class FoldersClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TestIamPermissionsResponse testIamPermissions(
-      ResourceName resource, List<String> permissions) {
+      @Nullable ResourceName resource, List<String> permissions) {
     TestIamPermissionsRequest request =
         TestIamPermissionsRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2203,7 +2466,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   String resource = FolderName.of("[FOLDER]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -2242,7 +2505,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2262,8 +2525,15 @@ public class FoldersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified folder. The `resource` field should be
-   * the folder's resource name, for example: "folders/1234".
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FoldersSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified folder. The `resource` field should
+   * be the folder's resource name, for example: "folders/1234".
    *
    * <p>There are no permissions required for making this API call.
    *
@@ -2274,7 +2544,7 @@ public class FoldersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FoldersClient foldersClient = FoldersClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2349,8 +2619,8 @@ public class FoldersClient implements BackgroundResource {
       extends AbstractPage<ListFoldersRequest, ListFoldersResponse, Folder, ListFoldersPage> {
 
     private ListFoldersPage(
-        PageContext<ListFoldersRequest, ListFoldersResponse, Folder> context,
-        ListFoldersResponse response) {
+        @Nullable PageContext<ListFoldersRequest, ListFoldersResponse, Folder> context,
+        @Nullable ListFoldersResponse response) {
       super(context, response);
     }
 
@@ -2360,14 +2630,14 @@ public class FoldersClient implements BackgroundResource {
 
     @Override
     protected ListFoldersPage createPage(
-        PageContext<ListFoldersRequest, ListFoldersResponse, Folder> context,
-        ListFoldersResponse response) {
+        @Nullable PageContext<ListFoldersRequest, ListFoldersResponse, Folder> context,
+        @Nullable ListFoldersResponse response) {
       return new ListFoldersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFoldersPage> createPageAsync(
-        PageContext<ListFoldersRequest, ListFoldersResponse, Folder> context,
+        @Nullable PageContext<ListFoldersRequest, ListFoldersResponse, Folder> context,
         ApiFuture<ListFoldersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2381,7 +2651,8 @@ public class FoldersClient implements BackgroundResource {
           ListFoldersPage,
           ListFoldersFixedSizeCollection> {
 
-    private ListFoldersFixedSizeCollection(List<ListFoldersPage> pages, int collectionSize) {
+    private ListFoldersFixedSizeCollection(
+        @Nullable List<ListFoldersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2391,7 +2662,7 @@ public class FoldersClient implements BackgroundResource {
 
     @Override
     protected ListFoldersFixedSizeCollection createCollection(
-        List<ListFoldersPage> pages, int collectionSize) {
+        @Nullable List<ListFoldersPage> pages, int collectionSize) {
       return new ListFoldersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2424,8 +2695,8 @@ public class FoldersClient implements BackgroundResource {
       extends AbstractPage<SearchFoldersRequest, SearchFoldersResponse, Folder, SearchFoldersPage> {
 
     private SearchFoldersPage(
-        PageContext<SearchFoldersRequest, SearchFoldersResponse, Folder> context,
-        SearchFoldersResponse response) {
+        @Nullable PageContext<SearchFoldersRequest, SearchFoldersResponse, Folder> context,
+        @Nullable SearchFoldersResponse response) {
       super(context, response);
     }
 
@@ -2435,14 +2706,14 @@ public class FoldersClient implements BackgroundResource {
 
     @Override
     protected SearchFoldersPage createPage(
-        PageContext<SearchFoldersRequest, SearchFoldersResponse, Folder> context,
-        SearchFoldersResponse response) {
+        @Nullable PageContext<SearchFoldersRequest, SearchFoldersResponse, Folder> context,
+        @Nullable SearchFoldersResponse response) {
       return new SearchFoldersPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchFoldersPage> createPageAsync(
-        PageContext<SearchFoldersRequest, SearchFoldersResponse, Folder> context,
+        @Nullable PageContext<SearchFoldersRequest, SearchFoldersResponse, Folder> context,
         ApiFuture<SearchFoldersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2456,7 +2727,8 @@ public class FoldersClient implements BackgroundResource {
           SearchFoldersPage,
           SearchFoldersFixedSizeCollection> {
 
-    private SearchFoldersFixedSizeCollection(List<SearchFoldersPage> pages, int collectionSize) {
+    private SearchFoldersFixedSizeCollection(
+        @Nullable List<SearchFoldersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2466,7 +2738,7 @@ public class FoldersClient implements BackgroundResource {
 
     @Override
     protected SearchFoldersFixedSizeCollection createCollection(
-        List<SearchFoldersPage> pages, int collectionSize) {
+        @Nullable List<SearchFoldersPage> pages, int collectionSize) {
       return new SearchFoldersFixedSizeCollection(pages, collectionSize);
     }
   }

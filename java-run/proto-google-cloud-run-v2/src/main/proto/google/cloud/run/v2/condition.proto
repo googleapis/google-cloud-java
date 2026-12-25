@@ -182,26 +182,51 @@ message Condition {
 
     // A delayed execution is waiting for a start time.
     DELAYED_START_PENDING = 6;
+
+    // A delayed execution exceeded the maximum runtime duration.
+    DELAYED_EXECUTION_EXCEEDING_DURATION_LIMIT = 7;
   }
 
-  // type is used to communicate the status of the reconciliation process.
-  // See also:
+  // Reasons specific to Instance resource.
+  enum InstanceReason {
+    // Default value.
+    INSTANCE_REASON_UNSPECIFIED = 0;
+
+    // Instance deleted.
+    INSTANCE_DELETED = 1;
+
+    // Instance stopped.
+    INSTANCE_STOPPED = 2;
+
+    // Instance stopping.
+    INSTANCE_STOPPING = 3;
+
+    // Instance exited with a non-zero exit code.
+    INSTANCE_NON_ZERO_EXIT_CODE = 4;
+  }
+
+  // Output only. type is used to communicate the status of the reconciliation
+  // process. See also:
   // https://github.com/knative/serving/blob/main/docs/spec/errors.md#error-conditions-and-reporting
   // Types common to all resources include:
   // * "Ready": True when the Resource is ready.
-  string type = 1;
+  string type = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // State of the condition.
-  State state = 2;
+  // Output only. State of the condition.
+  State state = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Human readable message indicating details about the current status.
-  string message = 3;
+  // Output only. Human readable message indicating details about the current
+  // status.
+  string message = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Last time the condition transitioned from one status to another.
-  google.protobuf.Timestamp last_transition_time = 4;
+  // Output only. Last time the condition transitioned from one status to
+  // another.
+  google.protobuf.Timestamp last_transition_time = 4
+      [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // How to interpret failures of this condition, one of Error, Warning, Info
-  Severity severity = 5;
+  // Output only. How to interpret failures of this condition, one of Error,
+  // Warning, Info
+  Severity severity = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
 
   // The reason for this condition. Depending on the condition type,
   // it will populate one of these fields.
@@ -216,6 +241,10 @@ message Condition {
 
     // Output only. A reason for the execution condition.
     ExecutionReason execution_reason = 11
+        [(google.api.field_behavior) = OUTPUT_ONLY];
+
+    // Output only. A reason for the instance condition.
+    InstanceReason instance_reason = 12
         [(google.api.field_behavior) = OUTPUT_ONLY];
   }
 }

@@ -17,6 +17,7 @@
 package com.google.cloud.auditmanager.v1;
 
 import static com.google.cloud.auditmanager.v1.AuditManagerClient.ListAuditReportsPagedResponse;
+import static com.google.cloud.auditmanager.v1.AuditManagerClient.ListAuditSchedulesPagedResponse;
 import static com.google.cloud.auditmanager.v1.AuditManagerClient.ListControlsPagedResponse;
 import static com.google.cloud.auditmanager.v1.AuditManagerClient.ListLocationsPagedResponse;
 import static com.google.cloud.auditmanager.v1.AuditManagerClient.ListResourceEnrollmentStatusesPagedResponse;
@@ -44,6 +45,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,22 +62,22 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
- * of enrollResource:
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of createAuditSchedule:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditManagerSettings.Builder auditManagerSettingsBuilder = AuditManagerSettings.newBuilder();
  * auditManagerSettingsBuilder
- *     .enrollResourceSettings()
+ *     .createAuditScheduleSettings()
  *     .setRetrySettings(
  *         auditManagerSettingsBuilder
- *             .enrollResourceSettings()
+ *             .createAuditScheduleSettings()
  *             .getRetrySettings()
  *             .toBuilder()
  *             .setInitialRetryDelayDuration(Duration.ofSeconds(1))
@@ -90,20 +92,22 @@ import org.jspecify.annotations.NullMarked;
  * AuditManagerSettings auditManagerSettings = auditManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for generateAuditReport:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * generateAuditReport:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditManagerSettings.Builder auditManagerSettingsBuilder = AuditManagerSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -122,6 +126,30 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
+
+  /** Returns the object with the settings used for calls to createAuditSchedule. */
+  public UnaryCallSettings<CreateAuditScheduleRequest, AuditSchedule>
+      createAuditScheduleSettings() {
+    return ((AuditManagerStubSettings) getStubSettings()).createAuditScheduleSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateAuditSchedule. */
+  public UnaryCallSettings<UpdateAuditScheduleRequest, AuditSchedule>
+      updateAuditScheduleSettings() {
+    return ((AuditManagerStubSettings) getStubSettings()).updateAuditScheduleSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAuditSchedule. */
+  public UnaryCallSettings<GetAuditScheduleRequest, AuditSchedule> getAuditScheduleSettings() {
+    return ((AuditManagerStubSettings) getStubSettings()).getAuditScheduleSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listAuditSchedules. */
+  public PagedCallSettings<
+          ListAuditSchedulesRequest, ListAuditSchedulesResponse, ListAuditSchedulesPagedResponse>
+      listAuditSchedulesSettings() {
+    return ((AuditManagerStubSettings) getStubSettings()).listAuditSchedulesSettings();
+  }
 
   /** Returns the object with the settings used for calls to enrollResource. */
   public UnaryCallSettings<EnrollResourceRequest, Enrollment> enrollResourceSettings() {
@@ -176,6 +204,12 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
   public PagedCallSettings<ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
       listControlsSettings() {
     return ((AuditManagerStubSettings) getStubSettings()).listControlsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to downloadCertifications. */
+  public UnaryCallSettings<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsSettings() {
+    return ((AuditManagerStubSettings) getStubSettings()).downloadCertificationsSettings();
   }
 
   /** Returns the object with the settings used for calls to listLocations. */
@@ -245,7 +279,7 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -265,7 +299,7 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(AuditManagerStubSettings.newBuilder(clientContext));
     }
 
@@ -299,6 +333,31 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
       super.applyToAllUnaryMethods(
           getStubSettingsBuilder().unaryMethodSettingsBuilders(), settingsUpdater);
       return this;
+    }
+
+    /** Returns the builder for the settings used for calls to createAuditSchedule. */
+    public UnaryCallSettings.Builder<CreateAuditScheduleRequest, AuditSchedule>
+        createAuditScheduleSettings() {
+      return getStubSettingsBuilder().createAuditScheduleSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateAuditSchedule. */
+    public UnaryCallSettings.Builder<UpdateAuditScheduleRequest, AuditSchedule>
+        updateAuditScheduleSettings() {
+      return getStubSettingsBuilder().updateAuditScheduleSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAuditSchedule. */
+    public UnaryCallSettings.Builder<GetAuditScheduleRequest, AuditSchedule>
+        getAuditScheduleSettings() {
+      return getStubSettingsBuilder().getAuditScheduleSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listAuditSchedules. */
+    public PagedCallSettings.Builder<
+            ListAuditSchedulesRequest, ListAuditSchedulesResponse, ListAuditSchedulesPagedResponse>
+        listAuditSchedulesSettings() {
+      return getStubSettingsBuilder().listAuditSchedulesSettings();
     }
 
     /** Returns the builder for the settings used for calls to enrollResource. */
@@ -356,6 +415,12 @@ public class AuditManagerSettings extends ClientSettings<AuditManagerSettings> {
             ListControlsRequest, ListControlsResponse, ListControlsPagedResponse>
         listControlsSettings() {
       return getStubSettingsBuilder().listControlsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to downloadCertifications. */
+    public UnaryCallSettings.Builder<DownloadCertificationsRequest, DownloadCertificationsResponse>
+        downloadCertificationsSettings() {
+      return getStubSettingsBuilder().downloadCertificationsSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

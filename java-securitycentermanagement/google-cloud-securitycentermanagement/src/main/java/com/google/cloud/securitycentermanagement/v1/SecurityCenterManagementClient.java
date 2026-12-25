@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -51,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create()) {
  *   EffectiveSecurityHealthAnalyticsCustomModuleName name =
@@ -524,8 +525,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SecurityCenterManagementSettings to create(). For example:
@@ -537,13 +539,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecurityCenterManagementSettings securityCenterManagementSettings =
  *     SecurityCenterManagementSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create(securityCenterManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterManagementClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -553,11 +558,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecurityCenterManagementSettings securityCenterManagementSettings =
  *     SecurityCenterManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create(securityCenterManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterManagementClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -568,11 +576,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecurityCenterManagementSettings securityCenterManagementSettings =
  *     SecurityCenterManagementSettings.newHttpJsonBuilder().build();
  * SecurityCenterManagementClient securityCenterManagementClient =
  *     SecurityCenterManagementClient.create(securityCenterManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterManagementClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -580,7 +590,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SecurityCenterManagementClient implements BackgroundResource {
-  private final SecurityCenterManagementSettings settings;
+  private final @Nullable SecurityCenterManagementSettings settings;
   private final SecurityCenterManagementStub stub;
 
   /** Constructs an instance of SecurityCenterManagementClient with default settings. */
@@ -622,7 +632,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SecurityCenterManagementSettings getSettings() {
+  public final @Nullable SecurityCenterManagementSettings getSettings() {
     return settings;
   }
 
@@ -645,7 +655,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -669,7 +679,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEffectiveSecurityHealthAnalyticsCustomModulesPagedResponse
-      listEffectiveSecurityHealthAnalyticsCustomModules(FolderLocationName parent) {
+      listEffectiveSecurityHealthAnalyticsCustomModules(@Nullable FolderLocationName parent) {
     ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
         ListEffectiveSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -692,7 +702,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -716,7 +726,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEffectiveSecurityHealthAnalyticsCustomModulesPagedResponse
-      listEffectiveSecurityHealthAnalyticsCustomModules(LocationName parent) {
+      listEffectiveSecurityHealthAnalyticsCustomModules(@Nullable LocationName parent) {
     ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
         ListEffectiveSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -739,7 +749,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -763,7 +773,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEffectiveSecurityHealthAnalyticsCustomModulesPagedResponse
-      listEffectiveSecurityHealthAnalyticsCustomModules(OrganizationLocationName parent) {
+      listEffectiveSecurityHealthAnalyticsCustomModules(@Nullable OrganizationLocationName parent) {
     ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
         ListEffectiveSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -786,7 +796,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -833,7 +843,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
@@ -875,7 +885,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
@@ -904,7 +914,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEffectiveSecurityHealthAnalyticsCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Returns a list of all
    * [EffectiveSecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.EffectiveSecurityHealthAnalyticsCustomModule]
    * resources for the given parent. This includes resident modules defined at the scope of the
    * parent, and inherited modules, inherited from ancestor organizations, folders, and projects (no
@@ -917,7 +934,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveSecurityHealthAnalyticsCustomModulesRequest request =
@@ -964,7 +981,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EffectiveSecurityHealthAnalyticsCustomModuleName name =
@@ -988,7 +1005,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    */
   public final EffectiveSecurityHealthAnalyticsCustomModule
       getEffectiveSecurityHealthAnalyticsCustomModule(
-          EffectiveSecurityHealthAnalyticsCustomModuleName name) {
+          @Nullable EffectiveSecurityHealthAnalyticsCustomModuleName name) {
     GetEffectiveSecurityHealthAnalyticsCustomModuleRequest request =
         GetEffectiveSecurityHealthAnalyticsCustomModuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1008,7 +1025,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -1052,7 +1069,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1081,7 +1098,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEffectiveSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Gets details of a single
    * [EffectiveSecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.EffectiveSecurityHealthAnalyticsCustomModule].
    *
    * <p>Sample code:
@@ -1091,7 +1115,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1135,7 +1159,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1159,7 +1183,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityHealthAnalyticsCustomModulesPagedResponse
-      listSecurityHealthAnalyticsCustomModules(FolderLocationName parent) {
+      listSecurityHealthAnalyticsCustomModules(@Nullable FolderLocationName parent) {
     ListSecurityHealthAnalyticsCustomModulesRequest request =
         ListSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1182,7 +1206,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1206,7 +1230,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityHealthAnalyticsCustomModulesPagedResponse
-      listSecurityHealthAnalyticsCustomModules(LocationName parent) {
+      listSecurityHealthAnalyticsCustomModules(@Nullable LocationName parent) {
     ListSecurityHealthAnalyticsCustomModulesRequest request =
         ListSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1229,7 +1253,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1253,7 +1277,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityHealthAnalyticsCustomModulesPagedResponse
-      listSecurityHealthAnalyticsCustomModules(OrganizationLocationName parent) {
+      listSecurityHealthAnalyticsCustomModules(@Nullable OrganizationLocationName parent) {
     ListSecurityHealthAnalyticsCustomModulesRequest request =
         ListSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1276,7 +1300,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1321,7 +1345,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1363,7 +1387,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1392,7 +1416,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecurityHealthAnalyticsCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Returns a list of all
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule]
    * resources for the given parent. This includes resident modules defined at the scope of the
    * parent, and inherited modules, inherited from ancestor organizations, folders, and projects (no
@@ -1405,7 +1436,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1453,7 +1484,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1477,7 +1508,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDescendantSecurityHealthAnalyticsCustomModulesPagedResponse
-      listDescendantSecurityHealthAnalyticsCustomModules(FolderLocationName parent) {
+      listDescendantSecurityHealthAnalyticsCustomModules(@Nullable FolderLocationName parent) {
     ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
         ListDescendantSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1498,7 +1529,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1522,7 +1553,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDescendantSecurityHealthAnalyticsCustomModulesPagedResponse
-      listDescendantSecurityHealthAnalyticsCustomModules(LocationName parent) {
+      listDescendantSecurityHealthAnalyticsCustomModules(@Nullable LocationName parent) {
     ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
         ListDescendantSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1543,7 +1574,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1567,7 +1598,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDescendantSecurityHealthAnalyticsCustomModulesPagedResponse
-      listDescendantSecurityHealthAnalyticsCustomModules(OrganizationLocationName parent) {
+      listDescendantSecurityHealthAnalyticsCustomModules(
+          @Nullable OrganizationLocationName parent) {
     ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
         ListDescendantSecurityHealthAnalyticsCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1588,7 +1620,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1633,7 +1665,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1673,7 +1705,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1702,7 +1734,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all resident
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDescendantSecurityHealthAnalyticsCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Returns a list of all resident
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule]
    * resources under the given organization, folder, or project and all of its descendants.
    *
@@ -1713,7 +1752,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantSecurityHealthAnalyticsCustomModulesRequest request =
@@ -1760,7 +1799,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityHealthAnalyticsCustomModuleName name =
@@ -1777,7 +1816,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SecurityHealthAnalyticsCustomModule getSecurityHealthAnalyticsCustomModule(
-      SecurityHealthAnalyticsCustomModuleName name) {
+      @Nullable SecurityHealthAnalyticsCustomModuleName name) {
     GetSecurityHealthAnalyticsCustomModuleRequest request =
         GetSecurityHealthAnalyticsCustomModuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1797,7 +1836,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -1833,7 +1872,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1859,7 +1898,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Retrieves a
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule].
    *
    * <p>Sample code:
@@ -1869,7 +1915,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityHealthAnalyticsCustomModuleRequest request =
@@ -1910,7 +1956,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -1934,7 +1980,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SecurityHealthAnalyticsCustomModule createSecurityHealthAnalyticsCustomModule(
-      FolderLocationName parent,
+      @Nullable FolderLocationName parent,
       SecurityHealthAnalyticsCustomModule securityHealthAnalyticsCustomModule) {
     CreateSecurityHealthAnalyticsCustomModuleRequest request =
         CreateSecurityHealthAnalyticsCustomModuleRequest.newBuilder()
@@ -1959,7 +2005,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1983,7 +2029,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SecurityHealthAnalyticsCustomModule createSecurityHealthAnalyticsCustomModule(
-      LocationName parent,
+      @Nullable LocationName parent,
       SecurityHealthAnalyticsCustomModule securityHealthAnalyticsCustomModule) {
     CreateSecurityHealthAnalyticsCustomModuleRequest request =
         CreateSecurityHealthAnalyticsCustomModuleRequest.newBuilder()
@@ -2008,7 +2054,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -2032,7 +2078,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SecurityHealthAnalyticsCustomModule createSecurityHealthAnalyticsCustomModule(
-      OrganizationLocationName parent,
+      @Nullable OrganizationLocationName parent,
       SecurityHealthAnalyticsCustomModule securityHealthAnalyticsCustomModule) {
     CreateSecurityHealthAnalyticsCustomModuleRequest request =
         CreateSecurityHealthAnalyticsCustomModuleRequest.newBuilder()
@@ -2057,7 +2103,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -2105,7 +2151,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2130,7 +2176,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a resident
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Creates a resident
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule]
    * at the scope of the given organization, folder, or project, and also creates inherited
    * `SecurityHealthAnalyticsCustomModule` resources for all folders and projects that are
@@ -2143,7 +2196,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2184,7 +2237,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityHealthAnalyticsCustomModule securityHealthAnalyticsCustomModule =
@@ -2233,7 +2286,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2258,7 +2311,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Updates the
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule]
    * under the given name based on the given update mask. Updating the enablement state is supported
    * on both resident and inherited modules (though resident modules cannot have an enablement state
@@ -2272,7 +2332,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2311,7 +2371,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityHealthAnalyticsCustomModuleName name =
@@ -2333,7 +2393,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final void deleteSecurityHealthAnalyticsCustomModule(
-      SecurityHealthAnalyticsCustomModuleName name) {
+      @Nullable SecurityHealthAnalyticsCustomModuleName name) {
     DeleteSecurityHealthAnalyticsCustomModuleRequest request =
         DeleteSecurityHealthAnalyticsCustomModuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2355,7 +2415,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -2397,7 +2457,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2423,7 +2483,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Deletes the specified
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule]
    * and all of its descendants in the resource hierarchy. This method is only supported for
    * resident custom modules.
@@ -2435,7 +2502,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2474,7 +2541,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = "parent-995424086";
@@ -2521,7 +2588,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SimulateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2548,7 +2615,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Simulates the result of using a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * simulateSecurityHealthAnalyticsCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Simulates the result of using a
    * [SecurityHealthAnalyticsCustomModule][google.cloud.securitycentermanagement.v1.SecurityHealthAnalyticsCustomModule]
    * to check a resource.
    *
@@ -2559,7 +2633,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SimulateSecurityHealthAnalyticsCustomModuleRequest request =
@@ -2599,7 +2673,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -2623,7 +2697,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEffectiveEventThreatDetectionCustomModulesPagedResponse
-      listEffectiveEventThreatDetectionCustomModules(FolderLocationName parent) {
+      listEffectiveEventThreatDetectionCustomModules(@Nullable FolderLocationName parent) {
     ListEffectiveEventThreatDetectionCustomModulesRequest request =
         ListEffectiveEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2644,7 +2718,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2668,7 +2742,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEffectiveEventThreatDetectionCustomModulesPagedResponse
-      listEffectiveEventThreatDetectionCustomModules(LocationName parent) {
+      listEffectiveEventThreatDetectionCustomModules(@Nullable LocationName parent) {
     ListEffectiveEventThreatDetectionCustomModulesRequest request =
         ListEffectiveEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2689,7 +2763,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -2713,7 +2787,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEffectiveEventThreatDetectionCustomModulesPagedResponse
-      listEffectiveEventThreatDetectionCustomModules(OrganizationLocationName parent) {
+      listEffectiveEventThreatDetectionCustomModules(@Nullable OrganizationLocationName parent) {
     ListEffectiveEventThreatDetectionCustomModulesRequest request =
         ListEffectiveEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2734,7 +2808,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -2779,7 +2853,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveEventThreatDetectionCustomModulesRequest request =
@@ -2819,7 +2893,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveEventThreatDetectionCustomModulesRequest request =
@@ -2848,9 +2922,16 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all effective Event Threat Detection custom modules for the given parent. This includes
-   * resident modules defined at the scope of the parent along with modules inherited from its
-   * ancestors.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEffectiveEventThreatDetectionCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Lists all effective Event Threat Detection custom modules for the given parent. This
+   * includes resident modules defined at the scope of the parent along with modules inherited from
+   * its ancestors.
    *
    * <p>Sample code:
    *
@@ -2859,7 +2940,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEffectiveEventThreatDetectionCustomModulesRequest request =
@@ -2915,7 +2996,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EffectiveEventThreatDetectionCustomModuleName name =
@@ -2939,7 +3020,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    */
   public final EffectiveEventThreatDetectionCustomModule
       getEffectiveEventThreatDetectionCustomModule(
-          EffectiveEventThreatDetectionCustomModuleName name) {
+          @Nullable EffectiveEventThreatDetectionCustomModuleName name) {
     GetEffectiveEventThreatDetectionCustomModuleRequest request =
         GetEffectiveEventThreatDetectionCustomModuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2968,7 +3049,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -3021,7 +3102,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveEventThreatDetectionCustomModuleRequest request =
@@ -3050,7 +3131,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the effective Event Threat Detection custom module at the given level.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEffectiveEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Gets the effective Event Threat Detection custom module at the given level.
    *
    * <p>The difference between an
    * [EffectiveEventThreatDetectionCustomModule][google.cloud.securitycentermanagement.v1.EffectiveEventThreatDetectionCustomModule]
@@ -3069,7 +3157,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEffectiveEventThreatDetectionCustomModuleRequest request =
@@ -3111,7 +3199,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -3134,7 +3222,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEventThreatDetectionCustomModulesPagedResponse
-      listEventThreatDetectionCustomModules(FolderLocationName parent) {
+      listEventThreatDetectionCustomModules(@Nullable FolderLocationName parent) {
     ListEventThreatDetectionCustomModulesRequest request =
         ListEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3155,7 +3243,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3178,7 +3266,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEventThreatDetectionCustomModulesPagedResponse
-      listEventThreatDetectionCustomModules(LocationName parent) {
+      listEventThreatDetectionCustomModules(@Nullable LocationName parent) {
     ListEventThreatDetectionCustomModulesRequest request =
         ListEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3199,7 +3287,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -3222,7 +3310,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEventThreatDetectionCustomModulesPagedResponse
-      listEventThreatDetectionCustomModules(OrganizationLocationName parent) {
+      listEventThreatDetectionCustomModules(@Nullable OrganizationLocationName parent) {
     ListEventThreatDetectionCustomModulesRequest request =
         ListEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3243,7 +3331,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -3285,7 +3373,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEventThreatDetectionCustomModulesRequest request =
@@ -3324,7 +3412,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEventThreatDetectionCustomModulesRequest request =
@@ -3353,9 +3441,16 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Event Threat Detection custom modules for the given organization, folder, or project.
-   * This includes resident modules defined at the scope of the parent along with modules inherited
-   * from ancestors.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEventThreatDetectionCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Lists all Event Threat Detection custom modules for the given organization, folder, or
+   * project. This includes resident modules defined at the scope of the parent along with modules
+   * inherited from ancestors.
    *
    * <p>Sample code:
    *
@@ -3364,7 +3459,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListEventThreatDetectionCustomModulesRequest request =
@@ -3411,7 +3506,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -3434,7 +3529,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDescendantEventThreatDetectionCustomModulesPagedResponse
-      listDescendantEventThreatDetectionCustomModules(FolderLocationName parent) {
+      listDescendantEventThreatDetectionCustomModules(@Nullable FolderLocationName parent) {
     ListDescendantEventThreatDetectionCustomModulesRequest request =
         ListDescendantEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3454,7 +3549,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3477,7 +3572,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDescendantEventThreatDetectionCustomModulesPagedResponse
-      listDescendantEventThreatDetectionCustomModules(LocationName parent) {
+      listDescendantEventThreatDetectionCustomModules(@Nullable LocationName parent) {
     ListDescendantEventThreatDetectionCustomModulesRequest request =
         ListDescendantEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3497,7 +3592,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -3520,7 +3615,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDescendantEventThreatDetectionCustomModulesPagedResponse
-      listDescendantEventThreatDetectionCustomModules(OrganizationLocationName parent) {
+      listDescendantEventThreatDetectionCustomModules(@Nullable OrganizationLocationName parent) {
     ListDescendantEventThreatDetectionCustomModulesRequest request =
         ListDescendantEventThreatDetectionCustomModulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3540,7 +3635,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -3583,7 +3678,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantEventThreatDetectionCustomModulesRequest request =
@@ -3622,7 +3717,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantEventThreatDetectionCustomModulesRequest request =
@@ -3651,8 +3746,15 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all resident Event Threat Detection custom modules for the given organization, folder, or
-   * project and its descendants.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDescendantEventThreatDetectionCustomModules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Lists all resident Event Threat Detection custom modules for the given organization, folder,
+   * or project and its descendants.
    *
    * <p>Sample code:
    *
@@ -3661,7 +3763,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListDescendantEventThreatDetectionCustomModulesRequest request =
@@ -3707,7 +3809,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EventThreatDetectionCustomModuleName name =
@@ -3730,7 +3832,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EventThreatDetectionCustomModule getEventThreatDetectionCustomModule(
-      EventThreatDetectionCustomModuleName name) {
+      @Nullable EventThreatDetectionCustomModuleName name) {
     GetEventThreatDetectionCustomModuleRequest request =
         GetEventThreatDetectionCustomModuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3749,7 +3851,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -3789,7 +3891,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEventThreatDetectionCustomModuleRequest request =
@@ -3815,7 +3917,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an Event Threat Detection custom module.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Gets an Event Threat Detection custom module.
    *
    * <p>Sample code:
    *
@@ -3824,7 +3933,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetEventThreatDetectionCustomModuleRequest request =
@@ -3863,7 +3972,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -3888,7 +3997,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EventThreatDetectionCustomModule createEventThreatDetectionCustomModule(
-      FolderLocationName parent,
+      @Nullable FolderLocationName parent,
       EventThreatDetectionCustomModule eventThreatDetectionCustomModule) {
     CreateEventThreatDetectionCustomModuleRequest request =
         CreateEventThreatDetectionCustomModuleRequest.newBuilder()
@@ -3911,7 +4020,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3936,7 +4045,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EventThreatDetectionCustomModule createEventThreatDetectionCustomModule(
-      LocationName parent, EventThreatDetectionCustomModule eventThreatDetectionCustomModule) {
+      @Nullable LocationName parent,
+      EventThreatDetectionCustomModule eventThreatDetectionCustomModule) {
     CreateEventThreatDetectionCustomModuleRequest request =
         CreateEventThreatDetectionCustomModuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3958,7 +4068,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -3983,7 +4093,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EventThreatDetectionCustomModule createEventThreatDetectionCustomModule(
-      OrganizationLocationName parent,
+      @Nullable OrganizationLocationName parent,
       EventThreatDetectionCustomModule eventThreatDetectionCustomModule) {
     CreateEventThreatDetectionCustomModuleRequest request =
         CreateEventThreatDetectionCustomModuleRequest.newBuilder()
@@ -4006,7 +4116,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -4053,7 +4163,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateEventThreatDetectionCustomModuleRequest request =
@@ -4078,9 +4188,16 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a resident Event Threat Detection custom module at the scope of the given organization,
-   * folder, or project, and creates inherited custom modules for all descendants of the given
-   * parent. These modules are enabled by default.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Creates a resident Event Threat Detection custom module at the scope of the given
+   * organization, folder, or project, and creates inherited custom modules for all descendants of
+   * the given parent. These modules are enabled by default.
    *
    * <p>Sample code:
    *
@@ -4089,7 +4206,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   CreateEventThreatDetectionCustomModuleRequest request =
@@ -4129,7 +4246,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EventThreatDetectionCustomModule eventThreatDetectionCustomModule =
@@ -4170,7 +4287,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateEventThreatDetectionCustomModuleRequest request =
@@ -4195,8 +4312,15 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Event Threat Detection custom module with the given name based on the given update
-   * mask. Updating the enablement state is supported for both resident and inherited modules
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Updates the Event Threat Detection custom module with the given name based on the given
+   * update mask. Updating the enablement state is supported for both resident and inherited modules
    * (though resident modules cannot have an enablement state of "inherited"). Updating the display
    * name or configuration of a module is supported for resident modules only. The type of a module
    * cannot be changed.
@@ -4208,7 +4332,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateEventThreatDetectionCustomModuleRequest request =
@@ -4245,7 +4369,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   EventThreatDetectionCustomModuleName name =
@@ -4267,7 +4391,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final void deleteEventThreatDetectionCustomModule(
-      EventThreatDetectionCustomModuleName name) {
+      @Nullable EventThreatDetectionCustomModuleName name) {
     DeleteEventThreatDetectionCustomModuleRequest request =
         DeleteEventThreatDetectionCustomModuleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4287,7 +4411,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -4327,7 +4451,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteEventThreatDetectionCustomModuleRequest request =
@@ -4353,7 +4477,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified Event Threat Detection custom module and all of its descendants in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Deletes the specified Event Threat Detection custom module and all of its descendants in the
    * resource hierarchy. This method is only supported for resident custom modules.
    *
    * <p>Sample code:
@@ -4363,7 +4494,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   DeleteEventThreatDetectionCustomModuleRequest request =
@@ -4400,7 +4531,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ValidateEventThreatDetectionCustomModuleRequest request =
@@ -4425,7 +4556,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates the given Event Threat Detection custom module.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * validateEventThreatDetectionCustomModule(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Validates the given Event Threat Detection custom module.
    *
    * <p>Sample code:
    *
@@ -4434,7 +4572,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ValidateEventThreatDetectionCustomModuleRequest request =
@@ -4470,7 +4608,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityCenterServiceName name =
@@ -4499,7 +4637,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SecurityCenterService getSecurityCenterService(SecurityCenterServiceName name) {
+  public final SecurityCenterService getSecurityCenterService(
+      @Nullable SecurityCenterServiceName name) {
     GetSecurityCenterServiceRequest request =
         GetSecurityCenterServiceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4518,7 +4657,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String name =
@@ -4565,7 +4704,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityCenterServiceRequest request =
@@ -4591,7 +4730,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets service settings for the specified Security Command Center service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSecurityCenterService(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Gets service settings for the specified Security Command Center service.
    *
    * <p>Sample code:
    *
@@ -4600,7 +4746,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetSecurityCenterServiceRequest request =
@@ -4634,7 +4780,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
@@ -4656,7 +4802,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityCenterServicesPagedResponse listSecurityCenterServices(
-      FolderLocationName parent) {
+      @Nullable FolderLocationName parent) {
     ListSecurityCenterServicesRequest request =
         ListSecurityCenterServicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4675,7 +4821,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4697,7 +4843,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityCenterServicesPagedResponse listSecurityCenterServices(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListSecurityCenterServicesRequest request =
         ListSecurityCenterServicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4716,7 +4862,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -4738,7 +4884,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListSecurityCenterServicesPagedResponse listSecurityCenterServices(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListSecurityCenterServicesRequest request =
         ListSecurityCenterServicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4757,7 +4903,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4795,7 +4941,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityCenterServicesRequest request =
@@ -4831,7 +4977,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityCenterServicesRequest request =
@@ -4860,7 +5006,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of all Security Command Center services for the given parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSecurityCenterServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Returns a list of all Security Command Center services for the given parent.
    *
    * <p>Sample code:
    *
@@ -4869,7 +5022,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListSecurityCenterServicesRequest request =
@@ -4911,7 +5064,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   SecurityCenterService securityCenterService = SecurityCenterService.newBuilder().build();
@@ -4952,7 +5105,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityCenterServiceRequest request =
@@ -4976,7 +5129,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Security Command Center service using the given update mask.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSecurityCenterService(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Updates a Security Command Center service using the given update mask.
    *
    * <p>Sample code:
    *
@@ -4985,7 +5145,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   UpdateSecurityCenterServiceRequest request =
@@ -5017,7 +5177,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -5051,7 +5211,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -5077,7 +5237,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -5086,7 +5253,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -5127,7 +5294,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -5144,7 +5311,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterManagementSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -5153,7 +5326,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterManagementClient securityCenterManagementClient =
    *     SecurityCenterManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -5240,12 +5413,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListEffectiveSecurityHealthAnalyticsCustomModulesPage> {
 
     private ListEffectiveSecurityHealthAnalyticsCustomModulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEffectiveSecurityHealthAnalyticsCustomModulesRequest,
                 ListEffectiveSecurityHealthAnalyticsCustomModulesResponse,
                 EffectiveSecurityHealthAnalyticsCustomModule>
             context,
-        ListEffectiveSecurityHealthAnalyticsCustomModulesResponse response) {
+        @Nullable ListEffectiveSecurityHealthAnalyticsCustomModulesResponse response) {
       super(context, response);
     }
 
@@ -5255,18 +5429,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListEffectiveSecurityHealthAnalyticsCustomModulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEffectiveSecurityHealthAnalyticsCustomModulesRequest,
                 ListEffectiveSecurityHealthAnalyticsCustomModulesResponse,
                 EffectiveSecurityHealthAnalyticsCustomModule>
             context,
-        ListEffectiveSecurityHealthAnalyticsCustomModulesResponse response) {
+        @Nullable ListEffectiveSecurityHealthAnalyticsCustomModulesResponse response) {
       return new ListEffectiveSecurityHealthAnalyticsCustomModulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEffectiveSecurityHealthAnalyticsCustomModulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEffectiveSecurityHealthAnalyticsCustomModulesRequest,
                 ListEffectiveSecurityHealthAnalyticsCustomModulesResponse,
                 EffectiveSecurityHealthAnalyticsCustomModule>
@@ -5285,7 +5461,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListEffectiveSecurityHealthAnalyticsCustomModulesFixedSizeCollection> {
 
     private ListEffectiveSecurityHealthAnalyticsCustomModulesFixedSizeCollection(
-        List<ListEffectiveSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListEffectiveSecurityHealthAnalyticsCustomModulesPage> pages,
+        int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5296,7 +5473,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListEffectiveSecurityHealthAnalyticsCustomModulesFixedSizeCollection createCollection(
-        List<ListEffectiveSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListEffectiveSecurityHealthAnalyticsCustomModulesPage> pages,
+        int collectionSize) {
       return new ListEffectiveSecurityHealthAnalyticsCustomModulesFixedSizeCollection(
           pages, collectionSize);
     }
@@ -5342,12 +5520,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListSecurityHealthAnalyticsCustomModulesPage> {
 
     private ListSecurityHealthAnalyticsCustomModulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityHealthAnalyticsCustomModulesRequest,
                 ListSecurityHealthAnalyticsCustomModulesResponse,
                 SecurityHealthAnalyticsCustomModule>
             context,
-        ListSecurityHealthAnalyticsCustomModulesResponse response) {
+        @Nullable ListSecurityHealthAnalyticsCustomModulesResponse response) {
       super(context, response);
     }
 
@@ -5357,18 +5536,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListSecurityHealthAnalyticsCustomModulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityHealthAnalyticsCustomModulesRequest,
                 ListSecurityHealthAnalyticsCustomModulesResponse,
                 SecurityHealthAnalyticsCustomModule>
             context,
-        ListSecurityHealthAnalyticsCustomModulesResponse response) {
+        @Nullable ListSecurityHealthAnalyticsCustomModulesResponse response) {
       return new ListSecurityHealthAnalyticsCustomModulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSecurityHealthAnalyticsCustomModulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityHealthAnalyticsCustomModulesRequest,
                 ListSecurityHealthAnalyticsCustomModulesResponse,
                 SecurityHealthAnalyticsCustomModule>
@@ -5387,7 +5568,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListSecurityHealthAnalyticsCustomModulesFixedSizeCollection> {
 
     private ListSecurityHealthAnalyticsCustomModulesFixedSizeCollection(
-        List<ListSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5398,7 +5579,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListSecurityHealthAnalyticsCustomModulesFixedSizeCollection createCollection(
-        List<ListSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
       return new ListSecurityHealthAnalyticsCustomModulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5445,12 +5626,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListDescendantSecurityHealthAnalyticsCustomModulesPage> {
 
     private ListDescendantSecurityHealthAnalyticsCustomModulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDescendantSecurityHealthAnalyticsCustomModulesRequest,
                 ListDescendantSecurityHealthAnalyticsCustomModulesResponse,
                 SecurityHealthAnalyticsCustomModule>
             context,
-        ListDescendantSecurityHealthAnalyticsCustomModulesResponse response) {
+        @Nullable ListDescendantSecurityHealthAnalyticsCustomModulesResponse response) {
       super(context, response);
     }
 
@@ -5460,18 +5642,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListDescendantSecurityHealthAnalyticsCustomModulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDescendantSecurityHealthAnalyticsCustomModulesRequest,
                 ListDescendantSecurityHealthAnalyticsCustomModulesResponse,
                 SecurityHealthAnalyticsCustomModule>
             context,
-        ListDescendantSecurityHealthAnalyticsCustomModulesResponse response) {
+        @Nullable ListDescendantSecurityHealthAnalyticsCustomModulesResponse response) {
       return new ListDescendantSecurityHealthAnalyticsCustomModulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDescendantSecurityHealthAnalyticsCustomModulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDescendantSecurityHealthAnalyticsCustomModulesRequest,
                 ListDescendantSecurityHealthAnalyticsCustomModulesResponse,
                 SecurityHealthAnalyticsCustomModule>
@@ -5490,7 +5674,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListDescendantSecurityHealthAnalyticsCustomModulesFixedSizeCollection> {
 
     private ListDescendantSecurityHealthAnalyticsCustomModulesFixedSizeCollection(
-        List<ListDescendantSecurityHealthAnalyticsCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListDescendantSecurityHealthAnalyticsCustomModulesPage> pages,
+        int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5502,7 +5687,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
     @Override
     protected ListDescendantSecurityHealthAnalyticsCustomModulesFixedSizeCollection
         createCollection(
-            List<ListDescendantSecurityHealthAnalyticsCustomModulesPage> pages,
+            @Nullable List<ListDescendantSecurityHealthAnalyticsCustomModulesPage> pages,
             int collectionSize) {
       return new ListDescendantSecurityHealthAnalyticsCustomModulesFixedSizeCollection(
           pages, collectionSize);
@@ -5551,12 +5736,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListEffectiveEventThreatDetectionCustomModulesPage> {
 
     private ListEffectiveEventThreatDetectionCustomModulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEffectiveEventThreatDetectionCustomModulesRequest,
                 ListEffectiveEventThreatDetectionCustomModulesResponse,
                 EffectiveEventThreatDetectionCustomModule>
             context,
-        ListEffectiveEventThreatDetectionCustomModulesResponse response) {
+        @Nullable ListEffectiveEventThreatDetectionCustomModulesResponse response) {
       super(context, response);
     }
 
@@ -5566,18 +5752,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListEffectiveEventThreatDetectionCustomModulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEffectiveEventThreatDetectionCustomModulesRequest,
                 ListEffectiveEventThreatDetectionCustomModulesResponse,
                 EffectiveEventThreatDetectionCustomModule>
             context,
-        ListEffectiveEventThreatDetectionCustomModulesResponse response) {
+        @Nullable ListEffectiveEventThreatDetectionCustomModulesResponse response) {
       return new ListEffectiveEventThreatDetectionCustomModulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEffectiveEventThreatDetectionCustomModulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEffectiveEventThreatDetectionCustomModulesRequest,
                 ListEffectiveEventThreatDetectionCustomModulesResponse,
                 EffectiveEventThreatDetectionCustomModule>
@@ -5596,7 +5784,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListEffectiveEventThreatDetectionCustomModulesFixedSizeCollection> {
 
     private ListEffectiveEventThreatDetectionCustomModulesFixedSizeCollection(
-        List<ListEffectiveEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListEffectiveEventThreatDetectionCustomModulesPage> pages,
+        int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5607,7 +5796,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListEffectiveEventThreatDetectionCustomModulesFixedSizeCollection createCollection(
-        List<ListEffectiveEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListEffectiveEventThreatDetectionCustomModulesPage> pages,
+        int collectionSize) {
       return new ListEffectiveEventThreatDetectionCustomModulesFixedSizeCollection(
           pages, collectionSize);
     }
@@ -5651,12 +5841,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListEventThreatDetectionCustomModulesPage> {
 
     private ListEventThreatDetectionCustomModulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEventThreatDetectionCustomModulesRequest,
                 ListEventThreatDetectionCustomModulesResponse,
                 EventThreatDetectionCustomModule>
             context,
-        ListEventThreatDetectionCustomModulesResponse response) {
+        @Nullable ListEventThreatDetectionCustomModulesResponse response) {
       super(context, response);
     }
 
@@ -5666,18 +5857,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListEventThreatDetectionCustomModulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEventThreatDetectionCustomModulesRequest,
                 ListEventThreatDetectionCustomModulesResponse,
                 EventThreatDetectionCustomModule>
             context,
-        ListEventThreatDetectionCustomModulesResponse response) {
+        @Nullable ListEventThreatDetectionCustomModulesResponse response) {
       return new ListEventThreatDetectionCustomModulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEventThreatDetectionCustomModulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEventThreatDetectionCustomModulesRequest,
                 ListEventThreatDetectionCustomModulesResponse,
                 EventThreatDetectionCustomModule>
@@ -5696,7 +5889,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListEventThreatDetectionCustomModulesFixedSizeCollection> {
 
     private ListEventThreatDetectionCustomModulesFixedSizeCollection(
-        List<ListEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5707,7 +5900,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListEventThreatDetectionCustomModulesFixedSizeCollection createCollection(
-        List<ListEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
       return new ListEventThreatDetectionCustomModulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5754,12 +5947,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListDescendantEventThreatDetectionCustomModulesPage> {
 
     private ListDescendantEventThreatDetectionCustomModulesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDescendantEventThreatDetectionCustomModulesRequest,
                 ListDescendantEventThreatDetectionCustomModulesResponse,
                 EventThreatDetectionCustomModule>
             context,
-        ListDescendantEventThreatDetectionCustomModulesResponse response) {
+        @Nullable ListDescendantEventThreatDetectionCustomModulesResponse response) {
       super(context, response);
     }
 
@@ -5769,18 +5963,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListDescendantEventThreatDetectionCustomModulesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDescendantEventThreatDetectionCustomModulesRequest,
                 ListDescendantEventThreatDetectionCustomModulesResponse,
                 EventThreatDetectionCustomModule>
             context,
-        ListDescendantEventThreatDetectionCustomModulesResponse response) {
+        @Nullable ListDescendantEventThreatDetectionCustomModulesResponse response) {
       return new ListDescendantEventThreatDetectionCustomModulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDescendantEventThreatDetectionCustomModulesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDescendantEventThreatDetectionCustomModulesRequest,
                 ListDescendantEventThreatDetectionCustomModulesResponse,
                 EventThreatDetectionCustomModule>
@@ -5799,7 +5995,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListDescendantEventThreatDetectionCustomModulesFixedSizeCollection> {
 
     private ListDescendantEventThreatDetectionCustomModulesFixedSizeCollection(
-        List<ListDescendantEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListDescendantEventThreatDetectionCustomModulesPage> pages,
+        int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5810,7 +6007,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListDescendantEventThreatDetectionCustomModulesFixedSizeCollection createCollection(
-        List<ListDescendantEventThreatDetectionCustomModulesPage> pages, int collectionSize) {
+        @Nullable List<ListDescendantEventThreatDetectionCustomModulesPage> pages,
+        int collectionSize) {
       return new ListDescendantEventThreatDetectionCustomModulesFixedSizeCollection(
           pages, collectionSize);
     }
@@ -5852,12 +6050,13 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListSecurityCenterServicesPage> {
 
     private ListSecurityCenterServicesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityCenterServicesRequest,
                 ListSecurityCenterServicesResponse,
                 SecurityCenterService>
             context,
-        ListSecurityCenterServicesResponse response) {
+        @Nullable ListSecurityCenterServicesResponse response) {
       super(context, response);
     }
 
@@ -5867,18 +6066,20 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListSecurityCenterServicesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityCenterServicesRequest,
                 ListSecurityCenterServicesResponse,
                 SecurityCenterService>
             context,
-        ListSecurityCenterServicesResponse response) {
+        @Nullable ListSecurityCenterServicesResponse response) {
       return new ListSecurityCenterServicesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSecurityCenterServicesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListSecurityCenterServicesRequest,
                 ListSecurityCenterServicesResponse,
                 SecurityCenterService>
@@ -5897,7 +6098,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListSecurityCenterServicesFixedSizeCollection> {
 
     private ListSecurityCenterServicesFixedSizeCollection(
-        List<ListSecurityCenterServicesPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityCenterServicesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5907,7 +6108,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListSecurityCenterServicesFixedSizeCollection createCollection(
-        List<ListSecurityCenterServicesPage> pages, int collectionSize) {
+        @Nullable List<ListSecurityCenterServicesPage> pages, int collectionSize) {
       return new ListSecurityCenterServicesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5941,8 +6142,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -5952,14 +6153,14 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5973,7 +6174,8 @@ public class SecurityCenterManagementClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5983,7 +6185,7 @@ public class SecurityCenterManagementClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -18,6 +18,7 @@ package com.google.cloud.discoveryengine.v1.samples;
 
 // [START discoveryengine_v1_generated_ProjectService_ProvisionProject_async]
 import com.google.api.core.ApiFuture;
+import com.google.cloud.discoveryengine.v1.IdpConfig;
 import com.google.cloud.discoveryengine.v1.ProjectName;
 import com.google.cloud.discoveryengine.v1.ProjectServiceClient;
 import com.google.cloud.discoveryengine.v1.ProvisionProjectRequest;
@@ -34,13 +35,16 @@ public class AsyncProvisionProject {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
       ProvisionProjectRequest request =
           ProvisionProjectRequest.newBuilder()
               .setName(ProjectName.of("[PROJECT]").toString())
               .setAcceptDataUseTerms(true)
               .setDataUseTermsVersion("dataUseTermsVersion-1913570450")
+              .setSaasParams(ProvisionProjectRequest.SaasParams.newBuilder().build())
+              .setIdpConfig(IdpConfig.newBuilder().build())
+              .setPreProvisionMode(true)
               .build();
       ApiFuture<Operation> future =
           projectServiceClient.provisionProjectCallable().futureCall(request);

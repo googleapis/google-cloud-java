@@ -33,12 +33,15 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Services
  *
  * <p>The AcceleratorTypes API.
+ *
+ * <p>This client uses AcceleratorTypes version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -130,8 +133,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AcceleratorTypesSettings to
  * create(). For example:
@@ -143,13 +147,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AcceleratorTypesSettings acceleratorTypesSettings =
  *     AcceleratorTypesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AcceleratorTypesClient acceleratorTypesClient =
  *     AcceleratorTypesClient.create(acceleratorTypesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * acceleratorTypesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -159,11 +166,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AcceleratorTypesSettings acceleratorTypesSettings =
  *     AcceleratorTypesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AcceleratorTypesClient acceleratorTypesClient =
  *     AcceleratorTypesClient.create(acceleratorTypesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * acceleratorTypesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -171,7 +181,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AcceleratorTypesClient implements BackgroundResource {
-  private final AcceleratorTypesSettings settings;
+  private final @Nullable AcceleratorTypesSettings settings;
   private final AcceleratorTypesStub stub;
 
   /** Constructs an instance of AcceleratorTypesClient with default settings. */
@@ -211,7 +221,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AcceleratorTypesSettings getSettings() {
+  public final @Nullable AcceleratorTypesSettings getSettings() {
     return settings;
   }
 
@@ -233,7 +243,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, AcceleratorTypesScopedList> element :
@@ -266,7 +276,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   AggregatedListAcceleratorTypesRequest request =
    *       AggregatedListAcceleratorTypesRequest.newBuilder()
@@ -276,7 +286,6 @@ public class AcceleratorTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, AcceleratorTypesScopedList> element :
@@ -308,7 +317,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   AggregatedListAcceleratorTypesRequest request =
    *       AggregatedListAcceleratorTypesRequest.newBuilder()
@@ -318,7 +327,6 @@ public class AcceleratorTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, AcceleratorTypesScopedList>> future =
@@ -337,7 +345,14 @@ public class AcceleratorTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of accelerator types.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AcceleratorTypesSettings}.
+   *
+   * <p>Retrieves an aggregated list of accelerator types.
    *
    * <p>To prevent failure, it is recommended that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -349,7 +364,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   AggregatedListAcceleratorTypesRequest request =
    *       AggregatedListAcceleratorTypesRequest.newBuilder()
@@ -359,7 +374,6 @@ public class AcceleratorTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -394,7 +408,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -429,7 +443,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   GetAcceleratorTypeRequest request =
    *       GetAcceleratorTypeRequest.newBuilder()
@@ -450,7 +464,13 @@ public class AcceleratorTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified accelerator type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link AcceleratorTypesSettings}.
+   *
+   * <p>Returns the specified accelerator type.
    *
    * <p>Sample code:
    *
@@ -459,7 +479,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   GetAcceleratorTypeRequest request =
    *       GetAcceleratorTypeRequest.newBuilder()
@@ -488,7 +508,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -519,7 +539,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   ListAcceleratorTypesRequest request =
    *       ListAcceleratorTypesRequest.newBuilder()
@@ -528,7 +548,6 @@ public class AcceleratorTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   for (AcceleratorType element : acceleratorTypesClient.list(request).iterateAll()) {
@@ -555,7 +574,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   ListAcceleratorTypesRequest request =
    *       ListAcceleratorTypesRequest.newBuilder()
@@ -564,7 +583,6 @@ public class AcceleratorTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   ApiFuture<AcceleratorType> future =
@@ -582,7 +600,14 @@ public class AcceleratorTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of accelerator types that are available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AcceleratorTypesSettings}.
+   *
+   * <p>Retrieves a list of accelerator types that are available to the specified project.
    *
    * <p>Sample code:
    *
@@ -591,7 +616,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AcceleratorTypesClient acceleratorTypesClient = AcceleratorTypesClient.create()) {
    *   ListAcceleratorTypesRequest request =
    *       ListAcceleratorTypesRequest.newBuilder()
@@ -600,7 +625,6 @@ public class AcceleratorTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   while (true) {
@@ -688,12 +712,13 @@ public class AcceleratorTypesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListAcceleratorTypesRequest,
                 AcceleratorTypeAggregatedList,
                 Map.Entry<String, AcceleratorTypesScopedList>>
             context,
-        AcceleratorTypeAggregatedList response) {
+        @Nullable AcceleratorTypeAggregatedList response) {
       super(context, response);
     }
 
@@ -703,18 +728,20 @@ public class AcceleratorTypesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListAcceleratorTypesRequest,
                 AcceleratorTypeAggregatedList,
                 Map.Entry<String, AcceleratorTypesScopedList>>
             context,
-        AcceleratorTypeAggregatedList response) {
+        @Nullable AcceleratorTypeAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListAcceleratorTypesRequest,
                 AcceleratorTypeAggregatedList,
                 Map.Entry<String, AcceleratorTypesScopedList>>
@@ -732,7 +759,8 @@ public class AcceleratorTypesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -742,7 +770,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -774,8 +802,9 @@ public class AcceleratorTypesClient implements BackgroundResource {
           ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType, ListPage> {
 
     private ListPage(
-        PageContext<ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType> context,
-        AcceleratorTypeList response) {
+        @Nullable PageContext<ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType>
+            context,
+        @Nullable AcceleratorTypeList response) {
       super(context, response);
     }
 
@@ -785,14 +814,16 @@ public class AcceleratorTypesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType> context,
-        AcceleratorTypeList response) {
+        @Nullable PageContext<ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType>
+            context,
+        @Nullable AcceleratorTypeList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType> context,
+        @Nullable PageContext<ListAcceleratorTypesRequest, AcceleratorTypeList, AcceleratorType>
+            context,
         ApiFuture<AcceleratorTypeList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -806,7 +837,7 @@ public class AcceleratorTypesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -815,7 +846,8 @@ public class AcceleratorTypesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
  *   SaasName name = SaasName.of("[PROJECT]", "[LOCATION]", "[SAAS]");
  *   Saas response = saasDeploymentsClient.getSaas(name);
@@ -676,8 +677,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SaasDeploymentsSettings to
  * create(). For example:
@@ -689,13 +691,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SaasDeploymentsSettings saasDeploymentsSettings =
  *     SaasDeploymentsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SaasDeploymentsClient saasDeploymentsClient =
  *     SaasDeploymentsClient.create(saasDeploymentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * saasDeploymentsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -705,11 +710,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SaasDeploymentsSettings saasDeploymentsSettings =
  *     SaasDeploymentsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SaasDeploymentsClient saasDeploymentsClient =
  *     SaasDeploymentsClient.create(saasDeploymentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * saasDeploymentsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -720,11 +728,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SaasDeploymentsSettings saasDeploymentsSettings =
  *     SaasDeploymentsSettings.newHttpJsonBuilder().build();
  * SaasDeploymentsClient saasDeploymentsClient =
  *     SaasDeploymentsClient.create(saasDeploymentsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * saasDeploymentsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -733,7 +743,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class SaasDeploymentsClient implements BackgroundResource {
-  private final SaasDeploymentsSettings settings;
+  private final @Nullable SaasDeploymentsSettings settings;
   private final SaasDeploymentsStub stub;
 
   /** Constructs an instance of SaasDeploymentsClient with default settings. */
@@ -773,7 +783,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SaasDeploymentsSettings getSettings() {
+  public final @Nullable SaasDeploymentsSettings getSettings() {
     return settings;
   }
 
@@ -792,7 +802,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Saas element : saasDeploymentsClient.listSaas(parent).iterateAll()) {
@@ -804,7 +814,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param parent Required. The parent of the saas.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSaasPagedResponse listSaas(LocationName parent) {
+  public final ListSaasPagedResponse listSaas(@Nullable LocationName parent) {
     ListSaasRequest request =
         ListSaasRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSaas(request);
@@ -821,7 +831,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Saas element : saasDeploymentsClient.listSaas(parent).iterateAll()) {
@@ -849,7 +859,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListSaasRequest request =
    *       ListSaasRequest.newBuilder()
@@ -883,7 +893,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListSaasRequest request =
    *       ListSaasRequest.newBuilder()
@@ -907,7 +917,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of saas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSaas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a collection of saas.
    *
    * <p>Sample code:
    *
@@ -916,7 +933,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListSaasRequest request =
    *       ListSaasRequest.newBuilder()
@@ -956,7 +973,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   SaasName name = SaasName.of("[PROJECT]", "[LOCATION]", "[SAAS]");
    *   Saas response = saasDeploymentsClient.getSaas(name);
@@ -966,7 +983,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Saas getSaas(SaasName name) {
+  public final Saas getSaas(@Nullable SaasName name) {
     GetSaasRequest request =
         GetSaasRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSaas(request);
@@ -983,7 +1000,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = SaasName.of("[PROJECT]", "[LOCATION]", "[SAAS]").toString();
    *   Saas response = saasDeploymentsClient.getSaas(name);
@@ -1009,7 +1026,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetSaasRequest request =
    *       GetSaasRequest.newBuilder()
@@ -1028,7 +1045,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single saas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSaas(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a single saas.
    *
    * <p>Sample code:
    *
@@ -1037,7 +1060,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetSaasRequest request =
    *       GetSaasRequest.newBuilder()
@@ -1064,7 +1087,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Saas saas = Saas.newBuilder().build();
@@ -1078,7 +1101,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param saasId Required. The ID value for the new saas.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Saas createSaas(LocationName parent, Saas saas, String saasId) {
+  public final Saas createSaas(@Nullable LocationName parent, Saas saas, String saasId) {
     CreateSaasRequest request =
         CreateSaasRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1099,7 +1122,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Saas saas = Saas.newBuilder().build();
@@ -1130,7 +1153,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateSaasRequest request =
    *       CreateSaasRequest.newBuilder()
@@ -1153,7 +1176,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new saas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSaas(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Create a new saas.
    *
    * <p>Sample code:
    *
@@ -1162,7 +1191,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateSaasRequest request =
    *       CreateSaasRequest.newBuilder()
@@ -1193,7 +1222,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   Saas saas = Saas.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1226,7 +1255,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateSaasRequest request =
    *       UpdateSaasRequest.newBuilder()
@@ -1248,7 +1277,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single saas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSaas(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Update a single saas.
    *
    * <p>Sample code:
    *
@@ -1257,7 +1292,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateSaasRequest request =
    *       UpdateSaasRequest.newBuilder()
@@ -1287,7 +1322,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   SaasName name = SaasName.of("[PROJECT]", "[LOCATION]", "[SAAS]");
    *   saasDeploymentsClient.deleteSaas(name);
@@ -1297,7 +1332,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSaas(SaasName name) {
+  public final void deleteSaas(@Nullable SaasName name) {
     DeleteSaasRequest request =
         DeleteSaasRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteSaas(request);
@@ -1314,7 +1349,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = SaasName.of("[PROJECT]", "[LOCATION]", "[SAAS]").toString();
    *   saasDeploymentsClient.deleteSaas(name);
@@ -1340,7 +1375,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteSaasRequest request =
    *       DeleteSaasRequest.newBuilder()
@@ -1362,7 +1397,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single saas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSaas(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Delete a single saas.
    *
    * <p>Sample code:
    *
@@ -1371,7 +1412,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteSaasRequest request =
    *       DeleteSaasRequest.newBuilder()
@@ -1401,7 +1442,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Tenant element : saasDeploymentsClient.listTenants(parent).iterateAll()) {
@@ -1413,7 +1454,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param parent Required. The parent of the tenant.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTenantsPagedResponse listTenants(LocationName parent) {
+  public final ListTenantsPagedResponse listTenants(@Nullable LocationName parent) {
     ListTenantsRequest request =
         ListTenantsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1432,7 +1473,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Tenant element : saasDeploymentsClient.listTenants(parent).iterateAll()) {
@@ -1460,7 +1501,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListTenantsRequest request =
    *       ListTenantsRequest.newBuilder()
@@ -1494,7 +1535,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListTenantsRequest request =
    *       ListTenantsRequest.newBuilder()
@@ -1520,7 +1561,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of tenants.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTenants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a collection of tenants.
    *
    * <p>Sample code:
    *
@@ -1529,7 +1577,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListTenantsRequest request =
    *       ListTenantsRequest.newBuilder()
@@ -1569,7 +1617,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   TenantName name = TenantName.of("[PROJECT]", "[LOCATION]", "[TENANT]");
    *   Tenant response = saasDeploymentsClient.getTenant(name);
@@ -1579,7 +1627,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Tenant getTenant(TenantName name) {
+  public final Tenant getTenant(@Nullable TenantName name) {
     GetTenantRequest request =
         GetTenantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTenant(request);
@@ -1596,7 +1644,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = TenantName.of("[PROJECT]", "[LOCATION]", "[TENANT]").toString();
    *   Tenant response = saasDeploymentsClient.getTenant(name);
@@ -1622,7 +1670,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetTenantRequest request =
    *       GetTenantRequest.newBuilder()
@@ -1641,7 +1689,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a single tenant.
    *
    * <p>Sample code:
    *
@@ -1650,7 +1704,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetTenantRequest request =
    *       GetTenantRequest.newBuilder()
@@ -1677,7 +1731,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Tenant tenant = Tenant.newBuilder().build();
@@ -1691,7 +1745,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param tenantId Required. The ID value for the new tenant.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Tenant createTenant(LocationName parent, Tenant tenant, String tenantId) {
+  public final Tenant createTenant(@Nullable LocationName parent, Tenant tenant, String tenantId) {
     CreateTenantRequest request =
         CreateTenantRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1712,7 +1766,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Tenant tenant = Tenant.newBuilder().build();
@@ -1747,7 +1801,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateTenantRequest request =
    *       CreateTenantRequest.newBuilder()
@@ -1770,7 +1824,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Create a new tenant.
    *
    * <p>Sample code:
    *
@@ -1779,7 +1839,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateTenantRequest request =
    *       CreateTenantRequest.newBuilder()
@@ -1810,7 +1870,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   Tenant tenant = Tenant.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1843,7 +1903,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateTenantRequest request =
    *       UpdateTenantRequest.newBuilder()
@@ -1865,7 +1925,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Update a single tenant.
    *
    * <p>Sample code:
    *
@@ -1874,7 +1940,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateTenantRequest request =
    *       UpdateTenantRequest.newBuilder()
@@ -1904,7 +1970,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   TenantName name = TenantName.of("[PROJECT]", "[LOCATION]", "[TENANT]");
    *   saasDeploymentsClient.deleteTenant(name);
@@ -1914,7 +1980,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteTenant(TenantName name) {
+  public final void deleteTenant(@Nullable TenantName name) {
     DeleteTenantRequest request =
         DeleteTenantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteTenant(request);
@@ -1931,7 +1997,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = TenantName.of("[PROJECT]", "[LOCATION]", "[TENANT]").toString();
    *   saasDeploymentsClient.deleteTenant(name);
@@ -1957,7 +2023,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteTenantRequest request =
    *       DeleteTenantRequest.newBuilder()
@@ -1979,7 +2045,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Delete a single tenant.
    *
    * <p>Sample code:
    *
@@ -1988,7 +2060,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteTenantRequest request =
    *       DeleteTenantRequest.newBuilder()
@@ -2018,7 +2090,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (UnitKind element : saasDeploymentsClient.listUnitKinds(parent).iterateAll()) {
@@ -2030,7 +2102,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param parent Required. The parent of the unit kind.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUnitKindsPagedResponse listUnitKinds(LocationName parent) {
+  public final ListUnitKindsPagedResponse listUnitKinds(@Nullable LocationName parent) {
     ListUnitKindsRequest request =
         ListUnitKindsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2049,7 +2121,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (UnitKind element : saasDeploymentsClient.listUnitKinds(parent).iterateAll()) {
@@ -2077,7 +2149,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitKindsRequest request =
    *       ListUnitKindsRequest.newBuilder()
@@ -2111,7 +2183,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitKindsRequest request =
    *       ListUnitKindsRequest.newBuilder()
@@ -2137,7 +2209,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of unit kinds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUnitKinds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a collection of unit kinds.
    *
    * <p>Sample code:
    *
@@ -2146,7 +2225,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitKindsRequest request =
    *       ListUnitKindsRequest.newBuilder()
@@ -2187,7 +2266,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitKindName name = UnitKindName.of("[PROJECT]", "[LOCATION]", "[UNITKIND]");
    *   UnitKind response = saasDeploymentsClient.getUnitKind(name);
@@ -2197,7 +2276,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UnitKind getUnitKind(UnitKindName name) {
+  public final UnitKind getUnitKind(@Nullable UnitKindName name) {
     GetUnitKindRequest request =
         GetUnitKindRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getUnitKind(request);
@@ -2214,7 +2293,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = UnitKindName.of("[PROJECT]", "[LOCATION]", "[UNITKIND]").toString();
    *   UnitKind response = saasDeploymentsClient.getUnitKind(name);
@@ -2240,7 +2319,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetUnitKindRequest request =
    *       GetUnitKindRequest.newBuilder()
@@ -2259,7 +2338,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single unit kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUnitKind(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a single unit kind.
    *
    * <p>Sample code:
    *
@@ -2268,7 +2353,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetUnitKindRequest request =
    *       GetUnitKindRequest.newBuilder()
@@ -2295,7 +2380,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   UnitKind unitKind = UnitKind.newBuilder().build();
@@ -2309,7 +2394,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param unitKindId Required. The ID value for the new unit kind.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UnitKind createUnitKind(LocationName parent, UnitKind unitKind, String unitKindId) {
+  public final UnitKind createUnitKind(
+      @Nullable LocationName parent, UnitKind unitKind, String unitKindId) {
     CreateUnitKindRequest request =
         CreateUnitKindRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2330,7 +2416,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   UnitKind unitKind = UnitKind.newBuilder().build();
@@ -2365,7 +2451,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateUnitKindRequest request =
    *       CreateUnitKindRequest.newBuilder()
@@ -2388,7 +2474,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new unit kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUnitKind(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Create a new unit kind.
    *
    * <p>Sample code:
    *
@@ -2397,7 +2489,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateUnitKindRequest request =
    *       CreateUnitKindRequest.newBuilder()
@@ -2429,7 +2521,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitKind unitKind = UnitKind.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2462,7 +2554,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateUnitKindRequest request =
    *       UpdateUnitKindRequest.newBuilder()
@@ -2484,7 +2576,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single unit kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUnitKind(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Update a single unit kind.
    *
    * <p>Sample code:
    *
@@ -2493,7 +2591,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateUnitKindRequest request =
    *       UpdateUnitKindRequest.newBuilder()
@@ -2524,7 +2622,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitKindName name = UnitKindName.of("[PROJECT]", "[LOCATION]", "[UNITKIND]");
    *   saasDeploymentsClient.deleteUnitKind(name);
@@ -2534,7 +2632,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteUnitKind(UnitKindName name) {
+  public final void deleteUnitKind(@Nullable UnitKindName name) {
     DeleteUnitKindRequest request =
         DeleteUnitKindRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteUnitKind(request);
@@ -2551,7 +2649,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = UnitKindName.of("[PROJECT]", "[LOCATION]", "[UNITKIND]").toString();
    *   saasDeploymentsClient.deleteUnitKind(name);
@@ -2577,7 +2675,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteUnitKindRequest request =
    *       DeleteUnitKindRequest.newBuilder()
@@ -2599,7 +2697,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single unit kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUnitKind(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Delete a single unit kind.
    *
    * <p>Sample code:
    *
@@ -2608,7 +2712,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteUnitKindRequest request =
    *       DeleteUnitKindRequest.newBuilder()
@@ -2638,7 +2742,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Unit element : saasDeploymentsClient.listUnits(parent).iterateAll()) {
@@ -2650,7 +2754,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param parent Required. The parent of the unit.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUnitsPagedResponse listUnits(LocationName parent) {
+  public final ListUnitsPagedResponse listUnits(@Nullable LocationName parent) {
     ListUnitsRequest request =
         ListUnitsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listUnits(request);
@@ -2667,7 +2771,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Unit element : saasDeploymentsClient.listUnits(parent).iterateAll()) {
@@ -2695,7 +2799,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitsRequest request =
    *       ListUnitsRequest.newBuilder()
@@ -2729,7 +2833,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitsRequest request =
    *       ListUnitsRequest.newBuilder()
@@ -2753,7 +2857,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of units.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUnits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a collection of units.
    *
    * <p>Sample code:
    *
@@ -2762,7 +2873,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitsRequest request =
    *       ListUnitsRequest.newBuilder()
@@ -2802,7 +2913,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitName name = UnitName.of("[PROJECT]", "[LOCATION]", "[UNIT]");
    *   Unit response = saasDeploymentsClient.getUnit(name);
@@ -2812,7 +2923,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Unit getUnit(UnitName name) {
+  public final Unit getUnit(@Nullable UnitName name) {
     GetUnitRequest request =
         GetUnitRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getUnit(request);
@@ -2829,7 +2940,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = UnitName.of("[PROJECT]", "[LOCATION]", "[UNIT]").toString();
    *   Unit response = saasDeploymentsClient.getUnit(name);
@@ -2855,7 +2966,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetUnitRequest request =
    *       GetUnitRequest.newBuilder()
@@ -2874,7 +2985,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single unit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUnit(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a single unit.
    *
    * <p>Sample code:
    *
@@ -2883,7 +3000,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetUnitRequest request =
    *       GetUnitRequest.newBuilder()
@@ -2910,7 +3027,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Unit unit = Unit.newBuilder().build();
@@ -2924,7 +3041,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param unitId Required. The ID value for the new unit.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Unit createUnit(LocationName parent, Unit unit, String unitId) {
+  public final Unit createUnit(@Nullable LocationName parent, Unit unit, String unitId) {
     CreateUnitRequest request =
         CreateUnitRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2945,7 +3062,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Unit unit = Unit.newBuilder().build();
@@ -2976,7 +3093,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateUnitRequest request =
    *       CreateUnitRequest.newBuilder()
@@ -2999,7 +3116,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new unit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUnit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Create a new unit.
    *
    * <p>Sample code:
    *
@@ -3008,7 +3131,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateUnitRequest request =
    *       CreateUnitRequest.newBuilder()
@@ -3039,7 +3162,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   Unit unit = Unit.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3072,7 +3195,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateUnitRequest request =
    *       UpdateUnitRequest.newBuilder()
@@ -3094,7 +3217,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single unit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUnit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Update a single unit.
    *
    * <p>Sample code:
    *
@@ -3103,7 +3232,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateUnitRequest request =
    *       UpdateUnitRequest.newBuilder()
@@ -3133,7 +3262,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitName name = UnitName.of("[PROJECT]", "[LOCATION]", "[UNIT]");
    *   saasDeploymentsClient.deleteUnit(name);
@@ -3143,7 +3272,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteUnit(UnitName name) {
+  public final void deleteUnit(@Nullable UnitName name) {
     DeleteUnitRequest request =
         DeleteUnitRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteUnit(request);
@@ -3160,7 +3289,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = UnitName.of("[PROJECT]", "[LOCATION]", "[UNIT]").toString();
    *   saasDeploymentsClient.deleteUnit(name);
@@ -3186,7 +3315,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteUnitRequest request =
    *       DeleteUnitRequest.newBuilder()
@@ -3208,7 +3337,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single unit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUnit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Delete a single unit.
    *
    * <p>Sample code:
    *
@@ -3217,7 +3352,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteUnitRequest request =
    *       DeleteUnitRequest.newBuilder()
@@ -3247,7 +3382,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (UnitOperation element : saasDeploymentsClient.listUnitOperations(parent).iterateAll()) {
@@ -3259,7 +3394,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param parent Required. The parent of the unit operation.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUnitOperationsPagedResponse listUnitOperations(LocationName parent) {
+  public final ListUnitOperationsPagedResponse listUnitOperations(@Nullable LocationName parent) {
     ListUnitOperationsRequest request =
         ListUnitOperationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3278,7 +3413,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (UnitOperation element : saasDeploymentsClient.listUnitOperations(parent).iterateAll()) {
@@ -3307,7 +3442,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitOperationsRequest request =
    *       ListUnitOperationsRequest.newBuilder()
@@ -3342,7 +3477,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitOperationsRequest request =
    *       ListUnitOperationsRequest.newBuilder()
@@ -3368,7 +3503,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of unit operations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUnitOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a collection of unit operations.
    *
    * <p>Sample code:
    *
@@ -3377,7 +3519,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListUnitOperationsRequest request =
    *       ListUnitOperationsRequest.newBuilder()
@@ -3419,7 +3561,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitOperationName name = UnitOperationName.of("[PROJECT]", "[LOCATION]", "[UNITOPERATION]");
    *   UnitOperation response = saasDeploymentsClient.getUnitOperation(name);
@@ -3429,7 +3571,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UnitOperation getUnitOperation(UnitOperationName name) {
+  public final UnitOperation getUnitOperation(@Nullable UnitOperationName name) {
     GetUnitOperationRequest request =
         GetUnitOperationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getUnitOperation(request);
@@ -3446,7 +3588,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = UnitOperationName.of("[PROJECT]", "[LOCATION]", "[UNITOPERATION]").toString();
    *   UnitOperation response = saasDeploymentsClient.getUnitOperation(name);
@@ -3472,7 +3614,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetUnitOperationRequest request =
    *       GetUnitOperationRequest.newBuilder()
@@ -3492,7 +3634,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single unit operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUnitOperation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a single unit operation.
    *
    * <p>Sample code:
    *
@@ -3501,7 +3650,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetUnitOperationRequest request =
    *       GetUnitOperationRequest.newBuilder()
@@ -3530,7 +3679,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   UnitOperation unitOperation = UnitOperation.newBuilder().build();
@@ -3546,7 +3695,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UnitOperation createUnitOperation(
-      LocationName parent, UnitOperation unitOperation, String unitOperationId) {
+      @Nullable LocationName parent, UnitOperation unitOperation, String unitOperationId) {
     CreateUnitOperationRequest request =
         CreateUnitOperationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3567,7 +3716,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   UnitOperation unitOperation = UnitOperation.newBuilder().build();
@@ -3604,7 +3753,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateUnitOperationRequest request =
    *       CreateUnitOperationRequest.newBuilder()
@@ -3627,7 +3776,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new unit operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUnitOperation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Create a new unit operation.
    *
    * <p>Sample code:
    *
@@ -3636,7 +3792,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateUnitOperationRequest request =
    *       CreateUnitOperationRequest.newBuilder()
@@ -3669,7 +3825,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitOperation unitOperation = UnitOperation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3707,7 +3863,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateUnitOperationRequest request =
    *       UpdateUnitOperationRequest.newBuilder()
@@ -3729,7 +3885,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single unit operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUnitOperation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Update a single unit operation.
    *
    * <p>Sample code:
    *
@@ -3738,7 +3901,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateUnitOperationRequest request =
    *       UpdateUnitOperationRequest.newBuilder()
@@ -3770,7 +3933,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UnitOperationName name = UnitOperationName.of("[PROJECT]", "[LOCATION]", "[UNITOPERATION]");
    *   saasDeploymentsClient.deleteUnitOperation(name);
@@ -3780,7 +3943,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteUnitOperation(UnitOperationName name) {
+  public final void deleteUnitOperation(@Nullable UnitOperationName name) {
     DeleteUnitOperationRequest request =
         DeleteUnitOperationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3799,7 +3962,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = UnitOperationName.of("[PROJECT]", "[LOCATION]", "[UNITOPERATION]").toString();
    *   saasDeploymentsClient.deleteUnitOperation(name);
@@ -3826,7 +3989,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteUnitOperationRequest request =
    *       DeleteUnitOperationRequest.newBuilder()
@@ -3849,7 +4012,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single unit operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUnitOperation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Delete a single unit operation.
    *
    * <p>Sample code:
    *
@@ -3858,7 +4028,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteUnitOperationRequest request =
    *       DeleteUnitOperationRequest.newBuilder()
@@ -3890,7 +4060,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Release element : saasDeploymentsClient.listReleases(parent).iterateAll()) {
@@ -3902,7 +4072,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param parent Required. The parent of the release.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReleasesPagedResponse listReleases(LocationName parent) {
+  public final ListReleasesPagedResponse listReleases(@Nullable LocationName parent) {
     ListReleasesRequest request =
         ListReleasesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3921,7 +4091,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Release element : saasDeploymentsClient.listReleases(parent).iterateAll()) {
@@ -3949,7 +4119,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListReleasesRequest request =
    *       ListReleasesRequest.newBuilder()
@@ -3983,7 +4153,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListReleasesRequest request =
    *       ListReleasesRequest.newBuilder()
@@ -4009,7 +4179,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of releases.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReleases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a collection of releases.
    *
    * <p>Sample code:
    *
@@ -4018,7 +4195,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListReleasesRequest request =
    *       ListReleasesRequest.newBuilder()
@@ -4058,7 +4235,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ReleaseName name = ReleaseName.of("[PROJECT]", "[LOCATION]", "[RELEASE]");
    *   Release response = saasDeploymentsClient.getRelease(name);
@@ -4068,7 +4245,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Release getRelease(ReleaseName name) {
+  public final Release getRelease(@Nullable ReleaseName name) {
     GetReleaseRequest request =
         GetReleaseRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRelease(request);
@@ -4085,7 +4262,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = ReleaseName.of("[PROJECT]", "[LOCATION]", "[RELEASE]").toString();
    *   Release response = saasDeploymentsClient.getRelease(name);
@@ -4111,7 +4288,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetReleaseRequest request =
    *       GetReleaseRequest.newBuilder()
@@ -4130,7 +4307,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single release.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRelease(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Retrieve a single release.
    *
    * <p>Sample code:
    *
@@ -4139,7 +4322,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetReleaseRequest request =
    *       GetReleaseRequest.newBuilder()
@@ -4166,7 +4349,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Release release = Release.newBuilder().build();
@@ -4180,7 +4363,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param releaseId Required. The ID value for the new release.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Release createRelease(LocationName parent, Release release, String releaseId) {
+  public final Release createRelease(
+      @Nullable LocationName parent, Release release, String releaseId) {
     CreateReleaseRequest request =
         CreateReleaseRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4201,7 +4385,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Release release = Release.newBuilder().build();
@@ -4236,7 +4420,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateReleaseRequest request =
    *       CreateReleaseRequest.newBuilder()
@@ -4259,7 +4443,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new release.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRelease(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Create a new release.
    *
    * <p>Sample code:
    *
@@ -4268,7 +4458,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   CreateReleaseRequest request =
    *       CreateReleaseRequest.newBuilder()
@@ -4299,7 +4489,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   Release release = Release.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4332,7 +4522,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateReleaseRequest request =
    *       UpdateReleaseRequest.newBuilder()
@@ -4354,7 +4544,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single release.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRelease(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Update a single release.
    *
    * <p>Sample code:
    *
@@ -4363,7 +4559,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   UpdateReleaseRequest request =
    *       UpdateReleaseRequest.newBuilder()
@@ -4393,7 +4589,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ReleaseName name = ReleaseName.of("[PROJECT]", "[LOCATION]", "[RELEASE]");
    *   saasDeploymentsClient.deleteRelease(name);
@@ -4403,7 +4599,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRelease(ReleaseName name) {
+  public final void deleteRelease(@Nullable ReleaseName name) {
     DeleteReleaseRequest request =
         DeleteReleaseRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteRelease(request);
@@ -4420,7 +4616,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   String name = ReleaseName.of("[PROJECT]", "[LOCATION]", "[RELEASE]").toString();
    *   saasDeploymentsClient.deleteRelease(name);
@@ -4446,7 +4642,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteReleaseRequest request =
    *       DeleteReleaseRequest.newBuilder()
@@ -4468,7 +4664,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single release.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRelease(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Delete a single release.
    *
    * <p>Sample code:
    *
@@ -4477,7 +4679,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   DeleteReleaseRequest request =
    *       DeleteReleaseRequest.newBuilder()
@@ -4519,7 +4721,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4564,7 +4766,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4589,7 +4791,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasDeploymentsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -4610,7 +4819,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4650,7 +4859,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = saasDeploymentsClient.getLocation(request);
@@ -4666,7 +4875,13 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasDeploymentsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4675,7 +4890,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasDeploymentsClient saasDeploymentsClient = SaasDeploymentsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = saasDeploymentsClient.getLocationCallable().futureCall(request);
@@ -4740,7 +4955,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
       extends AbstractPage<ListSaasRequest, ListSaasResponse, Saas, ListSaasPage> {
 
     private ListSaasPage(
-        PageContext<ListSaasRequest, ListSaasResponse, Saas> context, ListSaasResponse response) {
+        @Nullable PageContext<ListSaasRequest, ListSaasResponse, Saas> context,
+        @Nullable ListSaasResponse response) {
       super(context, response);
     }
 
@@ -4750,13 +4966,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListSaasPage createPage(
-        PageContext<ListSaasRequest, ListSaasResponse, Saas> context, ListSaasResponse response) {
+        @Nullable PageContext<ListSaasRequest, ListSaasResponse, Saas> context,
+        @Nullable ListSaasResponse response) {
       return new ListSaasPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSaasPage> createPageAsync(
-        PageContext<ListSaasRequest, ListSaasResponse, Saas> context,
+        @Nullable PageContext<ListSaasRequest, ListSaasResponse, Saas> context,
         ApiFuture<ListSaasResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4766,7 +4983,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSaasRequest, ListSaasResponse, Saas, ListSaasPage, ListSaasFixedSizeCollection> {
 
-    private ListSaasFixedSizeCollection(List<ListSaasPage> pages, int collectionSize) {
+    private ListSaasFixedSizeCollection(@Nullable List<ListSaasPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4776,7 +4993,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListSaasFixedSizeCollection createCollection(
-        List<ListSaasPage> pages, int collectionSize) {
+        @Nullable List<ListSaasPage> pages, int collectionSize) {
       return new ListSaasFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4807,8 +5024,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
       extends AbstractPage<ListTenantsRequest, ListTenantsResponse, Tenant, ListTenantsPage> {
 
     private ListTenantsPage(
-        PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
-        ListTenantsResponse response) {
+        @Nullable PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
+        @Nullable ListTenantsResponse response) {
       super(context, response);
     }
 
@@ -4818,14 +5035,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListTenantsPage createPage(
-        PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
-        ListTenantsResponse response) {
+        @Nullable PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
+        @Nullable ListTenantsResponse response) {
       return new ListTenantsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTenantsPage> createPageAsync(
-        PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
+        @Nullable PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
         ApiFuture<ListTenantsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4839,7 +5056,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListTenantsPage,
           ListTenantsFixedSizeCollection> {
 
-    private ListTenantsFixedSizeCollection(List<ListTenantsPage> pages, int collectionSize) {
+    private ListTenantsFixedSizeCollection(
+        @Nullable List<ListTenantsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4849,7 +5067,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListTenantsFixedSizeCollection createCollection(
-        List<ListTenantsPage> pages, int collectionSize) {
+        @Nullable List<ListTenantsPage> pages, int collectionSize) {
       return new ListTenantsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4883,8 +5101,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListUnitKindsRequest, ListUnitKindsResponse, UnitKind, ListUnitKindsPage> {
 
     private ListUnitKindsPage(
-        PageContext<ListUnitKindsRequest, ListUnitKindsResponse, UnitKind> context,
-        ListUnitKindsResponse response) {
+        @Nullable PageContext<ListUnitKindsRequest, ListUnitKindsResponse, UnitKind> context,
+        @Nullable ListUnitKindsResponse response) {
       super(context, response);
     }
 
@@ -4894,14 +5112,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListUnitKindsPage createPage(
-        PageContext<ListUnitKindsRequest, ListUnitKindsResponse, UnitKind> context,
-        ListUnitKindsResponse response) {
+        @Nullable PageContext<ListUnitKindsRequest, ListUnitKindsResponse, UnitKind> context,
+        @Nullable ListUnitKindsResponse response) {
       return new ListUnitKindsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUnitKindsPage> createPageAsync(
-        PageContext<ListUnitKindsRequest, ListUnitKindsResponse, UnitKind> context,
+        @Nullable PageContext<ListUnitKindsRequest, ListUnitKindsResponse, UnitKind> context,
         ApiFuture<ListUnitKindsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4915,7 +5133,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListUnitKindsPage,
           ListUnitKindsFixedSizeCollection> {
 
-    private ListUnitKindsFixedSizeCollection(List<ListUnitKindsPage> pages, int collectionSize) {
+    private ListUnitKindsFixedSizeCollection(
+        @Nullable List<ListUnitKindsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4925,7 +5144,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListUnitKindsFixedSizeCollection createCollection(
-        List<ListUnitKindsPage> pages, int collectionSize) {
+        @Nullable List<ListUnitKindsPage> pages, int collectionSize) {
       return new ListUnitKindsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4952,8 +5171,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
       extends AbstractPage<ListUnitsRequest, ListUnitsResponse, Unit, ListUnitsPage> {
 
     private ListUnitsPage(
-        PageContext<ListUnitsRequest, ListUnitsResponse, Unit> context,
-        ListUnitsResponse response) {
+        @Nullable PageContext<ListUnitsRequest, ListUnitsResponse, Unit> context,
+        @Nullable ListUnitsResponse response) {
       super(context, response);
     }
 
@@ -4963,14 +5182,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListUnitsPage createPage(
-        PageContext<ListUnitsRequest, ListUnitsResponse, Unit> context,
-        ListUnitsResponse response) {
+        @Nullable PageContext<ListUnitsRequest, ListUnitsResponse, Unit> context,
+        @Nullable ListUnitsResponse response) {
       return new ListUnitsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUnitsPage> createPageAsync(
-        PageContext<ListUnitsRequest, ListUnitsResponse, Unit> context,
+        @Nullable PageContext<ListUnitsRequest, ListUnitsResponse, Unit> context,
         ApiFuture<ListUnitsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4980,7 +5199,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListUnitsRequest, ListUnitsResponse, Unit, ListUnitsPage, ListUnitsFixedSizeCollection> {
 
-    private ListUnitsFixedSizeCollection(List<ListUnitsPage> pages, int collectionSize) {
+    private ListUnitsFixedSizeCollection(@Nullable List<ListUnitsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4990,7 +5209,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListUnitsFixedSizeCollection createCollection(
-        List<ListUnitsPage> pages, int collectionSize) {
+        @Nullable List<ListUnitsPage> pages, int collectionSize) {
       return new ListUnitsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5027,8 +5246,9 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListUnitOperationsPage> {
 
     private ListUnitOperationsPage(
-        PageContext<ListUnitOperationsRequest, ListUnitOperationsResponse, UnitOperation> context,
-        ListUnitOperationsResponse response) {
+        @Nullable PageContext<ListUnitOperationsRequest, ListUnitOperationsResponse, UnitOperation>
+            context,
+        @Nullable ListUnitOperationsResponse response) {
       super(context, response);
     }
 
@@ -5038,14 +5258,16 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListUnitOperationsPage createPage(
-        PageContext<ListUnitOperationsRequest, ListUnitOperationsResponse, UnitOperation> context,
-        ListUnitOperationsResponse response) {
+        @Nullable PageContext<ListUnitOperationsRequest, ListUnitOperationsResponse, UnitOperation>
+            context,
+        @Nullable ListUnitOperationsResponse response) {
       return new ListUnitOperationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUnitOperationsPage> createPageAsync(
-        PageContext<ListUnitOperationsRequest, ListUnitOperationsResponse, UnitOperation> context,
+        @Nullable PageContext<ListUnitOperationsRequest, ListUnitOperationsResponse, UnitOperation>
+            context,
         ApiFuture<ListUnitOperationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5060,7 +5282,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListUnitOperationsFixedSizeCollection> {
 
     private ListUnitOperationsFixedSizeCollection(
-        List<ListUnitOperationsPage> pages, int collectionSize) {
+        @Nullable List<ListUnitOperationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5070,7 +5292,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListUnitOperationsFixedSizeCollection createCollection(
-        List<ListUnitOperationsPage> pages, int collectionSize) {
+        @Nullable List<ListUnitOperationsPage> pages, int collectionSize) {
       return new ListUnitOperationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5103,8 +5325,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
       extends AbstractPage<ListReleasesRequest, ListReleasesResponse, Release, ListReleasesPage> {
 
     private ListReleasesPage(
-        PageContext<ListReleasesRequest, ListReleasesResponse, Release> context,
-        ListReleasesResponse response) {
+        @Nullable PageContext<ListReleasesRequest, ListReleasesResponse, Release> context,
+        @Nullable ListReleasesResponse response) {
       super(context, response);
     }
 
@@ -5114,14 +5336,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListReleasesPage createPage(
-        PageContext<ListReleasesRequest, ListReleasesResponse, Release> context,
-        ListReleasesResponse response) {
+        @Nullable PageContext<ListReleasesRequest, ListReleasesResponse, Release> context,
+        @Nullable ListReleasesResponse response) {
       return new ListReleasesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReleasesPage> createPageAsync(
-        PageContext<ListReleasesRequest, ListReleasesResponse, Release> context,
+        @Nullable PageContext<ListReleasesRequest, ListReleasesResponse, Release> context,
         ApiFuture<ListReleasesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5135,7 +5357,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListReleasesPage,
           ListReleasesFixedSizeCollection> {
 
-    private ListReleasesFixedSizeCollection(List<ListReleasesPage> pages, int collectionSize) {
+    private ListReleasesFixedSizeCollection(
+        @Nullable List<ListReleasesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5145,7 +5368,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListReleasesFixedSizeCollection createCollection(
-        List<ListReleasesPage> pages, int collectionSize) {
+        @Nullable List<ListReleasesPage> pages, int collectionSize) {
       return new ListReleasesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5179,8 +5402,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -5190,14 +5413,14 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5211,7 +5434,8 @@ public class SaasDeploymentsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5221,7 +5445,7 @@ public class SaasDeploymentsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

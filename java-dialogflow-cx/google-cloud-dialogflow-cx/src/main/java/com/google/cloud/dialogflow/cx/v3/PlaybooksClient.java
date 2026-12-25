@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
  *   AgentName parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]");
  *   Playbook playbook = Playbook.newBuilder().build();
@@ -333,8 +334,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PlaybooksSettings to create().
  * For example:
@@ -346,12 +348,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PlaybooksSettings playbooksSettings =
  *     PlaybooksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PlaybooksClient playbooksClient = PlaybooksClient.create(playbooksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * playbooksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -361,10 +366,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PlaybooksSettings playbooksSettings =
  *     PlaybooksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PlaybooksClient playbooksClient = PlaybooksClient.create(playbooksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * playbooksClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -375,9 +383,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PlaybooksSettings playbooksSettings = PlaybooksSettings.newHttpJsonBuilder().build();
  * PlaybooksClient playbooksClient = PlaybooksClient.create(playbooksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * playbooksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -385,7 +395,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PlaybooksClient implements BackgroundResource {
-  private final PlaybooksSettings settings;
+  private final @Nullable PlaybooksSettings settings;
   private final PlaybooksStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -431,7 +441,7 @@ public class PlaybooksClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final PlaybooksSettings getSettings() {
+  public final @Nullable PlaybooksSettings getSettings() {
     return settings;
   }
 
@@ -467,7 +477,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   AgentName parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]");
    *   Playbook playbook = Playbook.newBuilder().build();
@@ -480,7 +490,7 @@ public class PlaybooksClient implements BackgroundResource {
    * @param playbook Required. The playbook to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Playbook createPlaybook(AgentName parent, Playbook playbook) {
+  public final Playbook createPlaybook(@Nullable AgentName parent, Playbook playbook) {
     CreatePlaybookRequest request =
         CreatePlaybookRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -500,7 +510,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]").toString();
    *   Playbook playbook = Playbook.newBuilder().build();
@@ -530,7 +540,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookRequest request =
    *       CreatePlaybookRequest.newBuilder()
@@ -550,7 +560,13 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a playbook in a specified agent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPlaybook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlaybooksSettings}.
+   *
+   * <p>Creates a playbook in a specified agent.
    *
    * <p>Sample code:
    *
@@ -559,7 +575,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookRequest request =
    *       CreatePlaybookRequest.newBuilder()
@@ -587,7 +603,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   playbooksClient.deletePlaybook(name);
@@ -598,7 +614,7 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deletePlaybook(PlaybookName name) {
+  public final void deletePlaybook(@Nullable PlaybookName name) {
     DeletePlaybookRequest request =
         DeletePlaybookRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deletePlaybook(request);
@@ -615,7 +631,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
    *   playbooksClient.deletePlaybook(name);
@@ -642,7 +658,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookRequest request =
    *       DeletePlaybookRequest.newBuilder()
@@ -662,7 +678,13 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specified playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePlaybook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlaybooksSettings}.
+   *
+   * <p>Deletes a specified playbook.
    *
    * <p>Sample code:
    *
@@ -671,7 +693,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookRequest request =
    *       DeletePlaybookRequest.newBuilder()
@@ -699,7 +721,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   AgentName parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]");
    *   for (Playbook element : playbooksClient.listPlaybooks(parent).iterateAll()) {
@@ -712,7 +734,7 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPlaybooksPagedResponse listPlaybooks(AgentName parent) {
+  public final ListPlaybooksPagedResponse listPlaybooks(@Nullable AgentName parent) {
     ListPlaybooksRequest request =
         ListPlaybooksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -731,7 +753,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent = AgentName.of("[PROJECT]", "[LOCATION]", "[AGENT]").toString();
    *   for (Playbook element : playbooksClient.listPlaybooks(parent).iterateAll()) {
@@ -760,7 +782,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybooksRequest request =
    *       ListPlaybooksRequest.newBuilder()
@@ -792,7 +814,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybooksRequest request =
    *       ListPlaybooksRequest.newBuilder()
@@ -815,7 +837,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of playbooks in the specified agent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPlaybooks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Returns a list of playbooks in the specified agent.
    *
    * <p>Sample code:
    *
@@ -824,7 +853,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybooksRequest request =
    *       ListPlaybooksRequest.newBuilder()
@@ -862,7 +891,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   Playbook response = playbooksClient.getPlaybook(name);
@@ -873,7 +902,7 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Playbook getPlaybook(PlaybookName name) {
+  public final Playbook getPlaybook(@Nullable PlaybookName name) {
     GetPlaybookRequest request =
         GetPlaybookRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPlaybook(request);
@@ -890,7 +919,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
    *   Playbook response = playbooksClient.getPlaybook(name);
@@ -917,7 +946,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookRequest request =
    *       GetPlaybookRequest.newBuilder()
@@ -937,7 +966,13 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified Playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPlaybook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlaybooksSettings}.
+   *
+   * <p>Retrieves the specified Playbook.
    *
    * <p>Sample code:
    *
@@ -946,7 +981,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookRequest request =
    *       GetPlaybookRequest.newBuilder()
@@ -970,6 +1005,16 @@ public class PlaybooksClient implements BackgroundResource {
    * <p>Note that resources (e.g. examples, tools) that the playbook references will also be
    * exported.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -977,7 +1022,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ExportPlaybookRequest request =
    *       ExportPlaybookRequest.newBuilder()
@@ -990,7 +1035,6 @@ public class PlaybooksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportPlaybookResponse, Struct> exportPlaybookAsync(
       ExportPlaybookRequest request) {
@@ -999,7 +1043,16 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports the specified playbook to a binary file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportPlaybookAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PlaybooksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports the specified playbook to a binary file.
    *
    * <p>Note that resources (e.g. examples, tools) that the playbook references will also be
    * exported.
@@ -1011,7 +1064,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ExportPlaybookRequest request =
    *       ExportPlaybookRequest.newBuilder()
@@ -1033,7 +1086,15 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports the specified playbook to a binary file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportPlaybookAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PlaybooksSettings}.
+   *
+   * <p>Exports the specified playbook to a binary file.
    *
    * <p>Note that resources (e.g. examples, tools) that the playbook references will also be
    * exported.
@@ -1045,7 +1106,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ExportPlaybookRequest request =
    *       ExportPlaybookRequest.newBuilder()
@@ -1067,6 +1128,16 @@ public class PlaybooksClient implements BackgroundResource {
   /**
    * Imports the specified playbook to the specified agent from a binary file.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1074,7 +1145,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ImportPlaybookRequest request =
    *       ImportPlaybookRequest.newBuilder()
@@ -1086,7 +1157,6 @@ public class PlaybooksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportPlaybookResponse, Struct> importPlaybookAsync(
       ImportPlaybookRequest request) {
@@ -1095,7 +1165,16 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports the specified playbook to the specified agent from a binary file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importPlaybookAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PlaybooksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports the specified playbook to the specified agent from a binary file.
    *
    * <p>Sample code:
    *
@@ -1104,7 +1183,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ImportPlaybookRequest request =
    *       ImportPlaybookRequest.newBuilder()
@@ -1125,7 +1204,15 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports the specified playbook to the specified agent from a binary file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importPlaybookAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PlaybooksSettings}.
+   *
+   * <p>Imports the specified playbook to the specified agent from a binary file.
    *
    * <p>Sample code:
    *
@@ -1134,7 +1221,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ImportPlaybookRequest request =
    *       ImportPlaybookRequest.newBuilder()
@@ -1162,7 +1249,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   Playbook playbook = Playbook.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1192,7 +1279,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   UpdatePlaybookRequest request =
    *       UpdatePlaybookRequest.newBuilder()
@@ -1212,7 +1299,13 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified Playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePlaybook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlaybooksSettings}.
+   *
+   * <p>Updates the specified Playbook.
    *
    * <p>Sample code:
    *
@@ -1221,7 +1314,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   UpdatePlaybookRequest request =
    *       UpdatePlaybookRequest.newBuilder()
@@ -1249,7 +1342,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   PlaybookVersion playbookVersion = PlaybookVersion.newBuilder().build();
@@ -1263,7 +1356,7 @@ public class PlaybooksClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final PlaybookVersion createPlaybookVersion(
-      PlaybookName parent, PlaybookVersion playbookVersion) {
+      @Nullable PlaybookName parent, PlaybookVersion playbookVersion) {
     CreatePlaybookVersionRequest request =
         CreatePlaybookVersionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1283,7 +1376,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent =
    *       PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
@@ -1318,7 +1411,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookVersionRequest request =
    *       CreatePlaybookVersionRequest.newBuilder()
@@ -1339,7 +1432,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a version for the specified Playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPlaybookVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Creates a version for the specified Playbook.
    *
    * <p>Sample code:
    *
@@ -1348,7 +1448,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   CreatePlaybookVersionRequest request =
    *       CreatePlaybookVersionRequest.newBuilder()
@@ -1379,7 +1479,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookVersionName name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]");
@@ -1391,7 +1491,7 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;/versions/&lt;VersionID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PlaybookVersion getPlaybookVersion(PlaybookVersionName name) {
+  public final PlaybookVersion getPlaybookVersion(@Nullable PlaybookVersionName name) {
     GetPlaybookVersionRequest request =
         GetPlaybookVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1410,7 +1510,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]")
@@ -1440,7 +1540,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookVersionRequest request =
    *       GetPlaybookVersionRequest.newBuilder()
@@ -1462,7 +1562,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified version of the Playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPlaybookVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Retrieves the specified version of the Playbook.
    *
    * <p>Sample code:
    *
@@ -1471,7 +1578,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetPlaybookVersionRequest request =
    *       GetPlaybookVersionRequest.newBuilder()
@@ -1504,7 +1611,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookVersionName name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]");
@@ -1516,7 +1623,8 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;/versions/&lt;VersionID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RestorePlaybookVersionResponse restorePlaybookVersion(PlaybookVersionName name) {
+  public final RestorePlaybookVersionResponse restorePlaybookVersion(
+      @Nullable PlaybookVersionName name) {
     RestorePlaybookVersionRequest request =
         RestorePlaybookVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1536,7 +1644,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]")
@@ -1567,7 +1675,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   RestorePlaybookVersionRequest request =
    *       RestorePlaybookVersionRequest.newBuilder()
@@ -1590,7 +1698,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified version of the Playbook and stores it as the current playbook draft,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code restorePlaybookVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Retrieves the specified version of the Playbook and stores it as the current playbook draft,
    * returning the playbook with resources updated.
    *
    * <p>Sample code:
@@ -1600,7 +1715,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   RestorePlaybookVersionRequest request =
    *       RestorePlaybookVersionRequest.newBuilder()
@@ -1632,7 +1747,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookName parent = PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]");
    *   for (PlaybookVersion element : playbooksClient.listPlaybookVersions(parent).iterateAll()) {
@@ -1645,7 +1760,8 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPlaybookVersionsPagedResponse listPlaybookVersions(PlaybookName parent) {
+  public final ListPlaybookVersionsPagedResponse listPlaybookVersions(
+      @Nullable PlaybookName parent) {
     ListPlaybookVersionsRequest request =
         ListPlaybookVersionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1664,7 +1780,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String parent =
    *       PlaybookName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]").toString();
@@ -1695,7 +1811,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybookVersionsRequest request =
    *       ListPlaybookVersionsRequest.newBuilder()
@@ -1729,7 +1845,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybookVersionsRequest request =
    *       ListPlaybookVersionsRequest.newBuilder()
@@ -1754,7 +1870,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists versions for the specified Playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPlaybookVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Lists versions for the specified Playbook.
    *
    * <p>Sample code:
    *
@@ -1763,7 +1886,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListPlaybookVersionsRequest request =
    *       ListPlaybookVersionsRequest.newBuilder()
@@ -1804,7 +1927,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   PlaybookVersionName name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]");
@@ -1816,7 +1939,7 @@ public class PlaybooksClient implements BackgroundResource {
    *     `projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/playbooks/&lt;PlaybookID&gt;/versions/&lt;VersionID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deletePlaybookVersion(PlaybookVersionName name) {
+  public final void deletePlaybookVersion(@Nullable PlaybookVersionName name) {
     DeletePlaybookVersionRequest request =
         DeletePlaybookVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1835,7 +1958,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   String name =
    *       PlaybookVersionName.of("[PROJECT]", "[LOCATION]", "[AGENT]", "[PLAYBOOK]", "[VERSION]")
@@ -1865,7 +1988,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookVersionRequest request =
    *       DeletePlaybookVersionRequest.newBuilder()
@@ -1887,7 +2010,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified version of the Playbook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePlaybookVersion(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Deletes the specified version of the Playbook.
    *
    * <p>Sample code:
    *
@@ -1896,7 +2026,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   DeletePlaybookVersionRequest request =
    *       DeletePlaybookVersionRequest.newBuilder()
@@ -1938,7 +2068,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1983,7 +2113,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2007,7 +2137,14 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlaybooksSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2028,7 +2165,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2067,7 +2204,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = playbooksClient.getLocation(request);
@@ -2083,7 +2220,13 @@ public class PlaybooksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlaybooksSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2092,7 +2235,7 @@ public class PlaybooksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlaybooksClient playbooksClient = PlaybooksClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = playbooksClient.getLocationCallable().futureCall(request);
@@ -2164,8 +2307,8 @@ public class PlaybooksClient implements BackgroundResource {
           ListPlaybooksRequest, ListPlaybooksResponse, Playbook, ListPlaybooksPage> {
 
     private ListPlaybooksPage(
-        PageContext<ListPlaybooksRequest, ListPlaybooksResponse, Playbook> context,
-        ListPlaybooksResponse response) {
+        @Nullable PageContext<ListPlaybooksRequest, ListPlaybooksResponse, Playbook> context,
+        @Nullable ListPlaybooksResponse response) {
       super(context, response);
     }
 
@@ -2175,14 +2318,14 @@ public class PlaybooksClient implements BackgroundResource {
 
     @Override
     protected ListPlaybooksPage createPage(
-        PageContext<ListPlaybooksRequest, ListPlaybooksResponse, Playbook> context,
-        ListPlaybooksResponse response) {
+        @Nullable PageContext<ListPlaybooksRequest, ListPlaybooksResponse, Playbook> context,
+        @Nullable ListPlaybooksResponse response) {
       return new ListPlaybooksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPlaybooksPage> createPageAsync(
-        PageContext<ListPlaybooksRequest, ListPlaybooksResponse, Playbook> context,
+        @Nullable PageContext<ListPlaybooksRequest, ListPlaybooksResponse, Playbook> context,
         ApiFuture<ListPlaybooksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2196,7 +2339,8 @@ public class PlaybooksClient implements BackgroundResource {
           ListPlaybooksPage,
           ListPlaybooksFixedSizeCollection> {
 
-    private ListPlaybooksFixedSizeCollection(List<ListPlaybooksPage> pages, int collectionSize) {
+    private ListPlaybooksFixedSizeCollection(
+        @Nullable List<ListPlaybooksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2206,7 +2350,7 @@ public class PlaybooksClient implements BackgroundResource {
 
     @Override
     protected ListPlaybooksFixedSizeCollection createCollection(
-        List<ListPlaybooksPage> pages, int collectionSize) {
+        @Nullable List<ListPlaybooksPage> pages, int collectionSize) {
       return new ListPlaybooksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2244,9 +2388,10 @@ public class PlaybooksClient implements BackgroundResource {
           ListPlaybookVersionsPage> {
 
     private ListPlaybookVersionsPage(
-        PageContext<ListPlaybookVersionsRequest, ListPlaybookVersionsResponse, PlaybookVersion>
+        @Nullable
+            PageContext<ListPlaybookVersionsRequest, ListPlaybookVersionsResponse, PlaybookVersion>
             context,
-        ListPlaybookVersionsResponse response) {
+        @Nullable ListPlaybookVersionsResponse response) {
       super(context, response);
     }
 
@@ -2256,15 +2401,17 @@ public class PlaybooksClient implements BackgroundResource {
 
     @Override
     protected ListPlaybookVersionsPage createPage(
-        PageContext<ListPlaybookVersionsRequest, ListPlaybookVersionsResponse, PlaybookVersion>
+        @Nullable
+            PageContext<ListPlaybookVersionsRequest, ListPlaybookVersionsResponse, PlaybookVersion>
             context,
-        ListPlaybookVersionsResponse response) {
+        @Nullable ListPlaybookVersionsResponse response) {
       return new ListPlaybookVersionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPlaybookVersionsPage> createPageAsync(
-        PageContext<ListPlaybookVersionsRequest, ListPlaybookVersionsResponse, PlaybookVersion>
+        @Nullable
+            PageContext<ListPlaybookVersionsRequest, ListPlaybookVersionsResponse, PlaybookVersion>
             context,
         ApiFuture<ListPlaybookVersionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2280,7 +2427,7 @@ public class PlaybooksClient implements BackgroundResource {
           ListPlaybookVersionsFixedSizeCollection> {
 
     private ListPlaybookVersionsFixedSizeCollection(
-        List<ListPlaybookVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListPlaybookVersionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2290,7 +2437,7 @@ public class PlaybooksClient implements BackgroundResource {
 
     @Override
     protected ListPlaybookVersionsFixedSizeCollection createCollection(
-        List<ListPlaybookVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListPlaybookVersionsPage> pages, int collectionSize) {
       return new ListPlaybookVersionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2324,8 +2471,8 @@ public class PlaybooksClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2335,14 +2482,14 @@ public class PlaybooksClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2356,7 +2503,8 @@ public class PlaybooksClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2366,7 +2514,7 @@ public class PlaybooksClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -90,8 +90,11 @@ public class ITNotificationTest {
 
       com.google.iam.v1.Policy policy = topicAdminClient.getIamPolicy(getIamPolicyRequest);
 
+      // Cloud Storage publishes notifications as the project's Cloud Storage service agent, so
+      // that is the only principal which needs access to the topic.
+      String serviceAgent = "serviceAccount:" + storage.getServiceAccount(projectId).getEmail();
       Binding binding =
-          Binding.newBuilder().setRole("roles/owner").addMembers("allAuthenticatedUsers").build();
+          Binding.newBuilder().setRole("roles/pubsub.publisher").addMembers(serviceAgent).build();
 
       SetIamPolicyRequest setIamPolicyRequest =
           SetIamPolicyRequest.newBuilder()

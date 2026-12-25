@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
  *   RemoteTransportProfileName name =
  *       RemoteTransportProfileName.of("[PROJECT]", "[LOCATION]", "[REMOTE_TRANSPORT_PROFILE]");
@@ -116,6 +117,25 @@ import org.jspecify.annotations.NullMarked;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> getRemoteTransportProfileCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ParseFromActivationKey</td>
+ *      <td><p> Gets details of a single RemoteTransportProfile given an activation key.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> parseFromActivationKey(ParseFromActivationKeyRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> parseFromActivationKey(LocationName parent, String activationKey)
+ *           <li><p> parseFromActivationKey(String parent, String activationKey)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> parseFromActivationKeyCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -185,7 +205,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createTransportAsync(CreateTransportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTransportAsync(LocationName parent, Transport transport, String transportId)
  *           <li><p> createTransportAsync(String parent, Transport transport, String transportId)
@@ -205,7 +225,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateTransportAsync(UpdateTransportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTransportAsync(Transport transport, FieldMask updateMask)
  *      </ul>
@@ -224,7 +244,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteTransportAsync(DeleteTransportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTransportAsync(TransportName name)
  *           <li><p> deleteTransportAsync(String name)
@@ -238,8 +258,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.This method can be called in two ways:
- * <p> &#42;   &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;   &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or other locations specifically visibleto the project.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -315,8 +336,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TransportManagerSettings to
  * create(). For example:
@@ -328,13 +350,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TransportManagerSettings transportManagerSettings =
  *     TransportManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TransportManagerClient transportManagerClient =
  *     TransportManagerClient.create(transportManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * transportManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -344,11 +369,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TransportManagerSettings transportManagerSettings =
  *     TransportManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TransportManagerClient transportManagerClient =
  *     TransportManagerClient.create(transportManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * transportManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -357,7 +385,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class TransportManagerClient implements BackgroundResource {
-  private final TransportManagerSettings settings;
+  private final @Nullable TransportManagerSettings settings;
   private final TransportManagerStub stub;
   private final OperationsClient operationsClient;
 
@@ -400,7 +428,7 @@ public class TransportManagerClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final TransportManagerSettings getSettings() {
+  public final @Nullable TransportManagerSettings getSettings() {
     return settings;
   }
 
@@ -427,7 +455,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RemoteTransportProfile element :
@@ -441,7 +469,7 @@ public class TransportManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListRemoteTransportProfilesPagedResponse listRemoteTransportProfiles(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListRemoteTransportProfilesRequest request =
         ListRemoteTransportProfilesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -460,7 +488,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RemoteTransportProfile element :
@@ -490,7 +518,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListRemoteTransportProfilesRequest request =
    *       ListRemoteTransportProfilesRequest.newBuilder()
@@ -526,7 +554,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListRemoteTransportProfilesRequest request =
    *       ListRemoteTransportProfilesRequest.newBuilder()
@@ -553,7 +581,14 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RemoteTransportProfiles in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRemoteTransportProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TransportManagerSettings}.
+   *
+   * <p>Lists RemoteTransportProfiles in a given project and location.
    *
    * <p>Sample code:
    *
@@ -562,7 +597,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListRemoteTransportProfilesRequest request =
    *       ListRemoteTransportProfilesRequest.newBuilder()
@@ -605,7 +640,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   RemoteTransportProfileName name =
    *       RemoteTransportProfileName.of("[PROJECT]", "[LOCATION]", "[REMOTE_TRANSPORT_PROFILE]");
@@ -616,7 +651,8 @@ public class TransportManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RemoteTransportProfile getRemoteTransportProfile(RemoteTransportProfileName name) {
+  public final RemoteTransportProfile getRemoteTransportProfile(
+      @Nullable RemoteTransportProfileName name) {
     GetRemoteTransportProfileRequest request =
         GetRemoteTransportProfileRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -635,7 +671,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String name =
    *       RemoteTransportProfileName.of("[PROJECT]", "[LOCATION]", "[REMOTE_TRANSPORT_PROFILE]")
@@ -664,7 +700,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetRemoteTransportProfileRequest request =
    *       GetRemoteTransportProfileRequest.newBuilder()
@@ -687,7 +723,14 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single RemoteTransportProfile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getRemoteTransportProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TransportManagerSettings}.
+   *
+   * <p>Gets details of a single RemoteTransportProfile.
    *
    * <p>Sample code:
    *
@@ -696,7 +739,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetRemoteTransportProfileRequest request =
    *       GetRemoteTransportProfileRequest.newBuilder()
@@ -719,6 +762,142 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Gets details of a single RemoteTransportProfile given an activation key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   String activationKey = "activationKey1757742441";
+   *   ParseFromActivationKeyResponse response =
+   *       transportManagerClient.parseFromActivationKey(parent, activationKey);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Parent value for ParseFromActivationKeyRequest.
+   * @param activationKey Required. The activation key to get the RemoteTransportProfile for.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ParseFromActivationKeyResponse parseFromActivationKey(
+      @Nullable LocationName parent, String activationKey) {
+    ParseFromActivationKeyRequest request =
+        ParseFromActivationKeyRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setActivationKey(activationKey)
+            .build();
+    return parseFromActivationKey(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details of a single RemoteTransportProfile given an activation key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   String activationKey = "activationKey1757742441";
+   *   ParseFromActivationKeyResponse response =
+   *       transportManagerClient.parseFromActivationKey(parent, activationKey);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Parent value for ParseFromActivationKeyRequest.
+   * @param activationKey Required. The activation key to get the RemoteTransportProfile for.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ParseFromActivationKeyResponse parseFromActivationKey(
+      String parent, String activationKey) {
+    ParseFromActivationKeyRequest request =
+        ParseFromActivationKeyRequest.newBuilder()
+            .setParent(parent)
+            .setActivationKey(activationKey)
+            .build();
+    return parseFromActivationKey(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details of a single RemoteTransportProfile given an activation key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
+   *   ParseFromActivationKeyRequest request =
+   *       ParseFromActivationKeyRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setActivationKey("activationKey1757742441")
+   *           .build();
+   *   ParseFromActivationKeyResponse response =
+   *       transportManagerClient.parseFromActivationKey(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ParseFromActivationKeyResponse parseFromActivationKey(
+      ParseFromActivationKeyRequest request) {
+    return parseFromActivationKeyCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code parseFromActivationKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TransportManagerSettings}.
+   *
+   * <p>Gets details of a single RemoteTransportProfile given an activation key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
+   *   ParseFromActivationKeyRequest request =
+   *       ParseFromActivationKeyRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setActivationKey("activationKey1757742441")
+   *           .build();
+   *   ApiFuture<ParseFromActivationKeyResponse> future =
+   *       transportManagerClient.parseFromActivationKeyCallable().futureCall(request);
+   *   // Do something.
+   *   ParseFromActivationKeyResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ParseFromActivationKeyRequest, ParseFromActivationKeyResponse>
+      parseFromActivationKeyCallable() {
+    return stub.parseFromActivationKeyCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Lists Transports in a given project and location.
    *
    * <p>Sample code:
@@ -728,7 +907,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Transport element : transportManagerClient.listTransports(parent).iterateAll()) {
@@ -740,7 +919,7 @@ public class TransportManagerClient implements BackgroundResource {
    * @param parent Required. Parent value for ListTransportsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTransportsPagedResponse listTransports(LocationName parent) {
+  public final ListTransportsPagedResponse listTransports(@Nullable LocationName parent) {
     ListTransportsRequest request =
         ListTransportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -759,7 +938,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Transport element : transportManagerClient.listTransports(parent).iterateAll()) {
@@ -787,7 +966,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListTransportsRequest request =
    *       ListTransportsRequest.newBuilder()
@@ -821,7 +1000,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListTransportsRequest request =
    *       ListTransportsRequest.newBuilder()
@@ -847,7 +1026,14 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Transports in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTransports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TransportManagerSettings}.
+   *
+   * <p>Lists Transports in a given project and location.
    *
    * <p>Sample code:
    *
@@ -856,7 +1042,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListTransportsRequest request =
    *       ListTransportsRequest.newBuilder()
@@ -898,7 +1084,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   TransportName name = TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]");
    *   Transport response = transportManagerClient.getTransport(name);
@@ -908,7 +1094,7 @@ public class TransportManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Transport getTransport(TransportName name) {
+  public final Transport getTransport(@Nullable TransportName name) {
     GetTransportRequest request =
         GetTransportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTransport(request);
@@ -925,7 +1111,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String name = TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]").toString();
    *   Transport response = transportManagerClient.getTransport(name);
@@ -951,7 +1137,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetTransportRequest request =
    *       GetTransportRequest.newBuilder()
@@ -970,7 +1156,13 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Transport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTransport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TransportManagerSettings}.
+   *
+   * <p>Gets details of a single Transport.
    *
    * <p>Sample code:
    *
@@ -979,7 +1171,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetTransportRequest request =
    *       GetTransportRequest.newBuilder()
@@ -1007,7 +1199,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   TransportName name = TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]");
    *   GetStatusResponse response = transportManagerClient.getStatus(name);
@@ -1017,7 +1209,7 @@ public class TransportManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GetStatusResponse getStatus(TransportName name) {
+  public final GetStatusResponse getStatus(@Nullable TransportName name) {
     GetStatusRequest request =
         GetStatusRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getStatus(request);
@@ -1034,7 +1226,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String name = TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]").toString();
    *   GetStatusResponse response = transportManagerClient.getStatus(name);
@@ -1060,11 +1252,12 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetStatusRequest request =
    *       GetStatusRequest.newBuilder()
    *           .setName(TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]").toString())
+   *           .setSkipCache(true)
    *           .build();
    *   GetStatusResponse response = transportManagerClient.getStatus(request);
    * }
@@ -1079,7 +1272,13 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the operational status of a single Transport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStatus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TransportManagerSettings}.
+   *
+   * <p>Gets the operational status of a single Transport.
    *
    * <p>Sample code:
    *
@@ -1088,11 +1287,12 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetStatusRequest request =
    *       GetStatusRequest.newBuilder()
    *           .setName(TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]").toString())
+   *           .setSkipCache(true)
    *           .build();
    *   ApiFuture<GetStatusResponse> future =
    *       transportManagerClient.getStatusCallable().futureCall(request);
@@ -1109,6 +1309,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Creates a new Transport in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1116,7 +1326,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Transport transport = Transport.newBuilder().build();
@@ -1129,10 +1339,9 @@ public class TransportManagerClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param transport Required. The resource being created
    * @param transportId Required. Id of the requesting object
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Transport, OperationMetadata> createTransportAsync(
-      LocationName parent, Transport transport, String transportId) {
+      @Nullable LocationName parent, Transport transport, String transportId) {
     CreateTransportRequest request =
         CreateTransportRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1146,6 +1355,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Creates a new Transport in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1153,7 +1372,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Transport transport = Transport.newBuilder().build();
@@ -1166,7 +1385,6 @@ public class TransportManagerClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param transport Required. The resource being created
    * @param transportId Required. Id of the requesting object
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Transport, OperationMetadata> createTransportAsync(
       String parent, Transport transport, String transportId) {
@@ -1183,6 +1401,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Creates a new Transport in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1190,7 +1418,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   CreateTransportRequest request =
    *       CreateTransportRequest.newBuilder()
@@ -1204,7 +1432,6 @@ public class TransportManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Transport, OperationMetadata> createTransportAsync(
       CreateTransportRequest request) {
@@ -1213,7 +1440,16 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Transport in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTransportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TransportManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Transport in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1222,7 +1458,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   CreateTransportRequest request =
    *       CreateTransportRequest.newBuilder()
@@ -1245,7 +1481,15 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Transport in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTransportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TransportManagerSettings}.
+   *
+   * <p>Creates a new Transport in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1254,7 +1498,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   CreateTransportRequest request =
    *       CreateTransportRequest.newBuilder()
@@ -1278,6 +1522,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Transport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1285,7 +1539,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   Transport transport = Transport.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1299,7 +1553,6 @@ public class TransportManagerClient implements BackgroundResource {
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields present in the request will be
    *     overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Transport, OperationMetadata> updateTransportAsync(
       Transport transport, FieldMask updateMask) {
@@ -1315,6 +1568,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Transport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1322,7 +1585,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   UpdateTransportRequest request =
    *       UpdateTransportRequest.newBuilder()
@@ -1335,7 +1598,6 @@ public class TransportManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Transport, OperationMetadata> updateTransportAsync(
       UpdateTransportRequest request) {
@@ -1344,7 +1606,16 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Transport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTransportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TransportManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Transport.
    *
    * <p>Sample code:
    *
@@ -1353,7 +1624,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   UpdateTransportRequest request =
    *       UpdateTransportRequest.newBuilder()
@@ -1375,7 +1646,15 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Transport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTransportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TransportManagerSettings}.
+   *
+   * <p>Updates the parameters of a single Transport.
    *
    * <p>Sample code:
    *
@@ -1384,7 +1663,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   UpdateTransportRequest request =
    *       UpdateTransportRequest.newBuilder()
@@ -1407,6 +1686,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Deletes a single Transport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1414,7 +1703,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   TransportName name = TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]");
    *   transportManagerClient.deleteTransportAsync(name).get();
@@ -1422,9 +1711,9 @@ public class TransportManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteTransportAsync(TransportName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteTransportAsync(
+      @Nullable TransportName name) {
     DeleteTransportRequest request =
         DeleteTransportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteTransportAsync(request);
@@ -1434,6 +1723,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Deletes a single Transport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1441,7 +1740,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   String name = TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]").toString();
    *   transportManagerClient.deleteTransportAsync(name).get();
@@ -1449,7 +1748,6 @@ public class TransportManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTransportAsync(String name) {
     DeleteTransportRequest request = DeleteTransportRequest.newBuilder().setName(name).build();
@@ -1460,6 +1758,16 @@ public class TransportManagerClient implements BackgroundResource {
   /**
    * Deletes a single Transport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1467,7 +1775,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   DeleteTransportRequest request =
    *       DeleteTransportRequest.newBuilder()
@@ -1479,7 +1787,6 @@ public class TransportManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTransportAsync(
       DeleteTransportRequest request) {
@@ -1488,7 +1795,16 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Transport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTransportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TransportManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Transport.
    *
    * <p>Sample code:
    *
@@ -1497,7 +1813,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   DeleteTransportRequest request =
    *       DeleteTransportRequest.newBuilder()
@@ -1518,7 +1834,15 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Transport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTransportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TransportManagerSettings}.
+   *
+   * <p>Deletes a single Transport.
    *
    * <p>Sample code:
    *
@@ -1527,7 +1851,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   DeleteTransportRequest request =
    *       DeleteTransportRequest.newBuilder()
@@ -1547,13 +1871,19 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Lists information about the supported locations for this service.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1562,7 +1892,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1586,13 +1916,19 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Lists information about the supported locations for this service.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1601,7 +1937,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1626,13 +1962,26 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TransportManagerSettings}.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1641,7 +1990,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1681,7 +2030,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = transportManagerClient.getLocation(request);
@@ -1697,7 +2046,13 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TransportManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1706,7 +2061,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = transportManagerClient.getLocationCallable().futureCall(request);
@@ -1732,7 +2087,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1753,7 +2108,13 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TransportManagerSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1764,7 +2125,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1794,7 +2155,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1814,7 +2175,13 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TransportManagerSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1824,7 +2191,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1857,7 +2224,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1877,8 +2244,15 @@ public class TransportManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TransportManagerSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1891,7 +2265,7 @@ public class TransportManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1977,12 +2351,13 @@ public class TransportManagerClient implements BackgroundResource {
           ListRemoteTransportProfilesPage> {
 
     private ListRemoteTransportProfilesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRemoteTransportProfilesRequest,
                 ListRemoteTransportProfilesResponse,
                 RemoteTransportProfile>
             context,
-        ListRemoteTransportProfilesResponse response) {
+        @Nullable ListRemoteTransportProfilesResponse response) {
       super(context, response);
     }
 
@@ -1992,18 +2367,20 @@ public class TransportManagerClient implements BackgroundResource {
 
     @Override
     protected ListRemoteTransportProfilesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRemoteTransportProfilesRequest,
                 ListRemoteTransportProfilesResponse,
                 RemoteTransportProfile>
             context,
-        ListRemoteTransportProfilesResponse response) {
+        @Nullable ListRemoteTransportProfilesResponse response) {
       return new ListRemoteTransportProfilesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRemoteTransportProfilesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRemoteTransportProfilesRequest,
                 ListRemoteTransportProfilesResponse,
                 RemoteTransportProfile>
@@ -2022,7 +2399,7 @@ public class TransportManagerClient implements BackgroundResource {
           ListRemoteTransportProfilesFixedSizeCollection> {
 
     private ListRemoteTransportProfilesFixedSizeCollection(
-        List<ListRemoteTransportProfilesPage> pages, int collectionSize) {
+        @Nullable List<ListRemoteTransportProfilesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2032,7 +2409,7 @@ public class TransportManagerClient implements BackgroundResource {
 
     @Override
     protected ListRemoteTransportProfilesFixedSizeCollection createCollection(
-        List<ListRemoteTransportProfilesPage> pages, int collectionSize) {
+        @Nullable List<ListRemoteTransportProfilesPage> pages, int collectionSize) {
       return new ListRemoteTransportProfilesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2066,8 +2443,8 @@ public class TransportManagerClient implements BackgroundResource {
           ListTransportsRequest, ListTransportsResponse, Transport, ListTransportsPage> {
 
     private ListTransportsPage(
-        PageContext<ListTransportsRequest, ListTransportsResponse, Transport> context,
-        ListTransportsResponse response) {
+        @Nullable PageContext<ListTransportsRequest, ListTransportsResponse, Transport> context,
+        @Nullable ListTransportsResponse response) {
       super(context, response);
     }
 
@@ -2077,14 +2454,14 @@ public class TransportManagerClient implements BackgroundResource {
 
     @Override
     protected ListTransportsPage createPage(
-        PageContext<ListTransportsRequest, ListTransportsResponse, Transport> context,
-        ListTransportsResponse response) {
+        @Nullable PageContext<ListTransportsRequest, ListTransportsResponse, Transport> context,
+        @Nullable ListTransportsResponse response) {
       return new ListTransportsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTransportsPage> createPageAsync(
-        PageContext<ListTransportsRequest, ListTransportsResponse, Transport> context,
+        @Nullable PageContext<ListTransportsRequest, ListTransportsResponse, Transport> context,
         ApiFuture<ListTransportsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2098,7 +2475,8 @@ public class TransportManagerClient implements BackgroundResource {
           ListTransportsPage,
           ListTransportsFixedSizeCollection> {
 
-    private ListTransportsFixedSizeCollection(List<ListTransportsPage> pages, int collectionSize) {
+    private ListTransportsFixedSizeCollection(
+        @Nullable List<ListTransportsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2108,7 +2486,7 @@ public class TransportManagerClient implements BackgroundResource {
 
     @Override
     protected ListTransportsFixedSizeCollection createCollection(
-        List<ListTransportsPage> pages, int collectionSize) {
+        @Nullable List<ListTransportsPage> pages, int collectionSize) {
       return new ListTransportsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2142,8 +2520,8 @@ public class TransportManagerClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2153,14 +2531,14 @@ public class TransportManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2174,7 +2552,8 @@ public class TransportManagerClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2184,7 +2563,7 @@ public class TransportManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

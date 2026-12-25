@@ -37,6 +37,9 @@ import com.google.common.base.Preconditions;
 import com.google.errorprone.annotations.concurrent.GuardedBy;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A callable that generates Server Streaming attempts. At any one time, it is responsible for at
@@ -93,7 +96,10 @@ import java.util.concurrent.CancellationException;
  * @param <RequestT> request type
  * @param <ResponseT> response type
  */
+@NullMarked
 final class ServerStreamingAttemptCallable<RequestT, ResponseT> implements Callable<Void> {
+  private static final Logger LOG =
+      Logger.getLogger(ServerStreamingAttemptCallable.class.getName());
   private final Object lock = new Object();
 
   private final ServerStreamingCallable<RequestT, ResponseT> innerCallable;
@@ -219,6 +225,10 @@ final class ServerStreamingAttemptCallable<RequestT, ResponseT> implements Calla
         .getTracer()
         .attemptStarted(request, outerRetryingFuture.getAttemptSettings().getOverallAttemptCount());
 
+    final ApiCallContext finalContext = attemptContext;
+    TransportChannel channelForAttempt = finalContext.getTransportChannel();
+    final long attemptGeneration =
+        channelForAttempt != null ? channelForAttempt.getGeneration() : 0;
     innerCallable.call(
         request,
         new StateCheckingResponseObserver<ResponseT>() {
@@ -234,6 +244,35 @@ final class ServerStreamingAttemptCallable<RequestT, ResponseT> implements Calla
 
           @Override
           public void onErrorImpl(Throwable t) {
+            Throwable cause = t;
+            if (cause instanceof ServerStreamingAttemptException) {
+              cause = cause.getCause();
+            }
+            if (cause instanceof UnauthenticatedException) {
+              UnauthenticatedException unauthenticatedException = (UnauthenticatedException) cause;
+              TransportChannel transportChannel = finalContext.getTransportChannel();
+              if (transportChannel != null) {
+                // If another request already refreshed the channel, retry without checking the
+                // certificate on disk again. Otherwise, check for a rotation and refresh.
+                boolean shouldRetry = transportChannel.getGeneration() > attemptGeneration;
+                if (!shouldRetry) {
+                  try {
+                    if (transportChannel.shouldRefresh()) {
+                      transportChannel.refresh();
+                    }
+                  } catch (Exception e) {
+                    LOG.log(
+                        Level.WARNING,
+                        "Failed to refresh transport channel after authentication error",
+                        e);
+                  }
+                  shouldRetry = transportChannel.getGeneration() > attemptGeneration;
+                }
+                if (shouldRetry) {
+                  t = unauthenticatedException.withChannelRefreshed();
+                }
+              }
+            }
             onAttemptError(t);
           }
 

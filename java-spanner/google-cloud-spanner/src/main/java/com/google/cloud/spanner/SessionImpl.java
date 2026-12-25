@@ -24,17 +24,15 @@ import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.rpc.ServerStream;
 import com.google.cloud.Timestamp;
 import com.google.cloud.grpc.GcpManagedChannel.ChannelAffinityRef;
-import com.google.cloud.spanner.AbstractReadContext.MultiUseReadOnlyTransaction;
-import com.google.cloud.spanner.AbstractReadContext.SingleReadContext;
-import com.google.cloud.spanner.AbstractReadContext.SingleUseReadOnlyTransaction;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.Options.ReadOnlyTransactionOption;
 import com.google.cloud.spanner.Options.TransactionOption;
 import com.google.cloud.spanner.Options.UpdateOption;
 import com.google.cloud.spanner.SessionClient.SessionOption;
 import com.google.cloud.spanner.TransactionRunnerImpl.TransactionContextImpl;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
+import com.google.common.base.Preconditions;
 import com.google.common.base.Ticker;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.Lists;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.ByteString;
@@ -127,7 +125,6 @@ class SessionImpl implements Session {
   private ISpan currentSpan;
   private final Clock clock;
   private final Map<SpannerRpc.Option, ?> options;
-  private final ErrorHandler errorHandler;
 
   SessionImpl(SpannerImpl spanner, SessionReference sessionReference) {
     this(spanner, sessionReference, NO_CHANNEL_HINT);
@@ -139,7 +136,6 @@ class SessionImpl implements Session {
     this.sessionReference = sessionReference;
     this.clock = spanner.getOptions().getSessionPoolOptions().getPoolMaintainerClock();
     this.options = createOptions(sessionReference, channelHint);
-    this.errorHandler = createErrorHandler(spanner.getOptions());
   }
 
   static Map<SpannerRpc.Option, ?> createOptions(
@@ -148,13 +144,6 @@ class SessionImpl implements Session {
       return sessionReference.getOptions();
     }
     return CHANNEL_HINT_OPTIONS[channelHint % CHANNEL_HINT_OPTIONS.length];
-  }
-
-  private ErrorHandler createErrorHandler(SpannerOptions options) {
-    if (RetryOnDifferentGrpcChannelErrorHandler.isEnabled()) {
-      return new RetryOnDifferentGrpcChannelErrorHandler(options.getNumChannels(), this);
-    }
-    return DefaultErrorHandler.INSTANCE;
   }
 
   @Override
@@ -177,10 +166,6 @@ class SessionImpl implements Session {
 
   Map<SpannerRpc.Option, ?> getOptions() {
     return options;
-  }
-
-  ErrorHandler getErrorHandler() {
-    return this.errorHandler;
   }
 
   SpannerImpl getSpanner() {
@@ -294,7 +279,7 @@ class SessionImpl implements Session {
               .setNanos(options.maxCommitDelay().getNano())
               .build());
     }
-    RequestOptions commitRequestOptions = getRequestOptions(transactionOptions);
+    RequestOptions commitRequestOptions = getRequestOptions(options);
 
     if (commitRequestOptions != null) {
       requestBuilder.setRequestOptions(commitRequestOptions);
@@ -314,19 +299,24 @@ class SessionImpl implements Session {
     }
   }
 
-  private RequestOptions getRequestOptions(TransactionOption... transactionOptions) {
-    Options requestOptions = Options.fromTransactionOptions(transactionOptions);
-    if (requestOptions.hasPriority() || requestOptions.hasTag()) {
-      RequestOptions.Builder requestOptionsBuilder = RequestOptions.newBuilder();
-      if (requestOptions.hasPriority()) {
-        requestOptionsBuilder.setPriority(requestOptions.priority());
+  static ImmutableList<MutationGroup> materializeMutationGroups(
+      Iterable<MutationGroup> mutationGroups) {
+    return ImmutableList.copyOf(Preconditions.checkNotNull(mutationGroups));
+  }
+
+  private RequestOptions getRequestOptions(Options requestOptions) {
+    RequestOptions.Builder requestOptionsBuilder =
+        requestOptions.toRequestOptionsProto(/* isTransactionOption= */ true).toBuilder();
+    RequestOptions.ClientContext defaultClientContext = spanner.getOptions().getClientContext();
+    if (defaultClientContext != null) {
+      RequestOptions.ClientContext.Builder clientContextBuilder = defaultClientContext.toBuilder();
+      if (requestOptionsBuilder.hasClientContext()) {
+        clientContextBuilder.mergeFrom(requestOptionsBuilder.getClientContext());
       }
-      if (requestOptions.hasTag()) {
-        requestOptionsBuilder.setTransactionTag(requestOptions.tag());
-      }
-      return requestOptionsBuilder.build();
+      requestOptionsBuilder.setClientContext(clientContextBuilder.build());
     }
-    return null;
+    RequestOptions built = requestOptionsBuilder.build();
+    return built.equals(RequestOptions.getDefaultInstance()) ? null : built;
   }
 
   private Map<SpannerRpc.Option, ?> getSingleUseWriteChannelHintOptions() {
@@ -342,17 +332,19 @@ class SessionImpl implements Session {
       throws SpannerException {
     setActive(null);
     List<BatchWriteRequest.MutationGroup> mutationGroupsProto =
-        MutationGroup.toListProto(mutationGroups);
+        MutationGroup.toListProto(materializeMutationGroups(mutationGroups));
     final BatchWriteRequest.Builder requestBuilder =
         BatchWriteRequest.newBuilder()
             .setSession(getName())
             .addAllMutationGroups(mutationGroupsProto);
-    RequestOptions batchWriteRequestOptions = getRequestOptions(transactionOptions);
     Options allOptions = Options.fromTransactionOptions(transactionOptions);
+    RequestOptions batchWriteRequestOptions = getRequestOptions(allOptions);
     if (batchWriteRequestOptions != null) {
       requestBuilder.setRequestOptions(batchWriteRequestOptions);
     }
-    if (allOptions.withExcludeTxnFromChangeStreams() == Boolean.TRUE) {
+    if (allOptions.withExcludeTxnFromChangeStreams() == Boolean.TRUE
+        || (allOptions.withExcludeTxnFromChangeStreams() == null
+            && defaultTransactionOptions().getExcludeTxnFromChangeStreams())) {
       requestBuilder.setExcludeTxnFromChangeStreams(true);
     }
     ISpan span = tracer.spanBuilder(SpannerImpl.BATCH_WRITE);

@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -65,7 +66,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   Reservation reservation = Reservation.newBuilder().build();
@@ -687,13 +688,32 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> UpdateReservationGroup</td>
+ *      <td><p> Updates an existing reservation group resource.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateReservationGroup(UpdateReservationGroupRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateReservationGroup(ReservationGroup reservationGroup, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateReservationGroupCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ReservationServiceSettings to
  * create(). For example:
@@ -705,13 +725,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReservationServiceSettings reservationServiceSettings =
  *     ReservationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReservationServiceClient reservationServiceClient =
  *     ReservationServiceClient.create(reservationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -721,11 +744,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReservationServiceSettings reservationServiceSettings =
  *     ReservationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReservationServiceClient reservationServiceClient =
  *     ReservationServiceClient.create(reservationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -736,11 +762,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ReservationServiceSettings reservationServiceSettings =
  *     ReservationServiceSettings.newHttpJsonBuilder().build();
  * ReservationServiceClient reservationServiceClient =
  *     ReservationServiceClient.create(reservationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -748,7 +776,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ReservationServiceClient implements BackgroundResource {
-  private final ReservationServiceSettings settings;
+  private final @Nullable ReservationServiceSettings settings;
   private final ReservationServiceStub stub;
 
   /** Constructs an instance of ReservationServiceClient with default settings. */
@@ -788,7 +816,7 @@ public class ReservationServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ReservationServiceSettings getSettings() {
+  public final @Nullable ReservationServiceSettings getSettings() {
     return settings;
   }
 
@@ -807,7 +835,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Reservation reservation = Reservation.newBuilder().build();
@@ -825,7 +853,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Reservation createReservation(
-      LocationName parent, Reservation reservation, String reservationId) {
+      @Nullable LocationName parent, Reservation reservation, String reservationId) {
     CreateReservationRequest request =
         CreateReservationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -846,7 +874,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Reservation reservation = Reservation.newBuilder().build();
@@ -885,7 +913,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateReservationRequest request =
    *       CreateReservationRequest.newBuilder()
@@ -906,7 +934,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new reservation resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates a new reservation resource.
    *
    * <p>Sample code:
    *
@@ -915,7 +950,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateReservationRequest request =
    *       CreateReservationRequest.newBuilder()
@@ -945,7 +980,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Reservation element : reservationServiceClient.listReservations(parent).iterateAll()) {
@@ -958,7 +993,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReservationsPagedResponse listReservations(LocationName parent) {
+  public final ListReservationsPagedResponse listReservations(@Nullable LocationName parent) {
     ListReservationsRequest request =
         ListReservationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -977,7 +1012,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Reservation element : reservationServiceClient.listReservations(parent).iterateAll()) {
@@ -1007,7 +1042,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListReservationsRequest request =
    *       ListReservationsRequest.newBuilder()
@@ -1039,7 +1074,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListReservationsRequest request =
    *       ListReservationsRequest.newBuilder()
@@ -1063,7 +1098,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the reservations for the project in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReservations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists all the reservations for the project in the specified location.
    *
    * <p>Sample code:
    *
@@ -1072,7 +1114,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListReservationsRequest request =
    *       ListReservationsRequest.newBuilder()
@@ -1112,7 +1154,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ReservationName name = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]");
    *   Reservation response = reservationServiceClient.getReservation(name);
@@ -1123,7 +1165,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/reservations/team1-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Reservation getReservation(ReservationName name) {
+  public final Reservation getReservation(@Nullable ReservationName name) {
     GetReservationRequest request =
         GetReservationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getReservation(request);
@@ -1140,7 +1182,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]").toString();
    *   Reservation response = reservationServiceClient.getReservation(name);
@@ -1167,7 +1209,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetReservationRequest request =
    *       GetReservationRequest.newBuilder()
@@ -1186,7 +1228,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about the reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReservation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Returns information about the reservation.
    *
    * <p>Sample code:
    *
@@ -1195,7 +1243,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetReservationRequest request =
    *       GetReservationRequest.newBuilder()
@@ -1224,7 +1272,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ReservationName name = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]");
    *   reservationServiceClient.deleteReservation(name);
@@ -1235,7 +1283,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/reservations/team1-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteReservation(ReservationName name) {
+  public final void deleteReservation(@Nullable ReservationName name) {
     DeleteReservationRequest request =
         DeleteReservationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1255,7 +1303,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]").toString();
    *   reservationServiceClient.deleteReservation(name);
@@ -1283,7 +1331,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteReservationRequest request =
    *       DeleteReservationRequest.newBuilder()
@@ -1302,7 +1350,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
    * assignments.
    *
    * <p>Sample code:
@@ -1312,7 +1367,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteReservationRequest request =
    *       DeleteReservationRequest.newBuilder()
@@ -1340,7 +1395,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   Reservation reservation = Reservation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1372,7 +1427,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateReservationRequest request =
    *       UpdateReservationRequest.newBuilder()
@@ -1392,7 +1447,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing reservation resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing reservation resource.
    *
    * <p>Sample code:
    *
@@ -1401,7 +1463,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateReservationRequest request =
    *       UpdateReservationRequest.newBuilder()
@@ -1433,7 +1495,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   FailoverReservationRequest request =
    *       FailoverReservationRequest.newBuilder()
@@ -1453,10 +1515,17 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fail over a reservation to the secondary location. The operation should be done in the current
-   * secondary location, which will be promoted to the new primary location for the reservation.
-   * Attempting to failover a reservation in the current primary location will fail with the error
-   * code `google.rpc.Code.FAILED_PRECONDITION`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code failoverReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Fail over a reservation to the secondary location. The operation should be done in the
+   * current secondary location, which will be promoted to the new primary location for the
+   * reservation. Attempting to failover a reservation in the current primary location will fail
+   * with the error code `google.rpc.Code.FAILED_PRECONDITION`.
    *
    * <p>Sample code:
    *
@@ -1465,7 +1534,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   FailoverReservationRequest request =
    *       FailoverReservationRequest.newBuilder()
@@ -1495,7 +1564,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CapacityCommitment capacityCommitment = CapacityCommitment.newBuilder().build();
@@ -1510,7 +1579,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CapacityCommitment createCapacityCommitment(
-      LocationName parent, CapacityCommitment capacityCommitment) {
+      @Nullable LocationName parent, CapacityCommitment capacityCommitment) {
     CreateCapacityCommitmentRequest request =
         CreateCapacityCommitmentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1530,7 +1599,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CapacityCommitment capacityCommitment = CapacityCommitment.newBuilder().build();
@@ -1565,7 +1634,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateCapacityCommitmentRequest request =
    *       CreateCapacityCommitmentRequest.newBuilder()
@@ -1588,7 +1657,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new capacity commitment resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createCapacityCommitment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates a new capacity commitment resource.
    *
    * <p>Sample code:
    *
@@ -1597,7 +1673,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateCapacityCommitmentRequest request =
    *       CreateCapacityCommitmentRequest.newBuilder()
@@ -1629,7 +1705,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CapacityCommitment element :
@@ -1643,7 +1719,8 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCapacityCommitmentsPagedResponse listCapacityCommitments(LocationName parent) {
+  public final ListCapacityCommitmentsPagedResponse listCapacityCommitments(
+      @Nullable LocationName parent) {
     ListCapacityCommitmentsRequest request =
         ListCapacityCommitmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1662,7 +1739,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CapacityCommitment element :
@@ -1693,7 +1770,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListCapacityCommitmentsRequest request =
    *       ListCapacityCommitmentsRequest.newBuilder()
@@ -1727,7 +1804,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListCapacityCommitmentsRequest request =
    *       ListCapacityCommitmentsRequest.newBuilder()
@@ -1751,7 +1828,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the capacity commitments for the admin project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCapacityCommitments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists all the capacity commitments for the admin project.
    *
    * <p>Sample code:
    *
@@ -1760,7 +1844,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListCapacityCommitmentsRequest request =
    *       ListCapacityCommitmentsRequest.newBuilder()
@@ -1800,7 +1884,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CapacityCommitmentName name =
    *       CapacityCommitmentName.of("[PROJECT]", "[LOCATION]", "[CAPACITY_COMMITMENT]");
@@ -1812,7 +1896,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/capacityCommitments/123`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CapacityCommitment getCapacityCommitment(CapacityCommitmentName name) {
+  public final CapacityCommitment getCapacityCommitment(@Nullable CapacityCommitmentName name) {
     GetCapacityCommitmentRequest request =
         GetCapacityCommitmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1831,7 +1915,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       CapacityCommitmentName.of("[PROJECT]", "[LOCATION]", "[CAPACITY_COMMITMENT]").toString();
@@ -1860,7 +1944,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetCapacityCommitmentRequest request =
    *       GetCapacityCommitmentRequest.newBuilder()
@@ -1881,7 +1965,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about the capacity commitment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCapacityCommitment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Returns information about the capacity commitment.
    *
    * <p>Sample code:
    *
@@ -1890,7 +1981,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetCapacityCommitmentRequest request =
    *       GetCapacityCommitmentRequest.newBuilder()
@@ -1922,7 +2013,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CapacityCommitmentName name =
    *       CapacityCommitmentName.of("[PROJECT]", "[LOCATION]", "[CAPACITY_COMMITMENT]");
@@ -1934,7 +2025,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/capacityCommitments/123`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCapacityCommitment(CapacityCommitmentName name) {
+  public final void deleteCapacityCommitment(@Nullable CapacityCommitmentName name) {
     DeleteCapacityCommitmentRequest request =
         DeleteCapacityCommitmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1954,7 +2045,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       CapacityCommitmentName.of("[PROJECT]", "[LOCATION]", "[CAPACITY_COMMITMENT]").toString();
@@ -1984,7 +2075,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteCapacityCommitmentRequest request =
    *       DeleteCapacityCommitmentRequest.newBuilder()
@@ -2006,7 +2097,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a capacity commitment. Attempting to delete capacity commitment before its
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteCapacityCommitment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a capacity commitment. Attempting to delete capacity commitment before its
    * commitment_end_time will fail with the error code `google.rpc.Code.FAILED_PRECONDITION`.
    *
    * <p>Sample code:
@@ -2016,7 +2114,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteCapacityCommitmentRequest request =
    *       DeleteCapacityCommitmentRequest.newBuilder()
@@ -2054,7 +2152,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CapacityCommitment capacityCommitment = CapacityCommitment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2094,7 +2192,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateCapacityCommitmentRequest request =
    *       UpdateCapacityCommitmentRequest.newBuilder()
@@ -2115,7 +2213,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing capacity commitment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCapacityCommitment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing capacity commitment.
    *
    * <p>Only `plan` and `renewal_plan` fields can be updated.
    *
@@ -2130,7 +2235,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateCapacityCommitmentRequest request =
    *       UpdateCapacityCommitmentRequest.newBuilder()
@@ -2166,7 +2271,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CapacityCommitmentName name =
    *       CapacityCommitmentName.of("[PROJECT]", "[LOCATION]", "[CAPACITY_COMMITMENT]");
@@ -2182,7 +2287,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SplitCapacityCommitmentResponse splitCapacityCommitment(
-      CapacityCommitmentName name, long slotCount) {
+      @Nullable CapacityCommitmentName name, long slotCount) {
     SplitCapacityCommitmentRequest request =
         SplitCapacityCommitmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2208,7 +2313,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       CapacityCommitmentName.of("[PROJECT]", "[LOCATION]", "[CAPACITY_COMMITMENT]").toString();
@@ -2247,7 +2352,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SplitCapacityCommitmentRequest request =
    *       SplitCapacityCommitmentRequest.newBuilder()
@@ -2271,7 +2376,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Splits capacity commitment to two commitments of the same plan and `commitment_end_time`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code splitCapacityCommitment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Splits capacity commitment to two commitments of the same plan and `commitment_end_time`.
    *
    * <p>A common use case is to enable downgrading commitments.
    *
@@ -2286,7 +2398,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SplitCapacityCommitmentRequest request =
    *       SplitCapacityCommitmentRequest.newBuilder()
@@ -2324,7 +2436,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<String> capacityCommitmentIds = new ArrayList<>();
@@ -2342,7 +2454,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CapacityCommitment mergeCapacityCommitments(
-      LocationName parent, List<String> capacityCommitmentIds) {
+      @Nullable LocationName parent, List<String> capacityCommitmentIds) {
     MergeCapacityCommitmentsRequest request =
         MergeCapacityCommitmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2368,7 +2480,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> capacityCommitmentIds = new ArrayList<>();
@@ -2412,7 +2524,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   MergeCapacityCommitmentsRequest request =
    *       MergeCapacityCommitmentsRequest.newBuilder()
@@ -2434,7 +2546,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Merges capacity commitments of the same plan into a single commitment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * mergeCapacityCommitments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Merges capacity commitments of the same plan into a single commitment.
    *
    * <p>The resulting capacity commitment has the greater commitment_end_time out of the
    * to-be-merged capacity commitments.
@@ -2449,7 +2568,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   MergeCapacityCommitmentsRequest request =
    *       MergeCapacityCommitmentsRequest.newBuilder()
@@ -2510,7 +2629,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ReservationName parent = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]");
    *   Assignment assignment = Assignment.newBuilder().build();
@@ -2523,7 +2642,8 @@ public class ReservationServiceClient implements BackgroundResource {
    * @param assignment Assignment resource to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Assignment createAssignment(ReservationName parent, Assignment assignment) {
+  public final Assignment createAssignment(
+      @Nullable ReservationName parent, Assignment assignment) {
     CreateAssignmentRequest request =
         CreateAssignmentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2573,7 +2693,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]").toString();
    *   Assignment assignment = Assignment.newBuilder().build();
@@ -2633,7 +2753,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateAssignmentRequest request =
    *       CreateAssignmentRequest.newBuilder()
@@ -2654,7 +2774,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an assignment object which allows the given project to submit jobs of a certain type
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAssignment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates an assignment object which allows the given project to submit jobs of a certain type
    * using slots from the specified reservation.
    *
    * <p>Currently a resource (project, folder, organization) can only have one assignment per each
@@ -2693,7 +2820,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateAssignmentRequest request =
    *       CreateAssignmentRequest.newBuilder()
@@ -2742,7 +2869,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ReservationName parent = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]");
    *   for (Assignment element : reservationServiceClient.listAssignments(parent).iterateAll()) {
@@ -2757,7 +2884,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     <p>`projects/myproject/locations/US/reservations/-`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAssignmentsPagedResponse listAssignments(ReservationName parent) {
+  public final ListAssignmentsPagedResponse listAssignments(@Nullable ReservationName parent) {
     ListAssignmentsRequest request =
         ListAssignmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2795,7 +2922,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = ReservationName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]").toString();
    *   for (Assignment element : reservationServiceClient.listAssignments(parent).iterateAll()) {
@@ -2845,7 +2972,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListAssignmentsRequest request =
    *       ListAssignmentsRequest.newBuilder()
@@ -2896,7 +3023,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListAssignmentsRequest request =
    *       ListAssignmentsRequest.newBuilder()
@@ -2920,7 +3047,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists assignments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists assignments.
    *
    * <p>Only explicitly created assignments will be returned.
    *
@@ -2948,7 +3082,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListAssignmentsRequest request =
    *       ListAssignmentsRequest.newBuilder()
@@ -3001,7 +3135,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   AssignmentName name =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]");
@@ -3013,7 +3147,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/reservations/team1-prod/assignments/123`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAssignment(AssignmentName name) {
+  public final void deleteAssignment(@Nullable AssignmentName name) {
     DeleteAssignmentRequest request =
         DeleteAssignmentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteAssignment(request);
@@ -3043,7 +3177,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]").toString();
@@ -3084,7 +3218,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteAssignmentRequest request =
    *       DeleteAssignmentRequest.newBuilder()
@@ -3105,7 +3239,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a assignment. No expansion will happen.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAssignment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a assignment. No expansion will happen.
    *
    * <p>Example:
    *
@@ -3127,7 +3268,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteAssignmentRequest request =
    *       DeleteAssignmentRequest.newBuilder()
@@ -3176,7 +3317,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String query = "query107944136";
@@ -3201,7 +3342,8 @@ public class ReservationServiceClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final SearchAssignmentsPagedResponse searchAssignments(LocationName parent, String query) {
+  public final SearchAssignmentsPagedResponse searchAssignments(
+      @Nullable LocationName parent, String query) {
     SearchAssignmentsRequest request =
         SearchAssignmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3240,7 +3382,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String query = "query107944136";
@@ -3301,7 +3443,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SearchAssignmentsRequest request =
    *       SearchAssignmentsRequest.newBuilder()
@@ -3355,7 +3497,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SearchAssignmentsRequest request =
    *       SearchAssignmentsRequest.newBuilder()
@@ -3383,7 +3525,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Looks up assignments for a specified resource for a particular region. If the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deprecated: Looks up assignments for a specified resource for a particular region. If the
    * request is about a project:
    *
    * <p>1. Assignments created on the project will be returned if they exist. 2. Otherwise
@@ -3411,7 +3560,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SearchAssignmentsRequest request =
    *       SearchAssignmentsRequest.newBuilder()
@@ -3472,7 +3621,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String query = "query107944136";
@@ -3496,7 +3645,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchAllAssignmentsPagedResponse searchAllAssignments(
-      LocationName parent, String query) {
+      @Nullable LocationName parent, String query) {
     SearchAllAssignmentsRequest request =
         SearchAllAssignmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3533,7 +3682,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String query = "query107944136";
@@ -3590,7 +3739,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SearchAllAssignmentsRequest request =
    *       SearchAllAssignmentsRequest.newBuilder()
@@ -3642,7 +3791,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SearchAllAssignmentsRequest request =
    *       SearchAllAssignmentsRequest.newBuilder()
@@ -3667,8 +3816,15 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up assignments for a specified resource for a particular region. If the request is about
-   * a project:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAllAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Looks up assignments for a specified resource for a particular region. If the request is
+   * about a project:
    *
    * <p>1. Assignments created on the project will be returned if they exist. 2. Otherwise
    * assignments created on the closest ancestor will be returned. 3. Assignments for different
@@ -3693,7 +3849,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SearchAllAssignmentsRequest request =
    *       SearchAllAssignmentsRequest.newBuilder()
@@ -3737,7 +3893,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   AssignmentName name =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]");
@@ -3753,7 +3909,8 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myotherproject/locations/US/reservations/team2-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Assignment moveAssignment(AssignmentName name, ReservationName destinationId) {
+  public final Assignment moveAssignment(
+      @Nullable AssignmentName name, @Nullable ReservationName destinationId) {
     MoveAssignmentRequest request =
         MoveAssignmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3776,7 +3933,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   AssignmentName name =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]");
@@ -3792,7 +3949,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myotherproject/locations/US/reservations/team2-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Assignment moveAssignment(AssignmentName name, String destinationId) {
+  public final Assignment moveAssignment(@Nullable AssignmentName name, String destinationId) {
     MoveAssignmentRequest request =
         MoveAssignmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3815,7 +3972,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]").toString();
@@ -3831,7 +3988,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myotherproject/locations/US/reservations/team2-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Assignment moveAssignment(String name, ReservationName destinationId) {
+  public final Assignment moveAssignment(String name, @Nullable ReservationName destinationId) {
     MoveAssignmentRequest request =
         MoveAssignmentRequest.newBuilder()
             .setName(name)
@@ -3854,7 +4011,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]").toString();
@@ -3890,7 +4047,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   MoveAssignmentRequest request =
    *       MoveAssignmentRequest.newBuilder()
@@ -3914,7 +4071,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an assignment under a new reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code moveAssignment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Moves an assignment under a new reservation.
    *
    * <p>This differs from removing an existing assignment and recreating a new one by providing a
    * transactional change that ensures an assignee always has an associated reservation.
@@ -3926,7 +4089,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   MoveAssignmentRequest request =
    *       MoveAssignmentRequest.newBuilder()
@@ -3961,7 +4124,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   Assignment assignment = Assignment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3995,7 +4158,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateAssignmentRequest request =
    *       UpdateAssignmentRequest.newBuilder()
@@ -4015,7 +4178,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing assignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAssignment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing assignment.
    *
    * <p>Only the `priority` field can be updated.
    *
@@ -4026,7 +4196,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateAssignmentRequest request =
    *       UpdateAssignmentRequest.newBuilder()
@@ -4055,7 +4225,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   BiReservationName name = BiReservationName.of("[PROJECT]", "[LOCATION]");
    *   BiReservation response = reservationServiceClient.getBiReservation(name);
@@ -4066,7 +4236,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/{project_id}/locations/{location_id}/biReservation`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BiReservation getBiReservation(BiReservationName name) {
+  public final BiReservation getBiReservation(@Nullable BiReservationName name) {
     GetBiReservationRequest request =
         GetBiReservationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBiReservation(request);
@@ -4083,7 +4253,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name = BiReservationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BiReservation response = reservationServiceClient.getBiReservation(name);
@@ -4110,7 +4280,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetBiReservationRequest request =
    *       GetBiReservationRequest.newBuilder()
@@ -4129,7 +4299,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a BI reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBiReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Retrieves a BI reservation.
    *
    * <p>Sample code:
    *
@@ -4138,7 +4315,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetBiReservationRequest request =
    *       GetBiReservationRequest.newBuilder()
@@ -4172,7 +4349,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   BiReservation biReservation = BiReservation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4212,7 +4389,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateBiReservationRequest request =
    *       UpdateBiReservationRequest.newBuilder()
@@ -4232,7 +4409,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a BI reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBiReservation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates a BI reservation.
    *
    * <p>Only fields specified in the `field_mask` are updated.
    *
@@ -4247,7 +4431,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   UpdateBiReservationRequest request =
    *       UpdateBiReservationRequest.newBuilder()
@@ -4289,7 +4473,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ResourceName resource =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]");
@@ -4301,7 +4485,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -4332,7 +4516,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String resource =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]").toString();
@@ -4372,7 +4556,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4394,7 +4578,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May return:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May return:
    *
    * <ul>
    *   <li>A`NOT_FOUND` error if the resource doesn't exist or you don't have the permission to view
@@ -4415,7 +4605,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4452,7 +4642,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ResourceName resource =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]");
@@ -4468,7 +4658,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     Platform services (such as Projects) might reject them.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource, Policy policy) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -4494,7 +4684,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String resource =
    *       AssignmentName.of("[PROJECT]", "[LOCATION]", "[RESERVATION]", "[ASSIGNMENT]").toString();
@@ -4533,7 +4723,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4556,7 +4746,13 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets an access control policy for a resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationServiceSettings}.
+   *
+   * <p>Sets an access control policy for a resource. Replaces any existing policy.
    *
    * <p>Supported resources are: - Reservations
    *
@@ -4571,7 +4767,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4608,7 +4804,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4630,7 +4826,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets your permissions on a resource. Returns an empty set of permissions if the resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Gets your permissions on a resource. Returns an empty set of permissions if the resource
    * doesn't exist.
    *
    * <p>Supported resources are: - Reservations
@@ -4644,7 +4847,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4676,7 +4879,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateReservationGroupRequest request =
    *       CreateReservationGroupRequest.newBuilder()
@@ -4697,7 +4900,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new reservation group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReservationGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Creates a new reservation group.
    *
    * <p>Sample code:
    *
@@ -4706,7 +4916,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   CreateReservationGroupRequest request =
    *       CreateReservationGroupRequest.newBuilder()
@@ -4737,7 +4947,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ReservationGroupName name =
    *       ReservationGroupName.of("[PROJECT]", "[LOCATION]", "[RESERVATION_GROUP]");
@@ -4749,7 +4959,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/reservationGroups/team1-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ReservationGroup getReservationGroup(ReservationGroupName name) {
+  public final ReservationGroup getReservationGroup(@Nullable ReservationGroupName name) {
     GetReservationGroupRequest request =
         GetReservationGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4768,7 +4978,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       ReservationGroupName.of("[PROJECT]", "[LOCATION]", "[RESERVATION_GROUP]").toString();
@@ -4797,7 +5007,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetReservationGroupRequest request =
    *       GetReservationGroupRequest.newBuilder()
@@ -4818,7 +5028,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about the reservation group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReservationGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Returns information about the reservation group.
    *
    * <p>Sample code:
    *
@@ -4827,7 +5044,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   GetReservationGroupRequest request =
    *       GetReservationGroupRequest.newBuilder()
@@ -4859,7 +5076,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ReservationGroupName name =
    *       ReservationGroupName.of("[PROJECT]", "[LOCATION]", "[RESERVATION_GROUP]");
@@ -4871,7 +5088,7 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US/reservationGroups/team1-prod`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteReservationGroup(ReservationGroupName name) {
+  public final void deleteReservationGroup(@Nullable ReservationGroupName name) {
     DeleteReservationGroupRequest request =
         DeleteReservationGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4891,7 +5108,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String name =
    *       ReservationGroupName.of("[PROJECT]", "[LOCATION]", "[RESERVATION_GROUP]").toString();
@@ -4921,7 +5138,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteReservationGroupRequest request =
    *       DeleteReservationGroupRequest.newBuilder()
@@ -4942,7 +5159,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReservationGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Deletes a reservation. Returns `google.rpc.Code.FAILED_PRECONDITION` when reservation has
    * assignments.
    *
    * <p>Sample code:
@@ -4952,7 +5176,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   DeleteReservationGroupRequest request =
    *       DeleteReservationGroupRequest.newBuilder()
@@ -4983,7 +5207,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ReservationGroup element :
@@ -4997,7 +5221,8 @@ public class ReservationServiceClient implements BackgroundResource {
    *     `projects/myproject/locations/US`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReservationGroupsPagedResponse listReservationGroups(LocationName parent) {
+  public final ListReservationGroupsPagedResponse listReservationGroups(
+      @Nullable LocationName parent) {
     ListReservationGroupsRequest request =
         ListReservationGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5016,7 +5241,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ReservationGroup element :
@@ -5047,7 +5272,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListReservationGroupsRequest request =
    *       ListReservationGroupsRequest.newBuilder()
@@ -5081,7 +5306,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListReservationGroupsRequest request =
    *       ListReservationGroupsRequest.newBuilder()
@@ -5105,7 +5330,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the reservation groups for the project in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReservationGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Lists all the reservation groups for the project in the specified location.
    *
    * <p>Sample code:
    *
@@ -5114,7 +5346,7 @@ public class ReservationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
    *   ListReservationGroupsRequest request =
    *       ListReservationGroupsRequest.newBuilder()
@@ -5141,6 +5373,106 @@ public class ReservationServiceClient implements BackgroundResource {
   public final UnaryCallable<ListReservationGroupsRequest, ListReservationGroupsResponse>
       listReservationGroupsCallable() {
     return stub.listReservationGroupsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing reservation group resource.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
+   *   ReservationGroup reservationGroup = ReservationGroup.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   ReservationGroup response =
+   *       reservationServiceClient.updateReservationGroup(reservationGroup, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param reservationGroup Required. Content of the reservation group to update.
+   * @param updateMask Optional. Standard field mask for the set of fields to be updated.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ReservationGroup updateReservationGroup(
+      ReservationGroup reservationGroup, FieldMask updateMask) {
+    UpdateReservationGroupRequest request =
+        UpdateReservationGroupRequest.newBuilder()
+            .setReservationGroup(reservationGroup)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateReservationGroup(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing reservation group resource.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
+   *   UpdateReservationGroupRequest request =
+   *       UpdateReservationGroupRequest.newBuilder()
+   *           .setReservationGroup(ReservationGroup.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ReservationGroup response = reservationServiceClient.updateReservationGroup(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ReservationGroup updateReservationGroup(UpdateReservationGroupRequest request) {
+    return updateReservationGroupCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReservationGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationServiceSettings}.
+   *
+   * <p>Updates an existing reservation group resource.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationServiceClient reservationServiceClient = ReservationServiceClient.create()) {
+   *   UpdateReservationGroupRequest request =
+   *       UpdateReservationGroupRequest.newBuilder()
+   *           .setReservationGroup(ReservationGroup.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<ReservationGroup> future =
+   *       reservationServiceClient.updateReservationGroupCallable().futureCall(request);
+   *   // Do something.
+   *   ReservationGroup response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateReservationGroupRequest, ReservationGroup>
+      updateReservationGroupCallable() {
+    return stub.updateReservationGroupCallable();
   }
 
   @Override
@@ -5202,8 +5534,9 @@ public class ReservationServiceClient implements BackgroundResource {
           ListReservationsRequest, ListReservationsResponse, Reservation, ListReservationsPage> {
 
     private ListReservationsPage(
-        PageContext<ListReservationsRequest, ListReservationsResponse, Reservation> context,
-        ListReservationsResponse response) {
+        @Nullable PageContext<ListReservationsRequest, ListReservationsResponse, Reservation>
+            context,
+        @Nullable ListReservationsResponse response) {
       super(context, response);
     }
 
@@ -5213,14 +5546,16 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListReservationsPage createPage(
-        PageContext<ListReservationsRequest, ListReservationsResponse, Reservation> context,
-        ListReservationsResponse response) {
+        @Nullable PageContext<ListReservationsRequest, ListReservationsResponse, Reservation>
+            context,
+        @Nullable ListReservationsResponse response) {
       return new ListReservationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReservationsPage> createPageAsync(
-        PageContext<ListReservationsRequest, ListReservationsResponse, Reservation> context,
+        @Nullable PageContext<ListReservationsRequest, ListReservationsResponse, Reservation>
+            context,
         ApiFuture<ListReservationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5235,7 +5570,7 @@ public class ReservationServiceClient implements BackgroundResource {
           ListReservationsFixedSizeCollection> {
 
     private ListReservationsFixedSizeCollection(
-        List<ListReservationsPage> pages, int collectionSize) {
+        @Nullable List<ListReservationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5245,7 +5580,7 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListReservationsFixedSizeCollection createCollection(
-        List<ListReservationsPage> pages, int collectionSize) {
+        @Nullable List<ListReservationsPage> pages, int collectionSize) {
       return new ListReservationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5284,10 +5619,11 @@ public class ReservationServiceClient implements BackgroundResource {
           ListCapacityCommitmentsPage> {
 
     private ListCapacityCommitmentsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCapacityCommitmentsRequest, ListCapacityCommitmentsResponse, CapacityCommitment>
             context,
-        ListCapacityCommitmentsResponse response) {
+        @Nullable ListCapacityCommitmentsResponse response) {
       super(context, response);
     }
 
@@ -5297,16 +5633,18 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListCapacityCommitmentsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCapacityCommitmentsRequest, ListCapacityCommitmentsResponse, CapacityCommitment>
             context,
-        ListCapacityCommitmentsResponse response) {
+        @Nullable ListCapacityCommitmentsResponse response) {
       return new ListCapacityCommitmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCapacityCommitmentsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCapacityCommitmentsRequest, ListCapacityCommitmentsResponse, CapacityCommitment>
             context,
         ApiFuture<ListCapacityCommitmentsResponse> futureResponse) {
@@ -5323,7 +5661,7 @@ public class ReservationServiceClient implements BackgroundResource {
           ListCapacityCommitmentsFixedSizeCollection> {
 
     private ListCapacityCommitmentsFixedSizeCollection(
-        List<ListCapacityCommitmentsPage> pages, int collectionSize) {
+        @Nullable List<ListCapacityCommitmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5333,7 +5671,7 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListCapacityCommitmentsFixedSizeCollection createCollection(
-        List<ListCapacityCommitmentsPage> pages, int collectionSize) {
+        @Nullable List<ListCapacityCommitmentsPage> pages, int collectionSize) {
       return new ListCapacityCommitmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5367,8 +5705,8 @@ public class ReservationServiceClient implements BackgroundResource {
           ListAssignmentsRequest, ListAssignmentsResponse, Assignment, ListAssignmentsPage> {
 
     private ListAssignmentsPage(
-        PageContext<ListAssignmentsRequest, ListAssignmentsResponse, Assignment> context,
-        ListAssignmentsResponse response) {
+        @Nullable PageContext<ListAssignmentsRequest, ListAssignmentsResponse, Assignment> context,
+        @Nullable ListAssignmentsResponse response) {
       super(context, response);
     }
 
@@ -5378,14 +5716,14 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAssignmentsPage createPage(
-        PageContext<ListAssignmentsRequest, ListAssignmentsResponse, Assignment> context,
-        ListAssignmentsResponse response) {
+        @Nullable PageContext<ListAssignmentsRequest, ListAssignmentsResponse, Assignment> context,
+        @Nullable ListAssignmentsResponse response) {
       return new ListAssignmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAssignmentsPage> createPageAsync(
-        PageContext<ListAssignmentsRequest, ListAssignmentsResponse, Assignment> context,
+        @Nullable PageContext<ListAssignmentsRequest, ListAssignmentsResponse, Assignment> context,
         ApiFuture<ListAssignmentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5400,7 +5738,7 @@ public class ReservationServiceClient implements BackgroundResource {
           ListAssignmentsFixedSizeCollection> {
 
     private ListAssignmentsFixedSizeCollection(
-        List<ListAssignmentsPage> pages, int collectionSize) {
+        @Nullable List<ListAssignmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5410,7 +5748,7 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAssignmentsFixedSizeCollection createCollection(
-        List<ListAssignmentsPage> pages, int collectionSize) {
+        @Nullable List<ListAssignmentsPage> pages, int collectionSize) {
       return new ListAssignmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5444,8 +5782,9 @@ public class ReservationServiceClient implements BackgroundResource {
           SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment, SearchAssignmentsPage> {
 
     private SearchAssignmentsPage(
-        PageContext<SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment> context,
-        SearchAssignmentsResponse response) {
+        @Nullable PageContext<SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment>
+            context,
+        @Nullable SearchAssignmentsResponse response) {
       super(context, response);
     }
 
@@ -5455,14 +5794,16 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected SearchAssignmentsPage createPage(
-        PageContext<SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment> context,
-        SearchAssignmentsResponse response) {
+        @Nullable PageContext<SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment>
+            context,
+        @Nullable SearchAssignmentsResponse response) {
       return new SearchAssignmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchAssignmentsPage> createPageAsync(
-        PageContext<SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment> context,
+        @Nullable PageContext<SearchAssignmentsRequest, SearchAssignmentsResponse, Assignment>
+            context,
         ApiFuture<SearchAssignmentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5477,7 +5818,7 @@ public class ReservationServiceClient implements BackgroundResource {
           SearchAssignmentsFixedSizeCollection> {
 
     private SearchAssignmentsFixedSizeCollection(
-        List<SearchAssignmentsPage> pages, int collectionSize) {
+        @Nullable List<SearchAssignmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5487,7 +5828,7 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected SearchAssignmentsFixedSizeCollection createCollection(
-        List<SearchAssignmentsPage> pages, int collectionSize) {
+        @Nullable List<SearchAssignmentsPage> pages, int collectionSize) {
       return new SearchAssignmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5524,8 +5865,9 @@ public class ReservationServiceClient implements BackgroundResource {
           SearchAllAssignmentsPage> {
 
     private SearchAllAssignmentsPage(
-        PageContext<SearchAllAssignmentsRequest, SearchAllAssignmentsResponse, Assignment> context,
-        SearchAllAssignmentsResponse response) {
+        @Nullable PageContext<SearchAllAssignmentsRequest, SearchAllAssignmentsResponse, Assignment>
+            context,
+        @Nullable SearchAllAssignmentsResponse response) {
       super(context, response);
     }
 
@@ -5535,14 +5877,16 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected SearchAllAssignmentsPage createPage(
-        PageContext<SearchAllAssignmentsRequest, SearchAllAssignmentsResponse, Assignment> context,
-        SearchAllAssignmentsResponse response) {
+        @Nullable PageContext<SearchAllAssignmentsRequest, SearchAllAssignmentsResponse, Assignment>
+            context,
+        @Nullable SearchAllAssignmentsResponse response) {
       return new SearchAllAssignmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchAllAssignmentsPage> createPageAsync(
-        PageContext<SearchAllAssignmentsRequest, SearchAllAssignmentsResponse, Assignment> context,
+        @Nullable PageContext<SearchAllAssignmentsRequest, SearchAllAssignmentsResponse, Assignment>
+            context,
         ApiFuture<SearchAllAssignmentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5557,7 +5901,7 @@ public class ReservationServiceClient implements BackgroundResource {
           SearchAllAssignmentsFixedSizeCollection> {
 
     private SearchAllAssignmentsFixedSizeCollection(
-        List<SearchAllAssignmentsPage> pages, int collectionSize) {
+        @Nullable List<SearchAllAssignmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5567,7 +5911,7 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected SearchAllAssignmentsFixedSizeCollection createCollection(
-        List<SearchAllAssignmentsPage> pages, int collectionSize) {
+        @Nullable List<SearchAllAssignmentsPage> pages, int collectionSize) {
       return new SearchAllAssignmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5605,9 +5949,11 @@ public class ReservationServiceClient implements BackgroundResource {
           ListReservationGroupsPage> {
 
     private ListReservationGroupsPage(
-        PageContext<ListReservationGroupsRequest, ListReservationGroupsResponse, ReservationGroup>
+        @Nullable
+            PageContext<
+                ListReservationGroupsRequest, ListReservationGroupsResponse, ReservationGroup>
             context,
-        ListReservationGroupsResponse response) {
+        @Nullable ListReservationGroupsResponse response) {
       super(context, response);
     }
 
@@ -5617,15 +5963,19 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListReservationGroupsPage createPage(
-        PageContext<ListReservationGroupsRequest, ListReservationGroupsResponse, ReservationGroup>
+        @Nullable
+            PageContext<
+                ListReservationGroupsRequest, ListReservationGroupsResponse, ReservationGroup>
             context,
-        ListReservationGroupsResponse response) {
+        @Nullable ListReservationGroupsResponse response) {
       return new ListReservationGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReservationGroupsPage> createPageAsync(
-        PageContext<ListReservationGroupsRequest, ListReservationGroupsResponse, ReservationGroup>
+        @Nullable
+            PageContext<
+                ListReservationGroupsRequest, ListReservationGroupsResponse, ReservationGroup>
             context,
         ApiFuture<ListReservationGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5641,7 +5991,7 @@ public class ReservationServiceClient implements BackgroundResource {
           ListReservationGroupsFixedSizeCollection> {
 
     private ListReservationGroupsFixedSizeCollection(
-        List<ListReservationGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListReservationGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5651,7 +6001,7 @@ public class ReservationServiceClient implements BackgroundResource {
 
     @Override
     protected ListReservationGroupsFixedSizeCollection createCollection(
-        List<ListReservationGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListReservationGroupsPage> pages, int collectionSize) {
       return new ListReservationGroupsFixedSizeCollection(pages, collectionSize);
     }
   }

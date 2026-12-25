@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -42,6 +43,9 @@ import org.jspecify.annotations.NullMarked;
  *
  * <p>[OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
  *
+ * <p>For more information, see [Manage your online return
+ * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *
@@ -50,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
  *     OnlineReturnPolicyServiceClient.create()) {
  *   OnlineReturnPolicyName name = OnlineReturnPolicyName.of("[ACCOUNT]", "[RETURN_POLICY]");
@@ -151,8 +155,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OnlineReturnPolicyServiceSettings to create(). For example:
@@ -164,13 +169,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OnlineReturnPolicyServiceSettings onlineReturnPolicyServiceSettings =
  *     OnlineReturnPolicyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
  *     OnlineReturnPolicyServiceClient.create(onlineReturnPolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * onlineReturnPolicyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -180,11 +188,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OnlineReturnPolicyServiceSettings onlineReturnPolicyServiceSettings =
  *     OnlineReturnPolicyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
  *     OnlineReturnPolicyServiceClient.create(onlineReturnPolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * onlineReturnPolicyServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -195,11 +206,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OnlineReturnPolicyServiceSettings onlineReturnPolicyServiceSettings =
  *     OnlineReturnPolicyServiceSettings.newHttpJsonBuilder().build();
  * OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
  *     OnlineReturnPolicyServiceClient.create(onlineReturnPolicyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * onlineReturnPolicyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -207,7 +220,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OnlineReturnPolicyServiceClient implements BackgroundResource {
-  private final OnlineReturnPolicyServiceSettings settings;
+  private final @Nullable OnlineReturnPolicyServiceSettings settings;
   private final OnlineReturnPolicyServiceStub stub;
 
   /** Constructs an instance of OnlineReturnPolicyServiceClient with default settings. */
@@ -249,7 +262,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OnlineReturnPolicyServiceSettings getSettings() {
+  public final @Nullable OnlineReturnPolicyServiceSettings getSettings() {
     return settings;
   }
 
@@ -268,7 +281,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   OnlineReturnPolicyName name = OnlineReturnPolicyName.of("[ACCOUNT]", "[RETURN_POLICY]");
@@ -280,7 +293,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    *     `accounts/{account}/onlineReturnPolicies/{return_policy}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OnlineReturnPolicy getOnlineReturnPolicy(OnlineReturnPolicyName name) {
+  public final OnlineReturnPolicy getOnlineReturnPolicy(@Nullable OnlineReturnPolicyName name) {
     GetOnlineReturnPolicyRequest request =
         GetOnlineReturnPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -299,7 +312,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   String name = OnlineReturnPolicyName.of("[ACCOUNT]", "[RETURN_POLICY]").toString();
@@ -328,7 +341,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   GetOnlineReturnPolicyRequest request =
@@ -348,7 +361,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an existing return policy for a given business.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOnlineReturnPolicy(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Gets an existing return policy for a given business.
    *
    * <p>Sample code:
    *
@@ -357,7 +377,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   GetOnlineReturnPolicyRequest request =
@@ -387,7 +407,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -402,7 +422,8 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOnlineReturnPoliciesPagedResponse listOnlineReturnPolicies(AccountName parent) {
+  public final ListOnlineReturnPoliciesPagedResponse listOnlineReturnPolicies(
+      @Nullable AccountName parent) {
     ListOnlineReturnPoliciesRequest request =
         ListOnlineReturnPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -421,7 +442,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -453,7 +474,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   ListOnlineReturnPoliciesRequest request =
@@ -488,7 +509,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   ListOnlineReturnPoliciesRequest request =
@@ -515,7 +536,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all existing return policies for a given business.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOnlineReturnPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Lists all existing return policies for a given business.
    *
    * <p>Sample code:
    *
@@ -524,7 +552,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   ListOnlineReturnPoliciesRequest request =
@@ -565,7 +593,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -581,7 +609,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OnlineReturnPolicy createOnlineReturnPolicy(
-      AccountName parent, OnlineReturnPolicy onlineReturnPolicy) {
+      @Nullable AccountName parent, OnlineReturnPolicy onlineReturnPolicy) {
     CreateOnlineReturnPolicyRequest request =
         CreateOnlineReturnPolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -601,7 +629,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -637,7 +665,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   CreateOnlineReturnPolicyRequest request =
@@ -660,7 +688,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new return policy for a given business.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createOnlineReturnPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Creates a new return policy for a given business.
    *
    * <p>Sample code:
    *
@@ -669,7 +704,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   CreateOnlineReturnPolicyRequest request =
@@ -700,7 +735,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   OnlineReturnPolicyName name = OnlineReturnPolicyName.of("[ACCOUNT]", "[RETURN_POLICY]");
@@ -712,7 +747,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    *     `accounts/{account}/onlineReturnPolicies/{return_policy}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteOnlineReturnPolicy(OnlineReturnPolicyName name) {
+  public final void deleteOnlineReturnPolicy(@Nullable OnlineReturnPolicyName name) {
     DeleteOnlineReturnPolicyRequest request =
         DeleteOnlineReturnPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -731,7 +766,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   String name = OnlineReturnPolicyName.of("[ACCOUNT]", "[RETURN_POLICY]").toString();
@@ -760,7 +795,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   DeleteOnlineReturnPolicyRequest request =
@@ -780,7 +815,14 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing return policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteOnlineReturnPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OnlineReturnPolicyServiceSettings}.
+   *
+   * <p>Deletes an existing return policy.
    *
    * <p>Sample code:
    *
@@ -789,7 +831,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
    *     OnlineReturnPolicyServiceClient.create()) {
    *   DeleteOnlineReturnPolicyRequest request =
@@ -874,12 +916,13 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
           ListOnlineReturnPoliciesPage> {
 
     private ListOnlineReturnPoliciesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOnlineReturnPoliciesRequest,
                 ListOnlineReturnPoliciesResponse,
                 OnlineReturnPolicy>
             context,
-        ListOnlineReturnPoliciesResponse response) {
+        @Nullable ListOnlineReturnPoliciesResponse response) {
       super(context, response);
     }
 
@@ -889,18 +932,20 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
     @Override
     protected ListOnlineReturnPoliciesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOnlineReturnPoliciesRequest,
                 ListOnlineReturnPoliciesResponse,
                 OnlineReturnPolicy>
             context,
-        ListOnlineReturnPoliciesResponse response) {
+        @Nullable ListOnlineReturnPoliciesResponse response) {
       return new ListOnlineReturnPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOnlineReturnPoliciesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOnlineReturnPoliciesRequest,
                 ListOnlineReturnPoliciesResponse,
                 OnlineReturnPolicy>
@@ -919,7 +964,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
           ListOnlineReturnPoliciesFixedSizeCollection> {
 
     private ListOnlineReturnPoliciesFixedSizeCollection(
-        List<ListOnlineReturnPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListOnlineReturnPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -929,7 +974,7 @@ public class OnlineReturnPolicyServiceClient implements BackgroundResource {
 
     @Override
     protected ListOnlineReturnPoliciesFixedSizeCollection createCollection(
-        List<ListOnlineReturnPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListOnlineReturnPoliciesPage> pages, int collectionSize) {
       return new ListOnlineReturnPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }

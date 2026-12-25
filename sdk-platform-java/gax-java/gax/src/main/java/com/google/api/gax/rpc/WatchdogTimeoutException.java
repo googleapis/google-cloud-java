@@ -29,6 +29,9 @@
  */
 package com.google.api.gax.rpc;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * The marker exception thrown when a timeout is exceeded.
  *
@@ -36,12 +39,13 @@ package com.google.api.gax.rpc;
  *
  * <ul>
  *   <li>A wait timeout has exceeded, which means that the client timed out waiting for the next
- *       message from the server. In this case, {@link #isRetryable()} will be true.
+ *       message from the server. In this case, {@link ApiException#isRetryable()} will be true.
  *   <li>An idle timeout has exceeded, which means that the stream is using manual flow control and
  *       the caller has not called {@link StreamController#request(int)} (in case of callback api)
  *       or next on {@link ServerStream#iterator()} (in case of blocking api).
  * </ul>
  */
+@NullMarked
 public class WatchdogTimeoutException extends ApiException {
   private static final long serialVersionUID = -777463630112442086L;
 
@@ -53,7 +57,7 @@ public class WatchdogTimeoutException extends ApiException {
         }
 
         @Override
-        public Object getTransportCode() {
+        public @Nullable Object getTransportCode() {
           return null;
         }
       };

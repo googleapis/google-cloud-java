@@ -23,28 +23,31 @@ on:
   pull_request: # Run in dry-run mode to test changes to this workflow itself
     paths:
       - '.github/workflows/update_librarian_googleapis.yaml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   update-librarian-googleapis:
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: google-cloud-java
     steps:
     - name: Checkout google-cloud-java
-      uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       with:
         repository: googleapis/google-cloud-java
-        path: google-cloud-java
         fetch-depth: 0
         persist-credentials: false
     - name: Close Existing PR and Branch
       env:
         GH_TOKEN: ${{ secrets.CLOUD_JAVA_BOT_GITHUB_TOKEN }}
+        EVENT_NAME: ${{ github.event_name }}
+        REPOSITORY: ${{ github.repository }}
       run: |
         set -x
         current_branch="update-librarian-googleapis-main"
         
-        if [ "${{ github.event_name }}" = "pull_request" ]; then
+        if [ "${EVENT_NAME}" = "pull_request" ]; then
           echo "PR Test: Skipping cleanup."
         else
           # Try to find an open pull request associated with the branch
@@ -57,37 +60,27 @@ jobs:
           
           # Delete the remote branch if it still exists (e.g. if no PR was open)
           echo "Checking if remote branch ${current_branch} exists..."
-          if gh api "repos/${{ github.repository }}/git/refs/heads/${current_branch}" --silent 2>/dev/null; then
+          if gh api "repos/${REPOSITORY}/git/refs/heads/${current_branch}" --silent 2>/dev/null; then
             echo "Deleting remote branch ${current_branch}..."
-            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${current_branch}" || {
+            gh api -X DELETE "repos/${REPOSITORY}/git/refs/heads/${current_branch}" || {
               echo "Error: Failed to delete remote branch ${current_branch}."
               exit 1
             }
           fi
         fi
-    - name: Set up Go
-      uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-      with:
-        go-version: '>=1.20.2'
-    - name: Get librarian version
-      id: librarian
-      run: |
-        version=$(go run github.com/googleapis/librarian/cmd/librarian@latest config get version)
-        echo "version=${version}" >> $GITHUB_OUTPUT
+    # Version of librarian is pulled from librarian.yaml,
+    # action is pinned to commit SHA to satisfy blanket security policy.
+    - uses: googleapis/librarian@c2e4d2820a05bad437741d576139bae9ec547c19 # v0.57.0
     - name: Run librarian update & tidy
       run: |
-        go run "github.com/googleapis/librarian/cmd/librarian@${STEPS_LIBRARIAN_OUTPUTS_VERSION}" update sources.googleapis
-        go run "github.com/googleapis/librarian/cmd/librarian@${{ steps.librarian.outputs.version }}" tidy
-      env:
-        STEPS_LIBRARIAN_OUTPUTS_VERSION: ${{ steps.librarian.outputs.version }}
+        librarian update sources.googleapis
+        librarian tidy
     - name: Get latest commit
       id: commit
       run: |
-        new_commit=$(go run "github.com/googleapis/librarian/cmd/librarian@${STEPS_LIBRARIAN_OUTPUTS_VERSION}" config get sources.googleapis.commit)
+        new_commit=$(librarian config get sources.googleapis.commit)
         echo "new_commit=${new_commit}" >> $GITHUB_OUTPUT
         echo "short_commit=${new_commit:0:7}" >> $GITHUB_OUTPUT
-      env:
-        STEPS_LIBRARIAN_OUTPUTS_VERSION: ${{ steps.librarian.outputs.version }}
 
     - name: Detect Changes To Librarian.yaml
       id: detect_librarian
@@ -100,7 +93,7 @@ jobs:
         else
           echo "has_changes=true" >> $GITHUB_OUTPUT
         fi
-    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+    - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4.8.0
       if: steps.detect_librarian.outputs.has_changes == 'true'
       with:
         java-version: "17"
@@ -114,29 +107,20 @@ jobs:
           sudo apt-get update && sudo apt-get install -y maven
         fi
         mvn -version
-    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
-      if: steps.detect_librarian.outputs.has_changes == 'true'
-      with:
-        python-version: "3.12"
-        cache: 'pip'
     - name: Run librarian install
       if: steps.detect_librarian.outputs.has_changes == 'true'
       run: |
-        go run "github.com/googleapis/librarian/cmd/librarian@${STEPS_LIBRARIAN_OUTPUTS_VERSION}" install
+        librarian install
         echo "$HOME/.cache/librarian/bin/java_tools/bin" >> $GITHUB_PATH
-      env:
-        PYTHONPATH: ${{ github.workspace }}/sdk-platform-java/hermetic_build/library_generation/owlbot
-        STEPS_LIBRARIAN_OUTPUTS_VERSION: ${{ steps.librarian.outputs.version }}
     - name: Generate Libraries
       if: steps.detect_librarian.outputs.has_changes == 'true'
-      run: |
-        go run "github.com/googleapis/librarian/cmd/librarian@${STEPS_LIBRARIAN_OUTPUTS_VERSION}" generate --all
-      env:
-        STEPS_LIBRARIAN_OUTPUTS_VERSION: ${{ steps.librarian.outputs.version }}
+      run: librarian generate --all
     - name: Commit and Create PR
       if: steps.detect_librarian.outputs.has_changes == 'true'
       env:
         GH_TOKEN: ${{ secrets.CLOUD_JAVA_BOT_GITHUB_TOKEN }}
+        EVENT_NAME: ${{ github.event_name }}
+        REPOSITORY: ${{ github.repository }}
         PR_TITLE: "chore: update googleapis commitish to ${{ steps.commit.outputs.short_commit }}"
         PR_BODY: |
           Updated googleapis commitish in librarian.yaml to https://github.com/googleapis/googleapis/commit/${{ steps.commit.outputs.new_commit }}
@@ -145,7 +129,7 @@ jobs:
       run: |
         set -x
         
-        if [ "${{ github.event_name }}" = "pull_request" ]; then
+        if [ "${EVENT_NAME}" = "pull_request" ]; then
           echo "=== PR Test: DRY RUN MODE ACTIVE ==="
           echo "Would have checked out branch: update-librarian-googleapis-main"
           echo "Would have committed configs with title: $PR_TITLE"
@@ -180,7 +164,7 @@ jobs:
         fi
         
         # Push to remote (force push to overwrite any stale branch on remote)
-        git remote add remote_repo https://cloud-java-bot:"${GH_TOKEN}@github.com/${{ github.repository }}.git" || git remote set-url remote_repo https://cloud-java-bot:"${GH_TOKEN}@github.com/${{ github.repository }}.git"
+        git remote add remote_repo https://cloud-java-bot:"${GH_TOKEN}@github.com/${REPOSITORY}.git" || git remote set-url remote_repo https://cloud-java-bot:"${GH_TOKEN}@github.com/${REPOSITORY}.git"
         git fetch -q remote_repo
         git push -f remote_repo "${current_branch}"
         

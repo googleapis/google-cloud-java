@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
  *   AttachedClusterName name =
  *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]");
@@ -81,7 +82,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAttachedClusterAsync(CreateAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAttachedClusterAsync(LocationName parent, AttachedCluster attachedCluster, String attachedClusterId)
  *           <li><p> createAttachedClusterAsync(String parent, AttachedCluster attachedCluster, String attachedClusterId)
@@ -101,7 +102,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAttachedClusterAsync(UpdateAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAttachedClusterAsync(AttachedCluster attachedCluster, FieldMask updateMask)
  *      </ul>
@@ -122,7 +123,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> importAttachedClusterAsync(ImportAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importAttachedClusterAsync(LocationName parent, String fleetMembership)
  *           <li><p> importAttachedClusterAsync(String parent, String fleetMembership)
@@ -182,7 +183,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAttachedClusterAsync(DeleteAttachedClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAttachedClusterAsync(AttachedClusterName name)
  *           <li><p> deleteAttachedClusterAsync(String name)
@@ -251,8 +252,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AttachedClustersSettings to
  * create(). For example:
@@ -264,13 +266,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AttachedClustersSettings attachedClustersSettings =
  *     AttachedClustersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AttachedClustersClient attachedClustersClient =
  *     AttachedClustersClient.create(attachedClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * attachedClustersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -280,11 +285,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AttachedClustersSettings attachedClustersSettings =
  *     AttachedClustersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AttachedClustersClient attachedClustersClient =
  *     AttachedClustersClient.create(attachedClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * attachedClustersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -295,11 +303,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AttachedClustersSettings attachedClustersSettings =
  *     AttachedClustersSettings.newHttpJsonBuilder().build();
  * AttachedClustersClient attachedClustersClient =
  *     AttachedClustersClient.create(attachedClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * attachedClustersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -307,7 +317,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AttachedClustersClient implements BackgroundResource {
-  private final AttachedClustersSettings settings;
+  private final @Nullable AttachedClustersSettings settings;
   private final AttachedClustersStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -355,7 +365,7 @@ public class AttachedClustersClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AttachedClustersSettings getSettings() {
+  public final @Nullable AttachedClustersSettings getSettings() {
     return settings;
   }
 
@@ -389,6 +399,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -396,7 +416,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AttachedCluster attachedCluster = AttachedCluster.newBuilder().build();
@@ -421,10 +441,9 @@ public class AttachedClustersClient implements BackgroundResource {
    *     [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/attachedClusters/&lt;cluster-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> createAttachedClusterAsync(
-      LocationName parent, AttachedCluster attachedCluster, String attachedClusterId) {
+      @Nullable LocationName parent, AttachedCluster attachedCluster, String attachedClusterId) {
     CreateAttachedClusterRequest request =
         CreateAttachedClusterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -443,6 +462,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -450,7 +479,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AttachedCluster attachedCluster = AttachedCluster.newBuilder().build();
@@ -475,7 +504,6 @@ public class AttachedClustersClient implements BackgroundResource {
    *     [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource name formatted as
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/attachedClusters/&lt;cluster-id&gt;`.
    *     <p>Valid characters are `/[a-z][0-9]-/`. Cannot be longer than 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> createAttachedClusterAsync(
       String parent, AttachedCluster attachedCluster, String attachedClusterId) {
@@ -497,6 +525,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -504,7 +542,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   CreateAttachedClusterRequest request =
    *       CreateAttachedClusterRequest.newBuilder()
@@ -518,7 +556,6 @@ public class AttachedClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> createAttachedClusterAsync(
       CreateAttachedClusterRequest request) {
@@ -527,7 +564,16 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource on a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAttachedClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource on a
    * given Google Cloud Platform project and region.
    *
    * <p>If successful, the response contains a newly created
@@ -541,7 +587,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   CreateAttachedClusterRequest request =
    *       CreateAttachedClusterRequest.newBuilder()
@@ -564,7 +610,15 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource on a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAttachedClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}.
+   *
+   * <p>Creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource on a
    * given Google Cloud Platform project and region.
    *
    * <p>If successful, the response contains a newly created
@@ -578,7 +632,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   CreateAttachedClusterRequest request =
    *       CreateAttachedClusterRequest.newBuilder()
@@ -603,6 +657,16 @@ public class AttachedClustersClient implements BackgroundResource {
   /**
    * Updates an [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -610,7 +674,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedCluster attachedCluster = AttachedCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -631,7 +695,6 @@ public class AttachedClustersClient implements BackgroundResource {
    *     `proxy_config.kubernetes_secret.name`. &#42; `proxy_config.kubernetes_secret.namespace`.
    *     &#42; `security_posture_config.vulnerability_mode` &#42;
    *     `monitoring_config.cloud_monitoring_config.enabled`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> updateAttachedClusterAsync(
       AttachedCluster attachedCluster, FieldMask updateMask) {
@@ -647,6 +710,16 @@ public class AttachedClustersClient implements BackgroundResource {
   /**
    * Updates an [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -654,7 +727,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   UpdateAttachedClusterRequest request =
    *       UpdateAttachedClusterRequest.newBuilder()
@@ -667,7 +740,6 @@ public class AttachedClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> updateAttachedClusterAsync(
       UpdateAttachedClusterRequest request) {
@@ -676,7 +748,16 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAttachedClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster].
    *
    * <p>Sample code:
    *
@@ -685,7 +766,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   UpdateAttachedClusterRequest request =
    *       UpdateAttachedClusterRequest.newBuilder()
@@ -707,7 +788,15 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAttachedClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}.
+   *
+   * <p>Updates an [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster].
    *
    * <p>Sample code:
    *
@@ -716,7 +805,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   UpdateAttachedClusterRequest request =
    *       UpdateAttachedClusterRequest.newBuilder()
@@ -748,6 +837,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -755,7 +854,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String fleetMembership = "fleetMembership-665479228";
@@ -770,10 +869,9 @@ public class AttachedClustersClient implements BackgroundResource {
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
    * @param fleetMembership Required. The name of the fleet membership resource to import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> importAttachedClusterAsync(
-      LocationName parent, String fleetMembership) {
+      @Nullable LocationName parent, String fleetMembership) {
     ImportAttachedClusterRequest request =
         ImportAttachedClusterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -794,6 +892,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -801,7 +909,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String fleetMembership = "fleetMembership-665479228";
@@ -816,7 +924,6 @@ public class AttachedClustersClient implements BackgroundResource {
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud resource names.
    * @param fleetMembership Required. The name of the fleet membership resource to import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> importAttachedClusterAsync(
       String parent, String fleetMembership) {
@@ -840,6 +947,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -847,7 +964,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ImportAttachedClusterRequest request =
    *       ImportAttachedClusterRequest.newBuilder()
@@ -863,7 +980,6 @@ public class AttachedClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AttachedCluster, OperationMetadata> importAttachedClusterAsync(
       ImportAttachedClusterRequest request) {
@@ -872,8 +988,17 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource
-   * by importing an existing Fleet Membership resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importAttachedClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster]
+   * resource by importing an existing Fleet Membership resource.
    *
    * <p>Attached Clusters created before the introduction of the Anthos Multi-Cloud API can be
    * imported through this method.
@@ -889,7 +1014,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ImportAttachedClusterRequest request =
    *       ImportAttachedClusterRequest.newBuilder()
@@ -914,8 +1039,16 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource
-   * by importing an existing Fleet Membership resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importAttachedClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}.
+   *
+   * <p>Imports creates a new [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster]
+   * resource by importing an existing Fleet Membership resource.
    *
    * <p>Attached Clusters created before the introduction of the Anthos Multi-Cloud API can be
    * imported through this method.
@@ -931,7 +1064,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ImportAttachedClusterRequest request =
    *       ImportAttachedClusterRequest.newBuilder()
@@ -965,7 +1098,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedClusterName name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]");
@@ -981,7 +1114,7 @@ public class AttachedClustersClient implements BackgroundResource {
    *     details on Google Cloud Platform resource names.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AttachedCluster getAttachedCluster(AttachedClusterName name) {
+  public final AttachedCluster getAttachedCluster(@Nullable AttachedClusterName name) {
     GetAttachedClusterRequest request =
         GetAttachedClusterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1000,7 +1133,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]").toString();
@@ -1033,7 +1166,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedClusterRequest request =
    *       GetAttachedClusterRequest.newBuilder()
@@ -1054,7 +1187,15 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Describes a specific [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttachedCluster(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AttachedClustersSettings}.
+   *
+   * <p>Describes a specific [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster]
+   * resource.
    *
    * <p>Sample code:
    *
@@ -1063,7 +1204,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedClusterRequest request =
    *       GetAttachedClusterRequest.newBuilder()
@@ -1095,7 +1236,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AttachedCluster element :
@@ -1112,7 +1253,8 @@ public class AttachedClustersClient implements BackgroundResource {
    *     details on Google Cloud Platform resource names.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAttachedClustersPagedResponse listAttachedClusters(LocationName parent) {
+  public final ListAttachedClustersPagedResponse listAttachedClusters(
+      @Nullable LocationName parent) {
     ListAttachedClustersRequest request =
         ListAttachedClustersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1132,7 +1274,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AttachedCluster element :
@@ -1167,7 +1309,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ListAttachedClustersRequest request =
    *       ListAttachedClustersRequest.newBuilder()
@@ -1202,7 +1344,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ListAttachedClustersRequest request =
    *       ListAttachedClustersRequest.newBuilder()
@@ -1226,8 +1368,15 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resources on a given
-   * Google Cloud project and region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAttachedClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AttachedClustersSettings}.
+   *
+   * <p>Lists all [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resources on a
+   * given Google Cloud project and region.
    *
    * <p>Sample code:
    *
@@ -1236,7 +1385,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   ListAttachedClustersRequest request =
    *       ListAttachedClustersRequest.newBuilder()
@@ -1273,6 +1422,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1280,7 +1439,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedClusterName name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]");
@@ -1294,10 +1453,9 @@ public class AttachedClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/attachedClusters/&lt;cluster-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud Platform resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAttachedClusterAsync(
-      AttachedClusterName name) {
+      @Nullable AttachedClusterName name) {
     DeleteAttachedClusterRequest request =
         DeleteAttachedClusterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1313,6 +1471,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1320,7 +1488,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String name =
    *       AttachedClusterName.of("[PROJECT]", "[LOCATION]", "[ATTACHED_CLUSTER]").toString();
@@ -1334,7 +1502,6 @@ public class AttachedClustersClient implements BackgroundResource {
    *     `projects/&lt;project-id&gt;/locations/&lt;region&gt;/attachedClusters/&lt;cluster-id&gt;`.
    *     <p>See [Resource Names](https://cloud.google.com/apis/design/resource_names) for more
    *     details on Google Cloud Platform resource names.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAttachedClusterAsync(String name) {
     DeleteAttachedClusterRequest request =
@@ -1350,6 +1517,16 @@ public class AttachedClustersClient implements BackgroundResource {
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
    * the operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1357,7 +1534,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   DeleteAttachedClusterRequest request =
    *       DeleteAttachedClusterRequest.newBuilder()
@@ -1374,7 +1551,6 @@ public class AttachedClustersClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAttachedClusterAsync(
       DeleteAttachedClusterRequest request) {
@@ -1383,7 +1559,17 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAttachedClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster]
+   * resource.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -1396,7 +1582,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   DeleteAttachedClusterRequest request =
    *       DeleteAttachedClusterRequest.newBuilder()
@@ -1422,7 +1608,16 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAttachedClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AttachedClustersSettings}.
+   *
+   * <p>Deletes a specific [AttachedCluster][google.cloud.gkemulticloud.v1.AttachedCluster]
+   * resource.
    *
    * <p>If successful, the response contains a newly created
    * [Operation][google.longrunning.Operation] resource that can be described to track the status of
@@ -1435,7 +1630,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   DeleteAttachedClusterRequest request =
    *       DeleteAttachedClusterRequest.newBuilder()
@@ -1470,7 +1665,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   AttachedServerConfigName name = AttachedServerConfigName.of("[PROJECT]", "[LOCATION]");
    *   AttachedServerConfig response = attachedClustersClient.getAttachedServerConfig(name);
@@ -1486,7 +1681,8 @@ public class AttachedClustersClient implements BackgroundResource {
    *     details on Google Cloud resource names.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AttachedServerConfig getAttachedServerConfig(AttachedServerConfigName name) {
+  public final AttachedServerConfig getAttachedServerConfig(
+      @Nullable AttachedServerConfigName name) {
     GetAttachedServerConfigRequest request =
         GetAttachedServerConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1505,7 +1701,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String name = AttachedServerConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AttachedServerConfig response = attachedClustersClient.getAttachedServerConfig(name);
@@ -1538,7 +1734,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedServerConfigRequest request =
    *       GetAttachedServerConfigRequest.newBuilder()
@@ -1558,7 +1754,15 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information, such as supported Kubernetes versions, on a given Google Cloud location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttachedServerConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AttachedClustersSettings}.
+   *
+   * <p>Returns information, such as supported Kubernetes versions, on a given Google Cloud
+   * location.
    *
    * <p>Sample code:
    *
@@ -1567,7 +1771,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GetAttachedServerConfigRequest request =
    *       GetAttachedServerConfigRequest.newBuilder()
@@ -1596,7 +1800,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String attachedClusterId = "attachedClusterId865943409";
@@ -1623,7 +1827,8 @@ public class AttachedClustersClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final GenerateAttachedClusterInstallManifestResponse
-      generateAttachedClusterInstallManifest(LocationName parent, String attachedClusterId) {
+      generateAttachedClusterInstallManifest(
+          @Nullable LocationName parent, String attachedClusterId) {
     GenerateAttachedClusterInstallManifestRequest request =
         GenerateAttachedClusterInstallManifestRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1643,7 +1848,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String attachedClusterId = "attachedClusterId865943409";
@@ -1690,7 +1895,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterInstallManifestRequest request =
    *       GenerateAttachedClusterInstallManifestRequest.newBuilder()
@@ -1715,7 +1920,14 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates the install manifest to be installed on the target cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateAttachedClusterInstallManifest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AttachedClustersSettings}.
+   *
+   * <p>Generates the install manifest to be installed on the target cluster.
    *
    * <p>Sample code:
    *
@@ -1724,7 +1936,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterInstallManifestRequest request =
    *       GenerateAttachedClusterInstallManifestRequest.newBuilder()
@@ -1760,7 +1972,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterAgentTokenRequest request =
    *       GenerateAttachedClusterAgentTokenRequest.newBuilder()
@@ -1791,7 +2003,14 @@ public class AttachedClustersClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an access token for a cluster agent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateAttachedClusterAgentToken(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AttachedClustersSettings}.
+   *
+   * <p>Generates an access token for a cluster agent.
    *
    * <p>Sample code:
    *
@@ -1800,7 +2019,7 @@ public class AttachedClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AttachedClustersClient attachedClustersClient = AttachedClustersClient.create()) {
    *   GenerateAttachedClusterAgentTokenRequest request =
    *       GenerateAttachedClusterAgentTokenRequest.newBuilder()
@@ -1892,9 +2111,10 @@ public class AttachedClustersClient implements BackgroundResource {
           ListAttachedClustersPage> {
 
     private ListAttachedClustersPage(
-        PageContext<ListAttachedClustersRequest, ListAttachedClustersResponse, AttachedCluster>
+        @Nullable
+            PageContext<ListAttachedClustersRequest, ListAttachedClustersResponse, AttachedCluster>
             context,
-        ListAttachedClustersResponse response) {
+        @Nullable ListAttachedClustersResponse response) {
       super(context, response);
     }
 
@@ -1904,15 +2124,17 @@ public class AttachedClustersClient implements BackgroundResource {
 
     @Override
     protected ListAttachedClustersPage createPage(
-        PageContext<ListAttachedClustersRequest, ListAttachedClustersResponse, AttachedCluster>
+        @Nullable
+            PageContext<ListAttachedClustersRequest, ListAttachedClustersResponse, AttachedCluster>
             context,
-        ListAttachedClustersResponse response) {
+        @Nullable ListAttachedClustersResponse response) {
       return new ListAttachedClustersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAttachedClustersPage> createPageAsync(
-        PageContext<ListAttachedClustersRequest, ListAttachedClustersResponse, AttachedCluster>
+        @Nullable
+            PageContext<ListAttachedClustersRequest, ListAttachedClustersResponse, AttachedCluster>
             context,
         ApiFuture<ListAttachedClustersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1928,7 +2150,7 @@ public class AttachedClustersClient implements BackgroundResource {
           ListAttachedClustersFixedSizeCollection> {
 
     private ListAttachedClustersFixedSizeCollection(
-        List<ListAttachedClustersPage> pages, int collectionSize) {
+        @Nullable List<ListAttachedClustersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1938,7 +2160,7 @@ public class AttachedClustersClient implements BackgroundResource {
 
     @Override
     protected ListAttachedClustersFixedSizeCollection createCollection(
-        List<ListAttachedClustersPage> pages, int collectionSize) {
+        @Nullable List<ListAttachedClustersPage> pages, int collectionSize) {
       return new ListAttachedClustersFixedSizeCollection(pages, collectionSize);
     }
   }

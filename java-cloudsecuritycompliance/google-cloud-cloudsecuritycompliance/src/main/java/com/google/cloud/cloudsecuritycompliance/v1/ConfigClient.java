@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConfigClient configClient = ConfigClient.create()) {
  *   FrameworkName name =
  *       FrameworkName.ofOrganizationLocationFrameworkName(
@@ -309,8 +310,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ConfigSettings to create().
  * For example:
@@ -322,12 +324,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConfigSettings configSettings =
  *     ConfigSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConfigClient configClient = ConfigClient.create(configSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -337,9 +342,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConfigSettings configSettings = ConfigSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConfigClient configClient = ConfigClient.create(configSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -350,9 +358,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConfigSettings configSettings = ConfigSettings.newHttpJsonBuilder().build();
  * ConfigClient configClient = ConfigClient.create(configSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -360,7 +370,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ConfigClient implements BackgroundResource {
-  private final ConfigSettings settings;
+  private final @Nullable ConfigSettings settings;
   private final ConfigStub stub;
 
   /** Constructs an instance of ConfigClient with default settings. */
@@ -398,7 +408,7 @@ public class ConfigClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ConfigSettings getSettings() {
+  public final @Nullable ConfigSettings getSettings() {
     return settings;
   }
 
@@ -418,7 +428,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Framework element : configClient.listFrameworks(parent).iterateAll()) {
@@ -433,7 +443,7 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFrameworksPagedResponse listFrameworks(LocationName parent) {
+  public final ListFrameworksPagedResponse listFrameworks(@Nullable LocationName parent) {
     ListFrameworksRequest request =
         ListFrameworksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -453,7 +463,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (Framework element : configClient.listFrameworks(parent).iterateAll()) {
@@ -468,7 +478,8 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFrameworksPagedResponse listFrameworks(OrganizationLocationName parent) {
+  public final ListFrameworksPagedResponse listFrameworks(
+      @Nullable OrganizationLocationName parent) {
     ListFrameworksRequest request =
         ListFrameworksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -488,7 +499,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (Framework element : configClient.listFrameworks(parent).iterateAll()) {
@@ -520,7 +531,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListFrameworksRequest request =
    *       ListFrameworksRequest.newBuilder()
@@ -553,7 +564,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListFrameworksRequest request =
    *       ListFrameworksRequest.newBuilder()
@@ -576,8 +587,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the frameworks (both built-in and custom) that are available within the parent resource.
-   * The latest major version of each framework is returned. This method supports pagination.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFrameworks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists the frameworks (both built-in and custom) that are available within the parent
+   * resource. The latest major version of each framework is returned. This method supports
+   * pagination.
    *
    * <p>Sample code:
    *
@@ -586,7 +605,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListFrameworksRequest request =
    *       ListFrameworksRequest.newBuilder()
@@ -628,7 +647,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   FrameworkName name =
    *       FrameworkName.ofOrganizationLocationFrameworkName(
@@ -643,7 +662,7 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Framework getFramework(FrameworkName name) {
+  public final Framework getFramework(@Nullable FrameworkName name) {
     GetFrameworkRequest request =
         GetFrameworkRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFramework(request);
@@ -663,7 +682,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       FrameworkName.ofOrganizationLocationFrameworkName(
@@ -698,7 +717,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetFrameworkRequest request =
    *       GetFrameworkRequest.newBuilder()
@@ -721,7 +740,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a framework. This method retrieves the latest major version of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a framework. This method retrieves the latest major version of the
    * framework.
    *
    * <p>To retrieve a specific major version, include `major_revision_id` in the request.
@@ -733,7 +758,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetFrameworkRequest request =
    *       GetFrameworkRequest.newBuilder()
@@ -765,7 +790,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Framework framework = Framework.newBuilder().build();
@@ -784,7 +809,7 @@ public class ConfigClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Framework createFramework(
-      LocationName parent, Framework framework, String frameworkId) {
+      @Nullable LocationName parent, Framework framework, String frameworkId) {
     CreateFrameworkRequest request =
         CreateFrameworkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -806,7 +831,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   Framework framework = Framework.newBuilder().build();
@@ -825,7 +850,7 @@ public class ConfigClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Framework createFramework(
-      OrganizationLocationName parent, Framework framework, String frameworkId) {
+      @Nullable OrganizationLocationName parent, Framework framework, String frameworkId) {
     CreateFrameworkRequest request =
         CreateFrameworkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -847,7 +872,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   Framework framework = Framework.newBuilder().build();
@@ -887,7 +912,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateFrameworkRequest request =
    *       CreateFrameworkRequest.newBuilder()
@@ -908,7 +933,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom framework in a given parent resource. You can't create built-in frameworks
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Creates a custom framework in a given parent resource. You can't create built-in frameworks
    * because those are managed by Google.
    *
    * <p>Sample code:
@@ -918,7 +949,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateFrameworkRequest request =
    *       CreateFrameworkRequest.newBuilder()
@@ -955,7 +986,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   Framework framework = Framework.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -998,7 +1029,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateFrameworkRequest request =
    *       UpdateFrameworkRequest.newBuilder()
@@ -1019,7 +1050,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a custom framework. This method allows for partial updates of a framework. Use the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Updates a custom framework. This method allows for partial updates of a framework. Use the
    * `update_mask` to specify which fields to update. Consider the following:
    *
    * <p>- If you provide an `update_mask`, only the fields that are specified in the mask are
@@ -1036,7 +1073,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateFrameworkRequest request =
    *       UpdateFrameworkRequest.newBuilder()
@@ -1070,7 +1107,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   FrameworkName name =
    *       FrameworkName.ofOrganizationLocationFrameworkName(
@@ -1085,7 +1122,7 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteFramework(FrameworkName name) {
+  public final void deleteFramework(@Nullable FrameworkName name) {
     DeleteFrameworkRequest request =
         DeleteFrameworkRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteFramework(request);
@@ -1107,7 +1144,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       FrameworkName.ofOrganizationLocationFrameworkName(
@@ -1144,7 +1181,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteFrameworkRequest request =
    *       DeleteFrameworkRequest.newBuilder()
@@ -1166,7 +1203,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom framework, including all its major and minor revisions. Consider the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFramework(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Deletes a custom framework, including all its major and minor revisions. Consider the
    * following:
    *
    * <p>- You can't delete built-in frameworks. You can only delete frameworks with type `CUSTOM`. -
@@ -1180,7 +1223,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteFrameworkRequest request =
    *       DeleteFrameworkRequest.newBuilder()
@@ -1212,7 +1255,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudControl element : configClient.listCloudControls(parent).iterateAll()) {
@@ -1227,7 +1270,7 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCloudControlsPagedResponse listCloudControls(LocationName parent) {
+  public final ListCloudControlsPagedResponse listCloudControls(@Nullable LocationName parent) {
     ListCloudControlsRequest request =
         ListCloudControlsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1248,7 +1291,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (CloudControl element : configClient.listCloudControls(parent).iterateAll()) {
@@ -1263,7 +1306,8 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCloudControlsPagedResponse listCloudControls(OrganizationLocationName parent) {
+  public final ListCloudControlsPagedResponse listCloudControls(
+      @Nullable OrganizationLocationName parent) {
     ListCloudControlsRequest request =
         ListCloudControlsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1284,7 +1328,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (CloudControl element : configClient.listCloudControls(parent).iterateAll()) {
@@ -1318,7 +1362,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListCloudControlsRequest request =
    *       ListCloudControlsRequest.newBuilder()
@@ -1352,7 +1396,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListCloudControlsRequest request =
    *       ListCloudControlsRequest.newBuilder()
@@ -1376,7 +1420,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the cloud controls (both built-in and custom) that are available in a given parent
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCloudControls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists the cloud controls (both built-in and custom) that are available in a given parent
    * resource. The latest major version of each cloud control is returned. This method supports
    * pagination.
    *
@@ -1387,7 +1438,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListCloudControlsRequest request =
    *       ListCloudControlsRequest.newBuilder()
@@ -1430,7 +1481,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CloudControlName name =
    *       CloudControlName.ofOrganizationLocationCloudControlName(
@@ -1445,7 +1496,7 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CloudControl getCloudControl(CloudControlName name) {
+  public final CloudControl getCloudControl(@Nullable CloudControlName name) {
     GetCloudControlRequest request =
         GetCloudControlRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCloudControl(request);
@@ -1466,7 +1517,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       CloudControlName.ofOrganizationLocationCloudControlName(
@@ -1502,7 +1553,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetCloudControlRequest request =
    *       GetCloudControlRequest.newBuilder()
@@ -1525,8 +1576,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a cloud control. This method retrieves the latest major version of a cloud
-   * control that you identify by name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCloudControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a cloud control. This method retrieves the latest major version of a
+   * cloud control that you identify by name.
    *
    * <p>By default, the latest major version of the cloud control is returned. To retrieve a
    * specific major version, include `major_revision_id` in the request.
@@ -1538,7 +1595,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetCloudControlRequest request =
    *       GetCloudControlRequest.newBuilder()
@@ -1570,7 +1627,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CloudControl cloudControl = CloudControl.newBuilder().build();
@@ -1589,7 +1646,7 @@ public class ConfigClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CloudControl createCloudControl(
-      LocationName parent, CloudControl cloudControl, String cloudControlId) {
+      @Nullable LocationName parent, CloudControl cloudControl, String cloudControlId) {
     CreateCloudControlRequest request =
         CreateCloudControlRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1611,7 +1668,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   CloudControl cloudControl = CloudControl.newBuilder().build();
@@ -1630,7 +1687,7 @@ public class ConfigClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CloudControl createCloudControl(
-      OrganizationLocationName parent, CloudControl cloudControl, String cloudControlId) {
+      @Nullable OrganizationLocationName parent, CloudControl cloudControl, String cloudControlId) {
     CreateCloudControlRequest request =
         CreateCloudControlRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1652,7 +1709,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   CloudControl cloudControl = CloudControl.newBuilder().build();
@@ -1693,7 +1750,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateCloudControlRequest request =
    *       CreateCloudControlRequest.newBuilder()
@@ -1714,7 +1771,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom cloud control in a given parent resource. You can't create built-in cloud
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCloudControl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Creates a custom cloud control in a given parent resource. You can't create built-in cloud
    * controls because those are managed by Google.
    *
    * <p>Sample code:
@@ -1724,7 +1788,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateCloudControlRequest request =
    *       CreateCloudControlRequest.newBuilder()
@@ -1762,7 +1826,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CloudControl cloudControl = CloudControl.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1807,7 +1871,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateCloudControlRequest request =
    *       UpdateCloudControlRequest.newBuilder()
@@ -1827,8 +1891,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a custom cloud control. This method allows for partial updates of a cloud control. Use
-   * the `update_mask` to specify which fields to update. Consider the following:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCloudControl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Updates a custom cloud control. This method allows for partial updates of a cloud control.
+   * Use the `update_mask` to specify which fields to update. Consider the following:
    *
    * <p>- If you provide an `update_mask`, only the fields that are specified in the mask are
    * updated. - If you don't provide an `update_mask`, all the fields that are present in the
@@ -1844,7 +1915,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateCloudControlRequest request =
    *       UpdateCloudControlRequest.newBuilder()
@@ -1878,7 +1949,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CloudControlName name =
    *       CloudControlName.ofOrganizationLocationCloudControlName(
@@ -1893,7 +1964,7 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The only supported location is `global`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCloudControl(CloudControlName name) {
+  public final void deleteCloudControl(@Nullable CloudControlName name) {
     DeleteCloudControlRequest request =
         DeleteCloudControlRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1917,7 +1988,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       CloudControlName.ofOrganizationLocationCloudControlName(
@@ -1955,7 +2026,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteCloudControlRequest request =
    *       DeleteCloudControlRequest.newBuilder()
@@ -1977,7 +2048,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom cloud control, including all its major and minor revisions. Consider the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCloudControl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Deletes a custom cloud control, including all its major and minor revisions. Consider the
    * following:
    *
    * <p>- You can't delete built-in cloud controls. You can only delete cloud controls with type
@@ -1991,7 +2069,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteCloudControlRequest request =
    *       DeleteCloudControlRequest.newBuilder()
@@ -2033,7 +2111,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2078,7 +2156,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2102,7 +2180,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2123,7 +2208,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2162,7 +2247,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = configClient.getLocation(request);
@@ -2178,7 +2263,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2187,7 +2278,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = configClient.getLocationCallable().futureCall(request);
@@ -2259,8 +2350,8 @@ public class ConfigClient implements BackgroundResource {
           ListFrameworksRequest, ListFrameworksResponse, Framework, ListFrameworksPage> {
 
     private ListFrameworksPage(
-        PageContext<ListFrameworksRequest, ListFrameworksResponse, Framework> context,
-        ListFrameworksResponse response) {
+        @Nullable PageContext<ListFrameworksRequest, ListFrameworksResponse, Framework> context,
+        @Nullable ListFrameworksResponse response) {
       super(context, response);
     }
 
@@ -2270,14 +2361,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListFrameworksPage createPage(
-        PageContext<ListFrameworksRequest, ListFrameworksResponse, Framework> context,
-        ListFrameworksResponse response) {
+        @Nullable PageContext<ListFrameworksRequest, ListFrameworksResponse, Framework> context,
+        @Nullable ListFrameworksResponse response) {
       return new ListFrameworksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFrameworksPage> createPageAsync(
-        PageContext<ListFrameworksRequest, ListFrameworksResponse, Framework> context,
+        @Nullable PageContext<ListFrameworksRequest, ListFrameworksResponse, Framework> context,
         ApiFuture<ListFrameworksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2291,7 +2382,8 @@ public class ConfigClient implements BackgroundResource {
           ListFrameworksPage,
           ListFrameworksFixedSizeCollection> {
 
-    private ListFrameworksFixedSizeCollection(List<ListFrameworksPage> pages, int collectionSize) {
+    private ListFrameworksFixedSizeCollection(
+        @Nullable List<ListFrameworksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2301,7 +2393,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListFrameworksFixedSizeCollection createCollection(
-        List<ListFrameworksPage> pages, int collectionSize) {
+        @Nullable List<ListFrameworksPage> pages, int collectionSize) {
       return new ListFrameworksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2338,8 +2430,9 @@ public class ConfigClient implements BackgroundResource {
           ListCloudControlsPage> {
 
     private ListCloudControlsPage(
-        PageContext<ListCloudControlsRequest, ListCloudControlsResponse, CloudControl> context,
-        ListCloudControlsResponse response) {
+        @Nullable PageContext<ListCloudControlsRequest, ListCloudControlsResponse, CloudControl>
+            context,
+        @Nullable ListCloudControlsResponse response) {
       super(context, response);
     }
 
@@ -2349,14 +2442,16 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListCloudControlsPage createPage(
-        PageContext<ListCloudControlsRequest, ListCloudControlsResponse, CloudControl> context,
-        ListCloudControlsResponse response) {
+        @Nullable PageContext<ListCloudControlsRequest, ListCloudControlsResponse, CloudControl>
+            context,
+        @Nullable ListCloudControlsResponse response) {
       return new ListCloudControlsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCloudControlsPage> createPageAsync(
-        PageContext<ListCloudControlsRequest, ListCloudControlsResponse, CloudControl> context,
+        @Nullable PageContext<ListCloudControlsRequest, ListCloudControlsResponse, CloudControl>
+            context,
         ApiFuture<ListCloudControlsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2371,7 +2466,7 @@ public class ConfigClient implements BackgroundResource {
           ListCloudControlsFixedSizeCollection> {
 
     private ListCloudControlsFixedSizeCollection(
-        List<ListCloudControlsPage> pages, int collectionSize) {
+        @Nullable List<ListCloudControlsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2381,7 +2476,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListCloudControlsFixedSizeCollection createCollection(
-        List<ListCloudControlsPage> pages, int collectionSize) {
+        @Nullable List<ListCloudControlsPage> pages, int collectionSize) {
       return new ListCloudControlsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2415,8 +2510,8 @@ public class ConfigClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2426,14 +2521,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2447,7 +2542,8 @@ public class ConfigClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2457,7 +2553,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

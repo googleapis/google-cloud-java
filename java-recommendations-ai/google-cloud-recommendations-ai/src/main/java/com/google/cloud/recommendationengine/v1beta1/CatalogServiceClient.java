@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
  *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
  *   CatalogItem catalogItem = CatalogItem.newBuilder().build();
@@ -189,8 +190,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CatalogServiceSettings to
  * create(). For example:
@@ -202,12 +204,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CatalogServiceSettings catalogServiceSettings =
  *     CatalogServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CatalogServiceClient catalogServiceClient = CatalogServiceClient.create(catalogServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * catalogServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -217,10 +222,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CatalogServiceSettings catalogServiceSettings =
  *     CatalogServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CatalogServiceClient catalogServiceClient = CatalogServiceClient.create(catalogServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * catalogServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -231,10 +239,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CatalogServiceSettings catalogServiceSettings =
  *     CatalogServiceSettings.newHttpJsonBuilder().build();
  * CatalogServiceClient catalogServiceClient = CatalogServiceClient.create(catalogServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * catalogServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -243,7 +253,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class CatalogServiceClient implements BackgroundResource {
-  private final CatalogServiceSettings settings;
+  private final @Nullable CatalogServiceSettings settings;
   private final CatalogServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -291,7 +301,7 @@ public class CatalogServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final CatalogServiceSettings getSettings() {
+  public final @Nullable CatalogServiceSettings getSettings() {
     return settings;
   }
 
@@ -327,7 +337,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   CatalogItem catalogItem = CatalogItem.newBuilder().build();
@@ -340,7 +350,8 @@ public class CatalogServiceClient implements BackgroundResource {
    * @param catalogItem Required. The catalog item to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CatalogItem createCatalogItem(CatalogName parent, CatalogItem catalogItem) {
+  public final CatalogItem createCatalogItem(
+      @Nullable CatalogName parent, CatalogItem catalogItem) {
     CreateCatalogItemRequest request =
         CreateCatalogItemRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -360,7 +371,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   CatalogItem catalogItem = CatalogItem.newBuilder().build();
@@ -390,7 +401,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CreateCatalogItemRequest request =
    *       CreateCatalogItemRequest.newBuilder()
@@ -410,7 +421,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a catalog item.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCatalogItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Creates a catalog item.
    *
    * <p>Sample code:
    *
@@ -419,7 +437,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CreateCatalogItemRequest request =
    *       CreateCatalogItemRequest.newBuilder()
@@ -448,7 +466,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CatalogItemPathName name =
    *       CatalogItemPathName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[CATALOG_ITEM_PATH]");
@@ -460,7 +478,7 @@ public class CatalogServiceClient implements BackgroundResource {
    *     `projects/&#42;/locations/global/catalogs/default_catalog/catalogitems/some_catalog_item_id`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CatalogItem getCatalogItem(CatalogItemPathName name) {
+  public final CatalogItem getCatalogItem(@Nullable CatalogItemPathName name) {
     GetCatalogItemRequest request =
         GetCatalogItemRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCatalogItem(request);
@@ -477,7 +495,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   String name =
    *       CatalogItemPathName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[CATALOG_ITEM_PATH]")
@@ -506,7 +524,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   GetCatalogItemRequest request =
    *       GetCatalogItemRequest.newBuilder()
@@ -528,7 +546,13 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific catalog item.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCatalogItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CatalogServiceSettings}.
+   *
+   * <p>Gets a specific catalog item.
    *
    * <p>Sample code:
    *
@@ -537,7 +561,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   GetCatalogItemRequest request =
    *       GetCatalogItemRequest.newBuilder()
@@ -568,7 +592,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   String filter = "filter-1274492040";
@@ -584,7 +608,8 @@ public class CatalogServiceClient implements BackgroundResource {
    * @param filter Optional. A filter to apply on the list results.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCatalogItemsPagedResponse listCatalogItems(CatalogName parent, String filter) {
+  public final ListCatalogItemsPagedResponse listCatalogItems(
+      @Nullable CatalogName parent, String filter) {
     ListCatalogItemsRequest request =
         ListCatalogItemsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -604,7 +629,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   String filter = "filter-1274492040";
@@ -637,7 +662,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   ListCatalogItemsRequest request =
    *       ListCatalogItemsRequest.newBuilder()
@@ -670,7 +695,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   ListCatalogItemsRequest request =
    *       ListCatalogItemsRequest.newBuilder()
@@ -695,7 +720,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of catalog items.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCatalogItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Gets a list of catalog items.
    *
    * <p>Sample code:
    *
@@ -704,7 +736,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   ListCatalogItemsRequest request =
    *       ListCatalogItemsRequest.newBuilder()
@@ -745,7 +777,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CatalogItemPathName name =
    *       CatalogItemPathName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[CATALOG_ITEM_PATH]");
@@ -764,7 +796,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CatalogItem updateCatalogItem(
-      CatalogItemPathName name, CatalogItem catalogItem, FieldMask updateMask) {
+      @Nullable CatalogItemPathName name, CatalogItem catalogItem, FieldMask updateMask) {
     UpdateCatalogItemRequest request =
         UpdateCatalogItemRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -785,7 +817,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   String name =
    *       CatalogItemPathName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[CATALOG_ITEM_PATH]")
@@ -826,7 +858,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   UpdateCatalogItemRequest request =
    *       UpdateCatalogItemRequest.newBuilder()
@@ -850,7 +882,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a catalog item. Partial updating is supported. Non-existing items will be created.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCatalogItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Updates a catalog item. Partial updating is supported. Non-existing items will be created.
    *
    * <p>Sample code:
    *
@@ -859,7 +898,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   UpdateCatalogItemRequest request =
    *       UpdateCatalogItemRequest.newBuilder()
@@ -892,7 +931,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CatalogItemPathName name =
    *       CatalogItemPathName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[CATALOG_ITEM_PATH]");
@@ -904,7 +943,7 @@ public class CatalogServiceClient implements BackgroundResource {
    *     `projects/&#42;/locations/global/catalogs/default_catalog/catalogItems/some_catalog_item_id`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCatalogItem(CatalogItemPathName name) {
+  public final void deleteCatalogItem(@Nullable CatalogItemPathName name) {
     DeleteCatalogItemRequest request =
         DeleteCatalogItemRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -923,7 +962,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   String name =
    *       CatalogItemPathName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[CATALOG_ITEM_PATH]")
@@ -952,7 +991,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   DeleteCatalogItemRequest request =
    *       DeleteCatalogItemRequest.newBuilder()
@@ -974,7 +1013,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a catalog item.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCatalogItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Deletes a catalog item.
    *
    * <p>Sample code:
    *
@@ -983,7 +1029,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   DeleteCatalogItemRequest request =
    *       DeleteCatalogItemRequest.newBuilder()
@@ -1011,6 +1057,16 @@ public class CatalogServiceClient implements BackgroundResource {
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1018,7 +1074,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   String requestId = "requestId693933066";
@@ -1038,10 +1094,9 @@ public class CatalogServiceClient implements BackgroundResource {
    *     google.longrunning.Operation.name in the response.
    * @param inputConfig Required. The desired input location of the data.
    * @param errorsConfig Optional. The desired location of errors incurred during the Import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportCatalogItemsResponse, ImportMetadata> importCatalogItemsAsync(
-      CatalogName parent,
+      @Nullable CatalogName parent,
       String requestId,
       InputConfig inputConfig,
       ImportErrorsConfig errorsConfig) {
@@ -1063,6 +1118,16 @@ public class CatalogServiceClient implements BackgroundResource {
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1070,7 +1135,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   String requestId = "requestId693933066";
@@ -1090,7 +1155,6 @@ public class CatalogServiceClient implements BackgroundResource {
    *     google.longrunning.Operation.name in the response.
    * @param inputConfig Required. The desired input location of the data.
    * @param errorsConfig Optional. The desired location of errors incurred during the Import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportCatalogItemsResponse, ImportMetadata> importCatalogItemsAsync(
       String parent, String requestId, InputConfig inputConfig, ImportErrorsConfig errorsConfig) {
@@ -1112,6 +1176,16 @@ public class CatalogServiceClient implements BackgroundResource {
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
    * items to be successfully updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1119,7 +1193,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   ImportCatalogItemsRequest request =
    *       ImportCatalogItemsRequest.newBuilder()
@@ -1134,7 +1208,6 @@ public class CatalogServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportCatalogItemsResponse, ImportMetadata> importCatalogItemsAsync(
       ImportCatalogItemsRequest request) {
@@ -1143,7 +1216,16 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple catalog items. Request processing may be synchronous. No partial
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importCatalogItemsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CatalogServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Bulk import of multiple catalog items. Request processing may be synchronous. No partial
    * updating supported. Non-existing items will be created.
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
@@ -1156,7 +1238,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   ImportCatalogItemsRequest request =
    *       ImportCatalogItemsRequest.newBuilder()
@@ -1180,7 +1262,15 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple catalog items. Request processing may be synchronous. No partial
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importCatalogItemsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CatalogServiceSettings}.
+   *
+   * <p>Bulk import of multiple catalog items. Request processing may be synchronous. No partial
    * updating supported. Non-existing items will be created.
    *
    * <p>Operation.response is of type ImportResponse. Note that it is possible for a subset of the
@@ -1193,7 +1283,7 @@ public class CatalogServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CatalogServiceClient catalogServiceClient = CatalogServiceClient.create()) {
    *   ImportCatalogItemsRequest request =
    *       ImportCatalogItemsRequest.newBuilder()
@@ -1272,8 +1362,9 @@ public class CatalogServiceClient implements BackgroundResource {
           ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem, ListCatalogItemsPage> {
 
     private ListCatalogItemsPage(
-        PageContext<ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem> context,
-        ListCatalogItemsResponse response) {
+        @Nullable PageContext<ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem>
+            context,
+        @Nullable ListCatalogItemsResponse response) {
       super(context, response);
     }
 
@@ -1283,14 +1374,16 @@ public class CatalogServiceClient implements BackgroundResource {
 
     @Override
     protected ListCatalogItemsPage createPage(
-        PageContext<ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem> context,
-        ListCatalogItemsResponse response) {
+        @Nullable PageContext<ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem>
+            context,
+        @Nullable ListCatalogItemsResponse response) {
       return new ListCatalogItemsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCatalogItemsPage> createPageAsync(
-        PageContext<ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem> context,
+        @Nullable PageContext<ListCatalogItemsRequest, ListCatalogItemsResponse, CatalogItem>
+            context,
         ApiFuture<ListCatalogItemsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1305,7 +1398,7 @@ public class CatalogServiceClient implements BackgroundResource {
           ListCatalogItemsFixedSizeCollection> {
 
     private ListCatalogItemsFixedSizeCollection(
-        List<ListCatalogItemsPage> pages, int collectionSize) {
+        @Nullable List<ListCatalogItemsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1315,7 +1408,7 @@ public class CatalogServiceClient implements BackgroundResource {
 
     @Override
     protected ListCatalogItemsFixedSizeCollection createCollection(
-        List<ListCatalogItemsPage> pages, int collectionSize) {
+        @Nullable List<ListCatalogItemsPage> pages, int collectionSize) {
       return new ListCatalogItemsFixedSizeCollection(pages, collectionSize);
     }
   }

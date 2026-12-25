@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionNetworkEndpointGroups API.
+ *
+ * <p>This client uses RegionNetworkEndpointGroups version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
  *     RegionNetworkEndpointGroupsClient.create()) {
  *   String project = "project-309310695";
@@ -77,7 +80,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> attachNetworkEndpointsAsync(AttachNetworkEndpointsRegionNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> attachNetworkEndpointsAsync(String project, String region, String networkEndpointGroup, RegionNetworkEndpointGroupsAttachEndpointsRequest regionNetworkEndpointGroupsAttachEndpointsRequestResource)
  *      </ul>
@@ -96,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String networkEndpointGroup)
  *      </ul>
@@ -115,7 +118,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> detachNetworkEndpointsAsync(DetachNetworkEndpointsRegionNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> detachNetworkEndpointsAsync(String project, String region, String networkEndpointGroup, RegionNetworkEndpointGroupsDetachEndpointsRequest regionNetworkEndpointGroupsDetachEndpointsRequestResource)
  *      </ul>
@@ -154,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionNetworkEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, NetworkEndpointGroup networkEndpointGroupResource)
  *      </ul>
@@ -208,8 +211,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionNetworkEndpointGroupsSettings to create(). For example:
@@ -221,13 +225,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionNetworkEndpointGroupsSettings regionNetworkEndpointGroupsSettings =
  *     RegionNetworkEndpointGroupsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
  *     RegionNetworkEndpointGroupsClient.create(regionNetworkEndpointGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionNetworkEndpointGroupsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -237,11 +244,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionNetworkEndpointGroupsSettings regionNetworkEndpointGroupsSettings =
  *     RegionNetworkEndpointGroupsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
  *     RegionNetworkEndpointGroupsClient.create(regionNetworkEndpointGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionNetworkEndpointGroupsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -249,7 +259,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
-  private final RegionNetworkEndpointGroupsSettings settings;
+  private final @Nullable RegionNetworkEndpointGroupsSettings settings;
   private final RegionNetworkEndpointGroupsStub stub;
 
   /** Constructs an instance of RegionNetworkEndpointGroupsClient with default settings. */
@@ -292,7 +302,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionNetworkEndpointGroupsSettings getSettings() {
+  public final @Nullable RegionNetworkEndpointGroupsSettings getSettings() {
     return settings;
   }
 
@@ -304,6 +314,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
   /**
    * Attach a list of network endpoints to the specified network endpoint group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -311,7 +331,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -338,7 +358,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *     network endpoints to. It should comply with RFC1035.
    * @param regionNetworkEndpointGroupsAttachEndpointsRequestResource The body resource for this
    *     request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> attachNetworkEndpointsAsync(
       String project,
@@ -361,6 +380,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
   /**
    * Attach a list of network endpoints to the specified network endpoint group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -368,7 +397,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   AttachNetworkEndpointsRegionNetworkEndpointGroupRequest request =
@@ -386,7 +415,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> attachNetworkEndpointsAsync(
       AttachNetworkEndpointsRegionNetworkEndpointGroupRequest request) {
@@ -395,7 +423,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Attach a list of network endpoints to the specified network endpoint group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code attachNetworkEndpointsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Attach a list of network endpoints to the specified network endpoint group.
    *
    * <p>Sample code:
    *
@@ -404,7 +441,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   AttachNetworkEndpointsRegionNetworkEndpointGroupRequest request =
@@ -433,7 +470,15 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Attach a list of network endpoints to the specified network endpoint group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code attachNetworkEndpointsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Attach a list of network endpoints to the specified network endpoint group.
    *
    * <p>Sample code:
    *
@@ -442,7 +487,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   AttachNetworkEndpointsRegionNetworkEndpointGroupRequest request =
@@ -471,6 +516,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is
    * configured as a backend of a backend service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -478,7 +533,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -496,7 +551,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *     comply with RFC1035.
    * @param networkEndpointGroup The name of the network endpoint group to delete. It should comply
    *     with RFC1035.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String networkEndpointGroup) {
@@ -514,6 +568,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is
    * configured as a backend of a backend service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -521,7 +585,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   DeleteRegionNetworkEndpointGroupRequest request =
@@ -536,7 +600,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionNetworkEndpointGroupRequest request) {
@@ -545,7 +608,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is
    * configured as a backend of a backend service.
    *
    * <p>Sample code:
@@ -555,7 +627,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   DeleteRegionNetworkEndpointGroupRequest request =
@@ -579,7 +651,15 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Deletes the specified network endpoint group. Note that the NEG cannot be deleted if it is
    * configured as a backend of a backend service.
    *
    * <p>Sample code:
@@ -589,7 +669,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   DeleteRegionNetworkEndpointGroupRequest request =
@@ -614,6 +694,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
   /**
    * Detach the network endpoint from the specified network endpoint group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -621,7 +711,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -648,7 +738,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *     endpoints from. It should comply with RFC1035.
    * @param regionNetworkEndpointGroupsDetachEndpointsRequestResource The body resource for this
    *     request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> detachNetworkEndpointsAsync(
       String project,
@@ -671,6 +760,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
   /**
    * Detach the network endpoint from the specified network endpoint group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -678,7 +777,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   DetachNetworkEndpointsRegionNetworkEndpointGroupRequest request =
@@ -696,7 +795,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> detachNetworkEndpointsAsync(
       DetachNetworkEndpointsRegionNetworkEndpointGroupRequest request) {
@@ -705,7 +803,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Detach the network endpoint from the specified network endpoint group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code detachNetworkEndpointsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Detach the network endpoint from the specified network endpoint group.
    *
    * <p>Sample code:
    *
@@ -714,7 +821,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   DetachNetworkEndpointsRegionNetworkEndpointGroupRequest request =
@@ -743,7 +850,15 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Detach the network endpoint from the specified network endpoint group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code detachNetworkEndpointsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Detach the network endpoint from the specified network endpoint group.
    *
    * <p>Sample code:
    *
@@ -752,7 +867,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   DetachNetworkEndpointsRegionNetworkEndpointGroupRequest request =
@@ -787,7 +902,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -827,7 +942,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   GetRegionNetworkEndpointGroupRequest request =
@@ -849,7 +964,13 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified network endpoint group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Returns the specified network endpoint group.
    *
    * <p>Sample code:
    *
@@ -858,7 +979,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   GetRegionNetworkEndpointGroupRequest request =
@@ -891,6 +1012,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * Service Connect NEGs): regional API - To manage NEGs with global scope (such as global internet
    * NEGs):global API
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -898,7 +1029,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -915,7 +1046,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * @param region The name of the region where you want to create the network endpoint group. It
    *     should comply with RFC1035.
    * @param networkEndpointGroupResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, NetworkEndpointGroup networkEndpointGroupResource) {
@@ -940,6 +1070,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * Service Connect NEGs): regional API - To manage NEGs with global scope (such as global internet
    * NEGs):global API
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -947,7 +1087,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   InsertRegionNetworkEndpointGroupRequest request =
@@ -962,7 +1102,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionNetworkEndpointGroupRequest request) {
@@ -971,7 +1110,16 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a network endpoint group in the specified project using the parameters that are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a network endpoint group in the specified project using the parameters that are
    * included in the request.
    *
    * <p>Note: Use the following APIs to manage network endpoint groups:
@@ -988,7 +1136,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   InsertRegionNetworkEndpointGroupRequest request =
@@ -1012,7 +1160,15 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a network endpoint group in the specified project using the parameters that are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Creates a network endpoint group in the specified project using the parameters that are
    * included in the request.
    *
    * <p>Note: Use the following APIs to manage network endpoint groups:
@@ -1029,7 +1185,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   InsertRegionNetworkEndpointGroupRequest request =
@@ -1062,7 +1218,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1100,7 +1256,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   ListRegionNetworkEndpointGroupsRequest request =
@@ -1111,7 +1267,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (NetworkEndpointGroup element :
    *       regionNetworkEndpointGroupsClient.list(request).iterateAll()) {
@@ -1139,7 +1294,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   ListRegionNetworkEndpointGroupsRequest request =
@@ -1150,7 +1305,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<NetworkEndpointGroup> future =
    *       regionNetworkEndpointGroupsClient.listPagedCallable().futureCall(request);
@@ -1168,7 +1322,14 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of regional network endpoint groups available to the specified project in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Retrieves the list of regional network endpoint groups available to the specified project in
    * the given region.
    *
    * <p>Sample code:
@@ -1178,7 +1339,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   ListRegionNetworkEndpointGroupsRequest request =
@@ -1189,7 +1350,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     NetworkEndpointGroupList response =
@@ -1223,7 +1383,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1267,7 +1427,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointsRegionNetworkEndpointGroupsRequest request =
@@ -1279,7 +1439,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (NetworkEndpointWithHealthStatus element :
    *       regionNetworkEndpointGroupsClient.listNetworkEndpoints(request).iterateAll()) {
@@ -1307,7 +1466,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointsRegionNetworkEndpointGroupsRequest request =
@@ -1319,7 +1478,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<NetworkEndpointWithHealthStatus> future =
    *       regionNetworkEndpointGroupsClient.listNetworkEndpointsPagedCallable().futureCall(request);
@@ -1338,7 +1496,14 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the network endpoints in the specified network endpoint group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNetworkEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionNetworkEndpointGroupsSettings}.
+   *
+   * <p>Lists the network endpoints in the specified network endpoint group.
    *
    * <p>Sample code:
    *
@@ -1347,7 +1512,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionNetworkEndpointGroupsClient regionNetworkEndpointGroupsClient =
    *     RegionNetworkEndpointGroupsClient.create()) {
    *   ListNetworkEndpointsRegionNetworkEndpointGroupsRequest request =
@@ -1359,7 +1524,6 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     NetworkEndpointGroupsListNetworkEndpoints response =
@@ -1448,12 +1612,13 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRegionNetworkEndpointGroupsRequest,
                 NetworkEndpointGroupList,
                 NetworkEndpointGroup>
             context,
-        NetworkEndpointGroupList response) {
+        @Nullable NetworkEndpointGroupList response) {
       super(context, response);
     }
 
@@ -1463,18 +1628,20 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRegionNetworkEndpointGroupsRequest,
                 NetworkEndpointGroupList,
                 NetworkEndpointGroup>
             context,
-        NetworkEndpointGroupList response) {
+        @Nullable NetworkEndpointGroupList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRegionNetworkEndpointGroupsRequest,
                 NetworkEndpointGroupList,
                 NetworkEndpointGroup>
@@ -1492,7 +1659,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1501,7 +1668,8 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1542,12 +1710,13 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
           ListNetworkEndpointsPage> {
 
     private ListNetworkEndpointsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNetworkEndpointsRegionNetworkEndpointGroupsRequest,
                 NetworkEndpointGroupsListNetworkEndpoints,
                 NetworkEndpointWithHealthStatus>
             context,
-        NetworkEndpointGroupsListNetworkEndpoints response) {
+        @Nullable NetworkEndpointGroupsListNetworkEndpoints response) {
       super(context, response);
     }
 
@@ -1557,18 +1726,20 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
     @Override
     protected ListNetworkEndpointsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNetworkEndpointsRegionNetworkEndpointGroupsRequest,
                 NetworkEndpointGroupsListNetworkEndpoints,
                 NetworkEndpointWithHealthStatus>
             context,
-        NetworkEndpointGroupsListNetworkEndpoints response) {
+        @Nullable NetworkEndpointGroupsListNetworkEndpoints response) {
       return new ListNetworkEndpointsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNetworkEndpointsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNetworkEndpointsRegionNetworkEndpointGroupsRequest,
                 NetworkEndpointGroupsListNetworkEndpoints,
                 NetworkEndpointWithHealthStatus>
@@ -1587,7 +1758,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
           ListNetworkEndpointsFixedSizeCollection> {
 
     private ListNetworkEndpointsFixedSizeCollection(
-        List<ListNetworkEndpointsPage> pages, int collectionSize) {
+        @Nullable List<ListNetworkEndpointsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1597,7 +1768,7 @@ public class RegionNetworkEndpointGroupsClient implements BackgroundResource {
 
     @Override
     protected ListNetworkEndpointsFixedSizeCollection createCollection(
-        List<ListNetworkEndpointsPage> pages, int collectionSize) {
+        @Nullable List<ListNetworkEndpointsPage> pages, int collectionSize) {
       return new ListNetworkEndpointsFixedSizeCollection(pages, collectionSize);
     }
   }

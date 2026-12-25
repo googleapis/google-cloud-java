@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
  *     SecurityCenterSettingsServiceClient.create()) {
  *   ServiceAccountName name = ServiceAccountName.of("[ORGANIZATION]");
@@ -305,8 +306,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SecurityCenterSettingsServiceSettings to create(). For example:
@@ -318,13 +320,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecurityCenterSettingsServiceSettings securityCenterSettingsServiceSettings =
  *     SecurityCenterSettingsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
  *     SecurityCenterSettingsServiceClient.create(securityCenterSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -334,11 +339,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecurityCenterSettingsServiceSettings securityCenterSettingsServiceSettings =
  *     SecurityCenterSettingsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
  *     SecurityCenterSettingsServiceClient.create(securityCenterSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityCenterSettingsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -347,7 +355,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class SecurityCenterSettingsServiceClient implements BackgroundResource {
-  private final SecurityCenterSettingsServiceSettings settings;
+  private final @Nullable SecurityCenterSettingsServiceSettings settings;
   private final SecurityCenterSettingsServiceStub stub;
 
   /** Constructs an instance of SecurityCenterSettingsServiceClient with default settings. */
@@ -391,7 +399,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SecurityCenterSettingsServiceSettings getSettings() {
+  public final @Nullable SecurityCenterSettingsServiceSettings getSettings() {
     return settings;
   }
 
@@ -417,7 +425,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[ORGANIZATION]");
@@ -429,7 +437,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     `organizations/{organization}/serviceAccount`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ServiceAccount getServiceAccount(ServiceAccountName name) {
+  public final ServiceAccount getServiceAccount(@Nullable ServiceAccountName name) {
     GetServiceAccountRequest request =
         GetServiceAccountRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -455,7 +463,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String name = ServiceAccountName.of("[ORGANIZATION]").toString();
@@ -490,7 +498,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   GetServiceAccountRequest request =
@@ -510,7 +518,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the organizations service account, if it exists, otherwise it creates the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Retrieves the organizations service account, if it exists, otherwise it creates the
    * organization service account. This API is idempotent and will only create a service account
    * once. On subsequent calls it will return the previously created service account. SHA, SCC and
    * CTD Infra Automation will use this SA. This SA will not have any permissions when created. The
@@ -526,7 +541,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   GetServiceAccountRequest request =
@@ -555,7 +570,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   SettingsName name = SettingsName.ofOrganizationName("[ORGANIZATION]");
@@ -571,7 +586,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     `projects/{project}/zones/{zone}/clusters/{cluster}/settings`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Settings getSettings(SettingsName name) {
+  public final Settings getSettings(@Nullable SettingsName name) {
     GetSettingsRequest request =
         GetSettingsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSettings(request);
@@ -588,7 +603,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String name = SettingsName.ofOrganizationName("[ORGANIZATION]").toString();
@@ -620,7 +635,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   GetSettingsRequest request =
@@ -640,7 +655,13 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Gets the Settings.
    *
    * <p>Sample code:
    *
@@ -649,7 +670,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   GetSettingsRequest request =
@@ -678,7 +699,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   Settings settings = Settings.newBuilder().build();
@@ -714,7 +735,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   UpdateSettingsRequest request =
@@ -735,7 +756,13 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Updates the Settings.
    *
    * <p>Sample code:
    *
@@ -744,7 +771,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   UpdateSettingsRequest request =
@@ -782,7 +809,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ResetSettingsRequest request =
@@ -803,7 +830,13 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reset the organization, folder or project's settings and return the settings of just that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resetSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Reset the organization, folder or project's settings and return the settings of just that
    * resource to the default.
    *
    * <p>Settings are present at the organization, folder, project, and cluster levels. Using Reset
@@ -820,7 +853,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ResetSettingsRequest request =
@@ -850,7 +883,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   BatchGetSettingsRequest request =
@@ -872,7 +905,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchGetSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Gets a list of settings.
    *
    * <p>Sample code:
    *
@@ -881,7 +921,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   BatchGetSettingsRequest request =
@@ -917,7 +957,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   SettingsName name = SettingsName.ofOrganizationName("[ORGANIZATION]");
@@ -933,7 +973,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     `projects/{project}/zones/{zone}/clusters/{cluster}/effectiveSettings`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Settings calculateEffectiveSettings(SettingsName name) {
+  public final Settings calculateEffectiveSettings(@Nullable SettingsName name) {
     CalculateEffectiveSettingsRequest request =
         CalculateEffectiveSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -957,7 +997,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String name = SettingsName.ofOrganizationName("[ORGANIZATION]").toString();
@@ -995,7 +1035,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   CalculateEffectiveSettingsRequest request =
@@ -1015,7 +1055,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CalculateEffectiveSettings looks up all of the Security Center Settings resources in the GCP
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * calculateEffectiveSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>CalculateEffectiveSettings looks up all of the Security Center Settings resources in the GCP
    * resource hierarchy, and calculates the effective settings on that resource by applying the
    * following rules: &#42; Settings provided closer to the target resource take precedence over
    * those further away (e.g. folder will override organization level settings). &#42; Product
@@ -1029,7 +1076,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   CalculateEffectiveSettingsRequest request =
@@ -1061,7 +1108,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   BatchCalculateEffectiveSettingsRequest request =
@@ -1084,7 +1131,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of effective settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCalculateEffectiveSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Gets a list of effective settings.
    *
    * <p>Sample code:
    *
@@ -1093,7 +1147,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   BatchCalculateEffectiveSettingsRequest request =
@@ -1127,7 +1181,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ComponentSettingsName name =
@@ -1146,7 +1200,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     &#42; `projects/{project}/zones/{zone}/clusters/{cluster}/components/{component}/settings`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ComponentSettings getComponentSettings(ComponentSettingsName name) {
+  public final ComponentSettings getComponentSettings(@Nullable ComponentSettingsName name) {
     GetComponentSettingsRequest request =
         GetComponentSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1165,7 +1219,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String name =
@@ -1202,7 +1256,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   GetComponentSettingsRequest request =
@@ -1225,7 +1279,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Component Settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getComponentSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Gets the Component Settings.
    *
    * <p>Sample code:
    *
@@ -1234,7 +1295,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   GetComponentSettingsRequest request =
@@ -1266,7 +1327,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ComponentSettings componentSettings = ComponentSettings.newBuilder().build();
@@ -1310,7 +1371,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   UpdateComponentSettingsRequest request =
@@ -1332,7 +1393,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Component Settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateComponentSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Updates the Component Settings.
    *
    * <p>Sample code:
    *
@@ -1341,7 +1409,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   UpdateComponentSettingsRequest request =
@@ -1375,7 +1443,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ResetComponentSettingsRequest request =
@@ -1398,10 +1466,17 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reset the organization, folder or project's component settings and return the settings to the
-   * default. Settings are present at the organization, folder and project levels. Using Reset for a
-   * folder or project will remove the override that was set and result in the organization-level
-   * settings being used.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resetComponentSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Reset the organization, folder or project's component settings and return the settings to
+   * the default. Settings are present at the organization, folder and project levels. Using Reset
+   * for a folder or project will remove the override that was set and result in the
+   * organization-level settings being used.
    *
    * <p>Sample code:
    *
@@ -1410,7 +1485,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ResetComponentSettingsRequest request =
@@ -1443,7 +1518,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ComponentSettingsName name =
@@ -1463,7 +1538,8 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     &#42; `projects/{project}/zones/{zone}/clusters/{cluster}/components/{component}/settings`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ComponentSettings calculateEffectiveComponentSettings(ComponentSettingsName name) {
+  public final ComponentSettings calculateEffectiveComponentSettings(
+      @Nullable ComponentSettingsName name) {
     CalculateEffectiveComponentSettingsRequest request =
         CalculateEffectiveComponentSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1482,7 +1558,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String name =
@@ -1520,7 +1596,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   CalculateEffectiveComponentSettingsRequest request =
@@ -1544,7 +1620,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Effective Component Settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * calculateEffectiveComponentSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Gets the Effective Component Settings.
    *
    * <p>Sample code:
    *
@@ -1553,7 +1636,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   CalculateEffectiveComponentSettingsRequest request =
@@ -1587,7 +1670,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1602,7 +1685,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     `organizations/{organization}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDetectorsPagedResponse listDetectors(OrganizationName parent) {
+  public final ListDetectorsPagedResponse listDetectors(@Nullable OrganizationName parent) {
     ListDetectorsRequest request =
         ListDetectorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1621,7 +1704,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1652,7 +1735,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ListDetectorsRequest request =
@@ -1687,7 +1770,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ListDetectorsRequest request =
@@ -1713,7 +1796,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an unordered list of available detectors.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDetectors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Retrieves an unordered list of available detectors.
    *
    * <p>Sample code:
    *
@@ -1722,7 +1812,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ListDetectorsRequest request =
@@ -1763,7 +1853,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -1778,7 +1868,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    *     `organizations/{organization}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListComponentsPagedResponse listComponents(OrganizationName parent) {
+  public final ListComponentsPagedResponse listComponents(@Nullable OrganizationName parent) {
     ListComponentsRequest request =
         ListComponentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1797,7 +1887,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -1828,7 +1918,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ListComponentsRequest request =
@@ -1862,7 +1952,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ListComponentsRequest request =
@@ -1887,7 +1977,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an unordered list of available SCC components.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listComponents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityCenterSettingsServiceSettings}.
+   *
+   * <p>Retrieves an unordered list of available SCC components.
    *
    * <p>Sample code:
    *
@@ -1896,7 +1993,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityCenterSettingsServiceClient securityCenterSettingsServiceClient =
    *     SecurityCenterSettingsServiceClient.create()) {
    *   ListComponentsRequest request =
@@ -1985,8 +2082,8 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
           ListDetectorsRequest, ListDetectorsResponse, Detector, ListDetectorsPage> {
 
     private ListDetectorsPage(
-        PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> context,
-        ListDetectorsResponse response) {
+        @Nullable PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> context,
+        @Nullable ListDetectorsResponse response) {
       super(context, response);
     }
 
@@ -1996,14 +2093,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
     @Override
     protected ListDetectorsPage createPage(
-        PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> context,
-        ListDetectorsResponse response) {
+        @Nullable PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> context,
+        @Nullable ListDetectorsResponse response) {
       return new ListDetectorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDetectorsPage> createPageAsync(
-        PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> context,
+        @Nullable PageContext<ListDetectorsRequest, ListDetectorsResponse, Detector> context,
         ApiFuture<ListDetectorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2017,7 +2114,8 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
           ListDetectorsPage,
           ListDetectorsFixedSizeCollection> {
 
-    private ListDetectorsFixedSizeCollection(List<ListDetectorsPage> pages, int collectionSize) {
+    private ListDetectorsFixedSizeCollection(
+        @Nullable List<ListDetectorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2027,7 +2125,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
     @Override
     protected ListDetectorsFixedSizeCollection createCollection(
-        List<ListDetectorsPage> pages, int collectionSize) {
+        @Nullable List<ListDetectorsPage> pages, int collectionSize) {
       return new ListDetectorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2061,8 +2159,8 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
           ListComponentsRequest, ListComponentsResponse, String, ListComponentsPage> {
 
     private ListComponentsPage(
-        PageContext<ListComponentsRequest, ListComponentsResponse, String> context,
-        ListComponentsResponse response) {
+        @Nullable PageContext<ListComponentsRequest, ListComponentsResponse, String> context,
+        @Nullable ListComponentsResponse response) {
       super(context, response);
     }
 
@@ -2072,14 +2170,14 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
     @Override
     protected ListComponentsPage createPage(
-        PageContext<ListComponentsRequest, ListComponentsResponse, String> context,
-        ListComponentsResponse response) {
+        @Nullable PageContext<ListComponentsRequest, ListComponentsResponse, String> context,
+        @Nullable ListComponentsResponse response) {
       return new ListComponentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListComponentsPage> createPageAsync(
-        PageContext<ListComponentsRequest, ListComponentsResponse, String> context,
+        @Nullable PageContext<ListComponentsRequest, ListComponentsResponse, String> context,
         ApiFuture<ListComponentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2093,7 +2191,8 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
           ListComponentsPage,
           ListComponentsFixedSizeCollection> {
 
-    private ListComponentsFixedSizeCollection(List<ListComponentsPage> pages, int collectionSize) {
+    private ListComponentsFixedSizeCollection(
+        @Nullable List<ListComponentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2103,7 +2202,7 @@ public class SecurityCenterSettingsServiceClient implements BackgroundResource {
 
     @Override
     protected ListComponentsFixedSizeCollection createCollection(
-        List<ListComponentsPage> pages, int collectionSize) {
+        @Nullable List<ListComponentsPage> pages, int collectionSize) {
       return new ListComponentsFixedSizeCollection(pages, collectionSize);
     }
   }

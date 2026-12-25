@@ -25,11 +25,15 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support [business
  * identity](https://support.google.com/merchants/answer/12564247) API.
+ *
+ * <p>For information about managing Merchant Center account business identity, see [Manage business
+ * identity](https://developers.google.com/merchant/api/guides/accounts/business-identity).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -39,7 +43,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BusinessIdentityServiceClient businessIdentityServiceClient =
  *     BusinessIdentityServiceClient.create()) {
  *   BusinessIdentityName name = BusinessIdentityName.of("[ACCOUNT]");
@@ -100,8 +104,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * BusinessIdentityServiceSettings to create(). For example:
@@ -113,13 +118,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BusinessIdentityServiceSettings businessIdentityServiceSettings =
  *     BusinessIdentityServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BusinessIdentityServiceClient businessIdentityServiceClient =
  *     BusinessIdentityServiceClient.create(businessIdentityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessIdentityServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -129,11 +137,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BusinessIdentityServiceSettings businessIdentityServiceSettings =
  *     BusinessIdentityServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BusinessIdentityServiceClient businessIdentityServiceClient =
  *     BusinessIdentityServiceClient.create(businessIdentityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessIdentityServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -144,11 +155,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BusinessIdentityServiceSettings businessIdentityServiceSettings =
  *     BusinessIdentityServiceSettings.newHttpJsonBuilder().build();
  * BusinessIdentityServiceClient businessIdentityServiceClient =
  *     BusinessIdentityServiceClient.create(businessIdentityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessIdentityServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -156,7 +169,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BusinessIdentityServiceClient implements BackgroundResource {
-  private final BusinessIdentityServiceSettings settings;
+  private final @Nullable BusinessIdentityServiceSettings settings;
   private final BusinessIdentityServiceStub stub;
 
   /** Constructs an instance of BusinessIdentityServiceClient with default settings. */
@@ -197,7 +210,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BusinessIdentityServiceSettings getSettings() {
+  public final @Nullable BusinessIdentityServiceSettings getSettings() {
     return settings;
   }
 
@@ -216,7 +229,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   BusinessIdentityName name = BusinessIdentityName.of("[ACCOUNT]");
@@ -228,7 +241,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    *     `accounts/{account}/businessIdentity`. For example, `accounts/123456/businessIdentity`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BusinessIdentity getBusinessIdentity(BusinessIdentityName name) {
+  public final BusinessIdentity getBusinessIdentity(@Nullable BusinessIdentityName name) {
     GetBusinessIdentityRequest request =
         GetBusinessIdentityRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -247,7 +260,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   String name = BusinessIdentityName.of("[ACCOUNT]").toString();
@@ -276,7 +289,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   GetBusinessIdentityRequest request =
@@ -296,7 +309,14 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the business identity of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBusinessIdentity(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BusinessIdentityServiceSettings}.
+   *
+   * <p>Retrieves the business identity of an account.
    *
    * <p>Sample code:
    *
@@ -305,7 +325,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   GetBusinessIdentityRequest request =
@@ -335,7 +355,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   BusinessIdentity businessIdentity = BusinessIdentity.newBuilder().build();
@@ -373,7 +393,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   UpdateBusinessIdentityRequest request =
@@ -394,7 +414,14 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the business identity of an account. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBusinessIdentity(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BusinessIdentityServiceSettings}.
+   *
+   * <p>Updates the business identity of an account. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -403,7 +430,7 @@ public class BusinessIdentityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessIdentityServiceClient businessIdentityServiceClient =
    *     BusinessIdentityServiceClient.create()) {
    *   UpdateBusinessIdentityRequest request =

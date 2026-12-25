@@ -32,7 +32,6 @@ import static org.mockito.Mockito.when;
 import com.google.api.core.ApiFutures;
 import com.google.cloud.grpc.GrpcTransportOptions;
 import com.google.cloud.grpc.GrpcTransportOptions.ExecutorFactory;
-import com.google.cloud.spanner.ErrorHandler.DefaultErrorHandler;
 import com.google.cloud.spanner.SessionClient.SessionId;
 import com.google.cloud.spanner.TransactionRunnerImpl.TransactionContextImpl;
 import com.google.cloud.spanner.XGoogSpannerRequestId.NoopRequestIdCreator;
@@ -74,6 +73,7 @@ import java.util.UUID;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -115,12 +115,16 @@ public class TransactionRunnerImplTest {
     SpannerOptions.enableOpenTelemetryTraces();
   }
 
+  @AfterClass
+  public static void resetOpenTelemetry() {
+    SpannerOptions.resetActiveTracingFramework();
+  }
+
   @Before
   public void setUp() {
     MockitoAnnotations.initMocks(this);
     tracer = new TraceWrapper(Tracing.getTracer(), OpenTelemetry.noop().getTracer(""), false);
     firstRun = true;
-    when(session.getErrorHandler()).thenReturn(DefaultErrorHandler.INSTANCE);
     when(session.newTransaction(eq(Options.fromTransactionOptions()), any())).thenReturn(txn);
     when(session.getTracer()).thenReturn(tracer);
     when(session.getRequestIdCreator()).thenReturn(NoopRequestIdCreator.INSTANCE);
@@ -211,6 +215,7 @@ public class TransactionRunnerImplTest {
     when(options.getSessionLabels()).thenReturn(Collections.emptyMap());
     when(options.getDatabaseRole()).thenReturn("role");
     when(options.getOpenTelemetry()).thenReturn(OpenTelemetry.noop());
+    when(options.getTracingOpenTelemetry()).thenReturn(OpenTelemetry.noop());
     SpannerRpc rpc = mock(SpannerRpc.class);
     when(rpc.asyncDeleteSession(Mockito.anyString(), Mockito.anyMap()))
         .thenReturn(ApiFutures.immediateFuture(Empty.getDefaultInstance()));
@@ -322,6 +327,107 @@ public class TransactionRunnerImplTest {
     assertEquals(1, numCalls.get());
     verify(txn, never()).ensureTxn();
     verify(txn, times(1)).commit();
+    verify(txn, never()).rollback();
+    verify(txn, never()).rollbackAsync();
+  }
+
+  @Test
+  public void commitFailsWithDeadlineExceededRollsBack() {
+    final SpannerException error =
+        SpannerExceptionFactory.newSpannerException(
+            ErrorCode.DEADLINE_EXCEEDED, "commit deadline exceeded");
+    doThrow(error).when(txn).commit();
+    final AtomicInteger numCalls = new AtomicInteger(0);
+    SpannerException e =
+        assertThrows(
+            SpannerException.class,
+            () -> transactionRunner.run(transaction -> numCalls.incrementAndGet()));
+    assertEquals(ErrorCode.DEADLINE_EXCEEDED, e.getErrorCode());
+    assertEquals(1, numCalls.get());
+    verify(txn, times(1)).commit();
+    verify(txn, times(1)).rollbackAsync();
+  }
+
+  @Test
+  public void commitFailsWithCancelledRollsBack() {
+    final SpannerException error =
+        SpannerExceptionFactory.newSpannerException(ErrorCode.CANCELLED, "commit cancelled");
+    doThrow(error).when(txn).commit();
+    final AtomicInteger numCalls = new AtomicInteger(0);
+    SpannerException e =
+        assertThrows(
+            SpannerException.class,
+            () -> transactionRunner.run(transaction -> numCalls.incrementAndGet()));
+    assertEquals(ErrorCode.CANCELLED, e.getErrorCode());
+    assertEquals(1, numCalls.get());
+    verify(txn, times(1)).commit();
+    verify(txn, times(1)).rollbackAsync();
+  }
+
+  @Test
+  public void commitFailsWithUnavailableRollsBack() {
+    final SpannerException error =
+        SpannerExceptionFactory.newSpannerException(ErrorCode.UNAVAILABLE, "commit unavailable");
+    doThrow(error).when(txn).commit();
+    final AtomicInteger numCalls = new AtomicInteger(0);
+    SpannerException e =
+        assertThrows(
+            SpannerException.class,
+            () -> transactionRunner.run(transaction -> numCalls.incrementAndGet()));
+    assertEquals(ErrorCode.UNAVAILABLE, e.getErrorCode());
+    assertEquals(1, numCalls.get());
+    verify(txn, times(1)).commit();
+    verify(txn, times(1)).rollbackAsync();
+  }
+
+  @Test
+  public void commitFailsWithResourceExhaustedWithRetryInfoRollsBack() {
+    final SpannerException error = resourceExhaustedWithRetryInfo();
+    doThrow(error).when(txn).commit();
+    final AtomicInteger numCalls = new AtomicInteger(0);
+    SpannerException e =
+        assertThrows(
+            SpannerException.class,
+            () -> transactionRunner.run(transaction -> numCalls.incrementAndGet()));
+    assertEquals(ErrorCode.RESOURCE_EXHAUSTED, e.getErrorCode());
+    assertEquals(1, numCalls.get());
+    verify(txn, times(1)).commit();
+    verify(txn, times(1)).rollbackAsync();
+  }
+
+  @Test
+  public void commitFailsWithResourceExhaustedWithoutRetryInfoDoesNotRollBack() {
+    final SpannerException error =
+        SpannerExceptionFactory.newSpannerException(
+            ErrorCode.RESOURCE_EXHAUSTED, "mutation limit exceeded");
+    doThrow(error).when(txn).commit();
+    final AtomicInteger numCalls = new AtomicInteger(0);
+    SpannerException e =
+        assertThrows(
+            SpannerException.class,
+            () -> transactionRunner.run(transaction -> numCalls.incrementAndGet()));
+    assertEquals(ErrorCode.RESOURCE_EXHAUSTED, e.getErrorCode());
+    assertEquals(1, numCalls.get());
+    verify(txn, times(1)).commit();
+    verify(txn, never()).rollback();
+    verify(txn, never()).rollbackAsync();
+  }
+
+  @Test
+  public void commitFailsWithDeadlineExceededWhenRollbackThrowsPreservesOriginalException() {
+    final SpannerException commitError =
+        SpannerExceptionFactory.newSpannerException(
+            ErrorCode.DEADLINE_EXCEEDED, "commit deadline exceeded");
+    final RuntimeException rollbackError = new RuntimeException("rollback failed");
+    doThrow(commitError).when(txn).commit();
+    doThrow(rollbackError).when(txn).rollbackAsync();
+    SpannerException e =
+        assertThrows(SpannerException.class, () -> transactionRunner.run(transaction -> 1));
+    assertEquals(ErrorCode.DEADLINE_EXCEEDED, e.getErrorCode());
+    assertEquals(1, e.getSuppressed().length);
+    assertEquals(rollbackError, e.getSuppressed()[0]);
+    verify(txn, times(1)).commit();
+    verify(txn, times(1)).rollbackAsync();
   }
 
   @Test
@@ -465,7 +571,15 @@ public class TransactionRunnerImplTest {
         ErrorCode.ABORTED, "test", new StatusRuntimeException(status, createRetryTrailers()));
   }
 
-  private Metadata createRetryTrailers() {
+  static SpannerException resourceExhaustedWithRetryInfo() {
+    Status status = Status.fromCodeValue(Status.Code.RESOURCE_EXHAUSTED.value());
+    return SpannerExceptionFactory.newSpannerException(
+        ErrorCode.RESOURCE_EXHAUSTED,
+        "test",
+        new StatusRuntimeException(status, createRetryTrailers()));
+  }
+
+  private static Metadata createRetryTrailers() {
     Metadata.Key<RetryInfo> key = ProtoUtils.keyForProto(RetryInfo.getDefaultInstance());
     Metadata trailers = new Metadata();
     RetryInfo retryInfo =

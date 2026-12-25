@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The PacketMirrorings API.
+ *
+ * <p>This client uses PacketMirrorings version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -96,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeletePacketMirroringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String packetMirroring)
  *      </ul>
@@ -133,7 +136,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertPacketMirroringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, PacketMirroring packetMirroringResource)
  *      </ul>
@@ -171,7 +174,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchPacketMirroringRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String packetMirroring, PacketMirroring packetMirroringResource)
  *      </ul>
@@ -205,8 +208,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PacketMirroringsSettings to
  * create(). For example:
@@ -218,13 +222,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PacketMirroringsSettings packetMirroringsSettings =
  *     PacketMirroringsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PacketMirroringsClient packetMirroringsClient =
  *     PacketMirroringsClient.create(packetMirroringsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * packetMirroringsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -234,11 +241,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PacketMirroringsSettings packetMirroringsSettings =
  *     PacketMirroringsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PacketMirroringsClient packetMirroringsClient =
  *     PacketMirroringsClient.create(packetMirroringsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * packetMirroringsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -246,7 +256,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PacketMirroringsClient implements BackgroundResource {
-  private final PacketMirroringsSettings settings;
+  private final @Nullable PacketMirroringsSettings settings;
   private final PacketMirroringsStub stub;
 
   /** Constructs an instance of PacketMirroringsClient with default settings. */
@@ -286,7 +296,7 @@ public class PacketMirroringsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PacketMirroringsSettings getSettings() {
+  public final @Nullable PacketMirroringsSettings getSettings() {
     return settings;
   }
 
@@ -308,7 +318,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, PacketMirroringsScopedList> element :
@@ -341,7 +351,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   AggregatedListPacketMirroringsRequest request =
    *       AggregatedListPacketMirroringsRequest.newBuilder()
@@ -351,7 +361,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, PacketMirroringsScopedList> element :
@@ -383,7 +392,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   AggregatedListPacketMirroringsRequest request =
    *       AggregatedListPacketMirroringsRequest.newBuilder()
@@ -393,7 +402,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, PacketMirroringsScopedList>> future =
@@ -412,7 +420,14 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of packetMirrorings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PacketMirroringsSettings}.
+   *
+   * <p>Retrieves an aggregated list of packetMirrorings.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -424,7 +439,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   AggregatedListPacketMirroringsRequest request =
    *       AggregatedListPacketMirroringsRequest.newBuilder()
@@ -434,7 +449,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -462,6 +476,16 @@ public class PacketMirroringsClient implements BackgroundResource {
   /**
    * Deletes the specified PacketMirroring resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -469,7 +493,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -482,7 +506,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param packetMirroring Name of the PacketMirroring resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String packetMirroring) {
@@ -499,6 +522,16 @@ public class PacketMirroringsClient implements BackgroundResource {
   /**
    * Deletes the specified PacketMirroring resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -506,7 +539,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   DeletePacketMirroringRequest request =
    *       DeletePacketMirroringRequest.newBuilder()
@@ -520,7 +553,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeletePacketMirroringRequest request) {
@@ -529,7 +561,16 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified PacketMirroring resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PacketMirroringsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified PacketMirroring resource.
    *
    * <p>Sample code:
    *
@@ -538,7 +579,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   DeletePacketMirroringRequest request =
    *       DeletePacketMirroringRequest.newBuilder()
@@ -561,7 +602,15 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified PacketMirroring resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PacketMirroringsSettings}.
+   *
+   * <p>Deletes the specified PacketMirroring resource.
    *
    * <p>Sample code:
    *
@@ -570,7 +619,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   DeletePacketMirroringRequest request =
    *       DeletePacketMirroringRequest.newBuilder()
@@ -600,7 +649,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -635,7 +684,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   GetPacketMirroringRequest request =
    *       GetPacketMirroringRequest.newBuilder()
@@ -656,7 +705,13 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified PacketMirroring resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link PacketMirroringsSettings}.
+   *
+   * <p>Returns the specified PacketMirroring resource.
    *
    * <p>Sample code:
    *
@@ -665,7 +720,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   GetPacketMirroringRequest request =
    *       GetPacketMirroringRequest.newBuilder()
@@ -688,6 +743,16 @@ public class PacketMirroringsClient implements BackgroundResource {
    * Creates a PacketMirroring resource in the specified project and region using the data included
    * in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -695,7 +760,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -708,7 +773,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param packetMirroringResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, PacketMirroring packetMirroringResource) {
@@ -726,6 +790,16 @@ public class PacketMirroringsClient implements BackgroundResource {
    * Creates a PacketMirroring resource in the specified project and region using the data included
    * in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -733,7 +807,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   InsertPacketMirroringRequest request =
    *       InsertPacketMirroringRequest.newBuilder()
@@ -747,7 +821,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertPacketMirroringRequest request) {
@@ -756,8 +829,17 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PacketMirroring resource in the specified project and region using the data included
-   * in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PacketMirroringsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a PacketMirroring resource in the specified project and region using the data
+   * included in the request.
    *
    * <p>Sample code:
    *
@@ -766,7 +848,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   InsertPacketMirroringRequest request =
    *       InsertPacketMirroringRequest.newBuilder()
@@ -789,8 +871,16 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PacketMirroring resource in the specified project and region using the data included
-   * in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PacketMirroringsSettings}.
+   *
+   * <p>Creates a PacketMirroring resource in the specified project and region using the data
+   * included in the request.
    *
    * <p>Sample code:
    *
@@ -799,7 +889,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   InsertPacketMirroringRequest request =
    *       InsertPacketMirroringRequest.newBuilder()
@@ -829,7 +919,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -860,7 +950,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   ListPacketMirroringsRequest request =
    *       ListPacketMirroringsRequest.newBuilder()
@@ -870,7 +960,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (PacketMirroring element : packetMirroringsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -896,7 +985,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   ListPacketMirroringsRequest request =
    *       ListPacketMirroringsRequest.newBuilder()
@@ -906,7 +995,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<PacketMirroring> future =
    *       packetMirroringsClient.listPagedCallable().futureCall(request);
@@ -923,7 +1011,14 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of PacketMirroring resources available to the specified project and region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PacketMirroringsSettings}.
+   *
+   * <p>Retrieves a list of PacketMirroring resources available to the specified project and region.
    *
    * <p>Sample code:
    *
@@ -932,7 +1027,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   ListPacketMirroringsRequest request =
    *       ListPacketMirroringsRequest.newBuilder()
@@ -942,7 +1037,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     PacketMirroringList response = packetMirroringsClient.listCallable().call(request);
@@ -968,6 +1062,16 @@ public class PacketMirroringsClient implements BackgroundResource {
    * Patches the specified PacketMirroring resource with the data included in the request. This
    * method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -975,7 +1079,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -992,7 +1096,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    * @param region Name of the region for this request.
    * @param packetMirroring Name of the PacketMirroring resource to patch.
    * @param packetMirroringResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1014,6 +1117,16 @@ public class PacketMirroringsClient implements BackgroundResource {
    * Patches the specified PacketMirroring resource with the data included in the request. This
    * method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1021,7 +1134,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   PatchPacketMirroringRequest request =
    *       PatchPacketMirroringRequest.newBuilder()
@@ -1036,7 +1149,6 @@ public class PacketMirroringsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchPacketMirroringRequest request) {
@@ -1045,7 +1157,16 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified PacketMirroring resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PacketMirroringsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified PacketMirroring resource with the data included in the request. This
    * method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1055,7 +1176,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   PatchPacketMirroringRequest request =
    *       PatchPacketMirroringRequest.newBuilder()
@@ -1079,7 +1200,15 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified PacketMirroring resource with the data included in the request. This
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PacketMirroringsSettings}.
+   *
+   * <p>Patches the specified PacketMirroring resource with the data included in the request. This
    * method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1089,7 +1218,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   PatchPacketMirroringRequest request =
    *       PatchPacketMirroringRequest.newBuilder()
@@ -1120,7 +1249,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1165,7 +1294,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   TestIamPermissionsPacketMirroringRequest request =
    *       TestIamPermissionsPacketMirroringRequest.newBuilder()
@@ -1188,7 +1317,14 @@ public class PacketMirroringsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PacketMirroringsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1197,7 +1333,7 @@ public class PacketMirroringsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PacketMirroringsClient packetMirroringsClient = PacketMirroringsClient.create()) {
    *   TestIamPermissionsPacketMirroringRequest request =
    *       TestIamPermissionsPacketMirroringRequest.newBuilder()
@@ -1284,12 +1420,13 @@ public class PacketMirroringsClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListPacketMirroringsRequest,
                 PacketMirroringAggregatedList,
                 Map.Entry<String, PacketMirroringsScopedList>>
             context,
-        PacketMirroringAggregatedList response) {
+        @Nullable PacketMirroringAggregatedList response) {
       super(context, response);
     }
 
@@ -1299,18 +1436,20 @@ public class PacketMirroringsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListPacketMirroringsRequest,
                 PacketMirroringAggregatedList,
                 Map.Entry<String, PacketMirroringsScopedList>>
             context,
-        PacketMirroringAggregatedList response) {
+        @Nullable PacketMirroringAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListPacketMirroringsRequest,
                 PacketMirroringAggregatedList,
                 Map.Entry<String, PacketMirroringsScopedList>>
@@ -1328,7 +1467,8 @@ public class PacketMirroringsClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1338,7 +1478,7 @@ public class PacketMirroringsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1370,8 +1510,9 @@ public class PacketMirroringsClient implements BackgroundResource {
           ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring, ListPage> {
 
     private ListPage(
-        PageContext<ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring> context,
-        PacketMirroringList response) {
+        @Nullable PageContext<ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring>
+            context,
+        @Nullable PacketMirroringList response) {
       super(context, response);
     }
 
@@ -1381,14 +1522,16 @@ public class PacketMirroringsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring> context,
-        PacketMirroringList response) {
+        @Nullable PageContext<ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring>
+            context,
+        @Nullable PacketMirroringList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring> context,
+        @Nullable PageContext<ListPacketMirroringsRequest, PacketMirroringList, PacketMirroring>
+            context,
         ApiFuture<PacketMirroringList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1402,7 +1545,7 @@ public class PacketMirroringsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1411,7 +1554,8 @@ public class PacketMirroringsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -25,6 +25,7 @@ import java.io.Serializable;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Objects;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
 
@@ -32,7 +33,19 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
   private final JsonResumableWrite start;
 
   BlobWriteChannelV2(BlobReadChannelContext blobChannelContext, JsonResumableWrite start) {
-    super(Conversions.json().blobInfo());
+    this(blobChannelContext, start, null);
+  }
+
+  BlobWriteChannelV2(
+      BlobReadChannelContext blobChannelContext,
+      JsonResumableWrite start,
+      @Nullable StorageMetricsContext metricsContext) {
+    super(
+        Conversions.json().blobInfo(),
+        metricsContext,
+        blobChannelContext.getStorageOptions() != null
+            ? blobChannelContext.getStorageOptions().getStorageClientMetrics()
+            : null);
     this.start = start;
     this.blobChannelContext = blobChannelContext;
   }
@@ -72,13 +85,19 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
         () ->
             ResumableMedia.http()
                 .write()
-                .byteChannel(blobChannelContext.getHttpClientContext())
+                .byteChannel(
+                    start.getSignedUrl() == null
+                        ? blobChannelContext.getHttpClientContext()
+                        : HttpClientContext.forSignedUrl(
+                            blobChannelContext.getStorageOptions().getStorageRpcV1()))
                 .resumable()
                 .setCommittedBytesCallback(this::setCommittedPosition)
                 .withRetryConfig(
                     blobChannelContext
                         .getRetrier()
-                        .withAlg(blobChannelContext.getRetryAlgorithmManager().idempotent()))
+                        .withAlg(
+                            blobChannelContext.getRetryAlgorithmManager().idempotent(),
+                            getMetricsContext()))
                 .setHasher(start.getHasher())
                 .buffered(getBufferHandle())
                 .setStartAsync(ApiFutures.immediateFuture(start))
@@ -120,7 +139,11 @@ final class BlobWriteChannelV2 extends BaseStorageWriteChannel<StorageObject> {
         resumableWrite = resumableWrite.withBeginOffset(position);
       }
       BlobWriteChannelV2 channel =
-          new BlobWriteChannelV2(BlobReadChannelContext.from(options), resumableWrite);
+          new BlobWriteChannelV2(
+              BlobReadChannelContext.from(options),
+              resumableWrite,
+              StorageClientMetrics.createMultiStepContext(
+                  options.getStorageClientMetrics(), "WriteObject"));
       if (chunkSize != null) {
         channel.setChunkSize(chunkSize);
       }

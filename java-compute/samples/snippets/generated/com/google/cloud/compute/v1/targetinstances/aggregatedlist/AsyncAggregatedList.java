@@ -34,7 +34,7 @@ public class AsyncAggregatedList {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (TargetInstancesClient targetInstancesClient = TargetInstancesClient.create()) {
       AggregatedListTargetInstancesRequest request =
           AggregatedListTargetInstancesRequest.newBuilder()
@@ -44,7 +44,6 @@ public class AsyncAggregatedList {
               .setOrderBy("orderBy-1207110587")
               .setPageToken("pageToken873572522")
               .setProject("project-309310695")
-              .setReturnPartialSuccess(true)
               .setServiceProjectNumber(-1293855239)
               .build();
       ApiFuture<Map.Entry<String, TargetInstancesScopedList>> future =

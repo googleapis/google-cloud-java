@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EssentialContactsServiceClient essentialContactsServiceClient =
  *     EssentialContactsServiceClient.create()) {
  *   FolderName parent = FolderName.of("[FOLDER]");
@@ -200,8 +201,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * EssentialContactsServiceSettings to create(). For example:
@@ -213,13 +215,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EssentialContactsServiceSettings essentialContactsServiceSettings =
  *     EssentialContactsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EssentialContactsServiceClient essentialContactsServiceClient =
  *     EssentialContactsServiceClient.create(essentialContactsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * essentialContactsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -229,11 +234,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EssentialContactsServiceSettings essentialContactsServiceSettings =
  *     EssentialContactsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EssentialContactsServiceClient essentialContactsServiceClient =
  *     EssentialContactsServiceClient.create(essentialContactsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * essentialContactsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -244,11 +252,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EssentialContactsServiceSettings essentialContactsServiceSettings =
  *     EssentialContactsServiceSettings.newHttpJsonBuilder().build();
  * EssentialContactsServiceClient essentialContactsServiceClient =
  *     EssentialContactsServiceClient.create(essentialContactsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * essentialContactsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -256,7 +266,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class EssentialContactsServiceClient implements BackgroundResource {
-  private final EssentialContactsServiceSettings settings;
+  private final @Nullable EssentialContactsServiceSettings settings;
   private final EssentialContactsServiceStub stub;
 
   /** Constructs an instance of EssentialContactsServiceClient with default settings. */
@@ -298,7 +308,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final EssentialContactsServiceSettings getSettings() {
+  public final @Nullable EssentialContactsServiceSettings getSettings() {
     return settings;
   }
 
@@ -317,7 +327,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
@@ -331,7 +341,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * @param contact Required. The contact to create. Must specify an email address and language tag.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Contact createContact(FolderName parent, Contact contact) {
+  public final Contact createContact(@Nullable FolderName parent, Contact contact) {
     CreateContactRequest request =
         CreateContactRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -351,7 +361,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -365,7 +375,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * @param contact Required. The contact to create. Must specify an email address and language tag.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Contact createContact(OrganizationName parent, Contact contact) {
+  public final Contact createContact(@Nullable OrganizationName parent, Contact contact) {
     CreateContactRequest request =
         CreateContactRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -385,7 +395,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -399,7 +409,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * @param contact Required. The contact to create. Must specify an email address and language tag.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Contact createContact(ProjectName parent, Contact contact) {
+  public final Contact createContact(@Nullable ProjectName parent, Contact contact) {
     CreateContactRequest request =
         CreateContactRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -419,7 +429,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -450,7 +460,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   CreateContactRequest request =
@@ -471,7 +481,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a new contact for a resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Adds a new contact for a resource.
    *
    * <p>Sample code:
    *
@@ -480,7 +496,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   CreateContactRequest request =
@@ -510,7 +526,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   Contact contact = Contact.newBuilder().build();
@@ -543,7 +559,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   UpdateContactRequest request =
@@ -564,7 +580,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a contact. Note: A contact's email address cannot be changed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Updates a contact. Note: A contact's email address cannot be changed.
    *
    * <p>Sample code:
    *
@@ -573,7 +595,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   UpdateContactRequest request =
@@ -603,7 +625,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
@@ -617,7 +639,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    *     folders/{folder_id} or projects/{project_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListContactsPagedResponse listContacts(FolderName parent) {
+  public final ListContactsPagedResponse listContacts(@Nullable FolderName parent) {
     ListContactsRequest request =
         ListContactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -636,7 +658,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -650,7 +672,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    *     folders/{folder_id} or projects/{project_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListContactsPagedResponse listContacts(OrganizationName parent) {
+  public final ListContactsPagedResponse listContacts(@Nullable OrganizationName parent) {
     ListContactsRequest request =
         ListContactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -669,7 +691,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -683,7 +705,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    *     folders/{folder_id} or projects/{project_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListContactsPagedResponse listContacts(ProjectName parent) {
+  public final ListContactsPagedResponse listContacts(@Nullable ProjectName parent) {
     ListContactsRequest request =
         ListContactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -702,7 +724,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -732,7 +754,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ListContactsRequest request =
@@ -765,7 +787,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ListContactsRequest request =
@@ -790,7 +812,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the contacts that have been set on a resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContacts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Lists the contacts that have been set on a resource.
    *
    * <p>Sample code:
    *
@@ -799,7 +828,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ListContactsRequest request =
@@ -839,7 +868,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ContactName name = ContactName.ofProjectContactName("[PROJECT]", "[CONTACT]");
@@ -852,7 +881,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    *     folders/{folder_id}/contacts/{contact_id} or projects/{project_id}/contacts/{contact_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Contact getContact(ContactName name) {
+  public final Contact getContact(@Nullable ContactName name) {
     GetContactRequest request =
         GetContactRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getContact(request);
@@ -869,7 +898,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   String name = ContactName.ofProjectContactName("[PROJECT]", "[CONTACT]").toString();
@@ -898,7 +927,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   GetContactRequest request =
@@ -918,7 +947,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single contact.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Gets a single contact.
    *
    * <p>Sample code:
    *
@@ -927,7 +962,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   GetContactRequest request =
@@ -956,7 +991,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ContactName name = ContactName.ofProjectContactName("[PROJECT]", "[CONTACT]");
@@ -969,7 +1004,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    *     folders/{folder_id}/contacts/{contact_id} or projects/{project_id}/contacts/{contact_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteContact(ContactName name) {
+  public final void deleteContact(@Nullable ContactName name) {
     DeleteContactRequest request =
         DeleteContactRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteContact(request);
@@ -986,7 +1021,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   String name = ContactName.ofProjectContactName("[PROJECT]", "[CONTACT]").toString();
@@ -1015,7 +1050,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   DeleteContactRequest request =
@@ -1035,7 +1070,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a contact.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Deletes a contact.
    *
    * <p>Sample code:
    *
@@ -1044,7 +1085,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   DeleteContactRequest request =
@@ -1074,7 +1115,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ComputeContactsRequest request =
@@ -1109,7 +1150,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ComputeContactsRequest request =
@@ -1135,7 +1176,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all contacts for the resource that are subscribed to the specified notification
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code computeContacts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Lists all contacts for the resource that are subscribed to the specified notification
    * categories, including contacts inherited from any parent resources.
    *
    * <p>Sample code:
@@ -1145,7 +1193,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   ComputeContactsRequest request =
@@ -1188,7 +1236,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   SendTestMessageRequest request =
@@ -1210,8 +1258,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows a contact admin to send a test message to contact to verify that it has been configured
-   * correctly.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code sendTestMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Allows a contact admin to send a test message to contact to verify that it has been
+   * configured correctly.
    *
    * <p>Sample code:
    *
@@ -1220,7 +1274,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EssentialContactsServiceClient essentialContactsServiceClient =
    *     EssentialContactsServiceClient.create()) {
    *   SendTestMessageRequest request =
@@ -1298,8 +1352,8 @@ public class EssentialContactsServiceClient implements BackgroundResource {
       extends AbstractPage<ListContactsRequest, ListContactsResponse, Contact, ListContactsPage> {
 
     private ListContactsPage(
-        PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
-        ListContactsResponse response) {
+        @Nullable PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
+        @Nullable ListContactsResponse response) {
       super(context, response);
     }
 
@@ -1309,14 +1363,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
     @Override
     protected ListContactsPage createPage(
-        PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
-        ListContactsResponse response) {
+        @Nullable PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
+        @Nullable ListContactsResponse response) {
       return new ListContactsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListContactsPage> createPageAsync(
-        PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
+        @Nullable PageContext<ListContactsRequest, ListContactsResponse, Contact> context,
         ApiFuture<ListContactsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1330,7 +1384,8 @@ public class EssentialContactsServiceClient implements BackgroundResource {
           ListContactsPage,
           ListContactsFixedSizeCollection> {
 
-    private ListContactsFixedSizeCollection(List<ListContactsPage> pages, int collectionSize) {
+    private ListContactsFixedSizeCollection(
+        @Nullable List<ListContactsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1340,7 +1395,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
     @Override
     protected ListContactsFixedSizeCollection createCollection(
-        List<ListContactsPage> pages, int collectionSize) {
+        @Nullable List<ListContactsPage> pages, int collectionSize) {
       return new ListContactsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1374,8 +1429,8 @@ public class EssentialContactsServiceClient implements BackgroundResource {
           ComputeContactsRequest, ComputeContactsResponse, Contact, ComputeContactsPage> {
 
     private ComputeContactsPage(
-        PageContext<ComputeContactsRequest, ComputeContactsResponse, Contact> context,
-        ComputeContactsResponse response) {
+        @Nullable PageContext<ComputeContactsRequest, ComputeContactsResponse, Contact> context,
+        @Nullable ComputeContactsResponse response) {
       super(context, response);
     }
 
@@ -1385,14 +1440,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
     @Override
     protected ComputeContactsPage createPage(
-        PageContext<ComputeContactsRequest, ComputeContactsResponse, Contact> context,
-        ComputeContactsResponse response) {
+        @Nullable PageContext<ComputeContactsRequest, ComputeContactsResponse, Contact> context,
+        @Nullable ComputeContactsResponse response) {
       return new ComputeContactsPage(context, response);
     }
 
     @Override
     public ApiFuture<ComputeContactsPage> createPageAsync(
-        PageContext<ComputeContactsRequest, ComputeContactsResponse, Contact> context,
+        @Nullable PageContext<ComputeContactsRequest, ComputeContactsResponse, Contact> context,
         ApiFuture<ComputeContactsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1407,7 +1462,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
           ComputeContactsFixedSizeCollection> {
 
     private ComputeContactsFixedSizeCollection(
-        List<ComputeContactsPage> pages, int collectionSize) {
+        @Nullable List<ComputeContactsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1417,7 +1472,7 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
     @Override
     protected ComputeContactsFixedSizeCollection createCollection(
-        List<ComputeContactsPage> pages, int collectionSize) {
+        @Nullable List<ComputeContactsPage> pages, int collectionSize) {
       return new ComputeContactsFixedSizeCollection(pages, collectionSize);
     }
   }

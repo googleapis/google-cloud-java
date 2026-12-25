@@ -40,8 +40,8 @@ import com.google.api.client.json.GenericJson;
 import com.google.api.client.json.JsonObjectParser;
 import com.google.api.client.util.GenericData;
 import com.google.api.client.util.Joiner;
-import com.google.api.client.util.Preconditions;
 import com.google.auth.http.HttpTransportFactory;
+import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.io.IOException;
@@ -49,12 +49,23 @@ import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-/** Handles an interactive 3-Legged-OAuth2 (3LO) user consent authorization. */
+/**
+ * Handles an interactive 3-Legged-OAuth2 (3LO) user consent authorization.
+ *
+ * <p>The authorization, token, and revocation endpoints default to Google's. To use a different
+ * authorization server, set {@link UserAuthorizer.Builder#setUserAuthUri}, {@link
+ * UserAuthorizer.Builder#setTokenServerUri}, and {@link UserAuthorizer.Builder#setTokenRevokeUri}
+ * together. {@link #revokeAuthorization} throws if a custom token server URI is set without a
+ * revoke URI.
+ */
+@NullMarked
 public class UserAuthorizer {
 
   private static final LoggerProvider LOGGER_PROVIDER =
@@ -63,7 +74,8 @@ public class UserAuthorizer {
   /**
    * Represents the client authentication types as specified in RFC 7591.
    *
-   * <p>For more details, see <a href="https://tools.ietf.org/html/rfc7591">RFC 7591</a>.
+   * <p>For more details, see <a href="https://datatracker.ietf.org/doc/html/rfc7591#section-2">RFC
+   * 7591, Section 2</a>.
    */
   public enum ClientAuthenticationType {
     CLIENT_SECRET_POST,
@@ -73,8 +85,8 @@ public class UserAuthorizer {
 
   static final URI DEFAULT_CALLBACK_URI = URI.create("/oauth2callback");
 
-  private final String TOKEN_STORE_ERROR = "Error parsing stored token data.";
-  private final String FETCH_TOKEN_ERROR = "Error reading result of Token API:";
+  private static final String TOKEN_STORE_ERROR = "Error parsing stored token data.";
+  private static final String FETCH_TOKEN_ERROR = "Error reading result of Token API:";
 
   private final ClientId clientId;
   private final Collection<String> scopes;
@@ -83,8 +95,9 @@ public class UserAuthorizer {
 
   private final HttpTransportFactory transportFactory;
   private final URI tokenServerUri;
+  private final @Nullable URI tokenRevokeUri;
   private final URI userAuthUri;
-  private final PKCEProvider pkce;
+  private final @Nullable PKCEProvider pkce;
   private final ClientAuthenticationType clientAuthenticationType;
 
   /** Internal constructor. See {@link Builder}. */
@@ -98,6 +111,8 @@ public class UserAuthorizer {
             : builder.transportFactory;
     this.tokenServerUri =
         (builder.tokenServerUri == null) ? OAuth2Utils.TOKEN_SERVER_URI : builder.tokenServerUri;
+    // Left null when unset so revokeAuthorization() can tell it apart from an explicit default.
+    this.tokenRevokeUri = builder.tokenRevokeUri;
     this.userAuthUri =
         (builder.userAuthUri == null) ? OAuth2Utils.USER_AUTH_URI : builder.userAuthUri;
     this.tokenStore = (builder.tokenStore == null) ? new MemoryTokensStorage() : builder.tokenStore;
@@ -109,7 +124,7 @@ public class UserAuthorizer {
   }
 
   /**
-   * Returns the Client ID user to identify the OAuth2 consent prompt.
+   * Returns the Client ID used to identify the OAuth2 consent prompt.
    *
    * @return The Client ID.
    */
@@ -145,7 +160,7 @@ public class UserAuthorizer {
    * @param baseUri The URI to resolve the callback URI relative to.
    * @return The resolved URI.
    */
-  public URI getCallbackUri(URI baseUri) {
+  public URI getCallbackUri(@Nullable URI baseUri) {
     if (callbackUri.isAbsolute()) {
       return callbackUri;
     }
@@ -168,7 +183,7 @@ public class UserAuthorizer {
   /**
    * Returns the client authentication type as defined in RFC 7591.
    *
-   * @return The {@link ClientAuthenticationType}
+   * @return The {@link UserAuthorizer.ClientAuthenticationType}
    */
   public ClientAuthenticationType getClientAuthenticationType() {
     return clientAuthenticationType;
@@ -182,7 +197,8 @@ public class UserAuthorizer {
    * @param baseUri The URI to resolve the OAuth2 callback URI relative to.
    * @return The URL that can be navigated or redirected to.
    */
-  public URL getAuthorizationUrl(String userId, String state, URI baseUri) {
+  public URL getAuthorizationUrl(
+      @Nullable String userId, @Nullable String state, @Nullable URI baseUri) {
     return this.getAuthorizationUrl(userId, state, baseUri, null);
   }
 
@@ -196,7 +212,10 @@ public class UserAuthorizer {
    * @return The URL that can be navigated or redirected to.
    */
   public URL getAuthorizationUrl(
-      String userId, String state, URI baseUri, Map<String, String> additionalParameters) {
+      @Nullable String userId,
+      @Nullable String state,
+      @Nullable URI baseUri,
+      @Nullable Map<String, String> additionalParameters) {
     URI resolvedCallbackUri = getCallbackUri(baseUri);
     String scopesString = Joiner.on(' ').join(scopes);
 
@@ -216,9 +235,7 @@ public class UserAuthorizer {
     url.put("include_granted_scopes", true);
 
     if (additionalParameters != null) {
-      for (Map.Entry<String, String> entry : additionalParameters.entrySet()) {
-        url.put(entry.getKey(), entry.getValue());
-      }
+      url.putAll(additionalParameters);
     }
 
     if (pkce != null) {
@@ -235,11 +252,8 @@ public class UserAuthorizer {
    * @return The loaded credentials or null if there are no valid approved credentials.
    * @throws IOException If there is error retrieving or loading the credentials.
    */
-  public UserCredentials getCredentials(String userId) throws IOException {
+  public @Nullable UserCredentials getCredentials(String userId) throws IOException {
     Preconditions.checkNotNull(userId);
-    if (tokenStore == null) {
-      throw new IllegalStateException("Method cannot be called if token store is not specified.");
-    }
     String tokenData = tokenStore.load(userId);
     if (tokenData == null) {
       return null;
@@ -247,7 +261,7 @@ public class UserAuthorizer {
     GenericJson tokenJson = OAuth2Utils.parseJson(tokenData);
     String accessTokenValue =
         OAuth2Utils.validateString(tokenJson, "access_token", TOKEN_STORE_ERROR);
-    Long expirationMillis =
+    long expirationMillis =
         OAuth2Utils.validateLong(tokenJson, "expiration_time_millis", TOKEN_STORE_ERROR);
     Date expirationTime = new Date(expirationMillis);
     List<String> scopes =
@@ -282,8 +296,9 @@ public class UserAuthorizer {
    * @return the UserCredentials instance created from the authorization code.
    * @throws IOException An error from the server API call to get the tokens.
    */
-  public UserCredentials getCredentialsFromCode(String code, URI baseUri) throws IOException {
-    return getCredentialsFromCode(code, baseUri, null);
+  public UserCredentials getCredentialsFromCode(String code, @Nullable URI baseUri)
+      throws IOException {
+    return getCredentialsFromCode(code, baseUri, Collections.emptyMap());
   }
 
   /**
@@ -297,9 +312,12 @@ public class UserAuthorizer {
    * @throws IOException An error from the server API call to get the tokens.
    */
   public UserCredentials getCredentialsFromCode(
-      String code, URI baseUri, Map<String, String> additionalParameters) throws IOException {
+      String code, @Nullable URI baseUri, @Nullable Map<String, String> additionalParameters)
+      throws IOException {
+    Map<String, String> effectiveAdditionalParameters =
+        additionalParameters != null ? additionalParameters : Collections.emptyMap();
     TokenResponseWithConfig tokenResponseWithConfig =
-        getCredentialsFromCodeInternal(code, baseUri, additionalParameters);
+        getCredentialsFromCodeInternal(code, baseUri, effectiveAdditionalParameters);
     return UserCredentials.newBuilder()
         .setClientId(tokenResponseWithConfig.getClientId())
         .setClientSecret(tokenResponseWithConfig.getClientSecret())
@@ -311,20 +329,23 @@ public class UserAuthorizer {
   }
 
   /**
-   * Handles OAuth2 authorization code exchange and returns a {@link TokenResponseWithConfig} object
-   * containing the tokens and configuration details.
+   * Handles OAuth2 authorization code exchange and returns a {@link
+   * UserAuthorizer.TokenResponseWithConfig} object containing the tokens and configuration details.
    *
    * @param code The authorization code received from the OAuth2 authorization server.
    * @param callbackUri The URI to which the authorization server redirected the user after granting
    *     authorization.
    * @param additionalParameters Additional parameters to include in the token exchange request.
-   * @return A {@link TokenResponseWithConfig} object containing the access token, refresh token (if
-   *     granted), and configuration details used in the OAuth flow.
+   * @return A {@link UserAuthorizer.TokenResponseWithConfig} object containing the access token,
+   *     refresh token (if granted), and configuration details used in the OAuth flow.
    * @throws IOException If an error occurs during the token exchange process.
    */
   public TokenResponseWithConfig getTokenResponseFromAuthCodeExchange(
-      String code, URI callbackUri, Map<String, String> additionalParameters) throws IOException {
-    return getCredentialsFromCodeInternal(code, callbackUri, additionalParameters);
+      String code, @Nullable URI callbackUri, @Nullable Map<String, String> additionalParameters)
+      throws IOException {
+    Map<String, String> effectiveAdditionalParameters =
+        additionalParameters != null ? additionalParameters : Collections.emptyMap();
+    return getCredentialsFromCodeInternal(code, callbackUri, effectiveAdditionalParameters);
   }
 
   /**
@@ -336,8 +357,8 @@ public class UserAuthorizer {
    * @return UserCredentials instance created from the authorization code.
    * @throws IOException An error from the server API call to get the tokens or store the tokens.
    */
-  public UserCredentials getAndStoreCredentialsFromCode(String userId, String code, URI baseUri)
-      throws IOException {
+  public UserCredentials getAndStoreCredentialsFromCode(
+      String userId, String code, @Nullable URI baseUri) throws IOException {
     Preconditions.checkNotNull(userId);
     Preconditions.checkNotNull(code);
     UserCredentials credentials = getCredentialsFromCode(code, baseUri);
@@ -351,11 +372,16 @@ public class UserAuthorizer {
    *
    * @param userId Application's identifier for the end user.
    * @throws IOException An error calling the revoke API or deleting the state.
+   * @throws IllegalStateException If a custom {@code tokenServerUri} is configured and {@code
+   *     tokenRevokeUri} is not set.
    */
   public void revokeAuthorization(String userId) throws IOException {
     Preconditions.checkNotNull(userId);
-    if (tokenStore == null) {
-      throw new IllegalStateException("Method cannot be called if token store is not specified.");
+    if (tokenRevokeUri == null && !OAuth2Utils.TOKEN_SERVER_URI.equals(tokenServerUri)) {
+      throw new IllegalStateException(
+          "Cannot revoke authorization against the default token revoke URI when a custom"
+              + " tokenServerUri is configured. Set tokenRevokeUri explicitly via"
+              + " UserAuthorizer.Builder.setTokenRevokeUri(URI).");
     }
     String tokenData = tokenStore.load(userId);
     if (tokenData == null) {
@@ -378,13 +404,15 @@ public class UserAuthorizer {
     // If both tokens are present, either can be used
     String revokeToken = (refreshToken != null) ? refreshToken : accessTokenValue;
 
-    GenericUrl revokeUrl = new GenericUrl(OAuth2Utils.TOKEN_REVOKE_URI);
+    GenericUrl revokeUrl =
+        new GenericUrl((tokenRevokeUri == null) ? OAuth2Utils.TOKEN_REVOKE_URI : tokenRevokeUri);
     GenericData genericData = new GenericData();
     genericData.put("token", revokeToken);
     UrlEncodedContent content = new UrlEncodedContent(genericData);
 
     HttpRequestFactory requestFactory = transportFactory.create().createRequestFactory();
     HttpRequest tokenRequest = requestFactory.buildPostRequest(revokeUrl, content);
+    tokenRequest.setFollowRedirects(false);
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
     tokenRequest.setLoggingEnabled(false);
@@ -407,25 +435,24 @@ public class UserAuthorizer {
    * @throws IOException An error storing the credentials.
    */
   public void storeCredentials(String userId, UserCredentials credentials) throws IOException {
-    if (tokenStore == null) {
-      throw new IllegalStateException("Cannot store tokens if tokenStore is not specified.");
-    }
     AccessToken accessToken = credentials.getAccessToken();
-    String acessTokenValue = null;
+    String accessTokenValue = null;
     Date expiresBy = null;
     List<String> grantedScopes = new ArrayList<>();
 
     if (accessToken != null) {
-      acessTokenValue = accessToken.getTokenValue();
+      accessTokenValue = accessToken.getTokenValue();
       expiresBy = accessToken.getExpirationTime();
       grantedScopes = accessToken.getScopes();
     }
     String refreshToken = credentials.getRefreshToken();
     GenericJson tokenStateJson = new GenericJson();
     tokenStateJson.setFactory(OAuth2Utils.JSON_FACTORY);
-    tokenStateJson.put("access_token", acessTokenValue);
+    tokenStateJson.put("access_token", accessTokenValue);
     tokenStateJson.put(OAuth2Utils.TOKEN_RESPONSE_SCOPE, grantedScopes);
-    tokenStateJson.put("expiration_time_millis", expiresBy.getTime());
+    if (expiresBy != null) {
+      tokenStateJson.put("expiration_time_millis", expiresBy.getTime());
+    }
     if (refreshToken != null) {
       tokenStateJson.put("refresh_token", refreshToken);
     }
@@ -444,7 +471,8 @@ public class UserAuthorizer {
   }
 
   private TokenResponseWithConfig getCredentialsFromCodeInternal(
-      String code, URI baseUri, Map<String, String> additionalParameters) throws IOException {
+      String code, @Nullable URI baseUri, Map<String, String> additionalParameters)
+      throws IOException {
     Preconditions.checkNotNull(code);
     URI resolvedCallbackUri = getCallbackUri(baseUri);
 
@@ -454,11 +482,7 @@ public class UserAuthorizer {
     tokenData.put("redirect_uri", resolvedCallbackUri);
     tokenData.put("grant_type", "authorization_code");
 
-    if (additionalParameters != null) {
-      for (Map.Entry<String, String> entry : additionalParameters.entrySet()) {
-        tokenData.put(entry.getKey(), entry.getValue());
-      }
-    }
+    tokenData.putAll(additionalParameters);
 
     if (pkce != null) {
       tokenData.put("code_verifier", pkce.getCodeVerifier());
@@ -472,6 +496,7 @@ public class UserAuthorizer {
     UrlEncodedContent tokenContent = new UrlEncodedContent(tokenData);
     HttpRequest tokenRequest =
         requestFactory.buildPostRequest(new GenericUrl(tokenServerUri), tokenContent);
+    tokenRequest.setFollowRedirects(false);
     tokenRequest.setParser(new JsonObjectParser(OAuth2Utils.JSON_FACTORY));
 
     if (this.clientAuthenticationType == ClientAuthenticationType.CLIENT_SECRET_BASIC) {
@@ -498,7 +523,7 @@ public class UserAuthorizer {
     String accessTokenValue =
         OAuth2Utils.validateString(parsedTokens, "access_token", FETCH_TOKEN_ERROR);
     int expiresInSecs = OAuth2Utils.validateInt32(parsedTokens, "expires_in", FETCH_TOKEN_ERROR);
-    Date expirationTime = new Date(new Date().getTime() + expiresInSecs * 1000);
+    Date expirationTime = new Date(new Date().getTime() + expiresInSecs * 1000L);
     String scopes =
         OAuth2Utils.validateOptionalString(
             parsedTokens, OAuth2Utils.TOKEN_RESPONSE_SCOPE, FETCH_TOKEN_ERROR);
@@ -551,15 +576,16 @@ public class UserAuthorizer {
 
   public static class Builder {
 
-    private ClientId clientId;
-    private TokenStore tokenStore;
-    private URI callbackUri;
-    private URI tokenServerUri;
-    private URI userAuthUri;
-    private Collection<String> scopes;
-    private HttpTransportFactory transportFactory;
-    private PKCEProvider pkce;
-    private ClientAuthenticationType clientAuthenticationType;
+    private @Nullable ClientId clientId;
+    private @Nullable TokenStore tokenStore;
+    private @Nullable URI callbackUri;
+    private @Nullable URI tokenServerUri;
+    private @Nullable URI tokenRevokeUri;
+    private @Nullable URI userAuthUri;
+    private @Nullable Collection<String> scopes;
+    private @Nullable HttpTransportFactory transportFactory;
+    private @Nullable PKCEProvider pkce;
+    private @Nullable ClientAuthenticationType clientAuthenticationType;
 
     protected Builder() {}
 
@@ -568,6 +594,7 @@ public class UserAuthorizer {
       this.scopes = authorizer.scopes;
       this.transportFactory = authorizer.transportFactory;
       this.tokenServerUri = authorizer.tokenServerUri;
+      this.tokenRevokeUri = authorizer.tokenRevokeUri;
       this.tokenStore = authorizer.tokenStore;
       this.callbackUri = authorizer.callbackUri;
       this.userAuthUri = authorizer.userAuthUri;
@@ -588,7 +615,8 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the {@link TokenStore} to use for long term token storage.
+     * Sets the {@link com.google.auth.oauth2.TokenStore TokenStore} to use for long term token
+     * storage.
      *
      * @param tokenStore the token store
      * @return this {@code Builder} object
@@ -620,6 +648,18 @@ public class UserAuthorizer {
     @CanIgnoreReturnValue
     public Builder setTokenServerUri(URI tokenServerUri) {
       this.tokenServerUri = tokenServerUri;
+      return this;
+    }
+
+    /**
+     * Sets the token revocation endpoint.
+     *
+     * @param tokenRevokeUri the token revocation endpoint to use
+     * @return this {@code Builder} object
+     */
+    @CanIgnoreReturnValue
+    public Builder setTokenRevokeUri(URI tokenRevokeUri) {
+      this.tokenRevokeUri = tokenRevokeUri;
       return this;
     }
 
@@ -661,22 +701,22 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the optional {@link PKCEProvider} to enable Proof Key for Code Exchange to be used. This
-     * enhances security by using a code challenge and verifier to prevent authorization code
-     * interception attacks.
+     * Sets the optional {@link com.google.auth.oauth2.PKCEProvider PKCEProvider} to enable Proof
+     * Key for Code Exchange to be used. This enhances security by using a code challenge and
+     * verifier to prevent authorization code interception attacks.
      *
      * @param pkce the {@code PKCEProvider} to set
      * @return this {@code Builder} object
      */
     @CanIgnoreReturnValue
-    public Builder setPKCEProvider(PKCEProvider pkce) {
+    public Builder setPKCEProvider(@Nullable PKCEProvider pkce) {
       if (pkce != null) {
         if (pkce.getCodeChallenge() == null
             || pkce.getCodeVerifier() == null
             || pkce.getCodeChallengeMethod() == null) {
-
           throw new IllegalArgumentException(
-              "PKCE provider contained null implementations. PKCE object must implement all PKCEProvider methods.");
+              "PKCE provider contained null implementations. PKCE object must implement all"
+                  + " PKCEProvider methods.");
         }
       }
       this.pkce = pkce;
@@ -684,9 +724,9 @@ public class UserAuthorizer {
     }
 
     /**
-     * Sets the optional {@link ClientAuthenticationType}, one of the client authentication methods
-     * defined in RFC 7591. This specifies how your application authenticates itself to the
-     * authorization server.
+     * Sets the optional {@link UserAuthorizer.ClientAuthenticationType}, one of the client
+     * authentication methods defined in RFC 7591. This specifies how your application authenticates
+     * itself to the authorization server.
      *
      * @param clientAuthentication the {@code ClientAuthenticationType} to set
      * @return this {@code Builder} object
@@ -697,39 +737,44 @@ public class UserAuthorizer {
       return this;
     }
 
-    public ClientId getClientId() {
+    public @Nullable ClientId getClientId() {
       return clientId;
     }
 
-    public TokenStore getTokenStore() {
+    public @Nullable TokenStore getTokenStore() {
       return tokenStore;
     }
 
-    public Collection<String> getScopes() {
+    public @Nullable Collection<String> getScopes() {
       return scopes;
     }
 
-    public URI getTokenServerUri() {
+    public @Nullable URI getTokenServerUri() {
       return tokenServerUri;
     }
 
-    public URI getCallbackUri() {
+    /** Returns the token revocation endpoint, or {@code null} if it was not set. */
+    public @Nullable URI getTokenRevokeUri() {
+      return tokenRevokeUri;
+    }
+
+    public @Nullable URI getCallbackUri() {
       return callbackUri;
     }
 
-    public URI getUserAuthUri() {
+    public @Nullable URI getUserAuthUri() {
       return userAuthUri;
     }
 
-    public HttpTransportFactory getHttpTransportFactory() {
+    public @Nullable HttpTransportFactory getHttpTransportFactory() {
       return transportFactory;
     }
 
-    public PKCEProvider getPKCEProvider() {
+    public @Nullable PKCEProvider getPKCEProvider() {
       return pkce;
     }
 
-    public ClientAuthenticationType getClientAuthenticationType() {
+    public @Nullable ClientAuthenticationType getClientAuthenticationType() {
       return clientAuthenticationType;
     }
 
@@ -770,18 +815,18 @@ public class UserAuthorizer {
   public static class TokenResponseWithConfig {
 
     private final String clientId;
-    private final String clientSecret;
-    private final String refreshToken;
+    private final @Nullable String clientSecret;
+    private final @Nullable String refreshToken;
     private final AccessToken accessToken;
-    private URI tokenServerUri;
+    private final URI tokenServerUri;
     private final HttpTransportFactory httpTransportFactory;
 
     private TokenResponseWithConfig(Builder builder) {
-      this.clientId = builder.clientId;
+      this.clientId = Preconditions.checkNotNull(builder.clientId);
       this.clientSecret = builder.clientSecret;
-      this.accessToken = builder.accessToken;
-      this.httpTransportFactory = builder.httpTransportFactory;
-      this.tokenServerUri = builder.tokenServerUri;
+      this.accessToken = Preconditions.checkNotNull(builder.accessToken);
+      this.httpTransportFactory = Preconditions.checkNotNull(builder.httpTransportFactory);
+      this.tokenServerUri = Preconditions.checkNotNull(builder.tokenServerUri);
       this.refreshToken = builder.refreshToken;
     }
 
@@ -799,7 +844,7 @@ public class UserAuthorizer {
      *
      * @return The client secret.
      */
-    public String getClientSecret() {
+    public @Nullable String getClientSecret() {
       return clientSecret;
     }
 
@@ -835,8 +880,7 @@ public class UserAuthorizer {
      *
      * @return The refresh token, or null if not granted.
      */
-    @Nullable
-    public String getRefreshToken() {
+    public @Nullable String getRefreshToken() {
       return refreshToken;
     }
 
@@ -845,12 +889,12 @@ public class UserAuthorizer {
     }
 
     static class Builder {
-      private String clientId;
-      private String clientSecret;
-      private String refreshToken;
-      private AccessToken accessToken;
-      private URI tokenServerUri;
-      private HttpTransportFactory httpTransportFactory;
+      private @Nullable String clientId;
+      private @Nullable String clientSecret;
+      private @Nullable String refreshToken;
+      private @Nullable AccessToken accessToken;
+      private @Nullable URI tokenServerUri;
+      private @Nullable HttpTransportFactory httpTransportFactory;
 
       @CanIgnoreReturnValue
       Builder setClientId(String clientId) {
@@ -859,13 +903,13 @@ public class UserAuthorizer {
       }
 
       @CanIgnoreReturnValue
-      Builder setClientSecret(String clientSecret) {
+      Builder setClientSecret(@Nullable String clientSecret) {
         this.clientSecret = clientSecret;
         return this;
       }
 
       @CanIgnoreReturnValue
-      Builder setRefreshToken(String refreshToken) {
+      Builder setRefreshToken(@Nullable String refreshToken) {
         this.refreshToken = refreshToken;
         return this;
       }

@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -80,7 +81,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
  *   CertificateName name = CertificateName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE]");
  *   Certificate response = certificateManagerClient.getCertificate(name);
@@ -145,7 +146,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCertificateAsync(CreateCertificateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCertificateAsync(LocationName parent, Certificate certificate, String certificateId)
  *           <li><p> createCertificateAsync(String parent, Certificate certificate, String certificateId)
@@ -165,7 +166,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCertificateAsync(UpdateCertificateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCertificateAsync(Certificate certificate, FieldMask updateMask)
  *      </ul>
@@ -184,7 +185,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCertificateAsync(DeleteCertificateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCertificateAsync(CertificateName name)
  *           <li><p> deleteCertificateAsync(String name)
@@ -243,7 +244,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCertificateMapAsync(CreateCertificateMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCertificateMapAsync(LocationName parent, CertificateMap certificateMap, String certificateMapId)
  *           <li><p> createCertificateMapAsync(String parent, CertificateMap certificateMap, String certificateMapId)
@@ -263,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCertificateMapAsync(UpdateCertificateMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCertificateMapAsync(CertificateMap certificateMap, FieldMask updateMask)
  *      </ul>
@@ -282,7 +283,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCertificateMapAsync(DeleteCertificateMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCertificateMapAsync(CertificateMapName name)
  *           <li><p> deleteCertificateMapAsync(String name)
@@ -341,7 +342,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCertificateMapEntryAsync(CreateCertificateMapEntryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCertificateMapEntryAsync(CertificateMapName parent, CertificateMapEntry certificateMapEntry, String certificateMapEntryId)
  *           <li><p> createCertificateMapEntryAsync(String parent, CertificateMapEntry certificateMapEntry, String certificateMapEntryId)
@@ -361,7 +362,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCertificateMapEntryAsync(UpdateCertificateMapEntryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCertificateMapEntryAsync(CertificateMapEntry certificateMapEntry, FieldMask updateMask)
  *      </ul>
@@ -380,7 +381,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCertificateMapEntryAsync(DeleteCertificateMapEntryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCertificateMapEntryAsync(CertificateMapEntryName name)
  *           <li><p> deleteCertificateMapEntryAsync(String name)
@@ -439,7 +440,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDnsAuthorizationAsync(CreateDnsAuthorizationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDnsAuthorizationAsync(LocationName parent, DnsAuthorization dnsAuthorization, String dnsAuthorizationId)
  *           <li><p> createDnsAuthorizationAsync(String parent, DnsAuthorization dnsAuthorization, String dnsAuthorizationId)
@@ -459,7 +460,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDnsAuthorizationAsync(UpdateDnsAuthorizationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDnsAuthorizationAsync(DnsAuthorization dnsAuthorization, FieldMask updateMask)
  *      </ul>
@@ -478,7 +479,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDnsAuthorizationAsync(DeleteDnsAuthorizationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDnsAuthorizationAsync(DnsAuthorizationName name)
  *           <li><p> deleteDnsAuthorizationAsync(String name)
@@ -537,7 +538,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCertificateIssuanceConfigAsync(CreateCertificateIssuanceConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCertificateIssuanceConfigAsync(LocationName parent, CertificateIssuanceConfig certificateIssuanceConfig, String certificateIssuanceConfigId)
  *           <li><p> createCertificateIssuanceConfigAsync(String parent, CertificateIssuanceConfig certificateIssuanceConfig, String certificateIssuanceConfigId)
@@ -550,6 +551,25 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> UpdateCertificateIssuanceConfig</td>
+ *      <td><p> Updates a CertificateIssuanceConfig.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateCertificateIssuanceConfigAsync(UpdateCertificateIssuanceConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> updateCertificateIssuanceConfigAsync(CertificateIssuanceConfig certificateIssuanceConfig, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateCertificateIssuanceConfigOperationCallable()
+ *           <li><p> updateCertificateIssuanceConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> DeleteCertificateIssuanceConfig</td>
  *      <td><p> Deletes a single CertificateIssuanceConfig.</td>
  *      <td>
@@ -557,7 +577,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCertificateIssuanceConfigAsync(DeleteCertificateIssuanceConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCertificateIssuanceConfigAsync(CertificateIssuanceConfigName name)
  *           <li><p> deleteCertificateIssuanceConfigAsync(String name)
@@ -616,7 +636,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createTrustConfigAsync(CreateTrustConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTrustConfigAsync(LocationName parent, TrustConfig trustConfig, String trustConfigId)
  *           <li><p> createTrustConfigAsync(String parent, TrustConfig trustConfig, String trustConfigId)
@@ -636,7 +656,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateTrustConfigAsync(UpdateTrustConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTrustConfigAsync(TrustConfig trustConfig, FieldMask updateMask)
  *      </ul>
@@ -655,7 +675,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteTrustConfigAsync(DeleteTrustConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTrustConfigAsync(TrustConfigName name)
  *           <li><p> deleteTrustConfigAsync(String name)
@@ -669,7 +689,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -701,8 +723,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CertificateManagerSettings to
  * create(). For example:
@@ -714,13 +737,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CertificateManagerSettings certificateManagerSettings =
  *     CertificateManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CertificateManagerClient certificateManagerClient =
  *     CertificateManagerClient.create(certificateManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * certificateManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -730,11 +756,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CertificateManagerSettings certificateManagerSettings =
  *     CertificateManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CertificateManagerClient certificateManagerClient =
  *     CertificateManagerClient.create(certificateManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * certificateManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -745,11 +774,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CertificateManagerSettings certificateManagerSettings =
  *     CertificateManagerSettings.newHttpJsonBuilder().build();
  * CertificateManagerClient certificateManagerClient =
  *     CertificateManagerClient.create(certificateManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * certificateManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -757,7 +788,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CertificateManagerClient implements BackgroundResource {
-  private final CertificateManagerSettings settings;
+  private final @Nullable CertificateManagerSettings settings;
   private final CertificateManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -805,7 +836,7 @@ public class CertificateManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final CertificateManagerSettings getSettings() {
+  public final @Nullable CertificateManagerSettings getSettings() {
     return settings;
   }
 
@@ -841,7 +872,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Certificate element : certificateManagerClient.listCertificates(parent).iterateAll()) {
@@ -854,7 +885,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCertificatesPagedResponse listCertificates(LocationName parent) {
+  public final ListCertificatesPagedResponse listCertificates(@Nullable LocationName parent) {
     ListCertificatesRequest request =
         ListCertificatesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -873,7 +904,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Certificate element : certificateManagerClient.listCertificates(parent).iterateAll()) {
@@ -903,7 +934,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificatesRequest request =
    *       ListCertificatesRequest.newBuilder()
@@ -937,7 +968,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificatesRequest request =
    *       ListCertificatesRequest.newBuilder()
@@ -963,7 +994,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Certificates in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists Certificates in a given project and location.
    *
    * <p>Sample code:
    *
@@ -972,7 +1010,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificatesRequest request =
    *       ListCertificatesRequest.newBuilder()
@@ -1014,7 +1052,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateName name = CertificateName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE]");
    *   Certificate response = certificateManagerClient.getCertificate(name);
@@ -1025,7 +1063,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/certificates/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Certificate getCertificate(CertificateName name) {
+  public final Certificate getCertificate(@Nullable CertificateName name) {
     GetCertificateRequest request =
         GetCertificateRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCertificate(request);
@@ -1042,7 +1080,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name = CertificateName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE]").toString();
    *   Certificate response = certificateManagerClient.getCertificate(name);
@@ -1069,7 +1107,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateRequest request =
    *       GetCertificateRequest.newBuilder()
@@ -1088,7 +1126,13 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateManagerSettings}.
+   *
+   * <p>Gets details of a single Certificate.
    *
    * <p>Sample code:
    *
@@ -1097,7 +1141,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateRequest request =
    *       GetCertificateRequest.newBuilder()
@@ -1118,6 +1162,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new Certificate in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1125,7 +1179,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Certificate certificate = Certificate.newBuilder().build();
@@ -1139,10 +1193,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`.
    * @param certificate Required. A definition of the certificate to create.
    * @param certificateId Required. A user-provided name of the certificate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Certificate, OperationMetadata> createCertificateAsync(
-      LocationName parent, Certificate certificate, String certificateId) {
+      @Nullable LocationName parent, Certificate certificate, String certificateId) {
     CreateCertificateRequest request =
         CreateCertificateRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1156,6 +1209,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new Certificate in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1163,7 +1226,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Certificate certificate = Certificate.newBuilder().build();
@@ -1177,7 +1240,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`.
    * @param certificate Required. A definition of the certificate to create.
    * @param certificateId Required. A user-provided name of the certificate.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Certificate, OperationMetadata> createCertificateAsync(
       String parent, Certificate certificate, String certificateId) {
@@ -1194,6 +1256,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new Certificate in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1201,7 +1273,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateRequest request =
    *       CreateCertificateRequest.newBuilder()
@@ -1214,7 +1286,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Certificate, OperationMetadata> createCertificateAsync(
       CreateCertificateRequest request) {
@@ -1223,7 +1294,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Certificate in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Certificate in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1232,7 +1312,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateRequest request =
    *       CreateCertificateRequest.newBuilder()
@@ -1254,7 +1334,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Certificate in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Creates a new Certificate in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1263,7 +1351,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateRequest request =
    *       CreateCertificateRequest.newBuilder()
@@ -1286,6 +1374,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a Certificate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1293,7 +1391,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   Certificate certificate = Certificate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1306,7 +1404,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Certificate, OperationMetadata> updateCertificateAsync(
       Certificate certificate, FieldMask updateMask) {
@@ -1322,6 +1419,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a Certificate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1329,7 +1436,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateRequest request =
    *       UpdateCertificateRequest.newBuilder()
@@ -1341,7 +1448,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Certificate, OperationMetadata> updateCertificateAsync(
       UpdateCertificateRequest request) {
@@ -1350,7 +1456,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a Certificate.
    *
    * <p>Sample code:
    *
@@ -1359,7 +1474,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateRequest request =
    *       UpdateCertificateRequest.newBuilder()
@@ -1380,7 +1495,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Updates a Certificate.
    *
    * <p>Sample code:
    *
@@ -1389,7 +1512,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateRequest request =
    *       UpdateCertificateRequest.newBuilder()
@@ -1411,6 +1534,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single Certificate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1418,7 +1551,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateName name = CertificateName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE]");
    *   certificateManagerClient.deleteCertificateAsync(name).get();
@@ -1427,10 +1560,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/certificates/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateAsync(
-      CertificateName name) {
+      @Nullable CertificateName name) {
     DeleteCertificateRequest request =
         DeleteCertificateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1442,6 +1574,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single Certificate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1449,7 +1591,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name = CertificateName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE]").toString();
    *   certificateManagerClient.deleteCertificateAsync(name).get();
@@ -1458,7 +1600,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/certificates/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateAsync(String name) {
     DeleteCertificateRequest request = DeleteCertificateRequest.newBuilder().setName(name).build();
@@ -1469,6 +1610,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single Certificate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1476,7 +1627,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateRequest request =
    *       DeleteCertificateRequest.newBuilder()
@@ -1487,7 +1638,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateAsync(
       DeleteCertificateRequest request) {
@@ -1496,7 +1646,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCertificateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Certificate.
    *
    * <p>Sample code:
    *
@@ -1505,7 +1664,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateRequest request =
    *       DeleteCertificateRequest.newBuilder()
@@ -1525,7 +1684,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Certificate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCertificateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Deletes a single Certificate.
    *
    * <p>Sample code:
    *
@@ -1534,7 +1701,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateRequest request =
    *       DeleteCertificateRequest.newBuilder()
@@ -1562,7 +1729,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CertificateMap element :
@@ -1576,7 +1743,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     listed, specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCertificateMapsPagedResponse listCertificateMaps(LocationName parent) {
+  public final ListCertificateMapsPagedResponse listCertificateMaps(@Nullable LocationName parent) {
     ListCertificateMapsRequest request =
         ListCertificateMapsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1595,7 +1762,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CertificateMap element :
@@ -1626,7 +1793,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateMapsRequest request =
    *       ListCertificateMapsRequest.newBuilder()
@@ -1662,7 +1829,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateMapsRequest request =
    *       ListCertificateMapsRequest.newBuilder()
@@ -1688,7 +1855,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CertificateMaps in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateMaps(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists CertificateMaps in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1697,7 +1871,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateMapsRequest request =
    *       ListCertificateMapsRequest.newBuilder()
@@ -1739,7 +1913,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapName name =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]");
@@ -1751,7 +1925,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CertificateMap getCertificateMap(CertificateMapName name) {
+  public final CertificateMap getCertificateMap(@Nullable CertificateMapName name) {
     GetCertificateMapRequest request =
         GetCertificateMapRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1770,7 +1944,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]").toString();
@@ -1798,7 +1972,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateMapRequest request =
    *       GetCertificateMapRequest.newBuilder()
@@ -1818,7 +1992,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single CertificateMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificateMap(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Gets details of a single CertificateMap.
    *
    * <p>Sample code:
    *
@@ -1827,7 +2008,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateMapRequest request =
    *       GetCertificateMapRequest.newBuilder()
@@ -1849,6 +2030,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateMap in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1856,7 +2047,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CertificateMap certificateMap = CertificateMap.newBuilder().build();
@@ -1872,10 +2063,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`.
    * @param certificateMap Required. A definition of the certificate map to create.
    * @param certificateMapId Required. A user-provided name of the certificate map.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMap, OperationMetadata> createCertificateMapAsync(
-      LocationName parent, CertificateMap certificateMap, String certificateMapId) {
+      @Nullable LocationName parent, CertificateMap certificateMap, String certificateMapId) {
     CreateCertificateMapRequest request =
         CreateCertificateMapRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1889,6 +2079,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateMap in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1896,7 +2096,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CertificateMap certificateMap = CertificateMap.newBuilder().build();
@@ -1912,7 +2112,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`.
    * @param certificateMap Required. A definition of the certificate map to create.
    * @param certificateMapId Required. A user-provided name of the certificate map.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMap, OperationMetadata> createCertificateMapAsync(
       String parent, CertificateMap certificateMap, String certificateMapId) {
@@ -1929,6 +2128,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateMap in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1936,7 +2145,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateMapRequest request =
    *       CreateCertificateMapRequest.newBuilder()
@@ -1949,7 +2158,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMap, OperationMetadata> createCertificateMapAsync(
       CreateCertificateMapRequest request) {
@@ -1958,7 +2166,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CertificateMap in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateMapAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new CertificateMap in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1967,7 +2184,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateMapRequest request =
    *       CreateCertificateMapRequest.newBuilder()
@@ -1989,7 +2206,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CertificateMap in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateMapAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Creates a new CertificateMap in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1998,7 +2223,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateMapRequest request =
    *       CreateCertificateMapRequest.newBuilder()
@@ -2022,6 +2247,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a CertificateMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2029,7 +2264,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMap certificateMap = CertificateMap.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2042,7 +2277,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMap, OperationMetadata> updateCertificateMapAsync(
       CertificateMap certificateMap, FieldMask updateMask) {
@@ -2058,6 +2292,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a CertificateMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2065,7 +2309,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateMapRequest request =
    *       UpdateCertificateMapRequest.newBuilder()
@@ -2077,7 +2321,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMap, OperationMetadata> updateCertificateMapAsync(
       UpdateCertificateMapRequest request) {
@@ -2086,7 +2329,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CertificateMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateMapAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a CertificateMap.
    *
    * <p>Sample code:
    *
@@ -2095,7 +2347,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateMapRequest request =
    *       UpdateCertificateMapRequest.newBuilder()
@@ -2116,7 +2368,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CertificateMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateMapAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Updates a CertificateMap.
    *
    * <p>Sample code:
    *
@@ -2125,7 +2385,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateMapRequest request =
    *       UpdateCertificateMapRequest.newBuilder()
@@ -2149,6 +2409,16 @@ public class CertificateManagerClient implements BackgroundResource {
    * Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains Certificate
    * Map Entries. Remove all the entries from the map before calling this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2156,7 +2426,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapName name =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]");
@@ -2166,10 +2436,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate map to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateMapAsync(
-      CertificateMapName name) {
+      @Nullable CertificateMapName name) {
     DeleteCertificateMapRequest request =
         DeleteCertificateMapRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2182,6 +2451,16 @@ public class CertificateManagerClient implements BackgroundResource {
    * Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains Certificate
    * Map Entries. Remove all the entries from the map before calling this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2189,7 +2468,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]").toString();
@@ -2199,7 +2478,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate map to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateMapAsync(String name) {
     DeleteCertificateMapRequest request =
@@ -2212,6 +2490,16 @@ public class CertificateManagerClient implements BackgroundResource {
    * Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains Certificate
    * Map Entries. Remove all the entries from the map before calling this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2219,7 +2507,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateMapRequest request =
    *       DeleteCertificateMapRequest.newBuilder()
@@ -2231,7 +2519,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateMapAsync(
       DeleteCertificateMapRequest request) {
@@ -2240,8 +2527,17 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains Certificate
-   * Map Entries. Remove all the entries from the map before calling this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCertificateMapAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains
+   * Certificate Map Entries. Remove all the entries from the map before calling this method.
    *
    * <p>Sample code:
    *
@@ -2250,7 +2546,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateMapRequest request =
    *       DeleteCertificateMapRequest.newBuilder()
@@ -2271,8 +2567,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains Certificate
-   * Map Entries. Remove all the entries from the map before calling this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCertificateMapAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Deletes a single CertificateMap. A Certificate Map can't be deleted if it contains
+   * Certificate Map Entries. Remove all the entries from the map before calling this method.
    *
    * <p>Sample code:
    *
@@ -2281,7 +2585,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateMapRequest request =
    *       DeleteCertificateMapRequest.newBuilder()
@@ -2311,7 +2615,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapName parent =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]");
@@ -2328,7 +2632,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListCertificateMapEntriesPagedResponse listCertificateMapEntries(
-      CertificateMapName parent) {
+      @Nullable CertificateMapName parent) {
     ListCertificateMapEntriesRequest request =
         ListCertificateMapEntriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2347,7 +2651,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]").toString();
@@ -2380,7 +2684,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateMapEntriesRequest request =
    *       ListCertificateMapEntriesRequest.newBuilder()
@@ -2417,7 +2721,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateMapEntriesRequest request =
    *       ListCertificateMapEntriesRequest.newBuilder()
@@ -2445,7 +2749,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CertificateMapEntries in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateMapEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists CertificateMapEntries in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2454,7 +2765,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateMapEntriesRequest request =
    *       ListCertificateMapEntriesRequest.newBuilder()
@@ -2497,7 +2808,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapEntryName name =
    *       CertificateMapEntryName.of(
@@ -2510,7 +2821,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;/certificateMapEntries/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CertificateMapEntry getCertificateMapEntry(CertificateMapEntryName name) {
+  public final CertificateMapEntry getCertificateMapEntry(@Nullable CertificateMapEntryName name) {
     GetCertificateMapEntryRequest request =
         GetCertificateMapEntryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2529,7 +2840,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       CertificateMapEntryName.of(
@@ -2560,7 +2871,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateMapEntryRequest request =
    *       GetCertificateMapEntryRequest.newBuilder()
@@ -2582,7 +2893,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single CertificateMapEntry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificateMapEntry(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Gets details of a single CertificateMapEntry.
    *
    * <p>Sample code:
    *
@@ -2591,7 +2909,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateMapEntryRequest request =
    *       GetCertificateMapEntryRequest.newBuilder()
@@ -2616,6 +2934,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateMapEntry in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2623,7 +2951,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapName parent =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]");
@@ -2640,11 +2968,10 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;`.
    * @param certificateMapEntry Required. A definition of the certificate map entry to create.
    * @param certificateMapEntryId Required. A user-provided name of the certificate map entry.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMapEntry, OperationMetadata>
       createCertificateMapEntryAsync(
-          CertificateMapName parent,
+          @Nullable CertificateMapName parent,
           CertificateMapEntry certificateMapEntry,
           String certificateMapEntryId) {
     CreateCertificateMapEntryRequest request =
@@ -2660,6 +2987,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateMapEntry in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2667,7 +3004,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent =
    *       CertificateMapName.of("[PROJECT]", "[LOCATION]", "[CERTIFICATE_MAP]").toString();
@@ -2684,7 +3021,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;`.
    * @param certificateMapEntry Required. A definition of the certificate map entry to create.
    * @param certificateMapEntryId Required. A user-provided name of the certificate map entry.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMapEntry, OperationMetadata>
       createCertificateMapEntryAsync(
@@ -2702,6 +3038,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateMapEntry in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2709,7 +3055,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateMapEntryRequest request =
    *       CreateCertificateMapEntryRequest.newBuilder()
@@ -2724,7 +3070,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMapEntry, OperationMetadata>
       createCertificateMapEntryAsync(CreateCertificateMapEntryRequest request) {
@@ -2733,7 +3078,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CertificateMapEntry in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateMapEntryAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new CertificateMapEntry in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2742,7 +3096,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateMapEntryRequest request =
    *       CreateCertificateMapEntryRequest.newBuilder()
@@ -2766,7 +3120,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CertificateMapEntry in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateMapEntryAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Creates a new CertificateMapEntry in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2775,7 +3138,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateMapEntryRequest request =
    *       CreateCertificateMapEntryRequest.newBuilder()
@@ -2800,6 +3163,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a CertificateMapEntry.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2807,7 +3180,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapEntry certificateMapEntry = CertificateMapEntry.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2823,7 +3196,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMapEntry, OperationMetadata>
       updateCertificateMapEntryAsync(
@@ -2840,6 +3212,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a CertificateMapEntry.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2847,7 +3229,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateMapEntryRequest request =
    *       UpdateCertificateMapEntryRequest.newBuilder()
@@ -2860,7 +3242,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateMapEntry, OperationMetadata>
       updateCertificateMapEntryAsync(UpdateCertificateMapEntryRequest request) {
@@ -2869,7 +3250,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CertificateMapEntry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateMapEntryAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a CertificateMapEntry.
    *
    * <p>Sample code:
    *
@@ -2878,7 +3268,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateMapEntryRequest request =
    *       UpdateCertificateMapEntryRequest.newBuilder()
@@ -2900,7 +3290,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CertificateMapEntry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateMapEntryAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Updates a CertificateMapEntry.
    *
    * <p>Sample code:
    *
@@ -2909,7 +3308,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateCertificateMapEntryRequest request =
    *       UpdateCertificateMapEntryRequest.newBuilder()
@@ -2932,6 +3331,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single CertificateMapEntry.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2939,7 +3348,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateMapEntryName name =
    *       CertificateMapEntryName.of(
@@ -2950,10 +3359,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate map entry to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;/certificateMapEntries/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateMapEntryAsync(
-      CertificateMapEntryName name) {
+      @Nullable CertificateMapEntryName name) {
     DeleteCertificateMapEntryRequest request =
         DeleteCertificateMapEntryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2965,6 +3373,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single CertificateMapEntry.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2972,7 +3390,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       CertificateMapEntryName.of(
@@ -2984,7 +3402,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate map entry to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/certificateMaps/&#42;/certificateMapEntries/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateMapEntryAsync(
       String name) {
@@ -2997,6 +3414,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single CertificateMapEntry.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3004,7 +3431,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateMapEntryRequest request =
    *       DeleteCertificateMapEntryRequest.newBuilder()
@@ -3018,7 +3445,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateMapEntryAsync(
       DeleteCertificateMapEntryRequest request) {
@@ -3027,7 +3453,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateMapEntry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCertificateMapEntryAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single CertificateMapEntry.
    *
    * <p>Sample code:
    *
@@ -3036,7 +3471,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateMapEntryRequest request =
    *       DeleteCertificateMapEntryRequest.newBuilder()
@@ -3059,7 +3494,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateMapEntry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCertificateMapEntryAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Deletes a single CertificateMapEntry.
    *
    * <p>Sample code:
    *
@@ -3068,7 +3512,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateMapEntryRequest request =
    *       DeleteCertificateMapEntryRequest.newBuilder()
@@ -3100,7 +3544,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DnsAuthorization element :
@@ -3114,7 +3558,8 @@ public class CertificateManagerClient implements BackgroundResource {
    *     listed, specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDnsAuthorizationsPagedResponse listDnsAuthorizations(LocationName parent) {
+  public final ListDnsAuthorizationsPagedResponse listDnsAuthorizations(
+      @Nullable LocationName parent) {
     ListDnsAuthorizationsRequest request =
         ListDnsAuthorizationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3133,7 +3578,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DnsAuthorization element :
@@ -3164,7 +3609,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListDnsAuthorizationsRequest request =
    *       ListDnsAuthorizationsRequest.newBuilder()
@@ -3200,7 +3645,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListDnsAuthorizationsRequest request =
    *       ListDnsAuthorizationsRequest.newBuilder()
@@ -3226,7 +3671,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DnsAuthorizations in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDnsAuthorizations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists DnsAuthorizations in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3235,7 +3687,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListDnsAuthorizationsRequest request =
    *       ListDnsAuthorizationsRequest.newBuilder()
@@ -3277,7 +3729,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DnsAuthorizationName name =
    *       DnsAuthorizationName.of("[PROJECT]", "[LOCATION]", "[DNS_AUTHORIZATION]");
@@ -3289,7 +3741,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/dnsAuthorizations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DnsAuthorization getDnsAuthorization(DnsAuthorizationName name) {
+  public final DnsAuthorization getDnsAuthorization(@Nullable DnsAuthorizationName name) {
     GetDnsAuthorizationRequest request =
         GetDnsAuthorizationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3308,7 +3760,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       DnsAuthorizationName.of("[PROJECT]", "[LOCATION]", "[DNS_AUTHORIZATION]").toString();
@@ -3337,7 +3789,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetDnsAuthorizationRequest request =
    *       GetDnsAuthorizationRequest.newBuilder()
@@ -3358,7 +3810,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DnsAuthorization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDnsAuthorization(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Gets details of a single DnsAuthorization.
    *
    * <p>Sample code:
    *
@@ -3367,7 +3826,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetDnsAuthorizationRequest request =
    *       GetDnsAuthorizationRequest.newBuilder()
@@ -3391,6 +3850,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new DnsAuthorization in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3398,7 +3867,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DnsAuthorization dnsAuthorization = DnsAuthorization.newBuilder().build();
@@ -3414,10 +3883,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`.
    * @param dnsAuthorization Required. A definition of the dns authorization to create.
    * @param dnsAuthorizationId Required. A user-provided name of the dns authorization.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsAuthorization, OperationMetadata> createDnsAuthorizationAsync(
-      LocationName parent, DnsAuthorization dnsAuthorization, String dnsAuthorizationId) {
+      @Nullable LocationName parent, DnsAuthorization dnsAuthorization, String dnsAuthorizationId) {
     CreateDnsAuthorizationRequest request =
         CreateDnsAuthorizationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3431,6 +3899,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new DnsAuthorization in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3438,7 +3916,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DnsAuthorization dnsAuthorization = DnsAuthorization.newBuilder().build();
@@ -3454,7 +3932,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`.
    * @param dnsAuthorization Required. A definition of the dns authorization to create.
    * @param dnsAuthorizationId Required. A user-provided name of the dns authorization.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsAuthorization, OperationMetadata> createDnsAuthorizationAsync(
       String parent, DnsAuthorization dnsAuthorization, String dnsAuthorizationId) {
@@ -3471,6 +3948,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new DnsAuthorization in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3478,7 +3965,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateDnsAuthorizationRequest request =
    *       CreateDnsAuthorizationRequest.newBuilder()
@@ -3492,7 +3979,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsAuthorization, OperationMetadata> createDnsAuthorizationAsync(
       CreateDnsAuthorizationRequest request) {
@@ -3501,7 +3987,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DnsAuthorization in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDnsAuthorizationAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new DnsAuthorization in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3510,7 +4005,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateDnsAuthorizationRequest request =
    *       CreateDnsAuthorizationRequest.newBuilder()
@@ -3532,7 +4027,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DnsAuthorization in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDnsAuthorizationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Creates a new DnsAuthorization in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3541,7 +4044,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateDnsAuthorizationRequest request =
    *       CreateDnsAuthorizationRequest.newBuilder()
@@ -3565,6 +4068,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a DnsAuthorization.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3572,7 +4085,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DnsAuthorization dnsAuthorization = DnsAuthorization.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3585,7 +4098,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsAuthorization, OperationMetadata> updateDnsAuthorizationAsync(
       DnsAuthorization dnsAuthorization, FieldMask updateMask) {
@@ -3601,6 +4113,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a DnsAuthorization.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3608,7 +4130,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateDnsAuthorizationRequest request =
    *       UpdateDnsAuthorizationRequest.newBuilder()
@@ -3621,7 +4143,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DnsAuthorization, OperationMetadata> updateDnsAuthorizationAsync(
       UpdateDnsAuthorizationRequest request) {
@@ -3630,7 +4151,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a DnsAuthorization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDnsAuthorizationAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a DnsAuthorization.
    *
    * <p>Sample code:
    *
@@ -3639,7 +4169,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateDnsAuthorizationRequest request =
    *       UpdateDnsAuthorizationRequest.newBuilder()
@@ -3660,7 +4190,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a DnsAuthorization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDnsAuthorizationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Updates a DnsAuthorization.
    *
    * <p>Sample code:
    *
@@ -3669,7 +4207,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateDnsAuthorizationRequest request =
    *       UpdateDnsAuthorizationRequest.newBuilder()
@@ -3692,6 +4230,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single DnsAuthorization.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3699,7 +4247,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DnsAuthorizationName name =
    *       DnsAuthorizationName.of("[PROJECT]", "[LOCATION]", "[DNS_AUTHORIZATION]");
@@ -3709,10 +4257,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the dns authorization to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/dnsAuthorizations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDnsAuthorizationAsync(
-      DnsAuthorizationName name) {
+      @Nullable DnsAuthorizationName name) {
     DeleteDnsAuthorizationRequest request =
         DeleteDnsAuthorizationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3724,6 +4271,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single DnsAuthorization.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3731,7 +4288,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       DnsAuthorizationName.of("[PROJECT]", "[LOCATION]", "[DNS_AUTHORIZATION]").toString();
@@ -3741,7 +4298,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the dns authorization to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/dnsAuthorizations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDnsAuthorizationAsync(String name) {
     DeleteDnsAuthorizationRequest request =
@@ -3753,6 +4309,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single DnsAuthorization.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3760,7 +4326,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteDnsAuthorizationRequest request =
    *       DeleteDnsAuthorizationRequest.newBuilder()
@@ -3773,7 +4339,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDnsAuthorizationAsync(
       DeleteDnsAuthorizationRequest request) {
@@ -3782,7 +4347,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DnsAuthorization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDnsAuthorizationAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DnsAuthorization.
    *
    * <p>Sample code:
    *
@@ -3791,7 +4365,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteDnsAuthorizationRequest request =
    *       DeleteDnsAuthorizationRequest.newBuilder()
@@ -3813,7 +4387,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DnsAuthorization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDnsAuthorizationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Deletes a single DnsAuthorization.
    *
    * <p>Sample code:
    *
@@ -3822,7 +4404,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteDnsAuthorizationRequest request =
    *       DeleteDnsAuthorizationRequest.newBuilder()
@@ -3853,7 +4435,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CertificateIssuanceConfig element :
@@ -3868,7 +4450,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListCertificateIssuanceConfigsPagedResponse listCertificateIssuanceConfigs(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListCertificateIssuanceConfigsRequest request =
         ListCertificateIssuanceConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3887,7 +4469,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CertificateIssuanceConfig element :
@@ -3919,7 +4501,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateIssuanceConfigsRequest request =
    *       ListCertificateIssuanceConfigsRequest.newBuilder()
@@ -3955,7 +4537,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateIssuanceConfigsRequest request =
    *       ListCertificateIssuanceConfigsRequest.newBuilder()
@@ -3984,7 +4566,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists CertificateIssuanceConfigs in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateIssuanceConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists CertificateIssuanceConfigs in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3993,7 +4582,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListCertificateIssuanceConfigsRequest request =
    *       ListCertificateIssuanceConfigsRequest.newBuilder()
@@ -4036,7 +4625,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateIssuanceConfigName name =
    *       CertificateIssuanceConfigName.of(
@@ -4051,7 +4640,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CertificateIssuanceConfig getCertificateIssuanceConfig(
-      CertificateIssuanceConfigName name) {
+      @Nullable CertificateIssuanceConfigName name) {
     GetCertificateIssuanceConfigRequest request =
         GetCertificateIssuanceConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4070,7 +4659,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       CertificateIssuanceConfigName.of(
@@ -4102,7 +4691,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateIssuanceConfigRequest request =
    *       GetCertificateIssuanceConfigRequest.newBuilder()
@@ -4126,7 +4715,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single CertificateIssuanceConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getCertificateIssuanceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Gets details of a single CertificateIssuanceConfig.
    *
    * <p>Sample code:
    *
@@ -4135,7 +4731,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetCertificateIssuanceConfigRequest request =
    *       GetCertificateIssuanceConfigRequest.newBuilder()
@@ -4160,6 +4756,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateIssuanceConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4167,7 +4773,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CertificateIssuanceConfig certificateIssuanceConfig =
@@ -4186,11 +4792,10 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param certificateIssuanceConfig Required. A definition of the certificate issuance config to
    *     create.
    * @param certificateIssuanceConfigId Required. A user-provided name of the certificate config.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateIssuanceConfig, OperationMetadata>
       createCertificateIssuanceConfigAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           CertificateIssuanceConfig certificateIssuanceConfig,
           String certificateIssuanceConfigId) {
     CreateCertificateIssuanceConfigRequest request =
@@ -4206,6 +4811,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateIssuanceConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4213,7 +4828,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CertificateIssuanceConfig certificateIssuanceConfig =
@@ -4232,7 +4847,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param certificateIssuanceConfig Required. A definition of the certificate issuance config to
    *     create.
    * @param certificateIssuanceConfigId Required. A user-provided name of the certificate config.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateIssuanceConfig, OperationMetadata>
       createCertificateIssuanceConfigAsync(
@@ -4252,6 +4866,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new CertificateIssuanceConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4259,7 +4883,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateIssuanceConfigRequest request =
    *       CreateCertificateIssuanceConfigRequest.newBuilder()
@@ -4273,7 +4897,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateIssuanceConfig, OperationMetadata>
       createCertificateIssuanceConfigAsync(CreateCertificateIssuanceConfigRequest request) {
@@ -4282,7 +4905,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CertificateIssuanceConfig in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateIssuanceConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new CertificateIssuanceConfig in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4291,7 +4923,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateIssuanceConfigRequest request =
    *       CreateCertificateIssuanceConfigRequest.newBuilder()
@@ -4316,7 +4948,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CertificateIssuanceConfig in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateIssuanceConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Creates a new CertificateIssuanceConfig in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4325,7 +4966,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateCertificateIssuanceConfigRequest request =
    *       CreateCertificateIssuanceConfigRequest.newBuilder()
@@ -4347,7 +4988,17 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateIssuanceConfig.
+   * Updates a CertificateIssuanceConfig.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4356,7 +5007,178 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
+   *   CertificateIssuanceConfig certificateIssuanceConfig =
+   *       CertificateIssuanceConfig.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   CertificateIssuanceConfig response =
+   *       certificateManagerClient
+   *           .updateCertificateIssuanceConfigAsync(certificateIssuanceConfig, updateMask)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param certificateIssuanceConfig Required. A definition of the certificate issuance config to
+   *     update.
+   * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
+   *     definition, see
+   *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask.
+   */
+  public final OperationFuture<CertificateIssuanceConfig, OperationMetadata>
+      updateCertificateIssuanceConfigAsync(
+          CertificateIssuanceConfig certificateIssuanceConfig, FieldMask updateMask) {
+    UpdateCertificateIssuanceConfigRequest request =
+        UpdateCertificateIssuanceConfigRequest.newBuilder()
+            .setCertificateIssuanceConfig(certificateIssuanceConfig)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateCertificateIssuanceConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates a CertificateIssuanceConfig.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
+   *   UpdateCertificateIssuanceConfigRequest request =
+   *       UpdateCertificateIssuanceConfigRequest.newBuilder()
+   *           .setCertificateIssuanceConfig(CertificateIssuanceConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   CertificateIssuanceConfig response =
+   *       certificateManagerClient.updateCertificateIssuanceConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<CertificateIssuanceConfig, OperationMetadata>
+      updateCertificateIssuanceConfigAsync(UpdateCertificateIssuanceConfigRequest request) {
+    return updateCertificateIssuanceConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateIssuanceConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a CertificateIssuanceConfig.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
+   *   UpdateCertificateIssuanceConfigRequest request =
+   *       UpdateCertificateIssuanceConfigRequest.newBuilder()
+   *           .setCertificateIssuanceConfig(CertificateIssuanceConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   OperationFuture<CertificateIssuanceConfig, OperationMetadata> future =
+   *       certificateManagerClient
+   *           .updateCertificateIssuanceConfigOperationCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   CertificateIssuanceConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          UpdateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
+      updateCertificateIssuanceConfigOperationCallable() {
+    return stub.updateCertificateIssuanceConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateIssuanceConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Updates a CertificateIssuanceConfig.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
+   *   UpdateCertificateIssuanceConfigRequest request =
+   *       UpdateCertificateIssuanceConfigRequest.newBuilder()
+   *           .setCertificateIssuanceConfig(CertificateIssuanceConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       certificateManagerClient.updateCertificateIssuanceConfigCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateCertificateIssuanceConfigRequest, Operation>
+      updateCertificateIssuanceConfigCallable() {
+    return stub.updateCertificateIssuanceConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a single CertificateIssuanceConfig.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CertificateIssuanceConfigName name =
    *       CertificateIssuanceConfigName.of(
@@ -4367,10 +5189,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate issuance config to delete. Must be in the
    *     format `projects/&#42;/locations/&#42;/certificateIssuanceConfigs/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateIssuanceConfigAsync(
-      CertificateIssuanceConfigName name) {
+      @Nullable CertificateIssuanceConfigName name) {
     DeleteCertificateIssuanceConfigRequest request =
         DeleteCertificateIssuanceConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4382,6 +5203,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single CertificateIssuanceConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4389,7 +5220,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name =
    *       CertificateIssuanceConfigName.of(
@@ -4401,7 +5232,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the certificate issuance config to delete. Must be in the
    *     format `projects/&#42;/locations/&#42;/certificateIssuanceConfigs/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateIssuanceConfigAsync(
       String name) {
@@ -4414,6 +5244,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single CertificateIssuanceConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4421,7 +5261,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateIssuanceConfigRequest request =
    *       DeleteCertificateIssuanceConfigRequest.newBuilder()
@@ -4435,7 +5275,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateIssuanceConfigAsync(
       DeleteCertificateIssuanceConfigRequest request) {
@@ -4444,7 +5283,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateIssuanceConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCertificateIssuanceConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single CertificateIssuanceConfig.
    *
    * <p>Sample code:
    *
@@ -4453,7 +5301,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateIssuanceConfigRequest request =
    *       DeleteCertificateIssuanceConfigRequest.newBuilder()
@@ -4478,7 +5326,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single CertificateIssuanceConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCertificateIssuanceConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Deletes a single CertificateIssuanceConfig.
    *
    * <p>Sample code:
    *
@@ -4487,7 +5344,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteCertificateIssuanceConfigRequest request =
    *       DeleteCertificateIssuanceConfigRequest.newBuilder()
@@ -4519,7 +5376,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TrustConfig element : certificateManagerClient.listTrustConfigs(parent).iterateAll()) {
@@ -4532,7 +5389,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTrustConfigsPagedResponse listTrustConfigs(LocationName parent) {
+  public final ListTrustConfigsPagedResponse listTrustConfigs(@Nullable LocationName parent) {
     ListTrustConfigsRequest request =
         ListTrustConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4551,7 +5408,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (TrustConfig element : certificateManagerClient.listTrustConfigs(parent).iterateAll()) {
@@ -4581,7 +5438,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListTrustConfigsRequest request =
    *       ListTrustConfigsRequest.newBuilder()
@@ -4615,7 +5472,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListTrustConfigsRequest request =
    *       ListTrustConfigsRequest.newBuilder()
@@ -4641,7 +5498,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists TrustConfigs in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTrustConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists TrustConfigs in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4650,7 +5514,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListTrustConfigsRequest request =
    *       ListTrustConfigsRequest.newBuilder()
@@ -4692,7 +5556,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   TrustConfigName name = TrustConfigName.of("[PROJECT]", "[LOCATION]", "[TRUST_CONFIG]");
    *   TrustConfig response = certificateManagerClient.getTrustConfig(name);
@@ -4703,7 +5567,7 @@ public class CertificateManagerClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/trustConfigs/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final TrustConfig getTrustConfig(TrustConfigName name) {
+  public final TrustConfig getTrustConfig(@Nullable TrustConfigName name) {
     GetTrustConfigRequest request =
         GetTrustConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTrustConfig(request);
@@ -4720,7 +5584,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name = TrustConfigName.of("[PROJECT]", "[LOCATION]", "[TRUST_CONFIG]").toString();
    *   TrustConfig response = certificateManagerClient.getTrustConfig(name);
@@ -4747,7 +5611,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetTrustConfigRequest request =
    *       GetTrustConfigRequest.newBuilder()
@@ -4766,7 +5630,13 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single TrustConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTrustConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateManagerSettings}.
+   *
+   * <p>Gets details of a single TrustConfig.
    *
    * <p>Sample code:
    *
@@ -4775,7 +5645,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetTrustConfigRequest request =
    *       GetTrustConfigRequest.newBuilder()
@@ -4796,6 +5666,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new TrustConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4803,7 +5683,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   TrustConfig trustConfig = TrustConfig.newBuilder().build();
@@ -4818,10 +5698,9 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param trustConfig Required. A definition of the TrustConfig to create.
    * @param trustConfigId Required. A user-provided name of the TrustConfig. Must match the regexp
    *     `[a-z0-9-]{1,63}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrustConfig, OperationMetadata> createTrustConfigAsync(
-      LocationName parent, TrustConfig trustConfig, String trustConfigId) {
+      @Nullable LocationName parent, TrustConfig trustConfig, String trustConfigId) {
     CreateTrustConfigRequest request =
         CreateTrustConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4835,6 +5714,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new TrustConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4842,7 +5731,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TrustConfig trustConfig = TrustConfig.newBuilder().build();
@@ -4857,7 +5746,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param trustConfig Required. A definition of the TrustConfig to create.
    * @param trustConfigId Required. A user-provided name of the TrustConfig. Must match the regexp
    *     `[a-z0-9-]{1,63}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrustConfig, OperationMetadata> createTrustConfigAsync(
       String parent, TrustConfig trustConfig, String trustConfigId) {
@@ -4874,6 +5762,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Creates a new TrustConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4881,7 +5779,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateTrustConfigRequest request =
    *       CreateTrustConfigRequest.newBuilder()
@@ -4894,7 +5792,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrustConfig, OperationMetadata> createTrustConfigAsync(
       CreateTrustConfigRequest request) {
@@ -4903,7 +5800,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TrustConfig in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTrustConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new TrustConfig in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4912,7 +5818,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateTrustConfigRequest request =
    *       CreateTrustConfigRequest.newBuilder()
@@ -4934,7 +5840,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TrustConfig in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTrustConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Creates a new TrustConfig in a given project and location.
    *
    * <p>Sample code:
    *
@@ -4943,7 +5857,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   CreateTrustConfigRequest request =
    *       CreateTrustConfigRequest.newBuilder()
@@ -4966,6 +5880,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a TrustConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4973,7 +5897,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   TrustConfig trustConfig = TrustConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4986,7 +5910,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrustConfig, OperationMetadata> updateTrustConfigAsync(
       TrustConfig trustConfig, FieldMask updateMask) {
@@ -5002,6 +5925,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Updates a TrustConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5009,7 +5942,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateTrustConfigRequest request =
    *       UpdateTrustConfigRequest.newBuilder()
@@ -5021,7 +5954,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TrustConfig, OperationMetadata> updateTrustConfigAsync(
       UpdateTrustConfigRequest request) {
@@ -5030,7 +5962,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a TrustConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTrustConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a TrustConfig.
    *
    * <p>Sample code:
    *
@@ -5039,7 +5980,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateTrustConfigRequest request =
    *       UpdateTrustConfigRequest.newBuilder()
@@ -5060,7 +6001,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a TrustConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTrustConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Updates a TrustConfig.
    *
    * <p>Sample code:
    *
@@ -5069,7 +6018,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   UpdateTrustConfigRequest request =
    *       UpdateTrustConfigRequest.newBuilder()
@@ -5091,6 +6040,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single TrustConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5098,7 +6057,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   TrustConfigName name = TrustConfigName.of("[PROJECT]", "[LOCATION]", "[TRUST_CONFIG]");
    *   certificateManagerClient.deleteTrustConfigAsync(name).get();
@@ -5107,10 +6066,9 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the TrustConfig to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/trustConfigs/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTrustConfigAsync(
-      TrustConfigName name) {
+      @Nullable TrustConfigName name) {
     DeleteTrustConfigRequest request =
         DeleteTrustConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5122,6 +6080,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single TrustConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5129,7 +6097,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   String name = TrustConfigName.of("[PROJECT]", "[LOCATION]", "[TRUST_CONFIG]").toString();
    *   certificateManagerClient.deleteTrustConfigAsync(name).get();
@@ -5138,7 +6106,6 @@ public class CertificateManagerClient implements BackgroundResource {
    *
    * @param name Required. A name of the TrustConfig to delete. Must be in the format
    *     `projects/&#42;/locations/&#42;/trustConfigs/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTrustConfigAsync(String name) {
     DeleteTrustConfigRequest request = DeleteTrustConfigRequest.newBuilder().setName(name).build();
@@ -5149,6 +6116,16 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Deletes a single TrustConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5156,7 +6133,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteTrustConfigRequest request =
    *       DeleteTrustConfigRequest.newBuilder()
@@ -5168,7 +6145,6 @@ public class CertificateManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTrustConfigAsync(
       DeleteTrustConfigRequest request) {
@@ -5177,7 +6153,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single TrustConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTrustConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single TrustConfig.
    *
    * <p>Sample code:
    *
@@ -5186,7 +6171,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteTrustConfigRequest request =
    *       DeleteTrustConfigRequest.newBuilder()
@@ -5207,7 +6192,15 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single TrustConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTrustConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateManagerSettings}.
+   *
+   * <p>Deletes a single TrustConfig.
    *
    * <p>Sample code:
    *
@@ -5216,7 +6209,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   DeleteTrustConfigRequest request =
    *       DeleteTrustConfigRequest.newBuilder()
@@ -5238,6 +6231,18 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5245,7 +6250,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5271,6 +6276,18 @@ public class CertificateManagerClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5278,7 +6295,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5303,7 +6320,26 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateManagerSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -5312,7 +6348,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5352,7 +6388,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = certificateManagerClient.getLocation(request);
@@ -5368,7 +6404,13 @@ public class CertificateManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -5377,7 +6419,7 @@ public class CertificateManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateManagerClient certificateManagerClient = CertificateManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -5450,8 +6492,9 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificatesRequest, ListCertificatesResponse, Certificate, ListCertificatesPage> {
 
     private ListCertificatesPage(
-        PageContext<ListCertificatesRequest, ListCertificatesResponse, Certificate> context,
-        ListCertificatesResponse response) {
+        @Nullable PageContext<ListCertificatesRequest, ListCertificatesResponse, Certificate>
+            context,
+        @Nullable ListCertificatesResponse response) {
       super(context, response);
     }
 
@@ -5461,14 +6504,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificatesPage createPage(
-        PageContext<ListCertificatesRequest, ListCertificatesResponse, Certificate> context,
-        ListCertificatesResponse response) {
+        @Nullable PageContext<ListCertificatesRequest, ListCertificatesResponse, Certificate>
+            context,
+        @Nullable ListCertificatesResponse response) {
       return new ListCertificatesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCertificatesPage> createPageAsync(
-        PageContext<ListCertificatesRequest, ListCertificatesResponse, Certificate> context,
+        @Nullable PageContext<ListCertificatesRequest, ListCertificatesResponse, Certificate>
+            context,
         ApiFuture<ListCertificatesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5483,7 +6528,7 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificatesFixedSizeCollection> {
 
     private ListCertificatesFixedSizeCollection(
-        List<ListCertificatesPage> pages, int collectionSize) {
+        @Nullable List<ListCertificatesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5493,7 +6538,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificatesFixedSizeCollection createCollection(
-        List<ListCertificatesPage> pages, int collectionSize) {
+        @Nullable List<ListCertificatesPage> pages, int collectionSize) {
       return new ListCertificatesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5531,9 +6576,10 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificateMapsPage> {
 
     private ListCertificateMapsPage(
-        PageContext<ListCertificateMapsRequest, ListCertificateMapsResponse, CertificateMap>
+        @Nullable
+            PageContext<ListCertificateMapsRequest, ListCertificateMapsResponse, CertificateMap>
             context,
-        ListCertificateMapsResponse response) {
+        @Nullable ListCertificateMapsResponse response) {
       super(context, response);
     }
 
@@ -5543,15 +6589,17 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificateMapsPage createPage(
-        PageContext<ListCertificateMapsRequest, ListCertificateMapsResponse, CertificateMap>
+        @Nullable
+            PageContext<ListCertificateMapsRequest, ListCertificateMapsResponse, CertificateMap>
             context,
-        ListCertificateMapsResponse response) {
+        @Nullable ListCertificateMapsResponse response) {
       return new ListCertificateMapsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCertificateMapsPage> createPageAsync(
-        PageContext<ListCertificateMapsRequest, ListCertificateMapsResponse, CertificateMap>
+        @Nullable
+            PageContext<ListCertificateMapsRequest, ListCertificateMapsResponse, CertificateMap>
             context,
         ApiFuture<ListCertificateMapsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5567,7 +6615,7 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificateMapsFixedSizeCollection> {
 
     private ListCertificateMapsFixedSizeCollection(
-        List<ListCertificateMapsPage> pages, int collectionSize) {
+        @Nullable List<ListCertificateMapsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5577,7 +6625,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificateMapsFixedSizeCollection createCollection(
-        List<ListCertificateMapsPage> pages, int collectionSize) {
+        @Nullable List<ListCertificateMapsPage> pages, int collectionSize) {
       return new ListCertificateMapsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5618,12 +6666,13 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificateMapEntriesPage> {
 
     private ListCertificateMapEntriesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCertificateMapEntriesRequest,
                 ListCertificateMapEntriesResponse,
                 CertificateMapEntry>
             context,
-        ListCertificateMapEntriesResponse response) {
+        @Nullable ListCertificateMapEntriesResponse response) {
       super(context, response);
     }
 
@@ -5633,18 +6682,20 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificateMapEntriesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCertificateMapEntriesRequest,
                 ListCertificateMapEntriesResponse,
                 CertificateMapEntry>
             context,
-        ListCertificateMapEntriesResponse response) {
+        @Nullable ListCertificateMapEntriesResponse response) {
       return new ListCertificateMapEntriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCertificateMapEntriesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCertificateMapEntriesRequest,
                 ListCertificateMapEntriesResponse,
                 CertificateMapEntry>
@@ -5663,7 +6714,7 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificateMapEntriesFixedSizeCollection> {
 
     private ListCertificateMapEntriesFixedSizeCollection(
-        List<ListCertificateMapEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListCertificateMapEntriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5673,7 +6724,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificateMapEntriesFixedSizeCollection createCollection(
-        List<ListCertificateMapEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListCertificateMapEntriesPage> pages, int collectionSize) {
       return new ListCertificateMapEntriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5711,9 +6762,11 @@ public class CertificateManagerClient implements BackgroundResource {
           ListDnsAuthorizationsPage> {
 
     private ListDnsAuthorizationsPage(
-        PageContext<ListDnsAuthorizationsRequest, ListDnsAuthorizationsResponse, DnsAuthorization>
+        @Nullable
+            PageContext<
+                ListDnsAuthorizationsRequest, ListDnsAuthorizationsResponse, DnsAuthorization>
             context,
-        ListDnsAuthorizationsResponse response) {
+        @Nullable ListDnsAuthorizationsResponse response) {
       super(context, response);
     }
 
@@ -5723,15 +6776,19 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListDnsAuthorizationsPage createPage(
-        PageContext<ListDnsAuthorizationsRequest, ListDnsAuthorizationsResponse, DnsAuthorization>
+        @Nullable
+            PageContext<
+                ListDnsAuthorizationsRequest, ListDnsAuthorizationsResponse, DnsAuthorization>
             context,
-        ListDnsAuthorizationsResponse response) {
+        @Nullable ListDnsAuthorizationsResponse response) {
       return new ListDnsAuthorizationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDnsAuthorizationsPage> createPageAsync(
-        PageContext<ListDnsAuthorizationsRequest, ListDnsAuthorizationsResponse, DnsAuthorization>
+        @Nullable
+            PageContext<
+                ListDnsAuthorizationsRequest, ListDnsAuthorizationsResponse, DnsAuthorization>
             context,
         ApiFuture<ListDnsAuthorizationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5747,7 +6804,7 @@ public class CertificateManagerClient implements BackgroundResource {
           ListDnsAuthorizationsFixedSizeCollection> {
 
     private ListDnsAuthorizationsFixedSizeCollection(
-        List<ListDnsAuthorizationsPage> pages, int collectionSize) {
+        @Nullable List<ListDnsAuthorizationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5757,7 +6814,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListDnsAuthorizationsFixedSizeCollection createCollection(
-        List<ListDnsAuthorizationsPage> pages, int collectionSize) {
+        @Nullable List<ListDnsAuthorizationsPage> pages, int collectionSize) {
       return new ListDnsAuthorizationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5799,12 +6856,13 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificateIssuanceConfigsPage> {
 
     private ListCertificateIssuanceConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCertificateIssuanceConfigsRequest,
                 ListCertificateIssuanceConfigsResponse,
                 CertificateIssuanceConfig>
             context,
-        ListCertificateIssuanceConfigsResponse response) {
+        @Nullable ListCertificateIssuanceConfigsResponse response) {
       super(context, response);
     }
 
@@ -5814,18 +6872,20 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificateIssuanceConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCertificateIssuanceConfigsRequest,
                 ListCertificateIssuanceConfigsResponse,
                 CertificateIssuanceConfig>
             context,
-        ListCertificateIssuanceConfigsResponse response) {
+        @Nullable ListCertificateIssuanceConfigsResponse response) {
       return new ListCertificateIssuanceConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCertificateIssuanceConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCertificateIssuanceConfigsRequest,
                 ListCertificateIssuanceConfigsResponse,
                 CertificateIssuanceConfig>
@@ -5844,7 +6904,7 @@ public class CertificateManagerClient implements BackgroundResource {
           ListCertificateIssuanceConfigsFixedSizeCollection> {
 
     private ListCertificateIssuanceConfigsFixedSizeCollection(
-        List<ListCertificateIssuanceConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListCertificateIssuanceConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5854,7 +6914,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListCertificateIssuanceConfigsFixedSizeCollection createCollection(
-        List<ListCertificateIssuanceConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListCertificateIssuanceConfigsPage> pages, int collectionSize) {
       return new ListCertificateIssuanceConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5888,8 +6948,9 @@ public class CertificateManagerClient implements BackgroundResource {
           ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig, ListTrustConfigsPage> {
 
     private ListTrustConfigsPage(
-        PageContext<ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig> context,
-        ListTrustConfigsResponse response) {
+        @Nullable PageContext<ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig>
+            context,
+        @Nullable ListTrustConfigsResponse response) {
       super(context, response);
     }
 
@@ -5899,14 +6960,16 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListTrustConfigsPage createPage(
-        PageContext<ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig> context,
-        ListTrustConfigsResponse response) {
+        @Nullable PageContext<ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig>
+            context,
+        @Nullable ListTrustConfigsResponse response) {
       return new ListTrustConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTrustConfigsPage> createPageAsync(
-        PageContext<ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig> context,
+        @Nullable PageContext<ListTrustConfigsRequest, ListTrustConfigsResponse, TrustConfig>
+            context,
         ApiFuture<ListTrustConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5921,7 +6984,7 @@ public class CertificateManagerClient implements BackgroundResource {
           ListTrustConfigsFixedSizeCollection> {
 
     private ListTrustConfigsFixedSizeCollection(
-        List<ListTrustConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListTrustConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5931,7 +6994,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListTrustConfigsFixedSizeCollection createCollection(
-        List<ListTrustConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListTrustConfigsPage> pages, int collectionSize) {
       return new ListTrustConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5965,8 +7028,8 @@ public class CertificateManagerClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -5976,14 +7039,14 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5997,7 +7060,8 @@ public class CertificateManagerClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6007,7 +7071,7 @@ public class CertificateManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

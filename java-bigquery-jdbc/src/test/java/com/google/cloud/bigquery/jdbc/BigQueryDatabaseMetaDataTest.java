@@ -23,17 +23,25 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTimeoutPreemptively;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
 import com.google.api.gax.paging.Page;
 import com.google.cloud.bigquery.*;
-import com.google.cloud.bigquery.BigQuery.RoutineListOption;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
-import com.google.cloud.bigquery.jdbc.BigQueryJdbcTypeMappings.ColumnTypeInfo;
+import com.google.cloud.bigquery.jdbc.BigQueryDatabaseMetaData.EffectiveScope;
+import com.google.cloud.bigquery.jdbc.BigQueryTypeRegistry.ColumnTypeInfo;
+import io.opentelemetry.api.common.AttributeKey;
+import io.opentelemetry.api.trace.StatusCode;
+import io.opentelemetry.context.Context;
+import io.opentelemetry.sdk.testing.junit5.OpenTelemetryExtension;
+import io.opentelemetry.sdk.trace.data.SpanData;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.DatabaseMetaData;
@@ -42,20 +50,28 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.time.Duration;
 import java.util.*;
-import java.util.concurrent.Callable;
-import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.ArgumentCaptor;
+import org.mockito.InOrder;
 
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class BigQueryDatabaseMetaDataTest {
+
+  @RegisterExtension
+  public static final OpenTelemetryExtension otelTesting = OpenTelemetryExtension.create();
 
   private BigQueryConnection bigQueryConnection;
   private BigQueryDatabaseMetaData dbMetadata;
@@ -72,6 +88,22 @@ public class BigQueryDatabaseMetaDataTest {
     when(bigQueryConnection.getConnectionUrl()).thenReturn("jdbc:bigquery://test-project");
     when(bigQueryConnection.getBigQuery()).thenReturn(bigqueryClient);
     when(bigQueryConnection.createStatement()).thenReturn(mockStatement);
+    when(bigQueryConnection.getConnectionId()).thenReturn("test-connection-id");
+    when(bigQueryConnection.getTracer())
+        .thenReturn(
+            otelTesting
+                .getOpenTelemetry()
+                .getTracer(BigQueryJdbcOpenTelemetry.INSTRUMENTATION_SCOPE_NAME));
+    when(bigQueryConnection.getOtelContext()).thenReturn(Context.current());
+
+    Page<Dataset> datasetPageMock = mock(Page.class, withSettings().withoutAnnotations());
+    when(bigqueryClient.listDatasets(anyString(), any())).thenReturn(datasetPageMock);
+
+    Page<Table> tablePageMock = mock(Page.class, withSettings().withoutAnnotations());
+    when(bigqueryClient.listTables(any(DatasetId.class), any())).thenReturn(tablePageMock);
+
+    Table mockTable = mock(Table.class);
+    when(bigqueryClient.getTable(any(TableId.class))).thenReturn(mockTable);
     when(bigQueryConnection.getMetadataExecutor()).thenReturn(metadataExecutor);
     when(bigQueryConnection.getExecutorService()).thenReturn(metadataExecutor);
 
@@ -157,105 +189,6 @@ public class BigQueryDatabaseMetaDataTest {
     assertEquals("Dataset", dbMetadata.getSchemaTerm());
     assertEquals("Procedure", dbMetadata.getProcedureTerm());
     assertEquals("Project", dbMetadata.getCatalogTerm());
-  }
-
-  @Test
-  public void testNeedsListing() {
-    assertTrue(dbMetadata.needsListing(null), "Null pattern should require listing");
-    assertTrue(dbMetadata.needsListing("abc%def"), "Pattern with % should require listing");
-    assertTrue(dbMetadata.needsListing("abc_def"), "Pattern with _ should require listing");
-    assertTrue(dbMetadata.needsListing("a%c_d%f"), "Pattern with both wildcards");
-    assertFalse(dbMetadata.needsListing(""), "Empty pattern should not require listing");
-    assertFalse(dbMetadata.needsListing("exactName"), "Pattern without wildcards");
-  }
-
-  @Test
-  public void testCompileSqlLikePattern() {
-    // Null input -> Null pattern
-    assertNull(dbMetadata.compileSqlLikePattern(null));
-
-    // Empty input -> Pattern matching nothing ($^)
-    Pattern emptyPattern = dbMetadata.compileSqlLikePattern("");
-    assertNotNull(emptyPattern);
-    assertFalse(emptyPattern.matcher("").matches());
-    assertFalse(emptyPattern.matcher("a").matches());
-    assertEquals("(?!)", emptyPattern.pattern());
-
-    // Exact match
-    Pattern exactPattern = dbMetadata.compileSqlLikePattern("tableName");
-    assertNotNull(exactPattern);
-    assertTrue(exactPattern.matcher("tableName").matches());
-    assertTrue(exactPattern.matcher("TABLENAME").matches());
-    assertFalse(exactPattern.matcher("tableNameX").matches());
-    assertFalse(exactPattern.matcher("XtableName").matches());
-
-    // Percent wildcard (%) -> .*
-    Pattern percentPattern = dbMetadata.compileSqlLikePattern("table%");
-    assertNotNull(percentPattern);
-    assertTrue(percentPattern.matcher("table").matches());
-    assertTrue(percentPattern.matcher("tableName").matches());
-    assertTrue(percentPattern.matcher("TABLE_123").matches());
-    assertFalse(percentPattern.matcher("myTable").matches());
-
-    Pattern percentPattern2 = dbMetadata.compileSqlLikePattern("%Name");
-    assertNotNull(percentPattern2);
-    assertTrue(percentPattern2.matcher("Name").matches());
-    assertTrue(percentPattern2.matcher("tableName").matches());
-    assertTrue(percentPattern2.matcher("VIEW_NAME").matches());
-    assertFalse(percentPattern2.matcher("NameSuffix").matches());
-
-    Pattern percentPattern3 = dbMetadata.compileSqlLikePattern("ta%le");
-    assertNotNull(percentPattern3);
-    assertTrue(percentPattern3.matcher("table").matches());
-    assertTrue(percentPattern3.matcher("TALLE").matches());
-    assertTrue(percentPattern3.matcher("tale").matches());
-    assertFalse(percentPattern3.matcher("table123").matches());
-
-    // Underscore wildcard (_) -> .
-    Pattern underscorePattern = dbMetadata.compileSqlLikePattern("t_ble");
-    assertNotNull(underscorePattern);
-    assertTrue(underscorePattern.matcher("table").matches());
-    assertTrue(underscorePattern.matcher("tAble").matches());
-    assertTrue(underscorePattern.matcher("tXble").matches());
-    assertFalse(underscorePattern.matcher("tble").matches());
-    assertFalse(underscorePattern.matcher("taable").matches());
-
-    // Mixed wildcards
-    Pattern mixedPattern = dbMetadata.compileSqlLikePattern("data_%_set%");
-    assertNotNull(mixedPattern);
-    assertTrue(mixedPattern.matcher("data_1_set").matches());
-    assertTrue(mixedPattern.matcher("data_foo_set_bar").matches());
-    assertTrue(mixedPattern.matcher("DATA_X_SET").matches());
-    assertFalse(mixedPattern.matcher("dataset").matches());
-    assertFalse(mixedPattern.matcher("data_set").matches());
-
-    // Escaping regex metacharacters
-    Pattern dotPattern = dbMetadata.compileSqlLikePattern("version_1.0");
-    assertNotNull(dotPattern);
-    assertTrue(dotPattern.matcher("version_1.0").matches());
-    assertFalse(dotPattern.matcher("version_1X0").matches());
-
-    Pattern bracketPattern = dbMetadata.compileSqlLikePattern("array[0]");
-    assertNotNull(bracketPattern);
-    assertTrue(bracketPattern.matcher("array[0]").matches());
-    assertFalse(bracketPattern.matcher("array_0_").matches());
-
-    // Escaped wildcards
-    Pattern escapedUnderscore = dbMetadata.compileSqlLikePattern("test\\_table");
-    assertNotNull(escapedUnderscore);
-    assertTrue(escapedUnderscore.matcher("test_table").matches());
-    assertFalse(escapedUnderscore.matcher("test1table").matches());
-
-    Pattern escapedPercent = dbMetadata.compileSqlLikePattern("100\\%discount");
-    assertNotNull(escapedPercent);
-    assertTrue(escapedPercent.matcher("100%discount").matches());
-    assertFalse(escapedPercent.matcher("100PERCENTdiscount").matches());
-
-    // Escape character at the end
-    Pattern escapeLast = dbMetadata.compileSqlLikePattern("test\\");
-    assertNotNull(escapeLast);
-    assertTrue(escapeLast.matcher("test\\").matches());
-    assertFalse(escapeLast.matcher("test").matches());
   }
 
   @Test
@@ -430,6 +363,67 @@ public class BigQueryDatabaseMetaDataTest {
     assertNull(infoArray.columnSize);
     assertNull(infoArray.decimalDigits);
     assertNull(infoArray.numPrecRadix);
+  }
+
+  @Test
+  public void testMapBigQueryTypeToJdbc_timestampPicos_whenEnabled() {
+    when(bigQueryConnection.isEnableTimestampPicos()).thenReturn(true);
+    Field fieldTimestampPicos =
+        Field.newBuilder("picos_ts", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    ColumnTypeInfo info = dbMetadata.mapBigQueryTypeToJdbc(fieldTimestampPicos);
+    assertEquals(Types.VARCHAR, info.jdbcType);
+    assertEquals(BigQueryTemporalUtility.TIMESTAMP_PICOSECONDS_TYPE_NAME, info.typeName);
+    assertEquals(Integer.valueOf(32), info.columnSize);
+    assertEquals(Integer.valueOf(12), info.decimalDigits);
+    assertNull(info.numPrecRadix);
+  }
+
+  @Test
+  public void testMapBigQueryTypeToJdbc_timestampPicos_whenDisabled() {
+    when(bigQueryConnection.isEnableTimestampPicos()).thenReturn(false);
+    Field fieldTimestampPicos =
+        Field.newBuilder("picos_ts", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(12L)
+            .build();
+    ColumnTypeInfo info = dbMetadata.mapBigQueryTypeToJdbc(fieldTimestampPicos);
+    assertEquals(Types.TIMESTAMP, info.jdbcType);
+    assertEquals("TIMESTAMP", info.typeName);
+    assertEquals(Integer.valueOf(26), info.columnSize);
+    assertEquals(Integer.valueOf(6), info.decimalDigits);
+    assertNull(info.numPrecRadix);
+  }
+
+  @Test
+  public void testMapBigQueryTypeToJdbc_repeatedTimestampPicos_remainsArray() {
+    when(bigQueryConnection.isEnableTimestampPicos()).thenReturn(true);
+    Field fieldRepeatedTimestampPicos =
+        Field.newBuilder("picos_array", StandardSQLTypeName.TIMESTAMP)
+            .setMode(Field.Mode.REPEATED)
+            .setTimestampPrecision(12L)
+            .build();
+    ColumnTypeInfo info = dbMetadata.mapBigQueryTypeToJdbc(fieldRepeatedTimestampPicos);
+    assertEquals(Types.ARRAY, info.jdbcType);
+    assertEquals("ARRAY", info.typeName);
+    assertNull(info.columnSize);
+    assertNull(info.decimalDigits);
+    assertNull(info.numPrecRadix);
+  }
+
+  @Test
+  public void testMapBigQueryTypeToJdbc_standardTimestamp_whenPicosEnabled() {
+    when(bigQueryConnection.isEnableTimestampPicos()).thenReturn(true);
+    Field fieldStandardTimestamp =
+        Field.newBuilder("standard_ts", StandardSQLTypeName.TIMESTAMP)
+            .setTimestampPrecision(6L)
+            .build();
+    ColumnTypeInfo info = dbMetadata.mapBigQueryTypeToJdbc(fieldStandardTimestamp);
+    assertEquals(Types.TIMESTAMP, info.jdbcType);
+    assertEquals("TIMESTAMP", info.typeName);
+    assertEquals(Integer.valueOf(26), info.columnSize);
+    assertEquals(Integer.valueOf(6), info.decimalDigits);
+    assertNull(info.numPrecRadix);
   }
 
   @Test
@@ -640,48 +634,57 @@ public class BigQueryDatabaseMetaDataTest {
     results.add(createTableRow(null, "sch_b", "table_0", "TABLE", schemaFields));
     results.add(createTableRow("cat_a", "sch_z", "table_0", "TABLE", schemaFields));
     results.add(createTableRow("cat_a", null, "view_0", "VIEW", schemaFields));
+    results.add(
+        createTableRow("cat_a", "sch_a", "RetailGraph.Product", "GRAPH TABLE", schemaFields));
 
     Comparator<FieldValueList> comparator = dbMetadata.defineGetTablesComparator(schemaFields);
     dbMetadata.sortResults(results, comparator, "getTables", dbMetadata.LOG);
 
-    // Expected order: TABLEs first, then VIEWs. Within type, sort by CAT, SCHEM, NAME
-    assertEquals(6, results.size());
+    // Expected order: GRAPH TABLE first, then TABLEs, then VIEWs. Within type, sort by CAT, SCHEM,
+    // NAME
+    assertEquals(7, results.size());
 
-    // 1. Null cat, sch_b, table_0, TABLE
-    assertTrue(results.get(0).get("TABLE_CAT").isNull(), "Row 0 TABLE_CAT should be null");
-    assertEquals("sch_b", results.get(0).get("TABLE_SCHEM").getStringValue());
-    assertEquals("table_0", results.get(0).get("TABLE_NAME").getStringValue());
-    assertEquals("TABLE", results.get(0).get("TABLE_TYPE").getStringValue());
+    // 1. cat_a, sch_a, RetailGraph.Product, GRAPH TABLE
+    assertEquals("cat_a", results.get(0).get("TABLE_CAT").getStringValue());
+    assertEquals("sch_a", results.get(0).get("TABLE_SCHEM").getStringValue());
+    assertEquals("RetailGraph.Product", results.get(0).get("TABLE_NAME").getStringValue());
+    assertEquals("GRAPH TABLE", results.get(0).get("TABLE_TYPE").getStringValue());
 
-    // 2. cat_a, sch_c, table_2, TABLE
-    assertEquals("cat_a", results.get(1).get("TABLE_CAT").getStringValue());
-    assertEquals("sch_c", results.get(1).get("TABLE_SCHEM").getStringValue());
-    assertEquals("table_2", results.get(1).get("TABLE_NAME").getStringValue());
+    // 2. Null cat, sch_b, table_0, TABLE
+    assertTrue(results.get(1).get("TABLE_CAT").isNull(), "Row 1 TABLE_CAT should be null");
+    assertEquals("sch_b", results.get(1).get("TABLE_SCHEM").getStringValue());
+    assertEquals("table_0", results.get(1).get("TABLE_NAME").getStringValue());
     assertEquals("TABLE", results.get(1).get("TABLE_TYPE").getStringValue());
 
-    // 3. cat_a, sch_z, table_0, TABLE
+    // 3. cat_a, sch_c, table_2, TABLE
     assertEquals("cat_a", results.get(2).get("TABLE_CAT").getStringValue());
-    assertEquals("sch_z", results.get(2).get("TABLE_SCHEM").getStringValue());
-    assertEquals("table_0", results.get(2).get("TABLE_NAME").getStringValue());
+    assertEquals("sch_c", results.get(2).get("TABLE_SCHEM").getStringValue());
+    assertEquals("table_2", results.get(2).get("TABLE_NAME").getStringValue());
     assertEquals("TABLE", results.get(2).get("TABLE_TYPE").getStringValue());
 
-    // 4. cat_a, sch_z, table_1, TABLE
+    // 4. cat_a, sch_z, table_0, TABLE
     assertEquals("cat_a", results.get(3).get("TABLE_CAT").getStringValue());
     assertEquals("sch_z", results.get(3).get("TABLE_SCHEM").getStringValue());
-    assertEquals("table_1", results.get(3).get("TABLE_NAME").getStringValue());
+    assertEquals("table_0", results.get(3).get("TABLE_NAME").getStringValue());
     assertEquals("TABLE", results.get(3).get("TABLE_TYPE").getStringValue());
 
-    // 5. cat_a, null, view_0, VIEW
+    // 5. cat_a, sch_z, table_1, TABLE
     assertEquals("cat_a", results.get(4).get("TABLE_CAT").getStringValue());
-    assertTrue(results.get(4).get("TABLE_SCHEM").isNull(), "Row 4 TABLE_SCHEM should be null");
-    assertEquals("view_0", results.get(4).get("TABLE_NAME").getStringValue());
-    assertEquals("VIEW", results.get(4).get("TABLE_TYPE").getStringValue());
+    assertEquals("sch_z", results.get(4).get("TABLE_SCHEM").getStringValue());
+    assertEquals("table_1", results.get(4).get("TABLE_NAME").getStringValue());
+    assertEquals("TABLE", results.get(4).get("TABLE_TYPE").getStringValue());
 
-    // 6. cat_b, sch_a, view_1, VIEW
-    assertEquals("cat_b", results.get(5).get("TABLE_CAT").getStringValue());
-    assertEquals("sch_a", results.get(5).get("TABLE_SCHEM").getStringValue());
-    assertEquals("view_1", results.get(5).get("TABLE_NAME").getStringValue());
+    // 6. cat_a, null, view_0, VIEW
+    assertEquals("cat_a", results.get(5).get("TABLE_CAT").getStringValue());
+    assertTrue(results.get(5).get("TABLE_SCHEM").isNull(), "Row 5 TABLE_SCHEM should be null");
+    assertEquals("view_0", results.get(5).get("TABLE_NAME").getStringValue());
     assertEquals("VIEW", results.get(5).get("TABLE_TYPE").getStringValue());
+
+    // 7. cat_b, sch_a, view_1, VIEW
+    assertEquals("cat_b", results.get(6).get("TABLE_CAT").getStringValue());
+    assertEquals("sch_a", results.get(6).get("TABLE_SCHEM").getStringValue());
+    assertEquals("view_1", results.get(6).get("TABLE_NAME").getStringValue());
+    assertEquals("VIEW", results.get(6).get("TABLE_TYPE").getStringValue());
   }
 
   @Test
@@ -730,7 +733,7 @@ public class BigQueryDatabaseMetaDataTest {
     String schemaName = "dataset_beta";
     Dataset dataset = mockBigQueryDataset(catalog, schemaName);
 
-    dbMetadata.processSchemaInfo(dataset, collectedResults, resultSchemaFields);
+    dbMetadata.processSchemaInfo(dataset.getDatasetId(), collectedResults, resultSchemaFields);
 
     assertEquals(1, collectedResults.size());
     FieldValueList row = collectedResults.get(0);
@@ -1009,13 +1012,10 @@ public class BigQueryDatabaseMetaDataTest {
     Routine func1 = mockBigQueryRoutine(catalog, schema, "func_123", "FUNCTION", "f1");
     Routine otherProc = mockBigQueryRoutine(catalog, schema, "another_proc", "PROCEDURE", "p3");
 
-    Page<Routine> page = mock(Page.class);
+    Page<Routine> page = mock(Page.class, withSettings().withoutAnnotations());
     when(page.iterateAll()).thenReturn(Arrays.asList(proc1, func1, proc2, otherProc));
-    when(bigqueryClient.listRoutines(eq(datasetId), any(BigQuery.RoutineListOption.class)))
+    when(bigqueryClient.listRoutines(eq(datasetId), any(BigQuery.RoutineListOption[].class)))
         .thenReturn(page);
-
-    Pattern regex = dbMetadata.compileSqlLikePattern(pattern);
-    assertNotNull(regex);
 
     List<Routine> results =
         dbMetadata.findMatchingBigQueryObjects(
@@ -1026,11 +1026,12 @@ public class BigQueryDatabaseMetaDataTest {
                     RoutineId.of(datasetId.getProject(), datasetId.getDataset(), name)),
             (rt) -> rt.getRoutineId().getRoutine(),
             pattern,
-            regex,
-            dbMetadata.LOG);
+            null,
+            SqlLikePattern.compileCaseSensitive(pattern),
+            false);
 
     verify(bigqueryClient, times(1))
-        .listRoutines(eq(datasetId), any(BigQuery.RoutineListOption.class));
+        .listRoutines(eq(datasetId), any(BigQuery.RoutineListOption[].class));
     verify(bigqueryClient, never()).getRoutine(any(RoutineId.class));
 
     assertNotNull(results);
@@ -1053,12 +1054,11 @@ public class BigQueryDatabaseMetaDataTest {
     Routine proc1 = mockBigQueryRoutine(catalog, schema, "proc_abc", "PROCEDURE", "p1");
     Routine func1 = mockBigQueryRoutine(catalog, schema, "func_123", "FUNCTION", "f1");
 
-    Page<Routine> page = mock(Page.class);
+    Page<Routine> page = mock(Page.class, withSettings().withoutAnnotations());
     when(page.iterateAll()).thenReturn(Arrays.asList(proc1, func1));
-    when(bigqueryClient.listRoutines(eq(datasetId), any(BigQuery.RoutineListOption.class)))
+    when(bigqueryClient.listRoutines(eq(datasetId), any(BigQuery.RoutineListOption[].class)))
         .thenReturn(page);
 
-    Pattern regex = dbMetadata.compileSqlLikePattern(pattern);
     List<Routine> results =
         dbMetadata.findMatchingBigQueryObjects(
             "Routine",
@@ -1068,11 +1068,12 @@ public class BigQueryDatabaseMetaDataTest {
                     RoutineId.of(datasetId.getProject(), datasetId.getDataset(), name)),
             (rt) -> rt.getRoutineId().getRoutine(),
             pattern,
-            regex,
-            dbMetadata.LOG);
+            null,
+            SqlLikePattern.compileCaseSensitive(pattern),
+            false);
 
     verify(bigqueryClient, times(1))
-        .listRoutines(eq(datasetId), any(BigQuery.RoutineListOption.class));
+        .listRoutines(eq(datasetId), any(BigQuery.RoutineListOption[].class));
 
     assertNotNull(results);
     List<Routine> resultList = new ArrayList<>(results);
@@ -1092,7 +1093,6 @@ public class BigQueryDatabaseMetaDataTest {
     Routine mockRoutine = mockBigQueryRoutine(catalog, schema, procNameExact, "PROCEDURE", "desc");
 
     when(bigqueryClient.getRoutine(eq(routineId))).thenReturn(mockRoutine);
-    Pattern regex = dbMetadata.compileSqlLikePattern(procNameExact);
 
     List<Routine> results =
         dbMetadata.findMatchingBigQueryObjects(
@@ -1103,17 +1103,73 @@ public class BigQueryDatabaseMetaDataTest {
                     RoutineId.of(datasetId.getProject(), datasetId.getDataset(), name)),
             (rt) -> rt.getRoutineId().getRoutine(),
             procNameExact,
-            regex,
-            dbMetadata.LOG);
+            procNameExact,
+            null,
+            false);
 
     verify(bigqueryClient, times(1)).getRoutine(eq(routineId));
     verify(bigqueryClient, never())
-        .listRoutines(any(DatasetId.class), any(BigQuery.RoutineListOption.class));
+        .listRoutines(any(DatasetId.class), any(BigQuery.RoutineListOption[].class));
 
     assertNotNull(results);
     List<Routine> resultList = new ArrayList<>(results);
     assertEquals(1, resultList.size());
     assertSame(mockRoutine, resultList.get(0));
+  }
+
+  private List<Table> invokeFindMatchingObjectsWithException(
+      BigQueryException bqe, String pattern, boolean throwOn404) throws Exception {
+    String literal = SqlLikePattern.literalOrNull(pattern);
+    SqlLikePattern matcher =
+        (literal == null) ? SqlLikePattern.compileCaseSensitive(pattern) : null;
+    return dbMetadata.findMatchingBigQueryObjects(
+        "Table",
+        () -> {
+          throw bqe;
+        },
+        (name) -> {
+          throw bqe;
+        },
+        (table) -> "name",
+        pattern,
+        literal,
+        matcher,
+        throwOn404);
+  }
+
+  @Test
+  public void testFindMatchingBigQueryObjects_Swallows404_TargetedScan() throws Exception {
+    List<Table> results =
+        invokeFindMatchingObjectsWithException(
+            new BigQueryException(404, "Not Found"), "exact_match", false);
+    assertTrue(results.isEmpty());
+  }
+
+  @Test
+  public void testFindMatchingBigQueryObjects_Throws404_BroadScan() {
+    assertThrows(
+        BigQueryException.class,
+        () ->
+            invokeFindMatchingObjectsWithException(
+                new BigQueryException(404, "Not Found"), "%", true));
+  }
+
+  @Test
+  public void testFindMatchingBigQueryObjects_Throws403_BroadScan() {
+    assertThrows(
+        BigQueryException.class,
+        () ->
+            invokeFindMatchingObjectsWithException(
+                new BigQueryException(403, "Access Denied"), "%", true));
+  }
+
+  @Test
+  public void testFindMatchingBigQueryObjects_Throws403_TargetedScan() {
+    assertThrows(
+        BigQueryException.class,
+        () ->
+            invokeFindMatchingObjectsWithException(
+                new BigQueryException(403, "Access Denied"), "exact_match", false));
   }
 
   @Test
@@ -1333,7 +1389,7 @@ public class BigQueryDatabaseMetaDataTest {
     Schema resultSchema = dbMetadata.defineGetProcedureColumnsSchema();
     FieldList resultFields = resultSchema.getFields();
     List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    Pattern noColumnNamePattern = null; // Match all columns
+    SqlLikePattern noColumnNamePattern = null; // Match all columns
 
     Routine routine =
         mockBigQueryRoutineWithArgs(
@@ -1349,7 +1405,7 @@ public class BigQueryDatabaseMetaDataTest {
     Schema resultSchema = dbMetadata.defineGetProcedureColumnsSchema();
     FieldList resultFields = resultSchema.getFields();
     List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    Pattern noColumnNamePattern = null;
+    SqlLikePattern noColumnNamePattern = null;
 
     RoutineArgument arg1 = mockRoutineArgument("param1", StandardSQLTypeName.INT64, "IN");
     RoutineArgument arg2 = mockRoutineArgument("param2", StandardSQLTypeName.STRING, "OUT");
@@ -1369,11 +1425,12 @@ public class BigQueryDatabaseMetaDataTest {
   }
 
   @Test
-  public void testProcessProcedureArguments_WithColumnNameFilter() {
+  public void testProcessProcedureArguments_WithColumnNameFilter() throws SQLException {
     Schema resultSchema = dbMetadata.defineGetProcedureColumnsSchema();
     FieldList resultFields = resultSchema.getFields();
     List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    Pattern columnNamePattern = Pattern.compile(".*_id"); // Match columns ending with _id
+    SqlLikePattern columnNamePattern =
+        SqlLikePattern.compileAsciiCaseInsensitive("%\\_id"); // Match columns ending with _id
 
     RoutineArgument arg1 = mockRoutineArgument("user_id", StandardSQLTypeName.INT64, "IN");
     RoutineArgument arg2 = mockRoutineArgument("user_name", StandardSQLTypeName.STRING, "IN");
@@ -1395,7 +1452,7 @@ public class BigQueryDatabaseMetaDataTest {
     Schema resultSchema = dbMetadata.defineGetProcedureColumnsSchema();
     FieldList resultFields = resultSchema.getFields();
     List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    Pattern noColumnNamePattern = null;
+    SqlLikePattern noColumnNamePattern = null;
 
     RoutineArgument arg1 = mockRoutineArgument("valid_arg", StandardSQLTypeName.INT64, "IN");
     List<RoutineArgument> argsWithNull = new ArrayList<>();
@@ -1530,96 +1587,6 @@ public class BigQueryDatabaseMetaDataTest {
     assertEquals("proc_1", results.get(4).get("PROCEDURE_NAME").getStringValue());
     assertEquals("proc_1_spec", results.get(4).get("SPECIFIC_NAME").getStringValue());
     assertEquals("param_a", results.get(4).get("COLUMN_NAME").getStringValue());
-  }
-
-  @Test
-  public void testListMatchingProcedureIdsFromDatasets() throws Exception {
-    String catalog = "test-proj";
-    String schema1Name = "dataset1";
-    String schema2Name = "dataset2";
-    Dataset dataset1 = mockBigQueryDataset(catalog, schema1Name);
-    Dataset dataset2 = mockBigQueryDataset(catalog, schema2Name);
-    List<Dataset> datasetsToScan = Arrays.asList(dataset1, dataset2);
-
-    Routine proc1_ds1 = mockBigQueryRoutine(catalog, schema1Name, "proc_a", "PROCEDURE", "desc a");
-    Routine func1_ds1 = mockBigQueryRoutine(catalog, schema1Name, "func_b", "FUNCTION", "desc b");
-    Routine proc2_ds2 = mockBigQueryRoutine(catalog, schema2Name, "proc_c", "PROCEDURE", "desc c");
-
-    Page<Routine> page1 = mock(Page.class);
-    when(page1.iterateAll()).thenReturn(Arrays.asList(proc1_ds1, func1_ds1));
-    when(bigqueryClient.listRoutines(eq(dataset1.getDatasetId()), any(RoutineListOption.class)))
-        .thenReturn(page1);
-
-    Page<Routine> page2 = mock(Page.class);
-    when(page2.iterateAll()).thenReturn(Collections.singletonList(proc2_ds2));
-    when(bigqueryClient.listRoutines(eq(dataset2.getDatasetId()), any(RoutineListOption.class)))
-        .thenReturn(page2);
-
-    ExecutorService mockExecutor = mock(ExecutorService.class);
-    doAnswer(
-            invocation -> {
-              Callable<?> callable = invocation.getArgument(0);
-              @SuppressWarnings("unchecked") // Suppress warning for raw Future mock
-              Future<Object> mockedFuture = mock(Future.class);
-
-              try {
-                Object result = callable.call();
-                doReturn(result).when(mockedFuture).get();
-              } catch (InterruptedException interruptedException) {
-                doThrow(interruptedException).when(mockedFuture).get();
-              } catch (Exception e) {
-                doThrow(new ExecutionException(e)).when(mockedFuture).get();
-              }
-              return mockedFuture;
-            })
-        .when(mockExecutor)
-        .submit(any(Callable.class));
-
-    List<RoutineId> resultIds =
-        dbMetadata.listMatchingProcedureIdsFromDatasets(
-            datasetsToScan, null, null, mockExecutor, catalog, dbMetadata.LOG);
-
-    assertEquals(2, resultIds.size());
-    assertTrue(resultIds.contains(proc1_ds1.getRoutineId()));
-    assertTrue(resultIds.contains(proc2_ds2.getRoutineId()));
-    assertFalse(resultIds.contains(func1_ds1.getRoutineId())); // Should not contain functions
-
-    verify(mockExecutor, times(2)).submit(any(Callable.class));
-  }
-
-  @Test
-  public void testProcessProcedureArgumentsSequentially_Basic() throws InterruptedException {
-    String catalog = "p";
-    String schemaName = "d";
-    RoutineArgument arg1 = mockRoutineArgument("arg1_name", StandardSQLTypeName.STRING, "IN");
-    Routine proc1 =
-        mockBigQueryRoutineWithArgs(
-            catalog, schemaName, "proc1", "PROCEDURE", "desc1", Collections.singletonList(arg1));
-    Routine func1 =
-        mockBigQueryRoutineWithArgs(
-            catalog,
-            schemaName,
-            "func1",
-            "FUNCTION",
-            "desc_func",
-            Collections.emptyList()); // Should be skipped
-    Routine proc2 =
-        mockBigQueryRoutineWithArgs(
-            catalog, schemaName, "proc2", "PROCEDURE", "desc2", Collections.emptyList());
-
-    List<Routine> fullRoutines = Arrays.asList(proc1, func1, proc2);
-    Pattern columnNameRegex = null;
-    List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    Schema resultSchema = dbMetadata.defineGetProcedureColumnsSchema();
-    FieldList resultSchemaFields = resultSchema.getFields();
-
-    dbMetadata.processProcedureArgumentsSequentially(
-        fullRoutines, columnNameRegex, collectedResults, resultSchemaFields, dbMetadata.LOG);
-
-    // Only proc1 has arguments, so collectedResults should contain 1 row.
-    assertEquals(1, collectedResults.size());
-    FieldValueList row = collectedResults.get(0);
-    assertEquals("arg1_name", row.get("COLUMN_NAME").getStringValue());
   }
 
   @Test
@@ -2775,11 +2742,12 @@ public class BigQueryDatabaseMetaDataTest {
   }
 
   @Test
-  public void testProcessFunctionParametersAndReturnValue_ColumnNameFilter() {
+  public void testProcessFunctionParametersAndReturnValue_ColumnNameFilter() throws SQLException {
     Schema resultSchema = dbMetadata.defineGetFunctionColumnsSchema();
     FieldList resultFields = resultSchema.getFields();
     List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    Pattern columnNamePattern = Pattern.compile("id_.*"); // Match columns starting with "id_"
+    SqlLikePattern columnNamePattern =
+        SqlLikePattern.compileAsciiCaseInsensitive("id\\_%"); // Match columns starting with "id_"
 
     RoutineArgument arg1 = mockRoutineArgument("id_arg", StandardSQLTypeName.INT64, "IN");
     RoutineArgument arg2 = mockRoutineArgument("name_arg", StandardSQLTypeName.STRING, "IN");
@@ -2926,16 +2894,19 @@ public class BigQueryDatabaseMetaDataTest {
   }
 
   @Test
-  public void testGetSchemas_NoArgs_DelegatesCorrectly() throws SQLException {
+  public void testGetSchemas_NoArgs_DelegatesCorrectly() throws Exception {
     BigQueryDatabaseMetaData spiedDbMetadata = spy(dbMetadata);
     ResultSet mockResultSet = mock(ResultSet.class);
     doReturn(mockResultSet).when(spiedDbMetadata).getSchemas(null, null);
 
-    ResultSet rs = spiedDbMetadata.getSchemas();
+    try (ResultSet rs = spiedDbMetadata.getSchemas()) {
 
-    assertSame(
-        mockResultSet, rs, "The returned ResultSet should be the one from the two-argument method");
-    verify(spiedDbMetadata, times(1)).getSchemas(null, null);
+      assertSame(
+          mockResultSet,
+          rs,
+          "The returned ResultSet should be the one from the two-argument method");
+      verify(spiedDbMetadata, times(1)).getSchemas(null, null);
+    }
   }
 
   // Non-Resultset DatabaseMetadata tests
@@ -3216,6 +3187,48 @@ public class BigQueryDatabaseMetaDataTest {
     assertEquals(DatabaseMetaData.sqlStateSQL, dbMetadata.getSQLStateType());
   }
 
+  @ParameterizedTest
+  @MethodSource("metadataOperationProvider")
+  public void testMetadataOperation_generatesSpan(
+      MetadataOperation operation, String expectedSpanName) throws Exception {
+    operation.run();
+
+    SpanData span =
+        OpenTelemetryTestUtility.findSpanByName(otelTesting.getSpans(), expectedSpanName);
+    OpenTelemetryTestUtility.assertSpanStatus(span, StatusCode.UNSET);
+
+    OpenTelemetryTestUtility.assertSpanHasAttribute(
+        span,
+        AttributeKey.stringKey(BigQueryJdbcOpenTelemetry.DB_SYSTEM_KEY),
+        BigQueryJdbcOpenTelemetry.DB_SYSTEM_VALUE);
+    OpenTelemetryTestUtility.assertSpanHasAttribute(
+        span,
+        AttributeKey.stringKey(BigQueryJdbcOpenTelemetry.DB_CONNECTION_ID_KEY),
+        "test-connection-id");
+  }
+
+  @FunctionalInterface
+  interface MetadataOperation {
+    void run() throws SQLException;
+  }
+
+  Stream<Arguments> metadataOperationProvider() {
+    return Stream.of(
+        Arguments.of(
+            (MetadataOperation) () -> dbMetadata.getCatalogs(),
+            "BigQueryDatabaseMetaData.getCatalogs"),
+        Arguments.of(
+            (MetadataOperation) () -> dbMetadata.getSchemas("catalog", "schema"),
+            "BigQueryDatabaseMetaData.getSchemas"),
+        Arguments.of(
+            (MetadataOperation)
+                () -> dbMetadata.getTables("catalog", "schema", "table", new String[] {"TABLE"}),
+            "BigQueryDatabaseMetaData.getTables"),
+        Arguments.of(
+            (MetadataOperation) () -> dbMetadata.getColumns("catalog", "schema", "table", "column"),
+            "BigQueryDatabaseMetaData.getColumns"));
+  }
+
   @Test
   public void testWrapperMethods() throws SQLException {
     assertTrue(dbMetadata.isWrapperFor(DatabaseMetaData.class));
@@ -3247,11 +3260,14 @@ public class BigQueryDatabaseMetaDataTest {
     }
 
     ColumnTypeInfo metadataTypeInfo = dbMetadata.mapBigQueryTypeToJdbc(field);
-    Integer resultSetType = BigQueryJdbcTypeMappings.standardSQLToJavaSqlTypesMapping.get(type);
+    ColumnTypeInfo graphTypeInfo = dbMetadata.getColumnTypeInfoForTypeKind(type.name());
+    Integer resultSetType = BigQueryTypeRegistry.toJdbcType(type);
 
     assertNotNull(resultSetType, "ResultSet mapping should exist for " + type);
     assertEquals(
         metadataTypeInfo.jdbcType, (int) resultSetType, "Type mapping mismatch for " + type);
+    assertEquals(metadataTypeInfo.jdbcType, graphTypeInfo.jdbcType);
+    assertEquals(metadataTypeInfo.typeName, graphTypeInfo.typeName);
   }
 
   @Test
@@ -3262,18 +3278,19 @@ public class BigQueryDatabaseMetaDataTest {
         .thenReturn(Arrays.asList("discovered-1", "discovered-2"));
     when(bigQueryConnection.getAdditionalProjects()).thenReturn("additional-1,additional-2");
 
-    ResultSet rs = dbMetadata.getCatalogs();
-    assertNotNull(rs);
+    try (ResultSet rs = dbMetadata.getCatalogs()) {
+      assertNotNull(rs);
 
-    List<String> catalogs = new ArrayList<>();
-    while (rs.next()) {
-      catalogs.add(rs.getString("TABLE_CAT"));
+      List<String> catalogs = new ArrayList<>();
+      while (rs.next()) {
+        catalogs.add(rs.getString("TABLE_CAT"));
+      }
+
+      assertThat(catalogs)
+          .containsExactly(
+              "additional-1", "additional-2", "discovered-1", "discovered-2", "primary-project")
+          .inOrder();
     }
-
-    assertThat(catalogs)
-        .containsExactly(
-            "additional-1", "additional-2", "discovered-1", "discovered-2", "primary-project")
-        .inOrder();
   }
 
   @Test
@@ -3284,17 +3301,18 @@ public class BigQueryDatabaseMetaDataTest {
         .thenReturn(Arrays.asList("discovered-1", "discovered-2"));
     when(bigQueryConnection.getAdditionalProjects()).thenReturn("additional-1,additional-2");
 
-    ResultSet rs = dbMetadata.getCatalogs();
-    assertNotNull(rs);
+    try (ResultSet rs = dbMetadata.getCatalogs()) {
+      assertNotNull(rs);
 
-    List<String> catalogs = new ArrayList<>();
-    while (rs.next()) {
-      catalogs.add(rs.getString("TABLE_CAT"));
+      List<String> catalogs = new ArrayList<>();
+      while (rs.next()) {
+        catalogs.add(rs.getString("TABLE_CAT"));
+      }
+
+      assertThat(catalogs)
+          .containsExactly("additional-1", "additional-2", "primary-project")
+          .inOrder();
     }
-
-    assertThat(catalogs)
-        .containsExactly("additional-1", "additional-2", "primary-project")
-        .inOrder();
   }
 
   @Test
@@ -3304,40 +3322,42 @@ public class BigQueryDatabaseMetaDataTest {
     when(bigQueryConnection.getDiscoveredProjects()).thenReturn(Arrays.asList("discovered-1"));
     when(bigQueryConnection.getAdditionalProjects()).thenReturn("additional-1");
 
-    Page<Dataset> pagePrimary = mock(Page.class);
+    Page<Dataset> pagePrimary = mock(Page.class, withSettings().withoutAnnotations());
     Dataset dsPrimary = mockBigQueryDataset("primary-project", "dataset_p");
     when(pagePrimary.iterateAll()).thenReturn(Collections.singletonList(dsPrimary));
-    when(bigqueryClient.listDatasets(eq("primary-project"), any(BigQuery.DatasetListOption.class)))
+    when(bigqueryClient.listDatasets(
+            eq("primary-project"), any(BigQuery.DatasetListOption[].class)))
         .thenReturn(pagePrimary);
 
-    Page<Dataset> pageAdditional = mock(Page.class);
+    Page<Dataset> pageAdditional = mock(Page.class, withSettings().withoutAnnotations());
     Dataset dsAdditional = mockBigQueryDataset("additional-1", "dataset_a");
     when(pageAdditional.iterateAll()).thenReturn(Collections.singletonList(dsAdditional));
-    when(bigqueryClient.listDatasets(eq("additional-1"), any(BigQuery.DatasetListOption.class)))
+    when(bigqueryClient.listDatasets(eq("additional-1"), any(BigQuery.DatasetListOption[].class)))
         .thenReturn(pageAdditional);
 
-    Page<Dataset> pageDiscovered = mock(Page.class);
+    Page<Dataset> pageDiscovered = mock(Page.class, withSettings().withoutAnnotations());
     Dataset dsDiscovered = mockBigQueryDataset("discovered-1", "dataset_d");
     when(pageDiscovered.iterateAll()).thenReturn(Collections.singletonList(dsDiscovered));
-    when(bigqueryClient.listDatasets(eq("discovered-1"), any(BigQuery.DatasetListOption.class)))
+    when(bigqueryClient.listDatasets(eq("discovered-1"), any(BigQuery.DatasetListOption[].class)))
         .thenReturn(pageDiscovered);
 
-    ResultSet rs = dbMetadata.getSchemas(null, null);
-    assertNotNull(rs);
+    try (ResultSet rs = dbMetadata.getSchemas(null, null)) {
+      assertNotNull(rs);
 
-    List<String> schemas = new ArrayList<>();
-    List<String> catalogs = new ArrayList<>();
-    while (rs.next()) {
-      schemas.add(rs.getString("TABLE_SCHEM"));
-      catalogs.add(rs.getString("TABLE_CATALOG"));
+      List<String> schemas = new ArrayList<>();
+      List<String> catalogs = new ArrayList<>();
+      while (rs.next()) {
+        schemas.add(rs.getString("TABLE_SCHEM"));
+        catalogs.add(rs.getString("TABLE_CATALOG"));
+      }
+
+      // Results are sorted by catalog (TABLE_CATALOG) then schema (TABLE_SCHEM)
+      // alphabetical catalog: "additional-1", "discovered-1", "primary-project"
+      assertThat(catalogs)
+          .containsExactly("additional-1", "discovered-1", "primary-project")
+          .inOrder();
+      assertThat(schemas).containsExactly("dataset_a", "dataset_d", "dataset_p").inOrder();
     }
-
-    // Results are sorted by catalog (TABLE_CATALOG) then schema (TABLE_SCHEM)
-    // alphabetical catalog: "additional-1", "discovered-1", "primary-project"
-    assertThat(catalogs)
-        .containsExactly("additional-1", "discovered-1", "primary-project")
-        .inOrder();
-    assertThat(schemas).containsExactly("dataset_a", "dataset_d", "dataset_p").inOrder();
   }
 
   @Test
@@ -3347,34 +3367,1299 @@ public class BigQueryDatabaseMetaDataTest {
     when(bigQueryConnection.getDiscoveredProjects()).thenReturn(Arrays.asList("discovered-1"));
     when(bigQueryConnection.getAdditionalProjects()).thenReturn("additional-1");
 
-    Page<Dataset> pagePrimary = mock(Page.class);
+    Page<Dataset> pagePrimary = mock(Page.class, withSettings().withoutAnnotations());
     Dataset dsPrimary = mockBigQueryDataset("primary-project", "dataset_p");
     when(pagePrimary.iterateAll()).thenReturn(Collections.singletonList(dsPrimary));
-    when(bigqueryClient.listDatasets(eq("primary-project"), any(BigQuery.DatasetListOption.class)))
+    when(bigqueryClient.listDatasets(
+            eq("primary-project"), any(BigQuery.DatasetListOption[].class)))
         .thenReturn(pagePrimary);
 
-    Page<Dataset> pageAdditional = mock(Page.class);
+    Page<Dataset> pageAdditional = mock(Page.class, withSettings().withoutAnnotations());
     Dataset dsAdditional = mockBigQueryDataset("additional-1", "dataset_a");
     when(pageAdditional.iterateAll()).thenReturn(Collections.singletonList(dsAdditional));
-    when(bigqueryClient.listDatasets(eq("additional-1"), any(BigQuery.DatasetListOption.class)))
+    when(bigqueryClient.listDatasets(eq("additional-1"), any(BigQuery.DatasetListOption[].class)))
         .thenReturn(pageAdditional);
 
-    ResultSet rs = dbMetadata.getSchemas(null, null);
-    assertNotNull(rs);
+    try (ResultSet rs = dbMetadata.getSchemas(null, null)) {
+      assertNotNull(rs);
 
-    List<String> schemas = new ArrayList<>();
-    List<String> catalogs = new ArrayList<>();
+      List<String> schemas = new ArrayList<>();
+      List<String> catalogs = new ArrayList<>();
+      while (rs.next()) {
+        schemas.add(rs.getString("TABLE_SCHEM"));
+        catalogs.add(rs.getString("TABLE_CATALOG"));
+      }
+
+      // Results are sorted by catalog (TABLE_CATALOG) then schema (TABLE_SCHEM)
+      // alphabetical catalog: "additional-1", "primary-project" (discovered-1 is ignored)
+      assertThat(catalogs).containsExactly("additional-1", "primary-project").inOrder();
+      assertThat(schemas).containsExactly("dataset_a", "dataset_p").inOrder();
+
+      verify(bigqueryClient, never())
+          .listDatasets(eq("discovered-1"), any(BigQuery.DatasetListOption[].class));
+    }
+  }
+
+  private void mockDatasetIteration(DatasetId datasetId) {
+    Page<Dataset> pagePrimary = mock(Page.class, withSettings().withoutAnnotations());
+    Dataset dsPrimary = mock(Dataset.class);
+    when(dsPrimary.getDatasetId()).thenReturn(datasetId);
+    when(pagePrimary.iterateAll()).thenReturn(Collections.singletonList(dsPrimary));
+    when(bigqueryClient.listDatasets(
+            eq(datasetId.getProject()), any(BigQuery.DatasetListOption[].class)))
+        .thenReturn(pagePrimary);
+  }
+
+  private void mockRoutineIteration(DatasetId datasetId, Routine... routines) {
+    Page<Routine> page = mock(Page.class, withSettings().withoutAnnotations());
+    when(page.iterateAll()).thenReturn(Arrays.asList(routines));
+    when(bigqueryClient.listRoutines(eq(datasetId), any(BigQuery.RoutineListOption[].class)))
+        .thenReturn(page);
+    for (Routine routine : routines) {
+      when(bigqueryClient.getRoutine(
+              eq(routine.getRoutineId()), any(BigQuery.RoutineOption[].class)))
+          .thenReturn(routine);
+    }
+  }
+
+  private Table mockBigQueryTableWithColumns(
+      String project, String dataset, String tableName, Field... fields) {
+    Table table =
+        mockBigQueryTable(project, dataset, tableName, TableDefinition.Type.TABLE, "desc");
+    when(table.getDefinition().getSchema()).thenReturn(Schema.of(fields));
+    when(bigqueryClient.getTable(eq(table.getTableId()), any(BigQuery.TableOption[].class)))
+        .thenReturn(table);
+    return table;
+  }
+
+  private static List<String> readColumnValues(ResultSet rs, String columnName)
+      throws SQLException {
+    List<String> values = new ArrayList<>();
     while (rs.next()) {
-      schemas.add(rs.getString("TABLE_SCHEM"));
-      catalogs.add(rs.getString("TABLE_CATALOG"));
+      values.add(rs.getString(columnName));
+    }
+    return values;
+  }
+
+  private Table mockTableWithConstraints(TableId tableId, TableConstraints constraints) {
+    Table mockTable = mock(Table.class);
+    when(mockTable.getTableId()).thenReturn(tableId);
+    TableDefinition mockDef = mock(TableDefinition.class);
+    when(mockDef.getType()).thenReturn(TableDefinition.Type.TABLE);
+    when(mockTable.getDefinition()).thenReturn(mockDef);
+    if (constraints != null) {
+      when(mockTable.getTableConstraints()).thenReturn(constraints);
+    }
+    when(bigqueryClient.getTable(eq(tableId))).thenReturn(mockTable);
+    return mockTable;
+  }
+
+  private void mockTableIteration(DatasetId datasetId, Table... tables) {
+    Page<Table> pageTables = mock(Page.class, withSettings().withoutAnnotations());
+    when(pageTables.iterateAll()).thenReturn(Arrays.asList(tables));
+    when(bigqueryClient.listTables(eq(datasetId), any(BigQuery.TableListOption[].class)))
+        .thenReturn(pageTables);
+  }
+
+  @Test
+  public void testGetPrimaryKeys_hasKey() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "dataset_p");
+    TableId tableId = TableId.of("test-project", "dataset_p", "table_p");
+
+    TableConstraints mockConstraints = mock(TableConstraints.class);
+    PrimaryKey mockPk = mock(PrimaryKey.class);
+    when(mockPk.getColumns()).thenReturn(Arrays.asList("id_col1", "id_col2"));
+    when(mockConstraints.getPrimaryKey()).thenReturn(mockPk);
+
+    mockTableWithConstraints(tableId, mockConstraints);
+
+    try (ResultSet rs = dbMetadata.getPrimaryKeys("test-project", "dataset_p", "table_p")) {
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("TABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("TABLE_SCHEM"));
+      assertEquals("table_p", rs.getString("TABLE_NAME"));
+      assertEquals("id_col1", rs.getString("COLUMN_NAME"));
+      assertEquals(1, rs.getInt("KEY_SEQ"));
+      assertNull(rs.getString("PK_NAME"));
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("TABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("TABLE_SCHEM"));
+      assertEquals("table_p", rs.getString("TABLE_NAME"));
+      assertEquals("id_col2", rs.getString("COLUMN_NAME"));
+      assertEquals(2, rs.getInt("KEY_SEQ"));
+      assertNull(rs.getString("PK_NAME"));
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetPrimaryKeys_noKeys() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "dataset_p");
+    TableId tableId = TableId.of("test-project", "dataset_p", "table_p");
+
+    mockTableWithConstraints(tableId, null);
+
+    try (ResultSet rs = dbMetadata.getPrimaryKeys("test-project", "dataset_p", "table_p")) {
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetImportedKeys_hasKeys() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "dataset_p");
+    TableId tableId = TableId.of("test-project", "dataset_p", "table_p");
+
+    TableConstraints mockConstraints = mock(TableConstraints.class);
+    ForeignKey mockFk = mock(ForeignKey.class);
+    when(mockFk.getName()).thenReturn("fk_name");
+    when(mockFk.getReferencedTable())
+        .thenReturn(TableId.of("test-project", "dataset_p", "ref_table"));
+
+    ColumnReference mockRef1 = mock(ColumnReference.class);
+    when(mockRef1.getReferencingColumn()).thenReturn("fk_col1");
+    when(mockRef1.getReferencedColumn()).thenReturn("pk_col1");
+    ColumnReference mockRef2 = mock(ColumnReference.class);
+    when(mockRef2.getReferencingColumn()).thenReturn("fk_col2");
+    when(mockRef2.getReferencedColumn()).thenReturn("pk_col2");
+    when(mockFk.getColumnReferences()).thenReturn(Arrays.asList(mockRef1, mockRef2));
+
+    when(mockConstraints.getForeignKeys()).thenReturn(Collections.singletonList(mockFk));
+    mockTableWithConstraints(tableId, mockConstraints);
+
+    try (ResultSet rs = dbMetadata.getImportedKeys("test-project", "dataset_p", "table_p")) {
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("PKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("PKTABLE_SCHEM"));
+      assertEquals("ref_table", rs.getString("PKTABLE_NAME"));
+      assertEquals("pk_col1", rs.getString("PKCOLUMN_NAME"));
+      assertEquals("test-project", rs.getString("FKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("FKTABLE_SCHEM"));
+      assertEquals("table_p", rs.getString("FKTABLE_NAME"));
+      assertEquals("fk_col1", rs.getString("FKCOLUMN_NAME"));
+      assertEquals(1, rs.getInt("KEY_SEQ"));
+      assertEquals("fk_name", rs.getString("FK_NAME"));
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("PKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("PKTABLE_SCHEM"));
+      assertEquals("ref_table", rs.getString("PKTABLE_NAME"));
+      assertEquals("pk_col2", rs.getString("PKCOLUMN_NAME"));
+      assertEquals("test-project", rs.getString("FKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("FKTABLE_SCHEM"));
+      assertEquals("table_p", rs.getString("FKTABLE_NAME"));
+      assertEquals("fk_col2", rs.getString("FKCOLUMN_NAME"));
+      assertEquals(2, rs.getInt("KEY_SEQ"));
+      assertEquals("fk_name", rs.getString("FK_NAME"));
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetImportedKeys_noKeys() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "dataset_p");
+    TableId tableId = TableId.of("test-project", "dataset_p", "table_p");
+
+    mockTableWithConstraints(tableId, null);
+
+    try (ResultSet rs = dbMetadata.getImportedKeys("test-project", "dataset_p", "table_p")) {
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGraphMetadataQueries_useInternalPreparedStatements() throws SQLException {
+    // The PROPERTY_GRAPHS lookups behind getTables, getColumns and getPrimaryKeys are
+    // driver-internal and must not be reported as user PREPARED_STATEMENT / PARAMETER_BINDING /
+    // SELECT telemetry: they must go through prepareStatementInternal, never prepareStatement.
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(true);
+    BigQueryPreparedStatement mockStmt = mock(BigQueryPreparedStatement.class);
+    ResultSet emptyRs = mock(ResultSet.class);
+    when(emptyRs.next()).thenReturn(false);
+    when(mockStmt.executeQuery()).thenReturn(emptyRs);
+    when(bigQueryConnection.prepareStatementInternal(anyString(), eq(true))).thenReturn(mockStmt);
+
+    List<FieldValueList> rows = new ArrayList<>();
+    dbMetadata.appendGraphTableRows(
+        "test-project",
+        "dataset_p",
+        "Graph.%",
+        Collections.singleton("GRAPH TABLE"),
+        rows,
+        dbMetadata.defineGetTablesSchema().getFields());
+    dbMetadata.appendGraphColumnRows(
+        "test-project",
+        "dataset_p",
+        "Graph.Node",
+        "%",
+        rows,
+        dbMetadata.defineGetColumnsSchema().getFields());
+    try (ResultSet rs = dbMetadata.getPrimaryKeys("test-project", "dataset_p", "Graph.Node")) {
+      assertFalse(rs.next());
     }
 
-    // Results are sorted by catalog (TABLE_CATALOG) then schema (TABLE_SCHEM)
-    // alphabetical catalog: "additional-1", "primary-project" (discovered-1 is ignored)
-    assertThat(catalogs).containsExactly("additional-1", "primary-project").inOrder();
-    assertThat(schemas).containsExactly("dataset_a", "dataset_p").inOrder();
+    verify(bigQueryConnection, times(3)).prepareStatementInternal(anyString(), eq(true));
+    verify(bigQueryConnection, never()).prepareStatement(anyString());
+    verify(bigQueryConnection, never()).prepareStatement(anyString(), anyBoolean());
+  }
+
+  private void assertExportedKeysPreparedQuery(String catalog, String schema, String table)
+      throws SQLException {
+    BigQueryPreparedStatement mockStmt = mock(BigQueryPreparedStatement.class);
+    ResultSet mockRs = mock(ResultSet.class);
+    when(bigQueryConnection.prepareStatementInternal(anyString(), eq(true))).thenReturn(mockStmt);
+    when(mockStmt.executeQuery()).thenReturn(mockRs);
+
+    ResultSet rs = dbMetadata.getExportedKeys(catalog, schema, table);
+    assertSame(mockRs, rs);
+
+    ArgumentCaptor<String> sqlCaptor = ArgumentCaptor.forClass(String.class);
+    verify(bigQueryConnection).prepareStatementInternal(sqlCaptor.capture(), eq(true));
+    verify(bigQueryConnection, never()).prepareStatement(anyString());
+    verify(bigQueryConnection, never()).prepareStatement(anyString(), anyBoolean());
+    String preparedSql = sqlCaptor.getValue();
+    assertThat(preparedSql)
+        .contains(String.format("`%s.%s.INFORMATION_SCHEMA.KEY_COLUMN_USAGE`", catalog, schema));
+    assertThat(preparedSql)
+        .contains(
+            String.format("`%s.%s.INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE`", catalog, schema));
+    assertThat(preparedSql)
+        .contains(String.format("`%s.%s.INFORMATION_SCHEMA.TABLE_CONSTRAINTS`", catalog, schema));
+    assertThat(preparedSql).contains("WHERE CASE WHEN pk.table_name = ? THEN 1 ELSE 0 END = 1");
+    assertEquals(1L, preparedSql.chars().filter(ch -> ch == '?').count());
+    assertThat(preparedSql).doesNotContain(table);
+
+    InOrder inOrder = inOrder(mockStmt);
+    inOrder.verify(mockStmt).closeOnCompletion();
+    inOrder.verify(mockStmt).setString(1, table);
+    inOrder.verify(mockStmt).executeQuery();
+    verify(mockStmt, never()).close();
+  }
+
+  static Stream<Arguments> exportedKeysFlexibleTableAndCatalogProvider() {
+    return Stream.of(
+        Arguments.of("custom-universe:my-project", "_dataset_1", "my-table 01"),
+        Arguments.of("domain.com:project-1", "dataset_p", "00_お客様"));
+  }
+
+  @Test
+  public void testGetExportedKeys_infoSchema() throws SQLException {
+    assertExportedKeysPreparedQuery("test-project", "dataset_p", "ref_table");
+  }
+
+  @ParameterizedTest
+  @MethodSource("exportedKeysFlexibleTableAndCatalogProvider")
+  public void testGetExportedKeys_flexibleTableNamesAndPrefixedCatalog(
+      String catalog, String schema, String table) throws SQLException {
+    assertExportedKeysPreparedQuery(catalog, schema, table);
+  }
+
+  @Test
+  public void testGetPrimaryKeys_graphTableSkipsPreparedStatementDryRun() throws SQLException {
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(true);
+    BigQueryPreparedStatement mockStmt = mock(BigQueryPreparedStatement.class);
+    ResultSet mockRs = mock(ResultSet.class);
+    when(bigQueryConnection.prepareStatementInternal(anyString(), eq(true))).thenReturn(mockStmt);
+    when(mockStmt.executeQuery()).thenReturn(mockRs);
+    when(mockRs.next()).thenReturn(false);
+
+    try (ResultSet rs =
+        dbMetadata.getPrimaryKeys("test-project", "dataset_p", "RetailGraph.Product")) {
+      assertFalse(rs.next());
+    }
+    verify(bigQueryConnection).prepareStatementInternal(anyString(), eq(true));
+    verify(mockStmt).setString(1, "RetailGraph.Product");
+  }
+
+  @Test
+  public void testGetExportedKeys_closesStatementWhenBindingFails() throws SQLException {
+    BigQueryPreparedStatement mockStmt = mock(BigQueryPreparedStatement.class);
+    SQLException bindFailure = new SQLException("parameter failure");
+    when(bigQueryConnection.prepareStatementInternal(anyString(), eq(true))).thenReturn(mockStmt);
+    doThrow(bindFailure).when(mockStmt).setString(1, "ref_table");
+
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () -> dbMetadata.getExportedKeys("test-project", "dataset_p", "ref_table"));
+    assertSame(bindFailure, ex.getCause());
+    verify(mockStmt, never()).executeQuery();
+    verify(mockStmt).close();
+  }
+
+  @Test
+  public void testGetExportedKeys_closesStatementWhenExecutionFails() throws SQLException {
+    BigQueryPreparedStatement mockStmt = mock(BigQueryPreparedStatement.class);
+    SQLException execFailure = new SQLException("query failure");
+    when(bigQueryConnection.prepareStatementInternal(anyString(), eq(true))).thenReturn(mockStmt);
+    when(mockStmt.executeQuery()).thenThrow(execFailure);
+
+    BigQueryJdbcException ex =
+        assertThrows(
+            BigQueryJdbcException.class,
+            () -> dbMetadata.getExportedKeys("test-project", "dataset_p", "ref_table"));
+    assertSame(execFailure, ex.getCause());
+    verify(mockStmt).close();
+  }
+
+  @Test
+  public void testGetExportedKeys_closesStatementOnUncheckedException() throws SQLException {
+    BigQueryPreparedStatement mockStmt = mock(BigQueryPreparedStatement.class);
+    IllegalStateException unexpected = new IllegalStateException("unexpected state");
+    when(bigQueryConnection.prepareStatementInternal(anyString(), eq(true))).thenReturn(mockStmt);
+    when(mockStmt.executeQuery()).thenThrow(unexpected);
+
+    IllegalStateException ex =
+        assertThrows(
+            IllegalStateException.class,
+            () -> dbMetadata.getExportedKeys("test-project", "dataset_p", "ref_table"));
+    assertSame(unexpected, ex);
+    verify(mockStmt).close();
+  }
+
+  @Test
+  public void testGetExportedKeys_invalidIdentifiersThrowException() throws SQLException {
+    List<String> invalidCatalogs =
+        Arrays.asList("bad`project", "bad'project", "bad project", "-leading-hyphen", "proj\nname");
+    for (String invalidCatalog : invalidCatalogs) {
+      assertThrows(
+          BigQueryJdbcException.class,
+          () -> dbMetadata.getExportedKeys(invalidCatalog, "dataset_p", "ref_table"));
+    }
+
+    List<String> invalidSchemas =
+        Arrays.asList("bad`schema", "bad'schema", "bad schema", "region-us", "schema\nname");
+    for (String invalidSchema : invalidSchemas) {
+      assertThrows(
+          BigQueryJdbcException.class,
+          () -> dbMetadata.getExportedKeys("test-project", invalidSchema, "ref_table"));
+    }
+
+    verify(bigQueryConnection, never()).prepareStatementInternal(anyString(), anyBoolean());
+    verify(bigQueryConnection, never()).prepareStatement(anyString(), anyBoolean());
+  }
+
+  @Test
+  public void testGetExportedKeys_pcntSchema() throws SQLException {
+    try (ResultSet rs = dbMetadata.getExportedKeys("test-project", "dataset.p", "ref_table")) {
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetExportedKeys_fallback_hasKeys() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "dataset_p");
+    TableId tableId = TableId.of("test-project", "dataset_p", "table_p");
+    TableId refTableId = TableId.of("test-project", "dataset_p", "ref_table");
+
+    TableConstraints mockConstraints = mock(TableConstraints.class);
+    ForeignKey mockFk = mock(ForeignKey.class);
+    when(mockFk.getName()).thenReturn("fk_name");
+    when(mockFk.getReferencedTable()).thenReturn(refTableId);
+    ColumnReference mockRef1 = mock(ColumnReference.class);
+    when(mockRef1.getReferencingColumn()).thenReturn("fk_col1");
+    when(mockRef1.getReferencedColumn()).thenReturn("pk_col1");
+    ColumnReference mockRef2 = mock(ColumnReference.class);
+    when(mockRef2.getReferencingColumn()).thenReturn("fk_col2");
+    when(mockRef2.getReferencedColumn()).thenReturn("pk_col2");
+    when(mockFk.getColumnReferences()).thenReturn(Arrays.asList(mockRef1, mockRef2));
+    when(mockConstraints.getForeignKeys()).thenReturn(Collections.singletonList(mockFk));
+
+    Table mockTableP = mockTableWithConstraints(tableId, mockConstraints);
+    mockDatasetIteration(datasetId);
+    mockTableIteration(datasetId, mockTableP);
+
+    try (ResultSet rs = dbMetadata.getExportedKeys("test-project", null, "ref_table")) {
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("PKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("PKTABLE_SCHEM"));
+      assertEquals("ref_table", rs.getString("PKTABLE_NAME"));
+      assertEquals("pk_col1", rs.getString("PKCOLUMN_NAME"));
+      assertEquals("test-project", rs.getString("FKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("FKTABLE_SCHEM"));
+      assertEquals("table_p", rs.getString("FKTABLE_NAME"));
+      assertEquals("fk_col1", rs.getString("FKCOLUMN_NAME"));
+      assertEquals(1, rs.getInt("KEY_SEQ"));
+      assertEquals("fk_name", rs.getString("FK_NAME"));
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("PKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("PKTABLE_SCHEM"));
+      assertEquals("ref_table", rs.getString("PKTABLE_NAME"));
+      assertEquals("pk_col2", rs.getString("PKCOLUMN_NAME"));
+      assertEquals("test-project", rs.getString("FKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("FKTABLE_SCHEM"));
+      assertEquals("table_p", rs.getString("FKTABLE_NAME"));
+      assertEquals("fk_col2", rs.getString("FKCOLUMN_NAME"));
+      assertEquals(2, rs.getInt("KEY_SEQ"));
+      assertEquals("fk_name", rs.getString("FK_NAME"));
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetExportedKeys_fallback_noKeys() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "dataset_p");
+    TableId tableId = TableId.of("test-project", "dataset_p", "table_p");
+
+    Table mockTableP = mockTableWithConstraints(tableId, null);
+    mockDatasetIteration(datasetId);
+    mockTableIteration(datasetId, mockTableP);
+
+    try (ResultSet rs = dbMetadata.getExportedKeys("test-project", null, "ref_table")) {
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetCrossReference_hasKeys() throws SQLException {
+    TableId fkTableId = TableId.of("test-project", "dataset_p", "fk_table");
+    TableId pkTableId = TableId.of("test-project", "dataset_p", "pk_table");
+
+    TableConstraints mockConstraints = mock(TableConstraints.class);
+    ForeignKey mockFk = mock(ForeignKey.class);
+    when(mockFk.getName()).thenReturn("fk_name");
+    when(mockFk.getReferencedTable()).thenReturn(pkTableId);
+
+    ColumnReference mockRef1 = mock(ColumnReference.class);
+    when(mockRef1.getReferencingColumn()).thenReturn("fk_col1");
+    when(mockRef1.getReferencedColumn()).thenReturn("pk_col1");
+    ColumnReference mockRef2 = mock(ColumnReference.class);
+    when(mockRef2.getReferencingColumn()).thenReturn("fk_col2");
+    when(mockRef2.getReferencedColumn()).thenReturn("pk_col2");
+    when(mockFk.getColumnReferences()).thenReturn(Arrays.asList(mockRef1, mockRef2));
+    when(mockConstraints.getForeignKeys()).thenReturn(Collections.singletonList(mockFk));
+
+    mockTableWithConstraints(fkTableId, mockConstraints);
+
+    try (ResultSet rs =
+        dbMetadata.getCrossReference(
+            "test-project", "dataset_p", "pk_table", "test-project", "dataset_p", "fk_table")) {
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("PKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("PKTABLE_SCHEM"));
+      assertEquals("pk_table", rs.getString("PKTABLE_NAME"));
+      assertEquals("pk_col1", rs.getString("PKCOLUMN_NAME"));
+      assertEquals("test-project", rs.getString("FKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("FKTABLE_SCHEM"));
+      assertEquals("fk_table", rs.getString("FKTABLE_NAME"));
+      assertEquals("fk_col1", rs.getString("FKCOLUMN_NAME"));
+      assertEquals(1, rs.getInt("KEY_SEQ"));
+      assertEquals("fk_name", rs.getString("FK_NAME"));
+      assertTrue(rs.next());
+      assertEquals("test-project", rs.getString("PKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("PKTABLE_SCHEM"));
+      assertEquals("pk_table", rs.getString("PKTABLE_NAME"));
+      assertEquals("pk_col2", rs.getString("PKCOLUMN_NAME"));
+      assertEquals("test-project", rs.getString("FKTABLE_CAT"));
+      assertEquals("dataset_p", rs.getString("FKTABLE_SCHEM"));
+      assertEquals("fk_table", rs.getString("FKTABLE_NAME"));
+      assertEquals("fk_col2", rs.getString("FKCOLUMN_NAME"));
+      assertEquals(2, rs.getInt("KEY_SEQ"));
+      assertEquals("fk_name", rs.getString("FK_NAME"));
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetCrossReference_noKeys() throws SQLException {
+    TableId fkTableId = TableId.of("test-project", "dataset_p", "fk_table");
+
+    mockTableWithConstraints(fkTableId, null);
+
+    try (ResultSet rs =
+        dbMetadata.getCrossReference(
+            "test-project", "dataset_p", "pk_table", "test-project", "dataset_p", "fk_table")) {
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testDetermineEffectiveCatalogAndSchema_withDefaultDatasetProject()
+      throws SQLException {
+    when(bigQueryConnection.isFilterTablesOnDefaultDataset()).thenReturn(true);
+    when(bigQueryConnection.getCatalog()).thenReturn("primary-project");
+    when(bigQueryConnection.getDefaultDataset())
+        .thenReturn(DatasetId.of("custom-project", "warehouse.namespace"));
+
+    dbMetadata = new BigQueryDatabaseMetaData(bigQueryConnection);
+    EffectiveScope result = dbMetadata.determineEffectiveCatalogAndSchema(null, null);
+
+    assertEquals("custom-project", result.catalog);
+    assertEquals("warehouse.namespace", result.schema);
+    assertFalse(result.schemaIsPattern);
+  }
+
+  @Test
+  public void testDetermineEffectiveCatalogAndSchema_withDefaultDatasetNoProject()
+      throws BigQueryJdbcException {
+    when(bigQueryConnection.isFilterTablesOnDefaultDataset()).thenReturn(true);
+    when(bigQueryConnection.getCatalog()).thenReturn("primary-project");
+    when(bigQueryConnection.getDefaultDataset()).thenReturn(DatasetId.of("my_dataset"));
+
+    dbMetadata = new BigQueryDatabaseMetaData(bigQueryConnection);
+    EffectiveScope result = dbMetadata.determineEffectiveCatalogAndSchema(null, null);
+
+    assertEquals("primary-project", result.catalog);
+    assertEquals("my_dataset", result.schema);
+    assertFalse(result.schemaIsPattern);
+
+    EffectiveScope explicitCatalog =
+        dbMetadata.determineEffectiveCatalogAndSchema("user-project", "%");
+    assertEquals("user-project", explicitCatalog.catalog);
+    assertEquals("my_dataset", explicitCatalog.schema);
+    assertFalse(explicitCatalog.schemaIsPattern);
+
+    EffectiveScope explicitSchema = dbMetadata.determineEffectiveCatalogAndSchema(null, "user_%");
+    assertNull(explicitSchema.catalog);
+    assertEquals("user_%", explicitSchema.schema);
+    assertTrue(explicitSchema.schemaIsPattern);
+  }
+
+  @Test
+  public void testGetAccessibleCatalogNames_includesDefaultDatasetProject() throws SQLException {
+    when(bigQueryConnection.getCatalog()).thenReturn("primary-project");
+    when(bigQueryConnection.getDefaultDataset())
+        .thenReturn(DatasetId.of("pcnt-warehouse", "pcnt_ns"));
+    when(bigQueryConnection.getAdditionalProjects()).thenReturn("extra-proj1,extra-proj2");
+    when(bigQueryConnection.isEnableProjectDiscovery()).thenReturn(false);
+
+    dbMetadata = new BigQueryDatabaseMetaData(bigQueryConnection);
+    List<String> catalogs = dbMetadata.getAccessibleCatalogNames();
+
+    assertEquals(
+        Arrays.asList("extra-proj1", "extra-proj2", "pcnt-warehouse", "primary-project"), catalogs);
+  }
+
+  @Test
+  public void testPrepareGetTableTypesRows_withGraphTablesEnabled() {
+    Schema schema = BigQueryDatabaseMetaData.defineGetTableTypesSchema();
+    List<FieldValueList> rows = BigQueryDatabaseMetaData.prepareGetTableTypesRows(schema, true);
+
+    List<String> actualTypes = new ArrayList<>();
+    for (FieldValueList row : rows) {
+      actualTypes.add(row.get(0).getStringValue());
+    }
+    assertThat(actualTypes)
+        .containsExactly(
+            "EXTERNAL", "GRAPH TABLE", "MATERIALIZED VIEW", "SNAPSHOT", "TABLE", "VIEW")
+        .inOrder();
+  }
+
+  @Test
+  public void testGetTableTypes_withGraphTablesEnabled() throws SQLException {
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(true);
+    try (ResultSet rs = dbMetadata.getTableTypes()) {
+      List<String> actualTypes = new ArrayList<>();
+      while (rs.next()) {
+        actualTypes.add(rs.getString("TABLE_TYPE"));
+      }
+      assertThat(actualTypes)
+          .containsExactly(
+              "EXTERNAL", "GRAPH TABLE", "MATERIALIZED VIEW", "SNAPSHOT", "TABLE", "VIEW")
+          .inOrder();
+    }
+  }
+
+  @Test
+  public void testShouldSkipGraphColumns() {
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(false);
+    assertTrue(dbMetadata.shouldSkipGraphColumns("%"));
+    assertTrue(dbMetadata.shouldSkipGraphColumns("RetailGraph.Product"));
+
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(true);
+    assertTrue(dbMetadata.shouldSkipGraphColumns("plainTableWithoutDot"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("RetailGraph.Product"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("Retail_Graph.Product"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("Retail_Graph.Product_Node"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("RetailGraph.Product_Node"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("Retail%.Product_Node"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("RetailGraph.Product%"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("%"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns("Retail%"));
+    assertTrue(dbMetadata.shouldSkipGraphColumns("Graph_Node"));
+    assertFalse(dbMetadata.shouldSkipGraphColumns(null));
+  }
+
+  @Test
+  public void testCreateGraphColumnRow_StandardProperty() {
+    FieldList schemaFields = dbMetadata.defineGetColumnsSchema().getFields();
+
+    FieldValueList propRow =
+        FieldValueList.of(
+            dbMetadata.createGraphColumnRow(
+                "test-project",
+                "my_dataset",
+                "RetailGraph.Product",
+                "list_price",
+                "NUMERIC",
+                "list_price",
+                "COLUMN",
+                "List price in USD",
+                1),
+            schemaFields);
+
+    assertEquals("test-project", propRow.get("TABLE_CAT").getStringValue());
+    assertEquals("my_dataset", propRow.get("TABLE_SCHEM").getStringValue());
+    assertEquals("RetailGraph.Product", propRow.get("TABLE_NAME").getStringValue());
+    assertEquals("list_price", propRow.get("COLUMN_NAME").getStringValue());
+    assertEquals(Types.NUMERIC, propRow.get("DATA_TYPE").getLongValue());
+    assertEquals("NUMERIC", propRow.get("TYPE_NAME").getStringValue());
+    assertEquals(38L, propRow.get("COLUMN_SIZE").getLongValue());
+    assertTrue(propRow.get("BUFFER_LENGTH").isNull());
+    assertEquals(9L, propRow.get("DECIMAL_DIGITS").getLongValue());
+    assertEquals(10L, propRow.get("NUM_PREC_RADIX").getLongValue());
+    assertEquals(DatabaseMetaData.columnNullableUnknown, propRow.get("NULLABLE").getLongValue());
+    assertEquals("List price in USD", propRow.get("REMARKS").getStringValue());
+    assertTrue(propRow.get("COLUMN_DEF").isNull());
+    assertEquals(1L, propRow.get("ORDINAL_POSITION").getLongValue());
+    assertEquals("", propRow.get("IS_NULLABLE").getStringValue());
+    assertEquals("NO", propRow.get("IS_AUTOINCREMENT").getStringValue());
+    assertEquals("NO", propRow.get("IS_GENERATEDCOLUMN").getStringValue());
+  }
+
+  @Test
+  public void testCreateGraphColumnRow_MeasureAndComputedProperty() {
+    FieldList schemaFields = dbMetadata.defineGetColumnsSchema().getFields();
+
+    // Measure without description
+    FieldValueList measureRow =
+        FieldValueList.of(
+            dbMetadata.createGraphColumnRow(
+                "test-project",
+                "my_dataset",
+                "RetailGraph.Product",
+                "avg_list_price",
+                "NUMERIC",
+                "AVG(list_price)",
+                "MEASURE",
+                null,
+                2),
+            schemaFields);
+    assertEquals(Types.NUMERIC, measureRow.get("DATA_TYPE").getLongValue());
+    assertEquals("NUMERIC", measureRow.get("TYPE_NAME").getStringValue());
+    assertEquals(38L, measureRow.get("COLUMN_SIZE").getLongValue());
+    assertEquals(9L, measureRow.get("DECIMAL_DIGITS").getLongValue());
+    assertEquals("MEASURE: AVG(list_price)", measureRow.get("REMARKS").getStringValue());
+    assertEquals("YES", measureRow.get("IS_GENERATEDCOLUMN").getStringValue());
+
+    // Measure with description
+    FieldValueList measureWithDescRow =
+        FieldValueList.of(
+            dbMetadata.createGraphColumnRow(
+                "test-project",
+                "my_dataset",
+                "RetailGraph.Product",
+                "avg_list_price",
+                "NUMERIC",
+                "AVG(list_price)",
+                "MEASURE",
+                "Average list price",
+                3),
+            schemaFields);
+    assertEquals(
+        "MEASURE: AVG(list_price) - Average list price",
+        measureWithDescRow.get("REMARKS").getStringValue());
+    assertEquals("YES", measureWithDescRow.get("IS_GENERATEDCOLUMN").getStringValue());
+
+    // Computed property (non-measure, expression differs from column name)
+    FieldValueList computedRow =
+        FieldValueList.of(
+            dbMetadata.createGraphColumnRow(
+                "test-project",
+                "my_dataset",
+                "RetailGraph.Sale",
+                "line_total",
+                "NUMERIC",
+                "quantity * unit_price",
+                "EXPRESSION",
+                "Total line amount",
+                4),
+            schemaFields);
+    assertEquals("Total line amount", computedRow.get("REMARKS").getStringValue());
+    assertEquals("YES", computedRow.get("IS_GENERATEDCOLUMN").getStringValue());
+  }
+
+  @Test
+  public void testShouldSkipGraphTables() {
+    Set<String> tableOnly = Collections.singleton("TABLE");
+    Set<String> graphIncluded = new HashSet<>(Arrays.asList("TABLE", "GRAPH TABLE"));
+
+    // Disabled connection property -> always skip
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(false);
+    assertTrue(dbMetadata.shouldSkipGraphTables(null, null));
+    assertTrue(dbMetadata.shouldSkipGraphTables("%", graphIncluded));
+    assertTrue(dbMetadata.shouldSkipGraphTables("RetailGraph.Product", graphIncluded));
+
+    // Enabled connection property
+    when(bigQueryConnection.isEnableGraphMetadata()).thenReturn(true);
+    // Requested types exclude GRAPH TABLE -> skip
+    assertTrue(dbMetadata.shouldSkipGraphTables("%", tableOnly));
+    // Plain table names without '%' or '.' (including snake_case with '_') -> skip
+    assertTrue(dbMetadata.shouldSkipGraphTables("my_normal_table", null));
+    assertTrue(dbMetadata.shouldSkipGraphTables("plain_table", graphIncluded));
+
+    // Wildcard '%', null pattern, or dot-qualified graph table names -> do not skip
+    assertFalse(dbMetadata.shouldSkipGraphTables(null, null));
+    assertFalse(dbMetadata.shouldSkipGraphTables("%", null));
+    assertFalse(dbMetadata.shouldSkipGraphTables("RetailGraph.Product", null));
+    assertFalse(dbMetadata.shouldSkipGraphTables("Graph_.Person", graphIncluded));
+    assertFalse(dbMetadata.shouldSkipGraphTables("my_graph.%", graphIncluded));
+  }
+
+  @Test
+  public void testResolveGraphRegion() throws SQLException {
+    when(bigQueryConnection.getLocation()).thenReturn(null);
+    assertEquals("region-us", dbMetadata.resolveGraphRegion());
+
+    when(bigQueryConnection.getLocation()).thenReturn("   ");
+    assertEquals("region-us", dbMetadata.resolveGraphRegion());
+
+    when(bigQueryConnection.getLocation()).thenReturn("US");
+    assertEquals("region-us", dbMetadata.resolveGraphRegion());
+
+    when(bigQueryConnection.getLocation()).thenReturn("us-central1");
+    assertEquals("region-us-central1", dbMetadata.resolveGraphRegion());
+
+    when(bigQueryConnection.getLocation()).thenReturn("region-eu");
+    assertEquals("region-eu", dbMetadata.resolveGraphRegion());
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> BigQueryDatabaseMetaData.validateRegionScopeIdentifier("region-US"));
+  }
+
+  @Test
+  public void testGraphTablesSqlContent() {
+    String datasetSql =
+        BigQueryDatabaseMetaData.replaceSqlParameters(
+            BigQueryDatabaseMetaData.getGraphTablesSqlContent(), "my-project", "my_dataset");
+    assertThat(datasetSql).contains("`my-project.my_dataset.INFORMATION_SCHEMA.PROPERTY_GRAPHS`");
+
+    String regionSql =
+        BigQueryDatabaseMetaData.replaceSqlParameters(
+            BigQueryDatabaseMetaData.getGraphTablesSqlContent(), "my-project", "region-us");
+    assertThat(regionSql).contains("`my-project.region-us.INFORMATION_SCHEMA.PROPERTY_GRAPHS`");
+  }
+
+  @Test
+  public void testGraphPrimaryKeysSqlContent() {
+    String datasetSql =
+        BigQueryDatabaseMetaData.replaceSqlParameters(
+            BigQueryDatabaseMetaData.getGraphPrimaryKeysSqlContent(), "my-project", "my_dataset");
+    assertThat(datasetSql).contains("`my-project.my_dataset.INFORMATION_SCHEMA.PROPERTY_GRAPHS`");
+
+    String regionSql =
+        BigQueryDatabaseMetaData.replaceSqlParameters(
+            BigQueryDatabaseMetaData.getGraphPrimaryKeysSqlContent(), "my-project", "region-us");
+    assertThat(regionSql).contains("`my-project.region-us.INFORMATION_SCHEMA.PROPERTY_GRAPHS`");
+
+    // getPrimaryKeys takes exact names: no LIKE, one bound parameter, key columns + 1-based seq.
+    assertThat(regionSql).doesNotContain("LIKE");
+    assertThat(regionSql).contains("'$.keyColumns'");
+    assertThat(regionSql).contains("kc_off + 1 AS KEY_SEQ");
+  }
+
+  @FunctionalInterface
+  private interface MetadataResultSetSupplier {
+    ResultSet get(BigQueryDatabaseMetaData metadata) throws SQLException;
+  }
+
+  static Stream<Arguments> emptyArgumentMetadataProvider() {
+    return Stream.of(
+        Arguments.of(
+            10,
+            "TABLE_CAT",
+            "REF_GENERATION",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getTables("", null, "%", null),
+                m -> m.getTables(null, "", "%", null),
+                m -> m.getTables(null, null, "", null))),
+        Arguments.of(
+            24,
+            "TABLE_CAT",
+            "IS_GENERATEDCOLUMN",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getColumns("", null, "%", "%"),
+                m -> m.getColumns(null, "", "%", "%"),
+                m -> m.getColumns(null, null, "", "%"),
+                m -> m.getColumns(null, null, "%", ""))),
+        Arguments.of(
+            2,
+            "TABLE_SCHEM",
+            "TABLE_CATALOG",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getSchemas("", null), m -> m.getSchemas(null, ""))),
+        Arguments.of(
+            9,
+            "PROCEDURE_CAT",
+            "SPECIFIC_NAME",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getProcedures("", null, "%"),
+                m -> m.getProcedures(null, "", "%"),
+                m -> m.getProcedures(null, null, ""))),
+        Arguments.of(
+            20,
+            "PROCEDURE_CAT",
+            "SPECIFIC_NAME",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getProcedureColumns("", null, "%", "%"),
+                m -> m.getProcedureColumns(null, "", "%", "%"),
+                m -> m.getProcedureColumns(null, null, "", "%"),
+                m -> m.getProcedureColumns(null, null, "%", ""))),
+        Arguments.of(
+            6,
+            "FUNCTION_CAT",
+            "SPECIFIC_NAME",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getFunctions("", null, "%"),
+                m -> m.getFunctions(null, "", "%"),
+                m -> m.getFunctions(null, null, ""))),
+        Arguments.of(
+            17,
+            "FUNCTION_CAT",
+            "SPECIFIC_NAME",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getFunctionColumns("", null, "%", "%"),
+                m -> m.getFunctionColumns(null, "", "%", "%"),
+                m -> m.getFunctionColumns(null, null, "", "%"),
+                m -> m.getFunctionColumns(null, null, "%", ""))),
+        Arguments.of(
+            6,
+            "TABLE_CAT",
+            "PK_NAME",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getPrimaryKeys("", "dataset", "table"),
+                m -> m.getPrimaryKeys("project", "", "table"),
+                m -> m.getPrimaryKeys("project", "dataset", ""),
+                m -> m.getPrimaryKeys("project", "dataset", null))),
+        Arguments.of(
+            14,
+            "PKTABLE_CAT",
+            "DEFERRABILITY",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getImportedKeys("", "dataset", "table"),
+                m -> m.getImportedKeys("project", "", "table"),
+                m -> m.getImportedKeys("project", "dataset", ""),
+                m -> m.getImportedKeys("project", "dataset", null))),
+        Arguments.of(
+            14,
+            "PKTABLE_CAT",
+            "DEFERRABILITY",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getExportedKeys("", "dataset", "table"),
+                m -> m.getExportedKeys("project", "", "table"),
+                m -> m.getExportedKeys("project", "dataset", ""),
+                m -> m.getExportedKeys("project", "dataset", null))),
+        Arguments.of(
+            14,
+            "PKTABLE_CAT",
+            "DEFERRABILITY",
+            Arrays.<MetadataResultSetSupplier>asList(
+                m -> m.getCrossReference("", "pSchema", "pTable", "fCat", "fSchema", "fTable"),
+                m -> m.getCrossReference("pCat", "", "pTable", "fCat", "fSchema", "fTable"),
+                m -> m.getCrossReference("pCat", "pSchema", "", "fCat", "fSchema", "fTable"),
+                m -> m.getCrossReference("pCat", "pSchema", null, "fCat", "fSchema", "fTable"),
+                m -> m.getCrossReference("pCat", "pSchema", "pTable", "", "fSchema", "fTable"),
+                m -> m.getCrossReference("pCat", "pSchema", "pTable", "fCat", "", "fTable"),
+                m -> m.getCrossReference("pCat", "pSchema", "pTable", "fCat", "fSchema", ""),
+                m -> m.getCrossReference("pCat", "pSchema", "pTable", "fCat", "fSchema", null))));
+  }
+
+  @ParameterizedTest
+  @MethodSource("emptyArgumentMetadataProvider")
+  public void testEmptyOrNullArguments_ReturnsEmptyResultSetWithMetadata(
+      int expectedColumnCount,
+      String firstColumnName,
+      String lastColumnName,
+      List<MetadataResultSetSupplier> suppliers)
+      throws SQLException {
+    for (MetadataResultSetSupplier supplier : suppliers) {
+      try (ResultSet rs = supplier.get(dbMetadata)) {
+        assertNotNull(rs, "ResultSet should not be null");
+        ResultSetMetaData metaData = rs.getMetaData();
+        assertNotNull(metaData, "ResultSetMetaData should not be null");
+        assertEquals(expectedColumnCount, metaData.getColumnCount());
+        assertEquals(firstColumnName, metaData.getColumnName(1));
+        assertEquals(lastColumnName, metaData.getColumnName(expectedColumnCount));
+        assertEquals(1, rs.findColumn(firstColumnName));
+        assertEquals(expectedColumnCount, rs.findColumn(lastColumnName));
+        assertFalse(rs.next(), "ResultSet should have 0 rows");
+      }
+    }
+  }
+
+  @Test
+  public void testGetTables_escapedUnderscoreUsesDirectLookup() throws SQLException {
+    TableId expectedTableId = TableId.of("test-project", "my_dataset", "my_table");
+    Table matchingTable =
+        mockBigQueryTable(
+            "test-project", "my_dataset", "my_table", TableDefinition.Type.TABLE, "desc");
+    when(bigqueryClient.getTable(eq(expectedTableId), any(BigQuery.TableOption[].class)))
+        .thenReturn(matchingTable);
+
+    try (ResultSet rs =
+        dbMetadata.getTables(
+            "test-project", "my\\_dataset", "my\\_table", new String[] {"TABLE"})) {
+      assertTrue(rs.next());
+      assertEquals("my_dataset", rs.getString("TABLE_SCHEM"));
+      assertEquals("my_table", rs.getString("TABLE_NAME"));
+      assertFalse(rs.next());
+    }
 
     verify(bigqueryClient, never())
-        .listDatasets(eq("discovered-1"), any(BigQuery.DatasetListOption.class));
+        .listDatasets(anyString(), any(BigQuery.DatasetListOption[].class));
+    verify(bigqueryClient, never())
+        .listTables(any(DatasetId.class), any(BigQuery.TableListOption[].class));
+  }
+
+  @Test
+  public void testGetTables_unescapedUnderscoreListsAndMatchesCaseSensitively()
+      throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "my_dataset");
+    Table exactCaseTable =
+        mockBigQueryTable(
+            "test-project", "my_dataset", "my_table", TableDefinition.Type.TABLE, "desc");
+    Table matchingCaseWildcardTable =
+        mockBigQueryTable(
+            "test-project", "my_dataset", "myXtable", TableDefinition.Type.TABLE, "desc2");
+    Table differentCaseTable =
+        mockBigQueryTable(
+            "test-project", "my_dataset", "MYXTABLE", TableDefinition.Type.TABLE, "desc3");
+    Table otherTable =
+        mockBigQueryTable(
+            "test-project", "my_dataset", "other_table", TableDefinition.Type.TABLE, "desc4");
+    mockDatasetIteration(datasetId);
+    mockTableIteration(
+        datasetId, exactCaseTable, matchingCaseWildcardTable, differentCaseTable, otherTable);
+
+    try (ResultSet wrongCaseSchema =
+        dbMetadata.getTables("test-project", "MY_DATASET", "my_table", new String[] {"TABLE"})) {
+      assertThat(readColumnValues(wrongCaseSchema, "TABLE_NAME")).isEmpty();
+    }
+
+    try (ResultSet matchingSchema =
+        dbMetadata.getTables("test-project", "my_dataset", "my_table", new String[] {"TABLE"})) {
+      assertThat(readColumnValues(matchingSchema, "TABLE_NAME"))
+          .containsExactly("myXtable", "my_table")
+          .inOrder();
+    }
+  }
+
+  @Test
+  public void testGetSchemasAndProcedures_escapedUnderscoreUsesDirectLookup() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "my_dataset");
+    Dataset mockDataset = mock(Dataset.class);
+    when(mockDataset.getDatasetId()).thenReturn(datasetId);
+    when(bigqueryClient.getDataset(eq(datasetId))).thenReturn(mockDataset);
+
+    try (ResultSet schemasRs = dbMetadata.getSchemas("test-project", "my\\_dataset")) {
+      assertTrue(schemasRs.next());
+      assertEquals("my_dataset", schemasRs.getString("TABLE_SCHEM"));
+      assertFalse(schemasRs.next());
+    }
+    verify(bigqueryClient, never())
+        .listDatasets(anyString(), any(BigQuery.DatasetListOption[].class));
+
+    RoutineId routineId = RoutineId.of("test-project", "my_dataset", "my_proc");
+    Routine mockProc =
+        mockBigQueryRoutineWithArgs(
+            "test-project", "my_dataset", "my_proc", "PROCEDURE", "desc", Collections.emptyList());
+    when(bigqueryClient.getRoutine(eq(routineId), any(BigQuery.RoutineOption[].class)))
+        .thenReturn(mockProc);
+
+    try (ResultSet procRs = dbMetadata.getProcedures("test-project", "my\\_dataset", "my\\_proc")) {
+      assertTrue(procRs.next());
+      assertEquals("my_proc", procRs.getString("PROCEDURE_NAME"));
+      assertFalse(procRs.next());
+    }
+    verify(bigqueryClient, never())
+        .listRoutines(any(DatasetId.class), any(BigQuery.RoutineListOption[].class));
+  }
+
+  @Test
+  public void testGetPrimaryKeys_exactIdentifierDoesNotUnescapeBackslash() throws SQLException {
+    String rawSchema = "raw\\_schema";
+    String rawTable = "raw\\_table";
+    TableId exactTableId = TableId.of("test-project", rawSchema, rawTable);
+    mockTableWithConstraints(exactTableId, null);
+
+    try (ResultSet rs = dbMetadata.getPrimaryKeys("test-project", rawSchema, rawTable)) {
+      assertFalse(rs.next());
+    }
+    verify(bigqueryClient).getTable(eq(exactTableId), any(BigQuery.TableOption[].class));
+  }
+
+  static Stream<Arguments> overMaxPatternLengthProvider() {
+    String tooLong =
+        String.join("", Collections.nCopies(SqlLikePattern.MAX_SQL_LIKE_PATTERN_LENGTH + 1, "a"));
+    return Stream.of(
+        Arguments.of(
+            "getSchemas.schemaPattern",
+            (MetadataResultSetSupplier) m -> m.getSchemas("test-project", tooLong)),
+        Arguments.of(
+            "getSchemas.schemaPattern(nullCatalog)",
+            (MetadataResultSetSupplier) m -> m.getSchemas(null, tooLong)),
+        Arguments.of(
+            "getTables.schemaPattern",
+            (MetadataResultSetSupplier) m -> m.getTables("test-project", tooLong, "%", null)),
+        Arguments.of(
+            "getTables.tableNamePattern",
+            (MetadataResultSetSupplier) m -> m.getTables("test-project", "%", tooLong, null)),
+        Arguments.of(
+            "getTables.tableNamePattern(graphOnly)",
+            (MetadataResultSetSupplier)
+                m -> m.getTables("test-project", "%", tooLong, new String[] {"GRAPH TABLE"})),
+        Arguments.of(
+            "getTables.tableNamePattern(dotQualified)",
+            (MetadataResultSetSupplier)
+                m -> m.getTables("test-project", "%", "g." + tooLong, null)),
+        Arguments.of(
+            "getColumns.schemaPattern",
+            (MetadataResultSetSupplier) m -> m.getColumns("test-project", tooLong, "%", "%")),
+        Arguments.of(
+            "getColumns.tableNamePattern",
+            (MetadataResultSetSupplier) m -> m.getColumns("test-project", "%", tooLong, "%")),
+        Arguments.of(
+            "getColumns.tableNamePattern(dotQualified)",
+            (MetadataResultSetSupplier)
+                m -> m.getColumns("test-project", "%", "g." + tooLong, "%")),
+        Arguments.of(
+            "getColumns.columnNamePattern",
+            (MetadataResultSetSupplier) m -> m.getColumns("test-project", "%", "tbl", tooLong)),
+        Arguments.of(
+            "getProcedures.schemaPattern",
+            (MetadataResultSetSupplier) m -> m.getProcedures("test-project", tooLong, "%")),
+        Arguments.of(
+            "getProcedures.procedureNamePattern",
+            (MetadataResultSetSupplier) m -> m.getProcedures("test-project", "%", tooLong)),
+        Arguments.of(
+            "getProcedureColumns.schemaPattern",
+            (MetadataResultSetSupplier)
+                m -> m.getProcedureColumns("test-project", tooLong, "%", "%")),
+        Arguments.of(
+            "getProcedureColumns.procedureNamePattern",
+            (MetadataResultSetSupplier)
+                m -> m.getProcedureColumns("test-project", "%", tooLong, "%")),
+        Arguments.of(
+            "getProcedureColumns.columnNamePattern",
+            (MetadataResultSetSupplier)
+                m -> m.getProcedureColumns("test-project", "%", "proc", tooLong)),
+        Arguments.of(
+            "getFunctions.schemaPattern",
+            (MetadataResultSetSupplier) m -> m.getFunctions("test-project", tooLong, "%")),
+        Arguments.of(
+            "getFunctions.functionNamePattern",
+            (MetadataResultSetSupplier) m -> m.getFunctions("test-project", "%", tooLong)),
+        Arguments.of(
+            "getFunctionColumns.schemaPattern",
+            (MetadataResultSetSupplier)
+                m -> m.getFunctionColumns("test-project", tooLong, "%", "%")),
+        Arguments.of(
+            "getFunctionColumns.functionNamePattern",
+            (MetadataResultSetSupplier)
+                m -> m.getFunctionColumns("test-project", "%", tooLong, "%")),
+        Arguments.of(
+            "getFunctionColumns.columnNamePattern",
+            (MetadataResultSetSupplier)
+                m -> m.getFunctionColumns("test-project", "%", "fn", tooLong)));
+  }
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("overMaxPatternLengthProvider")
+  public void testPatternMethodsRejectOverlyLongPatternsBeforeApiCalls(
+      String caseName, MetadataResultSetSupplier call) {
+    assertThrows(BigQueryJdbcException.class, () -> call.get(dbMetadata), caseName);
+    verifyNoInteractions(bigqueryClient);
+  }
+
+  @Test
+  public void testPatternMethodsRejectTrailingUnescapedBackslash() {
+    assertThrows(BigQueryJdbcException.class, () -> dbMetadata.getSchemas("test-project", "ds\\"));
+    assertThrows(BigQueryJdbcException.class, () -> dbMetadata.getSchemas(null, "ds\\"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getTables("test-project", "%", "tbl\\", null));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getTables("test-project", "%", "%tbl\\", null));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getTables("test-project", "%", "v1.0\\", null));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getTables("test-project", "%", "tbl\\", new String[] {"GRAPH TABLE"}));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getColumns("test-project", "%", "v1.0\\", "%"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getColumns("test-project", "%", "tbl", "col\\"));
+    assertThrows(
+        BigQueryJdbcException.class, () -> dbMetadata.getProcedures("test-project", "%", "proc\\"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getProcedureColumns("test-project", "%", "proc\\", "%"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getProcedureColumns("test-project", "%", "proc", "col\\"));
+    assertThrows(
+        BigQueryJdbcException.class, () -> dbMetadata.getFunctions("test-project", "%", "fn\\"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getFunctionColumns("test-project", "%", "fn\\", "%"));
+    assertThrows(
+        BigQueryJdbcException.class,
+        () -> dbMetadata.getFunctionColumns("test-project", "%", "fn", "col\\"));
+    verifyNoInteractions(bigqueryClient);
+  }
+
+  @Test
+  public void testIdentifierCaseSensitivityFlags() {
+    assertTrue(dbMetadata.supportsMixedCaseIdentifiers());
+    assertFalse(dbMetadata.storesUpperCaseIdentifiers());
+    assertFalse(dbMetadata.storesLowerCaseIdentifiers());
+    assertFalse(dbMetadata.storesMixedCaseIdentifiers());
+
+    assertTrue(dbMetadata.supportsMixedCaseQuotedIdentifiers());
+    assertFalse(dbMetadata.storesUpperCaseQuotedIdentifiers());
+    assertFalse(dbMetadata.storesLowerCaseQuotedIdentifiers());
+    assertFalse(dbMetadata.storesMixedCaseQuotedIdentifiers());
+  }
+
+  @Test
+  public void testGetSchemas_matchesCaseSensitively() throws SQLException {
+    mockDatasetIteration(DatasetId.of("test-project", "ds_cs"));
+
+    try (ResultSet rs = dbMetadata.getSchemas("test-project", "ds_c%")) {
+      assertThat(readColumnValues(rs, "TABLE_SCHEM")).containsExactly("ds_cs");
+    }
+    try (ResultSet rs = dbMetadata.getSchemas("test-project", "DS_%")) {
+      assertThat(readColumnValues(rs, "TABLE_SCHEM")).isEmpty();
+    }
+  }
+
+  @Test
+  public void testGetColumns_tableCaseSensitiveAndColumnAsciiCaseInsensitive() throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "ds_cs");
+    Field userId = Field.of("UserId", StandardSQLTypeName.INT64);
+    Table upperSales = mockBigQueryTableWithColumns("test-project", "ds_cs", "Sales_1", userId);
+    Table lowerSales = mockBigQueryTableWithColumns("test-project", "ds_cs", "sales_1", userId);
+    mockTableIteration(datasetId, upperSales, lowerSales);
+
+    try (ResultSet rs = dbMetadata.getColumns("test-project", "ds\\_cs", "Sales%", "userid")) {
+      assertThat(readColumnValues(rs, "TABLE_NAME")).containsExactly("Sales_1");
+    }
+  }
+
+  @Test
+  public void testGetProceduresAndFunctions_routineCaseSensitiveAndArgAsciiCaseInsensitive()
+      throws SQLException {
+    DatasetId datasetId = DatasetId.of("test-project", "ds_cs");
+    List<RoutineArgument> args =
+        Collections.singletonList(mockRoutineArgument("InArg", StandardSQLTypeName.INT64, "IN"));
+    Routine upperProc =
+        mockBigQueryRoutineWithArgs("test-project", "ds_cs", "MyProc", "PROCEDURE", "desc", args);
+    Routine lowerProc =
+        mockBigQueryRoutineWithArgs("test-project", "ds_cs", "myproc", "PROCEDURE", "desc", args);
+    Routine upperFunc =
+        mockBigQueryRoutineWithArgs(
+            "test-project", "ds_cs", "MyFunc", "SCALAR_FUNCTION", "desc", args);
+    Routine lowerFunc =
+        mockBigQueryRoutineWithArgs(
+            "test-project", "ds_cs", "myfunc", "SCALAR_FUNCTION", "desc", args);
+    mockRoutineIteration(datasetId, upperProc, lowerProc, upperFunc, lowerFunc);
+
+    try (ResultSet rs = dbMetadata.getProcedures("test-project", "ds\\_cs", "MyP%")) {
+      assertThat(readColumnValues(rs, "PROCEDURE_NAME")).containsExactly("MyProc");
+    }
+    try (ResultSet rs =
+        dbMetadata.getProcedureColumns("test-project", "ds\\_cs", "MyP%", "inarg")) {
+      assertThat(readColumnValues(rs, "PROCEDURE_NAME")).containsExactly("MyProc");
+    }
+    try (ResultSet rs = dbMetadata.getFunctions("test-project", "ds\\_cs", "MyF%")) {
+      assertThat(readColumnValues(rs, "FUNCTION_NAME")).containsExactly("MyFunc");
+    }
+    try (ResultSet rs = dbMetadata.getFunctionColumns("test-project", "ds\\_cs", "MyF%", "inarg")) {
+      assertThat(readColumnValues(rs, "FUNCTION_NAME")).containsExactly("MyFunc");
+    }
+  }
+
+  @Test
+  public void testFilterTablesOnDefaultDataset_treatsDefaultDatasetLiterally() throws SQLException {
+    DatasetId defaultDatasetId = DatasetId.of("test-project", "my_dataset");
+    Table ordersTable =
+        mockBigQueryTableWithColumns(
+            "test-project", "my_dataset", "Orders", Field.of("UserId", StandardSQLTypeName.INT64));
+    when(bigQueryConnection.isFilterTablesOnDefaultDataset()).thenReturn(true);
+    when(bigQueryConnection.getCatalog()).thenReturn("test-project");
+    when(bigQueryConnection.getDefaultDataset()).thenReturn(DatasetId.of("my_dataset"));
+    mockTableIteration(defaultDatasetId, ordersTable);
+
+    try (ResultSet rs = dbMetadata.getTables(null, null, "%", new String[] {"TABLE"})) {
+      assertThat(readColumnValues(rs, "TABLE_NAME")).containsExactly("Orders");
+    }
+    try (ResultSet rs = dbMetadata.getColumns(null, "%", "%", "%")) {
+      assertThat(readColumnValues(rs, "COLUMN_NAME")).containsExactly("UserId");
+    }
+
+    verify(bigqueryClient, never())
+        .listDatasets(anyString(), any(BigQuery.DatasetListOption[].class));
+  }
+
+  @Test
+  public void testGetTables_directLookupDoesNotRefilterCanonicalCase() throws SQLException {
+    Table canonicalTable =
+        mockBigQueryTable(
+            "test-project", "my_ci_ds", "Sales_1", TableDefinition.Type.TABLE, "desc");
+    when(bigqueryClient.getTable(
+            eq(TableId.of("test-project", "MY_CI_DS", "sales_1")),
+            any(BigQuery.TableOption[].class)))
+        .thenReturn(canonicalTable);
+
+    try (ResultSet rs =
+        dbMetadata.getTables("test-project", "MY\\_CI\\_DS", "sales\\_1", new String[] {"TABLE"})) {
+      assertTrue(rs.next());
+      assertEquals("my_ci_ds", rs.getString("TABLE_SCHEM"));
+      assertEquals("Sales_1", rs.getString("TABLE_NAME"));
+      assertFalse(rs.next());
+    }
+  }
+
+  @Test
+  public void testGetTables_complexWildcardPatternsCompletePromptly() {
+    DatasetId datasetId = DatasetId.of("test-project", "analytics_dataset");
+    Table nonMatchingLongTable =
+        mockBigQueryTable(
+            "test-project",
+            "analytics_dataset",
+            "enterprise_ecommerce_event_revenue_ledger_segmented_archive",
+            TableDefinition.Type.TABLE,
+            "summary");
+    Table matchingTable =
+        mockBigQueryTable(
+            "test-project",
+            "analytics_dataset",
+            "enterprise_ecommerce_event_revenue_ledger_segmented_archive!",
+            TableDefinition.Type.TABLE,
+            "matching");
+    mockTableIteration(datasetId, nonMatchingLongTable, matchingTable);
+
+    List<String> patterns =
+        Arrays.asList(
+            "%%%%%%%%%%%%%%%%%%%%%!",
+            "%_%_%_%_%_%_%_%_%_%_%_%_%_%_%!", "%e%e%e%e%e%e%e%e%e%e%e%e!");
+
+    assertTimeoutPreemptively(
+        Duration.ofSeconds(10),
+        () -> {
+          for (String pattern : patterns) {
+            try (ResultSet rs =
+                dbMetadata.getTables(
+                    "test-project", "analytics\\_dataset", pattern, new String[] {"TABLE"})) {
+              assertTrue(rs.next(), "Expected matching table for pattern: " + pattern);
+              assertEquals(
+                  "enterprise_ecommerce_event_revenue_ledger_segmented_archive!",
+                  rs.getString("TABLE_NAME"));
+              assertFalse(rs.next());
+            }
+          }
+        });
   }
 }

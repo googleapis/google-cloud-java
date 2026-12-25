@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The Projects API.
+ *
+ * <p>This client uses Projects version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProjectsClient projectsClient = ProjectsClient.create()) {
  *   String project = "project-309310695";
  *   Project response = projectsClient.get(project);
@@ -72,7 +75,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> disableXpnHostAsync(DisableXpnHostProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableXpnHostAsync(String project)
  *      </ul>
@@ -91,7 +94,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> disableXpnResourceAsync(DisableXpnResourceProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableXpnResourceAsync(String project, ProjectsDisableXpnResourceRequest projectsDisableXpnResourceRequestResource)
  *      </ul>
@@ -110,7 +113,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> enableXpnHostAsync(EnableXpnHostProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableXpnHostAsync(String project)
  *      </ul>
@@ -129,7 +132,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> enableXpnResourceAsync(EnableXpnResourceProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableXpnResourceAsync(String project, ProjectsEnableXpnResourceRequest projectsEnableXpnResourceRequestResource)
  *      </ul>
@@ -229,7 +232,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> moveDiskAsync(MoveDiskProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveDiskAsync(String project, DiskMoveRequest diskMoveRequestResource)
  *      </ul>
@@ -251,7 +254,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> moveInstanceAsync(MoveInstanceProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> moveInstanceAsync(String project, InstanceMoveRequest instanceMoveRequestResource)
  *      </ul>
@@ -270,7 +273,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setCloudArmorTierAsync(SetCloudArmorTierProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setCloudArmorTierAsync(String project, ProjectsSetCloudArmorTierRequest projectsSetCloudArmorTierRequestResource)
  *      </ul>
@@ -289,7 +292,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setCommonInstanceMetadataAsync(SetCommonInstanceMetadataProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setCommonInstanceMetadataAsync(String project, Metadata metadataResource)
  *      </ul>
@@ -308,7 +311,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setDefaultNetworkTierAsync(SetDefaultNetworkTierProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setDefaultNetworkTierAsync(String project, ProjectsSetDefaultNetworkTierRequest projectsSetDefaultNetworkTierRequestResource)
  *      </ul>
@@ -327,7 +330,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setUsageExportBucketAsync(SetUsageExportBucketProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setUsageExportBucketAsync(String project, UsageExportLocation usageExportLocationResource)
  *      </ul>
@@ -343,8 +346,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProjectsSettings to create().
  * For example:
@@ -356,12 +360,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProjectsSettings projectsSettings =
  *     ProjectsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProjectsClient projectsClient = ProjectsClient.create(projectsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -371,10 +378,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProjectsSettings projectsSettings =
  *     ProjectsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProjectsClient projectsClient = ProjectsClient.create(projectsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -382,7 +392,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ProjectsClient implements BackgroundResource {
-  private final ProjectsSettings settings;
+  private final @Nullable ProjectsSettings settings;
   private final ProjectsStub stub;
 
   /** Constructs an instance of ProjectsClient with default settings. */
@@ -420,7 +430,7 @@ public class ProjectsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ProjectsSettings getSettings() {
+  public final @Nullable ProjectsSettings getSettings() {
     return settings;
   }
 
@@ -432,6 +442,16 @@ public class ProjectsClient implements BackgroundResource {
   /**
    * Disable this project as a shared VPC host project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -439,7 +459,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Operation response = projectsClient.disableXpnHostAsync(project).get();
@@ -447,7 +467,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param project Project ID for this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> disableXpnHostAsync(String project) {
     DisableXpnHostProjectRequest request =
@@ -459,6 +478,16 @@ public class ProjectsClient implements BackgroundResource {
   /**
    * Disable this project as a shared VPC host project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -466,7 +495,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnHostProjectRequest request =
    *       DisableXpnHostProjectRequest.newBuilder()
@@ -478,7 +507,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> disableXpnHostAsync(
       DisableXpnHostProjectRequest request) {
@@ -487,7 +515,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable this project as a shared VPC host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableXpnHostAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disable this project as a shared VPC host project.
    *
    * <p>Sample code:
    *
@@ -496,7 +533,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnHostProjectRequest request =
    *       DisableXpnHostProjectRequest.newBuilder()
@@ -517,7 +554,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable this project as a shared VPC host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableXpnHostAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Disable this project as a shared VPC host project.
    *
    * <p>Sample code:
    *
@@ -526,7 +571,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnHostProjectRequest request =
    *       DisableXpnHostProjectRequest.newBuilder()
@@ -547,6 +592,16 @@ public class ProjectsClient implements BackgroundResource {
   /**
    * Disable a service resource (also known as service project) associated with this host project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -554,7 +609,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsDisableXpnResourceRequest projectsDisableXpnResourceRequestResource =
@@ -568,7 +623,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param projectsDisableXpnResourceRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> disableXpnResourceAsync(
       String project, ProjectsDisableXpnResourceRequest projectsDisableXpnResourceRequestResource) {
@@ -584,6 +638,16 @@ public class ProjectsClient implements BackgroundResource {
   /**
    * Disable a service resource (also known as service project) associated with this host project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -591,7 +655,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnResourceProjectRequest request =
    *       DisableXpnResourceProjectRequest.newBuilder()
@@ -605,7 +669,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> disableXpnResourceAsync(
       DisableXpnResourceProjectRequest request) {
@@ -614,7 +677,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a service resource (also known as service project) associated with this host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableXpnResourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disable a service resource (also known as service project) associated with this host
+   * project.
    *
    * <p>Sample code:
    *
@@ -623,7 +696,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnResourceProjectRequest request =
    *       DisableXpnResourceProjectRequest.newBuilder()
@@ -646,7 +719,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a service resource (also known as service project) associated with this host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableXpnResourceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Disable a service resource (also known as service project) associated with this host
+   * project.
    *
    * <p>Sample code:
    *
@@ -655,7 +737,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   DisableXpnResourceProjectRequest request =
    *       DisableXpnResourceProjectRequest.newBuilder()
@@ -679,6 +761,16 @@ public class ProjectsClient implements BackgroundResource {
   /**
    * Enable this project as a shared VPC host project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -686,7 +778,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Operation response = projectsClient.enableXpnHostAsync(project).get();
@@ -694,7 +786,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param project Project ID for this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> enableXpnHostAsync(String project) {
     EnableXpnHostProjectRequest request =
@@ -706,6 +797,16 @@ public class ProjectsClient implements BackgroundResource {
   /**
    * Enable this project as a shared VPC host project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -713,7 +814,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnHostProjectRequest request =
    *       EnableXpnHostProjectRequest.newBuilder()
@@ -725,7 +826,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> enableXpnHostAsync(
       EnableXpnHostProjectRequest request) {
@@ -734,7 +834,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable this project as a shared VPC host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableXpnHostAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enable this project as a shared VPC host project.
    *
    * <p>Sample code:
    *
@@ -743,7 +852,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnHostProjectRequest request =
    *       EnableXpnHostProjectRequest.newBuilder()
@@ -764,7 +873,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable this project as a shared VPC host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableXpnHostAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Enable this project as a shared VPC host project.
    *
    * <p>Sample code:
    *
@@ -773,7 +890,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnHostProjectRequest request =
    *       EnableXpnHostProjectRequest.newBuilder()
@@ -795,6 +912,16 @@ public class ProjectsClient implements BackgroundResource {
    * Enable service resource (a.k.a service project) for a host project, so that subnets in the host
    * project can be used by instances in the service project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -802,7 +929,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsEnableXpnResourceRequest projectsEnableXpnResourceRequestResource =
@@ -816,7 +943,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param projectsEnableXpnResourceRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> enableXpnResourceAsync(
       String project, ProjectsEnableXpnResourceRequest projectsEnableXpnResourceRequestResource) {
@@ -833,6 +959,16 @@ public class ProjectsClient implements BackgroundResource {
    * Enable service resource (a.k.a service project) for a host project, so that subnets in the host
    * project can be used by instances in the service project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -840,7 +976,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnResourceProjectRequest request =
    *       EnableXpnResourceProjectRequest.newBuilder()
@@ -854,7 +990,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> enableXpnResourceAsync(
       EnableXpnResourceProjectRequest request) {
@@ -863,8 +998,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable service resource (a.k.a service project) for a host project, so that subnets in the host
-   * project can be used by instances in the service project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableXpnResourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enable service resource (a.k.a service project) for a host project, so that subnets in the
+   * host project can be used by instances in the service project.
    *
    * <p>Sample code:
    *
@@ -873,7 +1017,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnResourceProjectRequest request =
    *       EnableXpnResourceProjectRequest.newBuilder()
@@ -896,8 +1040,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable service resource (a.k.a service project) for a host project, so that subnets in the host
-   * project can be used by instances in the service project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableXpnResourceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Enable service resource (a.k.a service project) for a host project, so that subnets in the
+   * host project can be used by instances in the service project.
    *
    * <p>Sample code:
    *
@@ -906,7 +1058,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   EnableXpnResourceProjectRequest request =
    *       EnableXpnResourceProjectRequest.newBuilder()
@@ -943,7 +1095,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Project response = projectsClient.get(project);
@@ -975,7 +1127,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -992,7 +1144,13 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified Project resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ProjectsSettings}.
+   *
+   * <p>Returns the specified Project resource.
    *
    * <p>To decrease latency for this method, you can optionally omit any unneeded information from
    * the response by using a field mask. This practice is especially recommended for unused quota
@@ -1007,7 +1165,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1032,7 +1190,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Project response = projectsClient.getXpnHost(project);
@@ -1059,7 +1217,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnHostProjectRequest request =
    *       GetXpnHostProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1076,7 +1234,13 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the shared VPC host project that this project links to. May be empty if no link exists.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getXpnHost(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectsSettings}.
+   *
+   * <p>Gets the shared VPC host project that this project links to. May be empty if no link exists.
    *
    * <p>Sample code:
    *
@@ -1085,7 +1249,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnHostProjectRequest request =
    *       GetXpnHostProjectRequest.newBuilder().setProject("project-309310695").build();
@@ -1110,7 +1274,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   for (XpnResourceId element : projectsClient.getXpnResources(project).iterateAll()) {
@@ -1139,7 +1303,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnResourcesProjectsRequest request =
    *       GetXpnResourcesProjectsRequest.newBuilder()
@@ -1148,7 +1312,6 @@ public class ProjectsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (XpnResourceId element : projectsClient.getXpnResources(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1175,7 +1338,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnResourcesProjectsRequest request =
    *       GetXpnResourcesProjectsRequest.newBuilder()
@@ -1184,7 +1347,6 @@ public class ProjectsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<XpnResourceId> future =
    *       projectsClient.getXpnResourcesPagedCallable().futureCall(request);
@@ -1202,7 +1364,14 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets service resources (a.k.a service project) associated with this host project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code getXpnResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectsSettings}.
+   *
+   * <p>Gets service resources (a.k.a service project) associated with this host project.
    *
    * <p>Sample code:
    *
@@ -1211,7 +1380,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   GetXpnResourcesProjectsRequest request =
    *       GetXpnResourcesProjectsRequest.newBuilder()
@@ -1220,7 +1389,6 @@ public class ProjectsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     ProjectsGetXpnResources response = projectsClient.getXpnResourcesCallable().call(request);
@@ -1253,7 +1421,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsListXpnHostsRequest projectsListXpnHostsRequestResource =
@@ -1290,7 +1458,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   ListXpnHostsProjectsRequest request =
    *       ListXpnHostsProjectsRequest.newBuilder()
@@ -1301,7 +1469,6 @@ public class ProjectsClient implements BackgroundResource {
    *           .setProject("project-309310695")
    *           .setProjectsListXpnHostsRequestResource(
    *               ProjectsListXpnHostsRequest.newBuilder().build())
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (Project element : projectsClient.listXpnHosts(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1327,7 +1494,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   ListXpnHostsProjectsRequest request =
    *       ListXpnHostsProjectsRequest.newBuilder()
@@ -1338,7 +1505,6 @@ public class ProjectsClient implements BackgroundResource {
    *           .setProject("project-309310695")
    *           .setProjectsListXpnHostsRequestResource(
    *               ProjectsListXpnHostsRequest.newBuilder().build())
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<Project> future = projectsClient.listXpnHostsPagedCallable().futureCall(request);
    *   // Do something.
@@ -1355,7 +1521,14 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all shared VPC host projects visible to the user in an organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listXpnHosts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectsSettings}.
+   *
+   * <p>Lists all shared VPC host projects visible to the user in an organization.
    *
    * <p>Sample code:
    *
@@ -1364,7 +1537,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   ListXpnHostsProjectsRequest request =
    *       ListXpnHostsProjectsRequest.newBuilder()
@@ -1375,7 +1548,6 @@ public class ProjectsClient implements BackgroundResource {
    *           .setProject("project-309310695")
    *           .setProjectsListXpnHostsRequestResource(
    *               ProjectsListXpnHostsRequest.newBuilder().build())
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     XpnHostList response = projectsClient.listXpnHostsCallable().call(request);
@@ -1414,6 +1586,16 @@ public class ProjectsClient implements BackgroundResource {
    * about the upcoming deprecation. You can skip the message to continue using the service without
    * interruption.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1421,7 +1603,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   DiskMoveRequest diskMoveRequestResource = DiskMoveRequest.newBuilder().build();
@@ -1431,7 +1613,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param diskMoveRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> moveDiskAsync(
       String project, DiskMoveRequest diskMoveRequestResource) {
@@ -1461,6 +1642,16 @@ public class ProjectsClient implements BackgroundResource {
    * about the upcoming deprecation. You can skip the message to continue using the service without
    * interruption.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1468,7 +1659,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveDiskProjectRequest request =
    *       MoveDiskProjectRequest.newBuilder()
@@ -1481,7 +1672,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> moveDiskAsync(MoveDiskProjectRequest request) {
     return moveDiskOperationCallable().futureCall(request);
@@ -1489,7 +1679,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves a persistent disk from one zone to another.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code moveDiskAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Moves a persistent disk from one zone to another.
    *
    * <ul>
    *   <li>Note&#42;: The moveDisk API will be deprecated on September 29, 2026.
@@ -1512,7 +1711,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveDiskProjectRequest request =
    *       MoveDiskProjectRequest.newBuilder()
@@ -1534,7 +1733,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves a persistent disk from one zone to another.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code moveDiskAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Moves a persistent disk from one zone to another.
    *
    * <ul>
    *   <li>Note&#42;: The moveDisk API will be deprecated on September 29, 2026.
@@ -1557,7 +1764,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveDiskProjectRequest request =
    *       MoveDiskProjectRequest.newBuilder()
@@ -1587,6 +1794,16 @@ public class ProjectsClient implements BackgroundResource {
    *       zones](/compute/docs/instances/moving-instance-across-zones) instead.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1594,7 +1811,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   InstanceMoveRequest instanceMoveRequestResource = InstanceMoveRequest.newBuilder().build();
@@ -1605,7 +1822,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param instanceMoveRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> moveInstanceAsync(
       String project, InstanceMoveRequest instanceMoveRequestResource) {
@@ -1629,6 +1845,16 @@ public class ProjectsClient implements BackgroundResource {
    *       zones](/compute/docs/instances/moving-instance-across-zones) instead.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1636,7 +1862,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveInstanceProjectRequest request =
    *       MoveInstanceProjectRequest.newBuilder()
@@ -1649,7 +1875,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> moveInstanceAsync(
       MoveInstanceProjectRequest request) {
@@ -1658,7 +1883,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an instance and its attached persistent disks from one zone to another.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code moveInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Moves an instance and its attached persistent disks from one zone to another.
    *
    * <ul>
    *   <li>Note&#42;: Moving VMs or disks by using this method might cause unexpected behavior. For
@@ -1675,7 +1909,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveInstanceProjectRequest request =
    *       MoveInstanceProjectRequest.newBuilder()
@@ -1697,7 +1931,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an instance and its attached persistent disks from one zone to another.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code moveInstanceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Moves an instance and its attached persistent disks from one zone to another.
    *
    * <ul>
    *   <li>Note&#42;: Moving VMs or disks by using this method might cause unexpected behavior. For
@@ -1714,7 +1956,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   MoveInstanceProjectRequest request =
    *       MoveInstanceProjectRequest.newBuilder()
@@ -1738,6 +1980,16 @@ public class ProjectsClient implements BackgroundResource {
    * project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor Enterprise
    * for more information.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1745,7 +1997,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsSetCloudArmorTierRequest projectsSetCloudArmorTierRequestResource =
@@ -1759,7 +2011,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param projectsSetCloudArmorTierRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setCloudArmorTierAsync(
       String project, ProjectsSetCloudArmorTierRequest projectsSetCloudArmorTierRequestResource) {
@@ -1777,6 +2028,16 @@ public class ProjectsClient implements BackgroundResource {
    * project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor Enterprise
    * for more information.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1784,7 +2045,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCloudArmorTierProjectRequest request =
    *       SetCloudArmorTierProjectRequest.newBuilder()
@@ -1798,7 +2059,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setCloudArmorTierAsync(
       SetCloudArmorTierProjectRequest request) {
@@ -1807,9 +2067,18 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the Cloud Armor tier of the project. To set ENTERPRISE or above the billing account of the
-   * project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor Enterprise
-   * for more information.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setCloudArmorTierAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Sets the Cloud Armor tier of the project. To set ENTERPRISE or above the billing account of
+   * the project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor
+   * Enterprise for more information.
    *
    * <p>Sample code:
    *
@@ -1818,7 +2087,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCloudArmorTierProjectRequest request =
    *       SetCloudArmorTierProjectRequest.newBuilder()
@@ -1841,9 +2110,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the Cloud Armor tier of the project. To set ENTERPRISE or above the billing account of the
-   * project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor Enterprise
-   * for more information.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setCloudArmorTierAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Sets the Cloud Armor tier of the project. To set ENTERPRISE or above the billing account of
+   * the project must be subscribed to Cloud Armor Enterprise. See Subscribing to Cloud Armor
+   * Enterprise for more information.
    *
    * <p>Sample code:
    *
@@ -1852,7 +2129,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCloudArmorTierProjectRequest request =
    *       SetCloudArmorTierProjectRequest.newBuilder()
@@ -1877,6 +2154,16 @@ public class ProjectsClient implements BackgroundResource {
    * Sets metadata common to all instances within the specified project using the data included in
    * the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1884,7 +2171,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   Metadata metadataResource = Metadata.newBuilder().build();
@@ -1895,7 +2182,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param metadataResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setCommonInstanceMetadataAsync(
       String project, Metadata metadataResource) {
@@ -1912,6 +2198,16 @@ public class ProjectsClient implements BackgroundResource {
    * Sets metadata common to all instances within the specified project using the data included in
    * the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1919,7 +2215,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCommonInstanceMetadataProjectRequest request =
    *       SetCommonInstanceMetadataProjectRequest.newBuilder()
@@ -1932,7 +2228,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setCommonInstanceMetadataAsync(
       SetCommonInstanceMetadataProjectRequest request) {
@@ -1941,8 +2236,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets metadata common to all instances within the specified project using the data included in
-   * the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setCommonInstanceMetadataAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Sets metadata common to all instances within the specified project using the data included
+   * in the request.
    *
    * <p>Sample code:
    *
@@ -1951,7 +2255,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCommonInstanceMetadataProjectRequest request =
    *       SetCommonInstanceMetadataProjectRequest.newBuilder()
@@ -1973,8 +2277,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets metadata common to all instances within the specified project using the data included in
-   * the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setCommonInstanceMetadataAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Sets metadata common to all instances within the specified project using the data included
+   * in the request.
    *
    * <p>Sample code:
    *
@@ -1983,7 +2296,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetCommonInstanceMetadataProjectRequest request =
    *       SetCommonInstanceMetadataProjectRequest.newBuilder()
@@ -2008,6 +2321,16 @@ public class ProjectsClient implements BackgroundResource {
    * Sets the default network tier of the project. The default network tier is used when an
    * address/forwardingRule/instance is created without specifying the network tier field.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2015,7 +2338,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   ProjectsSetDefaultNetworkTierRequest projectsSetDefaultNetworkTierRequestResource =
@@ -2029,7 +2352,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param projectsSetDefaultNetworkTierRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setDefaultNetworkTierAsync(
       String project,
@@ -2048,6 +2370,16 @@ public class ProjectsClient implements BackgroundResource {
    * Sets the default network tier of the project. The default network tier is used when an
    * address/forwardingRule/instance is created without specifying the network tier field.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2055,7 +2387,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetDefaultNetworkTierProjectRequest request =
    *       SetDefaultNetworkTierProjectRequest.newBuilder()
@@ -2069,7 +2401,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setDefaultNetworkTierAsync(
       SetDefaultNetworkTierProjectRequest request) {
@@ -2078,7 +2409,16 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the default network tier of the project. The default network tier is used when an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setDefaultNetworkTierAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Sets the default network tier of the project. The default network tier is used when an
    * address/forwardingRule/instance is created without specifying the network tier field.
    *
    * <p>Sample code:
@@ -2088,7 +2428,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetDefaultNetworkTierProjectRequest request =
    *       SetDefaultNetworkTierProjectRequest.newBuilder()
@@ -2111,7 +2451,15 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the default network tier of the project. The default network tier is used when an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setDefaultNetworkTierAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Sets the default network tier of the project. The default network tier is used when an
    * address/forwardingRule/instance is created without specifying the network tier field.
    *
    * <p>Sample code:
@@ -2121,7 +2469,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetDefaultNetworkTierProjectRequest request =
    *       SetDefaultNetworkTierProjectRequest.newBuilder()
@@ -2147,6 +2495,16 @@ public class ProjectsClient implements BackgroundResource {
    * Enables the usage export feature and sets theusage export bucket where reports are stored. If
    * you provide an empty request body using this method, the usage export feature will be disabled.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2154,7 +2512,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   String project = "project-309310695";
    *   UsageExportLocation usageExportLocationResource = UsageExportLocation.newBuilder().build();
@@ -2165,7 +2523,6 @@ public class ProjectsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param usageExportLocationResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setUsageExportBucketAsync(
       String project, UsageExportLocation usageExportLocationResource) {
@@ -2182,6 +2539,16 @@ public class ProjectsClient implements BackgroundResource {
    * Enables the usage export feature and sets theusage export bucket where reports are stored. If
    * you provide an empty request body using this method, the usage export feature will be disabled.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2189,7 +2556,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetUsageExportBucketProjectRequest request =
    *       SetUsageExportBucketProjectRequest.newBuilder()
@@ -2202,7 +2569,6 @@ public class ProjectsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setUsageExportBucketAsync(
       SetUsageExportBucketProjectRequest request) {
@@ -2211,8 +2577,18 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables the usage export feature and sets theusage export bucket where reports are stored. If
-   * you provide an empty request body using this method, the usage export feature will be disabled.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setUsageExportBucketAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables the usage export feature and sets theusage export bucket where reports are stored.
+   * If you provide an empty request body using this method, the usage export feature will be
+   * disabled.
    *
    * <p>Sample code:
    *
@@ -2221,7 +2597,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetUsageExportBucketProjectRequest request =
    *       SetUsageExportBucketProjectRequest.newBuilder()
@@ -2243,8 +2619,17 @@ public class ProjectsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables the usage export feature and sets theusage export bucket where reports are stored. If
-   * you provide an empty request body using this method, the usage export feature will be disabled.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setUsageExportBucketAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectsSettings}.
+   *
+   * <p>Enables the usage export feature and sets theusage export bucket where reports are stored.
+   * If you provide an empty request body using this method, the usage export feature will be
+   * disabled.
    *
    * <p>Sample code:
    *
@@ -2253,7 +2638,7 @@ public class ProjectsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectsClient projectsClient = ProjectsClient.create()) {
    *   SetUsageExportBucketProjectRequest request =
    *       SetUsageExportBucketProjectRequest.newBuilder()
@@ -2335,8 +2720,10 @@ public class ProjectsClient implements BackgroundResource {
           GetXpnResourcesPage> {
 
     private GetXpnResourcesPage(
-        PageContext<GetXpnResourcesProjectsRequest, ProjectsGetXpnResources, XpnResourceId> context,
-        ProjectsGetXpnResources response) {
+        @Nullable
+            PageContext<GetXpnResourcesProjectsRequest, ProjectsGetXpnResources, XpnResourceId>
+            context,
+        @Nullable ProjectsGetXpnResources response) {
       super(context, response);
     }
 
@@ -2346,14 +2733,18 @@ public class ProjectsClient implements BackgroundResource {
 
     @Override
     protected GetXpnResourcesPage createPage(
-        PageContext<GetXpnResourcesProjectsRequest, ProjectsGetXpnResources, XpnResourceId> context,
-        ProjectsGetXpnResources response) {
+        @Nullable
+            PageContext<GetXpnResourcesProjectsRequest, ProjectsGetXpnResources, XpnResourceId>
+            context,
+        @Nullable ProjectsGetXpnResources response) {
       return new GetXpnResourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<GetXpnResourcesPage> createPageAsync(
-        PageContext<GetXpnResourcesProjectsRequest, ProjectsGetXpnResources, XpnResourceId> context,
+        @Nullable
+            PageContext<GetXpnResourcesProjectsRequest, ProjectsGetXpnResources, XpnResourceId>
+            context,
         ApiFuture<ProjectsGetXpnResources> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2368,7 +2759,7 @@ public class ProjectsClient implements BackgroundResource {
           GetXpnResourcesFixedSizeCollection> {
 
     private GetXpnResourcesFixedSizeCollection(
-        List<GetXpnResourcesPage> pages, int collectionSize) {
+        @Nullable List<GetXpnResourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2378,7 +2769,7 @@ public class ProjectsClient implements BackgroundResource {
 
     @Override
     protected GetXpnResourcesFixedSizeCollection createCollection(
-        List<GetXpnResourcesPage> pages, int collectionSize) {
+        @Nullable List<GetXpnResourcesPage> pages, int collectionSize) {
       return new GetXpnResourcesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2411,8 +2802,8 @@ public class ProjectsClient implements BackgroundResource {
       extends AbstractPage<ListXpnHostsProjectsRequest, XpnHostList, Project, ListXpnHostsPage> {
 
     private ListXpnHostsPage(
-        PageContext<ListXpnHostsProjectsRequest, XpnHostList, Project> context,
-        XpnHostList response) {
+        @Nullable PageContext<ListXpnHostsProjectsRequest, XpnHostList, Project> context,
+        @Nullable XpnHostList response) {
       super(context, response);
     }
 
@@ -2422,14 +2813,14 @@ public class ProjectsClient implements BackgroundResource {
 
     @Override
     protected ListXpnHostsPage createPage(
-        PageContext<ListXpnHostsProjectsRequest, XpnHostList, Project> context,
-        XpnHostList response) {
+        @Nullable PageContext<ListXpnHostsProjectsRequest, XpnHostList, Project> context,
+        @Nullable XpnHostList response) {
       return new ListXpnHostsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListXpnHostsPage> createPageAsync(
-        PageContext<ListXpnHostsProjectsRequest, XpnHostList, Project> context,
+        @Nullable PageContext<ListXpnHostsProjectsRequest, XpnHostList, Project> context,
         ApiFuture<XpnHostList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2443,7 +2834,8 @@ public class ProjectsClient implements BackgroundResource {
           ListXpnHostsPage,
           ListXpnHostsFixedSizeCollection> {
 
-    private ListXpnHostsFixedSizeCollection(List<ListXpnHostsPage> pages, int collectionSize) {
+    private ListXpnHostsFixedSizeCollection(
+        @Nullable List<ListXpnHostsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2453,7 +2845,7 @@ public class ProjectsClient implements BackgroundResource {
 
     @Override
     protected ListXpnHostsFixedSizeCollection createCollection(
-        List<ListXpnHostsPage> pages, int collectionSize) {
+        @Nullable List<ListXpnHostsPage> pages, int collectionSize) {
       return new ListXpnHostsFixedSizeCollection(pages, collectionSize);
     }
   }

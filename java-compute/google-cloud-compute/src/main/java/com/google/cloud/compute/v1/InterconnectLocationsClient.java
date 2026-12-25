@@ -32,10 +32,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The InterconnectLocations API.
+ *
+ * <p>This client uses InterconnectLocations version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -45,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InterconnectLocationsClient interconnectLocationsClient =
  *     InterconnectLocationsClient.create()) {
  *   String project = "project-309310695";
@@ -108,8 +111,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InterconnectLocationsSettings
  * to create(). For example:
@@ -121,13 +125,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InterconnectLocationsSettings interconnectLocationsSettings =
  *     InterconnectLocationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InterconnectLocationsClient interconnectLocationsClient =
  *     InterconnectLocationsClient.create(interconnectLocationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interconnectLocationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +144,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InterconnectLocationsSettings interconnectLocationsSettings =
  *     InterconnectLocationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InterconnectLocationsClient interconnectLocationsClient =
  *     InterconnectLocationsClient.create(interconnectLocationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interconnectLocationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -149,7 +159,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class InterconnectLocationsClient implements BackgroundResource {
-  private final InterconnectLocationsSettings settings;
+  private final @Nullable InterconnectLocationsSettings settings;
   private final InterconnectLocationsStub stub;
 
   /** Constructs an instance of InterconnectLocationsClient with default settings. */
@@ -189,7 +199,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final InterconnectLocationsSettings getSettings() {
+  public final @Nullable InterconnectLocationsSettings getSettings() {
     return settings;
   }
 
@@ -209,7 +219,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   String project = "project-309310695";
@@ -244,7 +254,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   GetInterconnectLocationRequest request =
@@ -265,7 +275,13 @@ public class InterconnectLocationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details for the specified interconnect location. Gets a list of available
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link InterconnectLocationsSettings}.
+   *
+   * <p>Returns the details for the specified interconnect location. Gets a list of available
    * interconnect locations by making a list() request.
    *
    * <p>Sample code:
@@ -275,7 +291,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   GetInterconnectLocationRequest request =
@@ -305,7 +321,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   String project = "project-309310695";
@@ -335,7 +351,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   ListInterconnectLocationsRequest request =
@@ -345,7 +361,6 @@ public class InterconnectLocationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (InterconnectLocation element : interconnectLocationsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -371,7 +386,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   ListInterconnectLocationsRequest request =
@@ -381,7 +396,6 @@ public class InterconnectLocationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<InterconnectLocation> future =
    *       interconnectLocationsClient.listPagedCallable().futureCall(request);
@@ -399,7 +413,14 @@ public class InterconnectLocationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of interconnect locations available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterconnectLocationsSettings}.
+   *
+   * <p>Retrieves the list of interconnect locations available to the specified project.
    *
    * <p>Sample code:
    *
@@ -408,7 +429,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectLocationsClient interconnectLocationsClient =
    *     InterconnectLocationsClient.create()) {
    *   ListInterconnectLocationsRequest request =
@@ -418,7 +439,6 @@ public class InterconnectLocationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     InterconnectLocationList response =
@@ -503,10 +523,11 @@ public class InterconnectLocationsClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterconnectLocationsRequest, InterconnectLocationList, InterconnectLocation>
             context,
-        InterconnectLocationList response) {
+        @Nullable InterconnectLocationList response) {
       super(context, response);
     }
 
@@ -516,16 +537,18 @@ public class InterconnectLocationsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterconnectLocationsRequest, InterconnectLocationList, InterconnectLocation>
             context,
-        InterconnectLocationList response) {
+        @Nullable InterconnectLocationList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterconnectLocationsRequest, InterconnectLocationList, InterconnectLocation>
             context,
         ApiFuture<InterconnectLocationList> futureResponse) {
@@ -541,7 +564,7 @@ public class InterconnectLocationsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -550,7 +573,8 @@ public class InterconnectLocationsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

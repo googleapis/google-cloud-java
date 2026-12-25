@@ -49,8 +49,14 @@ import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.ces.v1beta.BidiSessionClientMessage;
 import com.google.cloud.ces.v1beta.BidiSessionServerMessage;
+import com.google.cloud.ces.v1beta.CancelAssistantTurnRequest;
+import com.google.cloud.ces.v1beta.CancelAssistantTurnResponse;
+import com.google.cloud.ces.v1beta.GenerateOnboardingSuggestionsRequest;
+import com.google.cloud.ces.v1beta.GenerateOnboardingSuggestionsResponse;
 import com.google.cloud.ces.v1beta.RunSessionRequest;
 import com.google.cloud.ces.v1beta.RunSessionResponse;
+import com.google.cloud.ces.v1beta.StreamChatAiAssistantRequest;
+import com.google.cloud.ces.v1beta.StreamChatAiAssistantResponse;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
 import com.google.cloud.location.ListLocationsResponse;
@@ -64,6 +70,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -80,8 +87,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of runSession:
  *
  * <pre>{@code
@@ -89,7 +96,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SessionServiceStubSettings.Builder sessionServiceSettingsBuilder =
  *     SessionServiceStubSettings.newBuilder();
  * sessionServiceSettingsBuilder
@@ -111,9 +118,8 @@ import org.jspecify.annotations.NullMarked;
  * SessionServiceStubSettings sessionServiceSettings = sessionServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @BetaApi
@@ -132,6 +138,14 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
       streamRunSessionSettings;
   private final StreamingCallSettings<BidiSessionClientMessage, BidiSessionServerMessage>
       bidiRunSessionSettings;
+  private final ServerStreamingCallSettings<
+          StreamChatAiAssistantRequest, StreamChatAiAssistantResponse>
+      streamChatAiAssistantSettings;
+  private final UnaryCallSettings<CancelAssistantTurnRequest, CancelAssistantTurnResponse>
+      cancelAssistantTurnSettings;
+  private final UnaryCallSettings<
+          GenerateOnboardingSuggestionsRequest, GenerateOnboardingSuggestionsResponse>
+      generateOnboardingSuggestionsSettings;
   private final PagedCallSettings<
           ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings;
@@ -203,6 +217,25 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
   public StreamingCallSettings<BidiSessionClientMessage, BidiSessionServerMessage>
       bidiRunSessionSettings() {
     return bidiRunSessionSettings;
+  }
+
+  /** Returns the object with the settings used for calls to streamChatAiAssistant. */
+  public ServerStreamingCallSettings<StreamChatAiAssistantRequest, StreamChatAiAssistantResponse>
+      streamChatAiAssistantSettings() {
+    return streamChatAiAssistantSettings;
+  }
+
+  /** Returns the object with the settings used for calls to cancelAssistantTurn. */
+  public UnaryCallSettings<CancelAssistantTurnRequest, CancelAssistantTurnResponse>
+      cancelAssistantTurnSettings() {
+    return cancelAssistantTurnSettings;
+  }
+
+  /** Returns the object with the settings used for calls to generateOnboardingSuggestions. */
+  public UnaryCallSettings<
+          GenerateOnboardingSuggestionsRequest, GenerateOnboardingSuggestionsResponse>
+      generateOnboardingSuggestionsSettings() {
+    return generateOnboardingSuggestionsSettings;
   }
 
   /** Returns the object with the settings used for calls to listLocations. */
@@ -315,7 +348,7 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -330,6 +363,10 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
     runSessionSettings = settingsBuilder.runSessionSettings().build();
     streamRunSessionSettings = settingsBuilder.streamRunSessionSettings().build();
     bidiRunSessionSettings = settingsBuilder.bidiRunSessionSettings().build();
+    streamChatAiAssistantSettings = settingsBuilder.streamChatAiAssistantSettings().build();
+    cancelAssistantTurnSettings = settingsBuilder.cancelAssistantTurnSettings().build();
+    generateOnboardingSuggestionsSettings =
+        settingsBuilder.generateOnboardingSuggestionsSettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
@@ -352,6 +389,14 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
         streamRunSessionSettings;
     private final StreamingCallSettings.Builder<BidiSessionClientMessage, BidiSessionServerMessage>
         bidiRunSessionSettings;
+    private final ServerStreamingCallSettings.Builder<
+            StreamChatAiAssistantRequest, StreamChatAiAssistantResponse>
+        streamChatAiAssistantSettings;
+    private final UnaryCallSettings.Builder<CancelAssistantTurnRequest, CancelAssistantTurnResponse>
+        cancelAssistantTurnSettings;
+    private final UnaryCallSettings.Builder<
+            GenerateOnboardingSuggestionsRequest, GenerateOnboardingSuggestionsResponse>
+        generateOnboardingSuggestionsSettings;
     private final PagedCallSettings.Builder<
             ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
         listLocationsSettings;
@@ -419,18 +464,25 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       runSessionSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       streamRunSessionSettings = ServerStreamingCallSettings.newBuilder();
       bidiRunSessionSettings = StreamingCallSettings.newBuilder();
+      streamChatAiAssistantSettings = ServerStreamingCallSettings.newBuilder();
+      cancelAssistantTurnSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      generateOnboardingSuggestionsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              runSessionSettings, listLocationsSettings, getLocationSettings);
+              runSessionSettings,
+              cancelAssistantTurnSettings,
+              generateOnboardingSuggestionsSettings,
+              listLocationsSettings,
+              getLocationSettings);
       initDefaults(this);
     }
 
@@ -440,12 +492,20 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
       runSessionSettings = settings.runSessionSettings.toBuilder();
       streamRunSessionSettings = settings.streamRunSessionSettings.toBuilder();
       bidiRunSessionSettings = settings.bidiRunSessionSettings.toBuilder();
+      streamChatAiAssistantSettings = settings.streamChatAiAssistantSettings.toBuilder();
+      cancelAssistantTurnSettings = settings.cancelAssistantTurnSettings.toBuilder();
+      generateOnboardingSuggestionsSettings =
+          settings.generateOnboardingSuggestionsSettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
-              runSessionSettings, listLocationsSettings, getLocationSettings);
+              runSessionSettings,
+              cancelAssistantTurnSettings,
+              generateOnboardingSuggestionsSettings,
+              listLocationsSettings,
+              getLocationSettings);
     }
 
     private static Builder createDefault() {
@@ -480,6 +540,21 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
 
       builder
           .streamRunSessionSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .streamChatAiAssistantSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_2_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_2_params"));
+
+      builder
+          .cancelAssistantTurnSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .generateOnboardingSuggestionsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -526,6 +601,26 @@ public class SessionServiceStubSettings extends StubSettings<SessionServiceStubS
     public StreamingCallSettings.Builder<BidiSessionClientMessage, BidiSessionServerMessage>
         bidiRunSessionSettings() {
       return bidiRunSessionSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to streamChatAiAssistant. */
+    public ServerStreamingCallSettings.Builder<
+            StreamChatAiAssistantRequest, StreamChatAiAssistantResponse>
+        streamChatAiAssistantSettings() {
+      return streamChatAiAssistantSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to cancelAssistantTurn. */
+    public UnaryCallSettings.Builder<CancelAssistantTurnRequest, CancelAssistantTurnResponse>
+        cancelAssistantTurnSettings() {
+      return cancelAssistantTurnSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to generateOnboardingSuggestions. */
+    public UnaryCallSettings.Builder<
+            GenerateOnboardingSuggestionsRequest, GenerateOnboardingSuggestionsResponse>
+        generateOnboardingSuggestionsSettings() {
+      return generateOnboardingSuggestionsSettings;
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

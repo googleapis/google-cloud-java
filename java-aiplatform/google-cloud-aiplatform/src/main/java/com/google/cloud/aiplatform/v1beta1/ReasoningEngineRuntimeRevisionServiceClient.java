@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
  *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
  *   ReasoningEngineRuntimeRevisionName name =
@@ -129,7 +130,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteReasoningEngineRuntimeRevisionAsync(DeleteReasoningEngineRuntimeRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReasoningEngineRuntimeRevisionAsync(ReasoningEngineRuntimeRevisionName name)
  *           <li><p> deleteReasoningEngineRuntimeRevisionAsync(String name)
@@ -219,8 +220,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ReasoningEngineRuntimeRevisionServiceSettings to create(). For example:
@@ -232,7 +234,8 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReasoningEngineRuntimeRevisionServiceSettings reasoningEngineRuntimeRevisionServiceSettings =
  *     ReasoningEngineRuntimeRevisionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
@@ -240,6 +243,8 @@ import org.jspecify.annotations.NullMarked;
  * ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
  *     ReasoningEngineRuntimeRevisionServiceClient.create(
  *         reasoningEngineRuntimeRevisionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reasoningEngineRuntimeRevisionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -249,12 +254,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReasoningEngineRuntimeRevisionServiceSettings reasoningEngineRuntimeRevisionServiceSettings =
  *     ReasoningEngineRuntimeRevisionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
  *     ReasoningEngineRuntimeRevisionServiceClient.create(
  *         reasoningEngineRuntimeRevisionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reasoningEngineRuntimeRevisionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -263,7 +271,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundResource {
-  private final ReasoningEngineRuntimeRevisionServiceSettings settings;
+  private final @Nullable ReasoningEngineRuntimeRevisionServiceSettings settings;
   private final ReasoningEngineRuntimeRevisionServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -315,7 +323,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final ReasoningEngineRuntimeRevisionServiceSettings getSettings() {
+  public final @Nullable ReasoningEngineRuntimeRevisionServiceSettings getSettings() {
     return settings;
   }
 
@@ -342,7 +350,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ReasoningEngineRuntimeRevisionName name =
@@ -358,7 +366,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ReasoningEngineRuntimeRevision getReasoningEngineRuntimeRevision(
-      ReasoningEngineRuntimeRevisionName name) {
+      @Nullable ReasoningEngineRuntimeRevisionName name) {
     GetReasoningEngineRuntimeRevisionRequest request =
         GetReasoningEngineRuntimeRevisionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -377,7 +385,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   String name =
@@ -410,7 +418,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   GetReasoningEngineRuntimeRevisionRequest request =
@@ -435,7 +443,14 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a reasoning engine runtime revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getReasoningEngineRuntimeRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Gets a reasoning engine runtime revision.
    *
    * <p>Sample code:
    *
@@ -444,7 +459,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   GetReasoningEngineRuntimeRevisionRequest request =
@@ -480,7 +495,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ReasoningEngineName parent =
@@ -500,7 +515,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListReasoningEngineRuntimeRevisionsPagedResponse listReasoningEngineRuntimeRevisions(
-      ReasoningEngineName parent) {
+      @Nullable ReasoningEngineName parent) {
     ListReasoningEngineRuntimeRevisionsRequest request =
         ListReasoningEngineRuntimeRevisionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -519,7 +534,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   String parent =
@@ -556,7 +571,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ListReasoningEngineRuntimeRevisionsRequest request =
@@ -596,7 +611,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ListReasoningEngineRuntimeRevisionsRequest request =
@@ -628,7 +643,14 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists runtime revisions in a reasoning engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReasoningEngineRuntimeRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Lists runtime revisions in a reasoning engine.
    *
    * <p>Sample code:
    *
@@ -637,7 +659,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ListReasoningEngineRuntimeRevisionsRequest request =
@@ -678,6 +700,16 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
   /**
    * Deletes a reasoning engine revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -685,7 +717,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ReasoningEngineRuntimeRevisionName name =
@@ -700,10 +732,9 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * @param name Required. The name of the ReasoningEngineRuntimeRevision resource to be deleted.
    *     Format:
    *     `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/runtimeRevisions/{runtime_revision}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteReasoningEngineRuntimeRevisionOperationMetadata>
-      deleteReasoningEngineRuntimeRevisionAsync(ReasoningEngineRuntimeRevisionName name) {
+      deleteReasoningEngineRuntimeRevisionAsync(@Nullable ReasoningEngineRuntimeRevisionName name) {
     DeleteReasoningEngineRuntimeRevisionRequest request =
         DeleteReasoningEngineRuntimeRevisionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -715,6 +746,16 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
   /**
    * Deletes a reasoning engine revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -722,7 +763,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   String name =
@@ -738,7 +779,6 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * @param name Required. The name of the ReasoningEngineRuntimeRevision resource to be deleted.
    *     Format:
    *     `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/runtimeRevisions/{runtime_revision}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteReasoningEngineRuntimeRevisionOperationMetadata>
       deleteReasoningEngineRuntimeRevisionAsync(String name) {
@@ -751,6 +791,16 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
   /**
    * Deletes a reasoning engine revision.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -758,7 +808,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   DeleteReasoningEngineRuntimeRevisionRequest request =
@@ -775,7 +825,6 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteReasoningEngineRuntimeRevisionOperationMetadata>
       deleteReasoningEngineRuntimeRevisionAsync(
@@ -785,7 +834,18 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reasoning engine revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteReasoningEngineRuntimeRevisionAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReasoningEngineRuntimeRevisionServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a reasoning engine revision.
    *
    * <p>Sample code:
    *
@@ -794,7 +854,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   DeleteReasoningEngineRuntimeRevisionRequest request =
@@ -823,7 +883,16 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reasoning engine revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteReasoningEngineRuntimeRevisionAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Deletes a reasoning engine revision.
    *
    * <p>Sample code:
    *
@@ -832,7 +901,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   DeleteReasoningEngineRuntimeRevisionRequest request =
@@ -867,7 +936,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -902,7 +971,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -930,7 +999,14 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -939,7 +1015,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -980,7 +1056,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -997,7 +1073,13 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1006,7 +1088,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1034,7 +1116,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1059,7 +1141,13 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1070,7 +1158,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1105,7 +1193,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1129,7 +1217,13 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1139,7 +1233,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1177,7 +1271,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1202,8 +1296,15 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReasoningEngineRuntimeRevisionServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1216,7 +1317,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineRuntimeRevisionServiceClient reasoningEngineRuntimeRevisionServiceClient =
    *     ReasoningEngineRuntimeRevisionServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1309,12 +1410,13 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
           ListReasoningEngineRuntimeRevisionsPage> {
 
     private ListReasoningEngineRuntimeRevisionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReasoningEngineRuntimeRevisionsRequest,
                 ListReasoningEngineRuntimeRevisionsResponse,
                 ReasoningEngineRuntimeRevision>
             context,
-        ListReasoningEngineRuntimeRevisionsResponse response) {
+        @Nullable ListReasoningEngineRuntimeRevisionsResponse response) {
       super(context, response);
     }
 
@@ -1324,18 +1426,20 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
     @Override
     protected ListReasoningEngineRuntimeRevisionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReasoningEngineRuntimeRevisionsRequest,
                 ListReasoningEngineRuntimeRevisionsResponse,
                 ReasoningEngineRuntimeRevision>
             context,
-        ListReasoningEngineRuntimeRevisionsResponse response) {
+        @Nullable ListReasoningEngineRuntimeRevisionsResponse response) {
       return new ListReasoningEngineRuntimeRevisionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReasoningEngineRuntimeRevisionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReasoningEngineRuntimeRevisionsRequest,
                 ListReasoningEngineRuntimeRevisionsResponse,
                 ReasoningEngineRuntimeRevision>
@@ -1354,7 +1458,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
           ListReasoningEngineRuntimeRevisionsFixedSizeCollection> {
 
     private ListReasoningEngineRuntimeRevisionsFixedSizeCollection(
-        List<ListReasoningEngineRuntimeRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListReasoningEngineRuntimeRevisionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1364,7 +1468,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
     @Override
     protected ListReasoningEngineRuntimeRevisionsFixedSizeCollection createCollection(
-        List<ListReasoningEngineRuntimeRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListReasoningEngineRuntimeRevisionsPage> pages, int collectionSize) {
       return new ListReasoningEngineRuntimeRevisionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1398,8 +1502,8 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1409,14 +1513,14 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1430,7 +1534,8 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1440,7 +1545,7 @@ public class ReasoningEngineRuntimeRevisionServiceClient implements BackgroundRe
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

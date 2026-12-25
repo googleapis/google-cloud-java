@@ -46,6 +46,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -73,7 +74,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
  *   KeyHandleName name = KeyHandleName.of("[PROJECT]", "[LOCATION]", "[KEY_HANDLE]");
  *   KeyHandle response = autokeyClient.getKeyHandle(name);
@@ -98,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createKeyHandleAsync(CreateKeyHandleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createKeyHandleAsync(LocationName parent, KeyHandle keyHandle, String keyHandleId)
  *           <li><p> createKeyHandleAsync(String parent, KeyHandle keyHandle, String keyHandleId)
@@ -229,8 +230,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AutokeySettings to create().
  * For example:
@@ -242,12 +244,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AutokeySettings autokeySettings =
  *     AutokeySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AutokeyClient autokeyClient = AutokeyClient.create(autokeySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * autokeyClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -257,9 +262,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AutokeySettings autokeySettings = AutokeySettings.newBuilder().setEndpoint(myEndpoint).build();
  * AutokeyClient autokeyClient = AutokeyClient.create(autokeySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * autokeyClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -270,9 +278,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AutokeySettings autokeySettings = AutokeySettings.newHttpJsonBuilder().build();
  * AutokeyClient autokeyClient = AutokeyClient.create(autokeySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * autokeyClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -280,7 +290,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AutokeyClient implements BackgroundResource {
-  private final AutokeySettings settings;
+  private final @Nullable AutokeySettings settings;
   private final AutokeyStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -326,7 +336,7 @@ public class AutokeyClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AutokeySettings getSettings() {
+  public final @Nullable AutokeySettings getSettings() {
     return settings;
   }
 
@@ -360,6 +370,16 @@ public class AutokeyClient implements BackgroundResource {
    * resulting long-running operation and get the resulting
    * [KeyHandle][google.cloud.kms.v1.KeyHandle] and [CryptoKey][google.cloud.kms.v1.CryptoKey].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -367,7 +387,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   KeyHandle keyHandle = KeyHandle.newBuilder().build();
@@ -383,10 +403,9 @@ public class AutokeyClient implements BackgroundResource {
    * @param keyHandleId Optional. Id of the [KeyHandle][google.cloud.kms.v1.KeyHandle]. Must be
    *     unique to the resource project and location. If not provided by the caller, a new UUID is
    *     used.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KeyHandle, CreateKeyHandleMetadata> createKeyHandleAsync(
-      LocationName parent, KeyHandle keyHandle, String keyHandleId) {
+      @Nullable LocationName parent, KeyHandle keyHandle, String keyHandleId) {
     CreateKeyHandleRequest request =
         CreateKeyHandleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -405,6 +424,16 @@ public class AutokeyClient implements BackgroundResource {
    * resulting long-running operation and get the resulting
    * [KeyHandle][google.cloud.kms.v1.KeyHandle] and [CryptoKey][google.cloud.kms.v1.CryptoKey].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -412,7 +441,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   KeyHandle keyHandle = KeyHandle.newBuilder().build();
@@ -428,7 +457,6 @@ public class AutokeyClient implements BackgroundResource {
    * @param keyHandleId Optional. Id of the [KeyHandle][google.cloud.kms.v1.KeyHandle]. Must be
    *     unique to the resource project and location. If not provided by the caller, a new UUID is
    *     used.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KeyHandle, CreateKeyHandleMetadata> createKeyHandleAsync(
       String parent, KeyHandle keyHandle, String keyHandleId) {
@@ -450,6 +478,16 @@ public class AutokeyClient implements BackgroundResource {
    * resulting long-running operation and get the resulting
    * [KeyHandle][google.cloud.kms.v1.KeyHandle] and [CryptoKey][google.cloud.kms.v1.CryptoKey].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -457,7 +495,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   CreateKeyHandleRequest request =
    *       CreateKeyHandleRequest.newBuilder()
@@ -470,7 +508,6 @@ public class AutokeyClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<KeyHandle, CreateKeyHandleMetadata> createKeyHandleAsync(
       CreateKeyHandleRequest request) {
@@ -479,8 +516,17 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [KeyHandle][google.cloud.kms.v1.KeyHandle], triggering the provisioning of a new
-   * [CryptoKey][google.cloud.kms.v1.CryptoKey] for CMEK use with the given resource type in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createKeyHandleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AutokeySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new [KeyHandle][google.cloud.kms.v1.KeyHandle], triggering the provisioning of a
+   * new [CryptoKey][google.cloud.kms.v1.CryptoKey] for CMEK use with the given resource type in the
    * configured key project and the same location.
    * [GetOperation][google.longrunning.Operations.GetOperation] should be used to resolve the
    * resulting long-running operation and get the resulting
@@ -493,7 +539,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   CreateKeyHandleRequest request =
    *       CreateKeyHandleRequest.newBuilder()
@@ -515,8 +561,16 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [KeyHandle][google.cloud.kms.v1.KeyHandle], triggering the provisioning of a new
-   * [CryptoKey][google.cloud.kms.v1.CryptoKey] for CMEK use with the given resource type in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createKeyHandleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AutokeySettings}.
+   *
+   * <p>Creates a new [KeyHandle][google.cloud.kms.v1.KeyHandle], triggering the provisioning of a
+   * new [CryptoKey][google.cloud.kms.v1.CryptoKey] for CMEK use with the given resource type in the
    * configured key project and the same location.
    * [GetOperation][google.longrunning.Operations.GetOperation] should be used to resolve the
    * resulting long-running operation and get the resulting
@@ -529,7 +583,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   CreateKeyHandleRequest request =
    *       CreateKeyHandleRequest.newBuilder()
@@ -558,7 +612,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   KeyHandleName name = KeyHandleName.of("[PROJECT]", "[LOCATION]", "[KEY_HANDLE]");
    *   KeyHandle response = autokeyClient.getKeyHandle(name);
@@ -569,7 +623,7 @@ public class AutokeyClient implements BackgroundResource {
    *     `projects/{PROJECT_ID}/locations/{LOCATION}/keyHandles/{KEY_HANDLE_ID}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final KeyHandle getKeyHandle(KeyHandleName name) {
+  public final KeyHandle getKeyHandle(@Nullable KeyHandleName name) {
     GetKeyHandleRequest request =
         GetKeyHandleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getKeyHandle(request);
@@ -586,7 +640,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   String name = KeyHandleName.of("[PROJECT]", "[LOCATION]", "[KEY_HANDLE]").toString();
    *   KeyHandle response = autokeyClient.getKeyHandle(name);
@@ -613,7 +667,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   GetKeyHandleRequest request =
    *       GetKeyHandleRequest.newBuilder()
@@ -632,7 +686,13 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the [KeyHandle][google.cloud.kms.v1.KeyHandle].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKeyHandle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AutokeySettings}.
+   *
+   * <p>Returns the [KeyHandle][google.cloud.kms.v1.KeyHandle].
    *
    * <p>Sample code:
    *
@@ -641,7 +701,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   GetKeyHandleRequest request =
    *       GetKeyHandleRequest.newBuilder()
@@ -668,7 +728,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (KeyHandle element : autokeyClient.listKeyHandles(parent).iterateAll()) {
@@ -682,7 +742,7 @@ public class AutokeyClient implements BackgroundResource {
    *     `projects/{PROJECT_ID}/locations/{LOCATION}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListKeyHandlesPagedResponse listKeyHandles(LocationName parent) {
+  public final ListKeyHandlesPagedResponse listKeyHandles(@Nullable LocationName parent) {
     ListKeyHandlesRequest request =
         ListKeyHandlesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -701,7 +761,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (KeyHandle element : autokeyClient.listKeyHandles(parent).iterateAll()) {
@@ -731,7 +791,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   ListKeyHandlesRequest request =
    *       ListKeyHandlesRequest.newBuilder()
@@ -764,7 +824,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   ListKeyHandlesRequest request =
    *       ListKeyHandlesRequest.newBuilder()
@@ -788,7 +848,14 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [KeyHandles][google.cloud.kms.v1.KeyHandle].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listKeyHandles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutokeySettings}.
+   *
+   * <p>Lists [KeyHandles][google.cloud.kms.v1.KeyHandle].
    *
    * <p>Sample code:
    *
@@ -797,7 +864,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   ListKeyHandlesRequest request =
    *       ListKeyHandlesRequest.newBuilder()
@@ -849,7 +916,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -894,7 +961,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -918,7 +985,14 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutokeySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -939,7 +1013,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -978,7 +1052,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = autokeyClient.getLocation(request);
@@ -994,7 +1068,13 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AutokeySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1003,7 +1083,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = autokeyClient.getLocationCallable().futureCall(request);
@@ -1029,7 +1109,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1052,7 +1132,13 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AutokeySettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1063,7 +1149,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1095,7 +1181,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1117,7 +1203,13 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AutokeySettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1127,7 +1219,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1162,7 +1254,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1184,8 +1276,15 @@ public class AutokeyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutokeySettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1198,7 +1297,7 @@ public class AutokeyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutokeyClient autokeyClient = AutokeyClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1278,8 +1377,8 @@ public class AutokeyClient implements BackgroundResource {
           ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle, ListKeyHandlesPage> {
 
     private ListKeyHandlesPage(
-        PageContext<ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle> context,
-        ListKeyHandlesResponse response) {
+        @Nullable PageContext<ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle> context,
+        @Nullable ListKeyHandlesResponse response) {
       super(context, response);
     }
 
@@ -1289,14 +1388,14 @@ public class AutokeyClient implements BackgroundResource {
 
     @Override
     protected ListKeyHandlesPage createPage(
-        PageContext<ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle> context,
-        ListKeyHandlesResponse response) {
+        @Nullable PageContext<ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle> context,
+        @Nullable ListKeyHandlesResponse response) {
       return new ListKeyHandlesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListKeyHandlesPage> createPageAsync(
-        PageContext<ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle> context,
+        @Nullable PageContext<ListKeyHandlesRequest, ListKeyHandlesResponse, KeyHandle> context,
         ApiFuture<ListKeyHandlesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1310,7 +1409,8 @@ public class AutokeyClient implements BackgroundResource {
           ListKeyHandlesPage,
           ListKeyHandlesFixedSizeCollection> {
 
-    private ListKeyHandlesFixedSizeCollection(List<ListKeyHandlesPage> pages, int collectionSize) {
+    private ListKeyHandlesFixedSizeCollection(
+        @Nullable List<ListKeyHandlesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1320,7 +1420,7 @@ public class AutokeyClient implements BackgroundResource {
 
     @Override
     protected ListKeyHandlesFixedSizeCollection createCollection(
-        List<ListKeyHandlesPage> pages, int collectionSize) {
+        @Nullable List<ListKeyHandlesPage> pages, int collectionSize) {
       return new ListKeyHandlesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1354,8 +1454,8 @@ public class AutokeyClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1365,14 +1465,14 @@ public class AutokeyClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1386,7 +1486,8 @@ public class AutokeyClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1396,7 +1497,7 @@ public class AutokeyClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

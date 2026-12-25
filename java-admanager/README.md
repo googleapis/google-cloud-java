@@ -8,12 +8,8 @@ Java idiomatic client for [Google Ad Manager API][product-docs].
 - [Product Documentation][product-docs]
 - [Client Library Documentation][javadocs]
 
-> Note: This client is a work-in-progress, and may occasionally
-> make backwards-incompatible changes.
-
 
 ## Quickstart
-
 
 If you are using Maven, add this to your pom.xml file:
 
@@ -22,20 +18,20 @@ If you are using Maven, add this to your pom.xml file:
 <dependency>
   <groupId>com.google.api-ads</groupId>
   <artifactId>ad-manager</artifactId>
-  <version>0.53.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
 If you are using Gradle without BOM, add this to your dependencies:
 
 ```Groovy
-implementation 'com.google.api-ads:ad-manager:0.53.0'
+implementation 'com.google.api-ads:ad-manager:1.0.0'
 ```
 
 If you are using SBT, add this to your dependencies:
 
 ```Scala
-libraryDependencies += "com.google.api-ads" % "ad-manager" % "0.53.0"
+libraryDependencies += "com.google.api-ads" % "ad-manager" % "1.0.0"
 ```
 
 ## Authentication
@@ -127,13 +123,8 @@ the individual GitHub repository `github.com/GoogleAPIs/java-SERVICENAME`
 and on [google-cloud-java][g-c-j].
 
 ## Versioning
-
-
 This library follows [Semantic Versioning](http://semver.org/).
 
-
-It is currently in major version zero (``0.y.z``), which means that anything may change at any time
-and the public API should not be considered stable.
 
 
 ## Contributing
@@ -156,9 +147,9 @@ Java is a registered trademark of Oracle and/or its affiliates.
 
 [product-docs]: https://developers.google.com/ad-manager/api/beta
 [javadocs]: https://cloud.google.com/java/docs/reference/ad-manager/latest/overview
-[stability-image]: https://img.shields.io/badge/stability-preview-yellow
+[stability-image]: https://img.shields.io/badge/stability-stable-green
 [maven-version-image]: https://img.shields.io/maven-central/v/com.google.api-ads/ad-manager.svg
-[maven-version-link]: https://central.sonatype.com/artifact/com.google.api-ads/ad-manager/0.53.0
+[maven-version-link]: https://central.sonatype.com/artifact/com.google.api-ads/ad-manager/1.0.0
 [authentication]: https://github.com/googleapis/google-cloud-java#authentication
 [auth-scopes]: https://developers.google.com/identity/protocols/oauth2/scopes
 [predefined-iam-roles]: https://cloud.google.com/iam/docs/understanding-roles#predefined_roles

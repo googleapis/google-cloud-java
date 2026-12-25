@@ -36,7 +36,7 @@ public class AsyncImportCryptoKeyVersion {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (KeyManagementServiceClient keyManagementServiceClient =
         KeyManagementServiceClient.create()) {
       ImportCryptoKeyVersionRequest request =
@@ -54,6 +54,7 @@ public class AsyncImportCryptoKeyVersion {
                       .toString())
               .setImportJob("importJob-208547368")
               .setWrappedKey(ByteString.EMPTY)
+              .setTrustedWrappingEnabled(true)
               .build();
       ApiFuture<CryptoKeyVersion> future =
           keyManagementServiceClient.importCryptoKeyVersionCallable().futureCall(request);

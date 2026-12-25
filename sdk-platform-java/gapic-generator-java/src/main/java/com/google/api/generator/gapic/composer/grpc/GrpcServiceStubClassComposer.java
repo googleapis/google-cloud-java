@@ -44,7 +44,9 @@ import java.util.Map;
 import java.util.Set;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 public class GrpcServiceStubClassComposer extends AbstractTransportServiceStubClassComposer {
 
   private static final GrpcServiceStubClassComposer INSTANCE = new GrpcServiceStubClassComposer();
@@ -55,6 +57,9 @@ public class GrpcServiceStubClassComposer extends AbstractTransportServiceStubCl
       new HashSet<>(Arrays.asList("google.pubsub.v1"));
   private static final Set<String> REROUTE_TO_GRPC_INTERFACE_IAM_METHOD_ALLOWLIST =
       new HashSet<>(Arrays.asList("SetIamPolicy", "GetIamPolicy", "TestIamPermissions"));
+
+  private static final String BUILD_METHOD_NAME = "build";
+  private static final String NEW_BUILDER_METHOD_NAME = "newBuilder";
 
   private static final TypeStore FIXED_GRPC_TYPE_STORE = createStaticTypes();
 
@@ -86,7 +91,7 @@ public class GrpcServiceStubClassComposer extends AbstractTransportServiceStubCl
       boolean restNumericEnumsEnabled) {
     MethodInvocationExpr methodDescriptorMaker =
         MethodInvocationExpr.builder()
-            .setMethodName("newBuilder")
+            .setMethodName(NEW_BUILDER_METHOD_NAME)
             .setStaticReferenceType(FIXED_GRPC_TYPE_STORE.get("MethodDescriptor"))
             .setGenerics(methodDescriptorVarExpr.variable().type().reference().generics())
             .build();
@@ -153,7 +158,7 @@ public class GrpcServiceStubClassComposer extends AbstractTransportServiceStubCl
 
     methodDescriptorMaker =
         MethodInvocationExpr.builder()
-            .setMethodName("build")
+            .setMethodName(BUILD_METHOD_NAME)
             .setExprReferenceExpr(methodDescriptorMaker)
             .setReturnType(methodDescriptorVarExpr.type())
             .build();

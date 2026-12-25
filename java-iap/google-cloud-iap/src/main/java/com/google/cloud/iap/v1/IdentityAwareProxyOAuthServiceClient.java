@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
  *     IdentityAwareProxyOAuthServiceClient.create()) {
  *   ListBrandsRequest request =
@@ -185,8 +186,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * IdentityAwareProxyOAuthServiceSettings to create(). For example:
@@ -198,13 +200,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * IdentityAwareProxyOAuthServiceSettings identityAwareProxyOAuthServiceSettings =
  *     IdentityAwareProxyOAuthServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
  *     IdentityAwareProxyOAuthServiceClient.create(identityAwareProxyOAuthServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityAwareProxyOAuthServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -214,11 +219,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * IdentityAwareProxyOAuthServiceSettings identityAwareProxyOAuthServiceSettings =
  *     IdentityAwareProxyOAuthServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
  *     IdentityAwareProxyOAuthServiceClient.create(identityAwareProxyOAuthServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityAwareProxyOAuthServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -229,11 +237,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * IdentityAwareProxyOAuthServiceSettings identityAwareProxyOAuthServiceSettings =
  *     IdentityAwareProxyOAuthServiceSettings.newHttpJsonBuilder().build();
  * IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
  *     IdentityAwareProxyOAuthServiceClient.create(identityAwareProxyOAuthServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * identityAwareProxyOAuthServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -241,7 +251,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource {
-  private final IdentityAwareProxyOAuthServiceSettings settings;
+  private final @Nullable IdentityAwareProxyOAuthServiceSettings settings;
   private final IdentityAwareProxyOAuthServiceStub stub;
 
   /** Constructs an instance of IdentityAwareProxyOAuthServiceClient with default settings. */
@@ -286,7 +296,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
     this.stub = stub;
   }
 
-  public final IdentityAwareProxyOAuthServiceSettings getSettings() {
+  public final @Nullable IdentityAwareProxyOAuthServiceSettings getSettings() {
     return settings;
   }
 
@@ -305,7 +315,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ListBrandsRequest request =
@@ -323,7 +333,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing brands for the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBrands(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Lists the existing brands for the project.
    *
    * <p>Sample code:
    *
@@ -332,7 +348,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ListBrandsRequest request =
@@ -364,7 +380,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   CreateBrandRequest request =
@@ -385,7 +401,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Constructs a new OAuth brand for the project if one does not exist. The created brand is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBrand(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Constructs a new OAuth brand for the project if one does not exist. The created brand is
    * "internal only", meaning that OAuth clients created under it only accept requests from users
    * who belong to the same Google Workspace organization as the project. The brand is created in an
    * un-reviewed status. NOTE: The "internal only" status can be manually changed in the Google
@@ -399,7 +421,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   CreateBrandRequest request =
@@ -429,7 +451,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   GetBrandRequest request = GetBrandRequest.newBuilder().setName("name3373707").build();
@@ -446,7 +468,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the OAuth brand of the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBrand(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Retrieves the OAuth brand of the project.
    *
    * <p>Sample code:
    *
@@ -455,7 +483,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   GetBrandRequest request = GetBrandRequest.newBuilder().setName("name3373707").build();
@@ -482,7 +510,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   CreateIdentityAwareProxyClientRequest request =
@@ -505,8 +533,15 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Identity Aware Proxy (IAP) OAuth client. The client is owned by IAP. Requires that
-   * the brand for the project exists and that it is set for internal-only use.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createIdentityAwareProxyClient(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Creates an Identity Aware Proxy (IAP) OAuth client. The client is owned by IAP. Requires
+   * that the brand for the project exists and that it is set for internal-only use.
    *
    * <p>Sample code:
    *
@@ -515,7 +550,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   CreateIdentityAwareProxyClientRequest request =
@@ -548,7 +583,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ListIdentityAwareProxyClientsRequest request =
@@ -585,7 +620,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ListIdentityAwareProxyClientsRequest request =
@@ -613,7 +648,14 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing clients for the brand.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIdentityAwareProxyClients(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Lists the existing clients for the brand.
    *
    * <p>Sample code:
    *
@@ -622,7 +664,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ListIdentityAwareProxyClientsRequest request =
@@ -666,7 +708,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   GetIdentityAwareProxyClientRequest request =
@@ -686,7 +728,15 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an Identity Aware Proxy (IAP) OAuth client. Requires that the client is owned by IAP.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getIdentityAwareProxyClient(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Retrieves an Identity Aware Proxy (IAP) OAuth client. Requires that the client is owned by
+   * IAP.
    *
    * <p>Sample code:
    *
@@ -695,7 +745,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   GetIdentityAwareProxyClientRequest request =
@@ -726,7 +776,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ResetIdentityAwareProxyClientSecretRequest request =
@@ -746,8 +796,15 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets an Identity Aware Proxy (IAP) OAuth client secret. Useful if the secret was compromised.
-   * Requires that the client is owned by IAP.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * resetIdentityAwareProxyClientSecret(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Resets an Identity Aware Proxy (IAP) OAuth client secret. Useful if the secret was
+   * compromised. Requires that the client is owned by IAP.
    *
    * <p>Sample code:
    *
@@ -756,7 +813,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   ResetIdentityAwareProxyClientSecretRequest request =
@@ -788,7 +845,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   DeleteIdentityAwareProxyClientRequest request =
@@ -806,7 +863,14 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an Identity Aware Proxy (IAP) OAuth client. Useful for removing obsolete clients,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteIdentityAwareProxyClient(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Deletes an Identity Aware Proxy (IAP) OAuth client. Useful for removing obsolete clients,
    * managing the number of clients in a given project, and cleaning up after tests. Requires that
    * the client is owned by IAP.
    *
@@ -817,7 +881,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IdentityAwareProxyOAuthServiceClient identityAwareProxyOAuthServiceClient =
    *     IdentityAwareProxyOAuthServiceClient.create()) {
    *   DeleteIdentityAwareProxyClientRequest request =
@@ -903,12 +967,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
           ListIdentityAwareProxyClientsPage> {
 
     private ListIdentityAwareProxyClientsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListIdentityAwareProxyClientsRequest,
                 ListIdentityAwareProxyClientsResponse,
                 IdentityAwareProxyClient>
             context,
-        ListIdentityAwareProxyClientsResponse response) {
+        @Nullable ListIdentityAwareProxyClientsResponse response) {
       super(context, response);
     }
 
@@ -918,18 +983,20 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
     @Override
     protected ListIdentityAwareProxyClientsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListIdentityAwareProxyClientsRequest,
                 ListIdentityAwareProxyClientsResponse,
                 IdentityAwareProxyClient>
             context,
-        ListIdentityAwareProxyClientsResponse response) {
+        @Nullable ListIdentityAwareProxyClientsResponse response) {
       return new ListIdentityAwareProxyClientsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIdentityAwareProxyClientsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListIdentityAwareProxyClientsRequest,
                 ListIdentityAwareProxyClientsResponse,
                 IdentityAwareProxyClient>
@@ -948,7 +1015,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
           ListIdentityAwareProxyClientsFixedSizeCollection> {
 
     private ListIdentityAwareProxyClientsFixedSizeCollection(
-        List<ListIdentityAwareProxyClientsPage> pages, int collectionSize) {
+        @Nullable List<ListIdentityAwareProxyClientsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -958,7 +1025,7 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
     @Override
     protected ListIdentityAwareProxyClientsFixedSizeCollection createCollection(
-        List<ListIdentityAwareProxyClientsPage> pages, int collectionSize) {
+        @Nullable List<ListIdentityAwareProxyClientsPage> pages, int collectionSize) {
       return new ListIdentityAwareProxyClientsFixedSizeCollection(pages, collectionSize);
     }
   }

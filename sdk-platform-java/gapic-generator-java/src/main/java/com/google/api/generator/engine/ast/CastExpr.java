@@ -16,7 +16,9 @@ package com.google.api.generator.engine.ast;
 
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Preconditions;
+import org.jspecify.annotations.NullMarked;
 
+@NullMarked
 @AutoValue
 public abstract class CastExpr implements Expr {
   @Override
@@ -63,7 +65,8 @@ public abstract class CastExpr implements Expr {
         boolean isEqualType = castType.equals(exprType);
         Preconditions.checkState(
             isEqualType || isValidReferenceTypeCast,
-            "Boxed type and primitive type are inter-castable, otherwise reference types can only be casted to reference types or null type.");
+            "Boxed type and primitive type are inter-castable, otherwise reference types can only"
+                + " be casted to reference types or null type.");
       }
       return castExpr;
     }

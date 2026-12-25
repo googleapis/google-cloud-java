@@ -34,10 +34,19 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support Accounts API.
+ *
+ * <p>For information about managing Merchant Center accounts, see [Sign up for Merchant
+ * Center](https://support.google.com/merchants/answer/188924), [Manage accounts and
+ * settings](https://developers.google.com/merchant/api/guides/accounts/overview), [Create
+ * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts), [Create
+ * test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts), and
+ * [Filter accounts you can
+ * access](https://developers.google.com/merchant/api/guides/accounts/filter).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +56,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
  *   AccountName name = AccountName.of("[ACCOUNT]");
  *   Account response = accountsServiceClient.getAccount(name);
@@ -86,7 +95,8 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateAndConfigureAccount</td>
- *      <td><p> Creates a Merchant Center account with additional configuration. Adds the user that makes the request as an admin for the new account.</td>
+ *      <td><p> Creates a Merchant Center account with additional configuration. Adds the user that makes the request as an admin for the new account.
+ * <p>  For step-by-step instructions, see [Create accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -102,7 +112,11 @@ import org.jspecify.annotations.NullMarked;
  *      <td><p> CreateTestAccount</td>
  *      <td><p> Creates a Merchant Center test account.
  * <p>  Test accounts are intended for development and testing purposes, such as validating API integrations or new feature behavior.
- * <p>  Key characteristics and limitations of test accounts: - Immutable Type: A test account cannot be converted into a regular   (live) Merchant Center account. Likewise, a regular account cannot be   converted into a test account. - Non-Serving Products: Any products, offers, or data created within a   test account will not be published or made visible to end-users on any   Google surfaces. They are strictly for testing environments. - Separate Environment: Test accounts operate in a sandbox-like manner,   isolated from live serving and real user traffic.</td>
+ * <p>  Key characteristics and limitations of test accounts:
+ * <p>  - Immutable Type: A test account cannot be converted into a regular   (live) Merchant Center account. Likewise, a regular account cannot be   converted into a test account.
+ * <p>  - Non-Serving Products: Any products, offers, or data created within a   test account will not be published or made visible to end-users on any   Google surfaces. They are strictly for testing environments.
+ * <p>  - Separate Environment: Test accounts operate in a sandbox-like manner,   isolated from live serving and real user traffic.
+ * <p>  For more information, see [Create test accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -158,7 +172,8 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListAccounts</td>
- *      <td><p> Note: For the `accounts.list` method, quota and limits usage are charged for each user, and not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use case.</td>
+ *      <td><p> Note: For the `accounts.list` method, quota and limits usage are charged for each user, and not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use case.
+ * <p>  For more information, see [Filter accounts you can access](https://developers.google.com/merchant/api/guides/accounts/filter).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -196,8 +211,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccountsServiceSettings to
  * create(). For example:
@@ -209,13 +225,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccountsServiceSettings accountsServiceSettings =
  *     AccountsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccountsServiceClient accountsServiceClient =
  *     AccountsServiceClient.create(accountsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -225,11 +244,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccountsServiceSettings accountsServiceSettings =
  *     AccountsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccountsServiceClient accountsServiceClient =
  *     AccountsServiceClient.create(accountsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -240,11 +262,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccountsServiceSettings accountsServiceSettings =
  *     AccountsServiceSettings.newHttpJsonBuilder().build();
  * AccountsServiceClient accountsServiceClient =
  *     AccountsServiceClient.create(accountsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -252,7 +276,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccountsServiceClient implements BackgroundResource {
-  private final AccountsServiceSettings settings;
+  private final @Nullable AccountsServiceSettings settings;
   private final AccountsServiceStub stub;
 
   /** Constructs an instance of AccountsServiceClient with default settings. */
@@ -292,7 +316,7 @@ public class AccountsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AccountsServiceSettings getSettings() {
+  public final @Nullable AccountsServiceSettings getSettings() {
     return settings;
   }
 
@@ -312,7 +336,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   AccountName name = AccountName.of("[ACCOUNT]");
    *   Account response = accountsServiceClient.getAccount(name);
@@ -322,7 +346,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * @param name Required. The name of the account to retrieve. Format: `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Account getAccount(AccountName name) {
+  public final Account getAccount(@Nullable AccountName name) {
     GetAccountRequest request =
         GetAccountRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAccount(request);
@@ -340,7 +364,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   String name = AccountName.of("[ACCOUNT]").toString();
    *   Account response = accountsServiceClient.getAccount(name);
@@ -367,7 +391,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   GetAccountRequest request =
    *       GetAccountRequest.newBuilder().setName(AccountName.of("[ACCOUNT]").toString()).build();
@@ -384,8 +408,14 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an account from your Merchant Center account. After inserting, updating, or deleting
-   * an account, it may take several minutes before changes take effect.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Retrieves an account from your Merchant Center account. After inserting, updating, or
+   * deleting an account, it may take several minutes before changes take effect.
    *
    * <p>Sample code:
    *
@@ -394,7 +424,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   GetAccountRequest request =
    *       GetAccountRequest.newBuilder().setName(AccountName.of("[ACCOUNT]").toString()).build();
@@ -413,6 +443,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * Creates a Merchant Center account with additional configuration. Adds the user that makes the
    * request as an admin for the new account.
    *
+   * <p>For step-by-step instructions, see [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -420,7 +453,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   CreateAndConfigureAccountRequest request =
    *       CreateAndConfigureAccountRequest.newBuilder()
@@ -443,8 +476,18 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Merchant Center account with additional configuration. Adds the user that makes the
-   * request as an admin for the new account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAndConfigureAccount(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Creates a Merchant Center account with additional configuration. Adds the user that makes
+   * the request as an admin for the new account.
+   *
+   * <p>For step-by-step instructions, see [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts).
    *
    * <p>Sample code:
    *
@@ -453,7 +496,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   CreateAndConfigureAccountRequest request =
    *       CreateAndConfigureAccountRequest.newBuilder()
@@ -482,12 +525,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -496,7 +547,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   Account account = Account.newBuilder().build();
@@ -509,7 +560,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * @param account Required. The account to be created.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Account createTestAccount(AccountName parent, Account account) {
+  public final Account createTestAccount(@Nullable AccountName parent, Account account) {
     CreateTestAccountRequest request =
         CreateTestAccountRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -525,12 +576,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -539,7 +598,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   Account account = Account.newBuilder().build();
@@ -565,12 +624,20 @@ public class AccountsServiceClient implements BackgroundResource {
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -579,7 +646,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   CreateTestAccountRequest request =
    *       CreateTestAccountRequest.newBuilder()
@@ -599,17 +666,32 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Merchant Center test account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTestAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Creates a Merchant Center test account.
    *
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
    *
-   * <p>Key characteristics and limitations of test accounts: - Immutable Type: A test account
-   * cannot be converted into a regular (live) Merchant Center account. Likewise, a regular account
-   * cannot be converted into a test account. - Non-Serving Products: Any products, offers, or data
-   * created within a test account will not be published or made visible to end-users on any Google
-   * surfaces. They are strictly for testing environments. - Separate Environment: Test accounts
-   * operate in a sandbox-like manner, isolated from live serving and real user traffic.
+   * <p>Key characteristics and limitations of test accounts:
+   *
+   * <p>- Immutable Type: A test account cannot be converted into a regular (live) Merchant Center
+   * account. Likewise, a regular account cannot be converted into a test account.
+   *
+   * <p>- Non-Serving Products: Any products, offers, or data created within a test account will not
+   * be published or made visible to end-users on any Google surfaces. They are strictly for testing
+   * environments.
+   *
+   * <p>- Separate Environment: Test accounts operate in a sandbox-like manner, isolated from live
+   * serving and real user traffic.
+   *
+   * <p>For more information, see [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts).
    *
    * <p>Sample code:
    *
@@ -618,7 +700,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   CreateTestAccountRequest request =
    *       CreateTestAccountRequest.newBuilder()
@@ -653,7 +735,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   AccountName name = AccountName.of("[ACCOUNT]");
    *   accountsServiceClient.deleteAccount(name);
@@ -663,7 +745,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * @param name Required. The name of the account to delete. Format: `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAccount(AccountName name) {
+  public final void deleteAccount(@Nullable AccountName name) {
     DeleteAccountRequest request =
         DeleteAccountRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteAccount(request);
@@ -686,7 +768,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   String name = AccountName.of("[ACCOUNT]").toString();
    *   accountsServiceClient.deleteAccount(name);
@@ -718,7 +800,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   DeleteAccountRequest request =
    *       DeleteAccountRequest.newBuilder()
@@ -738,7 +820,13 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified account regardless of its type: standalone, advanced account or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Deletes the specified account regardless of its type: standalone, advanced account or
    * sub-account. Deleting an advanced account leads to the deletion of all of its sub-accounts.
    * This also deletes the account's [developer registration
    * entity](/merchant/api/reference/rest/accounts_v1/accounts.developerRegistration) and any
@@ -753,7 +841,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   DeleteAccountRequest request =
    *       DeleteAccountRequest.newBuilder()
@@ -782,7 +870,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   Account account = Account.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -814,7 +902,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   UpdateAccountRequest request =
    *       UpdateAccountRequest.newBuilder()
@@ -834,7 +922,13 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an account regardless of its type: standalone, advanced account or sub-account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Updates an account regardless of its type: standalone, advanced account or sub-account.
    * Executing this method requires admin access.
    *
    * <p>Sample code:
@@ -844,7 +938,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   UpdateAccountRequest request =
    *       UpdateAccountRequest.newBuilder()
@@ -868,6 +962,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use
    * case.
    *
+   * <p>For more information, see [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -875,7 +972,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   ListAccountsRequest request =
    *       ListAccountsRequest.newBuilder()
@@ -903,6 +1000,9 @@ public class AccountsServiceClient implements BackgroundResource {
    * use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use
    * case.
    *
+   * <p>For more information, see [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -910,7 +1010,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   ListAccountsRequest request =
    *       ListAccountsRequest.newBuilder()
@@ -934,10 +1034,20 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Note: For the `accounts.list` method, quota and limits usage are charged for each user, and not
-   * for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should
-   * use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use
-   * case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Note: For the `accounts.list` method, quota and limits usage are charged for each user, and
+   * not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you
+   * should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts
+   * use case.
+   *
+   * <p>For more information, see [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    *
    * <p>Sample code:
    *
@@ -946,7 +1056,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   ListAccountsRequest request =
    *       ListAccountsRequest.newBuilder()
@@ -987,7 +1097,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   AccountName provider = AccountName.of("[ACCOUNT]");
    *   for (Account element : accountsServiceClient.listSubAccounts(provider).iterateAll()) {
@@ -999,7 +1109,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * @param provider Required. The aggregation service provider. Format: `accounts/{accountId}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSubAccountsPagedResponse listSubAccounts(AccountName provider) {
+  public final ListSubAccountsPagedResponse listSubAccounts(@Nullable AccountName provider) {
     ListSubAccountsRequest request =
         ListSubAccountsRequest.newBuilder()
             .setProvider(provider == null ? null : provider.toString())
@@ -1021,7 +1131,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   String provider = AccountName.of("[ACCOUNT]").toString();
    *   for (Account element : accountsServiceClient.listSubAccounts(provider).iterateAll()) {
@@ -1053,7 +1163,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   ListSubAccountsRequest request =
    *       ListSubAccountsRequest.newBuilder()
@@ -1088,7 +1198,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   ListSubAccountsRequest request =
    *       ListSubAccountsRequest.newBuilder()
@@ -1112,8 +1222,15 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all sub-accounts for a given advanced account. This is a convenience wrapper for the more
-   * powerful `accounts.list` method. This method will produce the same results as calling
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>List all sub-accounts for a given advanced account. This is a convenience wrapper for the
+   * more powerful `accounts.list` method. This method will produce the same results as calling
    * `ListsAccounts` with the following filter: `relationship(providerId={parent} AND
    * service(type="ACCOUNT_AGGREGATION"))`
    *
@@ -1124,7 +1241,7 @@ public class AccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
    *   ListSubAccountsRequest request =
    *       ListSubAccountsRequest.newBuilder()
@@ -1211,8 +1328,8 @@ public class AccountsServiceClient implements BackgroundResource {
       extends AbstractPage<ListAccountsRequest, ListAccountsResponse, Account, ListAccountsPage> {
 
     private ListAccountsPage(
-        PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
-        ListAccountsResponse response) {
+        @Nullable PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
+        @Nullable ListAccountsResponse response) {
       super(context, response);
     }
 
@@ -1222,14 +1339,14 @@ public class AccountsServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountsPage createPage(
-        PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
-        ListAccountsResponse response) {
+        @Nullable PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
+        @Nullable ListAccountsResponse response) {
       return new ListAccountsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountsPage> createPageAsync(
-        PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
+        @Nullable PageContext<ListAccountsRequest, ListAccountsResponse, Account> context,
         ApiFuture<ListAccountsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1243,7 +1360,8 @@ public class AccountsServiceClient implements BackgroundResource {
           ListAccountsPage,
           ListAccountsFixedSizeCollection> {
 
-    private ListAccountsFixedSizeCollection(List<ListAccountsPage> pages, int collectionSize) {
+    private ListAccountsFixedSizeCollection(
+        @Nullable List<ListAccountsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1253,7 +1371,7 @@ public class AccountsServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountsFixedSizeCollection createCollection(
-        List<ListAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountsPage> pages, int collectionSize) {
       return new ListAccountsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1287,8 +1405,8 @@ public class AccountsServiceClient implements BackgroundResource {
           ListSubAccountsRequest, ListSubAccountsResponse, Account, ListSubAccountsPage> {
 
     private ListSubAccountsPage(
-        PageContext<ListSubAccountsRequest, ListSubAccountsResponse, Account> context,
-        ListSubAccountsResponse response) {
+        @Nullable PageContext<ListSubAccountsRequest, ListSubAccountsResponse, Account> context,
+        @Nullable ListSubAccountsResponse response) {
       super(context, response);
     }
 
@@ -1298,14 +1416,14 @@ public class AccountsServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubAccountsPage createPage(
-        PageContext<ListSubAccountsRequest, ListSubAccountsResponse, Account> context,
-        ListSubAccountsResponse response) {
+        @Nullable PageContext<ListSubAccountsRequest, ListSubAccountsResponse, Account> context,
+        @Nullable ListSubAccountsResponse response) {
       return new ListSubAccountsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSubAccountsPage> createPageAsync(
-        PageContext<ListSubAccountsRequest, ListSubAccountsResponse, Account> context,
+        @Nullable PageContext<ListSubAccountsRequest, ListSubAccountsResponse, Account> context,
         ApiFuture<ListSubAccountsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1320,7 +1438,7 @@ public class AccountsServiceClient implements BackgroundResource {
           ListSubAccountsFixedSizeCollection> {
 
     private ListSubAccountsFixedSizeCollection(
-        List<ListSubAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListSubAccountsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1330,7 +1448,7 @@ public class AccountsServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubAccountsFixedSizeCollection createCollection(
-        List<ListSubAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListSubAccountsPage> pages, int collectionSize) {
       return new ListSubAccountsFixedSizeCollection(pages, collectionSize);
     }
   }

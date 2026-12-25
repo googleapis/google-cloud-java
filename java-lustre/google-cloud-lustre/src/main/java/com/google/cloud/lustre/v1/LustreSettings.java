@@ -16,8 +16,10 @@
 
 package com.google.cloud.lustre.v1;
 
+import static com.google.cloud.lustre.v1.LustreClient.ListDirectoryPoliciesPagedResponse;
 import static com.google.cloud.lustre.v1.LustreClient.ListInstancesPagedResponse;
 import static com.google.cloud.lustre.v1.LustreClient.ListLocationsPagedResponse;
+import static com.google.cloud.lustre.v1.LustreClient.ListMirrorsPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.BetaApi;
@@ -43,6 +45,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -59,8 +62,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getInstance:
  *
  * <pre>{@code
@@ -68,7 +71,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LustreSettings.Builder lustreSettingsBuilder = LustreSettings.newBuilder();
  * lustreSettingsBuilder
  *     .getInstanceSettings()
@@ -89,20 +92,22 @@ import org.jspecify.annotations.NullMarked;
  * LustreSettings lustreSettings = lustreSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createInstance:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createInstance:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LustreSettings.Builder lustreSettingsBuilder = LustreSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -166,6 +171,18 @@ public class LustreSettings extends ClientSettings<LustreSettings> {
     return ((LustreStubSettings) getStubSettings()).deleteInstanceOperationSettings();
   }
 
+  /** Returns the object with the settings used for calls to rescheduleMaintenance. */
+  public UnaryCallSettings<RescheduleMaintenanceRequest, Operation>
+      rescheduleMaintenanceSettings() {
+    return ((LustreStubSettings) getStubSettings()).rescheduleMaintenanceSettings();
+  }
+
+  /** Returns the object with the settings used for calls to rescheduleMaintenance. */
+  public OperationCallSettings<RescheduleMaintenanceRequest, Instance, OperationMetadata>
+      rescheduleMaintenanceOperationSettings() {
+    return ((LustreStubSettings) getStubSettings()).rescheduleMaintenanceOperationSettings();
+  }
+
   /** Returns the object with the settings used for calls to importData. */
   public UnaryCallSettings<ImportDataRequest, Operation> importDataSettings() {
     return ((LustreStubSettings) getStubSettings()).importDataSettings();
@@ -186,6 +203,89 @@ public class LustreSettings extends ClientSettings<LustreSettings> {
   public OperationCallSettings<ExportDataRequest, ExportDataResponse, ExportDataMetadata>
       exportDataOperationSettings() {
     return ((LustreStubSettings) getStubSettings()).exportDataOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createMirror. */
+  public UnaryCallSettings<CreateMirrorRequest, Operation> createMirrorSettings() {
+    return ((LustreStubSettings) getStubSettings()).createMirrorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createMirror. */
+  public OperationCallSettings<CreateMirrorRequest, Mirror, CreateMirrorMetadata>
+      createMirrorOperationSettings() {
+    return ((LustreStubSettings) getStubSettings()).createMirrorOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateMirror. */
+  public UnaryCallSettings<UpdateMirrorRequest, Operation> updateMirrorSettings() {
+    return ((LustreStubSettings) getStubSettings()).updateMirrorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateMirror. */
+  public OperationCallSettings<UpdateMirrorRequest, Mirror, OperationMetadata>
+      updateMirrorOperationSettings() {
+    return ((LustreStubSettings) getStubSettings()).updateMirrorOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteMirror. */
+  public UnaryCallSettings<DeleteMirrorRequest, Operation> deleteMirrorSettings() {
+    return ((LustreStubSettings) getStubSettings()).deleteMirrorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteMirror. */
+  public OperationCallSettings<DeleteMirrorRequest, Empty, OperationMetadata>
+      deleteMirrorOperationSettings() {
+    return ((LustreStubSettings) getStubSettings()).deleteMirrorOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getMirror. */
+  public UnaryCallSettings<GetMirrorRequest, Mirror> getMirrorSettings() {
+    return ((LustreStubSettings) getStubSettings()).getMirrorSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listMirrors. */
+  public PagedCallSettings<ListMirrorsRequest, ListMirrorsResponse, ListMirrorsPagedResponse>
+      listMirrorsSettings() {
+    return ((LustreStubSettings) getStubSettings()).listMirrorsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createDirectoryPolicy. */
+  public UnaryCallSettings<CreateDirectoryPolicyRequest, Operation>
+      createDirectoryPolicySettings() {
+    return ((LustreStubSettings) getStubSettings()).createDirectoryPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to createDirectoryPolicy. */
+  public OperationCallSettings<CreateDirectoryPolicyRequest, DirectoryPolicy, OperationMetadata>
+      createDirectoryPolicyOperationSettings() {
+    return ((LustreStubSettings) getStubSettings()).createDirectoryPolicyOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteDirectoryPolicy. */
+  public UnaryCallSettings<DeleteDirectoryPolicyRequest, Operation>
+      deleteDirectoryPolicySettings() {
+    return ((LustreStubSettings) getStubSettings()).deleteDirectoryPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteDirectoryPolicy. */
+  public OperationCallSettings<DeleteDirectoryPolicyRequest, Empty, OperationMetadata>
+      deleteDirectoryPolicyOperationSettings() {
+    return ((LustreStubSettings) getStubSettings()).deleteDirectoryPolicyOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getDirectoryPolicy. */
+  public UnaryCallSettings<GetDirectoryPolicyRequest, DirectoryPolicy>
+      getDirectoryPolicySettings() {
+    return ((LustreStubSettings) getStubSettings()).getDirectoryPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to listDirectoryPolicies. */
+  public PagedCallSettings<
+          ListDirectoryPoliciesRequest,
+          ListDirectoryPoliciesResponse,
+          ListDirectoryPoliciesPagedResponse>
+      listDirectoryPoliciesSettings() {
+    return ((LustreStubSettings) getStubSettings()).listDirectoryPoliciesSettings();
   }
 
   /** Returns the object with the settings used for calls to listLocations. */
@@ -254,7 +354,7 @@ public class LustreSettings extends ClientSettings<LustreSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -274,7 +374,7 @@ public class LustreSettings extends ClientSettings<LustreSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(LustreStubSettings.newBuilder(clientContext));
     }
 
@@ -355,6 +455,18 @@ public class LustreSettings extends ClientSettings<LustreSettings> {
       return getStubSettingsBuilder().deleteInstanceOperationSettings();
     }
 
+    /** Returns the builder for the settings used for calls to rescheduleMaintenance. */
+    public UnaryCallSettings.Builder<RescheduleMaintenanceRequest, Operation>
+        rescheduleMaintenanceSettings() {
+      return getStubSettingsBuilder().rescheduleMaintenanceSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to rescheduleMaintenance. */
+    public OperationCallSettings.Builder<RescheduleMaintenanceRequest, Instance, OperationMetadata>
+        rescheduleMaintenanceOperationSettings() {
+      return getStubSettingsBuilder().rescheduleMaintenanceOperationSettings();
+    }
+
     /** Returns the builder for the settings used for calls to importData. */
     public UnaryCallSettings.Builder<ImportDataRequest, Operation> importDataSettings() {
       return getStubSettingsBuilder().importDataSettings();
@@ -375,6 +487,91 @@ public class LustreSettings extends ClientSettings<LustreSettings> {
     public OperationCallSettings.Builder<ExportDataRequest, ExportDataResponse, ExportDataMetadata>
         exportDataOperationSettings() {
       return getStubSettingsBuilder().exportDataOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createMirror. */
+    public UnaryCallSettings.Builder<CreateMirrorRequest, Operation> createMirrorSettings() {
+      return getStubSettingsBuilder().createMirrorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createMirror. */
+    public OperationCallSettings.Builder<CreateMirrorRequest, Mirror, CreateMirrorMetadata>
+        createMirrorOperationSettings() {
+      return getStubSettingsBuilder().createMirrorOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateMirror. */
+    public UnaryCallSettings.Builder<UpdateMirrorRequest, Operation> updateMirrorSettings() {
+      return getStubSettingsBuilder().updateMirrorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateMirror. */
+    public OperationCallSettings.Builder<UpdateMirrorRequest, Mirror, OperationMetadata>
+        updateMirrorOperationSettings() {
+      return getStubSettingsBuilder().updateMirrorOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteMirror. */
+    public UnaryCallSettings.Builder<DeleteMirrorRequest, Operation> deleteMirrorSettings() {
+      return getStubSettingsBuilder().deleteMirrorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteMirror. */
+    public OperationCallSettings.Builder<DeleteMirrorRequest, Empty, OperationMetadata>
+        deleteMirrorOperationSettings() {
+      return getStubSettingsBuilder().deleteMirrorOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getMirror. */
+    public UnaryCallSettings.Builder<GetMirrorRequest, Mirror> getMirrorSettings() {
+      return getStubSettingsBuilder().getMirrorSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listMirrors. */
+    public PagedCallSettings.Builder<
+            ListMirrorsRequest, ListMirrorsResponse, ListMirrorsPagedResponse>
+        listMirrorsSettings() {
+      return getStubSettingsBuilder().listMirrorsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createDirectoryPolicy. */
+    public UnaryCallSettings.Builder<CreateDirectoryPolicyRequest, Operation>
+        createDirectoryPolicySettings() {
+      return getStubSettingsBuilder().createDirectoryPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createDirectoryPolicy. */
+    public OperationCallSettings.Builder<
+            CreateDirectoryPolicyRequest, DirectoryPolicy, OperationMetadata>
+        createDirectoryPolicyOperationSettings() {
+      return getStubSettingsBuilder().createDirectoryPolicyOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDirectoryPolicy. */
+    public UnaryCallSettings.Builder<DeleteDirectoryPolicyRequest, Operation>
+        deleteDirectoryPolicySettings() {
+      return getStubSettingsBuilder().deleteDirectoryPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteDirectoryPolicy. */
+    public OperationCallSettings.Builder<DeleteDirectoryPolicyRequest, Empty, OperationMetadata>
+        deleteDirectoryPolicyOperationSettings() {
+      return getStubSettingsBuilder().deleteDirectoryPolicyOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getDirectoryPolicy. */
+    public UnaryCallSettings.Builder<GetDirectoryPolicyRequest, DirectoryPolicy>
+        getDirectoryPolicySettings() {
+      return getStubSettingsBuilder().getDirectoryPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listDirectoryPolicies. */
+    public PagedCallSettings.Builder<
+            ListDirectoryPoliciesRequest,
+            ListDirectoryPoliciesResponse,
+            ListDirectoryPoliciesPagedResponse>
+        listDirectoryPoliciesSettings() {
+      return getStubSettingsBuilder().listDirectoryPoliciesSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

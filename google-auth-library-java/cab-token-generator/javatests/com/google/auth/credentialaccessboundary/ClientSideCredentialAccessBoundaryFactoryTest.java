@@ -36,10 +36,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.google.api.client.http.HttpStatusCodes;
 import com.google.api.client.http.HttpTransport;
+import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.util.Clock;
 import com.google.auth.Credentials;
 import com.google.auth.TestUtils;
@@ -51,10 +54,13 @@ import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.CredentialAccessBoundary;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
+import com.google.auth.oauth2.MockIAMCredentialsServiceTransport;
 import com.google.auth.oauth2.MockStsTransport;
 import com.google.auth.oauth2.MockTokenServerTransportFactory;
 import com.google.auth.oauth2.OAuth2Utils;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.auth.oauth2.UserCredentials;
 import com.google.common.collect.ImmutableList;
 import com.google.crypto.tink.Aead;
 import com.google.crypto.tink.InsecureSecretKeyAccess;
@@ -66,9 +72,14 @@ import dev.cel.expr.Expr;
 import java.io.IOException;
 import java.security.GeneralSecurityException;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Base64;
+import java.util.Collections;
+import java.util.Date;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -82,23 +93,54 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
           + "MIICdgIBADANBgkqhkiG9w0BAQEFAASCAmAwggJcAgEAAoGBALX0PQoe1igW12i"
           + "kv1bN/r9lN749y2ijmbc/mFHPyS3hNTyOCjDvBbXYbDhQJzWVUikh4mvGBA07qTj79Xc3yBDfKP2IeyYQIFe0t0"
           + "zkd7R9Zdn98Y2rIQC47aAbDfubtkU1U72t4zL11kHvoa0/RuFZjncvlr42X7be7lYh4p3NAgMBAAECgYASk5wDw"
-          + "4Az2ZkmeuN6Fk/y9H+Lcb2pskJIXjrL533vrDWGOC48LrsThMQPv8cxBky8HFSEklPpkfTF95tpD43iVwJRB/Gr"
-          + "CtGTw65IfJ4/tI09h6zGc4yqvIo1cHX/LQ+SxKLGyir/dQM925rGt/VojxY5ryJR7GLbCzxPnJm/oQJBANwOCO6"
-          + "D2hy1LQYJhXh7O+RLtA/tSnT1xyMQsGT+uUCMiKS2bSKx2wxo9k7h3OegNJIu1q6nZ6AbxDK8H3+d0dUCQQDTrP"
-          + "SXagBxzp8PecbaCHjzNRSQE2in81qYnrAFNB4o3DpHyMMY6s5ALLeHKscEWnqP8Ur6X4PvzZecCWU9BKAZAkAut"
-          + "LPknAuxSCsUOvUfS1i87ex77Ot+w6POp34pEX+UWb+u5iFn2cQacDTHLV1LtE80L8jVLSbrbrlH43H0DjU5AkEA"
-          + "gidhycxS86dxpEljnOMCw8CKoUBd5I880IUahEiUltk7OLJYS/Ts1wbn3kPOVX3wyJs8WBDtBkFrDHW2ezth2QJ"
-          + "ADj3e1YhMVdjJW5jqwlD/VNddGjgzyunmiZg0uOXsHXbytYmsA545S8KRQFaJKFXYYFo2kOjqOiC1T2cAzMDjCQ"
-          + "==\n-----END PRIVATE KEY-----\n";
+          + "4Az2ZkmeuN6Fk/y9H+Lcb2pskJIXjrL533vrDWGOC48LrsThMQPv8cxBky8HFSEklPpkfTF95tpD43iVwJRB/GrCtGTw65IfJ4/tI09h6zGc4yqvIo1cHX/LQ+SxKLGyir/dQM925rGt/VojxY5ryJR7GLbCzxPnJm/oQJBANwOCO6D2hy1LQYJhXh7O+RLtA/tSnT1xyMQsGT+uUCMiKS2bSKx2wxo9k7h3OegNJIu1q6nZ6AbxDK8H3+d0dUCQQDTrPSXagBxzp8PecbaCHjzNRSQE2in81qYnrAFNB4o3DpHyMMY6s5ALLeHKscEWnqP8Ur6X4PvzZecCWU9BKAZAkAutLPknAuxSCsUOvUfS1i87ex77Ot+w6POp34pEX+UWb+u5iFn2cQacDTHLV1LtE80L8jVLSbrbrlH43H0DjU5AkEAgidhycxS86dxpEljnOMCw8CKoUBd5I880IUahEiUltk7OLJYS/Ts1wbn3kPOVX3wyJs8WBDtBkFrDHW2ezth2QJADj3e1YhMVdjJW5jqwlD/VNddGjgzyunmiZg0uOXsHXbytYmsA545S8KRQFaJKFXYYFo2kOjqOiC1T2cAzMDjCQ==\n"
+          + "-----END PRIVATE KEY-----\n";
+
+  private static final HttpTransportFactory UNEXPECTED_HTTP_TRANSPORT_FACTORY =
+      () -> {
+        throw new AssertionError("Unexpected HTTP request.");
+      };
 
   private MockStsTransportFactory mockStsTransportFactory;
   private static MockTokenServerTransportFactory mockTokenServerTransportFactory;
 
   static class MockStsTransportFactory implements HttpTransportFactory {
     MockStsTransport transport = new MockStsTransport();
+    private volatile CountDownLatch refreshEntryLatch = new CountDownLatch(0);
+    private volatile CountDownLatch refreshRequestLatch = new CountDownLatch(0);
+
+    void setRefreshEntryLatch(CountDownLatch refreshEntryLatch) {
+      this.refreshEntryLatch = refreshEntryLatch;
+    }
+
+    /** Sets a latch counted down once a refresh request has been issued to the mock transport. */
+    void setRefreshRequestLatch(CountDownLatch refreshRequestLatch) {
+      this.refreshRequestLatch = refreshRequestLatch;
+    }
 
     @Override
     public HttpTransport create() {
+      // Request 0 is the initial token fetch. On subsequent refresh requests (requestCount >= 1)
+      // in concurrent/async tests, pause the in-flight STS request until the test releases
+      // refreshEntryLatch, then signal refreshRequestLatch once buildRequest() has recorded it.
+      if (transport.getRequestCount() >= 1) {
+        try {
+          if (!refreshEntryLatch.await(5, TimeUnit.SECONDS)) {
+            throw new AssertionError("Timed out waiting for concurrent threads to coalesce");
+          }
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          throw new RuntimeException(e);
+        }
+        return new HttpTransport() {
+          @Override
+          protected LowLevelHttpRequest buildRequest(String method, String url) {
+            LowLevelHttpRequest request = transport.buildRequest(method, url);
+            refreshRequestLatch.countDown();
+            return request;
+          }
+        };
+      }
       return transport;
     }
   }
@@ -145,10 +187,7 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   @Test
   void fetchIntermediateCredentials_withCustomUniverseDomain() throws IOException {
     String universeDomain = "foobar";
-    GoogleCredentials sourceCredentials =
-        getServiceAccountSourceCredentials(mockTokenServerTransportFactory).toBuilder()
-            .setUniverseDomain(universeDomain)
-            .build();
+    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials(universeDomain);
 
     ClientSideCredentialAccessBoundaryFactory factory =
         ClientSideCredentialAccessBoundaryFactory.newBuilder()
@@ -161,7 +200,94 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
 
     // Verify domain.
     String url = mockStsTransportFactory.transport.getRequest().getUrl();
-    assertEquals(url, String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain));
+    assertEquals(String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain), url);
+  }
+
+  @Test
+  void fetchIntermediateCredentials_impersonatedNonDefaultUniverseServiceAccount_succeeds()
+      throws IOException {
+    String universeDomain = "example.com";
+    String targetPrincipal = "target@example.iam.gserviceaccount.com";
+    String expectedIamEndpoint =
+        String.format(
+            "https://iamcredentials.%s/v1/projects/-/serviceAccounts/%s:generateAccessToken",
+            universeDomain, targetPrincipal);
+
+    MockIAMCredentialsServiceTransport iamTransport = new MockIAMCredentialsServiceTransport();
+    iamTransport.setTargetPrincipal(targetPrincipal);
+    iamTransport.setAccessTokenEndpoint(expectedIamEndpoint);
+    iamTransport.setAccessToken("impersonated-access-token");
+    iamTransport.setExpireTime(
+        Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.SECONDS).toString());
+    iamTransport.addStatusCodeAndMessage(HttpStatusCodes.STATUS_CODE_OK, "");
+
+    GoogleCredentials sourceSa =
+        getServiceAccountSourceCredentials(UNEXPECTED_HTTP_TRANSPORT_FACTORY).toBuilder()
+            .setUniverseDomain(universeDomain)
+            .build();
+    ImpersonatedCredentials impersonatedCredentials =
+        ImpersonatedCredentials.newBuilder()
+            .setSourceCredentials(sourceSa)
+            .setTargetPrincipal(targetPrincipal)
+            .setScopes(Collections.singletonList(OAuth2Utils.CLOUD_PLATFORM_SCOPE))
+            .setHttpTransportFactory(() -> iamTransport)
+            .build();
+
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(impersonatedCredentials)
+            .setHttpTransportFactory(mockStsTransportFactory)
+            .build();
+
+    IntermediateCredentials intermediateCredentials = factory.fetchIntermediateCredentials();
+
+    assertEquals(
+        mockStsTransportFactory.transport.getAccessToken(),
+        intermediateCredentials.getIntermediateAccessToken().getTokenValue());
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        mockStsTransportFactory.transport.getRequest().getUrl());
+    Map<String, String> stsQuery =
+        TestUtils.parseQuery(mockStsTransportFactory.transport.getRequest().getContentAsString());
+    assertEquals("impersonated-access-token", stsQuery.get("subject_token"));
+    assertNotNull(iamTransport.getRequest());
+    assertEquals(expectedIamEndpoint, iamTransport.getRequest().getUrl());
+  }
+
+  @Test
+  void fetchIntermediateCredentials_wrappedNonDefaultUniverseServiceAccount_failsClosed()
+      throws IOException {
+    String universeDomain = "example.com";
+    GoogleCredentials delegate =
+        getServiceAccountSourceCredentials(UNEXPECTED_HTTP_TRANSPORT_FACTORY).toBuilder()
+            .setUniverseDomain(universeDomain)
+            .build();
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(wrapCredentials(universeDomain, delegate))
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .build();
+
+    IOException error = assertThrows(IOException.class, factory::fetchIntermediateCredentials);
+    assertEquals("Unable to refresh the provided source credential.", error.getMessage());
+    assertNotNull(error.getCause());
+    assertTrue(error.getCause().getMessage().contains(universeDomain));
+  }
+
+  @Test
+  void fetchIntermediateCredentials_wrappedNonDefaultUniverseUserCredentials_failsClosed() {
+    String universeDomain = "example.com";
+    GoogleCredentials delegate = getUserCredentials(universeDomain);
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(wrapCredentials(universeDomain, delegate))
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .build();
+
+    IOException error = assertThrows(IOException.class, factory::fetchIntermediateCredentials);
+    assertEquals("Unable to refresh the provided source credential.", error.getMessage());
+    assertNotNull(error.getCause());
+    assertTrue(error.getCause().getMessage().contains(universeDomain));
   }
 
   @Test
@@ -269,44 +395,60 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   }
 
   @Test
-  void refreshCredentialsIfRequired_asyncSingleThread() throws IOException {
+  void refreshCredentialsIfRequired_asyncSingleThread() throws IOException, InterruptedException {
     final ClientSideCredentialAccessBoundaryFactory factory =
         getClientSideCredentialAccessBoundaryFactory(RefreshType.ASYNC);
+    CountDownLatch allowAsyncRefresh = new CountDownLatch(1);
+    CountDownLatch refreshCompleted = new CountDownLatch(1);
+    mockStsTransportFactory.setRefreshEntryLatch(allowAsyncRefresh);
+    mockStsTransportFactory.setRefreshRequestLatch(refreshCompleted);
 
     // Call refreshCredentialsIfRequired() once to initialize the intermediate credentials. This
     // should make one request to the STS endpoint.
     factory.refreshCredentialsIfRequired();
     assertEquals(1, mockStsTransportFactory.transport.getRequestCount());
 
-    // Subsequent calls to refreshCredentialsIfRequired() in an async mode should NOT
-    // immediately call the STS endpoint. They should schedule an asynchronous refresh.
-    int numRefresh = 3;
-    for (int i = 0; i < numRefresh; i++) {
-      factory.refreshCredentialsIfRequired();
-    }
-
-    // Verify that only the initial call resulted in an immediate STS request. The async refresh
-    // is still pending.
-    assertEquals(1, mockStsTransportFactory.transport.getRequestCount());
-
-    // Introduce a small delay to allow the asynchronous refresh task to complete.  This is
-    // necessary because the async task runs on a separate thread.
     try {
-      Thread.sleep(1000);
-    } catch (InterruptedException e) {
-      throw new IOException(e);
+      // Subsequent calls to refreshCredentialsIfRequired() in an async mode should NOT
+      // immediately call the STS endpoint. They should schedule an asynchronous refresh.
+      int numRefresh = 3;
+      for (int i = 0; i < numRefresh; i++) {
+        factory.refreshCredentialsIfRequired();
+      }
+
+      // Verify that only the initial call resulted in an immediate STS request. The async refresh
+      // is still paused behind allowAsyncRefresh.
+      assertEquals(1, mockStsTransportFactory.transport.getRequestCount());
+    } finally {
+      allowAsyncRefresh.countDown();
     }
 
-    // After the delay, the request count should be 2 (initial fetch + one async refresh).
-    // Subsequent calls to refreshCredentialsIfRequired() in ASYNC mode re-use the in-progress
-    // refresh task, so they don't trigger additional STS requests.
+    assertTrue(
+        refreshCompleted.await(5, TimeUnit.SECONDS),
+        "Timed out waiting for asynchronous refresh request");
+
+    // After the async refresh executes, the request count should be 2 (initial fetch + one async
+    // refresh). Subsequent calls to refreshCredentialsIfRequired() in ASYNC mode re-use the
+    // in-progress refresh task, so they don't trigger additional STS requests.
     assertEquals(2, mockStsTransportFactory.transport.getRequestCount());
   }
 
   @Test
   void refreshCredentialsIfRequired_blockingMultiThread() throws IOException, InterruptedException {
+    int numThreads = 3;
+    // refreshCredentialsIfRequired() uses double-checked locking, calling determineRefreshType()
+    // (and thus clock.currentTimeMillis()) twice per thread:
+    //   1. Once outside synchronized (refreshLock) as a fast-path check.
+    //   2. Once inside synchronized (refreshLock) immediately before getOrCreateRefreshTask().
+    // Counting down on each clock.currentTimeMillis() call and waiting for numThreads * 2 calls in
+    // MockStsTransportFactory.create() pauses the 1st thread's in-flight STS request until the
+    // last thread has made its 2nd clock call inside synchronized (refreshLock). Because
+    // finishRefreshTask() must also acquire refreshLock to clear refreshTask = null, the 1st
+    // thread cannot clear the in-flight task until the last thread has called
+    // getOrCreateRefreshTask() and attached to it.
+    CountDownLatch refreshEntryLatch = new CountDownLatch(numThreads * 2);
     final ClientSideCredentialAccessBoundaryFactory factory =
-        getClientSideCredentialAccessBoundaryFactory(RefreshType.BLOCKING);
+        getClientSideCredentialAccessBoundaryFactory(RefreshType.BLOCKING, refreshEntryLatch);
 
     // Call refreshCredentialsIfRequired() once to initialize the intermediate credentials. This
     // should make one request to the STS endpoint.
@@ -316,7 +458,7 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
     // Simulate multiple threads concurrently calling refreshCredentialsIfRequired(). In blocking
     // mode, only one of these calls should trigger a new request to the STS endpoint. The others
     // should block until the first refresh completes and then use the newly acquired credentials.
-    triggerConcurrentRefresh(factory, 3);
+    triggerConcurrentRefresh(factory, numThreads, refreshEntryLatch);
 
     // After all threads complete, the request count should be 2 (the initial fetch plus one
     // blocking refresh).
@@ -325,8 +467,14 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
 
   @Test
   void refreshCredentialsIfRequired_asyncMultiThread() throws IOException, InterruptedException {
+    int numThreads = 5;
+    // Wait for all 5 threads to make both clock.currentTimeMillis() calls (outside and inside
+    // synchronized (refreshLock)) before the background STS refresh completes.
+    CountDownLatch refreshEntryLatch = new CountDownLatch(numThreads * 2);
+    CountDownLatch refreshCompleted = new CountDownLatch(1);
     final ClientSideCredentialAccessBoundaryFactory factory =
-        getClientSideCredentialAccessBoundaryFactory(RefreshType.ASYNC);
+        getClientSideCredentialAccessBoundaryFactory(RefreshType.ASYNC, refreshEntryLatch);
+    mockStsTransportFactory.setRefreshRequestLatch(refreshCompleted);
 
     // Call refreshCredentialsIfRequired() once to initialize the intermediate credentials. This
     // should make one request to the STS endpoint.
@@ -336,17 +484,14 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
     // Simulate multiple threads concurrently calling refreshCredentialsIfRequired(). In async
     // mode, the first call should trigger a background refresh. Subsequent calls should NOT
     // trigger additional refreshes while the background refresh is still pending.
-    triggerConcurrentRefresh(factory, 5);
+    triggerConcurrentRefresh(factory, numThreads, refreshEntryLatch);
 
-    // Introduce a small delay to allow the asynchronous refresh task to complete.
-    try {
-      Thread.sleep(100);
-    } catch (InterruptedException e) {
-      throw new IOException(e);
-    }
+    assertTrue(
+        refreshCompleted.await(5, TimeUnit.SECONDS),
+        "Timed out waiting for asynchronous refresh request");
 
-    // After the delay, the request count should be 2, indicating that the initial fetch and a
-    // single async refresh occurred (not one per thread).
+    // After the async refresh executes, the request count should be 2, indicating that the initial
+    // fetch and a single async refresh occurred (not one per thread).
     assertEquals(2, mockStsTransportFactory.transport.getRequestCount());
   }
 
@@ -471,8 +616,211 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
                     .setUniverseDomain("differentUniverseDomain")
                     .build());
     assertEquals(
-        "The client side access boundary credential's universe domain must be the same as the source credential.",
+        "The client side access boundary credential's universe domain must be the same as the"
+            + " source credential.",
         exception.getMessage());
+  }
+
+  @Test
+  void builder_omittedUniverseDomain_inheritsSourceUniverseDomain() throws IOException {
+    String universeDomain = "example.com";
+    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials(universeDomain);
+
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(sourceCredentials)
+            .setHttpTransportFactory(mockStsTransportFactory)
+            .build();
+
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        factory.getTokenExchangeEndpoint());
+    factory.fetchIntermediateCredentials();
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        mockStsTransportFactory.transport.getRequest().getUrl());
+  }
+
+  @Test
+  void builder_nullUniverseDomain_inheritsSourceUniverseDomain() {
+    String universeDomain = "example.com";
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setUniverseDomain(null)
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .build();
+
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        factory.getTokenExchangeEndpoint());
+  }
+
+  @Test
+  void builder_emptyUniverseDomain_inheritsSourceUniverseDomain() {
+    String universeDomain = "example.com";
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setUniverseDomain("")
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .build();
+
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        factory.getTokenExchangeEndpoint());
+  }
+
+  @Test
+  void builder_whitespaceUniverseDomain_inheritsSourceUniverseDomain() {
+    String universeDomain = "example.com";
+    ClientSideCredentialAccessBoundaryFactory factory =
+        ClientSideCredentialAccessBoundaryFactory.newBuilder()
+            .setSourceCredential(getCustomUniverseSourceCredentials(universeDomain))
+            .setUniverseDomain("   ")
+            .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+            .build();
+
+    assertEquals(
+        String.format(TOKEN_EXCHANGE_URL_FORMAT, universeDomain),
+        factory.getTokenExchangeEndpoint());
+  }
+
+  @Test
+  void builder_explicitDefaultUniverseWithNonDefaultSource_throws() {
+    GoogleCredentials sourceCredentials = getCustomUniverseSourceCredentials("example.com");
+
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+    assertEquals(
+        "The client side access boundary credential's universe domain must be the same as the"
+            + " source credential.",
+        exception.getMessage());
+  }
+
+  @Test
+  void builder_nullSourceUniverseDomain_throws() {
+    GoogleCredentials sourceCredentials = getSourceCredentialsReturningUniverseDomain(null);
+
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+    assertEquals(
+        "The source credential's universe domain must not be null or empty.",
+        exception.getMessage());
+  }
+
+  @Test
+  void builder_blankSourceUniverseDomain_throws() {
+    GoogleCredentials sourceCredentials = getSourceCredentialsReturningUniverseDomain("   ");
+
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+    assertEquals(
+        "The source credential's universe domain must not be null or empty.",
+        exception.getMessage());
+  }
+
+  @Test
+  void builder_sourceUniverseDomainUnavailable_throws() {
+    GoogleCredentials sourceCredentials =
+        new GoogleCredentials() {
+          @Override
+          public String getUniverseDomain() throws IOException {
+            throw new IOException("universe lookup failed");
+          }
+        };
+
+    IllegalStateException exception =
+        assertThrows(
+            IllegalStateException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+    assertEquals(
+        "Error occurred when attempting to retrieve source credential universe domain.",
+        exception.getMessage());
+  }
+
+  @Test
+  void builder_nonDefaultUniverseServiceAccount_throws() throws IOException {
+    String universeDomain = "example.com";
+    GoogleCredentials sourceCredentials =
+        getServiceAccountSourceCredentials(UNEXPECTED_HTTP_TRANSPORT_FACTORY).toBuilder()
+            .setUniverseDomain(universeDomain)
+            .build();
+
+    IllegalArgumentException error =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+
+    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
+    assertTrue(error.getMessage().contains(universeDomain));
+    assertTrue(error.getMessage().contains("ImpersonatedCredentials"));
+    assertTrue(error.getMessage().contains("Workforce Identity Federation"));
+  }
+
+  @Test
+  void builder_defaultUniverseUserCredentials_throws() {
+    GoogleCredentials sourceCredentials = getUserCredentials(Credentials.GOOGLE_DEFAULT_UNIVERSE);
+
+    IllegalArgumentException error =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+
+    assertTrue(error.getMessage().contains("UserCredentials"));
+    assertTrue(error.getMessage().contains("user account credentials"));
+    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
+    assertTrue(error.getMessage().contains("Workforce Identity Federation"));
+  }
+
+  @Test
+  void builder_nonDefaultUniverseUserCredentials_throws() {
+    GoogleCredentials sourceCredentials = getUserCredentials("example.com");
+
+    IllegalArgumentException error =
+        assertThrows(
+            IllegalArgumentException.class,
+            () ->
+                ClientSideCredentialAccessBoundaryFactory.newBuilder()
+                    .setSourceCredential(sourceCredentials)
+                    .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+                    .build());
+
+    assertTrue(error.getMessage().contains("UserCredentials"));
+    assertTrue(error.getMessage().contains("user account credentials"));
+    assertTrue(error.getMessage().contains("ServiceAccountCredentials"));
+    assertTrue(error.getMessage().contains("Workforce Identity Federation"));
   }
 
   @Test
@@ -566,7 +914,7 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   }
 
   private static GoogleCredentials getServiceAccountSourceCredentials(
-      MockTokenServerTransportFactory transportFactory) throws IOException {
+      HttpTransportFactory transportFactory) throws IOException {
     String email = "service-account@google.com";
 
     ServiceAccountCredentials sourceCredentials =
@@ -581,19 +929,69 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
     return sourceCredentials.createScoped("https://www.googleapis.com/auth/cloud-platform");
   }
 
+  private static GoogleCredentials getCustomUniverseSourceCredentials(String universeDomain) {
+    return new GoogleCredentials(GoogleCredentials.newBuilder().setUniverseDomain(universeDomain)) {
+      @Override
+      public AccessToken refreshAccessToken() {
+        return new AccessToken(
+            "customUniverseAccessToken",
+            new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1)));
+      }
+    };
+  }
+
+  private static GoogleCredentials getSourceCredentialsReturningUniverseDomain(
+      String universeDomain) {
+    return new GoogleCredentials() {
+      @Override
+      public String getUniverseDomain() {
+        return universeDomain;
+      }
+    };
+  }
+
+  private static GoogleCredentials getUserCredentials(String universeDomain) {
+    return UserCredentials.newBuilder()
+        .setClientId("test-client-id")
+        .setClientSecret("test-client-secret")
+        .setRefreshToken("test-refresh-token")
+        .setHttpTransportFactory(UNEXPECTED_HTTP_TRANSPORT_FACTORY)
+        .setUniverseDomain(universeDomain)
+        .build();
+  }
+
+  private static GoogleCredentials wrapCredentials(
+      String universeDomain, GoogleCredentials delegate) {
+    return new GoogleCredentials(GoogleCredentials.newBuilder().setUniverseDomain(universeDomain)) {
+      @Override
+      public AccessToken refreshAccessToken() throws IOException {
+        return delegate.refreshAccessToken();
+      }
+    };
+  }
+
   private ClientSideCredentialAccessBoundaryFactory getClientSideCredentialAccessBoundaryFactory(
       RefreshType refreshType) throws IOException {
+    return getClientSideCredentialAccessBoundaryFactory(refreshType, new CountDownLatch(0));
+  }
+
+  private ClientSideCredentialAccessBoundaryFactory getClientSideCredentialAccessBoundaryFactory(
+      RefreshType refreshType, CountDownLatch refreshEntryLatch) throws IOException {
     GoogleCredentials sourceCredentials =
         getServiceAccountSourceCredentials(mockTokenServerTransportFactory);
+    mockStsTransportFactory.setRefreshEntryLatch(refreshEntryLatch);
 
     return ClientSideCredentialAccessBoundaryFactory.newBuilder()
         .setSourceCredential(sourceCredentials)
         .setHttpTransportFactory(mockStsTransportFactory)
-        .setClock(createMockClock(refreshType, sourceCredentials))
+        .setClock(createMockClock(refreshType, sourceCredentials, refreshEntryLatch))
         .build();
   }
 
-  private Clock createMockClock(RefreshType refreshType, GoogleCredentials sourceCredentials) {
+  private Clock createMockClock(
+      RefreshType refreshType,
+      GoogleCredentials sourceCredentials,
+      CountDownLatch refreshEntryLatch) {
     Clock mockClock = mock(Clock.class);
     long currentTimeInMillis = Clock.SYSTEM.currentTimeMillis();
     long mockedTimeInMillis;
@@ -623,6 +1021,7 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
         when(mockClock.currentTimeMillis())
             .thenAnswer(
                 invocation -> {
+                  refreshEntryLatch.countDown();
                   // If the async refresh has already been triggered (request count >= 2),
                   // return the fresh time to skip redundant refreshes.
                   // Note: 1st request was the initial blocking refresh.
@@ -636,7 +1035,12 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
         // Set mocked time so that the token requires immediate refresh (just after the minimum
         // token lifetime).
         mockedTimeInMillis = expirationTimeInMillis - minimumTokenLifetimeMillis + 60000;
-        when(mockClock.currentTimeMillis()).thenReturn(mockedTimeInMillis);
+        when(mockClock.currentTimeMillis())
+            .thenAnswer(
+                invocation -> {
+                  refreshEntryLatch.countDown();
+                  return mockedTimeInMillis;
+                });
         break;
       default:
         throw new IllegalArgumentException("Unexpected RefreshType: " + refreshType);
@@ -646,39 +1050,56 @@ class ClientSideCredentialAccessBoundaryFactoryTest {
   }
 
   private static void triggerConcurrentRefresh(
-      ClientSideCredentialAccessBoundaryFactory factory, int numThreads)
+      ClientSideCredentialAccessBoundaryFactory factory,
+      int numThreads,
+      CountDownLatch refreshEntryLatch)
       throws InterruptedException {
     Thread[] threads = new Thread[numThreads];
     CountDownLatch latch = new CountDownLatch(numThreads);
     long timeoutMillis = 5000; // 5 seconds
 
-    // Create and start threads to concurrently call refreshCredentialsIfRequired().
-    for (int i = 0; i < numThreads; i++) {
-      threads[i] =
-          new Thread(
-              () -> {
-                try {
-                  latch.countDown();
-                  latch.await();
-                  factory.refreshCredentialsIfRequired();
-                } catch (InterruptedException e) {
-                  Thread.currentThread().interrupt();
-                } catch (IOException e) {
-                  throw new RuntimeException(e);
-                }
-              });
-      threads[i].start();
-    }
+    try {
+      // Create and start threads to concurrently call refreshCredentialsIfRequired().
+      for (int i = 0; i < numThreads; i++) {
+        threads[i] =
+            new Thread(
+                () -> {
+                  try {
+                    // Act as a starting gate: signal that this thread is spawned and ready, then
+                    // wait until all other threads have also started before proceeding together.
+                    latch.countDown();
+                    latch.await();
+                    factory.refreshCredentialsIfRequired();
+                  } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                  } catch (IOException e) {
+                    throw new RuntimeException(e);
+                  }
+                });
+        threads[i].start();
+      }
 
-    // Wait for each thread to complete, with a timeout.
-    for (Thread thread : threads) {
-      thread.join(timeoutMillis);
-      if (thread.isAlive()) {
-        thread.interrupt();
-        throw new AssertionError(
-            "Thread running refreshCredentialsIfRequired timed out after "
-                + timeoutMillis
-                + " milliseconds.");
+      // Wait for each thread to complete, with a timeout.
+      for (Thread thread : threads) {
+        thread.join(timeoutMillis);
+        // Thread.join(long) returns silently when the timeout expires without throwing an
+        // exception. Check isAlive() to detect if the thread timed out and is still hung.
+        if (thread.isAlive()) {
+          thread.interrupt();
+          throw new AssertionError(
+              "Thread running refreshCredentialsIfRequired timed out after "
+                  + timeoutMillis
+                  + " milliseconds.");
+        }
+      }
+    } finally {
+      while (refreshEntryLatch.getCount() > 0) {
+        refreshEntryLatch.countDown();
+      }
+      for (Thread thread : threads) {
+        if (thread != null && thread.isAlive()) {
+          thread.interrupt();
+        }
       }
     }
   }

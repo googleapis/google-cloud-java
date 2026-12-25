@@ -1473,6 +1473,55 @@ public final class DataformGrpc {
   }
 
   private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest,
+          com.google.longrunning.Operation>
+      getCreateWorkspaceLongRunningMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateWorkspaceLongRunning",
+      requestType = com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest,
+          com.google.longrunning.Operation>
+      getCreateWorkspaceLongRunningMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest,
+            com.google.longrunning.Operation>
+        getCreateWorkspaceLongRunningMethod;
+    if ((getCreateWorkspaceLongRunningMethod = DataformGrpc.getCreateWorkspaceLongRunningMethod)
+        == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getCreateWorkspaceLongRunningMethod = DataformGrpc.getCreateWorkspaceLongRunningMethod)
+            == null) {
+          DataformGrpc.getCreateWorkspaceLongRunningMethod =
+              getCreateWorkspaceLongRunningMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "CreateWorkspaceLongRunning"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier("CreateWorkspaceLongRunning"))
+                      .build();
+        }
+      }
+    }
+    return getCreateWorkspaceLongRunningMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
           com.google.cloud.dataform.v1beta1.DeleteWorkspaceRequest, com.google.protobuf.Empty>
       getDeleteWorkspaceMethod;
 
@@ -1605,6 +1654,248 @@ public final class DataformGrpc {
       }
     }
     return getPullGitCommitsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest,
+          com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+      getSyncWorkspaceRefsMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SyncWorkspaceRefs",
+      requestType = com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest.class,
+      responseType = com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest,
+          com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+      getSyncWorkspaceRefsMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest,
+            com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+        getSyncWorkspaceRefsMethod;
+    if ((getSyncWorkspaceRefsMethod = DataformGrpc.getSyncWorkspaceRefsMethod) == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getSyncWorkspaceRefsMethod = DataformGrpc.getSyncWorkspaceRefsMethod) == null) {
+          DataformGrpc.getSyncWorkspaceRefsMethod =
+              getSyncWorkspaceRefsMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest,
+                          com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SyncWorkspaceRefs"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier("SyncWorkspaceRefs"))
+                      .build();
+        }
+      }
+    }
+    return getSyncWorkspaceRefsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest,
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+      getFetchWorkspaceBranchesMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "FetchWorkspaceBranches",
+      requestType = com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest.class,
+      responseType = com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest,
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+      getFetchWorkspaceBranchesMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest,
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+        getFetchWorkspaceBranchesMethod;
+    if ((getFetchWorkspaceBranchesMethod = DataformGrpc.getFetchWorkspaceBranchesMethod) == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getFetchWorkspaceBranchesMethod = DataformGrpc.getFetchWorkspaceBranchesMethod)
+            == null) {
+          DataformGrpc.getFetchWorkspaceBranchesMethod =
+              getFetchWorkspaceBranchesMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest,
+                          com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "FetchWorkspaceBranches"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier("FetchWorkspaceBranches"))
+                      .build();
+        }
+      }
+    }
+    return getFetchWorkspaceBranchesMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.DeleteBranchRequest,
+          com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+      getDeleteBranchMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "DeleteBranch",
+      requestType = com.google.cloud.dataform.v1beta1.DeleteBranchRequest.class,
+      responseType = com.google.cloud.dataform.v1beta1.DeleteBranchResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.DeleteBranchRequest,
+          com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+      getDeleteBranchMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.DeleteBranchRequest,
+            com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+        getDeleteBranchMethod;
+    if ((getDeleteBranchMethod = DataformGrpc.getDeleteBranchMethod) == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getDeleteBranchMethod = DataformGrpc.getDeleteBranchMethod) == null) {
+          DataformGrpc.getDeleteBranchMethod =
+              getDeleteBranchMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.DeleteBranchRequest,
+                          com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(generateFullMethodName(SERVICE_NAME, "DeleteBranch"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.DeleteBranchRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.DeleteBranchResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(new DataformMethodDescriptorSupplier("DeleteBranch"))
+                      .build();
+        }
+      }
+    }
+    return getDeleteBranchMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest,
+          com.google.protobuf.Empty>
+      getCheckoutWorkspaceBranchMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CheckoutWorkspaceBranch",
+      requestType = com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest.class,
+      responseType = com.google.protobuf.Empty.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest,
+          com.google.protobuf.Empty>
+      getCheckoutWorkspaceBranchMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest,
+            com.google.protobuf.Empty>
+        getCheckoutWorkspaceBranchMethod;
+    if ((getCheckoutWorkspaceBranchMethod = DataformGrpc.getCheckoutWorkspaceBranchMethod)
+        == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getCheckoutWorkspaceBranchMethod = DataformGrpc.getCheckoutWorkspaceBranchMethod)
+            == null) {
+          DataformGrpc.getCheckoutWorkspaceBranchMethod =
+              getCheckoutWorkspaceBranchMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest,
+                          com.google.protobuf.Empty>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "CheckoutWorkspaceBranch"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.protobuf.Empty.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier("CheckoutWorkspaceBranch"))
+                      .build();
+        }
+      }
+    }
+    return getCheckoutWorkspaceBranchMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest,
+          com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+      getFetchCurrentWorkspaceBranchMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "FetchCurrentWorkspaceBranch",
+      requestType = com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest.class,
+      responseType = com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest,
+          com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+      getFetchCurrentWorkspaceBranchMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest,
+            com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+        getFetchCurrentWorkspaceBranchMethod;
+    if ((getFetchCurrentWorkspaceBranchMethod = DataformGrpc.getFetchCurrentWorkspaceBranchMethod)
+        == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getFetchCurrentWorkspaceBranchMethod =
+                DataformGrpc.getFetchCurrentWorkspaceBranchMethod)
+            == null) {
+          DataformGrpc.getFetchCurrentWorkspaceBranchMethod =
+              getFetchCurrentWorkspaceBranchMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest,
+                          com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "FetchCurrentWorkspaceBranch"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier("FetchCurrentWorkspaceBranch"))
+                      .build();
+        }
+      }
+    }
+    return getFetchCurrentWorkspaceBranchMethod;
   }
 
   private static volatile io.grpc.MethodDescriptor<
@@ -1747,6 +2038,55 @@ public final class DataformGrpc {
       }
     }
     return getFetchGitAheadBehindMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest,
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+      getFetchWorkspaceHistoryMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "FetchWorkspaceHistory",
+      requestType = com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest.class,
+      responseType = com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest,
+          com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+      getFetchWorkspaceHistoryMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest,
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+        getFetchWorkspaceHistoryMethod;
+    if ((getFetchWorkspaceHistoryMethod = DataformGrpc.getFetchWorkspaceHistoryMethod) == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getFetchWorkspaceHistoryMethod = DataformGrpc.getFetchWorkspaceHistoryMethod)
+            == null) {
+          DataformGrpc.getFetchWorkspaceHistoryMethod =
+              getFetchWorkspaceHistoryMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest,
+                          com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(SERVICE_NAME, "FetchWorkspaceHistory"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier("FetchWorkspaceHistory"))
+                      .build();
+        }
+      }
+    }
+    return getFetchWorkspaceHistoryMethod;
   }
 
   private static volatile io.grpc.MethodDescriptor<
@@ -2685,6 +3025,59 @@ public final class DataformGrpc {
       }
     }
     return getCreateCompilationResultMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest,
+          com.google.longrunning.Operation>
+      getCreateCompilationResultLongRunningMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "CreateCompilationResultLongRunning",
+      requestType = com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest.class,
+      responseType = com.google.longrunning.Operation.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest,
+          com.google.longrunning.Operation>
+      getCreateCompilationResultLongRunningMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest,
+            com.google.longrunning.Operation>
+        getCreateCompilationResultLongRunningMethod;
+    if ((getCreateCompilationResultLongRunningMethod =
+            DataformGrpc.getCreateCompilationResultLongRunningMethod)
+        == null) {
+      synchronized (DataformGrpc.class) {
+        if ((getCreateCompilationResultLongRunningMethod =
+                DataformGrpc.getCreateCompilationResultLongRunningMethod)
+            == null) {
+          DataformGrpc.getCreateCompilationResultLongRunningMethod =
+              getCreateCompilationResultLongRunningMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest,
+                          com.google.longrunning.Operation>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(
+                              SERVICE_NAME, "CreateCompilationResultLongRunning"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.longrunning.Operation.getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DataformMethodDescriptorSupplier(
+                              "CreateCompilationResultLongRunning"))
+                      .build();
+        }
+      }
+    }
+    return getCreateCompilationResultLongRunningMethod;
   }
 
   private static volatile io.grpc.MethodDescriptor<
@@ -4021,6 +4414,20 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Creates a new Workspace in a given Repository asynchronously.
+     * </pre>
+     */
+    default void createWorkspaceLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCreateWorkspaceLongRunningMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Deletes a single Workspace.
      * </pre>
      */
@@ -4059,6 +4466,82 @@ public final class DataformGrpc {
             responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getPullGitCommitsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Syncs the refs of a Workspace.
+     * </pre>
+     */
+    default void syncWorkspaceRefs(
+        com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getSyncWorkspaceRefsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches branches in a Workspace.
+     * </pre>
+     */
+    default void fetchWorkspaceBranches(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getFetchWorkspaceBranchesMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a branch in a Workspace.
+     * </pre>
+     */
+    default void deleteBranch(
+        com.google.cloud.dataform.v1beta1.DeleteBranchRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getDeleteBranchMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Checkout a branch in a Workspace.
+     * </pre>
+     */
+    default void checkoutWorkspaceBranch(
+        com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCheckoutWorkspaceBranchMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the current branch of a Workspace.
+     * </pre>
+     */
+    default void fetchCurrentWorkspaceBranch(
+        com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getFetchCurrentWorkspaceBranchMethod(), responseObserver);
     }
 
     /**
@@ -4104,6 +4587,21 @@ public final class DataformGrpc {
             responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getFetchGitAheadBehindMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches a Workspace's history of commits.
+     * </pre>
+     */
+    default void fetchWorkspaceHistory(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getFetchWorkspaceHistoryMethod(), responseObserver);
     }
 
     /**
@@ -4407,6 +4905,21 @@ public final class DataformGrpc {
             responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getCreateCompilationResultMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new CompilationResult in a given project and location
+     * asynchronously.
+     * </pre>
+     */
+    default void createCompilationResultLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getCreateCompilationResultLongRunningMethod(), responseObserver);
     }
 
     /**
@@ -5247,6 +5760,22 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Creates a new Workspace in a given Repository asynchronously.
+     * </pre>
+     */
+    public void createWorkspaceLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateWorkspaceLongRunningMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Deletes a single Workspace.
      * </pre>
      */
@@ -5289,6 +5818,92 @@ public final class DataformGrpc {
             responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getPullGitCommitsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Syncs the refs of a Workspace.
+     * </pre>
+     */
+    public void syncWorkspaceRefs(
+        com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSyncWorkspaceRefsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches branches in a Workspace.
+     * </pre>
+     */
+    public void fetchWorkspaceBranches(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getFetchWorkspaceBranchesMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a branch in a Workspace.
+     * </pre>
+     */
+    public void deleteBranch(
+        com.google.cloud.dataform.v1beta1.DeleteBranchRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getDeleteBranchMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Checkout a branch in a Workspace.
+     * </pre>
+     */
+    public void checkoutWorkspaceBranch(
+        com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest request,
+        io.grpc.stub.StreamObserver<com.google.protobuf.Empty> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCheckoutWorkspaceBranchMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the current branch of a Workspace.
+     * </pre>
+     */
+    public void fetchCurrentWorkspaceBranch(
+        com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getFetchCurrentWorkspaceBranchMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -5340,6 +5955,23 @@ public final class DataformGrpc {
             responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getFetchGitAheadBehindMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches a Workspace's history of commits.
+     * </pre>
+     */
+    public void fetchWorkspaceHistory(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest request,
+        io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getFetchWorkspaceHistoryMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -5679,6 +6311,23 @@ public final class DataformGrpc {
             responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getCreateCompilationResultMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new CompilationResult in a given project and location
+     * asynchronously.
+     * </pre>
+     */
+    public void createCompilationResultLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request,
+        io.grpc.stub.StreamObserver<com.google.longrunning.Operation> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getCreateCompilationResultLongRunningMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -6462,6 +7111,20 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Creates a new Workspace in a given Repository asynchronously.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createWorkspaceLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCreateWorkspaceLongRunningMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Deletes a single Workspace.
      * </pre>
      */
@@ -6504,6 +7167,77 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Syncs the refs of a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse syncWorkspaceRefs(
+        com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getSyncWorkspaceRefsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches branches in a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse fetchWorkspaceBranches(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getFetchWorkspaceBranchesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a branch in a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.DeleteBranchResponse deleteBranch(
+        com.google.cloud.dataform.v1beta1.DeleteBranchRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getDeleteBranchMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Checkout a branch in a Workspace.
+     * </pre>
+     */
+    public com.google.protobuf.Empty checkoutWorkspaceBranch(
+        com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCheckoutWorkspaceBranchMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the current branch of a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse
+        fetchCurrentWorkspaceBranch(
+            com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest request)
+            throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getFetchCurrentWorkspaceBranchMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Pushes Git commits from a Workspace to the Repository's remote.
      * </pre>
      */
@@ -6540,6 +7274,20 @@ public final class DataformGrpc {
         throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getFetchGitAheadBehindMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches a Workspace's history of commits.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse fetchWorkspaceHistory(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getFetchWorkspaceHistoryMethod(), getCallOptions(), request);
     }
 
     /**
@@ -6822,6 +7570,21 @@ public final class DataformGrpc {
         throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getCreateCompilationResultMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new CompilationResult in a given project and location
+     * asynchronously.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createCompilationResultLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request)
+        throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(), getCreateCompilationResultLongRunningMethod(), getCallOptions(), request);
     }
 
     /**
@@ -7525,6 +8288,19 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Creates a new Workspace in a given Repository asynchronously.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createWorkspaceLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateWorkspaceLongRunningMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Deletes a single Workspace.
      * </pre>
      */
@@ -7564,6 +8340,72 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Syncs the refs of a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse syncWorkspaceRefs(
+        com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSyncWorkspaceRefsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches branches in a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse fetchWorkspaceBranches(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getFetchWorkspaceBranchesMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a branch in a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.DeleteBranchResponse deleteBranch(
+        com.google.cloud.dataform.v1beta1.DeleteBranchRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getDeleteBranchMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Checkout a branch in a Workspace.
+     * </pre>
+     */
+    public com.google.protobuf.Empty checkoutWorkspaceBranch(
+        com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCheckoutWorkspaceBranchMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the current branch of a Workspace.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse
+        fetchCurrentWorkspaceBranch(
+            com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getFetchCurrentWorkspaceBranchMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Pushes Git commits from a Workspace to the Repository's remote.
      * </pre>
      */
@@ -7597,6 +8439,19 @@ public final class DataformGrpc {
         com.google.cloud.dataform.v1beta1.FetchGitAheadBehindRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getFetchGitAheadBehindMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches a Workspace's history of commits.
+     * </pre>
+     */
+    public com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse fetchWorkspaceHistory(
+        com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getFetchWorkspaceHistoryMethod(), getCallOptions(), request);
     }
 
     /**
@@ -7862,6 +8717,20 @@ public final class DataformGrpc {
         com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getCreateCompilationResultMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new CompilationResult in a given project and location
+     * asynchronously.
+     * </pre>
+     */
+    public com.google.longrunning.Operation createCompilationResultLongRunning(
+        com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getCreateCompilationResultLongRunningMethod(), getCallOptions(), request);
     }
 
     /**
@@ -8579,6 +9448,20 @@ public final class DataformGrpc {
      *
      *
      * <pre>
+     * Creates a new Workspace in a given Repository asynchronously.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        createWorkspaceLongRunning(
+            com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateWorkspaceLongRunningMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Deletes a single Workspace.
      * </pre>
      */
@@ -8614,6 +9497,78 @@ public final class DataformGrpc {
         pullGitCommits(com.google.cloud.dataform.v1beta1.PullGitCommitsRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getPullGitCommitsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Syncs the refs of a Workspace.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>
+        syncWorkspaceRefs(com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSyncWorkspaceRefsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches branches in a Workspace.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>
+        fetchWorkspaceBranches(
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getFetchWorkspaceBranchesMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Deletes a branch in a Workspace.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.dataform.v1beta1.DeleteBranchResponse>
+        deleteBranch(com.google.cloud.dataform.v1beta1.DeleteBranchRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getDeleteBranchMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Checkout a branch in a Workspace.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.protobuf.Empty>
+        checkoutWorkspaceBranch(
+            com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCheckoutWorkspaceBranchMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the current branch of a Workspace.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>
+        fetchCurrentWorkspaceBranch(
+            com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getFetchCurrentWorkspaceBranchMethod(), getCallOptions()), request);
     }
 
     /**
@@ -8657,6 +9612,21 @@ public final class DataformGrpc {
         fetchGitAheadBehind(com.google.cloud.dataform.v1beta1.FetchGitAheadBehindRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getFetchGitAheadBehindMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches a Workspace's history of commits.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>
+        fetchWorkspaceHistory(
+            com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getFetchWorkspaceHistoryMethod(), getCallOptions()), request);
     }
 
     /**
@@ -8947,6 +9917,22 @@ public final class DataformGrpc {
             com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getCreateCompilationResultMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Creates a new CompilationResult in a given project and location
+     * asynchronously.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.google.longrunning.Operation>
+        createCompilationResultLongRunning(
+            com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getCreateCompilationResultLongRunningMethod(), getCallOptions()),
+          request);
     }
 
     /**
@@ -9244,49 +10230,57 @@ public final class DataformGrpc {
   private static final int METHODID_LIST_WORKSPACES = 28;
   private static final int METHODID_GET_WORKSPACE = 29;
   private static final int METHODID_CREATE_WORKSPACE = 30;
-  private static final int METHODID_DELETE_WORKSPACE = 31;
-  private static final int METHODID_INSTALL_NPM_PACKAGES = 32;
-  private static final int METHODID_PULL_GIT_COMMITS = 33;
-  private static final int METHODID_PUSH_GIT_COMMITS = 34;
-  private static final int METHODID_FETCH_FILE_GIT_STATUSES = 35;
-  private static final int METHODID_FETCH_GIT_AHEAD_BEHIND = 36;
-  private static final int METHODID_COMMIT_WORKSPACE_CHANGES = 37;
-  private static final int METHODID_RESET_WORKSPACE_CHANGES = 38;
-  private static final int METHODID_FETCH_FILE_DIFF = 39;
-  private static final int METHODID_QUERY_DIRECTORY_CONTENTS = 40;
-  private static final int METHODID_SEARCH_FILES = 41;
-  private static final int METHODID_MAKE_DIRECTORY = 42;
-  private static final int METHODID_REMOVE_DIRECTORY = 43;
-  private static final int METHODID_MOVE_DIRECTORY = 44;
-  private static final int METHODID_READ_FILE = 45;
-  private static final int METHODID_REMOVE_FILE = 46;
-  private static final int METHODID_MOVE_FILE = 47;
-  private static final int METHODID_WRITE_FILE = 48;
-  private static final int METHODID_LIST_RELEASE_CONFIGS = 49;
-  private static final int METHODID_GET_RELEASE_CONFIG = 50;
-  private static final int METHODID_CREATE_RELEASE_CONFIG = 51;
-  private static final int METHODID_UPDATE_RELEASE_CONFIG = 52;
-  private static final int METHODID_DELETE_RELEASE_CONFIG = 53;
-  private static final int METHODID_LIST_COMPILATION_RESULTS = 54;
-  private static final int METHODID_GET_COMPILATION_RESULT = 55;
-  private static final int METHODID_CREATE_COMPILATION_RESULT = 56;
-  private static final int METHODID_QUERY_COMPILATION_RESULT_ACTIONS = 57;
-  private static final int METHODID_LIST_WORKFLOW_CONFIGS = 58;
-  private static final int METHODID_GET_WORKFLOW_CONFIG = 59;
-  private static final int METHODID_CREATE_WORKFLOW_CONFIG = 60;
-  private static final int METHODID_UPDATE_WORKFLOW_CONFIG = 61;
-  private static final int METHODID_DELETE_WORKFLOW_CONFIG = 62;
-  private static final int METHODID_LIST_WORKFLOW_INVOCATIONS = 63;
-  private static final int METHODID_GET_WORKFLOW_INVOCATION = 64;
-  private static final int METHODID_CREATE_WORKFLOW_INVOCATION = 65;
-  private static final int METHODID_DELETE_WORKFLOW_INVOCATION = 66;
-  private static final int METHODID_CANCEL_WORKFLOW_INVOCATION = 67;
-  private static final int METHODID_QUERY_WORKFLOW_INVOCATION_ACTIONS = 68;
-  private static final int METHODID_GET_CONFIG = 69;
-  private static final int METHODID_UPDATE_CONFIG = 70;
-  private static final int METHODID_GET_IAM_POLICY = 71;
-  private static final int METHODID_SET_IAM_POLICY = 72;
-  private static final int METHODID_TEST_IAM_PERMISSIONS = 73;
+  private static final int METHODID_CREATE_WORKSPACE_LONG_RUNNING = 31;
+  private static final int METHODID_DELETE_WORKSPACE = 32;
+  private static final int METHODID_INSTALL_NPM_PACKAGES = 33;
+  private static final int METHODID_PULL_GIT_COMMITS = 34;
+  private static final int METHODID_SYNC_WORKSPACE_REFS = 35;
+  private static final int METHODID_FETCH_WORKSPACE_BRANCHES = 36;
+  private static final int METHODID_DELETE_BRANCH = 37;
+  private static final int METHODID_CHECKOUT_WORKSPACE_BRANCH = 38;
+  private static final int METHODID_FETCH_CURRENT_WORKSPACE_BRANCH = 39;
+  private static final int METHODID_PUSH_GIT_COMMITS = 40;
+  private static final int METHODID_FETCH_FILE_GIT_STATUSES = 41;
+  private static final int METHODID_FETCH_GIT_AHEAD_BEHIND = 42;
+  private static final int METHODID_FETCH_WORKSPACE_HISTORY = 43;
+  private static final int METHODID_COMMIT_WORKSPACE_CHANGES = 44;
+  private static final int METHODID_RESET_WORKSPACE_CHANGES = 45;
+  private static final int METHODID_FETCH_FILE_DIFF = 46;
+  private static final int METHODID_QUERY_DIRECTORY_CONTENTS = 47;
+  private static final int METHODID_SEARCH_FILES = 48;
+  private static final int METHODID_MAKE_DIRECTORY = 49;
+  private static final int METHODID_REMOVE_DIRECTORY = 50;
+  private static final int METHODID_MOVE_DIRECTORY = 51;
+  private static final int METHODID_READ_FILE = 52;
+  private static final int METHODID_REMOVE_FILE = 53;
+  private static final int METHODID_MOVE_FILE = 54;
+  private static final int METHODID_WRITE_FILE = 55;
+  private static final int METHODID_LIST_RELEASE_CONFIGS = 56;
+  private static final int METHODID_GET_RELEASE_CONFIG = 57;
+  private static final int METHODID_CREATE_RELEASE_CONFIG = 58;
+  private static final int METHODID_UPDATE_RELEASE_CONFIG = 59;
+  private static final int METHODID_DELETE_RELEASE_CONFIG = 60;
+  private static final int METHODID_LIST_COMPILATION_RESULTS = 61;
+  private static final int METHODID_GET_COMPILATION_RESULT = 62;
+  private static final int METHODID_CREATE_COMPILATION_RESULT = 63;
+  private static final int METHODID_CREATE_COMPILATION_RESULT_LONG_RUNNING = 64;
+  private static final int METHODID_QUERY_COMPILATION_RESULT_ACTIONS = 65;
+  private static final int METHODID_LIST_WORKFLOW_CONFIGS = 66;
+  private static final int METHODID_GET_WORKFLOW_CONFIG = 67;
+  private static final int METHODID_CREATE_WORKFLOW_CONFIG = 68;
+  private static final int METHODID_UPDATE_WORKFLOW_CONFIG = 69;
+  private static final int METHODID_DELETE_WORKFLOW_CONFIG = 70;
+  private static final int METHODID_LIST_WORKFLOW_INVOCATIONS = 71;
+  private static final int METHODID_GET_WORKFLOW_INVOCATION = 72;
+  private static final int METHODID_CREATE_WORKFLOW_INVOCATION = 73;
+  private static final int METHODID_DELETE_WORKFLOW_INVOCATION = 74;
+  private static final int METHODID_CANCEL_WORKFLOW_INVOCATION = 75;
+  private static final int METHODID_QUERY_WORKFLOW_INVOCATION_ACTIONS = 76;
+  private static final int METHODID_GET_CONFIG = 77;
+  private static final int METHODID_UPDATE_CONFIG = 78;
+  private static final int METHODID_GET_IAM_POLICY = 79;
+  private static final int METHODID_SET_IAM_POLICY = 80;
+  private static final int METHODID_TEST_IAM_PERMISSIONS = 81;
 
   private static final class MethodHandlers<Req, Resp>
       implements io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -9495,6 +10489,11 @@ public final class DataformGrpc {
               (io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.Workspace>)
                   responseObserver);
           break;
+        case METHODID_CREATE_WORKSPACE_LONG_RUNNING:
+          serviceImpl.createWorkspaceLongRunning(
+              (com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
+          break;
         case METHODID_DELETE_WORKSPACE:
           serviceImpl.deleteWorkspace(
               (com.google.cloud.dataform.v1beta1.DeleteWorkspaceRequest) request,
@@ -9512,6 +10511,38 @@ public final class DataformGrpc {
               (com.google.cloud.dataform.v1beta1.PullGitCommitsRequest) request,
               (io.grpc.stub.StreamObserver<
                       com.google.cloud.dataform.v1beta1.PullGitCommitsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_SYNC_WORKSPACE_REFS:
+          serviceImpl.syncWorkspaceRefs(
+              (com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_FETCH_WORKSPACE_BRANCHES:
+          serviceImpl.fetchWorkspaceBranches(
+              (com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>)
+                  responseObserver);
+          break;
+        case METHODID_DELETE_BRANCH:
+          serviceImpl.deleteBranch(
+              (com.google.cloud.dataform.v1beta1.DeleteBranchRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.DeleteBranchResponse>)
+                  responseObserver);
+          break;
+        case METHODID_CHECKOUT_WORKSPACE_BRANCH:
+          serviceImpl.checkoutWorkspaceBranch(
+              (com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.protobuf.Empty>) responseObserver);
+          break;
+        case METHODID_FETCH_CURRENT_WORKSPACE_BRANCH:
+          serviceImpl.fetchCurrentWorkspaceBranch(
+              (com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>)
                   responseObserver);
           break;
         case METHODID_PUSH_GIT_COMMITS:
@@ -9533,6 +10564,13 @@ public final class DataformGrpc {
               (com.google.cloud.dataform.v1beta1.FetchGitAheadBehindRequest) request,
               (io.grpc.stub.StreamObserver<
                       com.google.cloud.dataform.v1beta1.FetchGitAheadBehindResponse>)
+                  responseObserver);
+          break;
+        case METHODID_FETCH_WORKSPACE_HISTORY:
+          serviceImpl.fetchWorkspaceHistory(
+              (com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest) request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>)
                   responseObserver);
           break;
         case METHODID_COMMIT_WORKSPACE_CHANGES:
@@ -9659,6 +10697,11 @@ public final class DataformGrpc {
               (com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest) request,
               (io.grpc.stub.StreamObserver<com.google.cloud.dataform.v1beta1.CompilationResult>)
                   responseObserver);
+          break;
+        case METHODID_CREATE_COMPILATION_RESULT_LONG_RUNNING:
+          serviceImpl.createCompilationResultLongRunning(
+              (com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest) request,
+              (io.grpc.stub.StreamObserver<com.google.longrunning.Operation>) responseObserver);
           break;
         case METHODID_QUERY_COMPILATION_RESULT_ACTIONS:
           serviceImpl.queryCompilationResultActions(
@@ -9988,6 +11031,13 @@ public final class DataformGrpc {
                     com.google.cloud.dataform.v1beta1.Workspace>(
                     service, METHODID_CREATE_WORKSPACE)))
         .addMethod(
+            getCreateWorkspaceLongRunningMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_CREATE_WORKSPACE_LONG_RUNNING)))
+        .addMethod(
             getDeleteWorkspaceMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
                 new MethodHandlers<
@@ -10007,6 +11057,40 @@ public final class DataformGrpc {
                     com.google.cloud.dataform.v1beta1.PullGitCommitsRequest,
                     com.google.cloud.dataform.v1beta1.PullGitCommitsResponse>(
                     service, METHODID_PULL_GIT_COMMITS)))
+        .addMethod(
+            getSyncWorkspaceRefsMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest,
+                    com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse>(
+                    service, METHODID_SYNC_WORKSPACE_REFS)))
+        .addMethod(
+            getFetchWorkspaceBranchesMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest,
+                    com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse>(
+                    service, METHODID_FETCH_WORKSPACE_BRANCHES)))
+        .addMethod(
+            getDeleteBranchMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.DeleteBranchRequest,
+                    com.google.cloud.dataform.v1beta1.DeleteBranchResponse>(
+                    service, METHODID_DELETE_BRANCH)))
+        .addMethod(
+            getCheckoutWorkspaceBranchMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest,
+                    com.google.protobuf.Empty>(service, METHODID_CHECKOUT_WORKSPACE_BRANCH)))
+        .addMethod(
+            getFetchCurrentWorkspaceBranchMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest,
+                    com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse>(
+                    service, METHODID_FETCH_CURRENT_WORKSPACE_BRANCH)))
         .addMethod(
             getPushGitCommitsMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -10028,6 +11112,13 @@ public final class DataformGrpc {
                     com.google.cloud.dataform.v1beta1.FetchGitAheadBehindRequest,
                     com.google.cloud.dataform.v1beta1.FetchGitAheadBehindResponse>(
                     service, METHODID_FETCH_GIT_AHEAD_BEHIND)))
+        .addMethod(
+            getFetchWorkspaceHistoryMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest,
+                    com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse>(
+                    service, METHODID_FETCH_WORKSPACE_HISTORY)))
         .addMethod(
             getCommitWorkspaceChangesMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -10167,6 +11258,13 @@ public final class DataformGrpc {
                     com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest,
                     com.google.cloud.dataform.v1beta1.CompilationResult>(
                     service, METHODID_CREATE_COMPILATION_RESULT)))
+        .addMethod(
+            getCreateCompilationResultLongRunningMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest,
+                    com.google.longrunning.Operation>(
+                    service, METHODID_CREATE_COMPILATION_RESULT_LONG_RUNNING)))
         .addMethod(
             getQueryCompilationResultActionsMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -10358,12 +11456,19 @@ public final class DataformGrpc {
                       .addMethod(getListWorkspacesMethod())
                       .addMethod(getGetWorkspaceMethod())
                       .addMethod(getCreateWorkspaceMethod())
+                      .addMethod(getCreateWorkspaceLongRunningMethod())
                       .addMethod(getDeleteWorkspaceMethod())
                       .addMethod(getInstallNpmPackagesMethod())
                       .addMethod(getPullGitCommitsMethod())
+                      .addMethod(getSyncWorkspaceRefsMethod())
+                      .addMethod(getFetchWorkspaceBranchesMethod())
+                      .addMethod(getDeleteBranchMethod())
+                      .addMethod(getCheckoutWorkspaceBranchMethod())
+                      .addMethod(getFetchCurrentWorkspaceBranchMethod())
                       .addMethod(getPushGitCommitsMethod())
                       .addMethod(getFetchFileGitStatusesMethod())
                       .addMethod(getFetchGitAheadBehindMethod())
+                      .addMethod(getFetchWorkspaceHistoryMethod())
                       .addMethod(getCommitWorkspaceChangesMethod())
                       .addMethod(getResetWorkspaceChangesMethod())
                       .addMethod(getFetchFileDiffMethod())
@@ -10384,6 +11489,7 @@ public final class DataformGrpc {
                       .addMethod(getListCompilationResultsMethod())
                       .addMethod(getGetCompilationResultMethod())
                       .addMethod(getCreateCompilationResultMethod())
+                      .addMethod(getCreateCompilationResultLongRunningMethod())
                       .addMethod(getQueryCompilationResultActionsMethod())
                       .addMethod(getListWorkflowConfigsMethod())
                       .addMethod(getGetWorkflowConfigMethod())

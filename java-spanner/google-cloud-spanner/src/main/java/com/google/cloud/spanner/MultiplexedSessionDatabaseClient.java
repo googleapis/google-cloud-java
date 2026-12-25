@@ -28,32 +28,38 @@ import com.google.cloud.spanner.Options.TransactionOption;
 import com.google.cloud.spanner.Options.UpdateOption;
 import com.google.cloud.spanner.SessionClient.SessionConsumer;
 import com.google.cloud.spanner.SpannerException.ResourceNotFoundException;
+import com.google.cloud.spanner.spi.v1.SpannerRpc.ChannelPrimeSessionSource;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
+import com.google.common.util.concurrent.Futures;
 import com.google.spanner.v1.BatchWriteResponse;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.BitSet;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
+import javax.annotation.Nullable;
 
 /**
  * {@link DatabaseClient} implementation that uses a single multiplexed session to execute
  * transactions.
  */
-final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionDatabaseClient {
+final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionDatabaseClient
+    implements ChannelPrimeSessionSource {
   /**
    * The maximum number of attempts that the client will try to execute CreateSession for the
    * initial multiplexed session. This value is only used for the very first multiplexed session
@@ -62,14 +68,6 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
    * waitForMinSessions has been reached.
    */
   private static final int MAX_INITIAL_CREATE_SESSION_ATTEMPTS = 10;
-
-  @VisibleForTesting
-  static final Statement DETERMINE_DIALECT_STATEMENT =
-      Statement.newBuilder(
-              "select option_value "
-                  + "from information_schema.database_options "
-                  + "where option_name='database_dialect'")
-          .build();
 
   /**
    * Represents a single transaction on a multiplexed session. This can be both a single-use or
@@ -177,6 +175,13 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   private static final EnumSet<ErrorCode> RETRYABLE_ERROR_CODES =
       EnumSet.of(ErrorCode.DEADLINE_EXCEEDED, ErrorCode.RESOURCE_EXHAUSTED, ErrorCode.UNAVAILABLE);
 
+  static boolean shouldCacheDialectError(Exception e) {
+    if (e instanceof SpannerException) {
+      return !RETRYABLE_ERROR_CODES.contains(((SpannerException) e).getErrorCode());
+    }
+    return true;
+  }
+
   private final BitSet channelUsage;
 
   private final int numChannels;
@@ -186,7 +191,7 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
    */
   private final AtomicInteger numCurrentSingleUseTransactions = new AtomicInteger();
 
-  private boolean isClosed;
+  private volatile boolean isClosed;
 
   /** The duration before we try to replace the multiplexed session. The default is 7 days. */
   private final Duration sessionExpirationDuration;
@@ -253,27 +258,48 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
     final SettableApiFuture<SessionReference> initialSessionReferenceFuture =
         SettableApiFuture.create();
     this.multiplexedSessionReference = new AtomicReference<>(initialSessionReferenceFuture);
+    spanner.getRpc().registerChannelPrimeSessionSource(this);
 
-    Duration waitDuration =
-        sessionClient.getSpanner().getOptions().getSessionPoolOptions().getWaitForMinSessions();
-    int initialAttempts =
-        waitDuration == null || waitDuration.isZero() ? MAX_INITIAL_CREATE_SESSION_ATTEMPTS : 1;
-    asyncCreateMultiplexedSession(initialSessionReferenceFuture, initialAttempts);
-    maybeWaitForSessionCreation(
-        sessionClient.getSpanner().getOptions().getSessionPoolOptions(),
-        initialSessionReferenceFuture);
+    try {
+      Duration waitDuration =
+          sessionClient.getSpanner().getOptions().getSessionPoolOptions().getWaitForMinSessions();
+      int initialAttempts =
+          waitDuration == null || waitDuration.isZero() ? MAX_INITIAL_CREATE_SESSION_ATTEMPTS : 1;
+      asyncCreateMultiplexedSession(initialSessionReferenceFuture, initialAttempts);
+      maybeWaitForSessionCreation(
+          sessionClient.getSpanner().getOptions().getSessionPoolOptions(),
+          initialSessionReferenceFuture);
+    } catch (Throwable t) {
+      // The caller never receives this client, so it will never be closed; close() therefore undoes
+      // the registrations.
+      close();
+      throw t;
+    }
   }
 
   private void asyncCreateMultiplexedSession(
       SettableApiFuture<SessionReference> sessionReferenceFuture, int remainingAttempts) {
+    if (isClosed || sessionReferenceFuture.isDone()) {
+      sessionReferenceFuture.setException(newClosedException());
+      return;
+    }
     this.sessionClient.asyncCreateMultiplexedSession(
         new SessionConsumer() {
           @Override
           public void onSessionReady(SessionImpl session) {
+            synchronized (MultiplexedSessionDatabaseClient.this) {
+              if (isClosed) {
+                // The client was closed while the session was being created. Ignore the session:
+                // it must neither be handed to waiters of a closed client nor keep a maintainer
+                // running for a client that no longer exists.
+                sessionReferenceFuture.setException(newClosedException());
+                return;
+              }
+              // only start the maintainer if we actually managed to create a session in the first
+              // place. Starting it under the lock guarantees that a concurrent close() stops it.
+              maintainer.start();
+            }
             sessionReferenceFuture.set(session.getSessionReference());
-            // only start the maintainer if we actually managed to create a session in the first
-            // place.
-            maintainer.start();
             if (sessionClient
                 .getSpanner()
                 .getOptions()
@@ -295,14 +321,37 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
               MultiplexedSessionDatabaseClient.this.resourceNotFoundException.set(
                   (ResourceNotFoundException) spannerException);
             }
-            // Set the exception to trigger an error for all waiters.
-            // Then retry the session creation if the error is (potentially) transient.
-            sessionReferenceFuture.setException(t);
+            SettableApiFuture<SessionReference> retryFuture = null;
             if (remainingAttempts > 1
+                && !isClientClosed()
                 && RETRYABLE_ERROR_CODES.contains(spannerException.getErrorCode())) {
-              final SettableApiFuture<SessionReference> future = SettableApiFuture.create();
-              MultiplexedSessionDatabaseClient.this.multiplexedSessionReference.set(future);
-              asyncCreateMultiplexedSession(future, remainingAttempts - 1);
+              final SettableApiFuture<SessionReference> nextFuture = SettableApiFuture.create();
+              if (MultiplexedSessionDatabaseClient.this.multiplexedSessionReference.compareAndSet(
+                  sessionReferenceFuture, nextFuture)) {
+                retryFuture = nextFuture;
+              }
+            }
+
+            // 1. Unblock all waiters of the failed attempt first.
+            // This is executed OUTSIDE any lock to avoid deadlocks in foreign listener callbacks.
+            // Because the retryFuture was installed into multiplexedSessionReference above,
+            // any waking waiter that retries immediately is guaranteed to observe the retry future.
+            sessionReferenceFuture.setException(t);
+
+            // 2. If a retry was scheduled, initiate it:
+            if (retryFuture != null) {
+              // Guard against concurrent client close that happened while waking waiters.
+              if (isClientClosed() || retryFuture.isDone()) {
+                retryFuture.setException(newClosedException());
+                return;
+              }
+              try {
+                asyncCreateMultiplexedSession(retryFuture, remainingAttempts - 1);
+              } catch (Throwable e) {
+                // Failsafe: ensure waiting threads never hang if RPC scheduling throws
+                // synchronously.
+                retryFuture.setException(e);
+              }
             }
           }
         });
@@ -363,6 +412,15 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
     return resourceNotFoundException.get() == null;
   }
 
+  private boolean isClientClosed() {
+    return isClosed;
+  }
+
+  private static SpannerException newClosedException() {
+    return SpannerExceptionFactory.newSpannerException(
+        ErrorCode.FAILED_PRECONDITION, "This client has been closed");
+  }
+
   AtomicLong getNumSessionsAcquired() {
     return this.numSessionsAcquired;
   }
@@ -371,16 +429,57 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
     return this.numSessionsReleased;
   }
 
+  @VisibleForTesting
+  int getChannelUsageCardinality() {
+    synchronized (this.channelUsage) {
+      return this.channelUsage.cardinality();
+    }
+  }
+
+  @VisibleForTesting
+  int getNumCurrentSingleUseTransactions() {
+    return this.numCurrentSingleUseTransactions.get();
+  }
+
+  @Override
+  @Nullable
+  public String getChannelPrimeSessionName() {
+    if (isClosed || !isValid()) {
+      return null;
+    }
+    ApiFuture<SessionReference> future = multiplexedSessionReference.get();
+    if (!future.isDone() || future.isCancelled()) {
+      return null;
+    }
+    try {
+      SessionReference session = Futures.getDone(future);
+      return isClosed || !isValid() ? null : session.getName();
+    } catch (CancellationException | ExecutionException e) {
+      return null;
+    }
+  }
+
   void close() {
     boolean releaseChannelUsage = false;
+    ApiFuture<SessionReference> currentSessionFuture = null;
     synchronized (this) {
       if (!this.isClosed) {
         this.isClosed = true;
         this.maintainer.stop();
         releaseChannelUsage = true;
+        currentSessionFuture = this.multiplexedSessionReference.get();
       }
     }
     if (releaseChannelUsage) {
+      // If a session creation or retry is currently in flight, fail it immediately so
+      // transactions waiting on the closed client do not hang.
+      if (currentSessionFuture instanceof SettableApiFuture && !currentSessionFuture.isDone()) {
+        ((SettableApiFuture<SessionReference>) currentSessionFuture)
+            .setException(newClosedException());
+      }
+      // The multiplexed session is no longer maintained, so this client must no longer be asked
+      // for a session when priming dynamic channel pool channels.
+      spanner.getRpc().unregisterChannelPrimeSessionSource(this);
       synchronized (CHANNEL_USAGE) {
         SharedChannelUsage sharedChannelUsage = CHANNEL_USAGE.get(this.spanner);
         if (sharedChannelUsage != null) {
@@ -391,6 +490,11 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
         }
       }
     }
+  }
+
+  @VisibleForTesting
+  ApiFuture<SessionReference> getMultiplexedSessionFuture() {
+    return this.multiplexedSessionReference.get();
   }
 
   @VisibleForTesting
@@ -473,24 +577,30 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
     }
   }
 
-  private final AbstractLazyInitializer<Dialect> dialectSupplier =
-      new AbstractLazyInitializer<Dialect>() {
+  /**
+   * Reads the {@link DatabaseMetadata} with a single query the first time that it is needed, and
+   * caches it for the lifetime of this client. The metadata is not refreshed when the multiplexed
+   * session is replaced.
+   */
+  private final AbstractLazyInitializer<DatabaseMetadata> databaseMetadataSupplier =
+      new AbstractLazyInitializer<DatabaseMetadata>() {
         @Override
-        protected Dialect initialize() {
-          try (ResultSet dialectResultSet = singleUse().executeQuery(DETERMINE_DIALECT_STATEMENT)) {
-            if (dialectResultSet.next()) {
-              return Dialect.fromName(dialectResultSet.getString(0));
-            }
+        protected DatabaseMetadata initialize() {
+          try (ResultSet resultSet = singleUse().executeQuery(DatabaseMetadata.STATEMENT)) {
+            return DatabaseMetadata.fromResultSet(resultSet);
           }
-          // This should not really happen, but it is the safest fallback value.
-          return Dialect.GOOGLE_STANDARD_SQL;
+        }
+
+        @Override
+        protected boolean shouldCacheError(Exception e) {
+          return shouldCacheDialectError(e);
         }
       };
 
   @Override
   public Dialect getDialect() {
     try {
-      return dialectSupplier.get();
+      return databaseMetadataSupplier.get().getDialect();
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
     }
@@ -498,7 +608,26 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
 
   Future<Dialect> getDialectAsync() {
     try {
-      return MAINTAINER_SERVICE.submit(dialectSupplier::get);
+      return MAINTAINER_SERVICE.submit(() -> databaseMetadataSupplier.get().getDialect());
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  @Override
+  public IsolationLevel getDatabaseDefaultIsolationLevel() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultIsolationLevel();
+    } catch (Exception exception) {
+      throw SpannerExceptionFactory.asSpannerException(exception);
+    }
+  }
+
+  @Override
+  @Nullable
+  public String getDatabaseDefaultIsolationLevelValue() {
+    try {
+      return databaseMetadataSupplier.get().getDefaultIsolationLevelValue();
     } catch (Exception exception) {
       throw SpannerExceptionFactory.asSpannerException(exception);
     }
@@ -533,8 +662,9 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
   public ServerStream<BatchWriteResponse> batchWriteAtLeastOnce(
       Iterable<MutationGroup> mutationGroups, TransactionOption... options)
       throws SpannerException {
-    return createMultiplexedSessionTransaction(/* singleUse= */ true)
-        .batchWriteAtLeastOnce(mutationGroups, options);
+    List<MutationGroup> materializedGroups = SessionImpl.materializeMutationGroups(mutationGroups);
+    return createMultiplexedSessionTransaction(/* singleUse= */ false)
+        .batchWriteAtLeastOnce(materializedGroups, options);
   }
 
   @Override
@@ -610,18 +740,47 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
         .executePartitionedUpdate(stmt, options);
   }
 
+  private static final long MAINTAINER_KEEP_ALIVE_TIME_SECONDS = 60L;
+
   /**
    * It is enough with one executor to maintain the multiplexed sessions in all the clients, as they
    * do not need to be updated often, and the maintenance task is light. The core pool size is set
    * to 1 to prevent continuous creating and tearing down threads, and to avoid high CPU usage when
    * running on Java 8 due to <a href="https://bugs.openjdk.org/browse/JDK-8129861">
-   * https://bugs.openjdk.org/browse/JDK-8129861</a>.
+   * https://bugs.openjdk.org/browse/JDK-8129861</a>. Remove-on-cancel and core-thread timeout are
+   * enabled so cancelled tasks are purged immediately and the idle worker exits after 60 seconds
+   * once all clients close, allowing the client's class loader to be garbage collected. While
+   * clients remain active, the worker polls once per minute without exiting or churning threads.
    */
-  private static final ScheduledExecutorService MAINTAINER_SERVICE =
-      Executors.newScheduledThreadPool(
-          /* corePoolSize= */ 1,
-          ThreadFactoryUtil.createVirtualOrPlatformDaemonThreadFactory(
-              "multiplexed-session-maintainer", /* tryVirtual= */ false));
+  private static final ScheduledThreadPoolExecutor MAINTAINER_SERVICE =
+      createMaintainerService(MAINTAINER_KEEP_ALIVE_TIME_SECONDS, TimeUnit.SECONDS);
+
+  /**
+   * Creates the single-threaded maintainer executor with immediate task removal on cancel and idle
+   * core-thread expiration.
+   */
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor createMaintainerService(
+      long keepAliveTime, TimeUnit timeUnit) {
+    Preconditions.checkArgument(keepAliveTime > 0, "keepAliveTime must be > 0");
+    Preconditions.checkNotNull(timeUnit, "timeUnit must not be null");
+    ScheduledThreadPoolExecutor executor =
+        new ScheduledThreadPoolExecutor(
+            /* corePoolSize= */ 1,
+            ThreadFactoryUtil.createVirtualOrPlatformDaemonThreadFactory(
+                "multiplexed-session-maintainer", /* tryVirtual= */ false));
+    executor.setRemoveOnCancelPolicy(true);
+    // Keep-alive time must be set before enabling core-thread timeout on Java 8, where the default
+    // keep-alive is 0 and allowCoreThreadTimeOut(true) otherwise throws IllegalArgumentException.
+    executor.setKeepAliveTime(keepAliveTime, timeUnit);
+    executor.allowCoreThreadTimeOut(true);
+    return executor;
+  }
+
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor getMaintainerService() {
+    return MAINTAINER_SERVICE;
+  }
 
   final class MultiplexedSessionMaintainer {
     private final Clock clock;
@@ -653,18 +812,30 @@ final class MultiplexedSessionDatabaseClient extends AbstractMultiplexedSessionD
       }
     }
 
+    @VisibleForTesting
+    synchronized ScheduledFuture<?> getScheduledFuture() {
+      return this.scheduledFuture;
+    }
+
     void maintain() {
       if (clock.instant().isAfter(expirationDate.get())) {
         sessionClient.asyncCreateMultiplexedSession(
             new SessionConsumer() {
               @Override
               public void onSessionReady(SessionImpl session) {
-                multiplexedSessionReference.set(
-                    ApiFutures.immediateFuture(session.getSessionReference()));
-                expirationDate.set(
-                    clock
-                        .instant()
-                        .plus(MultiplexedSessionDatabaseClient.this.sessionExpirationDuration));
+                synchronized (MultiplexedSessionDatabaseClient.this) {
+                  if (isClosed) {
+                    // The client was closed while the session was being refreshed. The refreshed
+                    // session belongs to a client that no longer exists and is ignored.
+                    return;
+                  }
+                  multiplexedSessionReference.set(
+                      ApiFutures.immediateFuture(session.getSessionReference()));
+                  expirationDate.set(
+                      clock
+                          .instant()
+                          .plus(MultiplexedSessionDatabaseClient.this.sessionExpirationDuration));
+                }
               }
 
               @Override

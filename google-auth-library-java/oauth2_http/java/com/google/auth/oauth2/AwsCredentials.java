@@ -43,7 +43,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Credentials representing an AWS third-party identity for calling Google APIs. AWS security
@@ -52,6 +53,7 @@ import javax.annotation.Nullable;
  *
  * <p>By default, attempts to exchange the external credential for a GCP access token.
  */
+@NullMarked
 public class AwsCredentials extends ExternalAccountCredentials {
 
   static final String DEFAULT_REGIONAL_CREDENTIAL_VERIFICATION_URL =
@@ -65,8 +67,8 @@ public class AwsCredentials extends ExternalAccountCredentials {
   private final ExternalAccountSupplierContext supplierContext;
   // Regional credential verification url override. This needs to be its own value so we can
   // correctly pass it to a builder.
-  @Nullable private final String regionalCredentialVerificationUrlOverride;
-  @Nullable private final String regionalCredentialVerificationUrl;
+  private final @Nullable String regionalCredentialVerificationUrlOverride;
+  private final @Nullable String regionalCredentialVerificationUrl;
   private final String metricsHeaderValue;
 
   /** Internal constructor. See {@link AwsCredentials.Builder}. */
@@ -81,7 +83,8 @@ public class AwsCredentials extends ExternalAccountCredentials {
     // Check that one and only one of supplier or credential source are provided.
     if (builder.awsSecurityCredentialsSupplier != null && builder.credentialSource != null) {
       throw new IllegalArgumentException(
-          "AwsCredentials cannot have both an awsSecurityCredentialsSupplier and a credentialSource.");
+          "AwsCredentials cannot have both an awsSecurityCredentialsSupplier and a"
+              + " credentialSource.");
     }
     if (builder.awsSecurityCredentialsSupplier == null && builder.credentialSource == null) {
       throw new IllegalArgumentException(
@@ -117,6 +120,16 @@ public class AwsCredentials extends ExternalAccountCredentials {
 
   @Override
   public AccessToken refreshAccessToken() throws IOException {
+    // Delegate to ImpersonatedCredentials before calling retrieveSubjectToken().
+    // ImpersonatedCredentials refreshes its own non-impersonated sourceCredentials copy (and
+    // caches the intermediate STS token via refreshIfExpired()), so calling retrieveSubjectToken()
+    // here would redundantly execute the subject token retrieval only for
+    // exchangeExternalCredentialForAccessToken() to discard the built StsTokenExchangeRequest.
+    ImpersonatedCredentials impersonated = getImpersonatedCredentials();
+    if (impersonated != null) {
+      return impersonated.refreshAccessToken();
+    }
+
     StsTokenExchangeRequest.Builder stsTokenExchangeRequest =
         StsTokenExchangeRequest.newBuilder(retrieveSubjectToken(), getSubjectTokenType())
             .setAudience(getAudience());
@@ -160,7 +173,7 @@ public class AwsCredentials extends ExternalAccountCredentials {
   /** Clones the AwsCredentials with the specified scopes. */
   @Override
   public GoogleCredentials createScoped(Collection<String> newScopes) {
-    return new AwsCredentials((AwsCredentials.Builder) newBuilder(this).setScopes(newScopes));
+    return newBuilder(this).setScopes(newScopes).build();
   }
 
   @Override
@@ -192,7 +205,7 @@ public class AwsCredentials extends ExternalAccountCredentials {
   }
 
   @VisibleForTesting
-  String getRegionalCredentialVerificationUrl() {
+  @Nullable String getRegionalCredentialVerificationUrl() {
     return this.regionalCredentialVerificationUrl;
   }
 
@@ -201,8 +214,7 @@ public class AwsCredentials extends ExternalAccountCredentials {
     return this.awsSecurityCredentialsSupplier;
   }
 
-  @Nullable
-  public String getRegionalCredentialVerificationUrlOverride() {
+  public @Nullable String getRegionalCredentialVerificationUrlOverride() {
     return this.regionalCredentialVerificationUrlOverride;
   }
 
@@ -235,9 +247,9 @@ public class AwsCredentials extends ExternalAccountCredentials {
 
   public static class Builder extends ExternalAccountCredentials.Builder {
 
-    private AwsSecurityCredentialsSupplier awsSecurityCredentialsSupplier;
+    private @Nullable AwsSecurityCredentialsSupplier awsSecurityCredentialsSupplier;
 
-    private String regionalCredentialVerificationUrlOverride;
+    private @Nullable String regionalCredentialVerificationUrlOverride;
 
     Builder() {}
 
@@ -267,8 +279,8 @@ public class AwsCredentials extends ExternalAccountCredentials {
     /**
      * Sets the AWS regional credential verification URL. If set, will override any credential
      * verification URL provided in the credential source. If not set, the credential verification
-     * URL will default to
-     * `https://sts.{region}.amazonaws.com?Action=GetCallerIdentity&amp;Version=2011-06-15`
+     * URL will default to {@code
+     * https://sts.{region}.amazonaws.com?Action=GetCallerIdentity&Version=2011-06-15}
      *
      * @param regionalCredentialVerificationUrlOverride the AWS credential verification url to set.
      * @return this {@code Builder} object
@@ -280,30 +292,35 @@ public class AwsCredentials extends ExternalAccountCredentials {
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setHttpTransportFactory(HttpTransportFactory transportFactory) {
       super.setHttpTransportFactory(transportFactory);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setAudience(String audience) {
       super.setAudience(audience);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setSubjectTokenType(String subjectTokenType) {
       super.setSubjectTokenType(subjectTokenType);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setSubjectTokenType(SubjectTokenTypes subjectTokenType) {
       super.setSubjectTokenType(subjectTokenType);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setTokenUrl(String tokenUrl) {
       super.setTokenUrl(tokenUrl);
@@ -316,60 +333,71 @@ public class AwsCredentials extends ExternalAccountCredentials {
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
-    public Builder setServiceAccountImpersonationUrl(String serviceAccountImpersonationUrl) {
+    public Builder setServiceAccountImpersonationUrl(
+        @Nullable String serviceAccountImpersonationUrl) {
       super.setServiceAccountImpersonationUrl(serviceAccountImpersonationUrl);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setTokenInfoUrl(String tokenInfoUrl) {
       super.setTokenInfoUrl(tokenInfoUrl);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
-    public Builder setQuotaProjectId(String quotaProjectId) {
+    public Builder setQuotaProjectId(@Nullable String quotaProjectId) {
       super.setQuotaProjectId(quotaProjectId);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setClientId(String clientId) {
       super.setClientId(clientId);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setClientSecret(String clientSecret) {
       super.setClientSecret(clientSecret);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setScopes(Collection<String> scopes) {
       super.setScopes(scopes);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setWorkforcePoolUserProject(String workforcePoolUserProject) {
       super.setWorkforcePoolUserProject(workforcePoolUserProject);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setServiceAccountImpersonationOptions(Map<String, Object> optionsMap) {
       super.setServiceAccountImpersonationOptions(optionsMap);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setUniverseDomain(String universeDomain) {
       super.setUniverseDomain(universeDomain);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     Builder setEnvironmentProvider(EnvironmentProvider environmentProvider) {
       super.setEnvironmentProvider(environmentProvider);

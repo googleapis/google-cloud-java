@@ -43,6 +43,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * This class computes generic metrics that can be observed in the lifecycle of an RPC operation.
@@ -50,6 +51,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * class should not have any knowledge about the observability framework used for metrics recording.
  * method_name and language will be autopopulated attributes. Default value of language is 'Java'.
  */
+@NullMarked
 @BetaApi
 @InternalApi
 public class MetricsTracer implements ApiTracer {
@@ -119,9 +121,9 @@ public class MetricsTracer implements ApiTracer {
   }
 
   /**
-   * Signals that the operation was cancelled by the user. The tracer is now considered closed and
-   * should no longer be used. Failed operation extracts the error from the throwable and adds it to
-   * the status attribute key.
+   * Signals that the operation failed with an error. The tracer is now considered closed and should
+   * no longer be used. Extracts the status from the throwable and adds it to the status attribute
+   * key.
    *
    * @throws IllegalStateException if an operation completion call has already been invoked
    */

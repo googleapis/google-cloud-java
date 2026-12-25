@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -62,7 +63,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConfigClient configClient = ConfigClient.create()) {
  *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
  *   Deployment response = configClient.getDeployment(name);
@@ -126,7 +127,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDeploymentAsync(CreateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDeploymentAsync(LocationName parent, Deployment deployment, String deploymentId)
  *           <li><p> createDeploymentAsync(String parent, Deployment deployment, String deploymentId)
@@ -146,7 +147,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDeploymentAsync(UpdateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDeploymentAsync(Deployment deployment, FieldMask updateMask)
  *      </ul>
@@ -165,7 +166,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDeploymentAsync(DeleteDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDeploymentAsync(DeploymentName name)
  *           <li><p> deleteDeploymentAsync(String name)
@@ -329,7 +330,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> lockDeploymentAsync(LockDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> lockDeploymentAsync(DeploymentName name)
  *           <li><p> lockDeploymentAsync(String name)
@@ -349,7 +350,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> unlockDeploymentAsync(UnlockDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> unlockDeploymentAsync(DeploymentName name, long lockId)
  *           <li><p> unlockDeploymentAsync(String name, long lockId)
@@ -388,7 +389,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPreviewAsync(CreatePreviewRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPreviewAsync(LocationName parent, Preview preview)
  *           <li><p> createPreviewAsync(String parent, Preview preview)
@@ -447,7 +448,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePreviewAsync(DeletePreviewRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePreviewAsync(PreviewName name)
  *           <li><p> deletePreviewAsync(String name)
@@ -617,7 +618,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAutoMigrationConfigAsync(UpdateAutoMigrationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAutoMigrationConfigAsync(AutoMigrationConfig autoMigrationConfig, FieldMask updateMask)
  *      </ul>
@@ -655,7 +656,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDeploymentGroupAsync(CreateDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDeploymentGroupAsync(LocationName parent, DeploymentGroup deploymentGroup, String deploymentGroupId)
  *           <li><p> createDeploymentGroupAsync(String parent, DeploymentGroup deploymentGroup, String deploymentGroupId)
@@ -675,7 +676,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDeploymentGroupAsync(UpdateDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDeploymentGroupAsync(DeploymentGroup deploymentGroup, FieldMask updateMask)
  *      </ul>
@@ -694,7 +695,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDeploymentGroupAsync(DeleteDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDeploymentGroupAsync(DeploymentGroupName name)
  *           <li><p> deleteDeploymentGroupAsync(String name)
@@ -738,7 +739,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> provisionDeploymentGroupAsync(ProvisionDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> provisionDeploymentGroupAsync(DeploymentGroupName name)
  *           <li><p> provisionDeploymentGroupAsync(String name)
@@ -762,7 +763,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deprovisionDeploymentGroupAsync(DeprovisionDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deprovisionDeploymentGroupAsync(DeploymentGroupName name)
  *           <li><p> deprovisionDeploymentGroupAsync(String name)
@@ -816,8 +817,7 @@ import org.jspecify.annotations.NullMarked;
  *    <tr>
  *      <td><p> ListLocations</td>
  *      <td><p> Lists information about the supported locations for this service.
- * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name] field:
- * <p> &#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
  * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
@@ -894,8 +894,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ConfigSettings to create().
  * For example:
@@ -907,12 +908,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConfigSettings configSettings =
  *     ConfigSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConfigClient configClient = ConfigClient.create(configSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -922,9 +926,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConfigSettings configSettings = ConfigSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConfigClient configClient = ConfigClient.create(configSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -935,9 +942,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConfigSettings configSettings = ConfigSettings.newHttpJsonBuilder().build();
  * ConfigClient configClient = ConfigClient.create(configSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * configClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -945,7 +954,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ConfigClient implements BackgroundResource {
-  private final ConfigSettings settings;
+  private final @Nullable ConfigSettings settings;
   private final ConfigStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -991,7 +1000,7 @@ public class ConfigClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ConfigSettings getSettings() {
+  public final @Nullable ConfigSettings getSettings() {
     return settings;
   }
 
@@ -1027,7 +1036,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Deployment element : configClient.listDeployments(parent).iterateAll()) {
@@ -1040,7 +1049,7 @@ public class ConfigClient implements BackgroundResource {
    *     value is in the format: 'projects/{project_id}/locations/{location}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeploymentsPagedResponse listDeployments(LocationName parent) {
+  public final ListDeploymentsPagedResponse listDeployments(@Nullable LocationName parent) {
     ListDeploymentsRequest request =
         ListDeploymentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1059,7 +1068,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Deployment element : configClient.listDeployments(parent).iterateAll()) {
@@ -1088,7 +1097,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -1122,7 +1131,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -1148,7 +1157,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Deployment][google.cloud.config.v1.Deployment]s in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists [Deployment][google.cloud.config.v1.Deployment]s in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1157,7 +1173,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -1198,7 +1214,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   Deployment response = configClient.getDeployment(name);
@@ -1209,7 +1225,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Deployment getDeployment(DeploymentName name) {
+  public final Deployment getDeployment(@Nullable DeploymentName name) {
     GetDeploymentRequest request =
         GetDeploymentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDeployment(request);
@@ -1226,7 +1242,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   Deployment response = configClient.getDeployment(name);
@@ -1253,7 +1269,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -1272,7 +1288,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeployment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1281,7 +1303,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -1301,6 +1323,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1308,7 +1340,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -1323,10 +1355,9 @@ public class ConfigClient implements BackgroundResource {
    * @param deployment Required. [Deployment][google.cloud.config.v1.Deployment] resource to be
    *     created.
    * @param deploymentId Required. The Deployment ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> createDeploymentAsync(
-      LocationName parent, Deployment deployment, String deploymentId) {
+      @Nullable LocationName parent, Deployment deployment, String deploymentId) {
     CreateDeploymentRequest request =
         CreateDeploymentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1340,6 +1371,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1347,7 +1388,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -1362,7 +1403,6 @@ public class ConfigClient implements BackgroundResource {
    * @param deployment Required. [Deployment][google.cloud.config.v1.Deployment] resource to be
    *     created.
    * @param deploymentId Required. The Deployment ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> createDeploymentAsync(
       String parent, Deployment deployment, String deploymentId) {
@@ -1379,6 +1419,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1386,7 +1436,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -1400,7 +1450,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> createDeploymentAsync(
       CreateDeploymentRequest request) {
@@ -1409,7 +1458,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDeploymentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1418,7 +1476,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -1441,7 +1499,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDeploymentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Creates a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1450,7 +1516,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -1473,6 +1539,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Updates a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1480,7 +1556,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   Deployment deployment = Deployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1496,7 +1572,6 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The fields specified in the update_mask are relative to the resource, not the full
    *     request. A field will be overwritten if it is in the mask. If the user does not provide a
    *     mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> updateDeploymentAsync(
       Deployment deployment, FieldMask updateMask) {
@@ -1512,6 +1587,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Updates a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1519,7 +1604,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -1532,7 +1617,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> updateDeploymentAsync(
       UpdateDeploymentRequest request) {
@@ -1541,7 +1625,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDeploymentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1550,7 +1643,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -1572,7 +1665,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDeploymentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Updates a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1581,7 +1682,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateDeploymentRequest request =
    *       UpdateDeploymentRequest.newBuilder()
@@ -1603,6 +1704,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1610,7 +1721,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   Deployment response = configClient.deleteDeploymentAsync(name).get();
@@ -1619,10 +1730,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the Deployment in the format:
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> deleteDeploymentAsync(
-      DeploymentName name) {
+      @Nullable DeploymentName name) {
     DeleteDeploymentRequest request =
         DeleteDeploymentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteDeploymentAsync(request);
@@ -1632,6 +1742,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1639,7 +1759,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   Deployment response = configClient.deleteDeploymentAsync(name).get();
@@ -1648,7 +1768,6 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the Deployment in the format:
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> deleteDeploymentAsync(String name) {
     DeleteDeploymentRequest request = DeleteDeploymentRequest.newBuilder().setName(name).build();
@@ -1659,6 +1778,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [Deployment][google.cloud.config.v1.Deployment].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1666,7 +1795,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -1679,7 +1808,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> deleteDeploymentAsync(
       DeleteDeploymentRequest request) {
@@ -1688,7 +1816,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDeploymentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1697,7 +1834,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -1719,7 +1856,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Deployment][google.cloud.config.v1.Deployment].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDeploymentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Deletes a [Deployment][google.cloud.config.v1.Deployment].
    *
    * <p>Sample code:
    *
@@ -1728,7 +1873,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -1757,7 +1902,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName parent = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   for (Revision element : configClient.listRevisions(parent).iterateAll()) {
@@ -1770,7 +1915,7 @@ public class ConfigClient implements BackgroundResource {
    *     is in the format: 'projects/{project_id}/locations/{location}/deployments/{deployment}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRevisionsPagedResponse listRevisions(DeploymentName parent) {
+  public final ListRevisionsPagedResponse listRevisions(@Nullable DeploymentName parent) {
     ListRevisionsRequest request =
         ListRevisionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1789,7 +1934,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   for (Revision element : configClient.listRevisions(parent).iterateAll()) {
@@ -1818,7 +1963,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListRevisionsRequest request =
    *       ListRevisionsRequest.newBuilder()
@@ -1852,7 +1997,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListRevisionsRequest request =
    *       ListRevisionsRequest.newBuilder()
@@ -1877,7 +2022,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Revision][google.cloud.config.v1.Revision]s of a deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists [Revision][google.cloud.config.v1.Revision]s of a deployment.
    *
    * <p>Sample code:
    *
@@ -1886,7 +2038,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListRevisionsRequest request =
    *       ListRevisionsRequest.newBuilder()
@@ -1926,7 +2078,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   RevisionName name = RevisionName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]", "[REVISION]");
    *   Revision response = configClient.getRevision(name);
@@ -1937,7 +2089,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Revision getRevision(RevisionName name) {
+  public final Revision getRevision(@Nullable RevisionName name) {
     GetRevisionRequest request =
         GetRevisionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRevision(request);
@@ -1954,7 +2106,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       RevisionName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]", "[REVISION]").toString();
@@ -1982,7 +2134,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetRevisionRequest request =
    *       GetRevisionRequest.newBuilder()
@@ -2003,7 +2155,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a [Revision][google.cloud.config.v1.Revision].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRevision(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a [Revision][google.cloud.config.v1.Revision].
    *
    * <p>Sample code:
    *
@@ -2012,7 +2170,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetRevisionRequest request =
    *       GetRevisionRequest.newBuilder()
@@ -2041,7 +2199,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ResourceName name =
    *       ResourceName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]", "[REVISION]", "[RESOURCE]");
@@ -2053,7 +2211,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}/resource/{resource}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Resource getResource(ResourceName name) {
+  public final Resource getResource(@Nullable ResourceName name) {
     GetResourceRequest request =
         GetResourceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getResource(request);
@@ -2070,7 +2228,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       ResourceName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]", "[REVISION]", "[RESOURCE]")
@@ -2099,7 +2257,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetResourceRequest request =
    *       GetResourceRequest.newBuilder()
@@ -2121,7 +2279,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a [Resource][google.cloud.config.v1.Resource] deployed by Infra Manager.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getResource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a [Resource][google.cloud.config.v1.Resource] deployed by Infra Manager.
    *
    * <p>Sample code:
    *
@@ -2130,7 +2294,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetResourceRequest request =
    *       GetResourceRequest.newBuilder()
@@ -2160,7 +2324,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   RevisionName parent =
    *       RevisionName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]", "[REVISION]");
@@ -2175,7 +2339,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}/revisions/{revision}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListResourcesPagedResponse listResources(RevisionName parent) {
+  public final ListResourcesPagedResponse listResources(@Nullable RevisionName parent) {
     ListResourcesRequest request =
         ListResourcesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2194,7 +2358,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent =
    *       RevisionName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]", "[REVISION]").toString();
@@ -2225,7 +2389,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourcesRequest request =
    *       ListResourcesRequest.newBuilder()
@@ -2261,7 +2425,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourcesRequest request =
    *       ListResourcesRequest.newBuilder()
@@ -2288,7 +2452,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Resources][google.cloud.config.v1.Resource] in a given revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists [Resources][google.cloud.config.v1.Resource] in a given revision.
    *
    * <p>Sample code:
    *
@@ -2297,7 +2468,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourcesRequest request =
    *       ListResourcesRequest.newBuilder()
@@ -2339,7 +2510,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportDeploymentStatefileRequest request =
    *       ExportDeploymentStatefileRequest.newBuilder()
@@ -2359,7 +2530,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform state file from a given deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * exportDeploymentStatefile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Exports Terraform state file from a given deployment.
    *
    * <p>Sample code:
    *
@@ -2368,7 +2546,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportDeploymentStatefileRequest request =
    *       ExportDeploymentStatefileRequest.newBuilder()
@@ -2398,7 +2576,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportRevisionStatefileRequest request =
    *       ExportRevisionStatefileRequest.newBuilder()
@@ -2419,7 +2597,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports Terraform state file from a given revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportRevisionStatefile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Exports Terraform state file from a given revision.
    *
    * <p>Sample code:
    *
@@ -2428,7 +2613,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportRevisionStatefileRequest request =
    *       ExportRevisionStatefileRequest.newBuilder()
@@ -2460,7 +2645,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName parent = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   long lockId = 338696367;
@@ -2474,7 +2659,7 @@ public class ConfigClient implements BackgroundResource {
    *     state file previously locked the Deployment.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Statefile importStatefile(DeploymentName parent, long lockId) {
+  public final Statefile importStatefile(@Nullable DeploymentName parent, long lockId) {
     ImportStatefileRequest request =
         ImportStatefileRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2495,7 +2680,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   long lockId = 338696367;
@@ -2527,7 +2712,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ImportStatefileRequest request =
    *       ImportStatefileRequest.newBuilder()
@@ -2548,8 +2733,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports Terraform state file in a given deployment. The state file does not take effect until
-   * the Deployment has been unlocked.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importStatefile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Imports Terraform state file in a given deployment. The state file does not take effect
+   * until the Deployment has been unlocked.
    *
    * <p>Sample code:
    *
@@ -2558,7 +2749,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ImportStatefileRequest request =
    *       ImportStatefileRequest.newBuilder()
@@ -2587,7 +2778,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   configClient.deleteStatefile(name);
@@ -2598,7 +2789,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteStatefile(DeploymentName name) {
+  public final void deleteStatefile(@Nullable DeploymentName name) {
     DeleteStatefileRequest request =
         DeleteStatefileRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteStatefile(request);
@@ -2615,7 +2806,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   configClient.deleteStatefile(name);
@@ -2642,7 +2833,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteStatefileRequest request =
    *       DeleteStatefileRequest.newBuilder()
@@ -2662,7 +2853,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes Terraform state file in a given deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteStatefile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Deletes Terraform state file in a given deployment.
    *
    * <p>Sample code:
    *
@@ -2671,7 +2868,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteStatefileRequest request =
    *       DeleteStatefileRequest.newBuilder()
@@ -2692,6 +2889,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Locks a deployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2699,7 +2906,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   Deployment response = configClient.lockDeploymentAsync(name).get();
@@ -2708,10 +2915,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the deployment in the format:
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> lockDeploymentAsync(
-      DeploymentName name) {
+      @Nullable DeploymentName name) {
     LockDeploymentRequest request =
         LockDeploymentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return lockDeploymentAsync(request);
@@ -2721,6 +2927,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Locks a deployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2728,7 +2944,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   Deployment response = configClient.lockDeploymentAsync(name).get();
@@ -2737,7 +2953,6 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the deployment in the format:
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> lockDeploymentAsync(String name) {
     LockDeploymentRequest request = LockDeploymentRequest.newBuilder().setName(name).build();
@@ -2748,6 +2963,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Locks a deployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2755,7 +2980,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LockDeploymentRequest request =
    *       LockDeploymentRequest.newBuilder()
@@ -2766,7 +2991,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> lockDeploymentAsync(
       LockDeploymentRequest request) {
@@ -2775,7 +2999,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Locks a deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code lockDeploymentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Locks a deployment.
    *
    * <p>Sample code:
    *
@@ -2784,7 +3017,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LockDeploymentRequest request =
    *       LockDeploymentRequest.newBuilder()
@@ -2804,7 +3037,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Locks a deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code lockDeploymentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Locks a deployment.
    *
    * <p>Sample code:
    *
@@ -2813,7 +3054,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LockDeploymentRequest request =
    *       LockDeploymentRequest.newBuilder()
@@ -2833,6 +3074,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Unlocks a locked deployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2840,7 +3091,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   long lockId = 338696367;
@@ -2851,10 +3102,9 @@ public class ConfigClient implements BackgroundResource {
    * @param name Required. The name of the deployment in the format:
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
    * @param lockId Required. Lock ID of the lock file to be unlocked.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> unlockDeploymentAsync(
-      DeploymentName name, long lockId) {
+      @Nullable DeploymentName name, long lockId) {
     UnlockDeploymentRequest request =
         UnlockDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2867,6 +3117,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Unlocks a locked deployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2874,7 +3134,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   long lockId = 338696367;
@@ -2885,7 +3145,6 @@ public class ConfigClient implements BackgroundResource {
    * @param name Required. The name of the deployment in the format:
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
    * @param lockId Required. Lock ID of the lock file to be unlocked.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> unlockDeploymentAsync(
       String name, long lockId) {
@@ -2898,6 +3157,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Unlocks a locked deployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2905,7 +3174,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UnlockDeploymentRequest request =
    *       UnlockDeploymentRequest.newBuilder()
@@ -2917,7 +3186,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Deployment, OperationMetadata> unlockDeploymentAsync(
       UnlockDeploymentRequest request) {
@@ -2926,7 +3194,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unlocks a locked deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code unlockDeploymentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Unlocks a locked deployment.
    *
    * <p>Sample code:
    *
@@ -2935,7 +3212,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UnlockDeploymentRequest request =
    *       UnlockDeploymentRequest.newBuilder()
@@ -2956,7 +3233,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unlocks a locked deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code unlockDeploymentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Unlocks a locked deployment.
    *
    * <p>Sample code:
    *
@@ -2965,7 +3250,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UnlockDeploymentRequest request =
    *       UnlockDeploymentRequest.newBuilder()
@@ -2993,7 +3278,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]");
    *   LockInfo response = configClient.exportLockInfo(name);
@@ -3004,7 +3289,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deployments/{deployment}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LockInfo exportLockInfo(DeploymentName name) {
+  public final LockInfo exportLockInfo(@Nullable DeploymentName name) {
     ExportLockInfoRequest request =
         ExportLockInfoRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return exportLockInfo(request);
@@ -3021,7 +3306,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT]").toString();
    *   LockInfo response = configClient.exportLockInfo(name);
@@ -3048,7 +3333,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportLockInfoRequest request =
    *       ExportLockInfoRequest.newBuilder()
@@ -3067,7 +3352,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports the lock info on a locked deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportLockInfo(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Exports the lock info on a locked deployment.
    *
    * <p>Sample code:
    *
@@ -3076,7 +3367,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportLockInfoRequest request =
    *       ExportLockInfoRequest.newBuilder()
@@ -3096,6 +3387,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a [Preview][google.cloud.config.v1.Preview].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3103,7 +3404,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Preview preview = Preview.newBuilder().build();
@@ -3114,10 +3415,9 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent in whose context the Preview is created. The parent value is
    *     in the format: 'projects/{project_id}/locations/{location}'.
    * @param preview Required. [Preview][google.cloud.config.v1.Preview] resource to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Preview, OperationMetadata> createPreviewAsync(
-      LocationName parent, Preview preview) {
+      @Nullable LocationName parent, Preview preview) {
     CreatePreviewRequest request =
         CreatePreviewRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3130,6 +3430,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a [Preview][google.cloud.config.v1.Preview].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3137,7 +3447,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Preview preview = Preview.newBuilder().build();
@@ -3148,7 +3458,6 @@ public class ConfigClient implements BackgroundResource {
    * @param parent Required. The parent in whose context the Preview is created. The parent value is
    *     in the format: 'projects/{project_id}/locations/{location}'.
    * @param preview Required. [Preview][google.cloud.config.v1.Preview] resource to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Preview, OperationMetadata> createPreviewAsync(
       String parent, Preview preview) {
@@ -3161,6 +3470,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Creates a [Preview][google.cloud.config.v1.Preview].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3168,7 +3487,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreatePreviewRequest request =
    *       CreatePreviewRequest.newBuilder()
@@ -3182,7 +3501,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Preview, OperationMetadata> createPreviewAsync(
       CreatePreviewRequest request) {
@@ -3191,7 +3509,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Preview][google.cloud.config.v1.Preview].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPreviewAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Preview][google.cloud.config.v1.Preview].
    *
    * <p>Sample code:
    *
@@ -3200,7 +3527,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreatePreviewRequest request =
    *       CreatePreviewRequest.newBuilder()
@@ -3223,7 +3550,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Preview][google.cloud.config.v1.Preview].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPreviewAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Creates a [Preview][google.cloud.config.v1.Preview].
    *
    * <p>Sample code:
    *
@@ -3232,7 +3567,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreatePreviewRequest request =
    *       CreatePreviewRequest.newBuilder()
@@ -3262,7 +3597,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   PreviewName name = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]");
    *   Preview response = configClient.getPreview(name);
@@ -3273,7 +3608,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/previews/{preview}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Preview getPreview(PreviewName name) {
+  public final Preview getPreview(@Nullable PreviewName name) {
     GetPreviewRequest request =
         GetPreviewRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPreview(request);
@@ -3290,7 +3625,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]").toString();
    *   Preview response = configClient.getPreview(name);
@@ -3317,7 +3652,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetPreviewRequest request =
    *       GetPreviewRequest.newBuilder()
@@ -3336,7 +3671,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a [Preview][google.cloud.config.v1.Preview].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPreview(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets details about a [Preview][google.cloud.config.v1.Preview].
    *
    * <p>Sample code:
    *
@@ -3345,7 +3686,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetPreviewRequest request =
    *       GetPreviewRequest.newBuilder()
@@ -3372,7 +3713,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Preview element : configClient.listPreviews(parent).iterateAll()) {
@@ -3385,7 +3726,7 @@ public class ConfigClient implements BackgroundResource {
    *     is in the format: 'projects/{project_id}/locations/{location}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPreviewsPagedResponse listPreviews(LocationName parent) {
+  public final ListPreviewsPagedResponse listPreviews(@Nullable LocationName parent) {
     ListPreviewsRequest request =
         ListPreviewsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3404,7 +3745,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Preview element : configClient.listPreviews(parent).iterateAll()) {
@@ -3433,7 +3774,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListPreviewsRequest request =
    *       ListPreviewsRequest.newBuilder()
@@ -3467,7 +3808,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListPreviewsRequest request =
    *       ListPreviewsRequest.newBuilder()
@@ -3492,7 +3833,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Preview][google.cloud.config.v1.Preview]s in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPreviews(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists [Preview][google.cloud.config.v1.Preview]s in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3501,7 +3849,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListPreviewsRequest request =
    *       ListPreviewsRequest.newBuilder()
@@ -3534,6 +3882,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [Preview][google.cloud.config.v1.Preview].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3541,7 +3899,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   PreviewName name = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]");
    *   Preview response = configClient.deletePreviewAsync(name).get();
@@ -3550,9 +3908,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the Preview in the format:
    *     'projects/{project_id}/locations/{location}/previews/{preview}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Preview, OperationMetadata> deletePreviewAsync(PreviewName name) {
+  public final OperationFuture<Preview, OperationMetadata> deletePreviewAsync(
+      @Nullable PreviewName name) {
     DeletePreviewRequest request =
         DeletePreviewRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deletePreviewAsync(request);
@@ -3562,6 +3920,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [Preview][google.cloud.config.v1.Preview].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3569,7 +3937,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]").toString();
    *   Preview response = configClient.deletePreviewAsync(name).get();
@@ -3578,7 +3946,6 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the Preview in the format:
    *     'projects/{project_id}/locations/{location}/previews/{preview}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Preview, OperationMetadata> deletePreviewAsync(String name) {
     DeletePreviewRequest request = DeletePreviewRequest.newBuilder().setName(name).build();
@@ -3589,6 +3956,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [Preview][google.cloud.config.v1.Preview].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3596,7 +3973,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeletePreviewRequest request =
    *       DeletePreviewRequest.newBuilder()
@@ -3608,7 +3985,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Preview, OperationMetadata> deletePreviewAsync(
       DeletePreviewRequest request) {
@@ -3617,7 +3993,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Preview][google.cloud.config.v1.Preview].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePreviewAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [Preview][google.cloud.config.v1.Preview].
    *
    * <p>Sample code:
    *
@@ -3626,7 +4011,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeletePreviewRequest request =
    *       DeletePreviewRequest.newBuilder()
@@ -3647,7 +4032,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [Preview][google.cloud.config.v1.Preview].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePreviewAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Deletes a [Preview][google.cloud.config.v1.Preview].
    *
    * <p>Sample code:
    *
@@ -3656,7 +4049,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeletePreviewRequest request =
    *       DeletePreviewRequest.newBuilder()
@@ -3684,7 +4077,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportPreviewResultRequest request =
    *       ExportPreviewResultRequest.newBuilder()
@@ -3703,7 +4096,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Export [Preview][google.cloud.config.v1.Preview] results.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportPreviewResult(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Export [Preview][google.cloud.config.v1.Preview] results.
    *
    * <p>Sample code:
    *
@@ -3712,7 +4112,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ExportPreviewResultRequest request =
    *       ExportPreviewResultRequest.newBuilder()
@@ -3742,7 +4142,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TerraformVersion element : configClient.listTerraformVersions(parent).iterateAll()) {
@@ -3755,7 +4155,8 @@ public class ConfigClient implements BackgroundResource {
    *     parent value is in the format: 'projects/{project_id}/locations/{location}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTerraformVersionsPagedResponse listTerraformVersions(LocationName parent) {
+  public final ListTerraformVersionsPagedResponse listTerraformVersions(
+      @Nullable LocationName parent) {
     ListTerraformVersionsRequest request =
         ListTerraformVersionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3775,7 +4176,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (TerraformVersion element : configClient.listTerraformVersions(parent).iterateAll()) {
@@ -3806,7 +4207,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListTerraformVersionsRequest request =
    *       ListTerraformVersionsRequest.newBuilder()
@@ -3842,7 +4243,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListTerraformVersionsRequest request =
    *       ListTerraformVersionsRequest.newBuilder()
@@ -3868,7 +4269,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [TerraformVersion][google.cloud.config.v1.TerraformVersion]s in a given project and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTerraformVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists [TerraformVersion][google.cloud.config.v1.TerraformVersion]s in a given project and
    * location.
    *
    * <p>Sample code:
@@ -3878,7 +4286,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListTerraformVersionsRequest request =
    *       ListTerraformVersionsRequest.newBuilder()
@@ -3920,7 +4328,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   TerraformVersionName name =
    *       TerraformVersionName.of("[PROJECT]", "[LOCATION]", "[TERRAFORM_VERSION]");
@@ -3932,7 +4340,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/terraformVersions/{terraform_version}'
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final TerraformVersion getTerraformVersion(TerraformVersionName name) {
+  public final TerraformVersion getTerraformVersion(@Nullable TerraformVersionName name) {
     GetTerraformVersionRequest request =
         GetTerraformVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3951,7 +4359,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       TerraformVersionName.of("[PROJECT]", "[LOCATION]", "[TERRAFORM_VERSION]").toString();
@@ -3980,7 +4388,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetTerraformVersionRequest request =
    *       GetTerraformVersionRequest.newBuilder()
@@ -4001,7 +4409,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a [TerraformVersion][google.cloud.config.v1.TerraformVersion].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTerraformVersion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Gets details about a [TerraformVersion][google.cloud.config.v1.TerraformVersion].
    *
    * <p>Sample code:
    *
@@ -4010,7 +4425,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetTerraformVersionRequest request =
    *       GetTerraformVersionRequest.newBuilder()
@@ -4041,7 +4456,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   PreviewName parent = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]");
    *   for (ResourceChange element : configClient.listResourceChanges(parent).iterateAll()) {
@@ -4054,7 +4469,7 @@ public class ConfigClient implements BackgroundResource {
    *     value is in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListResourceChangesPagedResponse listResourceChanges(PreviewName parent) {
+  public final ListResourceChangesPagedResponse listResourceChanges(@Nullable PreviewName parent) {
     ListResourceChangesRequest request =
         ListResourceChangesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4073,7 +4488,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]").toString();
    *   for (ResourceChange element : configClient.listResourceChanges(parent).iterateAll()) {
@@ -4103,7 +4518,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourceChangesRequest request =
    *       ListResourceChangesRequest.newBuilder()
@@ -4138,7 +4553,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourceChangesRequest request =
    *       ListResourceChangesRequest.newBuilder()
@@ -4164,7 +4579,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ResourceChanges for a given preview.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listResourceChanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists ResourceChanges for a given preview.
    *
    * <p>Sample code:
    *
@@ -4173,7 +4595,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourceChangesRequest request =
    *       ListResourceChangesRequest.newBuilder()
@@ -4215,7 +4637,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ResourceChangeName name =
    *       ResourceChangeName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]", "[RESOURCE_CHANGE]");
@@ -4227,7 +4649,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/previews/{preview}/resourceChanges/{resource_change}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ResourceChange getResourceChange(ResourceChangeName name) {
+  public final ResourceChange getResourceChange(@Nullable ResourceChangeName name) {
     GetResourceChangeRequest request =
         GetResourceChangeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4246,7 +4668,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       ResourceChangeName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]", "[RESOURCE_CHANGE]")
@@ -4275,7 +4697,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetResourceChangeRequest request =
    *       GetResourceChangeRequest.newBuilder()
@@ -4296,7 +4718,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a ResourceChange for a given preview.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getResourceChange(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Get a ResourceChange for a given preview.
    *
    * <p>Sample code:
    *
@@ -4305,7 +4734,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetResourceChangeRequest request =
    *       GetResourceChangeRequest.newBuilder()
@@ -4335,7 +4764,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   PreviewName parent = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]");
    *   for (ResourceDrift element : configClient.listResourceDrifts(parent).iterateAll()) {
@@ -4348,7 +4777,7 @@ public class ConfigClient implements BackgroundResource {
    *     value is in the format: 'projects/{project_id}/locations/{location}/previews/{preview}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListResourceDriftsPagedResponse listResourceDrifts(PreviewName parent) {
+  public final ListResourceDriftsPagedResponse listResourceDrifts(@Nullable PreviewName parent) {
     ListResourceDriftsRequest request =
         ListResourceDriftsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4367,7 +4796,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = PreviewName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]").toString();
    *   for (ResourceDrift element : configClient.listResourceDrifts(parent).iterateAll()) {
@@ -4397,7 +4826,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourceDriftsRequest request =
    *       ListResourceDriftsRequest.newBuilder()
@@ -4432,7 +4861,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourceDriftsRequest request =
    *       ListResourceDriftsRequest.newBuilder()
@@ -4458,7 +4887,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List ResourceDrifts for a given preview.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listResourceDrifts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>List ResourceDrifts for a given preview.
    *
    * <p>Sample code:
    *
@@ -4467,7 +4903,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListResourceDriftsRequest request =
    *       ListResourceDriftsRequest.newBuilder()
@@ -4509,7 +4945,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ResourceDriftName name =
    *       ResourceDriftName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]", "[RESOURCE_DRIFT]");
@@ -4521,7 +4957,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/previews/{preview}/resourceDrifts/{resource_drift}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ResourceDrift getResourceDrift(ResourceDriftName name) {
+  public final ResourceDrift getResourceDrift(@Nullable ResourceDriftName name) {
     GetResourceDriftRequest request =
         GetResourceDriftRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getResourceDrift(request);
@@ -4538,7 +4974,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       ResourceDriftName.of("[PROJECT]", "[LOCATION]", "[PREVIEW]", "[RESOURCE_DRIFT]")
@@ -4567,7 +5003,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetResourceDriftRequest request =
    *       GetResourceDriftRequest.newBuilder()
@@ -4588,7 +5024,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a ResourceDrift for a given preview.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getResourceDrift(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Get a ResourceDrift for a given preview.
    *
    * <p>Sample code:
    *
@@ -4597,7 +5040,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetResourceDriftRequest request =
    *       GetResourceDriftRequest.newBuilder()
@@ -4626,7 +5069,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   AutoMigrationConfigName name = AutoMigrationConfigName.of("[PROJECT]", "[LOCATION]");
    *   AutoMigrationConfig response = configClient.getAutoMigrationConfig(name);
@@ -4637,7 +5080,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/AutoMigrationConfig'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AutoMigrationConfig getAutoMigrationConfig(AutoMigrationConfigName name) {
+  public final AutoMigrationConfig getAutoMigrationConfig(@Nullable AutoMigrationConfigName name) {
     GetAutoMigrationConfigRequest request =
         GetAutoMigrationConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4656,7 +5099,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name = AutoMigrationConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AutoMigrationConfig response = configClient.getAutoMigrationConfig(name);
@@ -4684,7 +5127,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetAutoMigrationConfigRequest request =
    *       GetAutoMigrationConfigRequest.newBuilder()
@@ -4703,7 +5146,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the AutoMigrationConfig for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAutoMigrationConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Get the AutoMigrationConfig for a given project and location.
    *
    * <p>Sample code:
    *
@@ -4712,7 +5162,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetAutoMigrationConfigRequest request =
    *       GetAutoMigrationConfigRequest.newBuilder()
@@ -4734,6 +5184,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Updates the AutoMigrationConfig for a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4741,7 +5201,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   AutoMigrationConfig autoMigrationConfig = AutoMigrationConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4753,7 +5213,6 @@ public class ConfigClient implements BackgroundResource {
    * @param autoMigrationConfig Required. The AutoMigrationConfig to update.
    * @param updateMask Optional. The update mask applies to the resource. See
    *     [google.protobuf.FieldMask][google.protobuf.FieldMask].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoMigrationConfig, OperationMetadata>
       updateAutoMigrationConfigAsync(
@@ -4770,6 +5229,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Updates the AutoMigrationConfig for a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4777,7 +5246,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateAutoMigrationConfigRequest request =
    *       UpdateAutoMigrationConfigRequest.newBuilder()
@@ -4789,7 +5258,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutoMigrationConfig, OperationMetadata>
       updateAutoMigrationConfigAsync(UpdateAutoMigrationConfigRequest request) {
@@ -4798,7 +5266,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the AutoMigrationConfig for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAutoMigrationConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the AutoMigrationConfig for a given project and location.
    *
    * <p>Sample code:
    *
@@ -4807,7 +5284,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateAutoMigrationConfigRequest request =
    *       UpdateAutoMigrationConfigRequest.newBuilder()
@@ -4829,7 +5306,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the AutoMigrationConfig for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAutoMigrationConfigAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Updates the AutoMigrationConfig for a given project and location.
    *
    * <p>Sample code:
    *
@@ -4838,7 +5324,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateAutoMigrationConfigRequest request =
    *       UpdateAutoMigrationConfigRequest.newBuilder()
@@ -4868,7 +5354,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroupName name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]");
@@ -4880,7 +5366,7 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeploymentGroup getDeploymentGroup(DeploymentGroupName name) {
+  public final DeploymentGroup getDeploymentGroup(@Nullable DeploymentGroupName name) {
     GetDeploymentGroupRequest request =
         GetDeploymentGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4899,7 +5385,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]").toString();
@@ -4928,7 +5414,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetDeploymentGroupRequest request =
    *       GetDeploymentGroupRequest.newBuilder()
@@ -4949,7 +5435,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a DeploymentGroup for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeploymentGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Get a DeploymentGroup for a given project and location.
    *
    * <p>Sample code:
    *
@@ -4958,7 +5451,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetDeploymentGroupRequest request =
    *       GetDeploymentGroupRequest.newBuilder()
@@ -4983,6 +5476,16 @@ public class ConfigClient implements BackgroundResource {
    * Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
    * DeploymentGroup will be in the `CREATING` state and can be retrieved via Get and List calls.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4990,7 +5493,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DeploymentGroup deploymentGroup = DeploymentGroup.newBuilder().build();
@@ -5004,10 +5507,9 @@ public class ConfigClient implements BackgroundResource {
    *     value is in the format: 'projects/{project_id}/locations/{location}'
    * @param deploymentGroup Required. [Deployment Group][] resource to create
    * @param deploymentGroupId Required. The deployment group ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> createDeploymentGroupAsync(
-      LocationName parent, DeploymentGroup deploymentGroup, String deploymentGroupId) {
+      @Nullable LocationName parent, DeploymentGroup deploymentGroup, String deploymentGroupId) {
     CreateDeploymentGroupRequest request =
         CreateDeploymentGroupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5022,6 +5524,16 @@ public class ConfigClient implements BackgroundResource {
    * Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
    * DeploymentGroup will be in the `CREATING` state and can be retrieved via Get and List calls.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5029,7 +5541,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DeploymentGroup deploymentGroup = DeploymentGroup.newBuilder().build();
@@ -5043,7 +5555,6 @@ public class ConfigClient implements BackgroundResource {
    *     value is in the format: 'projects/{project_id}/locations/{location}'
    * @param deploymentGroup Required. [Deployment Group][] resource to create
    * @param deploymentGroupId Required. The deployment group ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> createDeploymentGroupAsync(
       String parent, DeploymentGroup deploymentGroup, String deploymentGroupId) {
@@ -5061,6 +5572,16 @@ public class ConfigClient implements BackgroundResource {
    * Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
    * DeploymentGroup will be in the `CREATING` state and can be retrieved via Get and List calls.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5068,7 +5589,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateDeploymentGroupRequest request =
    *       CreateDeploymentGroupRequest.newBuilder()
@@ -5082,7 +5603,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> createDeploymentGroupAsync(
       CreateDeploymentGroupRequest request) {
@@ -5091,7 +5611,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDeploymentGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
    * DeploymentGroup will be in the `CREATING` state and can be retrieved via Get and List calls.
    *
    * <p>Sample code:
@@ -5101,7 +5630,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateDeploymentGroupRequest request =
    *       CreateDeploymentGroupRequest.newBuilder()
@@ -5124,7 +5653,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDeploymentGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Creates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup] The newly created
    * DeploymentGroup will be in the `CREATING` state and can be retrieved via Get and List calls.
    *
    * <p>Sample code:
@@ -5134,7 +5671,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   CreateDeploymentGroupRequest request =
    *       CreateDeploymentGroupRequest.newBuilder()
@@ -5159,6 +5696,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Updates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5166,7 +5713,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroup deploymentGroup = DeploymentGroup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5184,7 +5731,6 @@ public class ConfigClient implements BackgroundResource {
    *     <p>The fields specified in the update_mask are relative to the resource, not the full
    *     request. A field will be overwritten if it is in the mask. If the user does not provide a
    *     mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> updateDeploymentGroupAsync(
       DeploymentGroup deploymentGroup, FieldMask updateMask) {
@@ -5200,6 +5746,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Updates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5207,7 +5763,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateDeploymentGroupRequest request =
    *       UpdateDeploymentGroupRequest.newBuilder()
@@ -5220,7 +5776,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> updateDeploymentGroupAsync(
       UpdateDeploymentGroupRequest request) {
@@ -5229,7 +5784,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDeploymentGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
    * <p>Sample code:
    *
@@ -5238,7 +5802,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateDeploymentGroupRequest request =
    *       UpdateDeploymentGroupRequest.newBuilder()
@@ -5260,7 +5824,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDeploymentGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Updates a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
    * <p>Sample code:
    *
@@ -5269,7 +5841,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   UpdateDeploymentGroupRequest request =
    *       UpdateDeploymentGroupRequest.newBuilder()
@@ -5293,6 +5865,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5300,7 +5882,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroupName name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]");
@@ -5310,10 +5892,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of DeploymentGroup in the format
    *     projects/{project_id}/locations/{location_id}/deploymentGroups/{deploymentGroup}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> deleteDeploymentGroupAsync(
-      DeploymentGroupName name) {
+      @Nullable DeploymentGroupName name) {
     DeleteDeploymentGroupRequest request =
         DeleteDeploymentGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5325,6 +5906,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5332,7 +5923,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]").toString();
@@ -5342,7 +5933,6 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of DeploymentGroup in the format
    *     projects/{project_id}/locations/{location_id}/deploymentGroups/{deploymentGroup}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> deleteDeploymentGroupAsync(
       String name) {
@@ -5355,6 +5945,16 @@ public class ConfigClient implements BackgroundResource {
   /**
    * Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5362,7 +5962,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteDeploymentGroupRequest request =
    *       DeleteDeploymentGroupRequest.newBuilder()
@@ -5377,7 +5977,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> deleteDeploymentGroupAsync(
       DeleteDeploymentGroupRequest request) {
@@ -5386,7 +5985,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDeploymentGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
    * <p>Sample code:
    *
@@ -5395,7 +6003,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteDeploymentGroupRequest request =
    *       DeleteDeploymentGroupRequest.newBuilder()
@@ -5419,7 +6027,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDeploymentGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Deletes a [DeploymentGroup][google.cloud.config.v1.DeploymentGroup]
    *
    * <p>Sample code:
    *
@@ -5428,7 +6044,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeleteDeploymentGroupRequest request =
    *       DeleteDeploymentGroupRequest.newBuilder()
@@ -5461,7 +6077,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DeploymentGroup element : configClient.listDeploymentGroups(parent).iterateAll()) {
@@ -5474,7 +6090,8 @@ public class ConfigClient implements BackgroundResource {
    *     'projects/{project_id}/locations/{location}'.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeploymentGroupsPagedResponse listDeploymentGroups(LocationName parent) {
+  public final ListDeploymentGroupsPagedResponse listDeploymentGroups(
+      @Nullable LocationName parent) {
     ListDeploymentGroupsRequest request =
         ListDeploymentGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5493,7 +6110,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DeploymentGroup element : configClient.listDeploymentGroups(parent).iterateAll()) {
@@ -5523,7 +6140,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentGroupsRequest request =
    *       ListDeploymentGroupsRequest.newBuilder()
@@ -5558,7 +6175,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentGroupsRequest request =
    *       ListDeploymentGroupsRequest.newBuilder()
@@ -5584,7 +6201,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List DeploymentGroups for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeploymentGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>List DeploymentGroups for a given project and location.
    *
    * <p>Sample code:
    *
@@ -5593,7 +6217,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentGroupsRequest request =
    *       ListDeploymentGroupsRequest.newBuilder()
@@ -5639,6 +6263,16 @@ public class ConfigClient implements BackgroundResource {
    *       `UpdateDeploymentGroup` call), along with their actuated resources.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5646,7 +6280,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroupName name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]");
@@ -5656,10 +6290,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the deployment group to provision. Format:
    *     'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> provisionDeploymentGroupAsync(
-      DeploymentGroupName name) {
+      @Nullable DeploymentGroupName name) {
     ProvisionDeploymentGroupRequest request =
         ProvisionDeploymentGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5682,6 +6315,16 @@ public class ConfigClient implements BackgroundResource {
    *       `UpdateDeploymentGroup` call), along with their actuated resources.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5689,7 +6332,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]").toString();
@@ -5699,7 +6342,6 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the deployment group to provision. Format:
    *     'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> provisionDeploymentGroupAsync(
       String name) {
@@ -5723,6 +6365,16 @@ public class ConfigClient implements BackgroundResource {
    *       `UpdateDeploymentGroup` call), along with their actuated resources.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5730,7 +6382,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ProvisionDeploymentGroupRequest request =
    *       ProvisionDeploymentGroupRequest.newBuilder()
@@ -5744,7 +6396,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> provisionDeploymentGroupAsync(
       ProvisionDeploymentGroupRequest request) {
@@ -5753,7 +6404,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions a deployment group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code provisionDeploymentGroupAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Provisions a deployment group.
    *
    * <p>NOTE: As a first step of this operation, Infra Manager will automatically delete any
    * Deployments that were part of the
@@ -5773,7 +6433,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ProvisionDeploymentGroupRequest request =
    *       ProvisionDeploymentGroupRequest.newBuilder()
@@ -5797,7 +6457,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions a deployment group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code provisionDeploymentGroupAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Provisions a deployment group.
    *
    * <p>NOTE: As a first step of this operation, Infra Manager will automatically delete any
    * Deployments that were part of the
@@ -5817,7 +6486,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ProvisionDeploymentGroupRequest request =
    *       ProvisionDeploymentGroupRequest.newBuilder()
@@ -5853,6 +6522,16 @@ public class ConfigClient implements BackgroundResource {
    *       `UpdateDeploymentGroup` call), along with their actuated resources.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5860,7 +6539,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroupName name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]");
@@ -5870,10 +6549,9 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the deployment group to deprovision. Format:
    *     'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> deprovisionDeploymentGroupAsync(
-      DeploymentGroupName name) {
+      @Nullable DeploymentGroupName name) {
     DeprovisionDeploymentGroupRequest request =
         DeprovisionDeploymentGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5896,6 +6574,16 @@ public class ConfigClient implements BackgroundResource {
    *       `UpdateDeploymentGroup` call), along with their actuated resources.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5903,7 +6591,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]").toString();
@@ -5913,7 +6601,6 @@ public class ConfigClient implements BackgroundResource {
    *
    * @param name Required. The name of the deployment group to deprovision. Format:
    *     'projects/{project_id}/locations/{location}/deploymentGroups/{deployment_group}'.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> deprovisionDeploymentGroupAsync(
       String name) {
@@ -5937,6 +6624,16 @@ public class ConfigClient implements BackgroundResource {
    *       `UpdateDeploymentGroup` call), along with their actuated resources.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5944,7 +6641,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeprovisionDeploymentGroupRequest request =
    *       DeprovisionDeploymentGroupRequest.newBuilder()
@@ -5958,7 +6655,6 @@ public class ConfigClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeploymentGroup, OperationMetadata> deprovisionDeploymentGroupAsync(
       DeprovisionDeploymentGroupRequest request) {
@@ -5967,7 +6663,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprovisions a deployment group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deprovisionDeploymentGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deprovisions a deployment group.
    *
    * <p>NOTE: As a first step of this operation, Infra Manager will automatically delete any
    * Deployments that were part of the
@@ -5987,7 +6692,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeprovisionDeploymentGroupRequest request =
    *       DeprovisionDeploymentGroupRequest.newBuilder()
@@ -6011,7 +6716,16 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprovisions a deployment group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deprovisionDeploymentGroupAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConfigSettings}.
+   *
+   * <p>Deprovisions a deployment group.
    *
    * <p>NOTE: As a first step of this operation, Infra Manager will automatically delete any
    * Deployments that were part of the
@@ -6031,7 +6745,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeprovisionDeploymentGroupRequest request =
    *       DeprovisionDeploymentGroupRequest.newBuilder()
@@ -6063,7 +6777,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroupRevisionName name =
    *       DeploymentGroupRevisionName.of(
@@ -6077,7 +6791,7 @@ public class ConfigClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DeploymentGroupRevision getDeploymentGroupRevision(
-      DeploymentGroupRevisionName name) {
+      @Nullable DeploymentGroupRevisionName name) {
     GetDeploymentGroupRevisionRequest request =
         GetDeploymentGroupRevisionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6096,7 +6810,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String name =
    *       DeploymentGroupRevisionName.of(
@@ -6127,7 +6841,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetDeploymentGroupRevisionRequest request =
    *       GetDeploymentGroupRevisionRequest.newBuilder()
@@ -6150,7 +6864,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details about a [DeploymentGroupRevision][google.cloud.config.v1.DeploymentGroupRevision].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDeploymentGroupRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Gets details about a
+   * [DeploymentGroupRevision][google.cloud.config.v1.DeploymentGroupRevision].
    *
    * <p>Sample code:
    *
@@ -6159,7 +6881,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetDeploymentGroupRevisionRequest request =
    *       GetDeploymentGroupRevisionRequest.newBuilder()
@@ -6192,7 +6914,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   DeploymentGroupName parent =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]");
@@ -6208,7 +6930,7 @@ public class ConfigClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDeploymentGroupRevisionsPagedResponse listDeploymentGroupRevisions(
-      DeploymentGroupName parent) {
+      @Nullable DeploymentGroupName parent) {
     ListDeploymentGroupRevisionsRequest request =
         ListDeploymentGroupRevisionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6228,7 +6950,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   String parent =
    *       DeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[DEPLOYMENT_GROUP]").toString();
@@ -6262,7 +6984,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentGroupRevisionsRequest request =
    *       ListDeploymentGroupRevisionsRequest.newBuilder()
@@ -6299,7 +7021,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentGroupRevisionsRequest request =
    *       ListDeploymentGroupRevisionsRequest.newBuilder()
@@ -6326,7 +7048,14 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [DeploymentGroupRevision][google.cloud.config.v1.DeploymentGroupRevision]s in a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeploymentGroupRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists [DeploymentGroupRevision][google.cloud.config.v1.DeploymentGroupRevision]s in a given
    * [DeploymentGroup][google.cloud.config.v1.DeploymentGroup].
    *
    * <p>Sample code:
@@ -6336,7 +7065,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListDeploymentGroupRevisionsRequest request =
    *       ListDeploymentGroupRevisionsRequest.newBuilder()
@@ -6373,9 +7102,8 @@ public class ConfigClient implements BackgroundResource {
    * Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
-   * [ListLocationsRequest.name] field:
-   *
-   * <p>&#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
    * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
    * `name` follows the format`projects/{project}`, the method lists locations visible to
    * thatspecific project. This includes public, private, or otherproject-specific locations enabled
@@ -6392,7 +7120,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6419,9 +7147,8 @@ public class ConfigClient implements BackgroundResource {
    * Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
-   * [ListLocationsRequest.name] field:
-   *
-   * <p>&#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
    * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
    * `name` follows the format`projects/{project}`, the method lists locations visible to
    * thatspecific project. This includes public, private, or otherproject-specific locations enabled
@@ -6438,7 +7165,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6462,12 +7189,18 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
-   * [ListLocationsRequest.name] field:
-   *
-   * <p>&#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
    * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
    * `name` follows the format`projects/{project}`, the method lists locations visible to
    * thatspecific project. This includes public, private, or otherproject-specific locations enabled
@@ -6484,7 +7217,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6523,7 +7256,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = configClient.getLocation(request);
@@ -6539,7 +7272,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -6548,7 +7287,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = configClient.getLocationCallable().futureCall(request);
@@ -6574,7 +7313,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6595,7 +7334,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -6606,7 +7351,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6636,7 +7381,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -6656,7 +7401,13 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConfigSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -6666,7 +7417,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -6699,7 +7450,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -6719,8 +7470,15 @@ public class ConfigClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConfigSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -6733,7 +7491,7 @@ public class ConfigClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConfigClient configClient = ConfigClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -6811,8 +7569,8 @@ public class ConfigClient implements BackgroundResource {
           ListDeploymentsRequest, ListDeploymentsResponse, Deployment, ListDeploymentsPage> {
 
     private ListDeploymentsPage(
-        PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
-        ListDeploymentsResponse response) {
+        @Nullable PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
+        @Nullable ListDeploymentsResponse response) {
       super(context, response);
     }
 
@@ -6822,14 +7580,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentsPage createPage(
-        PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
-        ListDeploymentsResponse response) {
+        @Nullable PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
+        @Nullable ListDeploymentsResponse response) {
       return new ListDeploymentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeploymentsPage> createPageAsync(
-        PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
+        @Nullable PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
         ApiFuture<ListDeploymentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6844,7 +7602,7 @@ public class ConfigClient implements BackgroundResource {
           ListDeploymentsFixedSizeCollection> {
 
     private ListDeploymentsFixedSizeCollection(
-        List<ListDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6854,7 +7612,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentsFixedSizeCollection createCollection(
-        List<ListDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentsPage> pages, int collectionSize) {
       return new ListDeploymentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6888,8 +7646,8 @@ public class ConfigClient implements BackgroundResource {
           ListRevisionsRequest, ListRevisionsResponse, Revision, ListRevisionsPage> {
 
     private ListRevisionsPage(
-        PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
-        ListRevisionsResponse response) {
+        @Nullable PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
+        @Nullable ListRevisionsResponse response) {
       super(context, response);
     }
 
@@ -6899,14 +7657,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListRevisionsPage createPage(
-        PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
-        ListRevisionsResponse response) {
+        @Nullable PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
+        @Nullable ListRevisionsResponse response) {
       return new ListRevisionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRevisionsPage> createPageAsync(
-        PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
+        @Nullable PageContext<ListRevisionsRequest, ListRevisionsResponse, Revision> context,
         ApiFuture<ListRevisionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6920,7 +7678,8 @@ public class ConfigClient implements BackgroundResource {
           ListRevisionsPage,
           ListRevisionsFixedSizeCollection> {
 
-    private ListRevisionsFixedSizeCollection(List<ListRevisionsPage> pages, int collectionSize) {
+    private ListRevisionsFixedSizeCollection(
+        @Nullable List<ListRevisionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6930,7 +7689,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListRevisionsFixedSizeCollection createCollection(
-        List<ListRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListRevisionsPage> pages, int collectionSize) {
       return new ListRevisionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6964,8 +7723,8 @@ public class ConfigClient implements BackgroundResource {
           ListResourcesRequest, ListResourcesResponse, Resource, ListResourcesPage> {
 
     private ListResourcesPage(
-        PageContext<ListResourcesRequest, ListResourcesResponse, Resource> context,
-        ListResourcesResponse response) {
+        @Nullable PageContext<ListResourcesRequest, ListResourcesResponse, Resource> context,
+        @Nullable ListResourcesResponse response) {
       super(context, response);
     }
 
@@ -6975,14 +7734,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListResourcesPage createPage(
-        PageContext<ListResourcesRequest, ListResourcesResponse, Resource> context,
-        ListResourcesResponse response) {
+        @Nullable PageContext<ListResourcesRequest, ListResourcesResponse, Resource> context,
+        @Nullable ListResourcesResponse response) {
       return new ListResourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListResourcesPage> createPageAsync(
-        PageContext<ListResourcesRequest, ListResourcesResponse, Resource> context,
+        @Nullable PageContext<ListResourcesRequest, ListResourcesResponse, Resource> context,
         ApiFuture<ListResourcesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6996,7 +7755,8 @@ public class ConfigClient implements BackgroundResource {
           ListResourcesPage,
           ListResourcesFixedSizeCollection> {
 
-    private ListResourcesFixedSizeCollection(List<ListResourcesPage> pages, int collectionSize) {
+    private ListResourcesFixedSizeCollection(
+        @Nullable List<ListResourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7006,7 +7766,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListResourcesFixedSizeCollection createCollection(
-        List<ListResourcesPage> pages, int collectionSize) {
+        @Nullable List<ListResourcesPage> pages, int collectionSize) {
       return new ListResourcesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7039,8 +7799,8 @@ public class ConfigClient implements BackgroundResource {
       extends AbstractPage<ListPreviewsRequest, ListPreviewsResponse, Preview, ListPreviewsPage> {
 
     private ListPreviewsPage(
-        PageContext<ListPreviewsRequest, ListPreviewsResponse, Preview> context,
-        ListPreviewsResponse response) {
+        @Nullable PageContext<ListPreviewsRequest, ListPreviewsResponse, Preview> context,
+        @Nullable ListPreviewsResponse response) {
       super(context, response);
     }
 
@@ -7050,14 +7810,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListPreviewsPage createPage(
-        PageContext<ListPreviewsRequest, ListPreviewsResponse, Preview> context,
-        ListPreviewsResponse response) {
+        @Nullable PageContext<ListPreviewsRequest, ListPreviewsResponse, Preview> context,
+        @Nullable ListPreviewsResponse response) {
       return new ListPreviewsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPreviewsPage> createPageAsync(
-        PageContext<ListPreviewsRequest, ListPreviewsResponse, Preview> context,
+        @Nullable PageContext<ListPreviewsRequest, ListPreviewsResponse, Preview> context,
         ApiFuture<ListPreviewsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7071,7 +7831,8 @@ public class ConfigClient implements BackgroundResource {
           ListPreviewsPage,
           ListPreviewsFixedSizeCollection> {
 
-    private ListPreviewsFixedSizeCollection(List<ListPreviewsPage> pages, int collectionSize) {
+    private ListPreviewsFixedSizeCollection(
+        @Nullable List<ListPreviewsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7081,7 +7842,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListPreviewsFixedSizeCollection createCollection(
-        List<ListPreviewsPage> pages, int collectionSize) {
+        @Nullable List<ListPreviewsPage> pages, int collectionSize) {
       return new ListPreviewsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7119,9 +7880,11 @@ public class ConfigClient implements BackgroundResource {
           ListTerraformVersionsPage> {
 
     private ListTerraformVersionsPage(
-        PageContext<ListTerraformVersionsRequest, ListTerraformVersionsResponse, TerraformVersion>
+        @Nullable
+            PageContext<
+                ListTerraformVersionsRequest, ListTerraformVersionsResponse, TerraformVersion>
             context,
-        ListTerraformVersionsResponse response) {
+        @Nullable ListTerraformVersionsResponse response) {
       super(context, response);
     }
 
@@ -7131,15 +7894,19 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListTerraformVersionsPage createPage(
-        PageContext<ListTerraformVersionsRequest, ListTerraformVersionsResponse, TerraformVersion>
+        @Nullable
+            PageContext<
+                ListTerraformVersionsRequest, ListTerraformVersionsResponse, TerraformVersion>
             context,
-        ListTerraformVersionsResponse response) {
+        @Nullable ListTerraformVersionsResponse response) {
       return new ListTerraformVersionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTerraformVersionsPage> createPageAsync(
-        PageContext<ListTerraformVersionsRequest, ListTerraformVersionsResponse, TerraformVersion>
+        @Nullable
+            PageContext<
+                ListTerraformVersionsRequest, ListTerraformVersionsResponse, TerraformVersion>
             context,
         ApiFuture<ListTerraformVersionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7155,7 +7922,7 @@ public class ConfigClient implements BackgroundResource {
           ListTerraformVersionsFixedSizeCollection> {
 
     private ListTerraformVersionsFixedSizeCollection(
-        List<ListTerraformVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListTerraformVersionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7165,7 +7932,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListTerraformVersionsFixedSizeCollection createCollection(
-        List<ListTerraformVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListTerraformVersionsPage> pages, int collectionSize) {
       return new ListTerraformVersionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7203,9 +7970,10 @@ public class ConfigClient implements BackgroundResource {
           ListResourceChangesPage> {
 
     private ListResourceChangesPage(
-        PageContext<ListResourceChangesRequest, ListResourceChangesResponse, ResourceChange>
+        @Nullable
+            PageContext<ListResourceChangesRequest, ListResourceChangesResponse, ResourceChange>
             context,
-        ListResourceChangesResponse response) {
+        @Nullable ListResourceChangesResponse response) {
       super(context, response);
     }
 
@@ -7215,15 +7983,17 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListResourceChangesPage createPage(
-        PageContext<ListResourceChangesRequest, ListResourceChangesResponse, ResourceChange>
+        @Nullable
+            PageContext<ListResourceChangesRequest, ListResourceChangesResponse, ResourceChange>
             context,
-        ListResourceChangesResponse response) {
+        @Nullable ListResourceChangesResponse response) {
       return new ListResourceChangesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListResourceChangesPage> createPageAsync(
-        PageContext<ListResourceChangesRequest, ListResourceChangesResponse, ResourceChange>
+        @Nullable
+            PageContext<ListResourceChangesRequest, ListResourceChangesResponse, ResourceChange>
             context,
         ApiFuture<ListResourceChangesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7239,7 +8009,7 @@ public class ConfigClient implements BackgroundResource {
           ListResourceChangesFixedSizeCollection> {
 
     private ListResourceChangesFixedSizeCollection(
-        List<ListResourceChangesPage> pages, int collectionSize) {
+        @Nullable List<ListResourceChangesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7249,7 +8019,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListResourceChangesFixedSizeCollection createCollection(
-        List<ListResourceChangesPage> pages, int collectionSize) {
+        @Nullable List<ListResourceChangesPage> pages, int collectionSize) {
       return new ListResourceChangesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7286,8 +8056,9 @@ public class ConfigClient implements BackgroundResource {
           ListResourceDriftsPage> {
 
     private ListResourceDriftsPage(
-        PageContext<ListResourceDriftsRequest, ListResourceDriftsResponse, ResourceDrift> context,
-        ListResourceDriftsResponse response) {
+        @Nullable PageContext<ListResourceDriftsRequest, ListResourceDriftsResponse, ResourceDrift>
+            context,
+        @Nullable ListResourceDriftsResponse response) {
       super(context, response);
     }
 
@@ -7297,14 +8068,16 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListResourceDriftsPage createPage(
-        PageContext<ListResourceDriftsRequest, ListResourceDriftsResponse, ResourceDrift> context,
-        ListResourceDriftsResponse response) {
+        @Nullable PageContext<ListResourceDriftsRequest, ListResourceDriftsResponse, ResourceDrift>
+            context,
+        @Nullable ListResourceDriftsResponse response) {
       return new ListResourceDriftsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListResourceDriftsPage> createPageAsync(
-        PageContext<ListResourceDriftsRequest, ListResourceDriftsResponse, ResourceDrift> context,
+        @Nullable PageContext<ListResourceDriftsRequest, ListResourceDriftsResponse, ResourceDrift>
+            context,
         ApiFuture<ListResourceDriftsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7319,7 +8092,7 @@ public class ConfigClient implements BackgroundResource {
           ListResourceDriftsFixedSizeCollection> {
 
     private ListResourceDriftsFixedSizeCollection(
-        List<ListResourceDriftsPage> pages, int collectionSize) {
+        @Nullable List<ListResourceDriftsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7329,7 +8102,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListResourceDriftsFixedSizeCollection createCollection(
-        List<ListResourceDriftsPage> pages, int collectionSize) {
+        @Nullable List<ListResourceDriftsPage> pages, int collectionSize) {
       return new ListResourceDriftsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7367,9 +8140,10 @@ public class ConfigClient implements BackgroundResource {
           ListDeploymentGroupsPage> {
 
     private ListDeploymentGroupsPage(
-        PageContext<ListDeploymentGroupsRequest, ListDeploymentGroupsResponse, DeploymentGroup>
+        @Nullable
+            PageContext<ListDeploymentGroupsRequest, ListDeploymentGroupsResponse, DeploymentGroup>
             context,
-        ListDeploymentGroupsResponse response) {
+        @Nullable ListDeploymentGroupsResponse response) {
       super(context, response);
     }
 
@@ -7379,15 +8153,17 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentGroupsPage createPage(
-        PageContext<ListDeploymentGroupsRequest, ListDeploymentGroupsResponse, DeploymentGroup>
+        @Nullable
+            PageContext<ListDeploymentGroupsRequest, ListDeploymentGroupsResponse, DeploymentGroup>
             context,
-        ListDeploymentGroupsResponse response) {
+        @Nullable ListDeploymentGroupsResponse response) {
       return new ListDeploymentGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeploymentGroupsPage> createPageAsync(
-        PageContext<ListDeploymentGroupsRequest, ListDeploymentGroupsResponse, DeploymentGroup>
+        @Nullable
+            PageContext<ListDeploymentGroupsRequest, ListDeploymentGroupsResponse, DeploymentGroup>
             context,
         ApiFuture<ListDeploymentGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7403,7 +8179,7 @@ public class ConfigClient implements BackgroundResource {
           ListDeploymentGroupsFixedSizeCollection> {
 
     private ListDeploymentGroupsFixedSizeCollection(
-        List<ListDeploymentGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7413,7 +8189,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentGroupsFixedSizeCollection createCollection(
-        List<ListDeploymentGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentGroupsPage> pages, int collectionSize) {
       return new ListDeploymentGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7455,12 +8231,13 @@ public class ConfigClient implements BackgroundResource {
           ListDeploymentGroupRevisionsPage> {
 
     private ListDeploymentGroupRevisionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeploymentGroupRevisionsRequest,
                 ListDeploymentGroupRevisionsResponse,
                 DeploymentGroupRevision>
             context,
-        ListDeploymentGroupRevisionsResponse response) {
+        @Nullable ListDeploymentGroupRevisionsResponse response) {
       super(context, response);
     }
 
@@ -7470,18 +8247,20 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentGroupRevisionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeploymentGroupRevisionsRequest,
                 ListDeploymentGroupRevisionsResponse,
                 DeploymentGroupRevision>
             context,
-        ListDeploymentGroupRevisionsResponse response) {
+        @Nullable ListDeploymentGroupRevisionsResponse response) {
       return new ListDeploymentGroupRevisionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeploymentGroupRevisionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeploymentGroupRevisionsRequest,
                 ListDeploymentGroupRevisionsResponse,
                 DeploymentGroupRevision>
@@ -7500,7 +8279,7 @@ public class ConfigClient implements BackgroundResource {
           ListDeploymentGroupRevisionsFixedSizeCollection> {
 
     private ListDeploymentGroupRevisionsFixedSizeCollection(
-        List<ListDeploymentGroupRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentGroupRevisionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7510,7 +8289,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentGroupRevisionsFixedSizeCollection createCollection(
-        List<ListDeploymentGroupRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentGroupRevisionsPage> pages, int collectionSize) {
       return new ListDeploymentGroupRevisionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7544,8 +8323,8 @@ public class ConfigClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -7555,14 +8334,14 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7576,7 +8355,8 @@ public class ConfigClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7586,7 +8366,7 @@ public class ConfigClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

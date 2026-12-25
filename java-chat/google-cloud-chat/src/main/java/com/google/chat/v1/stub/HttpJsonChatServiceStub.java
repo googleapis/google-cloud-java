@@ -19,12 +19,15 @@ package com.google.chat.v1.stub;
 import static com.google.chat.v1.ChatServiceClient.FindGroupChatsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListCustomEmojisPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMembershipsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListMessagePinsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListReactionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
 import com.google.api.core.InternalApi;
@@ -39,26 +42,35 @@ import com.google.api.gax.httpjson.ProtoRestSerializer;
 import com.google.api.gax.rpc.ClientContext;
 import com.google.api.gax.rpc.RequestParamsBuilder;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.chat.v1.AppendStreamMessageContentRequest;
 import com.google.chat.v1.Attachment;
+import com.google.chat.v1.Availability;
+import com.google.chat.v1.CommitStreamMessageRequest;
+import com.google.chat.v1.CommitStreamMessageResponse;
 import com.google.chat.v1.CompleteImportSpaceRequest;
 import com.google.chat.v1.CompleteImportSpaceResponse;
 import com.google.chat.v1.CreateCustomEmojiRequest;
 import com.google.chat.v1.CreateMembershipRequest;
+import com.google.chat.v1.CreateMessagePinRequest;
 import com.google.chat.v1.CreateMessageRequest;
 import com.google.chat.v1.CreateReactionRequest;
 import com.google.chat.v1.CreateSectionRequest;
 import com.google.chat.v1.CreateSpaceRequest;
+import com.google.chat.v1.CreateStreamMessageRequest;
 import com.google.chat.v1.CustomEmoji;
 import com.google.chat.v1.DeleteCustomEmojiRequest;
 import com.google.chat.v1.DeleteMembershipRequest;
+import com.google.chat.v1.DeleteMessagePinRequest;
 import com.google.chat.v1.DeleteMessageRequest;
 import com.google.chat.v1.DeleteReactionRequest;
 import com.google.chat.v1.DeleteSectionRequest;
 import com.google.chat.v1.DeleteSpaceRequest;
+import com.google.chat.v1.DeleteStreamMessageRequest;
 import com.google.chat.v1.FindDirectMessageRequest;
 import com.google.chat.v1.FindGroupChatsRequest;
 import com.google.chat.v1.FindGroupChatsResponse;
 import com.google.chat.v1.GetAttachmentRequest;
+import com.google.chat.v1.GetAvailabilityRequest;
 import com.google.chat.v1.GetCustomEmojiRequest;
 import com.google.chat.v1.GetMembershipRequest;
 import com.google.chat.v1.GetMessageRequest;
@@ -67,10 +79,13 @@ import com.google.chat.v1.GetSpaceNotificationSettingRequest;
 import com.google.chat.v1.GetSpaceReadStateRequest;
 import com.google.chat.v1.GetSpaceRequest;
 import com.google.chat.v1.GetThreadReadStateRequest;
+import com.google.chat.v1.GetThreadRequest;
 import com.google.chat.v1.ListCustomEmojisRequest;
 import com.google.chat.v1.ListCustomEmojisResponse;
 import com.google.chat.v1.ListMembershipsRequest;
 import com.google.chat.v1.ListMembershipsResponse;
+import com.google.chat.v1.ListMessagePinsRequest;
+import com.google.chat.v1.ListMessagePinsResponse;
 import com.google.chat.v1.ListMessagesRequest;
 import com.google.chat.v1.ListMessagesResponse;
 import com.google.chat.v1.ListReactionsRequest;
@@ -83,13 +98,23 @@ import com.google.chat.v1.ListSpaceEventsRequest;
 import com.google.chat.v1.ListSpaceEventsResponse;
 import com.google.chat.v1.ListSpacesRequest;
 import com.google.chat.v1.ListSpacesResponse;
+import com.google.chat.v1.ListThreadsRequest;
+import com.google.chat.v1.ListThreadsResponse;
+import com.google.chat.v1.MarkAsActiveRequest;
+import com.google.chat.v1.MarkAsAwayRequest;
+import com.google.chat.v1.MarkAsDoNotDisturbRequest;
 import com.google.chat.v1.Membership;
 import com.google.chat.v1.Message;
+import com.google.chat.v1.MessagePin;
 import com.google.chat.v1.MoveSectionItemRequest;
 import com.google.chat.v1.MoveSectionItemResponse;
 import com.google.chat.v1.PositionSectionRequest;
 import com.google.chat.v1.PositionSectionResponse;
 import com.google.chat.v1.Reaction;
+import com.google.chat.v1.ReplaceMessageCardsRequest;
+import com.google.chat.v1.ReplaceMessageCardsResponse;
+import com.google.chat.v1.SearchMessagesRequest;
+import com.google.chat.v1.SearchMessagesResponse;
 import com.google.chat.v1.SearchSpacesRequest;
 import com.google.chat.v1.SearchSpacesResponse;
 import com.google.chat.v1.Section;
@@ -98,13 +123,19 @@ import com.google.chat.v1.Space;
 import com.google.chat.v1.SpaceEvent;
 import com.google.chat.v1.SpaceNotificationSetting;
 import com.google.chat.v1.SpaceReadState;
+import com.google.chat.v1.StreamMessage;
+import com.google.chat.v1.Thread;
 import com.google.chat.v1.ThreadReadState;
+import com.google.chat.v1.UpdateAvailabilityRequest;
 import com.google.chat.v1.UpdateMembershipRequest;
 import com.google.chat.v1.UpdateMessageRequest;
 import com.google.chat.v1.UpdateSectionRequest;
 import com.google.chat.v1.UpdateSpaceNotificationSettingRequest;
 import com.google.chat.v1.UpdateSpaceReadStateRequest;
 import com.google.chat.v1.UpdateSpaceRequest;
+import com.google.chat.v1.UpdateStreamMessageRequest;
+import com.google.chat.v1.UpdateThreadReadStateRequest;
+import com.google.chat.v1.UpdateThreadRequest;
 import com.google.chat.v1.UploadAttachmentRequest;
 import com.google.chat.v1.UploadAttachmentResponse;
 import com.google.protobuf.Empty;
@@ -198,6 +229,8 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                             ProtoRestSerializer<ListMessagesRequest> serializer =
                                 ProtoRestSerializer.create();
                             serializer.putQueryParam(fields, "filter", request.getFilter());
+                            serializer.putQueryParam(
+                                fields, "markupSyntax", request.getMarkupSyntaxValue());
                             serializer.putQueryParam(fields, "orderBy", request.getOrderBy());
                             serializer.putQueryParam(fields, "pageSize", request.getPageSize());
                             serializer.putQueryParam(fields, "pageToken", request.getPageToken());
@@ -314,6 +347,8 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                         Map<String, List<String>> fields = new HashMap<>();
                         ProtoRestSerializer<GetMessageRequest> serializer =
                             ProtoRestSerializer.create();
+                        serializer.putQueryParam(
+                            fields, "markupSyntax", request.getMarkupSyntaxValue());
                         serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
                         return fields;
                       })
@@ -391,6 +426,227 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                             ProtoRestSerializer<DeleteMessageRequest> serializer =
                                 ProtoRestSerializer.create();
                             serializer.putQueryParam(fields, "force", request.getForce());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Empty>newBuilder()
+                      .setDefaultInstance(Empty.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<SearchMessagesRequest, SearchMessagesResponse>
+      searchMessagesMethodDescriptor =
+          ApiMethodDescriptor.<SearchMessagesRequest, SearchMessagesResponse>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/SearchMessages")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<SearchMessagesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=spaces/*}/messages:search",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchMessagesRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SearchMessagesRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearParent().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<SearchMessagesResponse>newBuilder()
+                      .setDefaultInstance(SearchMessagesResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageMethodDescriptor =
+          ApiMethodDescriptor.<CreateStreamMessageRequest, StreamMessage>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/CreateStreamMessage")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CreateStreamMessageRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=spaces/*}/streamMessages",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("streamMessage", request.getStreamMessage(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<StreamMessage>newBuilder()
+                      .setDefaultInstance(StreamMessage.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentMethodDescriptor =
+          ApiMethodDescriptor.<AppendStreamMessageContentRequest, StreamMessage>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/AppendStreamMessageContent")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<AppendStreamMessageContentRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=spaces/*/streamMessages/*}:appendStreamMessageContent",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<AppendStreamMessageContentRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<AppendStreamMessageContentRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<StreamMessage>newBuilder()
+                      .setDefaultInstance(StreamMessage.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageMethodDescriptor =
+          ApiMethodDescriptor.<UpdateStreamMessageRequest, StreamMessage>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/UpdateStreamMessage")
+              .setHttpMethod("PATCH")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<UpdateStreamMessageRequest>newBuilder()
+                      .setPath(
+                          "/v1/{streamMessage.name=spaces/*/streamMessages/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(
+                                fields, "streamMessage.name", request.getStreamMessage().getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "updateMask", request.getUpdateMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("streamMessage", request.getStreamMessage(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<StreamMessage>newBuilder()
+                      .setDefaultInstance(StreamMessage.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageMethodDescriptor =
+          ApiMethodDescriptor.<CommitStreamMessageRequest, CommitStreamMessageResponse>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/CommitStreamMessage")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CommitStreamMessageRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=spaces/*/streamMessages/*}:commit",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CommitStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CommitStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<CommitStreamMessageResponse>newBuilder()
+                      .setDefaultInstance(CommitStreamMessageResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<DeleteStreamMessageRequest, Empty>
+      deleteStreamMessageMethodDescriptor =
+          ApiMethodDescriptor.<DeleteStreamMessageRequest, Empty>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/DeleteStreamMessage")
+              .setHttpMethod("DELETE")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<DeleteStreamMessageRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=spaces/*/streamMessages/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteStreamMessageRequest> serializer =
+                                ProtoRestSerializer.create();
                             serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
                             return fields;
                           })
@@ -1060,6 +1316,113 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                       .build())
               .build();
 
+  private static final ApiMethodDescriptor<ListMessagePinsRequest, ListMessagePinsResponse>
+      listMessagePinsMethodDescriptor =
+          ApiMethodDescriptor.<ListMessagePinsRequest, ListMessagePinsResponse>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/ListMessagePins")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<ListMessagePinsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=spaces/*}/messagePins",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<ListMessagePinsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<ListMessagePinsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ListMessagePinsResponse>newBuilder()
+                      .setDefaultInstance(ListMessagePinsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<CreateMessagePinRequest, MessagePin>
+      createMessagePinMethodDescriptor =
+          ApiMethodDescriptor.<CreateMessagePinRequest, MessagePin>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/CreateMessagePin")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CreateMessagePinRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=spaces/*}/messagePins",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateMessagePinRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateMessagePinRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("messagePin", request.getMessagePin(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<MessagePin>newBuilder()
+                      .setDefaultInstance(MessagePin.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<DeleteMessagePinRequest, Empty>
+      deleteMessagePinMethodDescriptor =
+          ApiMethodDescriptor.<DeleteMessagePinRequest, Empty>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/DeleteMessagePin")
+              .setHttpMethod("DELETE")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<DeleteMessagePinRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=spaces/*/messagePins/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteMessagePinRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteMessagePinRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Empty>newBuilder()
+                      .setDefaultInstance(Empty.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
   private static final ApiMethodDescriptor<CreateCustomEmojiRequest, CustomEmoji>
       createCustomEmojiMethodDescriptor =
           ApiMethodDescriptor.<CreateCustomEmojiRequest, CustomEmoji>newBuilder()
@@ -1275,6 +1638,47 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                       .build())
               .build();
 
+  private static final ApiMethodDescriptor<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateMethodDescriptor =
+          ApiMethodDescriptor.<UpdateThreadReadStateRequest, ThreadReadState>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/UpdateThreadReadState")
+              .setHttpMethod("PATCH")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<UpdateThreadReadStateRequest>newBuilder()
+                      .setPath(
+                          "/v1/{threadReadState.name=users/*/spaces/*/threads/*/threadReadState}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateThreadReadStateRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(
+                                fields,
+                                "threadReadState.name",
+                                request.getThreadReadState().getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateThreadReadStateRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "updateMask", request.getUpdateMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("threadReadState", request.getThreadReadState(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ThreadReadState>newBuilder()
+                      .setDefaultInstance(ThreadReadState.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
   private static final ApiMethodDescriptor<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateMethodDescriptor =
           ApiMethodDescriptor.<GetThreadReadStateRequest, ThreadReadState>newBuilder()
@@ -1305,6 +1709,298 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<ThreadReadState>newBuilder()
                       .setDefaultInstance(ThreadReadState.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<GetThreadRequest, Thread> getThreadMethodDescriptor =
+      ApiMethodDescriptor.<GetThreadRequest, Thread>newBuilder()
+          .setFullMethodName("google.chat.v1.ChatService/GetThread")
+          .setHttpMethod("GET")
+          .setType(ApiMethodDescriptor.MethodType.UNARY)
+          .setRequestFormatter(
+              ProtoMessageRequestFormatter.<GetThreadRequest>newBuilder()
+                  .setPath(
+                      "/v1/{name=spaces/*/threads/*}",
+                      request -> {
+                        Map<String, String> fields = new HashMap<>();
+                        ProtoRestSerializer<GetThreadRequest> serializer =
+                            ProtoRestSerializer.create();
+                        serializer.putPathParam(fields, "name", request.getName());
+                        return fields;
+                      })
+                  .setQueryParamsExtractor(
+                      request -> {
+                        Map<String, List<String>> fields = new HashMap<>();
+                        ProtoRestSerializer<GetThreadRequest> serializer =
+                            ProtoRestSerializer.create();
+                        serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                        return fields;
+                      })
+                  .setRequestBodyExtractor(request -> null)
+                  .build())
+          .setResponseParser(
+              ProtoMessageResponseParser.<Thread>newBuilder()
+                  .setDefaultInstance(Thread.getDefaultInstance())
+                  .setDefaultTypeRegistry(typeRegistry)
+                  .build())
+          .build();
+
+  private static final ApiMethodDescriptor<UpdateThreadRequest, Thread>
+      updateThreadMethodDescriptor =
+          ApiMethodDescriptor.<UpdateThreadRequest, Thread>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/UpdateThread")
+              .setHttpMethod("PATCH")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<UpdateThreadRequest>newBuilder()
+                      .setPath(
+                          "/v1/{thread.name=spaces/*/threads/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateThreadRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(
+                                fields, "thread.name", request.getThread().getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateThreadRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "updateMask", request.getUpdateMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("thread", request.getThread(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Thread>newBuilder()
+                      .setDefaultInstance(Thread.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<ListThreadsRequest, ListThreadsResponse>
+      listThreadsMethodDescriptor =
+          ApiMethodDescriptor.<ListThreadsRequest, ListThreadsResponse>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/ListThreads")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<ListThreadsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=spaces/*}/threads",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<ListThreadsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<ListThreadsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ListThreadsResponse>newBuilder()
+                      .setDefaultInstance(ListThreadsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<GetAvailabilityRequest, Availability>
+      getAvailabilityMethodDescriptor =
+          ApiMethodDescriptor.<GetAvailabilityRequest, Availability>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/GetAvailability")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<GetAvailabilityRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=users/*/availability}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<GetAvailabilityRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<GetAvailabilityRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Availability>newBuilder()
+                      .setDefaultInstance(Availability.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<MarkAsActiveRequest, Availability>
+      markAsActiveMethodDescriptor =
+          ApiMethodDescriptor.<MarkAsActiveRequest, Availability>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/MarkAsActive")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<MarkAsActiveRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=users/*/availability}:markAsActive",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<MarkAsActiveRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<MarkAsActiveRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Availability>newBuilder()
+                      .setDefaultInstance(Availability.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<MarkAsAwayRequest, Availability>
+      markAsAwayMethodDescriptor =
+          ApiMethodDescriptor.<MarkAsAwayRequest, Availability>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/MarkAsAway")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<MarkAsAwayRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=users/*/availability}:markAsAway",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<MarkAsAwayRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<MarkAsAwayRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Availability>newBuilder()
+                      .setDefaultInstance(Availability.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<MarkAsDoNotDisturbRequest, Availability>
+      markAsDoNotDisturbMethodDescriptor =
+          ApiMethodDescriptor.<MarkAsDoNotDisturbRequest, Availability>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/MarkAsDoNotDisturb")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<MarkAsDoNotDisturbRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=users/*/availability}:markAsDoNotDisturb",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<MarkAsDoNotDisturbRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<MarkAsDoNotDisturbRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Availability>newBuilder()
+                      .setDefaultInstance(Availability.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<UpdateAvailabilityRequest, Availability>
+      updateAvailabilityMethodDescriptor =
+          ApiMethodDescriptor.<UpdateAvailabilityRequest, Availability>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/UpdateAvailability")
+              .setHttpMethod("PATCH")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<UpdateAvailabilityRequest>newBuilder()
+                      .setPath(
+                          "/v1/{availability.name=users/*/availability}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateAvailabilityRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(
+                                fields, "availability.name", request.getAvailability().getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateAvailabilityRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "updateMask", request.getUpdateMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("availability", request.getAvailability(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Availability>newBuilder()
+                      .setDefaultInstance(Availability.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -1719,6 +2415,43 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                       .build())
               .build();
 
+  private static final ApiMethodDescriptor<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsMethodDescriptor =
+          ApiMethodDescriptor.<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>newBuilder()
+              .setFullMethodName("google.chat.v1.ChatService/ReplaceMessageCards")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<ReplaceMessageCardsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=spaces/*/messages/*}:replaceCards",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<ReplaceMessageCardsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<ReplaceMessageCardsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ReplaceMessageCardsResponse>newBuilder()
+                      .setDefaultInstance(ReplaceMessageCardsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
   private final UnaryCallable<CreateMessageRequest, Message> createMessageCallable;
   private final UnaryCallable<ListMessagesRequest, ListMessagesResponse> listMessagesCallable;
   private final UnaryCallable<ListMessagesRequest, ListMessagesPagedResponse>
@@ -1731,6 +2464,18 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   private final UnaryCallable<GetMessageRequest, Message> getMessageCallable;
   private final UnaryCallable<UpdateMessageRequest, Message> updateMessageCallable;
   private final UnaryCallable<DeleteMessageRequest, Empty> deleteMessageCallable;
+  private final UnaryCallable<SearchMessagesRequest, SearchMessagesResponse> searchMessagesCallable;
+  private final UnaryCallable<SearchMessagesRequest, SearchMessagesPagedResponse>
+      searchMessagesPagedCallable;
+  private final UnaryCallable<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageCallable;
+  private final UnaryCallable<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentCallable;
+  private final UnaryCallable<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageCallable;
+  private final UnaryCallable<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageCallable;
+  private final UnaryCallable<DeleteStreamMessageRequest, Empty> deleteStreamMessageCallable;
   private final UnaryCallable<GetAttachmentRequest, Attachment> getAttachmentCallable;
   private final UnaryCallable<UploadAttachmentRequest, UploadAttachmentResponse>
       uploadAttachmentCallable;
@@ -1758,6 +2503,12 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   private final UnaryCallable<ListReactionsRequest, ListReactionsPagedResponse>
       listReactionsPagedCallable;
   private final UnaryCallable<DeleteReactionRequest, Empty> deleteReactionCallable;
+  private final UnaryCallable<ListMessagePinsRequest, ListMessagePinsResponse>
+      listMessagePinsCallable;
+  private final UnaryCallable<ListMessagePinsRequest, ListMessagePinsPagedResponse>
+      listMessagePinsPagedCallable;
+  private final UnaryCallable<CreateMessagePinRequest, MessagePin> createMessagePinCallable;
+  private final UnaryCallable<DeleteMessagePinRequest, Empty> deleteMessagePinCallable;
   private final UnaryCallable<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiCallable;
   private final UnaryCallable<GetCustomEmojiRequest, CustomEmoji> getCustomEmojiCallable;
   private final UnaryCallable<ListCustomEmojisRequest, ListCustomEmojisResponse>
@@ -1768,8 +2519,20 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   private final UnaryCallable<GetSpaceReadStateRequest, SpaceReadState> getSpaceReadStateCallable;
   private final UnaryCallable<UpdateSpaceReadStateRequest, SpaceReadState>
       updateSpaceReadStateCallable;
+  private final UnaryCallable<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateCallable;
   private final UnaryCallable<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateCallable;
+  private final UnaryCallable<GetThreadRequest, Thread> getThreadCallable;
+  private final UnaryCallable<UpdateThreadRequest, Thread> updateThreadCallable;
+  private final UnaryCallable<ListThreadsRequest, ListThreadsResponse> listThreadsCallable;
+  private final UnaryCallable<ListThreadsRequest, ListThreadsPagedResponse>
+      listThreadsPagedCallable;
+  private final UnaryCallable<GetAvailabilityRequest, Availability> getAvailabilityCallable;
+  private final UnaryCallable<MarkAsActiveRequest, Availability> markAsActiveCallable;
+  private final UnaryCallable<MarkAsAwayRequest, Availability> markAsAwayCallable;
+  private final UnaryCallable<MarkAsDoNotDisturbRequest, Availability> markAsDoNotDisturbCallable;
+  private final UnaryCallable<UpdateAvailabilityRequest, Availability> updateAvailabilityCallable;
   private final UnaryCallable<GetSpaceEventRequest, SpaceEvent> getSpaceEventCallable;
   private final UnaryCallable<ListSpaceEventsRequest, ListSpaceEventsResponse>
       listSpaceEventsCallable;
@@ -1793,6 +2556,8 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
       listSectionItemsPagedCallable;
   private final UnaryCallable<MoveSectionItemRequest, MoveSectionItemResponse>
       moveSectionItemCallable;
+  private final UnaryCallable<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsCallable;
 
   private final BackgroundResource backgroundResources;
   private final HttpJsonStubCallableFactory callableFactory;
@@ -1911,6 +2676,85 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     HttpJsonCallSettings<DeleteMessageRequest, Empty> deleteMessageTransportSettings =
         HttpJsonCallSettings.<DeleteMessageRequest, Empty>newBuilder()
             .setMethodDescriptor(deleteMessageMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    HttpJsonCallSettings<SearchMessagesRequest, SearchMessagesResponse>
+        searchMessagesTransportSettings =
+            HttpJsonCallSettings.<SearchMessagesRequest, SearchMessagesResponse>newBuilder()
+                .setMethodDescriptor(searchMessagesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<CreateStreamMessageRequest, StreamMessage>
+        createStreamMessageTransportSettings =
+            HttpJsonCallSettings.<CreateStreamMessageRequest, StreamMessage>newBuilder()
+                .setMethodDescriptor(createStreamMessageMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<AppendStreamMessageContentRequest, StreamMessage>
+        appendStreamMessageContentTransportSettings =
+            HttpJsonCallSettings.<AppendStreamMessageContentRequest, StreamMessage>newBuilder()
+                .setMethodDescriptor(appendStreamMessageContentMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<UpdateStreamMessageRequest, StreamMessage>
+        updateStreamMessageTransportSettings =
+            HttpJsonCallSettings.<UpdateStreamMessageRequest, StreamMessage>newBuilder()
+                .setMethodDescriptor(updateStreamMessageMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          "stream_message.name",
+                          String.valueOf(request.getStreamMessage().getName()));
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<CommitStreamMessageRequest, CommitStreamMessageResponse>
+        commitStreamMessageTransportSettings =
+            HttpJsonCallSettings
+                .<CommitStreamMessageRequest, CommitStreamMessageResponse>newBuilder()
+                .setMethodDescriptor(commitStreamMessageMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<DeleteStreamMessageRequest, Empty> deleteStreamMessageTransportSettings =
+        HttpJsonCallSettings.<DeleteStreamMessageRequest, Empty>newBuilder()
+            .setMethodDescriptor(deleteStreamMessageMethodDescriptor)
             .setTypeRegistry(typeRegistry)
             .setParamsExtractor(
                 request -> {
@@ -2097,6 +2941,43 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                 })
             .setResourceNameExtractor(request -> request.getName())
             .build();
+    HttpJsonCallSettings<ListMessagePinsRequest, ListMessagePinsResponse>
+        listMessagePinsTransportSettings =
+            HttpJsonCallSettings.<ListMessagePinsRequest, ListMessagePinsResponse>newBuilder()
+                .setMethodDescriptor(listMessagePinsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<CreateMessagePinRequest, MessagePin> createMessagePinTransportSettings =
+        HttpJsonCallSettings.<CreateMessagePinRequest, MessagePin>newBuilder()
+            .setMethodDescriptor(createMessagePinMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("parent", String.valueOf(request.getParent()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getParent())
+            .build();
+    HttpJsonCallSettings<DeleteMessagePinRequest, Empty> deleteMessagePinTransportSettings =
+        HttpJsonCallSettings.<DeleteMessagePinRequest, Empty>newBuilder()
+            .setMethodDescriptor(deleteMessagePinMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
     HttpJsonCallSettings<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiTransportSettings =
         HttpJsonCallSettings.<CreateCustomEmojiRequest, CustomEmoji>newBuilder()
             .setMethodDescriptor(createCustomEmojiMethodDescriptor)
@@ -2159,6 +3040,20 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                       return builder.build();
                     })
                 .build();
+    HttpJsonCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateTransportSettings =
+            HttpJsonCallSettings.<UpdateThreadReadStateRequest, ThreadReadState>newBuilder()
+                .setMethodDescriptor(updateThreadReadStateMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          "thread_read_state.name",
+                          String.valueOf(request.getThreadReadState().getName()));
+                      return builder.build();
+                    })
+                .build();
     HttpJsonCallSettings<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateTransportSettings =
             HttpJsonCallSettings.<GetThreadReadStateRequest, ThreadReadState>newBuilder()
@@ -2171,6 +3066,103 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                       return builder.build();
                     })
                 .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<GetThreadRequest, Thread> getThreadTransportSettings =
+        HttpJsonCallSettings.<GetThreadRequest, Thread>newBuilder()
+            .setMethodDescriptor(getThreadMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    HttpJsonCallSettings<UpdateThreadRequest, Thread> updateThreadTransportSettings =
+        HttpJsonCallSettings.<UpdateThreadRequest, Thread>newBuilder()
+            .setMethodDescriptor(updateThreadMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("thread.name", String.valueOf(request.getThread().getName()));
+                  return builder.build();
+                })
+            .build();
+    HttpJsonCallSettings<ListThreadsRequest, ListThreadsResponse> listThreadsTransportSettings =
+        HttpJsonCallSettings.<ListThreadsRequest, ListThreadsResponse>newBuilder()
+            .setMethodDescriptor(listThreadsMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("parent", String.valueOf(request.getParent()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getParent())
+            .build();
+    HttpJsonCallSettings<GetAvailabilityRequest, Availability> getAvailabilityTransportSettings =
+        HttpJsonCallSettings.<GetAvailabilityRequest, Availability>newBuilder()
+            .setMethodDescriptor(getAvailabilityMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    HttpJsonCallSettings<MarkAsActiveRequest, Availability> markAsActiveTransportSettings =
+        HttpJsonCallSettings.<MarkAsActiveRequest, Availability>newBuilder()
+            .setMethodDescriptor(markAsActiveMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    HttpJsonCallSettings<MarkAsAwayRequest, Availability> markAsAwayTransportSettings =
+        HttpJsonCallSettings.<MarkAsAwayRequest, Availability>newBuilder()
+            .setMethodDescriptor(markAsAwayMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    HttpJsonCallSettings<MarkAsDoNotDisturbRequest, Availability>
+        markAsDoNotDisturbTransportSettings =
+            HttpJsonCallSettings.<MarkAsDoNotDisturbRequest, Availability>newBuilder()
+                .setMethodDescriptor(markAsDoNotDisturbMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<UpdateAvailabilityRequest, Availability>
+        updateAvailabilityTransportSettings =
+            HttpJsonCallSettings.<UpdateAvailabilityRequest, Availability>newBuilder()
+                .setMethodDescriptor(updateAvailabilityMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          "availability.name", String.valueOf(request.getAvailability().getName()));
+                      return builder.build();
+                    })
                 .build();
     HttpJsonCallSettings<GetSpaceEventRequest, SpaceEvent> getSpaceEventTransportSettings =
         HttpJsonCallSettings.<GetSpaceEventRequest, SpaceEvent>newBuilder()
@@ -2312,6 +3304,20 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
                     })
                 .setResourceNameExtractor(request -> request.getName())
                 .build();
+    HttpJsonCallSettings<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+        replaceMessageCardsTransportSettings =
+            HttpJsonCallSettings
+                .<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>newBuilder()
+                .setMethodDescriptor(replaceMessageCardsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
 
     this.createMessageCallable =
         callableFactory.createUnaryCallable(
@@ -2340,6 +3346,37 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     this.deleteMessageCallable =
         callableFactory.createUnaryCallable(
             deleteMessageTransportSettings, settings.deleteMessageSettings(), clientContext);
+    this.searchMessagesCallable =
+        callableFactory.createUnaryCallable(
+            searchMessagesTransportSettings, settings.searchMessagesSettings(), clientContext);
+    this.searchMessagesPagedCallable =
+        callableFactory.createPagedCallable(
+            searchMessagesTransportSettings, settings.searchMessagesSettings(), clientContext);
+    this.createStreamMessageCallable =
+        callableFactory.createUnaryCallable(
+            createStreamMessageTransportSettings,
+            settings.createStreamMessageSettings(),
+            clientContext);
+    this.appendStreamMessageContentCallable =
+        callableFactory.createUnaryCallable(
+            appendStreamMessageContentTransportSettings,
+            settings.appendStreamMessageContentSettings(),
+            clientContext);
+    this.updateStreamMessageCallable =
+        callableFactory.createUnaryCallable(
+            updateStreamMessageTransportSettings,
+            settings.updateStreamMessageSettings(),
+            clientContext);
+    this.commitStreamMessageCallable =
+        callableFactory.createUnaryCallable(
+            commitStreamMessageTransportSettings,
+            settings.commitStreamMessageSettings(),
+            clientContext);
+    this.deleteStreamMessageCallable =
+        callableFactory.createUnaryCallable(
+            deleteStreamMessageTransportSettings,
+            settings.deleteStreamMessageSettings(),
+            clientContext);
     this.getAttachmentCallable =
         callableFactory.createUnaryCallable(
             getAttachmentTransportSettings, settings.getAttachmentSettings(), clientContext);
@@ -2410,6 +3447,18 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     this.deleteReactionCallable =
         callableFactory.createUnaryCallable(
             deleteReactionTransportSettings, settings.deleteReactionSettings(), clientContext);
+    this.listMessagePinsCallable =
+        callableFactory.createUnaryCallable(
+            listMessagePinsTransportSettings, settings.listMessagePinsSettings(), clientContext);
+    this.listMessagePinsPagedCallable =
+        callableFactory.createPagedCallable(
+            listMessagePinsTransportSettings, settings.listMessagePinsSettings(), clientContext);
+    this.createMessagePinCallable =
+        callableFactory.createUnaryCallable(
+            createMessagePinTransportSettings, settings.createMessagePinSettings(), clientContext);
+    this.deleteMessagePinCallable =
+        callableFactory.createUnaryCallable(
+            deleteMessagePinTransportSettings, settings.deleteMessagePinSettings(), clientContext);
     this.createCustomEmojiCallable =
         callableFactory.createUnaryCallable(
             createCustomEmojiTransportSettings,
@@ -2439,10 +3488,46 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
             updateSpaceReadStateTransportSettings,
             settings.updateSpaceReadStateSettings(),
             clientContext);
+    this.updateThreadReadStateCallable =
+        callableFactory.createUnaryCallable(
+            updateThreadReadStateTransportSettings,
+            settings.updateThreadReadStateSettings(),
+            clientContext);
     this.getThreadReadStateCallable =
         callableFactory.createUnaryCallable(
             getThreadReadStateTransportSettings,
             settings.getThreadReadStateSettings(),
+            clientContext);
+    this.getThreadCallable =
+        callableFactory.createUnaryCallable(
+            getThreadTransportSettings, settings.getThreadSettings(), clientContext);
+    this.updateThreadCallable =
+        callableFactory.createUnaryCallable(
+            updateThreadTransportSettings, settings.updateThreadSettings(), clientContext);
+    this.listThreadsCallable =
+        callableFactory.createUnaryCallable(
+            listThreadsTransportSettings, settings.listThreadsSettings(), clientContext);
+    this.listThreadsPagedCallable =
+        callableFactory.createPagedCallable(
+            listThreadsTransportSettings, settings.listThreadsSettings(), clientContext);
+    this.getAvailabilityCallable =
+        callableFactory.createUnaryCallable(
+            getAvailabilityTransportSettings, settings.getAvailabilitySettings(), clientContext);
+    this.markAsActiveCallable =
+        callableFactory.createUnaryCallable(
+            markAsActiveTransportSettings, settings.markAsActiveSettings(), clientContext);
+    this.markAsAwayCallable =
+        callableFactory.createUnaryCallable(
+            markAsAwayTransportSettings, settings.markAsAwaySettings(), clientContext);
+    this.markAsDoNotDisturbCallable =
+        callableFactory.createUnaryCallable(
+            markAsDoNotDisturbTransportSettings,
+            settings.markAsDoNotDisturbSettings(),
+            clientContext);
+    this.updateAvailabilityCallable =
+        callableFactory.createUnaryCallable(
+            updateAvailabilityTransportSettings,
+            settings.updateAvailabilitySettings(),
             clientContext);
     this.getSpaceEventCallable =
         callableFactory.createUnaryCallable(
@@ -2490,6 +3575,11 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     this.moveSectionItemCallable =
         callableFactory.createUnaryCallable(
             moveSectionItemTransportSettings, settings.moveSectionItemSettings(), clientContext);
+    this.replaceMessageCardsCallable =
+        callableFactory.createUnaryCallable(
+            replaceMessageCardsTransportSettings,
+            settings.replaceMessageCardsSettings(),
+            clientContext);
 
     this.backgroundResources =
         new BackgroundResourceAggregation(clientContext.getBackgroundResources());
@@ -2505,6 +3595,12 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     methodDescriptors.add(getMessageMethodDescriptor);
     methodDescriptors.add(updateMessageMethodDescriptor);
     methodDescriptors.add(deleteMessageMethodDescriptor);
+    methodDescriptors.add(searchMessagesMethodDescriptor);
+    methodDescriptors.add(createStreamMessageMethodDescriptor);
+    methodDescriptors.add(appendStreamMessageContentMethodDescriptor);
+    methodDescriptors.add(updateStreamMessageMethodDescriptor);
+    methodDescriptors.add(commitStreamMessageMethodDescriptor);
+    methodDescriptors.add(deleteStreamMessageMethodDescriptor);
     methodDescriptors.add(getAttachmentMethodDescriptor);
     methodDescriptors.add(uploadAttachmentMethodDescriptor);
     methodDescriptors.add(listSpacesMethodDescriptor);
@@ -2523,13 +3619,25 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     methodDescriptors.add(createReactionMethodDescriptor);
     methodDescriptors.add(listReactionsMethodDescriptor);
     methodDescriptors.add(deleteReactionMethodDescriptor);
+    methodDescriptors.add(listMessagePinsMethodDescriptor);
+    methodDescriptors.add(createMessagePinMethodDescriptor);
+    methodDescriptors.add(deleteMessagePinMethodDescriptor);
     methodDescriptors.add(createCustomEmojiMethodDescriptor);
     methodDescriptors.add(getCustomEmojiMethodDescriptor);
     methodDescriptors.add(listCustomEmojisMethodDescriptor);
     methodDescriptors.add(deleteCustomEmojiMethodDescriptor);
     methodDescriptors.add(getSpaceReadStateMethodDescriptor);
     methodDescriptors.add(updateSpaceReadStateMethodDescriptor);
+    methodDescriptors.add(updateThreadReadStateMethodDescriptor);
     methodDescriptors.add(getThreadReadStateMethodDescriptor);
+    methodDescriptors.add(getThreadMethodDescriptor);
+    methodDescriptors.add(updateThreadMethodDescriptor);
+    methodDescriptors.add(listThreadsMethodDescriptor);
+    methodDescriptors.add(getAvailabilityMethodDescriptor);
+    methodDescriptors.add(markAsActiveMethodDescriptor);
+    methodDescriptors.add(markAsAwayMethodDescriptor);
+    methodDescriptors.add(markAsDoNotDisturbMethodDescriptor);
+    methodDescriptors.add(updateAvailabilityMethodDescriptor);
     methodDescriptors.add(getSpaceEventMethodDescriptor);
     methodDescriptors.add(listSpaceEventsMethodDescriptor);
     methodDescriptors.add(getSpaceNotificationSettingMethodDescriptor);
@@ -2541,6 +3649,7 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
     methodDescriptors.add(positionSectionMethodDescriptor);
     methodDescriptors.add(listSectionItemsMethodDescriptor);
     methodDescriptors.add(moveSectionItemMethodDescriptor);
+    methodDescriptors.add(replaceMessageCardsMethodDescriptor);
     return methodDescriptors;
   }
 
@@ -2588,6 +3697,44 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   @Override
   public UnaryCallable<DeleteMessageRequest, Empty> deleteMessageCallable() {
     return deleteMessageCallable;
+  }
+
+  @Override
+  public UnaryCallable<SearchMessagesRequest, SearchMessagesResponse> searchMessagesCallable() {
+    return searchMessagesCallable;
+  }
+
+  @Override
+  public UnaryCallable<SearchMessagesRequest, SearchMessagesPagedResponse>
+      searchMessagesPagedCallable() {
+    return searchMessagesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateStreamMessageRequest, StreamMessage> createStreamMessageCallable() {
+    return createStreamMessageCallable;
+  }
+
+  @Override
+  public UnaryCallable<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentCallable() {
+    return appendStreamMessageContentCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateStreamMessageRequest, StreamMessage> updateStreamMessageCallable() {
+    return updateStreamMessageCallable;
+  }
+
+  @Override
+  public UnaryCallable<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageCallable() {
+    return commitStreamMessageCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteStreamMessageRequest, Empty> deleteStreamMessageCallable() {
+    return deleteStreamMessageCallable;
   }
 
   @Override
@@ -2705,6 +3852,27 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   }
 
   @Override
+  public UnaryCallable<ListMessagePinsRequest, ListMessagePinsResponse> listMessagePinsCallable() {
+    return listMessagePinsCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListMessagePinsRequest, ListMessagePinsPagedResponse>
+      listMessagePinsPagedCallable() {
+    return listMessagePinsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateMessagePinRequest, MessagePin> createMessagePinCallable() {
+    return createMessagePinCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteMessagePinRequest, Empty> deleteMessagePinCallable() {
+    return deleteMessagePinCallable;
+  }
+
+  @Override
   public UnaryCallable<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiCallable() {
     return createCustomEmojiCallable;
   }
@@ -2742,8 +3910,59 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   }
 
   @Override
+  public UnaryCallable<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateCallable() {
+    return updateThreadReadStateCallable;
+  }
+
+  @Override
   public UnaryCallable<GetThreadReadStateRequest, ThreadReadState> getThreadReadStateCallable() {
     return getThreadReadStateCallable;
+  }
+
+  @Override
+  public UnaryCallable<GetThreadRequest, Thread> getThreadCallable() {
+    return getThreadCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateThreadRequest, Thread> updateThreadCallable() {
+    return updateThreadCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListThreadsRequest, ListThreadsResponse> listThreadsCallable() {
+    return listThreadsCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListThreadsRequest, ListThreadsPagedResponse> listThreadsPagedCallable() {
+    return listThreadsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<GetAvailabilityRequest, Availability> getAvailabilityCallable() {
+    return getAvailabilityCallable;
+  }
+
+  @Override
+  public UnaryCallable<MarkAsActiveRequest, Availability> markAsActiveCallable() {
+    return markAsActiveCallable;
+  }
+
+  @Override
+  public UnaryCallable<MarkAsAwayRequest, Availability> markAsAwayCallable() {
+    return markAsAwayCallable;
+  }
+
+  @Override
+  public UnaryCallable<MarkAsDoNotDisturbRequest, Availability> markAsDoNotDisturbCallable() {
+    return markAsDoNotDisturbCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateAvailabilityRequest, Availability> updateAvailabilityCallable() {
+    return updateAvailabilityCallable;
   }
 
   @Override
@@ -2819,6 +4038,12 @@ public class HttpJsonChatServiceStub extends ChatServiceStub {
   @Override
   public UnaryCallable<MoveSectionItemRequest, MoveSectionItemResponse> moveSectionItemCallable() {
     return moveSectionItemCallable;
+  }
+
+  @Override
+  public UnaryCallable<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsCallable() {
+    return replaceMessageCardsCallable;
   }
 
   @Override

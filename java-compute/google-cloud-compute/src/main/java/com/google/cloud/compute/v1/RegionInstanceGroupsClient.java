@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionInstanceGroups API.
+ *
+ * <p>This client uses RegionInstanceGroups version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
  *     RegionInstanceGroupsClient.create()) {
  *   String project = "project-309310695";
@@ -132,7 +135,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setNamedPortsAsync(SetNamedPortsRegionInstanceGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setNamedPortsAsync(String project, String region, String instanceGroup, RegionInstanceGroupsSetNamedPortsRequest regionInstanceGroupsSetNamedPortsRequestResource)
  *      </ul>
@@ -166,8 +169,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionInstanceGroupsSettings
  * to create(). For example:
@@ -179,13 +183,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionInstanceGroupsSettings regionInstanceGroupsSettings =
  *     RegionInstanceGroupsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionInstanceGroupsClient regionInstanceGroupsClient =
  *     RegionInstanceGroupsClient.create(regionInstanceGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstanceGroupsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -195,11 +202,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionInstanceGroupsSettings regionInstanceGroupsSettings =
  *     RegionInstanceGroupsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionInstanceGroupsClient regionInstanceGroupsClient =
  *     RegionInstanceGroupsClient.create(regionInstanceGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstanceGroupsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -207,7 +217,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionInstanceGroupsClient implements BackgroundResource {
-  private final RegionInstanceGroupsSettings settings;
+  private final @Nullable RegionInstanceGroupsSettings settings;
   private final RegionInstanceGroupsStub stub;
 
   /** Constructs an instance of RegionInstanceGroupsClient with default settings. */
@@ -247,7 +257,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionInstanceGroupsSettings getSettings() {
+  public final @Nullable RegionInstanceGroupsSettings getSettings() {
     return settings;
   }
 
@@ -266,7 +276,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -302,7 +312,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   GetRegionInstanceGroupRequest request =
@@ -324,7 +334,13 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified instance group resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionInstanceGroupsSettings}.
+   *
+   * <p>Returns the specified instance group resource.
    *
    * <p>Sample code:
    *
@@ -333,7 +349,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   GetRegionInstanceGroupRequest request =
@@ -364,7 +380,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -396,7 +412,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   ListRegionInstanceGroupsRequest request =
@@ -407,7 +423,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (InstanceGroup element : regionInstanceGroupsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -433,7 +448,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   ListRegionInstanceGroupsRequest request =
@@ -444,7 +459,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<InstanceGroup> future =
    *       regionInstanceGroupsClient.listPagedCallable().futureCall(request);
@@ -462,7 +476,14 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of instance group resources contained within the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionInstanceGroupsSettings}.
+   *
+   * <p>Retrieves the list of instance group resources contained within the specified region.
    *
    * <p>Sample code:
    *
@@ -471,7 +492,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   ListRegionInstanceGroupsRequest request =
@@ -482,7 +503,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     RegionInstanceGroupList response = regionInstanceGroupsClient.listCallable().call(request);
@@ -517,7 +537,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -571,7 +591,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   ListInstancesRegionInstanceGroupsRequest request =
@@ -585,7 +605,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    *           .setRegion("region-934795532")
    *           .setRegionInstanceGroupsListInstancesRequestResource(
    *               RegionInstanceGroupsListInstancesRequest.newBuilder().build())
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (InstanceWithNamedPorts element :
    *       regionInstanceGroupsClient.listInstances(request).iterateAll()) {
@@ -615,7 +634,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   ListInstancesRegionInstanceGroupsRequest request =
@@ -629,7 +648,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    *           .setRegion("region-934795532")
    *           .setRegionInstanceGroupsListInstancesRequestResource(
    *               RegionInstanceGroupsListInstancesRequest.newBuilder().build())
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<InstanceWithNamedPorts> future =
    *       regionInstanceGroupsClient.listInstancesPagedCallable().futureCall(request);
@@ -647,7 +665,14 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the instances in the specified instance group and displays information about the named
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionInstanceGroupsSettings}.
+   *
+   * <p>Lists the instances in the specified instance group and displays information about the named
    * ports. Depending on the specified options, this method can list all instances or only the
    * instances that are running. The orderBy query parameter is not supported.
    *
@@ -658,7 +683,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   ListInstancesRegionInstanceGroupsRequest request =
@@ -672,7 +697,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    *           .setRegion("region-934795532")
    *           .setRegionInstanceGroupsListInstancesRequestResource(
    *               RegionInstanceGroupsListInstancesRequest.newBuilder().build())
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     RegionInstanceGroupsListInstances response =
@@ -700,6 +724,16 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
   /**
    * Sets the named ports for the specified regional instance group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -707,7 +741,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -727,7 +761,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * @param region Name of the region scoping this request.
    * @param instanceGroup The name of the regional instance group where the named ports are updated.
    * @param regionInstanceGroupsSetNamedPortsRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setNamedPortsAsync(
       String project,
@@ -749,6 +782,16 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
   /**
    * Sets the named ports for the specified regional instance group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -756,7 +799,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   SetNamedPortsRegionInstanceGroupRequest request =
@@ -773,7 +816,6 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setNamedPortsAsync(
       SetNamedPortsRegionInstanceGroupRequest request) {
@@ -782,7 +824,16 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the named ports for the specified regional instance group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setNamedPortsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Sets the named ports for the specified regional instance group.
    *
    * <p>Sample code:
    *
@@ -791,7 +842,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   SetNamedPortsRegionInstanceGroupRequest request =
@@ -817,7 +868,15 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the named ports for the specified regional instance group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setNamedPortsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupsSettings}.
+   *
+   * <p>Sets the named ports for the specified regional instance group.
    *
    * <p>Sample code:
    *
@@ -826,7 +885,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   SetNamedPortsRegionInstanceGroupRequest request =
@@ -861,7 +920,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -907,7 +966,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   TestIamPermissionsRegionInstanceGroupRequest request =
@@ -931,7 +990,14 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionInstanceGroupsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -940,7 +1006,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupsClient regionInstanceGroupsClient =
    *     RegionInstanceGroupsClient.create()) {
    *   TestIamPermissionsRegionInstanceGroupRequest request =
@@ -1020,9 +1086,10 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
           ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup, ListPage> {
 
     private ListPage(
-        PageContext<ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup>
+        @Nullable
+            PageContext<ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup>
             context,
-        RegionInstanceGroupList response) {
+        @Nullable RegionInstanceGroupList response) {
       super(context, response);
     }
 
@@ -1032,15 +1099,17 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup>
+        @Nullable
+            PageContext<ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup>
             context,
-        RegionInstanceGroupList response) {
+        @Nullable RegionInstanceGroupList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup>
+        @Nullable
+            PageContext<ListRegionInstanceGroupsRequest, RegionInstanceGroupList, InstanceGroup>
             context,
         ApiFuture<RegionInstanceGroupList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1055,7 +1124,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1064,7 +1133,8 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1105,12 +1175,13 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
           ListInstancesPage> {
 
     private ListInstancesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInstancesRegionInstanceGroupsRequest,
                 RegionInstanceGroupsListInstances,
                 InstanceWithNamedPorts>
             context,
-        RegionInstanceGroupsListInstances response) {
+        @Nullable RegionInstanceGroupsListInstances response) {
       super(context, response);
     }
 
@@ -1120,18 +1191,20 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
     @Override
     protected ListInstancesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInstancesRegionInstanceGroupsRequest,
                 RegionInstanceGroupsListInstances,
                 InstanceWithNamedPorts>
             context,
-        RegionInstanceGroupsListInstances response) {
+        @Nullable RegionInstanceGroupsListInstances response) {
       return new ListInstancesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInstancesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInstancesRegionInstanceGroupsRequest,
                 RegionInstanceGroupsListInstances,
                 InstanceWithNamedPorts>
@@ -1149,7 +1222,8 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
           ListInstancesPage,
           ListInstancesFixedSizeCollection> {
 
-    private ListInstancesFixedSizeCollection(List<ListInstancesPage> pages, int collectionSize) {
+    private ListInstancesFixedSizeCollection(
+        @Nullable List<ListInstancesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1159,7 +1233,7 @@ public class RegionInstanceGroupsClient implements BackgroundResource {
 
     @Override
     protected ListInstancesFixedSizeCollection createCollection(
-        List<ListInstancesPage> pages, int collectionSize) {
+        @Nullable List<ListInstancesPage> pages, int collectionSize) {
       return new ListInstancesFixedSizeCollection(pages, collectionSize);
     }
   }

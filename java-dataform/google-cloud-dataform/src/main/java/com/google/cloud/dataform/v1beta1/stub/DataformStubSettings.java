@@ -17,6 +17,8 @@
 package com.google.cloud.dataform.v1beta1.stub;
 
 import static com.google.cloud.dataform.v1beta1.DataformClient.FetchRepositoryHistoryPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceBranchesPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceHistoryPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListCompilationResultsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListLocationsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListReleaseConfigsPagedResponse;
@@ -65,8 +67,10 @@ import com.google.api.gax.rpc.StubSettings;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
+import com.google.cloud.dataform.v1beta1.BranchMetadata;
 import com.google.cloud.dataform.v1beta1.CancelWorkflowInvocationRequest;
 import com.google.cloud.dataform.v1beta1.CancelWorkflowInvocationResponse;
+import com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest;
 import com.google.cloud.dataform.v1beta1.CommitLogEntry;
 import com.google.cloud.dataform.v1beta1.CommitRepositoryChangesRequest;
 import com.google.cloud.dataform.v1beta1.CommitRepositoryChangesResponse;
@@ -77,6 +81,7 @@ import com.google.cloud.dataform.v1beta1.CompilationResultAction;
 import com.google.cloud.dataform.v1beta1.ComputeRepositoryAccessTokenStatusRequest;
 import com.google.cloud.dataform.v1beta1.ComputeRepositoryAccessTokenStatusResponse;
 import com.google.cloud.dataform.v1beta1.Config;
+import com.google.cloud.dataform.v1beta1.CreateCompilationResultMetadata;
 import com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest;
 import com.google.cloud.dataform.v1beta1.CreateFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateReleaseConfigRequest;
@@ -84,7 +89,10 @@ import com.google.cloud.dataform.v1beta1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1beta1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1beta1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest;
+import com.google.cloud.dataform.v1beta1.DeleteBranchRequest;
+import com.google.cloud.dataform.v1beta1.DeleteBranchResponse;
 import com.google.cloud.dataform.v1beta1.DeleteFolderRequest;
 import com.google.cloud.dataform.v1beta1.DeleteFolderTreeMetadata;
 import com.google.cloud.dataform.v1beta1.DeleteFolderTreeRequest;
@@ -99,6 +107,8 @@ import com.google.cloud.dataform.v1beta1.DeleteWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkflowInvocationRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkspaceRequest;
 import com.google.cloud.dataform.v1beta1.DirectoryEntry;
+import com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest;
+import com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse;
 import com.google.cloud.dataform.v1beta1.FetchFileDiffRequest;
 import com.google.cloud.dataform.v1beta1.FetchFileDiffResponse;
 import com.google.cloud.dataform.v1beta1.FetchFileGitStatusesRequest;
@@ -109,6 +119,10 @@ import com.google.cloud.dataform.v1beta1.FetchRemoteBranchesRequest;
 import com.google.cloud.dataform.v1beta1.FetchRemoteBranchesResponse;
 import com.google.cloud.dataform.v1beta1.FetchRepositoryHistoryRequest;
 import com.google.cloud.dataform.v1beta1.FetchRepositoryHistoryResponse;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse;
 import com.google.cloud.dataform.v1beta1.Folder;
 import com.google.cloud.dataform.v1beta1.GetCompilationResultRequest;
 import com.google.cloud.dataform.v1beta1.GetConfigRequest;
@@ -178,6 +192,8 @@ import com.google.cloud.dataform.v1beta1.SearchFilesResponse;
 import com.google.cloud.dataform.v1beta1.SearchResult;
 import com.google.cloud.dataform.v1beta1.SearchTeamFoldersRequest;
 import com.google.cloud.dataform.v1beta1.SearchTeamFoldersResponse;
+import com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest;
+import com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse;
 import com.google.cloud.dataform.v1beta1.TeamFolder;
 import com.google.cloud.dataform.v1beta1.UpdateConfigRequest;
 import com.google.cloud.dataform.v1beta1.UpdateFolderRequest;
@@ -211,6 +227,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -227,8 +244,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getTeamFolder:
  *
  * <pre>{@code
@@ -236,7 +253,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataformStubSettings.Builder dataformSettingsBuilder = DataformStubSettings.newBuilder();
  * dataformSettingsBuilder
  *     .getTeamFolderSettings()
@@ -257,20 +274,22 @@ import org.jspecify.annotations.NullMarked;
  * DataformStubSettings dataformSettings = dataformSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for deleteTeamFolderTree:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * deleteTeamFolderTree:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataformStubSettings.Builder dataformSettingsBuilder = DataformStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -373,17 +392,39 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings;
   private final UnaryCallSettings<GetWorkspaceRequest, Workspace> getWorkspaceSettings;
   private final UnaryCallSettings<CreateWorkspaceRequest, Workspace> createWorkspaceSettings;
+  private final UnaryCallSettings<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningSettings;
+  private final OperationCallSettings<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationSettings;
   private final UnaryCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings;
   private final UnaryCallSettings<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
       installNpmPackagesSettings;
   private final UnaryCallSettings<PullGitCommitsRequest, PullGitCommitsResponse>
       pullGitCommitsSettings;
+  private final UnaryCallSettings<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsSettings;
+  private final PagedCallSettings<
+          FetchWorkspaceBranchesRequest,
+          FetchWorkspaceBranchesResponse,
+          FetchWorkspaceBranchesPagedResponse>
+      fetchWorkspaceBranchesSettings;
+  private final UnaryCallSettings<DeleteBranchRequest, DeleteBranchResponse> deleteBranchSettings;
+  private final UnaryCallSettings<CheckoutWorkspaceBranchRequest, Empty>
+      checkoutWorkspaceBranchSettings;
+  private final UnaryCallSettings<
+          FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchSettings;
   private final UnaryCallSettings<PushGitCommitsRequest, PushGitCommitsResponse>
       pushGitCommitsSettings;
   private final UnaryCallSettings<FetchFileGitStatusesRequest, FetchFileGitStatusesResponse>
       fetchFileGitStatusesSettings;
   private final UnaryCallSettings<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindSettings;
+  private final PagedCallSettings<
+          FetchWorkspaceHistoryRequest,
+          FetchWorkspaceHistoryResponse,
+          FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistorySettings;
   private final UnaryCallSettings<CommitWorkspaceChangesRequest, CommitWorkspaceChangesResponse>
       commitWorkspaceChangesSettings;
   private final UnaryCallSettings<ResetWorkspaceChangesRequest, ResetWorkspaceChangesResponse>
@@ -425,6 +466,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       getCompilationResultSettings;
   private final UnaryCallSettings<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultSettings;
+  private final UnaryCallSettings<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningSettings;
+  private final OperationCallSettings<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationSettings;
   private final PagedCallSettings<
           QueryCompilationResultActionsRequest,
           QueryCompilationResultActionsResponse,
@@ -800,6 +846,86 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
             @Override
             public Iterable<Workspace> extractResources(ListWorkspacesResponse payload) {
               return payload.getWorkspacesList();
+            }
+          };
+
+  private static final PagedListDescriptor<
+          FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse, BranchMetadata>
+      FETCH_WORKSPACE_BRANCHES_PAGE_STR_DESC =
+          new PagedListDescriptor<
+              FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse, BranchMetadata>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public FetchWorkspaceBranchesRequest injectToken(
+                FetchWorkspaceBranchesRequest payload, String token) {
+              return FetchWorkspaceBranchesRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public FetchWorkspaceBranchesRequest injectPageSize(
+                FetchWorkspaceBranchesRequest payload, int pageSize) {
+              return FetchWorkspaceBranchesRequest.newBuilder(payload)
+                  .setPageSize(pageSize)
+                  .build();
+            }
+
+            @Override
+            public Integer extractPageSize(FetchWorkspaceBranchesRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(FetchWorkspaceBranchesResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<BranchMetadata> extractResources(
+                FetchWorkspaceBranchesResponse payload) {
+              return payload.getBranchesList();
+            }
+          };
+
+  private static final PagedListDescriptor<
+          FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>
+      FETCH_WORKSPACE_HISTORY_PAGE_STR_DESC =
+          new PagedListDescriptor<
+              FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public FetchWorkspaceHistoryRequest injectToken(
+                FetchWorkspaceHistoryRequest payload, String token) {
+              return FetchWorkspaceHistoryRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public FetchWorkspaceHistoryRequest injectPageSize(
+                FetchWorkspaceHistoryRequest payload, int pageSize) {
+              return FetchWorkspaceHistoryRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(FetchWorkspaceHistoryRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(FetchWorkspaceHistoryResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<CommitLogEntry> extractResources(
+                FetchWorkspaceHistoryResponse payload) {
+              return payload.getCommitsList();
             }
           };
 
@@ -1362,6 +1488,55 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
           };
 
   private static final PagedListResponseFactory<
+          FetchWorkspaceBranchesRequest,
+          FetchWorkspaceBranchesResponse,
+          FetchWorkspaceBranchesPagedResponse>
+      FETCH_WORKSPACE_BRANCHES_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              FetchWorkspaceBranchesRequest,
+              FetchWorkspaceBranchesResponse,
+              FetchWorkspaceBranchesPagedResponse>() {
+            @Override
+            public ApiFuture<FetchWorkspaceBranchesPagedResponse> getFuturePagedResponse(
+                UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+                    callable,
+                FetchWorkspaceBranchesRequest request,
+                ApiCallContext context,
+                ApiFuture<FetchWorkspaceBranchesResponse> futureResponse) {
+              PageContext<
+                      FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse, BranchMetadata>
+                  pageContext =
+                      PageContext.create(
+                          callable, FETCH_WORKSPACE_BRANCHES_PAGE_STR_DESC, request, context);
+              return FetchWorkspaceBranchesPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          FetchWorkspaceHistoryRequest,
+          FetchWorkspaceHistoryResponse,
+          FetchWorkspaceHistoryPagedResponse>
+      FETCH_WORKSPACE_HISTORY_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              FetchWorkspaceHistoryRequest,
+              FetchWorkspaceHistoryResponse,
+              FetchWorkspaceHistoryPagedResponse>() {
+            @Override
+            public ApiFuture<FetchWorkspaceHistoryPagedResponse> getFuturePagedResponse(
+                UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse> callable,
+                FetchWorkspaceHistoryRequest request,
+                ApiCallContext context,
+                ApiFuture<FetchWorkspaceHistoryResponse> futureResponse) {
+              PageContext<
+                      FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse, CommitLogEntry>
+                  pageContext =
+                      PageContext.create(
+                          callable, FETCH_WORKSPACE_HISTORY_PAGE_STR_DESC, request, context);
+              return FetchWorkspaceHistoryPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
           QueryDirectoryContentsRequest,
           QueryDirectoryContentsResponse,
           QueryDirectoryContentsPagedResponse>
@@ -1799,6 +1974,17 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     return createWorkspaceSettings;
   }
 
+  /** Returns the object with the settings used for calls to createWorkspaceLongRunning. */
+  public UnaryCallSettings<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningSettings() {
+    return createWorkspaceLongRunningSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createWorkspaceLongRunning. */
+  public OperationCallSettings<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationSettings() {
+    return createWorkspaceLongRunningOperationSettings;
+  }
+
   /** Returns the object with the settings used for calls to deleteWorkspace. */
   public UnaryCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings() {
     return deleteWorkspaceSettings;
@@ -1813,6 +1999,38 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
   /** Returns the object with the settings used for calls to pullGitCommits. */
   public UnaryCallSettings<PullGitCommitsRequest, PullGitCommitsResponse> pullGitCommitsSettings() {
     return pullGitCommitsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to syncWorkspaceRefs. */
+  public UnaryCallSettings<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsSettings() {
+    return syncWorkspaceRefsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to fetchWorkspaceBranches. */
+  public PagedCallSettings<
+          FetchWorkspaceBranchesRequest,
+          FetchWorkspaceBranchesResponse,
+          FetchWorkspaceBranchesPagedResponse>
+      fetchWorkspaceBranchesSettings() {
+    return fetchWorkspaceBranchesSettings;
+  }
+
+  /** Returns the object with the settings used for calls to deleteBranch. */
+  public UnaryCallSettings<DeleteBranchRequest, DeleteBranchResponse> deleteBranchSettings() {
+    return deleteBranchSettings;
+  }
+
+  /** Returns the object with the settings used for calls to checkoutWorkspaceBranch. */
+  public UnaryCallSettings<CheckoutWorkspaceBranchRequest, Empty>
+      checkoutWorkspaceBranchSettings() {
+    return checkoutWorkspaceBranchSettings;
+  }
+
+  /** Returns the object with the settings used for calls to fetchCurrentWorkspaceBranch. */
+  public UnaryCallSettings<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchSettings() {
+    return fetchCurrentWorkspaceBranchSettings;
   }
 
   /** Returns the object with the settings used for calls to pushGitCommits. */
@@ -1830,6 +2048,15 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
   public UnaryCallSettings<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindSettings() {
     return fetchGitAheadBehindSettings;
+  }
+
+  /** Returns the object with the settings used for calls to fetchWorkspaceHistory. */
+  public PagedCallSettings<
+          FetchWorkspaceHistoryRequest,
+          FetchWorkspaceHistoryResponse,
+          FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistorySettings() {
+    return fetchWorkspaceHistorySettings;
   }
 
   /** Returns the object with the settings used for calls to commitWorkspaceChanges. */
@@ -1948,6 +2175,19 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
   public UnaryCallSettings<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultSettings() {
     return createCompilationResultSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createCompilationResultLongRunning. */
+  public UnaryCallSettings<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningSettings() {
+    return createCompilationResultLongRunningSettings;
+  }
+
+  /** Returns the object with the settings used for calls to createCompilationResultLongRunning. */
+  public OperationCallSettings<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationSettings() {
+    return createCompilationResultLongRunningOperationSettings;
   }
 
   /** Returns the object with the settings used for calls to queryCompilationResultActions. */
@@ -2164,7 +2404,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -2217,12 +2457,23 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     listWorkspacesSettings = settingsBuilder.listWorkspacesSettings().build();
     getWorkspaceSettings = settingsBuilder.getWorkspaceSettings().build();
     createWorkspaceSettings = settingsBuilder.createWorkspaceSettings().build();
+    createWorkspaceLongRunningSettings =
+        settingsBuilder.createWorkspaceLongRunningSettings().build();
+    createWorkspaceLongRunningOperationSettings =
+        settingsBuilder.createWorkspaceLongRunningOperationSettings().build();
     deleteWorkspaceSettings = settingsBuilder.deleteWorkspaceSettings().build();
     installNpmPackagesSettings = settingsBuilder.installNpmPackagesSettings().build();
     pullGitCommitsSettings = settingsBuilder.pullGitCommitsSettings().build();
+    syncWorkspaceRefsSettings = settingsBuilder.syncWorkspaceRefsSettings().build();
+    fetchWorkspaceBranchesSettings = settingsBuilder.fetchWorkspaceBranchesSettings().build();
+    deleteBranchSettings = settingsBuilder.deleteBranchSettings().build();
+    checkoutWorkspaceBranchSettings = settingsBuilder.checkoutWorkspaceBranchSettings().build();
+    fetchCurrentWorkspaceBranchSettings =
+        settingsBuilder.fetchCurrentWorkspaceBranchSettings().build();
     pushGitCommitsSettings = settingsBuilder.pushGitCommitsSettings().build();
     fetchFileGitStatusesSettings = settingsBuilder.fetchFileGitStatusesSettings().build();
     fetchGitAheadBehindSettings = settingsBuilder.fetchGitAheadBehindSettings().build();
+    fetchWorkspaceHistorySettings = settingsBuilder.fetchWorkspaceHistorySettings().build();
     commitWorkspaceChangesSettings = settingsBuilder.commitWorkspaceChangesSettings().build();
     resetWorkspaceChangesSettings = settingsBuilder.resetWorkspaceChangesSettings().build();
     fetchFileDiffSettings = settingsBuilder.fetchFileDiffSettings().build();
@@ -2243,6 +2494,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     listCompilationResultsSettings = settingsBuilder.listCompilationResultsSettings().build();
     getCompilationResultSettings = settingsBuilder.getCompilationResultSettings().build();
     createCompilationResultSettings = settingsBuilder.createCompilationResultSettings().build();
+    createCompilationResultLongRunningSettings =
+        settingsBuilder.createCompilationResultLongRunningSettings().build();
+    createCompilationResultLongRunningOperationSettings =
+        settingsBuilder.createCompilationResultLongRunningOperationSettings().build();
     queryCompilationResultActionsSettings =
         settingsBuilder.queryCompilationResultActionsSettings().build();
     listWorkflowConfigsSettings = settingsBuilder.listWorkflowConfigsSettings().build();
@@ -2368,11 +2623,30 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     private final UnaryCallSettings.Builder<GetWorkspaceRequest, Workspace> getWorkspaceSettings;
     private final UnaryCallSettings.Builder<CreateWorkspaceRequest, Workspace>
         createWorkspaceSettings;
+    private final UnaryCallSettings.Builder<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningSettings;
+    private final OperationCallSettings.Builder<
+            CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+        createWorkspaceLongRunningOperationSettings;
     private final UnaryCallSettings.Builder<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings;
     private final UnaryCallSettings.Builder<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
         installNpmPackagesSettings;
     private final UnaryCallSettings.Builder<PullGitCommitsRequest, PullGitCommitsResponse>
         pullGitCommitsSettings;
+    private final UnaryCallSettings.Builder<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+        syncWorkspaceRefsSettings;
+    private final PagedCallSettings.Builder<
+            FetchWorkspaceBranchesRequest,
+            FetchWorkspaceBranchesResponse,
+            FetchWorkspaceBranchesPagedResponse>
+        fetchWorkspaceBranchesSettings;
+    private final UnaryCallSettings.Builder<DeleteBranchRequest, DeleteBranchResponse>
+        deleteBranchSettings;
+    private final UnaryCallSettings.Builder<CheckoutWorkspaceBranchRequest, Empty>
+        checkoutWorkspaceBranchSettings;
+    private final UnaryCallSettings.Builder<
+            FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+        fetchCurrentWorkspaceBranchSettings;
     private final UnaryCallSettings.Builder<PushGitCommitsRequest, PushGitCommitsResponse>
         pushGitCommitsSettings;
     private final UnaryCallSettings.Builder<
@@ -2380,6 +2654,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
         fetchFileGitStatusesSettings;
     private final UnaryCallSettings.Builder<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
         fetchGitAheadBehindSettings;
+    private final PagedCallSettings.Builder<
+            FetchWorkspaceHistoryRequest,
+            FetchWorkspaceHistoryResponse,
+            FetchWorkspaceHistoryPagedResponse>
+        fetchWorkspaceHistorySettings;
     private final UnaryCallSettings.Builder<
             CommitWorkspaceChangesRequest, CommitWorkspaceChangesResponse>
         commitWorkspaceChangesSettings;
@@ -2427,6 +2706,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
         getCompilationResultSettings;
     private final UnaryCallSettings.Builder<CreateCompilationResultRequest, CompilationResult>
         createCompilationResultSettings;
+    private final UnaryCallSettings.Builder<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningSettings;
+    private final OperationCallSettings.Builder<
+            CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+        createCompilationResultLongRunningOperationSettings;
     private final PagedCallSettings.Builder<
             QueryCompilationResultActionsRequest,
             QueryCompilationResultActionsResponse,
@@ -2498,7 +2782,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       getTeamFolderSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -2542,12 +2826,22 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings = PagedCallSettings.newBuilder(LIST_WORKSPACES_PAGE_STR_FACT);
       getWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createWorkspaceLongRunningSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createWorkspaceLongRunningOperationSettings = OperationCallSettings.newBuilder();
       deleteWorkspaceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       installNpmPackagesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       pullGitCommitsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      syncWorkspaceRefsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      fetchWorkspaceBranchesSettings =
+          PagedCallSettings.newBuilder(FETCH_WORKSPACE_BRANCHES_PAGE_STR_FACT);
+      deleteBranchSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      checkoutWorkspaceBranchSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      fetchCurrentWorkspaceBranchSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       pushGitCommitsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       fetchFileGitStatusesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       fetchGitAheadBehindSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      fetchWorkspaceHistorySettings =
+          PagedCallSettings.newBuilder(FETCH_WORKSPACE_HISTORY_PAGE_STR_FACT);
       commitWorkspaceChangesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       resetWorkspaceChangesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       fetchFileDiffSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -2570,6 +2864,8 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
           PagedCallSettings.newBuilder(LIST_COMPILATION_RESULTS_PAGE_STR_FACT);
       getCompilationResultSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCompilationResultSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createCompilationResultLongRunningSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      createCompilationResultLongRunningOperationSettings = OperationCallSettings.newBuilder();
       queryCompilationResultActionsSettings =
           PagedCallSettings.newBuilder(QUERY_COMPILATION_RESULT_ACTIONS_PAGE_STR_FACT);
       listWorkflowConfigsSettings =
@@ -2627,12 +2923,19 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listWorkspacesSettings,
               getWorkspaceSettings,
               createWorkspaceSettings,
+              createWorkspaceLongRunningSettings,
               deleteWorkspaceSettings,
               installNpmPackagesSettings,
               pullGitCommitsSettings,
+              syncWorkspaceRefsSettings,
+              fetchWorkspaceBranchesSettings,
+              deleteBranchSettings,
+              checkoutWorkspaceBranchSettings,
+              fetchCurrentWorkspaceBranchSettings,
               pushGitCommitsSettings,
               fetchFileGitStatusesSettings,
               fetchGitAheadBehindSettings,
+              fetchWorkspaceHistorySettings,
               commitWorkspaceChangesSettings,
               resetWorkspaceChangesSettings,
               fetchFileDiffSettings,
@@ -2653,6 +2956,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listCompilationResultsSettings,
               getCompilationResultSettings,
               createCompilationResultSettings,
+              createCompilationResultLongRunningSettings,
               queryCompilationResultActionsSettings,
               listWorkflowConfigsSettings,
               getWorkflowConfigSettings,
@@ -2719,12 +3023,22 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listWorkspacesSettings = settings.listWorkspacesSettings.toBuilder();
       getWorkspaceSettings = settings.getWorkspaceSettings.toBuilder();
       createWorkspaceSettings = settings.createWorkspaceSettings.toBuilder();
+      createWorkspaceLongRunningSettings = settings.createWorkspaceLongRunningSettings.toBuilder();
+      createWorkspaceLongRunningOperationSettings =
+          settings.createWorkspaceLongRunningOperationSettings.toBuilder();
       deleteWorkspaceSettings = settings.deleteWorkspaceSettings.toBuilder();
       installNpmPackagesSettings = settings.installNpmPackagesSettings.toBuilder();
       pullGitCommitsSettings = settings.pullGitCommitsSettings.toBuilder();
+      syncWorkspaceRefsSettings = settings.syncWorkspaceRefsSettings.toBuilder();
+      fetchWorkspaceBranchesSettings = settings.fetchWorkspaceBranchesSettings.toBuilder();
+      deleteBranchSettings = settings.deleteBranchSettings.toBuilder();
+      checkoutWorkspaceBranchSettings = settings.checkoutWorkspaceBranchSettings.toBuilder();
+      fetchCurrentWorkspaceBranchSettings =
+          settings.fetchCurrentWorkspaceBranchSettings.toBuilder();
       pushGitCommitsSettings = settings.pushGitCommitsSettings.toBuilder();
       fetchFileGitStatusesSettings = settings.fetchFileGitStatusesSettings.toBuilder();
       fetchGitAheadBehindSettings = settings.fetchGitAheadBehindSettings.toBuilder();
+      fetchWorkspaceHistorySettings = settings.fetchWorkspaceHistorySettings.toBuilder();
       commitWorkspaceChangesSettings = settings.commitWorkspaceChangesSettings.toBuilder();
       resetWorkspaceChangesSettings = settings.resetWorkspaceChangesSettings.toBuilder();
       fetchFileDiffSettings = settings.fetchFileDiffSettings.toBuilder();
@@ -2745,6 +3059,10 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       listCompilationResultsSettings = settings.listCompilationResultsSettings.toBuilder();
       getCompilationResultSettings = settings.getCompilationResultSettings.toBuilder();
       createCompilationResultSettings = settings.createCompilationResultSettings.toBuilder();
+      createCompilationResultLongRunningSettings =
+          settings.createCompilationResultLongRunningSettings.toBuilder();
+      createCompilationResultLongRunningOperationSettings =
+          settings.createCompilationResultLongRunningOperationSettings.toBuilder();
       queryCompilationResultActionsSettings =
           settings.queryCompilationResultActionsSettings.toBuilder();
       listWorkflowConfigsSettings = settings.listWorkflowConfigsSettings.toBuilder();
@@ -2800,12 +3118,19 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listWorkspacesSettings,
               getWorkspaceSettings,
               createWorkspaceSettings,
+              createWorkspaceLongRunningSettings,
               deleteWorkspaceSettings,
               installNpmPackagesSettings,
               pullGitCommitsSettings,
+              syncWorkspaceRefsSettings,
+              fetchWorkspaceBranchesSettings,
+              deleteBranchSettings,
+              checkoutWorkspaceBranchSettings,
+              fetchCurrentWorkspaceBranchSettings,
               pushGitCommitsSettings,
               fetchFileGitStatusesSettings,
               fetchGitAheadBehindSettings,
+              fetchWorkspaceHistorySettings,
               commitWorkspaceChangesSettings,
               resetWorkspaceChangesSettings,
               fetchFileDiffSettings,
@@ -2826,6 +3151,7 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               listCompilationResultsSettings,
               getCompilationResultSettings,
               createCompilationResultSettings,
+              createCompilationResultLongRunningSettings,
               queryCompilationResultActionsSettings,
               listWorkflowConfigsSettings,
               getWorkflowConfigSettings,
@@ -3028,6 +3354,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
+          .createWorkspaceLongRunningSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
           .deleteWorkspaceSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
@@ -3043,6 +3374,31 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
+          .syncWorkspaceRefsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .fetchWorkspaceBranchesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .deleteBranchSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .checkoutWorkspaceBranchSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .fetchCurrentWorkspaceBranchSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
           .pushGitCommitsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
@@ -3054,6 +3410,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
 
       builder
           .fetchGitAheadBehindSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .fetchWorkspaceHistorySettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -3154,6 +3515,11 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
 
       builder
           .createCompilationResultSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .createCompilationResultLongRunningSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -3362,6 +3728,55 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
               ProtoOperationTransformers.ResponseTransformer.create(Empty.class))
           .setMetadataTransformer(
               ProtoOperationTransformers.MetadataTransformer.create(MoveRepositoryMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .createWorkspaceLongRunningOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateWorkspaceRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Workspace.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(CreateWorkspaceMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .createCompilationResultLongRunningOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<CreateCompilationResultRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(CompilationResult.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(
+                  CreateCompilationResultMetadata.class))
           .setPollingAlgorithm(
               OperationTimedPollAlgorithm.create(
                   RetrySettings.newBuilder()
@@ -3622,6 +4037,18 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
       return createWorkspaceSettings;
     }
 
+    /** Returns the builder for the settings used for calls to createWorkspaceLongRunning. */
+    public UnaryCallSettings.Builder<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningSettings() {
+      return createWorkspaceLongRunningSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to createWorkspaceLongRunning. */
+    public OperationCallSettings.Builder<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+        createWorkspaceLongRunningOperationSettings() {
+      return createWorkspaceLongRunningOperationSettings;
+    }
+
     /** Returns the builder for the settings used for calls to deleteWorkspace. */
     public UnaryCallSettings.Builder<DeleteWorkspaceRequest, Empty> deleteWorkspaceSettings() {
       return deleteWorkspaceSettings;
@@ -3637,6 +4064,40 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     public UnaryCallSettings.Builder<PullGitCommitsRequest, PullGitCommitsResponse>
         pullGitCommitsSettings() {
       return pullGitCommitsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to syncWorkspaceRefs. */
+    public UnaryCallSettings.Builder<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+        syncWorkspaceRefsSettings() {
+      return syncWorkspaceRefsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to fetchWorkspaceBranches. */
+    public PagedCallSettings.Builder<
+            FetchWorkspaceBranchesRequest,
+            FetchWorkspaceBranchesResponse,
+            FetchWorkspaceBranchesPagedResponse>
+        fetchWorkspaceBranchesSettings() {
+      return fetchWorkspaceBranchesSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to deleteBranch. */
+    public UnaryCallSettings.Builder<DeleteBranchRequest, DeleteBranchResponse>
+        deleteBranchSettings() {
+      return deleteBranchSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to checkoutWorkspaceBranch. */
+    public UnaryCallSettings.Builder<CheckoutWorkspaceBranchRequest, Empty>
+        checkoutWorkspaceBranchSettings() {
+      return checkoutWorkspaceBranchSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to fetchCurrentWorkspaceBranch. */
+    public UnaryCallSettings.Builder<
+            FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+        fetchCurrentWorkspaceBranchSettings() {
+      return fetchCurrentWorkspaceBranchSettings;
     }
 
     /** Returns the builder for the settings used for calls to pushGitCommits. */
@@ -3655,6 +4116,15 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     public UnaryCallSettings.Builder<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
         fetchGitAheadBehindSettings() {
       return fetchGitAheadBehindSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to fetchWorkspaceHistory. */
+    public PagedCallSettings.Builder<
+            FetchWorkspaceHistoryRequest,
+            FetchWorkspaceHistoryResponse,
+            FetchWorkspaceHistoryPagedResponse>
+        fetchWorkspaceHistorySettings() {
+      return fetchWorkspaceHistorySettings;
     }
 
     /** Returns the builder for the settings used for calls to commitWorkspaceChanges. */
@@ -3779,6 +4249,23 @@ public class DataformStubSettings extends StubSettings<DataformStubSettings> {
     public UnaryCallSettings.Builder<CreateCompilationResultRequest, CompilationResult>
         createCompilationResultSettings() {
       return createCompilationResultSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to createCompilationResultLongRunning.
+     */
+    public UnaryCallSettings.Builder<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningSettings() {
+      return createCompilationResultLongRunningSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to createCompilationResultLongRunning.
+     */
+    public OperationCallSettings.Builder<
+            CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+        createCompilationResultLongRunningOperationSettings() {
+      return createCompilationResultLongRunningOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to queryCompilationResultActions. */

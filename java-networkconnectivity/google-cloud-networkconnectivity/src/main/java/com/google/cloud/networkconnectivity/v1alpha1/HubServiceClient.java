@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -54,7 +55,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
  *   HubName name = HubName.of("[PROJECT]", "[HUB]");
  *   Hub response = hubServiceClient.getHub(name);
@@ -118,7 +119,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createHubAsync(CreateHubRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHubAsync(LocationName parent, Hub hub, String hubId)
  *           <li><p> createHubAsync(String parent, Hub hub, String hubId)
@@ -138,7 +139,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateHubAsync(UpdateHubRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHubAsync(Hub hub, FieldMask updateMask)
  *      </ul>
@@ -157,7 +158,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteHubAsync(DeleteHubRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHubAsync(HubName name)
  *           <li><p> deleteHubAsync(String name)
@@ -216,7 +217,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSpokeAsync(CreateSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSpokeAsync(LocationName parent, Spoke spoke, String spokeId)
  *           <li><p> createSpokeAsync(String parent, Spoke spoke, String spokeId)
@@ -236,7 +237,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSpokeAsync(UpdateSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSpokeAsync(Spoke spoke, FieldMask updateMask)
  *      </ul>
@@ -255,7 +256,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSpokeAsync(DeleteSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSpokeAsync(SpokeName name)
  *           <li><p> deleteSpokeAsync(String name)
@@ -272,8 +273,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of HubServiceSettings to
  * create(). For example:
@@ -285,12 +287,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HubServiceSettings hubServiceSettings =
  *     HubServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HubServiceClient hubServiceClient = HubServiceClient.create(hubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hubServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -300,10 +305,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HubServiceSettings hubServiceSettings =
  *     HubServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HubServiceClient hubServiceClient = HubServiceClient.create(hubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hubServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -312,7 +320,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class HubServiceClient implements BackgroundResource {
-  private final HubServiceSettings settings;
+  private final @Nullable HubServiceSettings settings;
   private final HubServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -353,7 +361,7 @@ public class HubServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final HubServiceSettings getSettings() {
+  public final @Nullable HubServiceSettings getSettings() {
     return settings;
   }
 
@@ -380,7 +388,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Hub element : hubServiceClient.listHubs(parent).iterateAll()) {
@@ -392,7 +400,7 @@ public class HubServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource's name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListHubsPagedResponse listHubs(LocationName parent) {
+  public final ListHubsPagedResponse listHubs(@Nullable LocationName parent) {
     ListHubsRequest request =
         ListHubsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listHubs(request);
@@ -409,7 +417,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Hub element : hubServiceClient.listHubs(parent).iterateAll()) {
@@ -437,7 +445,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubsRequest request =
    *       ListHubsRequest.newBuilder()
@@ -471,7 +479,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubsRequest request =
    *       ListHubsRequest.newBuilder()
@@ -495,7 +503,14 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Hubs in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHubs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HubServiceSettings}.
+   *
+   * <p>Lists Hubs in a given project and location.
    *
    * <p>Sample code:
    *
@@ -504,7 +519,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubsRequest request =
    *       ListHubsRequest.newBuilder()
@@ -544,7 +559,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   Hub response = hubServiceClient.getHub(name);
@@ -554,7 +569,7 @@ public class HubServiceClient implements BackgroundResource {
    * @param name Required. Name of the Hub resource to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Hub getHub(HubName name) {
+  public final Hub getHub(@Nullable HubName name) {
     GetHubRequest request =
         GetHubRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getHub(request);
@@ -571,7 +586,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   Hub response = hubServiceClient.getHub(name);
@@ -597,7 +612,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetHubRequest request =
    *       GetHubRequest.newBuilder().setName(HubName.of("[PROJECT]", "[HUB]").toString()).build();
@@ -614,7 +629,13 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHub(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link HubServiceSettings}.
+   *
+   * <p>Gets details of a single Hub.
    *
    * <p>Sample code:
    *
@@ -623,7 +644,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetHubRequest request =
    *       GetHubRequest.newBuilder().setName(HubName.of("[PROJECT]", "[HUB]").toString()).build();
@@ -641,6 +662,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Creates a new Hub in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -648,7 +679,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Hub hub = Hub.newBuilder().build();
@@ -660,10 +691,9 @@ public class HubServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource's name of the Hub.
    * @param hub Required. Initial values for a new Hub.
    * @param hubId Optional. Unique id for the Hub to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hub, OperationMetadata> createHubAsync(
-      LocationName parent, Hub hub, String hubId) {
+      @Nullable LocationName parent, Hub hub, String hubId) {
     CreateHubRequest request =
         CreateHubRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -677,6 +707,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Creates a new Hub in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -684,7 +724,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Hub hub = Hub.newBuilder().build();
@@ -696,7 +736,6 @@ public class HubServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource's name of the Hub.
    * @param hub Required. Initial values for a new Hub.
    * @param hubId Optional. Unique id for the Hub to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hub, OperationMetadata> createHubAsync(
       String parent, Hub hub, String hubId) {
@@ -709,6 +748,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Creates a new Hub in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -716,7 +765,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateHubRequest request =
    *       CreateHubRequest.newBuilder()
@@ -730,7 +779,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hub, OperationMetadata> createHubAsync(CreateHubRequest request) {
     return createHubOperationCallable().futureCall(request);
@@ -738,7 +786,16 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Hub in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createHubAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Hub in a given project and location.
    *
    * <p>Sample code:
    *
@@ -747,7 +804,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateHubRequest request =
    *       CreateHubRequest.newBuilder()
@@ -770,7 +827,15 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Hub in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createHubAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}.
+   *
+   * <p>Creates a new Hub in a given project and location.
    *
    * <p>Sample code:
    *
@@ -779,7 +844,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateHubRequest request =
    *       CreateHubRequest.newBuilder()
@@ -802,6 +867,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -809,7 +884,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   Hub hub = Hub.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -822,7 +897,6 @@ public class HubServiceClient implements BackgroundResource {
    *     Hub resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hub, OperationMetadata> updateHubAsync(
       Hub hub, FieldMask updateMask) {
@@ -835,6 +909,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -842,7 +926,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateHubRequest request =
    *       UpdateHubRequest.newBuilder()
@@ -855,7 +939,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hub, OperationMetadata> updateHubAsync(UpdateHubRequest request) {
     return updateHubOperationCallable().futureCall(request);
@@ -863,7 +946,16 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateHubAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Hub.
    *
    * <p>Sample code:
    *
@@ -872,7 +964,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateHubRequest request =
    *       UpdateHubRequest.newBuilder()
@@ -894,7 +986,15 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateHubAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}.
+   *
+   * <p>Updates the parameters of a single Hub.
    *
    * <p>Sample code:
    *
@@ -903,7 +1003,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateHubRequest request =
    *       UpdateHubRequest.newBuilder()
@@ -925,6 +1025,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Deletes a single Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -932,7 +1042,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   hubServiceClient.deleteHubAsync(name).get();
@@ -940,9 +1050,8 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the Hub to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteHubAsync(HubName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteHubAsync(@Nullable HubName name) {
     DeleteHubRequest request =
         DeleteHubRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteHubAsync(request);
@@ -952,6 +1061,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Deletes a single Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -959,7 +1078,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   hubServiceClient.deleteHubAsync(name).get();
@@ -967,7 +1086,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the Hub to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHubAsync(String name) {
     DeleteHubRequest request = DeleteHubRequest.newBuilder().setName(name).build();
@@ -978,6 +1096,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Deletes a single Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -985,7 +1113,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteHubRequest request =
    *       DeleteHubRequest.newBuilder()
@@ -997,7 +1125,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHubAsync(DeleteHubRequest request) {
     return deleteHubOperationCallable().futureCall(request);
@@ -1005,7 +1132,16 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteHubAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Hub.
    *
    * <p>Sample code:
    *
@@ -1014,7 +1150,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteHubRequest request =
    *       DeleteHubRequest.newBuilder()
@@ -1035,7 +1171,15 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteHubAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}.
+   *
+   * <p>Deletes a single Hub.
    *
    * <p>Sample code:
    *
@@ -1044,7 +1188,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteHubRequest request =
    *       DeleteHubRequest.newBuilder()
@@ -1072,7 +1216,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Spoke element : hubServiceClient.listSpokes(parent).iterateAll()) {
@@ -1084,7 +1228,7 @@ public class HubServiceClient implements BackgroundResource {
    * @param parent Required. The parent's resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSpokesPagedResponse listSpokes(LocationName parent) {
+  public final ListSpokesPagedResponse listSpokes(@Nullable LocationName parent) {
     ListSpokesRequest request =
         ListSpokesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSpokes(request);
@@ -1101,7 +1245,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Spoke element : hubServiceClient.listSpokes(parent).iterateAll()) {
@@ -1129,7 +1273,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListSpokesRequest request =
    *       ListSpokesRequest.newBuilder()
@@ -1163,7 +1307,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListSpokesRequest request =
    *       ListSpokesRequest.newBuilder()
@@ -1187,7 +1331,14 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Spokes in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSpokes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HubServiceSettings}.
+   *
+   * <p>Lists Spokes in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1196,7 +1347,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListSpokesRequest request =
    *       ListSpokesRequest.newBuilder()
@@ -1236,7 +1387,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SpokeName name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
    *   Spoke response = hubServiceClient.getSpoke(name);
@@ -1246,7 +1397,7 @@ public class HubServiceClient implements BackgroundResource {
    * @param name Required. The name of Spoke resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Spoke getSpoke(SpokeName name) {
+  public final Spoke getSpoke(@Nullable SpokeName name) {
     GetSpokeRequest request =
         GetSpokeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSpoke(request);
@@ -1263,7 +1414,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
    *   Spoke response = hubServiceClient.getSpoke(name);
@@ -1289,7 +1440,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetSpokeRequest request =
    *       GetSpokeRequest.newBuilder()
@@ -1308,7 +1459,13 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Spoke.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpoke(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link HubServiceSettings}.
+   *
+   * <p>Gets details of a single Spoke.
    *
    * <p>Sample code:
    *
@@ -1317,7 +1474,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetSpokeRequest request =
    *       GetSpokeRequest.newBuilder()
@@ -1337,6 +1494,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Creates a new Spoke in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1344,7 +1511,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Spoke spoke = Spoke.newBuilder().build();
@@ -1356,10 +1523,9 @@ public class HubServiceClient implements BackgroundResource {
    * @param parent Required. The parent's resource name of the Spoke.
    * @param spoke Required. Initial values for a new Hub.
    * @param spokeId Optional. Unique id for the Spoke to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Spoke, OperationMetadata> createSpokeAsync(
-      LocationName parent, Spoke spoke, String spokeId) {
+      @Nullable LocationName parent, Spoke spoke, String spokeId) {
     CreateSpokeRequest request =
         CreateSpokeRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1373,6 +1539,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Creates a new Spoke in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1380,7 +1556,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Spoke spoke = Spoke.newBuilder().build();
@@ -1392,7 +1568,6 @@ public class HubServiceClient implements BackgroundResource {
    * @param parent Required. The parent's resource name of the Spoke.
    * @param spoke Required. Initial values for a new Hub.
    * @param spokeId Optional. Unique id for the Spoke to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Spoke, OperationMetadata> createSpokeAsync(
       String parent, Spoke spoke, String spokeId) {
@@ -1409,6 +1584,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Creates a new Spoke in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1416,7 +1601,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateSpokeRequest request =
    *       CreateSpokeRequest.newBuilder()
@@ -1430,7 +1615,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Spoke, OperationMetadata> createSpokeAsync(
       CreateSpokeRequest request) {
@@ -1439,7 +1623,16 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Spoke in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSpokeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Spoke in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1448,7 +1641,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateSpokeRequest request =
    *       CreateSpokeRequest.newBuilder()
@@ -1471,7 +1664,15 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Spoke in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSpokeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}.
+   *
+   * <p>Creates a new Spoke in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1480,7 +1681,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateSpokeRequest request =
    *       CreateSpokeRequest.newBuilder()
@@ -1503,6 +1704,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Spoke.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1510,7 +1721,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   Spoke spoke = Spoke.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1523,7 +1734,6 @@ public class HubServiceClient implements BackgroundResource {
    *     Spoke resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Spoke, OperationMetadata> updateSpokeAsync(
       Spoke spoke, FieldMask updateMask) {
@@ -1536,6 +1746,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Spoke.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1543,7 +1763,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateSpokeRequest request =
    *       UpdateSpokeRequest.newBuilder()
@@ -1556,7 +1776,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Spoke, OperationMetadata> updateSpokeAsync(
       UpdateSpokeRequest request) {
@@ -1565,7 +1784,16 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Spoke.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSpokeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Spoke.
    *
    * <p>Sample code:
    *
@@ -1574,7 +1802,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateSpokeRequest request =
    *       UpdateSpokeRequest.newBuilder()
@@ -1596,7 +1824,15 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Spoke.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSpokeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}.
+   *
+   * <p>Updates the parameters of a single Spoke.
    *
    * <p>Sample code:
    *
@@ -1605,7 +1841,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateSpokeRequest request =
    *       UpdateSpokeRequest.newBuilder()
@@ -1627,6 +1863,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Deletes a single Spoke.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1634,7 +1880,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SpokeName name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
    *   hubServiceClient.deleteSpokeAsync(name).get();
@@ -1642,9 +1888,9 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the Spoke to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteSpokeAsync(SpokeName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteSpokeAsync(
+      @Nullable SpokeName name) {
     DeleteSpokeRequest request =
         DeleteSpokeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSpokeAsync(request);
@@ -1654,6 +1900,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Deletes a single Spoke.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1661,7 +1917,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
    *   hubServiceClient.deleteSpokeAsync(name).get();
@@ -1669,7 +1925,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the Spoke to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSpokeAsync(String name) {
     DeleteSpokeRequest request = DeleteSpokeRequest.newBuilder().setName(name).build();
@@ -1680,6 +1935,16 @@ public class HubServiceClient implements BackgroundResource {
   /**
    * Deletes a single Spoke.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1687,7 +1952,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteSpokeRequest request =
    *       DeleteSpokeRequest.newBuilder()
@@ -1699,7 +1964,6 @@ public class HubServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSpokeAsync(
       DeleteSpokeRequest request) {
@@ -1708,7 +1972,16 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Spoke.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSpokeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Spoke.
    *
    * <p>Sample code:
    *
@@ -1717,7 +1990,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteSpokeRequest request =
    *       DeleteSpokeRequest.newBuilder()
@@ -1738,7 +2011,15 @@ public class HubServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Spoke.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSpokeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * HubServiceSettings}.
+   *
+   * <p>Deletes a single Spoke.
    *
    * <p>Sample code:
    *
@@ -1747,7 +2028,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteSpokeRequest request =
    *       DeleteSpokeRequest.newBuilder()
@@ -1816,7 +2097,8 @@ public class HubServiceClient implements BackgroundResource {
       extends AbstractPage<ListHubsRequest, ListHubsResponse, Hub, ListHubsPage> {
 
     private ListHubsPage(
-        PageContext<ListHubsRequest, ListHubsResponse, Hub> context, ListHubsResponse response) {
+        @Nullable PageContext<ListHubsRequest, ListHubsResponse, Hub> context,
+        @Nullable ListHubsResponse response) {
       super(context, response);
     }
 
@@ -1826,13 +2108,14 @@ public class HubServiceClient implements BackgroundResource {
 
     @Override
     protected ListHubsPage createPage(
-        PageContext<ListHubsRequest, ListHubsResponse, Hub> context, ListHubsResponse response) {
+        @Nullable PageContext<ListHubsRequest, ListHubsResponse, Hub> context,
+        @Nullable ListHubsResponse response) {
       return new ListHubsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListHubsPage> createPageAsync(
-        PageContext<ListHubsRequest, ListHubsResponse, Hub> context,
+        @Nullable PageContext<ListHubsRequest, ListHubsResponse, Hub> context,
         ApiFuture<ListHubsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1842,7 +2125,7 @@ public class HubServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListHubsRequest, ListHubsResponse, Hub, ListHubsPage, ListHubsFixedSizeCollection> {
 
-    private ListHubsFixedSizeCollection(List<ListHubsPage> pages, int collectionSize) {
+    private ListHubsFixedSizeCollection(@Nullable List<ListHubsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1852,7 +2135,7 @@ public class HubServiceClient implements BackgroundResource {
 
     @Override
     protected ListHubsFixedSizeCollection createCollection(
-        List<ListHubsPage> pages, int collectionSize) {
+        @Nullable List<ListHubsPage> pages, int collectionSize) {
       return new ListHubsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1883,8 +2166,8 @@ public class HubServiceClient implements BackgroundResource {
       extends AbstractPage<ListSpokesRequest, ListSpokesResponse, Spoke, ListSpokesPage> {
 
     private ListSpokesPage(
-        PageContext<ListSpokesRequest, ListSpokesResponse, Spoke> context,
-        ListSpokesResponse response) {
+        @Nullable PageContext<ListSpokesRequest, ListSpokesResponse, Spoke> context,
+        @Nullable ListSpokesResponse response) {
       super(context, response);
     }
 
@@ -1894,14 +2177,14 @@ public class HubServiceClient implements BackgroundResource {
 
     @Override
     protected ListSpokesPage createPage(
-        PageContext<ListSpokesRequest, ListSpokesResponse, Spoke> context,
-        ListSpokesResponse response) {
+        @Nullable PageContext<ListSpokesRequest, ListSpokesResponse, Spoke> context,
+        @Nullable ListSpokesResponse response) {
       return new ListSpokesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSpokesPage> createPageAsync(
-        PageContext<ListSpokesRequest, ListSpokesResponse, Spoke> context,
+        @Nullable PageContext<ListSpokesRequest, ListSpokesResponse, Spoke> context,
         ApiFuture<ListSpokesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1915,7 +2198,8 @@ public class HubServiceClient implements BackgroundResource {
           ListSpokesPage,
           ListSpokesFixedSizeCollection> {
 
-    private ListSpokesFixedSizeCollection(List<ListSpokesPage> pages, int collectionSize) {
+    private ListSpokesFixedSizeCollection(
+        @Nullable List<ListSpokesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1925,7 +2209,7 @@ public class HubServiceClient implements BackgroundResource {
 
     @Override
     protected ListSpokesFixedSizeCollection createCollection(
-        List<ListSpokesPage> pages, int collectionSize) {
+        @Nullable List<ListSpokesPage> pages, int collectionSize) {
       return new ListSpokesFixedSizeCollection(pages, collectionSize);
     }
   }

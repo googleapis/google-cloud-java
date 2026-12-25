@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
  *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
  *   Report response = appOptimizeClient.getReport(name);
@@ -82,7 +83,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createReportAsync(CreateReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReportAsync(LocationName parent, Report report, String reportId)
  *           <li><p> createReportAsync(String parent, Report report, String reportId)
@@ -209,8 +210,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AppOptimizeSettings to
  * create(). For example:
@@ -222,12 +224,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AppOptimizeSettings appOptimizeSettings =
  *     AppOptimizeSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AppOptimizeClient appOptimizeClient = AppOptimizeClient.create(appOptimizeSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appOptimizeClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -237,10 +242,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AppOptimizeSettings appOptimizeSettings =
  *     AppOptimizeSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AppOptimizeClient appOptimizeClient = AppOptimizeClient.create(appOptimizeSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appOptimizeClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -251,9 +259,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AppOptimizeSettings appOptimizeSettings = AppOptimizeSettings.newHttpJsonBuilder().build();
  * AppOptimizeClient appOptimizeClient = AppOptimizeClient.create(appOptimizeSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appOptimizeClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -262,7 +272,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class AppOptimizeClient implements BackgroundResource {
-  private final AppOptimizeSettings settings;
+  private final @Nullable AppOptimizeSettings settings;
   private final AppOptimizeStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -309,7 +319,7 @@ public class AppOptimizeClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AppOptimizeSettings getSettings() {
+  public final @Nullable AppOptimizeSettings getSettings() {
     return settings;
   }
 
@@ -341,6 +351,16 @@ public class AppOptimizeClient implements BackgroundResource {
    * <p>This initiates a long-running operation that, upon completion, results in a report resource.
    * Once the report is created, its results can be read via `ReadReport`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -348,7 +368,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Report report = Report.newBuilder().build();
@@ -366,10 +386,9 @@ public class AppOptimizeClient implements BackgroundResource {
    *     parent project and should comply with RFC 1034 restrictions (letters, numbers, and hyphen,
    *     with the first character a letter, the last a letter or a number, and a 63 character
    *     maximum).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Report, OperationMetadata> createReportAsync(
-      LocationName parent, Report report, String reportId) {
+      @Nullable LocationName parent, Report report, String reportId) {
     CreateReportRequest request =
         CreateReportRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -386,6 +405,16 @@ public class AppOptimizeClient implements BackgroundResource {
    * <p>This initiates a long-running operation that, upon completion, results in a report resource.
    * Once the report is created, its results can be read via `ReadReport`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -393,7 +422,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Report report = Report.newBuilder().build();
@@ -411,7 +440,6 @@ public class AppOptimizeClient implements BackgroundResource {
    *     parent project and should comply with RFC 1034 restrictions (letters, numbers, and hyphen,
    *     with the first character a letter, the last a letter or a number, and a 63 character
    *     maximum).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Report, OperationMetadata> createReportAsync(
       String parent, Report report, String reportId) {
@@ -431,6 +459,16 @@ public class AppOptimizeClient implements BackgroundResource {
    * <p>This initiates a long-running operation that, upon completion, results in a report resource.
    * Once the report is created, its results can be read via `ReadReport`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -438,7 +476,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -451,7 +489,6 @@ public class AppOptimizeClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Report, OperationMetadata> createReportAsync(
       CreateReportRequest request) {
@@ -460,7 +497,16 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createReportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AppOptimizeSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new report.
    *
    * <p>This initiates a long-running operation that, upon completion, results in a report resource.
    * Once the report is created, its results can be read via `ReadReport`.
@@ -472,7 +518,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -494,7 +540,15 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createReportAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AppOptimizeSettings}.
+   *
+   * <p>Creates a new report.
    *
    * <p>This initiates a long-running operation that, upon completion, results in a report resource.
    * Once the report is created, its results can be read via `ReadReport`.
@@ -506,7 +560,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -535,7 +589,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
    *   Report response = appOptimizeClient.getReport(name);
@@ -546,7 +600,7 @@ public class AppOptimizeClient implements BackgroundResource {
    *     <p>Format: `projects/{project}/locations/{location}/reports/{report_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Report getReport(ReportName name) {
+  public final Report getReport(@Nullable ReportName name) {
     GetReportRequest request =
         GetReportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getReport(request);
@@ -563,7 +617,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]").toString();
    *   Report response = appOptimizeClient.getReport(name);
@@ -590,7 +644,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -609,7 +663,13 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the details of a report configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppOptimizeSettings}.
+   *
+   * <p>Retrieves the details of a report configuration.
    *
    * <p>Sample code:
    *
@@ -618,7 +678,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -645,7 +705,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Report element : appOptimizeClient.listReports(parent).iterateAll()) {
@@ -658,7 +718,7 @@ public class AppOptimizeClient implements BackgroundResource {
    *     <p>Format: `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReportsPagedResponse listReports(LocationName parent) {
+  public final ListReportsPagedResponse listReports(@Nullable LocationName parent) {
     ListReportsRequest request =
         ListReportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -677,7 +737,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Report element : appOptimizeClient.listReports(parent).iterateAll()) {
@@ -706,7 +766,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -738,7 +798,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -761,7 +821,14 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists reports within a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppOptimizeSettings}.
+   *
+   * <p>Lists reports within a given project.
    *
    * <p>Sample code:
    *
@@ -770,7 +837,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -808,7 +875,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
    *   appOptimizeClient.deleteReport(name);
@@ -819,7 +886,7 @@ public class AppOptimizeClient implements BackgroundResource {
    *     <p>Format: `projects/{project}/locations/{location}/reports/{report_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteReport(ReportName name) {
+  public final void deleteReport(@Nullable ReportName name) {
     DeleteReportRequest request =
         DeleteReportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteReport(request);
@@ -836,7 +903,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]").toString();
    *   appOptimizeClient.deleteReport(name);
@@ -863,7 +930,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -883,7 +950,13 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppOptimizeSettings}.
+   *
+   * <p>Deletes the specified report.
    *
    * <p>Sample code:
    *
@@ -892,7 +965,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   DeleteReportRequest request =
    *       DeleteReportRequest.newBuilder()
@@ -920,7 +993,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReportName name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]");
    *   for (ListValue element : appOptimizeClient.readReport(name).iterateAll()) {
@@ -933,7 +1006,7 @@ public class AppOptimizeClient implements BackgroundResource {
    *     <p>Format: `projects/{project}/locations/{location}/reports/{report_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ReadReportPagedResponse readReport(ReportName name) {
+  public final ReadReportPagedResponse readReport(@Nullable ReportName name) {
     ReadReportRequest request =
         ReadReportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return readReport(request);
@@ -950,7 +1023,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   String name = ReportName.of("[PROJECT]", "[LOCATION]", "[REPORT]").toString();
    *   for (ListValue element : appOptimizeClient.readReport(name).iterateAll()) {
@@ -979,7 +1052,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReadReportRequest request =
    *       ReadReportRequest.newBuilder()
@@ -1011,7 +1084,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReadReportRequest request =
    *       ReadReportRequest.newBuilder()
@@ -1033,7 +1106,14 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reads data within a specified report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code readReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppOptimizeSettings}.
+   *
+   * <p>Reads data within a specified report.
    *
    * <p>Sample code:
    *
@@ -1042,7 +1122,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ReadReportRequest request =
    *       ReadReportRequest.newBuilder()
@@ -1093,7 +1173,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1139,7 +1219,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1164,7 +1244,14 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppOptimizeSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name] field:
@@ -1186,7 +1273,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1225,7 +1312,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = appOptimizeClient.getLocation(request);
@@ -1241,7 +1328,13 @@ public class AppOptimizeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppOptimizeSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1250,7 +1343,7 @@ public class AppOptimizeClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppOptimizeClient appOptimizeClient = AppOptimizeClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = appOptimizeClient.getLocationCallable().futureCall(request);
@@ -1319,8 +1412,8 @@ public class AppOptimizeClient implements BackgroundResource {
       extends AbstractPage<ListReportsRequest, ListReportsResponse, Report, ListReportsPage> {
 
     private ListReportsPage(
-        PageContext<ListReportsRequest, ListReportsResponse, Report> context,
-        ListReportsResponse response) {
+        @Nullable PageContext<ListReportsRequest, ListReportsResponse, Report> context,
+        @Nullable ListReportsResponse response) {
       super(context, response);
     }
 
@@ -1330,14 +1423,14 @@ public class AppOptimizeClient implements BackgroundResource {
 
     @Override
     protected ListReportsPage createPage(
-        PageContext<ListReportsRequest, ListReportsResponse, Report> context,
-        ListReportsResponse response) {
+        @Nullable PageContext<ListReportsRequest, ListReportsResponse, Report> context,
+        @Nullable ListReportsResponse response) {
       return new ListReportsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReportsPage> createPageAsync(
-        PageContext<ListReportsRequest, ListReportsResponse, Report> context,
+        @Nullable PageContext<ListReportsRequest, ListReportsResponse, Report> context,
         ApiFuture<ListReportsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1351,7 +1444,8 @@ public class AppOptimizeClient implements BackgroundResource {
           ListReportsPage,
           ListReportsFixedSizeCollection> {
 
-    private ListReportsFixedSizeCollection(List<ListReportsPage> pages, int collectionSize) {
+    private ListReportsFixedSizeCollection(
+        @Nullable List<ListReportsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1361,7 +1455,7 @@ public class AppOptimizeClient implements BackgroundResource {
 
     @Override
     protected ListReportsFixedSizeCollection createCollection(
-        List<ListReportsPage> pages, int collectionSize) {
+        @Nullable List<ListReportsPage> pages, int collectionSize) {
       return new ListReportsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1392,8 +1486,8 @@ public class AppOptimizeClient implements BackgroundResource {
       extends AbstractPage<ReadReportRequest, ReadReportResponse, ListValue, ReadReportPage> {
 
     private ReadReportPage(
-        PageContext<ReadReportRequest, ReadReportResponse, ListValue> context,
-        ReadReportResponse response) {
+        @Nullable PageContext<ReadReportRequest, ReadReportResponse, ListValue> context,
+        @Nullable ReadReportResponse response) {
       super(context, response);
     }
 
@@ -1403,14 +1497,14 @@ public class AppOptimizeClient implements BackgroundResource {
 
     @Override
     protected ReadReportPage createPage(
-        PageContext<ReadReportRequest, ReadReportResponse, ListValue> context,
-        ReadReportResponse response) {
+        @Nullable PageContext<ReadReportRequest, ReadReportResponse, ListValue> context,
+        @Nullable ReadReportResponse response) {
       return new ReadReportPage(context, response);
     }
 
     @Override
     public ApiFuture<ReadReportPage> createPageAsync(
-        PageContext<ReadReportRequest, ReadReportResponse, ListValue> context,
+        @Nullable PageContext<ReadReportRequest, ReadReportResponse, ListValue> context,
         ApiFuture<ReadReportResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1424,7 +1518,8 @@ public class AppOptimizeClient implements BackgroundResource {
           ReadReportPage,
           ReadReportFixedSizeCollection> {
 
-    private ReadReportFixedSizeCollection(List<ReadReportPage> pages, int collectionSize) {
+    private ReadReportFixedSizeCollection(
+        @Nullable List<ReadReportPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1434,7 +1529,7 @@ public class AppOptimizeClient implements BackgroundResource {
 
     @Override
     protected ReadReportFixedSizeCollection createCollection(
-        List<ReadReportPage> pages, int collectionSize) {
+        @Nullable List<ReadReportPage> pages, int collectionSize) {
       return new ReadReportFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1468,8 +1563,8 @@ public class AppOptimizeClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1479,14 +1574,14 @@ public class AppOptimizeClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1500,7 +1595,8 @@ public class AppOptimizeClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1510,7 +1606,7 @@ public class AppOptimizeClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

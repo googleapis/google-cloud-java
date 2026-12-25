@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -37,7 +38,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create()) {
  *   PolicyName name = PolicyName.ofLocationName("[LOCATION]");
  *   Resources.Policy response = systemPolicyV1Client.getSystemPolicy(name);
@@ -78,8 +79,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SystemPolicyV1Settings to
  * create(). For example:
@@ -91,12 +93,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SystemPolicyV1Settings systemPolicyV1Settings =
  *     SystemPolicyV1Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create(systemPolicyV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * systemPolicyV1Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -106,10 +111,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SystemPolicyV1Settings systemPolicyV1Settings =
  *     SystemPolicyV1Settings.newBuilder().setEndpoint(myEndpoint).build();
  * SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create(systemPolicyV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * systemPolicyV1Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -120,10 +128,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SystemPolicyV1Settings systemPolicyV1Settings =
  *     SystemPolicyV1Settings.newHttpJsonBuilder().build();
  * SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create(systemPolicyV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * systemPolicyV1Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -131,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SystemPolicyV1Client implements BackgroundResource {
-  private final SystemPolicyV1Settings settings;
+  private final @Nullable SystemPolicyV1Settings settings;
   private final SystemPolicyV1Stub stub;
 
   /** Constructs an instance of SystemPolicyV1Client with default settings. */
@@ -171,7 +181,7 @@ public class SystemPolicyV1Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SystemPolicyV1Settings getSettings() {
+  public final @Nullable SystemPolicyV1Settings getSettings() {
     return settings;
   }
 
@@ -190,7 +200,7 @@ public class SystemPolicyV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create()) {
    *   PolicyName name = PolicyName.ofLocationName("[LOCATION]");
    *   Resources.Policy response = systemPolicyV1Client.getSystemPolicy(name);
@@ -201,7 +211,7 @@ public class SystemPolicyV1Client implements BackgroundResource {
    *     system policy is not associated with a project.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Resources.Policy getSystemPolicy(PolicyName name) {
+  public final Resources.Policy getSystemPolicy(@Nullable PolicyName name) {
     Service.GetSystemPolicyRequest request =
         Service.GetSystemPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -220,7 +230,7 @@ public class SystemPolicyV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create()) {
    *   String name = PolicyName.ofProjectName("[PROJECT]").toString();
    *   Resources.Policy response = systemPolicyV1Client.getSystemPolicy(name);
@@ -248,7 +258,7 @@ public class SystemPolicyV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create()) {
    *   Service.GetSystemPolicyRequest request =
    *       Service.GetSystemPolicyRequest.newBuilder()
@@ -267,7 +277,13 @@ public class SystemPolicyV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the current system policy in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSystemPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SystemPolicyV1Settings}.
+   *
+   * <p>Gets the current system policy in the specified location.
    *
    * <p>Sample code:
    *
@@ -276,7 +292,7 @@ public class SystemPolicyV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SystemPolicyV1Client systemPolicyV1Client = SystemPolicyV1Client.create()) {
    *   Service.GetSystemPolicyRequest request =
    *       Service.GetSystemPolicyRequest.newBuilder()

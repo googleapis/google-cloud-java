@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
  *     DeploymentResourcePoolServiceClient.create()) {
  *   DeploymentResourcePoolName name =
@@ -90,7 +91,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDeploymentResourcePoolAsync(CreateDeploymentResourcePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDeploymentResourcePoolAsync(LocationName parent, DeploymentResourcePool deploymentResourcePool, String deploymentResourcePoolId)
  *           <li><p> createDeploymentResourcePoolAsync(String parent, DeploymentResourcePool deploymentResourcePool, String deploymentResourcePoolId)
@@ -149,7 +150,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDeploymentResourcePoolAsync(UpdateDeploymentResourcePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDeploymentResourcePoolAsync(DeploymentResourcePool deploymentResourcePool, FieldMask updateMask)
  *      </ul>
@@ -168,7 +169,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDeploymentResourcePoolAsync(DeleteDeploymentResourcePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDeploymentResourcePoolAsync(DeploymentResourcePoolName name)
  *           <li><p> deleteDeploymentResourcePoolAsync(String name)
@@ -277,8 +278,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DeploymentResourcePoolServiceSettings to create(). For example:
@@ -290,13 +292,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeploymentResourcePoolServiceSettings deploymentResourcePoolServiceSettings =
  *     DeploymentResourcePoolServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
  *     DeploymentResourcePoolServiceClient.create(deploymentResourcePoolServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentResourcePoolServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -306,11 +311,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeploymentResourcePoolServiceSettings deploymentResourcePoolServiceSettings =
  *     DeploymentResourcePoolServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
  *     DeploymentResourcePoolServiceClient.create(deploymentResourcePoolServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentResourcePoolServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -319,7 +327,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class DeploymentResourcePoolServiceClient implements BackgroundResource {
-  private final DeploymentResourcePoolServiceSettings settings;
+  private final @Nullable DeploymentResourcePoolServiceSettings settings;
   private final DeploymentResourcePoolServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -366,7 +374,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final DeploymentResourcePoolServiceSettings getSettings() {
+  public final @Nullable DeploymentResourcePoolServiceSettings getSettings() {
     return settings;
   }
 
@@ -386,6 +394,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Create a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -393,7 +411,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -414,12 +432,11 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    *     will become the final component of the DeploymentResourcePool's resource name.
    *     <p>The maximum length is 63 characters, and valid characters are
    *     `/^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           DeploymentResourcePool, CreateDeploymentResourcePoolOperationMetadata>
       createDeploymentResourcePoolAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           DeploymentResourcePool deploymentResourcePool,
           String deploymentResourcePoolId) {
     CreateDeploymentResourcePoolRequest request =
@@ -435,6 +452,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Create a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -442,7 +469,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -463,7 +490,6 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    *     will become the final component of the DeploymentResourcePool's resource name.
    *     <p>The maximum length is 63 characters, and valid characters are
    *     `/^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           DeploymentResourcePool, CreateDeploymentResourcePoolOperationMetadata>
@@ -484,6 +510,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Create a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -491,7 +527,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   CreateDeploymentResourcePoolRequest request =
@@ -506,7 +542,6 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           DeploymentResourcePool, CreateDeploymentResourcePoolOperationMetadata>
@@ -516,7 +551,17 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDeploymentResourcePoolAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeploymentResourcePoolServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Create a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -525,7 +570,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   CreateDeploymentResourcePoolRequest request =
@@ -554,7 +599,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDeploymentResourcePoolAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Create a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -563,7 +617,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   CreateDeploymentResourcePoolRequest request =
@@ -597,7 +651,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeploymentResourcePoolName name =
@@ -611,7 +665,8 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/deploymentResourcePools/{deployment_resource_pool}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeploymentResourcePool getDeploymentResourcePool(DeploymentResourcePoolName name) {
+  public final DeploymentResourcePool getDeploymentResourcePool(
+      @Nullable DeploymentResourcePoolName name) {
     GetDeploymentResourcePoolRequest request =
         GetDeploymentResourcePoolRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -630,7 +685,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String name =
@@ -662,7 +717,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetDeploymentResourcePoolRequest request =
@@ -687,7 +742,14 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDeploymentResourcePool(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Get a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -696,7 +758,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetDeploymentResourcePoolRequest request =
@@ -731,7 +793,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -747,7 +809,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDeploymentResourcePoolsPagedResponse listDeploymentResourcePools(
-      ProjectName parent) {
+      @Nullable ProjectName parent) {
     ListDeploymentResourcePoolsRequest request =
         ListDeploymentResourcePoolsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -766,7 +828,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -798,7 +860,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListDeploymentResourcePoolsRequest request =
@@ -833,7 +895,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListDeploymentResourcePoolsRequest request =
@@ -861,7 +923,14 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List DeploymentResourcePools in a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeploymentResourcePools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>List DeploymentResourcePools in a location.
    *
    * <p>Sample code:
    *
@@ -870,7 +939,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListDeploymentResourcePoolsRequest request =
@@ -905,6 +974,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Update a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -912,7 +991,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeploymentResourcePool deploymentResourcePool = DeploymentResourcePool.newBuilder().build();
@@ -929,7 +1008,6 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    *     to update. Format:
    *     `projects/{project}/locations/{location}/deploymentResourcePools/{deployment_resource_pool}`
    * @param updateMask Required. The list of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           DeploymentResourcePool, UpdateDeploymentResourcePoolOperationMetadata>
@@ -947,6 +1025,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Update a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -954,7 +1042,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   UpdateDeploymentResourcePoolRequest request =
@@ -968,7 +1056,6 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           DeploymentResourcePool, UpdateDeploymentResourcePoolOperationMetadata>
@@ -978,7 +1065,17 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDeploymentResourcePoolAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeploymentResourcePoolServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Update a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -987,7 +1084,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   UpdateDeploymentResourcePoolRequest request =
@@ -1015,7 +1112,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDeploymentResourcePoolAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Update a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -1024,7 +1130,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   UpdateDeploymentResourcePoolRequest request =
@@ -1050,6 +1156,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Delete a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1057,7 +1173,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeploymentResourcePoolName name =
@@ -1068,10 +1184,9 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the DeploymentResourcePool to delete. Format:
    *     `projects/{project}/locations/{location}/deploymentResourcePools/{deployment_resource_pool}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteDeploymentResourcePoolAsync(
-      DeploymentResourcePoolName name) {
+      @Nullable DeploymentResourcePoolName name) {
     DeleteDeploymentResourcePoolRequest request =
         DeleteDeploymentResourcePoolRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1083,6 +1198,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Delete a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1090,7 +1215,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String name =
@@ -1102,7 +1227,6 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the DeploymentResourcePool to delete. Format:
    *     `projects/{project}/locations/{location}/deploymentResourcePools/{deployment_resource_pool}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteDeploymentResourcePoolAsync(
       String name) {
@@ -1115,6 +1239,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
   /**
    * Delete a DeploymentResourcePool.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1122,7 +1256,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeleteDeploymentResourcePoolRequest request =
@@ -1137,7 +1271,6 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteDeploymentResourcePoolAsync(
       DeleteDeploymentResourcePoolRequest request) {
@@ -1146,7 +1279,17 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDeploymentResourcePoolAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeploymentResourcePoolServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Delete a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -1155,7 +1298,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeleteDeploymentResourcePoolRequest request =
@@ -1182,7 +1325,16 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDeploymentResourcePoolAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Delete a DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -1191,7 +1343,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   DeleteDeploymentResourcePoolRequest request =
@@ -1226,7 +1378,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   String deploymentResourcePool = "deploymentResourcePool-1928845137";
@@ -1263,7 +1415,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   QueryDeployedModelsRequest request =
@@ -1298,7 +1450,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   QueryDeployedModelsRequest request =
@@ -1325,7 +1477,14 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List DeployedModels that have been deployed on this DeploymentResourcePool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryDeployedModels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>List DeployedModels that have been deployed on this DeploymentResourcePool.
    *
    * <p>Sample code:
    *
@@ -1334,7 +1493,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   QueryDeployedModelsRequest request =
@@ -1375,7 +1534,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1410,7 +1569,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1436,7 +1595,14 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1445,7 +1611,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1486,7 +1652,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1503,7 +1669,13 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1512,7 +1684,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1540,7 +1712,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1565,7 +1737,13 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1576,7 +1754,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1611,7 +1789,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1635,7 +1813,13 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1645,7 +1829,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1683,7 +1867,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1708,8 +1892,15 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeploymentResourcePoolServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1722,7 +1913,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentResourcePoolServiceClient deploymentResourcePoolServiceClient =
    *     DeploymentResourcePoolServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1812,12 +2003,13 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
           ListDeploymentResourcePoolsPage> {
 
     private ListDeploymentResourcePoolsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeploymentResourcePoolsRequest,
                 ListDeploymentResourcePoolsResponse,
                 DeploymentResourcePool>
             context,
-        ListDeploymentResourcePoolsResponse response) {
+        @Nullable ListDeploymentResourcePoolsResponse response) {
       super(context, response);
     }
 
@@ -1827,18 +2019,20 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentResourcePoolsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeploymentResourcePoolsRequest,
                 ListDeploymentResourcePoolsResponse,
                 DeploymentResourcePool>
             context,
-        ListDeploymentResourcePoolsResponse response) {
+        @Nullable ListDeploymentResourcePoolsResponse response) {
       return new ListDeploymentResourcePoolsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeploymentResourcePoolsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeploymentResourcePoolsRequest,
                 ListDeploymentResourcePoolsResponse,
                 DeploymentResourcePool>
@@ -1857,7 +2051,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
           ListDeploymentResourcePoolsFixedSizeCollection> {
 
     private ListDeploymentResourcePoolsFixedSizeCollection(
-        List<ListDeploymentResourcePoolsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentResourcePoolsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1867,7 +2061,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentResourcePoolsFixedSizeCollection createCollection(
-        List<ListDeploymentResourcePoolsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentResourcePoolsPage> pages, int collectionSize) {
       return new ListDeploymentResourcePoolsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1904,8 +2098,10 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
           QueryDeployedModelsPage> {
 
     private QueryDeployedModelsPage(
-        PageContext<QueryDeployedModelsRequest, QueryDeployedModelsResponse, DeployedModel> context,
-        QueryDeployedModelsResponse response) {
+        @Nullable
+            PageContext<QueryDeployedModelsRequest, QueryDeployedModelsResponse, DeployedModel>
+            context,
+        @Nullable QueryDeployedModelsResponse response) {
       super(context, response);
     }
 
@@ -1915,14 +2111,18 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
     @Override
     protected QueryDeployedModelsPage createPage(
-        PageContext<QueryDeployedModelsRequest, QueryDeployedModelsResponse, DeployedModel> context,
-        QueryDeployedModelsResponse response) {
+        @Nullable
+            PageContext<QueryDeployedModelsRequest, QueryDeployedModelsResponse, DeployedModel>
+            context,
+        @Nullable QueryDeployedModelsResponse response) {
       return new QueryDeployedModelsPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryDeployedModelsPage> createPageAsync(
-        PageContext<QueryDeployedModelsRequest, QueryDeployedModelsResponse, DeployedModel> context,
+        @Nullable
+            PageContext<QueryDeployedModelsRequest, QueryDeployedModelsResponse, DeployedModel>
+            context,
         ApiFuture<QueryDeployedModelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1937,7 +2137,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
           QueryDeployedModelsFixedSizeCollection> {
 
     private QueryDeployedModelsFixedSizeCollection(
-        List<QueryDeployedModelsPage> pages, int collectionSize) {
+        @Nullable List<QueryDeployedModelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1947,7 +2147,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
     @Override
     protected QueryDeployedModelsFixedSizeCollection createCollection(
-        List<QueryDeployedModelsPage> pages, int collectionSize) {
+        @Nullable List<QueryDeployedModelsPage> pages, int collectionSize) {
       return new QueryDeployedModelsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1981,8 +2181,8 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1992,14 +2192,14 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2013,7 +2213,8 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2023,7 +2224,7 @@ public class DeploymentResourcePoolServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

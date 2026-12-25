@@ -16,15 +16,25 @@
 
 package com.google.cloud.discoveryengine.v1;
 
+import com.google.api.core.ApiFuture;
+import com.google.api.core.ApiFutures;
 import com.google.api.gax.core.BackgroundResource;
+import com.google.api.gax.paging.AbstractFixedSizeCollection;
+import com.google.api.gax.paging.AbstractPage;
+import com.google.api.gax.paging.AbstractPagedListResponse;
+import com.google.api.gax.rpc.PageContext;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.discoveryengine.v1.stub.ServingConfigServiceStub;
 import com.google.cloud.discoveryengine.v1.stub.ServingConfigServiceStubSettings;
+import com.google.common.util.concurrent.MoreExecutors;
+import com.google.protobuf.Empty;
 import com.google.protobuf.FieldMask;
 import java.io.IOException;
+import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,13 +49,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ServingConfigServiceClient servingConfigServiceClient =
  *     ServingConfigServiceClient.create()) {
+ *   DataStoreName parent =
+ *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
  *   ServingConfig servingConfig = ServingConfig.newBuilder().build();
- *   FieldMask updateMask = FieldMask.newBuilder().build();
+ *   String servingConfigId = "servingConfigId-831052759";
  *   ServingConfig response =
- *       servingConfigServiceClient.updateServingConfig(servingConfig, updateMask);
+ *       servingConfigServiceClient.createServingConfig(parent, servingConfig, servingConfigId);
  * }
  * }</pre>
  *
@@ -59,6 +71,48 @@ import org.jspecify.annotations.NullMarked;
  *      <th>Method</th>
  *      <th>Description</th>
  *      <th>Method Variants</th>
+ *    </tr>
+ *    <tr>
+ *      <td><p> CreateServingConfig</td>
+ *      <td><p> Creates a ServingConfig.
+ * <p>  Note: The Google Cloud console works only with the default serving config. Additional ServingConfigs can be created and managed only via the API.
+ * <p>  A maximum of 100 [ServingConfig][google.cloud.discoveryengine.v1.ServingConfig]s are allowed in an [Engine][google.cloud.discoveryengine.v1.Engine], otherwise a RESOURCE_EXHAUSTED error is returned.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createServingConfig(CreateServingConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> createServingConfig(DataStoreName parent, ServingConfig servingConfig, String servingConfigId)
+ *           <li><p> createServingConfig(EngineName parent, ServingConfig servingConfig, String servingConfigId)
+ *           <li><p> createServingConfig(String parent, ServingConfig servingConfig, String servingConfigId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createServingConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> DeleteServingConfig</td>
+ *      <td><p> Deletes a ServingConfig.
+ * <p>  Returns a NOT_FOUND error if the ServingConfig does not exist.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> deleteServingConfig(DeleteServingConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> deleteServingConfig(ServingConfigName name)
+ *           <li><p> deleteServingConfig(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> deleteServingConfigCallable()
+ *      </ul>
+ *       </td>
  *    </tr>
  *    <tr>
  *      <td><p> UpdateServingConfig</td>
@@ -79,13 +133,55 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> GetServingConfig</td>
+ *      <td><p> Gets a ServingConfig.
+ * <p>  Returns a NotFound error if the ServingConfig does not exist.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getServingConfig(GetServingConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getServingConfig(ServingConfigName name)
+ *           <li><p> getServingConfig(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getServingConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListServingConfigs</td>
+ *      <td><p> Lists all ServingConfigs linked to this dataStore.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listServingConfigs(ListServingConfigsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listServingConfigs(DataStoreName parent)
+ *           <li><p> listServingConfigs(EngineName parent)
+ *           <li><p> listServingConfigs(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listServingConfigsPagedCallable()
+ *           <li><p> listServingConfigsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ServingConfigServiceSettings
  * to create(). For example:
@@ -97,13 +193,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ServingConfigServiceSettings servingConfigServiceSettings =
  *     ServingConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ServingConfigServiceClient servingConfigServiceClient =
  *     ServingConfigServiceClient.create(servingConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * servingConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -113,11 +212,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ServingConfigServiceSettings servingConfigServiceSettings =
  *     ServingConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ServingConfigServiceClient servingConfigServiceClient =
  *     ServingConfigServiceClient.create(servingConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * servingConfigServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -128,11 +230,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ServingConfigServiceSettings servingConfigServiceSettings =
  *     ServingConfigServiceSettings.newHttpJsonBuilder().build();
  * ServingConfigServiceClient servingConfigServiceClient =
  *     ServingConfigServiceClient.create(servingConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * servingConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -140,7 +244,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ServingConfigServiceClient implements BackgroundResource {
-  private final ServingConfigServiceSettings settings;
+  private final @Nullable ServingConfigServiceSettings settings;
   private final ServingConfigServiceStub stub;
 
   /** Constructs an instance of ServingConfigServiceClient with default settings. */
@@ -180,12 +284,396 @@ public class ServingConfigServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ServingConfigServiceSettings getSettings() {
+  public final @Nullable ServingConfigServiceSettings getSettings() {
     return settings;
   }
 
   public ServingConfigServiceStub getStub() {
     return stub;
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a ServingConfig.
+   *
+   * <p>Note: The Google Cloud console works only with the default serving config. Additional
+   * ServingConfigs can be created and managed only via the API.
+   *
+   * <p>A maximum of 100 [ServingConfig][google.cloud.discoveryengine.v1.ServingConfig]s are allowed
+   * in an [Engine][google.cloud.discoveryengine.v1.Engine], otherwise a RESOURCE_EXHAUSTED error is
+   * returned.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   DataStoreName parent =
+   *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
+   *   ServingConfig servingConfig = ServingConfig.newBuilder().build();
+   *   String servingConfigId = "servingConfigId-831052759";
+   *   ServingConfig response =
+   *       servingConfigServiceClient.createServingConfig(parent, servingConfig, servingConfigId);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Full resource name of parent. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
+   * @param servingConfig Required. The ServingConfig to create.
+   * @param servingConfigId Required. The ID to use for the ServingConfig, which will become the
+   *     final component of the ServingConfig's resource name.
+   *     <p>This value should be 4-63 characters, and valid characters are
+   *     /[a-zA-Z0-9][a-zA-Z0-9_-]+/.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig createServingConfig(
+      @Nullable DataStoreName parent, ServingConfig servingConfig, String servingConfigId) {
+    CreateServingConfigRequest request =
+        CreateServingConfigRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setServingConfig(servingConfig)
+            .setServingConfigId(servingConfigId)
+            .build();
+    return createServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a ServingConfig.
+   *
+   * <p>Note: The Google Cloud console works only with the default serving config. Additional
+   * ServingConfigs can be created and managed only via the API.
+   *
+   * <p>A maximum of 100 [ServingConfig][google.cloud.discoveryengine.v1.ServingConfig]s are allowed
+   * in an [Engine][google.cloud.discoveryengine.v1.Engine], otherwise a RESOURCE_EXHAUSTED error is
+   * returned.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   EngineName parent = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
+   *   ServingConfig servingConfig = ServingConfig.newBuilder().build();
+   *   String servingConfigId = "servingConfigId-831052759";
+   *   ServingConfig response =
+   *       servingConfigServiceClient.createServingConfig(parent, servingConfig, servingConfigId);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Full resource name of parent. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
+   * @param servingConfig Required. The ServingConfig to create.
+   * @param servingConfigId Required. The ID to use for the ServingConfig, which will become the
+   *     final component of the ServingConfig's resource name.
+   *     <p>This value should be 4-63 characters, and valid characters are
+   *     /[a-zA-Z0-9][a-zA-Z0-9_-]+/.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig createServingConfig(
+      @Nullable EngineName parent, ServingConfig servingConfig, String servingConfigId) {
+    CreateServingConfigRequest request =
+        CreateServingConfigRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setServingConfig(servingConfig)
+            .setServingConfigId(servingConfigId)
+            .build();
+    return createServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a ServingConfig.
+   *
+   * <p>Note: The Google Cloud console works only with the default serving config. Additional
+   * ServingConfigs can be created and managed only via the API.
+   *
+   * <p>A maximum of 100 [ServingConfig][google.cloud.discoveryengine.v1.ServingConfig]s are allowed
+   * in an [Engine][google.cloud.discoveryengine.v1.Engine], otherwise a RESOURCE_EXHAUSTED error is
+   * returned.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   String parent =
+   *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *           .toString();
+   *   ServingConfig servingConfig = ServingConfig.newBuilder().build();
+   *   String servingConfigId = "servingConfigId-831052759";
+   *   ServingConfig response =
+   *       servingConfigServiceClient.createServingConfig(parent, servingConfig, servingConfigId);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Full resource name of parent. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
+   * @param servingConfig Required. The ServingConfig to create.
+   * @param servingConfigId Required. The ID to use for the ServingConfig, which will become the
+   *     final component of the ServingConfig's resource name.
+   *     <p>This value should be 4-63 characters, and valid characters are
+   *     /[a-zA-Z0-9][a-zA-Z0-9_-]+/.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig createServingConfig(
+      String parent, ServingConfig servingConfig, String servingConfigId) {
+    CreateServingConfigRequest request =
+        CreateServingConfigRequest.newBuilder()
+            .setParent(parent)
+            .setServingConfig(servingConfig)
+            .setServingConfigId(servingConfigId)
+            .build();
+    return createServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a ServingConfig.
+   *
+   * <p>Note: The Google Cloud console works only with the default serving config. Additional
+   * ServingConfigs can be created and managed only via the API.
+   *
+   * <p>A maximum of 100 [ServingConfig][google.cloud.discoveryengine.v1.ServingConfig]s are allowed
+   * in an [Engine][google.cloud.discoveryengine.v1.Engine], otherwise a RESOURCE_EXHAUSTED error is
+   * returned.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   CreateServingConfigRequest request =
+   *       CreateServingConfigRequest.newBuilder()
+   *           .setParent(
+   *               DataStoreName.ofProjectLocationDataStoreName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *                   .toString())
+   *           .setServingConfig(ServingConfig.newBuilder().build())
+   *           .setServingConfigId("servingConfigId-831052759")
+   *           .build();
+   *   ServingConfig response = servingConfigServiceClient.createServingConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig createServingConfig(CreateServingConfigRequest request) {
+    return createServingConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Creates a ServingConfig.
+   *
+   * <p>Note: The Google Cloud console works only with the default serving config. Additional
+   * ServingConfigs can be created and managed only via the API.
+   *
+   * <p>A maximum of 100 [ServingConfig][google.cloud.discoveryengine.v1.ServingConfig]s are allowed
+   * in an [Engine][google.cloud.discoveryengine.v1.Engine], otherwise a RESOURCE_EXHAUSTED error is
+   * returned.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   CreateServingConfigRequest request =
+   *       CreateServingConfigRequest.newBuilder()
+   *           .setParent(
+   *               DataStoreName.ofProjectLocationDataStoreName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *                   .toString())
+   *           .setServingConfig(ServingConfig.newBuilder().build())
+   *           .setServingConfigId("servingConfigId-831052759")
+   *           .build();
+   *   ApiFuture<ServingConfig> future =
+   *       servingConfigServiceClient.createServingConfigCallable().futureCall(request);
+   *   // Do something.
+   *   ServingConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateServingConfigRequest, ServingConfig>
+      createServingConfigCallable() {
+    return stub.createServingConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a ServingConfig.
+   *
+   * <p>Returns a NOT_FOUND error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   ServingConfigName name =
+   *       ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *           "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]");
+   *   servingConfigServiceClient.deleteServingConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the ServingConfig to delete. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteServingConfig(@Nullable ServingConfigName name) {
+    DeleteServingConfigRequest request =
+        DeleteServingConfigRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    deleteServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a ServingConfig.
+   *
+   * <p>Returns a NOT_FOUND error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   String name =
+   *       ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *               "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]")
+   *           .toString();
+   *   servingConfigServiceClient.deleteServingConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the ServingConfig to delete. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteServingConfig(String name) {
+    DeleteServingConfigRequest request =
+        DeleteServingConfigRequest.newBuilder().setName(name).build();
+    deleteServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a ServingConfig.
+   *
+   * <p>Returns a NOT_FOUND error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   DeleteServingConfigRequest request =
+   *       DeleteServingConfigRequest.newBuilder()
+   *           .setName(
+   *               ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]")
+   *                   .toString())
+   *           .build();
+   *   servingConfigServiceClient.deleteServingConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteServingConfig(DeleteServingConfigRequest request) {
+    deleteServingConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Deletes a ServingConfig.
+   *
+   * <p>Returns a NOT_FOUND error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   DeleteServingConfigRequest request =
+   *       DeleteServingConfigRequest.newBuilder()
+   *           .setName(
+   *               ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<Empty> future =
+   *       servingConfigServiceClient.deleteServingConfigCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DeleteServingConfigRequest, Empty> deleteServingConfigCallable() {
+    return stub.deleteServingConfigCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -201,7 +689,7 @@ public class ServingConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServingConfigServiceClient servingConfigServiceClient =
    *     ServingConfigServiceClient.create()) {
    *   ServingConfig servingConfig = ServingConfig.newBuilder().build();
@@ -244,7 +732,7 @@ public class ServingConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServingConfigServiceClient servingConfigServiceClient =
    *     ServingConfigServiceClient.create()) {
    *   UpdateServingConfigRequest request =
@@ -265,7 +753,14 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ServingConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Updates a ServingConfig.
    *
    * <p>Returns a NOT_FOUND error if the ServingConfig does not exist.
    *
@@ -276,7 +771,7 @@ public class ServingConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServingConfigServiceClient servingConfigServiceClient =
    *     ServingConfigServiceClient.create()) {
    *   UpdateServingConfigRequest request =
@@ -294,6 +789,376 @@ public class ServingConfigServiceClient implements BackgroundResource {
   public final UnaryCallable<UpdateServingConfigRequest, ServingConfig>
       updateServingConfigCallable() {
     return stub.updateServingConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets a ServingConfig.
+   *
+   * <p>Returns a NotFound error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   ServingConfigName name =
+   *       ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *           "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]");
+   *   ServingConfig response = servingConfigServiceClient.getServingConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the ServingConfig to get. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig getServingConfig(@Nullable ServingConfigName name) {
+    GetServingConfigRequest request =
+        GetServingConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets a ServingConfig.
+   *
+   * <p>Returns a NotFound error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   String name =
+   *       ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *               "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]")
+   *           .toString();
+   *   ServingConfig response = servingConfigServiceClient.getServingConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the ServingConfig to get. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig getServingConfig(String name) {
+    GetServingConfigRequest request = GetServingConfigRequest.newBuilder().setName(name).build();
+    return getServingConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets a ServingConfig.
+   *
+   * <p>Returns a NotFound error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   GetServingConfigRequest request =
+   *       GetServingConfigRequest.newBuilder()
+   *           .setName(
+   *               ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]")
+   *                   .toString())
+   *           .build();
+   *   ServingConfig response = servingConfigServiceClient.getServingConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ServingConfig getServingConfig(GetServingConfigRequest request) {
+    return getServingConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Gets a ServingConfig.
+   *
+   * <p>Returns a NotFound error if the ServingConfig does not exist.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   GetServingConfigRequest request =
+   *       GetServingConfigRequest.newBuilder()
+   *           .setName(
+   *               ServingConfigName.ofProjectLocationDataStoreServingConfigName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SERVING_CONFIG]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<ServingConfig> future =
+   *       servingConfigServiceClient.getServingConfigCallable().futureCall(request);
+   *   // Do something.
+   *   ServingConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetServingConfigRequest, ServingConfig> getServingConfigCallable() {
+    return stub.getServingConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all ServingConfigs linked to this dataStore.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   DataStoreName parent =
+   *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]");
+   *   for (ServingConfig element :
+   *       servingConfigServiceClient.listServingConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Full resource name of the parent resource. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListServingConfigsPagedResponse listServingConfigs(@Nullable DataStoreName parent) {
+    ListServingConfigsRequest request =
+        ListServingConfigsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listServingConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all ServingConfigs linked to this dataStore.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   EngineName parent = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
+   *   for (ServingConfig element :
+   *       servingConfigServiceClient.listServingConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Full resource name of the parent resource. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListServingConfigsPagedResponse listServingConfigs(@Nullable EngineName parent) {
+    ListServingConfigsRequest request =
+        ListServingConfigsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listServingConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all ServingConfigs linked to this dataStore.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   String parent =
+   *       DataStoreName.ofProjectLocationDataStoreName("[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *           .toString();
+   *   for (ServingConfig element :
+   *       servingConfigServiceClient.listServingConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Full resource name of the parent resource. Format:
+   *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListServingConfigsPagedResponse listServingConfigs(String parent) {
+    ListServingConfigsRequest request =
+        ListServingConfigsRequest.newBuilder().setParent(parent).build();
+    return listServingConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all ServingConfigs linked to this dataStore.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   ListServingConfigsRequest request =
+   *       ListServingConfigsRequest.newBuilder()
+   *           .setParent(
+   *               DataStoreName.ofProjectLocationDataStoreName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *                   .toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (ServingConfig element :
+   *       servingConfigServiceClient.listServingConfigs(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListServingConfigsPagedResponse listServingConfigs(
+      ListServingConfigsRequest request) {
+    return listServingConfigsPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all ServingConfigs linked to this dataStore.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   ListServingConfigsRequest request =
+   *       ListServingConfigsRequest.newBuilder()
+   *           .setParent(
+   *               DataStoreName.ofProjectLocationDataStoreName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *                   .toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<ServingConfig> future =
+   *       servingConfigServiceClient.listServingConfigsPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (ServingConfig element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListServingConfigsRequest, ListServingConfigsPagedResponse>
+      listServingConfigsPagedCallable() {
+    return stub.listServingConfigsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServingConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Lists all ServingConfigs linked to this dataStore.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ServingConfigServiceClient servingConfigServiceClient =
+   *     ServingConfigServiceClient.create()) {
+   *   ListServingConfigsRequest request =
+   *       ListServingConfigsRequest.newBuilder()
+   *           .setParent(
+   *               DataStoreName.ofProjectLocationDataStoreName(
+   *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]")
+   *                   .toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     ListServingConfigsResponse response =
+   *         servingConfigServiceClient.listServingConfigsCallable().call(request);
+   *     for (ServingConfig element : response.getServingConfigsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListServingConfigsRequest, ListServingConfigsResponse>
+      listServingConfigsCallable() {
+    return stub.listServingConfigsCallable();
   }
 
   @Override
@@ -324,5 +1189,88 @@ public class ServingConfigServiceClient implements BackgroundResource {
   @Override
   public boolean awaitTermination(long duration, TimeUnit unit) throws InterruptedException {
     return stub.awaitTermination(duration, unit);
+  }
+
+  public static class ListServingConfigsPagedResponse
+      extends AbstractPagedListResponse<
+          ListServingConfigsRequest,
+          ListServingConfigsResponse,
+          ServingConfig,
+          ListServingConfigsPage,
+          ListServingConfigsFixedSizeCollection> {
+
+    public static ApiFuture<ListServingConfigsPagedResponse> createAsync(
+        PageContext<ListServingConfigsRequest, ListServingConfigsResponse, ServingConfig> context,
+        ApiFuture<ListServingConfigsResponse> futureResponse) {
+      ApiFuture<ListServingConfigsPage> futurePage =
+          ListServingConfigsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new ListServingConfigsPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private ListServingConfigsPagedResponse(ListServingConfigsPage page) {
+      super(page, ListServingConfigsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListServingConfigsPage
+      extends AbstractPage<
+          ListServingConfigsRequest,
+          ListServingConfigsResponse,
+          ServingConfig,
+          ListServingConfigsPage> {
+
+    private ListServingConfigsPage(
+        @Nullable PageContext<ListServingConfigsRequest, ListServingConfigsResponse, ServingConfig>
+            context,
+        @Nullable ListServingConfigsResponse response) {
+      super(context, response);
+    }
+
+    private static ListServingConfigsPage createEmptyPage() {
+      return new ListServingConfigsPage(null, null);
+    }
+
+    @Override
+    protected ListServingConfigsPage createPage(
+        @Nullable PageContext<ListServingConfigsRequest, ListServingConfigsResponse, ServingConfig>
+            context,
+        @Nullable ListServingConfigsResponse response) {
+      return new ListServingConfigsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListServingConfigsPage> createPageAsync(
+        @Nullable PageContext<ListServingConfigsRequest, ListServingConfigsResponse, ServingConfig>
+            context,
+        ApiFuture<ListServingConfigsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListServingConfigsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListServingConfigsRequest,
+          ListServingConfigsResponse,
+          ServingConfig,
+          ListServingConfigsPage,
+          ListServingConfigsFixedSizeCollection> {
+
+    private ListServingConfigsFixedSizeCollection(
+        @Nullable List<ListServingConfigsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListServingConfigsFixedSizeCollection createEmptyCollection() {
+      return new ListServingConfigsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListServingConfigsFixedSizeCollection createCollection(
+        @Nullable List<ListServingConfigsPage> pages, int collectionSize) {
+      return new ListServingConfigsFixedSizeCollection(pages, collectionSize);
+    }
   }
 }

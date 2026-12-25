@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
  *   Dashboard dashboard = Dashboard.newBuilder().build();
@@ -175,8 +176,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DashboardsServiceSettings to
  * create(). For example:
@@ -188,13 +190,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DashboardsServiceSettings dashboardsServiceSettings =
  *     DashboardsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DashboardsServiceClient dashboardsServiceClient =
  *     DashboardsServiceClient.create(dashboardsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dashboardsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -204,11 +209,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DashboardsServiceSettings dashboardsServiceSettings =
  *     DashboardsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DashboardsServiceClient dashboardsServiceClient =
  *     DashboardsServiceClient.create(dashboardsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dashboardsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -219,11 +227,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DashboardsServiceSettings dashboardsServiceSettings =
  *     DashboardsServiceSettings.newHttpJsonBuilder().build();
  * DashboardsServiceClient dashboardsServiceClient =
  *     DashboardsServiceClient.create(dashboardsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dashboardsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -231,7 +241,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DashboardsServiceClient implements BackgroundResource {
-  private final DashboardsServiceSettings settings;
+  private final @Nullable DashboardsServiceSettings settings;
   private final DashboardsServiceStub stub;
 
   /** Constructs an instance of DashboardsServiceClient with default settings. */
@@ -271,7 +281,7 @@ public class DashboardsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DashboardsServiceSettings getSettings() {
+  public final @Nullable DashboardsServiceSettings getSettings() {
     return settings;
   }
 
@@ -294,7 +304,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Dashboard dashboard = Dashboard.newBuilder().build();
@@ -308,7 +318,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * @param dashboard Required. The initial dashboard specification.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Dashboard createDashboard(ProjectName parent, Dashboard dashboard) {
+  public final Dashboard createDashboard(@Nullable ProjectName parent, Dashboard dashboard) {
     CreateDashboardRequest request =
         CreateDashboardRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -332,7 +342,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Dashboard dashboard = Dashboard.newBuilder().build();
@@ -367,7 +377,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   CreateDashboardRequest request =
    *       CreateDashboardRequest.newBuilder()
@@ -388,11 +398,17 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new custom dashboard. For examples on how you can use this API to create dashboards,
-   * see [Managing dashboards by API](https://cloud.google.com/monitoring/dashboards/api-dashboard).
-   * This method requires the `monitoring.dashboards.create` permission on the specified project.
-   * For more information about permissions, see [Cloud Identity and Access
-   * Management](https://cloud.google.com/iam).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Creates a new custom dashboard. For examples on how you can use this API to create
+   * dashboards, see [Managing dashboards by
+   * API](https://cloud.google.com/monitoring/dashboards/api-dashboard). This method requires the
+   * `monitoring.dashboards.create` permission on the specified project. For more information about
+   * permissions, see [Cloud Identity and Access Management](https://cloud.google.com/iam).
    *
    * <p>Sample code:
    *
@@ -401,7 +417,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   CreateDashboardRequest request =
    *       CreateDashboardRequest.newBuilder()
@@ -434,7 +450,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Dashboard element : dashboardsServiceClient.listDashboards(parent).iterateAll()) {
@@ -447,7 +463,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDashboardsPagedResponse listDashboards(ProjectName parent) {
+  public final ListDashboardsPagedResponse listDashboards(@Nullable ProjectName parent) {
     ListDashboardsRequest request =
         ListDashboardsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -469,7 +485,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (Dashboard element : dashboardsServiceClient.listDashboards(parent).iterateAll()) {
@@ -501,7 +517,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   ListDashboardsRequest request =
    *       ListDashboardsRequest.newBuilder()
@@ -536,7 +552,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   ListDashboardsRequest request =
    *       ListDashboardsRequest.newBuilder()
@@ -560,7 +576,14 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing dashboards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDashboards(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DashboardsServiceSettings}.
+   *
+   * <p>Lists the existing dashboards.
    *
    * <p>This method requires the `monitoring.dashboards.list` permission on the specified project.
    * For more information, see [Cloud Identity and Access Management](https://cloud.google.com/iam).
@@ -572,7 +595,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   ListDashboardsRequest request =
    *       ListDashboardsRequest.newBuilder()
@@ -615,7 +638,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   DashboardName name = DashboardName.of("[PROJECT]", "[DASHBOARD]");
    *   Dashboard response = dashboardsServiceClient.getDashboard(name);
@@ -627,7 +650,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    *     `projects/[PROJECT_ID_OR_NUMBER]/dashboards/[DASHBOARD_ID]` (for custom dashboards).
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Dashboard getDashboard(DashboardName name) {
+  public final Dashboard getDashboard(@Nullable DashboardName name) {
     GetDashboardRequest request =
         GetDashboardRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDashboard(request);
@@ -647,7 +670,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   String name = DashboardName.of("[PROJECT]", "[DASHBOARD]").toString();
    *   Dashboard response = dashboardsServiceClient.getDashboard(name);
@@ -678,7 +701,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   GetDashboardRequest request =
    *       GetDashboardRequest.newBuilder()
@@ -697,7 +720,13 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches a specific dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Fetches a specific dashboard.
    *
    * <p>This method requires the `monitoring.dashboards.get` permission on the specified dashboard.
    * For more information, see [Cloud Identity and Access Management](https://cloud.google.com/iam).
@@ -709,7 +738,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   GetDashboardRequest request =
    *       GetDashboardRequest.newBuilder()
@@ -741,7 +770,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   DashboardName name = DashboardName.of("[PROJECT]", "[DASHBOARD]");
    *   dashboardsServiceClient.deleteDashboard(name);
@@ -752,7 +781,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]/dashboards/[DASHBOARD_ID]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDashboard(DashboardName name) {
+  public final void deleteDashboard(@Nullable DashboardName name) {
     DeleteDashboardRequest request =
         DeleteDashboardRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDashboard(request);
@@ -773,7 +802,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   String name = DashboardName.of("[PROJECT]", "[DASHBOARD]").toString();
    *   dashboardsServiceClient.deleteDashboard(name);
@@ -804,7 +833,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   DeleteDashboardRequest request =
    *       DeleteDashboardRequest.newBuilder()
@@ -823,7 +852,13 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing custom dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Deletes an existing custom dashboard.
    *
    * <p>This method requires the `monitoring.dashboards.delete` permission on the specified
    * dashboard. For more information, see [Cloud Identity and Access
@@ -836,7 +871,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   DeleteDashboardRequest request =
    *       DeleteDashboardRequest.newBuilder()
@@ -868,7 +903,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   UpdateDashboardRequest request =
    *       UpdateDashboardRequest.newBuilder()
@@ -888,7 +923,13 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replaces an existing custom dashboard with a new definition.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Replaces an existing custom dashboard with a new definition.
    *
    * <p>This method requires the `monitoring.dashboards.update` permission on the specified
    * dashboard. For more information, see [Cloud Identity and Access
@@ -901,7 +942,7 @@ public class DashboardsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DashboardsServiceClient dashboardsServiceClient = DashboardsServiceClient.create()) {
    *   UpdateDashboardRequest request =
    *       UpdateDashboardRequest.newBuilder()
@@ -978,8 +1019,8 @@ public class DashboardsServiceClient implements BackgroundResource {
           ListDashboardsRequest, ListDashboardsResponse, Dashboard, ListDashboardsPage> {
 
     private ListDashboardsPage(
-        PageContext<ListDashboardsRequest, ListDashboardsResponse, Dashboard> context,
-        ListDashboardsResponse response) {
+        @Nullable PageContext<ListDashboardsRequest, ListDashboardsResponse, Dashboard> context,
+        @Nullable ListDashboardsResponse response) {
       super(context, response);
     }
 
@@ -989,14 +1030,14 @@ public class DashboardsServiceClient implements BackgroundResource {
 
     @Override
     protected ListDashboardsPage createPage(
-        PageContext<ListDashboardsRequest, ListDashboardsResponse, Dashboard> context,
-        ListDashboardsResponse response) {
+        @Nullable PageContext<ListDashboardsRequest, ListDashboardsResponse, Dashboard> context,
+        @Nullable ListDashboardsResponse response) {
       return new ListDashboardsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDashboardsPage> createPageAsync(
-        PageContext<ListDashboardsRequest, ListDashboardsResponse, Dashboard> context,
+        @Nullable PageContext<ListDashboardsRequest, ListDashboardsResponse, Dashboard> context,
         ApiFuture<ListDashboardsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1010,7 +1051,8 @@ public class DashboardsServiceClient implements BackgroundResource {
           ListDashboardsPage,
           ListDashboardsFixedSizeCollection> {
 
-    private ListDashboardsFixedSizeCollection(List<ListDashboardsPage> pages, int collectionSize) {
+    private ListDashboardsFixedSizeCollection(
+        @Nullable List<ListDashboardsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1020,7 +1062,7 @@ public class DashboardsServiceClient implements BackgroundResource {
 
     @Override
     protected ListDashboardsFixedSizeCollection createCollection(
-        List<ListDashboardsPage> pages, int collectionSize) {
+        @Nullable List<ListDashboardsPage> pages, int collectionSize) {
       return new ListDashboardsFixedSizeCollection(pages, collectionSize);
     }
   }

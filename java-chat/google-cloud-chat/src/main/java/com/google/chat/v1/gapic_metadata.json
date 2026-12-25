@@ -10,6 +10,12 @@
         "grpc": {
           "libraryClient": "ChatServiceClient",
           "rpcs": {
+            "AppendStreamMessageContent": {
+              "methods": ["appendStreamMessageContent", "appendStreamMessageContentCallable"]
+            },
+            "CommitStreamMessage": {
+              "methods": ["commitStreamMessage", "commitStreamMessageCallable"]
+            },
             "CompleteImportSpace": {
               "methods": ["completeImportSpace", "completeImportSpaceCallable"]
             },
@@ -22,6 +28,9 @@
             "CreateMessage": {
               "methods": ["createMessage", "createMessage", "createMessage", "createMessageCallable"]
             },
+            "CreateMessagePin": {
+              "methods": ["createMessagePin", "createMessagePin", "createMessagePin", "createMessagePinCallable"]
+            },
             "CreateReaction": {
               "methods": ["createReaction", "createReaction", "createReaction", "createReactionCallable"]
             },
@@ -30,6 +39,9 @@
             },
             "CreateSpace": {
               "methods": ["createSpace", "createSpace", "createSpaceCallable"]
+            },
+            "CreateStreamMessage": {
+              "methods": ["createStreamMessage", "createStreamMessage", "createStreamMessage", "createStreamMessageCallable"]
             },
             "DeleteCustomEmoji": {
               "methods": ["deleteCustomEmoji", "deleteCustomEmoji", "deleteCustomEmoji", "deleteCustomEmojiCallable"]
@@ -40,6 +52,9 @@
             "DeleteMessage": {
               "methods": ["deleteMessage", "deleteMessage", "deleteMessage", "deleteMessageCallable"]
             },
+            "DeleteMessagePin": {
+              "methods": ["deleteMessagePin", "deleteMessagePin", "deleteMessagePin", "deleteMessagePinCallable"]
+            },
             "DeleteReaction": {
               "methods": ["deleteReaction", "deleteReaction", "deleteReaction", "deleteReactionCallable"]
             },
@@ -49,6 +64,9 @@
             "DeleteSpace": {
               "methods": ["deleteSpace", "deleteSpace", "deleteSpace", "deleteSpaceCallable"]
             },
+            "DeleteStreamMessage": {
+              "methods": ["deleteStreamMessage", "deleteStreamMessage", "deleteStreamMessage", "deleteStreamMessageCallable"]
+            },
             "FindDirectMessage": {
               "methods": ["findDirectMessage", "findDirectMessageCallable"]
             },
@@ -57,6 +75,9 @@
             },
             "GetAttachment": {
               "methods": ["getAttachment", "getAttachment", "getAttachment", "getAttachmentCallable"]
+            },
+            "GetAvailability": {
+              "methods": ["getAvailability", "getAvailability", "getAvailability", "getAvailabilityCallable"]
             },
             "GetCustomEmoji": {
               "methods": ["getCustomEmoji", "getCustomEmoji", "getCustomEmoji", "getCustomEmojiCallable"]
@@ -79,6 +100,9 @@
             "GetSpaceReadState": {
               "methods": ["getSpaceReadState", "getSpaceReadState", "getSpaceReadState", "getSpaceReadStateCallable"]
             },
+            "GetThread": {
+              "methods": ["getThread", "getThread", "getThread", "getThreadCallable"]
+            },
             "GetThreadReadState": {
               "methods": ["getThreadReadState", "getThreadReadState", "getThreadReadState", "getThreadReadStateCallable"]
             },
@@ -87,6 +111,9 @@
             },
             "ListMemberships": {
               "methods": ["listMemberships", "listMemberships", "listMemberships", "listMembershipsPagedCallable", "listMembershipsCallable"]
+            },
+            "ListMessagePins": {
+              "methods": ["listMessagePins", "listMessagePins", "listMessagePins", "listMessagePinsPagedCallable", "listMessagePinsCallable"]
             },
             "ListMessages": {
               "methods": ["listMessages", "listMessages", "listMessages", "listMessagesPagedCallable", "listMessagesCallable"]
@@ -106,17 +133,38 @@
             "ListSpaces": {
               "methods": ["listSpaces", "listSpaces", "listSpacesPagedCallable", "listSpacesCallable"]
             },
+            "ListThreads": {
+              "methods": ["listThreads", "listThreads", "listThreads", "listThreadsPagedCallable", "listThreadsCallable"]
+            },
+            "MarkAsActive": {
+              "methods": ["markAsActive", "markAsActiveCallable"]
+            },
+            "MarkAsAway": {
+              "methods": ["markAsAway", "markAsAwayCallable"]
+            },
+            "MarkAsDoNotDisturb": {
+              "methods": ["markAsDoNotDisturb", "markAsDoNotDisturbCallable"]
+            },
             "MoveSectionItem": {
               "methods": ["moveSectionItem", "moveSectionItem", "moveSectionItem", "moveSectionItem", "moveSectionItem", "moveSectionItemCallable"]
             },
             "PositionSection": {
               "methods": ["positionSection", "positionSectionCallable"]
             },
+            "ReplaceMessageCards": {
+              "methods": ["replaceMessageCards", "replaceMessageCardsCallable"]
+            },
+            "SearchMessages": {
+              "methods": ["searchMessages", "searchMessages", "searchMessages", "searchMessagesPagedCallable", "searchMessagesCallable"]
+            },
             "SearchSpaces": {
               "methods": ["searchSpaces", "searchSpaces", "searchSpacesPagedCallable", "searchSpacesCallable"]
             },
             "SetUpSpace": {
               "methods": ["setUpSpace", "setUpSpaceCallable"]
+            },
+            "UpdateAvailability": {
+              "methods": ["updateAvailability", "updateAvailability", "updateAvailabilityCallable"]
             },
             "UpdateMembership": {
               "methods": ["updateMembership", "updateMembership", "updateMembershipCallable"]
@@ -135,6 +183,15 @@
             },
             "UpdateSpaceReadState": {
               "methods": ["updateSpaceReadState", "updateSpaceReadState", "updateSpaceReadStateCallable"]
+            },
+            "UpdateStreamMessage": {
+              "methods": ["updateStreamMessage", "updateStreamMessage", "updateStreamMessageCallable"]
+            },
+            "UpdateThread": {
+              "methods": ["updateThread", "updateThread", "updateThreadCallable"]
+            },
+            "UpdateThreadReadState": {
+              "methods": ["updateThreadReadState", "updateThreadReadState", "updateThreadReadStateCallable"]
             },
             "UploadAttachment": {
               "methods": ["uploadAttachment", "uploadAttachmentCallable"]

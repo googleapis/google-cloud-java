@@ -34,12 +34,13 @@ public class AsyncConnectActiveConference {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (SpacesServiceClient spacesServiceClient = SpacesServiceClient.create()) {
       ConnectActiveConferenceRequest request =
           ConnectActiveConferenceRequest.newBuilder()
               .setName(SpaceName.of("[SPACE]").toString())
               .setOffer("offer105650780")
+              .setConfig(ConnectActiveConferenceRequest.ConnectionConfig.newBuilder().build())
               .build();
       ApiFuture<ConnectActiveConferenceResponse> future =
           spacesServiceClient.connectActiveConferenceCallable().futureCall(request);

@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ToolsClient toolsClient = ToolsClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   Tool tool = Tool.newBuilder().build();
@@ -202,8 +203,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ToolsSettings to create(). For
  * example:
@@ -215,12 +217,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ToolsSettings toolsSettings =
  *     ToolsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ToolsClient toolsClient = ToolsClient.create(toolsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * toolsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -230,9 +235,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ToolsSettings toolsSettings = ToolsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ToolsClient toolsClient = ToolsClient.create(toolsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * toolsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -243,9 +251,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ToolsSettings toolsSettings = ToolsSettings.newHttpJsonBuilder().build();
  * ToolsClient toolsClient = ToolsClient.create(toolsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * toolsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -253,7 +263,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ToolsClient implements BackgroundResource {
-  private final ToolsSettings settings;
+  private final @Nullable ToolsSettings settings;
   private final ToolsStub stub;
 
   /** Constructs an instance of ToolsClient with default settings. */
@@ -291,7 +301,7 @@ public class ToolsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ToolsSettings getSettings() {
+  public final @Nullable ToolsSettings getSettings() {
     return settings;
   }
 
@@ -310,7 +320,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Tool tool = Tool.newBuilder().build();
@@ -331,7 +341,7 @@ public class ToolsClient implements BackgroundResource {
    *     custom ID or not under a project to better ensure uniqueness.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Tool createTool(LocationName parent, Tool tool, String toolId) {
+  public final Tool createTool(@Nullable LocationName parent, Tool tool, String toolId) {
     CreateToolRequest request =
         CreateToolRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -352,7 +362,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Tool tool = Tool.newBuilder().build();
@@ -390,7 +400,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   CreateToolRequest request =
    *       CreateToolRequest.newBuilder()
@@ -411,7 +421,13 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a tool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ToolsSettings}.
+   *
+   * <p>Creates a tool.
    *
    * <p>Sample code:
    *
@@ -420,7 +436,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   CreateToolRequest request =
    *       CreateToolRequest.newBuilder()
@@ -449,7 +465,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ToolName name = ToolName.of("[PROJECT]", "[LOCATION]", "[TOOL]");
    *   Tool response = toolsClient.getTool(name);
@@ -460,7 +476,7 @@ public class ToolsClient implements BackgroundResource {
    *     ID&gt;/locations/&lt;Location ID&gt;/tools/&lt;Tool ID&gt;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Tool getTool(ToolName name) {
+  public final Tool getTool(@Nullable ToolName name) {
     GetToolRequest request =
         GetToolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTool(request);
@@ -477,7 +493,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   String name = ToolName.of("[PROJECT]", "[LOCATION]", "[TOOL]").toString();
    *   Tool response = toolsClient.getTool(name);
@@ -504,7 +520,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   GetToolRequest request =
    *       GetToolRequest.newBuilder()
@@ -523,7 +539,13 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a tool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTool(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ToolsSettings}.
+   *
+   * <p>Retrieves a tool.
    *
    * <p>Sample code:
    *
@@ -532,7 +554,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   GetToolRequest request =
    *       GetToolRequest.newBuilder()
@@ -559,7 +581,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Tool element : toolsClient.listTools(parent).iterateAll()) {
@@ -572,7 +594,7 @@ public class ToolsClient implements BackgroundResource {
    *     ID&gt;/locations/&lt;Location ID&gt;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListToolsPagedResponse listTools(LocationName parent) {
+  public final ListToolsPagedResponse listTools(@Nullable LocationName parent) {
     ListToolsRequest request =
         ListToolsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listTools(request);
@@ -589,7 +611,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Tool element : toolsClient.listTools(parent).iterateAll()) {
@@ -618,7 +640,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ListToolsRequest request =
    *       ListToolsRequest.newBuilder()
@@ -650,7 +672,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ListToolsRequest request =
    *       ListToolsRequest.newBuilder()
@@ -672,7 +694,14 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists tools.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ToolsSettings}.
+   *
+   * <p>Lists tools.
    *
    * <p>Sample code:
    *
@@ -681,7 +710,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ListToolsRequest request =
    *       ListToolsRequest.newBuilder()
@@ -719,7 +748,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ToolName name = ToolName.of("[PROJECT]", "[LOCATION]", "[TOOL]");
    *   toolsClient.deleteTool(name);
@@ -730,7 +759,7 @@ public class ToolsClient implements BackgroundResource {
    *     ID&gt;/locations/&lt;Location ID&gt;/tools/&lt;Tool ID&gt;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteTool(ToolName name) {
+  public final void deleteTool(@Nullable ToolName name) {
     DeleteToolRequest request =
         DeleteToolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteTool(request);
@@ -747,7 +776,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   String name = ToolName.of("[PROJECT]", "[LOCATION]", "[TOOL]").toString();
    *   toolsClient.deleteTool(name);
@@ -774,7 +803,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   DeleteToolRequest request =
    *       DeleteToolRequest.newBuilder()
@@ -793,7 +822,13 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a tool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ToolsSettings}.
+   *
+   * <p>Deletes a tool.
    *
    * <p>Sample code:
    *
@@ -802,7 +837,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   DeleteToolRequest request =
    *       DeleteToolRequest.newBuilder()
@@ -829,7 +864,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   Tool tool = Tool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -859,7 +894,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   UpdateToolRequest request =
    *       UpdateToolRequest.newBuilder()
@@ -879,7 +914,13 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a tool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ToolsSettings}.
+   *
+   * <p>Updates a tool.
    *
    * <p>Sample code:
    *
@@ -888,7 +929,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   UpdateToolRequest request =
    *       UpdateToolRequest.newBuilder()
@@ -928,7 +969,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -973,7 +1014,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -997,7 +1038,14 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ToolsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1018,7 +1066,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1057,7 +1105,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = toolsClient.getLocation(request);
@@ -1073,7 +1121,13 @@ public class ToolsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ToolsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1082,7 +1136,7 @@ public class ToolsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ToolsClient toolsClient = ToolsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = toolsClient.getLocationCallable().futureCall(request);
@@ -1147,8 +1201,8 @@ public class ToolsClient implements BackgroundResource {
       extends AbstractPage<ListToolsRequest, ListToolsResponse, Tool, ListToolsPage> {
 
     private ListToolsPage(
-        PageContext<ListToolsRequest, ListToolsResponse, Tool> context,
-        ListToolsResponse response) {
+        @Nullable PageContext<ListToolsRequest, ListToolsResponse, Tool> context,
+        @Nullable ListToolsResponse response) {
       super(context, response);
     }
 
@@ -1158,14 +1212,14 @@ public class ToolsClient implements BackgroundResource {
 
     @Override
     protected ListToolsPage createPage(
-        PageContext<ListToolsRequest, ListToolsResponse, Tool> context,
-        ListToolsResponse response) {
+        @Nullable PageContext<ListToolsRequest, ListToolsResponse, Tool> context,
+        @Nullable ListToolsResponse response) {
       return new ListToolsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListToolsPage> createPageAsync(
-        PageContext<ListToolsRequest, ListToolsResponse, Tool> context,
+        @Nullable PageContext<ListToolsRequest, ListToolsResponse, Tool> context,
         ApiFuture<ListToolsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1175,7 +1229,7 @@ public class ToolsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListToolsRequest, ListToolsResponse, Tool, ListToolsPage, ListToolsFixedSizeCollection> {
 
-    private ListToolsFixedSizeCollection(List<ListToolsPage> pages, int collectionSize) {
+    private ListToolsFixedSizeCollection(@Nullable List<ListToolsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1185,7 +1239,7 @@ public class ToolsClient implements BackgroundResource {
 
     @Override
     protected ListToolsFixedSizeCollection createCollection(
-        List<ListToolsPage> pages, int collectionSize) {
+        @Nullable List<ListToolsPage> pages, int collectionSize) {
       return new ListToolsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1219,8 +1273,8 @@ public class ToolsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1230,14 +1284,14 @@ public class ToolsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1251,7 +1305,8 @@ public class ToolsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1261,7 +1316,7 @@ public class ToolsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

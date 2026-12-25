@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The ReservationSubBlocks API.
+ *
+ * <p>This client uses ReservationSubBlocks version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReservationSubBlocksClient reservationSubBlocksClient =
  *     ReservationSubBlocksClient.create()) {
  *   String project = "project-309310695";
@@ -114,7 +117,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> getVersionAsync(GetVersionReservationSubBlockRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> getVersionAsync(String project, String zone, String parentName, String reservationSubBlock, ReservationSubBlocksGetVersionRequest reservationSubBlocksGetVersionRequestResource)
  *      </ul>
@@ -152,7 +155,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> performMaintenanceAsync(PerformMaintenanceReservationSubBlockRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> performMaintenanceAsync(String project, String zone, String parentName, String reservationSubBlock)
  *      </ul>
@@ -171,7 +174,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> reportFaultyAsync(ReportFaultyReservationSubBlockRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> reportFaultyAsync(String project, String zone, String parentName, String reservationSubBlock, ReservationSubBlocksReportFaultyRequest reservationSubBlocksReportFaultyRequestResource)
  *      </ul>
@@ -223,8 +226,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ReservationSubBlocksSettings
  * to create(). For example:
@@ -236,13 +240,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReservationSubBlocksSettings reservationSubBlocksSettings =
  *     ReservationSubBlocksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReservationSubBlocksClient reservationSubBlocksClient =
  *     ReservationSubBlocksClient.create(reservationSubBlocksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationSubBlocksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -252,11 +259,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReservationSubBlocksSettings reservationSubBlocksSettings =
  *     ReservationSubBlocksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReservationSubBlocksClient reservationSubBlocksClient =
  *     ReservationSubBlocksClient.create(reservationSubBlocksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationSubBlocksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -264,7 +274,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ReservationSubBlocksClient implements BackgroundResource {
-  private final ReservationSubBlocksSettings settings;
+  private final @Nullable ReservationSubBlocksSettings settings;
   private final ReservationSubBlocksStub stub;
 
   /** Constructs an instance of ReservationSubBlocksClient with default settings. */
@@ -304,7 +314,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ReservationSubBlocksSettings getSettings() {
+  public final @Nullable ReservationSubBlocksSettings getSettings() {
     return settings;
   }
 
@@ -323,7 +333,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -366,7 +376,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetReservationSubBlockRequest request =
@@ -390,7 +400,13 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves information about the specified reservation subBlock.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ReservationSubBlocksSettings}.
+   *
+   * <p>Retrieves information about the specified reservation subBlock.
    *
    * <p>Sample code:
    *
@@ -399,7 +415,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetReservationSubBlockRequest request =
@@ -434,7 +450,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -476,7 +492,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetIamPolicyReservationSubBlockRequest request =
@@ -500,7 +516,13 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationSubBlocksSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -510,7 +532,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetIamPolicyReservationSubBlockRequest request =
@@ -537,6 +559,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
   /**
    * Allows customers to get SBOM versions of a reservation subBlock.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -544,7 +576,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -572,7 +604,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * @param reservationSubBlock The name of the reservation subBlock. Name should conform to RFC1035
    *     or be a resource ID.
    * @param reservationSubBlocksGetVersionRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> getVersionAsync(
       String project,
@@ -596,6 +627,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
   /**
    * Allows customers to get SBOM versions of a reservation subBlock.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -603,7 +644,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetVersionReservationSubBlockRequest request =
@@ -621,7 +662,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> getVersionAsync(
       GetVersionReservationSubBlockRequest request) {
@@ -630,7 +670,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to get SBOM versions of a reservation subBlock.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code getVersionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSubBlocksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Allows customers to get SBOM versions of a reservation subBlock.
    *
    * <p>Sample code:
    *
@@ -639,7 +688,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetVersionReservationSubBlockRequest request =
@@ -666,7 +715,15 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to get SBOM versions of a reservation subBlock.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code getVersionAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSubBlocksSettings}.
+   *
+   * <p>Allows customers to get SBOM versions of a reservation subBlock.
    *
    * <p>Sample code:
    *
@@ -675,7 +732,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   GetVersionReservationSubBlockRequest request =
@@ -710,7 +767,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -750,7 +807,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   ListReservationSubBlocksRequest request =
@@ -761,7 +818,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setParentName("parentName-244870571")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   for (ReservationSubBlock element : reservationSubBlocksClient.list(request).iterateAll()) {
@@ -788,7 +844,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   ListReservationSubBlocksRequest request =
@@ -799,7 +855,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setParentName("parentName-244870571")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   ApiFuture<ReservationSubBlock> future =
@@ -818,7 +873,14 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of reservation subBlocks under a single reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationSubBlocksSettings}.
+   *
+   * <p>Retrieves a list of reservation subBlocks under a single reservation.
    *
    * <p>Sample code:
    *
@@ -827,7 +889,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   ListReservationSubBlocksRequest request =
@@ -838,7 +900,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setParentName("parentName-244870571")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   while (true) {
@@ -866,6 +927,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
   /**
    * Allows customers to perform maintenance on a reservation subBlock
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -873,7 +944,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -893,7 +964,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    *     reservations/{reservation_name}/reservationBlocks/{reservation_block_name}
    * @param reservationSubBlock The name of the reservation subBlock. Name should conform to RFC1035
    *     or be a resource ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> performMaintenanceAsync(
       String project, String zone, String parentName, String reservationSubBlock) {
@@ -911,6 +981,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
   /**
    * Allows customers to perform maintenance on a reservation subBlock
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -918,7 +998,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   PerformMaintenanceReservationSubBlockRequest request =
@@ -934,7 +1014,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> performMaintenanceAsync(
       PerformMaintenanceReservationSubBlockRequest request) {
@@ -943,7 +1022,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to perform maintenance on a reservation subBlock
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code performMaintenanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSubBlocksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Allows customers to perform maintenance on a reservation subBlock
    *
    * <p>Sample code:
    *
@@ -952,7 +1040,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   PerformMaintenanceReservationSubBlockRequest request =
@@ -977,7 +1065,15 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to perform maintenance on a reservation subBlock
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code performMaintenanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSubBlocksSettings}.
+   *
+   * <p>Allows customers to perform maintenance on a reservation subBlock
    *
    * <p>Sample code:
    *
@@ -986,7 +1082,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   PerformMaintenanceReservationSubBlockRequest request =
@@ -1013,6 +1109,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
   /**
    * Allows customers to report a faulty subBlock.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1020,7 +1126,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -1048,7 +1154,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * @param reservationSubBlock The name of the reservation subBlock. Name should conform to RFC1035
    *     or be a resource ID.
    * @param reservationSubBlocksReportFaultyRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> reportFaultyAsync(
       String project,
@@ -1072,6 +1177,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
   /**
    * Allows customers to report a faulty subBlock.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1079,7 +1194,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   ReportFaultyReservationSubBlockRequest request =
@@ -1097,7 +1212,6 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> reportFaultyAsync(
       ReportFaultyReservationSubBlockRequest request) {
@@ -1106,7 +1220,16 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to report a faulty subBlock.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code reportFaultyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSubBlocksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Allows customers to report a faulty subBlock.
    *
    * <p>Sample code:
    *
@@ -1115,7 +1238,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   ReportFaultyReservationSubBlockRequest request =
@@ -1142,7 +1265,15 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to report a faulty subBlock.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code reportFaultyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSubBlocksSettings}.
+   *
+   * <p>Allows customers to report a faulty subBlock.
    *
    * <p>Sample code:
    *
@@ -1151,7 +1282,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   ReportFaultyReservationSubBlockRequest request =
@@ -1187,7 +1318,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -1237,7 +1368,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   SetIamPolicyReservationSubBlockRequest request =
@@ -1262,7 +1393,13 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReservationSubBlocksSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1271,7 +1408,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   SetIamPolicyReservationSubBlockRequest request =
@@ -1306,7 +1443,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   String project = "project-309310695";
@@ -1356,7 +1493,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   TestIamPermissionsReservationSubBlockRequest request =
@@ -1381,7 +1518,14 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationSubBlocksSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1390,7 +1534,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSubBlocksClient reservationSubBlocksClient =
    *     ReservationSubBlocksClient.create()) {
    *   TestIamPermissionsReservationSubBlockRequest request =
@@ -1477,12 +1621,13 @@ public class ReservationSubBlocksClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReservationSubBlocksRequest,
                 ReservationSubBlocksListResponse,
                 ReservationSubBlock>
             context,
-        ReservationSubBlocksListResponse response) {
+        @Nullable ReservationSubBlocksListResponse response) {
       super(context, response);
     }
 
@@ -1492,18 +1637,20 @@ public class ReservationSubBlocksClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReservationSubBlocksRequest,
                 ReservationSubBlocksListResponse,
                 ReservationSubBlock>
             context,
-        ReservationSubBlocksListResponse response) {
+        @Nullable ReservationSubBlocksListResponse response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListReservationSubBlocksRequest,
                 ReservationSubBlocksListResponse,
                 ReservationSubBlock>
@@ -1521,7 +1668,7 @@ public class ReservationSubBlocksClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1530,7 +1677,8 @@ public class ReservationSubBlocksClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

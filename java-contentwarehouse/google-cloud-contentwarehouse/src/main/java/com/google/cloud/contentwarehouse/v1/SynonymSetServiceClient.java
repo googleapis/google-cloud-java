@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   SynonymSet synonymSet = SynonymSet.newBuilder().build();
@@ -166,8 +167,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SynonymSetServiceSettings to
  * create(). For example:
@@ -179,13 +181,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SynonymSetServiceSettings synonymSetServiceSettings =
  *     SynonymSetServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SynonymSetServiceClient synonymSetServiceClient =
  *     SynonymSetServiceClient.create(synonymSetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * synonymSetServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -195,11 +200,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SynonymSetServiceSettings synonymSetServiceSettings =
  *     SynonymSetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SynonymSetServiceClient synonymSetServiceClient =
  *     SynonymSetServiceClient.create(synonymSetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * synonymSetServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -210,11 +218,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SynonymSetServiceSettings synonymSetServiceSettings =
  *     SynonymSetServiceSettings.newHttpJsonBuilder().build();
  * SynonymSetServiceClient synonymSetServiceClient =
  *     SynonymSetServiceClient.create(synonymSetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * synonymSetServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -222,7 +232,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SynonymSetServiceClient implements BackgroundResource {
-  private final SynonymSetServiceSettings settings;
+  private final @Nullable SynonymSetServiceSettings settings;
   private final SynonymSetServiceStub stub;
 
   /** Constructs an instance of SynonymSetServiceClient with default settings. */
@@ -262,7 +272,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SynonymSetServiceSettings getSettings() {
+  public final @Nullable SynonymSetServiceSettings getSettings() {
     return settings;
   }
 
@@ -282,7 +292,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   SynonymSet synonymSet = SynonymSet.newBuilder().build();
@@ -295,7 +305,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * @param synonymSet Required. The synonymSet to be created for a context
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SynonymSet createSynonymSet(LocationName parent, SynonymSet synonymSet) {
+  public final SynonymSet createSynonymSet(@Nullable LocationName parent, SynonymSet synonymSet) {
     CreateSynonymSetRequest request =
         CreateSynonymSetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -316,7 +326,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   SynonymSet synonymSet = SynonymSet.newBuilder().build();
@@ -347,7 +357,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   CreateSynonymSetRequest request =
    *       CreateSynonymSetRequest.newBuilder()
@@ -367,8 +377,15 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SynonymSet for a single context. Throws an ALREADY_EXISTS exception if a synonymset
-   * already exists for the context.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSynonymSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Creates a SynonymSet for a single context. Throws an ALREADY_EXISTS exception if a
+   * synonymset already exists for the context.
    *
    * <p>Sample code:
    *
@@ -377,7 +394,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   CreateSynonymSetRequest request =
    *       CreateSynonymSetRequest.newBuilder()
@@ -407,7 +424,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   SynonymSetName name = SynonymSetName.of("[PROJECT]", "[LOCATION]", "[CONTEXT]");
    *   SynonymSet response = synonymSetServiceClient.getSynonymSet(name);
@@ -418,7 +435,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    *     projects/{project_number}/locations/{location}/synonymSets/{context}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SynonymSet getSynonymSet(SynonymSetName name) {
+  public final SynonymSet getSynonymSet(@Nullable SynonymSetName name) {
     GetSynonymSetRequest request =
         GetSynonymSetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSynonymSet(request);
@@ -436,7 +453,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   String name = SynonymSetName.of("[PROJECT]", "[LOCATION]", "[CONTEXT]").toString();
    *   SynonymSet response = synonymSetServiceClient.getSynonymSet(name);
@@ -464,7 +481,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   GetSynonymSetRequest request =
    *       GetSynonymSetRequest.newBuilder()
@@ -483,8 +500,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a SynonymSet for a particular context. Throws a NOT_FOUND exception if the Synonymset does
-   * not exist
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSynonymSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SynonymSetServiceSettings}.
+   *
+   * <p>Gets a SynonymSet for a particular context. Throws a NOT_FOUND exception if the Synonymset
+   * does not exist
    *
    * <p>Sample code:
    *
@@ -493,7 +516,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   GetSynonymSetRequest request =
    *       GetSynonymSetRequest.newBuilder()
@@ -522,7 +545,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   SynonymSetName name = SynonymSetName.of("[PROJECT]", "[LOCATION]", "[CONTEXT]");
    *   SynonymSet synonymSet = SynonymSet.newBuilder().build();
@@ -535,7 +558,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * @param synonymSet Required. The synonymSet to be updated for the customer
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SynonymSet updateSynonymSet(SynonymSetName name, SynonymSet synonymSet) {
+  public final SynonymSet updateSynonymSet(@Nullable SynonymSetName name, SynonymSet synonymSet) {
     UpdateSynonymSetRequest request =
         UpdateSynonymSetRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -556,7 +579,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   String name = SynonymSetName.of("[PROJECT]", "[LOCATION]", "[CONTEXT]").toString();
    *   SynonymSet synonymSet = SynonymSet.newBuilder().build();
@@ -587,7 +610,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   UpdateSynonymSetRequest request =
    *       UpdateSynonymSetRequest.newBuilder()
@@ -607,7 +630,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Remove the existing SynonymSet for the context and replaces it with a new one. Throws a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSynonymSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Remove the existing SynonymSet for the context and replaces it with a new one. Throws a
    * NOT_FOUND exception if the SynonymSet is not found.
    *
    * <p>Sample code:
@@ -617,7 +647,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   UpdateSynonymSetRequest request =
    *       UpdateSynonymSetRequest.newBuilder()
@@ -647,7 +677,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   SynonymSetName name = SynonymSetName.of("[PROJECT]", "[LOCATION]", "[CONTEXT]");
    *   synonymSetServiceClient.deleteSynonymSet(name);
@@ -658,7 +688,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    *     projects/{project_number}/locations/{location}/synonymSets/{context}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSynonymSet(SynonymSetName name) {
+  public final void deleteSynonymSet(@Nullable SynonymSetName name) {
     DeleteSynonymSetRequest request =
         DeleteSynonymSetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteSynonymSet(request);
@@ -676,7 +706,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   String name = SynonymSetName.of("[PROJECT]", "[LOCATION]", "[CONTEXT]").toString();
    *   synonymSetServiceClient.deleteSynonymSet(name);
@@ -704,7 +734,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   DeleteSynonymSetRequest request =
    *       DeleteSynonymSetRequest.newBuilder()
@@ -723,8 +753,15 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a SynonymSet for a given context. Throws a NOT_FOUND exception if the SynonymSet is not
-   * found.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSynonymSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Deletes a SynonymSet for a given context. Throws a NOT_FOUND exception if the SynonymSet is
+   * not found.
    *
    * <p>Sample code:
    *
@@ -733,7 +770,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   DeleteSynonymSetRequest request =
    *       DeleteSynonymSetRequest.newBuilder()
@@ -761,7 +798,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SynonymSet element : synonymSetServiceClient.listSynonymSets(parent).iterateAll()) {
@@ -774,7 +811,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    *     projects/{project_number}/locations/{location}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSynonymSetsPagedResponse listSynonymSets(LocationName parent) {
+  public final ListSynonymSetsPagedResponse listSynonymSets(@Nullable LocationName parent) {
     ListSynonymSetsRequest request =
         ListSynonymSetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -793,7 +830,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SynonymSet element : synonymSetServiceClient.listSynonymSets(parent).iterateAll()) {
@@ -822,7 +859,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   ListSynonymSetsRequest request =
    *       ListSynonymSetsRequest.newBuilder()
@@ -854,7 +891,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   ListSynonymSetsRequest request =
    *       ListSynonymSetsRequest.newBuilder()
@@ -878,7 +915,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all SynonymSets (for all contexts) for the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSynonymSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SynonymSetServiceSettings}.
+   *
+   * <p>Returns all SynonymSets (for all contexts) for the specified location.
    *
    * <p>Sample code:
    *
@@ -887,7 +931,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SynonymSetServiceClient synonymSetServiceClient = SynonymSetServiceClient.create()) {
    *   ListSynonymSetsRequest request =
    *       ListSynonymSetsRequest.newBuilder()
@@ -975,8 +1019,8 @@ public class SynonymSetServiceClient implements BackgroundResource {
           ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet, ListSynonymSetsPage> {
 
     private ListSynonymSetsPage(
-        PageContext<ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet> context,
-        ListSynonymSetsResponse response) {
+        @Nullable PageContext<ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet> context,
+        @Nullable ListSynonymSetsResponse response) {
       super(context, response);
     }
 
@@ -986,14 +1030,14 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
     @Override
     protected ListSynonymSetsPage createPage(
-        PageContext<ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet> context,
-        ListSynonymSetsResponse response) {
+        @Nullable PageContext<ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet> context,
+        @Nullable ListSynonymSetsResponse response) {
       return new ListSynonymSetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSynonymSetsPage> createPageAsync(
-        PageContext<ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet> context,
+        @Nullable PageContext<ListSynonymSetsRequest, ListSynonymSetsResponse, SynonymSet> context,
         ApiFuture<ListSynonymSetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1008,7 +1052,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
           ListSynonymSetsFixedSizeCollection> {
 
     private ListSynonymSetsFixedSizeCollection(
-        List<ListSynonymSetsPage> pages, int collectionSize) {
+        @Nullable List<ListSynonymSetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1018,7 +1062,7 @@ public class SynonymSetServiceClient implements BackgroundResource {
 
     @Override
     protected ListSynonymSetsFixedSizeCollection createCollection(
-        List<ListSynonymSetsPage> pages, int collectionSize) {
+        @Nullable List<ListSynonymSetsPage> pages, int collectionSize) {
       return new ListSynonymSetsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
  *   ConversationName parent =
  *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]");
@@ -181,6 +182,16 @@ import org.jspecify.annotations.NullMarked;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> streamingAnalyzeContentCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> StreamingReactiveCompanionSuggestions</td>
+ *      <td><p> External streaming API for human-agent queries to the companion bot.</td>
+ *      <td>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> streamingReactiveCompanionSuggestionsCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -335,8 +346,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ParticipantsSettings to
  * create(). For example:
@@ -348,12 +360,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ParticipantsSettings participantsSettings =
  *     ParticipantsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ParticipantsClient participantsClient = ParticipantsClient.create(participantsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * participantsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -363,10 +378,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ParticipantsSettings participantsSettings =
  *     ParticipantsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ParticipantsClient participantsClient = ParticipantsClient.create(participantsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * participantsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -377,9 +395,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ParticipantsSettings participantsSettings = ParticipantsSettings.newHttpJsonBuilder().build();
  * ParticipantsClient participantsClient = ParticipantsClient.create(participantsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * participantsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -388,7 +408,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ParticipantsClient implements BackgroundResource {
-  private final ParticipantsSettings settings;
+  private final @Nullable ParticipantsSettings settings;
   private final ParticipantsStub stub;
 
   /** Constructs an instance of ParticipantsClient with default settings. */
@@ -427,7 +447,7 @@ public class ParticipantsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ParticipantsSettings getSettings() {
+  public final @Nullable ParticipantsSettings getSettings() {
     return settings;
   }
 
@@ -446,7 +466,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ConversationName parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]");
@@ -461,7 +481,8 @@ public class ParticipantsClient implements BackgroundResource {
    * @param participant Required. The participant to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Participant createParticipant(ConversationName parent, Participant participant) {
+  public final Participant createParticipant(
+      @Nullable ConversationName parent, Participant participant) {
     CreateParticipantRequest request =
         CreateParticipantRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -481,7 +502,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]").toString();
@@ -513,7 +534,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   CreateParticipantRequest request =
    *       CreateParticipantRequest.newBuilder()
@@ -535,7 +556,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new participant in a conversation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createParticipant(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Creates a new participant in a conversation.
    *
    * <p>Sample code:
    *
@@ -544,7 +572,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   CreateParticipantRequest request =
    *       CreateParticipantRequest.newBuilder()
@@ -575,7 +603,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName name =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -589,7 +617,7 @@ public class ParticipantsClient implements BackgroundResource {
    *     ID&gt;/participants/&lt;Participant ID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Participant getParticipant(ParticipantName name) {
+  public final Participant getParticipant(@Nullable ParticipantName name) {
     GetParticipantRequest request =
         GetParticipantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getParticipant(request);
@@ -606,7 +634,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String name =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -637,7 +665,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetParticipantRequest request =
    *       GetParticipantRequest.newBuilder()
@@ -659,7 +687,13 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a conversation participant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getParticipant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ParticipantsSettings}.
+   *
+   * <p>Retrieves a conversation participant.
    *
    * <p>Sample code:
    *
@@ -668,7 +702,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetParticipantRequest request =
    *       GetParticipantRequest.newBuilder()
@@ -699,7 +733,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ConversationName parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]");
@@ -714,7 +748,7 @@ public class ParticipantsClient implements BackgroundResource {
    *     ID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListParticipantsPagedResponse listParticipants(ConversationName parent) {
+  public final ListParticipantsPagedResponse listParticipants(@Nullable ConversationName parent) {
     ListParticipantsRequest request =
         ListParticipantsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -733,7 +767,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]").toString();
@@ -765,7 +799,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListParticipantsRequest request =
    *       ListParticipantsRequest.newBuilder()
@@ -799,7 +833,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListParticipantsRequest request =
    *       ListParticipantsRequest.newBuilder()
@@ -825,7 +859,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all participants in the specified conversation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listParticipants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Returns the list of all participants in the specified conversation.
    *
    * <p>Sample code:
    *
@@ -834,7 +875,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListParticipantsRequest request =
    *       ListParticipantsRequest.newBuilder()
@@ -876,7 +917,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   Participant participant = Participant.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -908,7 +949,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   UpdateParticipantRequest request =
    *       UpdateParticipantRequest.newBuilder()
@@ -928,7 +969,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified participant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateParticipant(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Updates the specified participant.
    *
    * <p>Sample code:
    *
@@ -937,7 +985,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   UpdateParticipantRequest request =
    *       UpdateParticipantRequest.newBuilder()
@@ -970,7 +1018,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -987,7 +1035,7 @@ public class ParticipantsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AnalyzeContentResponse analyzeContent(
-      ParticipantName participant, AudioInput audioInput) {
+      @Nullable ParticipantName participant, AudioInput audioInput) {
     AnalyzeContentRequest request =
         AnalyzeContentRequest.newBuilder()
             .setParticipant(participant == null ? null : participant.toString())
@@ -1011,7 +1059,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1028,7 +1076,7 @@ public class ParticipantsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AnalyzeContentResponse analyzeContent(
-      ParticipantName participant, EventInput eventInput) {
+      @Nullable ParticipantName participant, EventInput eventInput) {
     AnalyzeContentRequest request =
         AnalyzeContentRequest.newBuilder()
             .setParticipant(participant == null ? null : participant.toString())
@@ -1052,7 +1100,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1069,7 +1117,7 @@ public class ParticipantsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AnalyzeContentResponse analyzeContent(
-      ParticipantName participant, TextInput textInput) {
+      @Nullable ParticipantName participant, TextInput textInput) {
     AnalyzeContentRequest request =
         AnalyzeContentRequest.newBuilder()
             .setParticipant(participant == null ? null : participant.toString())
@@ -1093,7 +1141,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1134,7 +1182,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1175,7 +1223,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1216,7 +1264,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   AnalyzeContentRequest request =
    *       AnalyzeContentRequest.newBuilder()
@@ -1245,7 +1293,13 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a text (chat, for example), or audio (phone recording, for example) message from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code analyzeContent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ParticipantsSettings}.
+   *
+   * <p>Adds a text (chat, for example), or audio (phone recording, for example) message from a
    * participant into the conversation.
    *
    * <p>Note: Always use agent versions for production traffic sent to virtual agents. See [Versions
@@ -1258,7 +1312,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   AnalyzeContentRequest request =
    *       AnalyzeContentRequest.newBuilder()
@@ -1307,7 +1361,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   BidiStream<StreamingAnalyzeContentRequest, StreamingAnalyzeContentResponse> bidiStream =
    *       participantsClient.streamingAnalyzeContentCallable().call();
@@ -1342,6 +1396,44 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * External streaming API for human-agent queries to the companion bot.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
+   *   BidiStream<
+   *           StreamingReactiveCompanionSuggestionsRequest,
+   *           StreamingReactiveCompanionSuggestionsResponse>
+   *       bidiStream = participantsClient.streamingReactiveCompanionSuggestionsCallable().call();
+   *   StreamingReactiveCompanionSuggestionsRequest request =
+   *       StreamingReactiveCompanionSuggestionsRequest.newBuilder()
+   *           .setParticipant(
+   *               ParticipantName.ofProjectConversationParticipantName(
+   *                       "[PROJECT]", "[CONVERSATION]", "[PARTICIPANT]")
+   *                   .toString())
+   *           .build();
+   *   bidiStream.send(request);
+   *   for (StreamingReactiveCompanionSuggestionsResponse response : bidiStream) {
+   *     // Do something when a response is received.
+   *   }
+   * }
+   * }</pre>
+   */
+  public final BidiStreamingCallable<
+          StreamingReactiveCompanionSuggestionsRequest,
+          StreamingReactiveCompanionSuggestionsResponse>
+      streamingReactiveCompanionSuggestionsCallable() {
+    return stub.streamingReactiveCompanionSuggestionsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Bidirectional endless streaming version of
    * [StreamingAnalyzeContent][google.cloud.dialogflow.v2beta1.Participants.StreamingAnalyzeContent].
    *
@@ -1352,7 +1444,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   BidiStream<BidiStreamingAnalyzeContentRequest, BidiStreamingAnalyzeContentResponse>
    *       bidiStream = participantsClient.bidiStreamingAnalyzeContentCallable().call();
@@ -1387,7 +1479,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1401,7 +1493,7 @@ public class ParticipantsClient implements BackgroundResource {
    *     ID&gt;/participants/&lt;Participant ID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SuggestArticlesResponse suggestArticles(ParticipantName parent) {
+  public final SuggestArticlesResponse suggestArticles(@Nullable ParticipantName parent) {
     SuggestArticlesRequest request =
         SuggestArticlesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1425,7 +1517,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1461,7 +1553,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestArticlesRequest request =
    *       SuggestArticlesRequest.newBuilder()
@@ -1489,7 +1581,13 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets suggested articles for a participant based on specific historical messages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code suggestArticles(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ParticipantsSettings}.
+   *
+   * <p>Gets suggested articles for a participant based on specific historical messages.
    *
    * <p>Note that [ListSuggestions][google.cloud.dialogflow.v2beta1.Participants.ListSuggestions]
    * will only list the auto-generated suggestions, while
@@ -1503,7 +1601,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestArticlesRequest request =
    *       SuggestArticlesRequest.newBuilder()
@@ -1541,7 +1639,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1555,7 +1653,7 @@ public class ParticipantsClient implements BackgroundResource {
    *     ID&gt;/participants/&lt;Participant ID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SuggestFaqAnswersResponse suggestFaqAnswers(ParticipantName parent) {
+  public final SuggestFaqAnswersResponse suggestFaqAnswers(@Nullable ParticipantName parent) {
     SuggestFaqAnswersRequest request =
         SuggestFaqAnswersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1574,7 +1672,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1606,7 +1704,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestFaqAnswersRequest request =
    *       SuggestFaqAnswersRequest.newBuilder()
@@ -1634,7 +1732,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets suggested faq answers for a participant based on specific historical messages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code suggestFaqAnswers(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Gets suggested faq answers for a participant based on specific historical messages.
    *
    * <p>Sample code:
    *
@@ -1643,7 +1748,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestFaqAnswersRequest request =
    *       SuggestFaqAnswersRequest.newBuilder()
@@ -1681,7 +1786,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1695,7 +1800,7 @@ public class ParticipantsClient implements BackgroundResource {
    *     ID&gt;/participants/&lt;Participant ID&gt;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SuggestSmartRepliesResponse suggestSmartReplies(ParticipantName parent) {
+  public final SuggestSmartRepliesResponse suggestSmartReplies(@Nullable ParticipantName parent) {
     SuggestSmartRepliesRequest request =
         SuggestSmartRepliesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1714,7 +1819,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1746,7 +1851,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestSmartRepliesRequest request =
    *       SuggestSmartRepliesRequest.newBuilder()
@@ -1774,7 +1879,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets smart replies for a participant based on specific historical messages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code suggestSmartReplies(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Gets smart replies for a participant based on specific historical messages.
    *
    * <p>Sample code:
    *
@@ -1783,7 +1895,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestSmartRepliesRequest request =
    *       SuggestSmartRepliesRequest.newBuilder()
@@ -1821,7 +1933,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestKnowledgeAssistRequest request =
    *       SuggestKnowledgeAssistRequest.newBuilder()
@@ -1850,7 +1962,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets knowledge assist suggestions based on historical messages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code suggestKnowledgeAssist(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Gets knowledge assist suggestions based on historical messages.
    *
    * <p>Sample code:
    *
@@ -1859,7 +1978,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestKnowledgeAssistRequest request =
    *       SuggestKnowledgeAssistRequest.newBuilder()
@@ -1911,7 +2030,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListSuggestionsRequest request =
    *       ListSuggestionsRequest.newBuilder()
@@ -1960,7 +2079,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListSuggestionsRequest request =
    *       ListSuggestionsRequest.newBuilder()
@@ -1988,7 +2107,15 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated: Use inline suggestion, event based suggestion or Suggestion&#42; API instead. See
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSuggestions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Deprecated: Use inline suggestion, event based suggestion or Suggestion&#42; API instead.
+   * See
    * [HumanAgentAssistantConfig.name][google.cloud.dialogflow.v2beta1.HumanAgentAssistantConfig.name]
    * for more details. Removal Date: 2020-09-01.
    *
@@ -2011,7 +2138,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListSuggestionsRequest request =
    *       ListSuggestionsRequest.newBuilder()
@@ -2064,7 +2191,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   CompileSuggestionRequest request =
    *       CompileSuggestionRequest.newBuilder()
@@ -2087,9 +2214,16 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deprecated. use [SuggestArticles][google.cloud.dialogflow.v2beta1.Participants.SuggestArticles]
-   * and [SuggestFaqAnswers][google.cloud.dialogflow.v2beta1.Participants.SuggestFaqAnswers]
-   * instead.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code compileSuggestion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Deprecated. use
+   * [SuggestArticles][google.cloud.dialogflow.v2beta1.Participants.SuggestArticles] and
+   * [SuggestFaqAnswers][google.cloud.dialogflow.v2beta1.Participants.SuggestFaqAnswers] instead.
    *
    * <p>Gets suggestions for a participant based on specific historical messages.
    *
@@ -2105,7 +2239,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   CompileSuggestionRequest request =
    *       CompileSuggestionRequest.newBuilder()
@@ -2151,7 +2285,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2196,7 +2330,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2221,7 +2355,14 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ParticipantsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2242,7 +2383,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2281,7 +2422,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = participantsClient.getLocation(request);
@@ -2297,7 +2438,13 @@ public class ParticipantsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ParticipantsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2306,7 +2453,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = participantsClient.getLocationCallable().futureCall(request);
@@ -2378,8 +2525,9 @@ public class ParticipantsClient implements BackgroundResource {
           ListParticipantsRequest, ListParticipantsResponse, Participant, ListParticipantsPage> {
 
     private ListParticipantsPage(
-        PageContext<ListParticipantsRequest, ListParticipantsResponse, Participant> context,
-        ListParticipantsResponse response) {
+        @Nullable PageContext<ListParticipantsRequest, ListParticipantsResponse, Participant>
+            context,
+        @Nullable ListParticipantsResponse response) {
       super(context, response);
     }
 
@@ -2389,14 +2537,16 @@ public class ParticipantsClient implements BackgroundResource {
 
     @Override
     protected ListParticipantsPage createPage(
-        PageContext<ListParticipantsRequest, ListParticipantsResponse, Participant> context,
-        ListParticipantsResponse response) {
+        @Nullable PageContext<ListParticipantsRequest, ListParticipantsResponse, Participant>
+            context,
+        @Nullable ListParticipantsResponse response) {
       return new ListParticipantsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListParticipantsPage> createPageAsync(
-        PageContext<ListParticipantsRequest, ListParticipantsResponse, Participant> context,
+        @Nullable PageContext<ListParticipantsRequest, ListParticipantsResponse, Participant>
+            context,
         ApiFuture<ListParticipantsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2411,7 +2561,7 @@ public class ParticipantsClient implements BackgroundResource {
           ListParticipantsFixedSizeCollection> {
 
     private ListParticipantsFixedSizeCollection(
-        List<ListParticipantsPage> pages, int collectionSize) {
+        @Nullable List<ListParticipantsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2421,7 +2571,7 @@ public class ParticipantsClient implements BackgroundResource {
 
     @Override
     protected ListParticipantsFixedSizeCollection createCollection(
-        List<ListParticipantsPage> pages, int collectionSize) {
+        @Nullable List<ListParticipantsPage> pages, int collectionSize) {
       return new ListParticipantsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2455,8 +2605,8 @@ public class ParticipantsClient implements BackgroundResource {
           ListSuggestionsRequest, ListSuggestionsResponse, Suggestion, ListSuggestionsPage> {
 
     private ListSuggestionsPage(
-        PageContext<ListSuggestionsRequest, ListSuggestionsResponse, Suggestion> context,
-        ListSuggestionsResponse response) {
+        @Nullable PageContext<ListSuggestionsRequest, ListSuggestionsResponse, Suggestion> context,
+        @Nullable ListSuggestionsResponse response) {
       super(context, response);
     }
 
@@ -2466,14 +2616,14 @@ public class ParticipantsClient implements BackgroundResource {
 
     @Override
     protected ListSuggestionsPage createPage(
-        PageContext<ListSuggestionsRequest, ListSuggestionsResponse, Suggestion> context,
-        ListSuggestionsResponse response) {
+        @Nullable PageContext<ListSuggestionsRequest, ListSuggestionsResponse, Suggestion> context,
+        @Nullable ListSuggestionsResponse response) {
       return new ListSuggestionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSuggestionsPage> createPageAsync(
-        PageContext<ListSuggestionsRequest, ListSuggestionsResponse, Suggestion> context,
+        @Nullable PageContext<ListSuggestionsRequest, ListSuggestionsResponse, Suggestion> context,
         ApiFuture<ListSuggestionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2488,7 +2638,7 @@ public class ParticipantsClient implements BackgroundResource {
           ListSuggestionsFixedSizeCollection> {
 
     private ListSuggestionsFixedSizeCollection(
-        List<ListSuggestionsPage> pages, int collectionSize) {
+        @Nullable List<ListSuggestionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2498,7 +2648,7 @@ public class ParticipantsClient implements BackgroundResource {
 
     @Override
     protected ListSuggestionsFixedSizeCollection createCollection(
-        List<ListSuggestionsPage> pages, int collectionSize) {
+        @Nullable List<ListSuggestionsPage> pages, int collectionSize) {
       return new ListSuggestionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2532,8 +2682,8 @@ public class ParticipantsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2543,14 +2693,14 @@ public class ParticipantsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2564,7 +2714,8 @@ public class ParticipantsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2574,7 +2725,7 @@ public class ParticipantsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

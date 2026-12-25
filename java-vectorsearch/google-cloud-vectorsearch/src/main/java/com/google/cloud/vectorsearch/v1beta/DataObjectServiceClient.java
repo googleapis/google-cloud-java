@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
  *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
  *   DataObject dataObject = DataObject.newBuilder().build();
@@ -230,8 +231,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataObjectServiceSettings to
  * create(). For example:
@@ -243,13 +245,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataObjectServiceSettings dataObjectServiceSettings =
  *     DataObjectServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataObjectServiceClient dataObjectServiceClient =
  *     DataObjectServiceClient.create(dataObjectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataObjectServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -259,11 +264,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataObjectServiceSettings dataObjectServiceSettings =
  *     DataObjectServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataObjectServiceClient dataObjectServiceClient =
  *     DataObjectServiceClient.create(dataObjectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataObjectServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -274,11 +282,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataObjectServiceSettings dataObjectServiceSettings =
  *     DataObjectServiceSettings.newHttpJsonBuilder().build();
  * DataObjectServiceClient dataObjectServiceClient =
  *     DataObjectServiceClient.create(dataObjectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataObjectServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -287,7 +297,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class DataObjectServiceClient implements BackgroundResource {
-  private final DataObjectServiceSettings settings;
+  private final @Nullable DataObjectServiceSettings settings;
   private final DataObjectServiceStub stub;
 
   /** Constructs an instance of DataObjectServiceClient with default settings. */
@@ -327,7 +337,7 @@ public class DataObjectServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DataObjectServiceSettings getSettings() {
+  public final @Nullable DataObjectServiceSettings getSettings() {
     return settings;
   }
 
@@ -346,7 +356,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   DataObject dataObject = DataObject.newBuilder().build();
@@ -366,7 +376,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataObject createDataObject(
-      CollectionName parent, DataObject dataObject, String dataObjectId) {
+      @Nullable CollectionName parent, DataObject dataObject, String dataObjectId) {
     CreateDataObjectRequest request =
         CreateDataObjectRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -387,7 +397,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   DataObject dataObject = DataObject.newBuilder().build();
@@ -428,7 +438,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   CreateDataObjectRequest request =
    *       CreateDataObjectRequest.newBuilder()
@@ -449,7 +459,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a dataObject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataObject(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Creates a dataObject.
    *
    * <p>Sample code:
    *
@@ -458,7 +475,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   CreateDataObjectRequest request =
    *       CreateDataObjectRequest.newBuilder()
@@ -488,7 +505,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   BatchCreateDataObjectsRequest request =
    *       BatchCreateDataObjectsRequest.newBuilder()
@@ -510,7 +527,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a batch of dataObjects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateDataObjects(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Creates a batch of dataObjects.
    *
    * <p>Sample code:
    *
@@ -519,7 +543,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   BatchCreateDataObjectsRequest request =
    *       BatchCreateDataObjectsRequest.newBuilder()
@@ -549,7 +573,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   DataObjectName name =
    *       DataObjectName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[DATAOBJECT]");
@@ -561,7 +585,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/dataObjects/{dataObject}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataObject getDataObject(DataObjectName name) {
+  public final DataObject getDataObject(@Nullable DataObjectName name) {
     GetDataObjectRequest request =
         GetDataObjectRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataObject(request);
@@ -578,7 +602,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   String name =
    *       DataObjectName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[DATAOBJECT]").toString();
@@ -606,7 +630,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   GetDataObjectRequest request =
    *       GetDataObjectRequest.newBuilder()
@@ -627,7 +651,13 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a data object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataObject(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataObjectServiceSettings}.
+   *
+   * <p>Gets a data object.
    *
    * <p>Sample code:
    *
@@ -636,7 +666,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   GetDataObjectRequest request =
    *       GetDataObjectRequest.newBuilder()
@@ -666,7 +696,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   DataObject dataObject = DataObject.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -699,7 +729,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   UpdateDataObjectRequest request =
    *       UpdateDataObjectRequest.newBuilder()
@@ -719,7 +749,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a dataObject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataObject(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Updates a dataObject.
    *
    * <p>Sample code:
    *
@@ -728,7 +765,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   UpdateDataObjectRequest request =
    *       UpdateDataObjectRequest.newBuilder()
@@ -757,7 +794,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   List<UpdateDataObjectRequest> requests = new ArrayList<>();
@@ -774,7 +811,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateDataObjectsResponse batchUpdateDataObjects(
-      CollectionName parent, List<UpdateDataObjectRequest> requests) {
+      @Nullable CollectionName parent, List<UpdateDataObjectRequest> requests) {
     BatchUpdateDataObjectsRequest request =
         BatchUpdateDataObjectsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -794,7 +831,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   List<UpdateDataObjectRequest> requests = new ArrayList<>();
@@ -831,7 +868,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   BatchUpdateDataObjectsRequest request =
    *       BatchUpdateDataObjectsRequest.newBuilder()
@@ -853,7 +890,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates dataObjects in a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateDataObjects(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Updates dataObjects in a batch.
    *
    * <p>Sample code:
    *
@@ -862,7 +906,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   BatchUpdateDataObjectsRequest request =
    *       BatchUpdateDataObjectsRequest.newBuilder()
@@ -892,7 +936,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   DataObjectName name =
    *       DataObjectName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[DATAOBJECT]");
@@ -904,7 +948,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/dataObjects/{dataObject}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataObject(DataObjectName name) {
+  public final void deleteDataObject(@Nullable DataObjectName name) {
     DeleteDataObjectRequest request =
         DeleteDataObjectRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDataObject(request);
@@ -921,7 +965,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   String name =
    *       DataObjectName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[DATAOBJECT]").toString();
@@ -949,7 +993,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   DeleteDataObjectRequest request =
    *       DeleteDataObjectRequest.newBuilder()
@@ -971,7 +1015,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a dataObject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataObject(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Deletes a dataObject.
    *
    * <p>Sample code:
    *
@@ -980,7 +1031,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   DeleteDataObjectRequest request =
    *       DeleteDataObjectRequest.newBuilder()
@@ -1011,7 +1062,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   List<DeleteDataObjectRequest> requests = new ArrayList<>();
@@ -1026,7 +1077,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final void batchDeleteDataObjects(
-      CollectionName parent, List<DeleteDataObjectRequest> requests) {
+      @Nullable CollectionName parent, List<DeleteDataObjectRequest> requests) {
     BatchDeleteDataObjectsRequest request =
         BatchDeleteDataObjectsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1046,7 +1097,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   List<DeleteDataObjectRequest> requests = new ArrayList<>();
@@ -1080,7 +1131,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   BatchDeleteDataObjectsRequest request =
    *       BatchDeleteDataObjectsRequest.newBuilder()
@@ -1100,7 +1151,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes dataObjects in a batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteDataObjects(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Deletes dataObjects in a batch.
    *
    * <p>Sample code:
    *
@@ -1109,7 +1167,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   BatchDeleteDataObjectsRequest request =
    *       BatchDeleteDataObjectsRequest.newBuilder()
@@ -1151,7 +1209,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1196,7 +1254,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1221,7 +1279,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1242,7 +1307,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1282,7 +1347,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataObjectServiceClient.getLocation(request);
@@ -1298,7 +1363,13 @@ public class DataObjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataObjectServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1307,7 +1378,7 @@ public class DataObjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectServiceClient dataObjectServiceClient = DataObjectServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -1380,8 +1451,8 @@ public class DataObjectServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1391,14 +1462,14 @@ public class DataObjectServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1412,7 +1483,8 @@ public class DataObjectServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1422,7 +1494,7 @@ public class DataObjectServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

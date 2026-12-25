@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BrowserLanguageServiceClient browserLanguageServiceClient =
  *     BrowserLanguageServiceClient.create()) {
  *   BrowserLanguageName name = BrowserLanguageName.of("[NETWORK_CODE]", "[BROWSER_LANGUAGE]");
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetBrowserLanguage</td>
- *      <td><p> API to retrieve a `BrowserLanguage` object.</td>
+ *      <td><p> Retrieves a `BrowserLanguage` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListBrowserLanguages</td>
- *      <td><p> API to retrieve a list of `BrowserLanguage` objects.</td>
+ *      <td><p> Lists `BrowserLanguage` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -108,8 +109,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BrowserLanguageServiceSettings
  * to create(). For example:
@@ -121,13 +123,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BrowserLanguageServiceSettings browserLanguageServiceSettings =
  *     BrowserLanguageServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BrowserLanguageServiceClient browserLanguageServiceClient =
  *     BrowserLanguageServiceClient.create(browserLanguageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * browserLanguageServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +142,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BrowserLanguageServiceSettings browserLanguageServiceSettings =
  *     BrowserLanguageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BrowserLanguageServiceClient browserLanguageServiceClient =
  *     BrowserLanguageServiceClient.create(browserLanguageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * browserLanguageServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -149,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BrowserLanguageServiceClient implements BackgroundResource {
-  private final BrowserLanguageServiceSettings settings;
+  private final @Nullable BrowserLanguageServiceSettings settings;
   private final BrowserLanguageServiceStub stub;
 
   /** Constructs an instance of BrowserLanguageServiceClient with default settings. */
@@ -190,7 +198,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BrowserLanguageServiceSettings getSettings() {
+  public final @Nullable BrowserLanguageServiceSettings getSettings() {
     return settings;
   }
 
@@ -200,7 +208,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `BrowserLanguage` object.
+   * Retrieves a `BrowserLanguage` object.
    *
    * <p>Sample code:
    *
@@ -209,7 +217,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   BrowserLanguageName name = BrowserLanguageName.of("[NETWORK_CODE]", "[BROWSER_LANGUAGE]");
@@ -221,7 +229,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    *     `networks/{network_code}/browserLanguages/{browser_language_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BrowserLanguage getBrowserLanguage(BrowserLanguageName name) {
+  public final BrowserLanguage getBrowserLanguage(@Nullable BrowserLanguageName name) {
     GetBrowserLanguageRequest request =
         GetBrowserLanguageRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -231,7 +239,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `BrowserLanguage` object.
+   * Retrieves a `BrowserLanguage` object.
    *
    * <p>Sample code:
    *
@@ -240,7 +248,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   String name = BrowserLanguageName.of("[NETWORK_CODE]", "[BROWSER_LANGUAGE]").toString();
@@ -260,7 +268,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `BrowserLanguage` object.
+   * Retrieves a `BrowserLanguage` object.
    *
    * <p>Sample code:
    *
@@ -269,7 +277,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   GetBrowserLanguageRequest request =
@@ -289,7 +297,14 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `BrowserLanguage` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBrowserLanguage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BrowserLanguageServiceSettings}.
+   *
+   * <p>Retrieves a `BrowserLanguage` object.
    *
    * <p>Sample code:
    *
@@ -298,7 +313,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   GetBrowserLanguageRequest request =
@@ -319,7 +334,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `BrowserLanguage` objects.
+   * Lists `BrowserLanguage` objects.
    *
    * <p>Sample code:
    *
@@ -328,7 +343,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -343,7 +358,8 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBrowserLanguagesPagedResponse listBrowserLanguages(NetworkName parent) {
+  public final ListBrowserLanguagesPagedResponse listBrowserLanguages(
+      @Nullable NetworkName parent) {
     ListBrowserLanguagesRequest request =
         ListBrowserLanguagesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -353,7 +369,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `BrowserLanguage` objects.
+   * Lists `BrowserLanguage` objects.
    *
    * <p>Sample code:
    *
@@ -362,7 +378,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -385,7 +401,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `BrowserLanguage` objects.
+   * Lists `BrowserLanguage` objects.
    *
    * <p>Sample code:
    *
@@ -394,7 +410,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   ListBrowserLanguagesRequest request =
@@ -423,7 +439,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `BrowserLanguage` objects.
+   * Lists `BrowserLanguage` objects.
    *
    * <p>Sample code:
    *
@@ -432,7 +448,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   ListBrowserLanguagesRequest request =
@@ -460,7 +476,14 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `BrowserLanguage` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBrowserLanguages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BrowserLanguageServiceSettings}.
+   *
+   * <p>Lists `BrowserLanguage` objects.
    *
    * <p>Sample code:
    *
@@ -469,7 +492,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BrowserLanguageServiceClient browserLanguageServiceClient =
    *     BrowserLanguageServiceClient.create()) {
    *   ListBrowserLanguagesRequest request =
@@ -565,9 +588,10 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
           ListBrowserLanguagesPage> {
 
     private ListBrowserLanguagesPage(
-        PageContext<ListBrowserLanguagesRequest, ListBrowserLanguagesResponse, BrowserLanguage>
+        @Nullable
+            PageContext<ListBrowserLanguagesRequest, ListBrowserLanguagesResponse, BrowserLanguage>
             context,
-        ListBrowserLanguagesResponse response) {
+        @Nullable ListBrowserLanguagesResponse response) {
       super(context, response);
     }
 
@@ -577,15 +601,17 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
     @Override
     protected ListBrowserLanguagesPage createPage(
-        PageContext<ListBrowserLanguagesRequest, ListBrowserLanguagesResponse, BrowserLanguage>
+        @Nullable
+            PageContext<ListBrowserLanguagesRequest, ListBrowserLanguagesResponse, BrowserLanguage>
             context,
-        ListBrowserLanguagesResponse response) {
+        @Nullable ListBrowserLanguagesResponse response) {
       return new ListBrowserLanguagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBrowserLanguagesPage> createPageAsync(
-        PageContext<ListBrowserLanguagesRequest, ListBrowserLanguagesResponse, BrowserLanguage>
+        @Nullable
+            PageContext<ListBrowserLanguagesRequest, ListBrowserLanguagesResponse, BrowserLanguage>
             context,
         ApiFuture<ListBrowserLanguagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -601,7 +627,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
           ListBrowserLanguagesFixedSizeCollection> {
 
     private ListBrowserLanguagesFixedSizeCollection(
-        List<ListBrowserLanguagesPage> pages, int collectionSize) {
+        @Nullable List<ListBrowserLanguagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -611,7 +637,7 @@ public class BrowserLanguageServiceClient implements BackgroundResource {
 
     @Override
     protected ListBrowserLanguagesFixedSizeCollection createCollection(
-        List<ListBrowserLanguagesPage> pages, int collectionSize) {
+        @Nullable List<ListBrowserLanguagesPage> pages, int collectionSize) {
       return new ListBrowserLanguagesFixedSizeCollection(pages, collectionSize);
     }
   }

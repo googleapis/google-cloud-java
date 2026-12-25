@@ -22,6 +22,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support AccountService API.
+ * For more information, see [Account
+ * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+ * and [Account service
+ * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -346,6 +350,10 @@ public final class AccountServicesServiceGrpc {
    *
    * <pre>
    * Service to support AccountService API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+   * and [Account service
+   * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
    * </pre>
    */
   public interface AsyncService {
@@ -432,6 +440,10 @@ public final class AccountServicesServiceGrpc {
    *
    * <pre>
    * Service to support AccountService API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+   * and [Account service
+   * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
    * </pre>
    */
   public abstract static class AccountServicesServiceImplBase
@@ -448,6 +460,10 @@ public final class AccountServicesServiceGrpc {
    *
    * <pre>
    * Service to support AccountService API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+   * and [Account service
+   * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
    * </pre>
    */
   public static final class AccountServicesServiceStub
@@ -554,6 +570,10 @@ public final class AccountServicesServiceGrpc {
    *
    * <pre>
    * Service to support AccountService API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+   * and [Account service
+   * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
    * </pre>
    */
   public static final class AccountServicesServiceBlockingV2Stub
@@ -646,6 +666,10 @@ public final class AccountServicesServiceGrpc {
    *
    * <pre>
    * Service to support AccountService API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+   * and [Account service
+   * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
    * </pre>
    */
   public static final class AccountServicesServiceBlockingStub
@@ -734,6 +758,10 @@ public final class AccountServicesServiceGrpc {
    *
    * <pre>
    * Service to support AccountService API.
+   * For more information, see [Account
+   * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships)
+   * and [Account service
+   * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
    * </pre>
    */
   public static final class AccountServicesServiceFutureStub

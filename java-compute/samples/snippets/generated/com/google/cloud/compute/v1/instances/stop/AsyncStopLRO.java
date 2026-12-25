@@ -33,12 +33,13 @@ public class AsyncStopLRO {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (InstancesClient instancesClient = InstancesClient.create()) {
       StopInstanceRequest request =
           StopInstanceRequest.newBuilder()
               .setDiscardLocalSsd(true)
               .setInstance("instance555127957")
+              .setNoGracefulShutdown(true)
               .setProject("project-309310695")
               .setRequestId("requestId693933066")
               .setZone("zone3744684")

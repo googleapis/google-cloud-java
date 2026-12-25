@@ -12,8 +12,7 @@
   "distribution_name": "com.google.cloud:google-cloud-bigquerystorage",
   "api_id": "bigquerystorage.googleapis.com",
   "library_type": "GAPIC_COMBO",
-  "requires_billing": true,
   "codeowner_team": "@googleapis/bigquery-team",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/559654",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187149\u0026template=1162659",
   "recommended_package": "com.google.cloud.bigquery.storage.v1"
 }

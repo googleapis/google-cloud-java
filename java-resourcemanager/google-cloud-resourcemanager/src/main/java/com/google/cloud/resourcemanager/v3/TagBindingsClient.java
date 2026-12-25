@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
  *   ResourceName parent = FolderName.of("[FOLDER]");
  *   for (TagBinding element : tagBindingsClient.listTagBindings(parent).iterateAll()) {
@@ -101,7 +102,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createTagBindingAsync(CreateTagBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTagBindingAsync(TagBinding tagBinding)
  *      </ul>
@@ -120,7 +121,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteTagBindingAsync(DeleteTagBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTagBindingAsync(TagBindingName name)
  *           <li><p> deleteTagBindingAsync(String name)
@@ -156,8 +157,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TagBindingsSettings to
  * create(). For example:
@@ -169,12 +171,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TagBindingsSettings tagBindingsSettings =
  *     TagBindingsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TagBindingsClient tagBindingsClient = TagBindingsClient.create(tagBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagBindingsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -184,10 +189,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TagBindingsSettings tagBindingsSettings =
  *     TagBindingsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TagBindingsClient tagBindingsClient = TagBindingsClient.create(tagBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagBindingsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -198,9 +206,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TagBindingsSettings tagBindingsSettings = TagBindingsSettings.newHttpJsonBuilder().build();
  * TagBindingsClient tagBindingsClient = TagBindingsClient.create(tagBindingsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tagBindingsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -208,7 +218,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TagBindingsClient implements BackgroundResource {
-  private final TagBindingsSettings settings;
+  private final @Nullable TagBindingsSettings settings;
   private final TagBindingsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -255,7 +265,7 @@ public class TagBindingsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final TagBindingsSettings getSettings() {
+  public final @Nullable TagBindingsSettings getSettings() {
     return settings;
   }
 
@@ -294,7 +304,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ResourceName parent = FolderName.of("[FOLDER]");
    *   for (TagBinding element : tagBindingsClient.listTagBindings(parent).iterateAll()) {
@@ -307,7 +317,7 @@ public class TagBindingsClient implements BackgroundResource {
    *     existing TagBindings. E.g. "//cloudresourcemanager.googleapis.com/projects/123"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTagBindingsPagedResponse listTagBindings(ResourceName parent) {
+  public final ListTagBindingsPagedResponse listTagBindings(@Nullable ResourceName parent) {
     ListTagBindingsRequest request =
         ListTagBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -329,7 +339,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   String parent = FolderName.of("[FOLDER]").toString();
    *   for (TagBinding element : tagBindingsClient.listTagBindings(parent).iterateAll()) {
@@ -361,7 +371,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ListTagBindingsRequest request =
    *       ListTagBindingsRequest.newBuilder()
@@ -396,7 +406,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ListTagBindingsRequest request =
    *       ListTagBindingsRequest.newBuilder()
@@ -420,7 +430,14 @@ public class TagBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the TagBindings for the given Google Cloud resource, as specified with `parent`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTagBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagBindingsSettings}.
+   *
+   * <p>Lists the TagBindings for the given Google Cloud resource, as specified with `parent`.
    *
    * <p>NOTE: The `parent` field is expected to be a full resource name:
    * https://cloud.google.com/apis/design/resource_names#full_resource_name
@@ -432,7 +449,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ListTagBindingsRequest request =
    *       ListTagBindingsRequest.newBuilder()
@@ -465,6 +482,16 @@ public class TagBindingsClient implements BackgroundResource {
   /**
    * Creates a TagBinding between a TagValue and a Google Cloud resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -472,7 +499,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   TagBinding tagBinding = TagBinding.newBuilder().build();
    *   TagBinding response = tagBindingsClient.createTagBindingAsync(tagBinding).get();
@@ -480,7 +507,6 @@ public class TagBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param tagBinding Required. The TagBinding to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagBinding, CreateTagBindingMetadata> createTagBindingAsync(
       TagBinding tagBinding) {
@@ -493,6 +519,16 @@ public class TagBindingsClient implements BackgroundResource {
   /**
    * Creates a TagBinding between a TagValue and a Google Cloud resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -500,7 +536,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   CreateTagBindingRequest request =
    *       CreateTagBindingRequest.newBuilder()
@@ -512,7 +548,6 @@ public class TagBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TagBinding, CreateTagBindingMetadata> createTagBindingAsync(
       CreateTagBindingRequest request) {
@@ -521,7 +556,16 @@ public class TagBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TagBinding between a TagValue and a Google Cloud resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTagBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a TagBinding between a TagValue and a Google Cloud resource.
    *
    * <p>Sample code:
    *
@@ -530,7 +574,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   CreateTagBindingRequest request =
    *       CreateTagBindingRequest.newBuilder()
@@ -551,7 +595,15 @@ public class TagBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a TagBinding between a TagValue and a Google Cloud resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTagBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagBindingsSettings}.
+   *
+   * <p>Creates a TagBinding between a TagValue and a Google Cloud resource.
    *
    * <p>Sample code:
    *
@@ -560,7 +612,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   CreateTagBindingRequest request =
    *       CreateTagBindingRequest.newBuilder()
@@ -582,6 +634,16 @@ public class TagBindingsClient implements BackgroundResource {
   /**
    * Deletes a TagBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -589,7 +651,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   TagBindingName name = TagBindingName.of("[TAG_BINDING]");
    *   tagBindingsClient.deleteTagBindingAsync(name).get();
@@ -599,10 +661,9 @@ public class TagBindingsClient implements BackgroundResource {
    * @param name Required. The name of the TagBinding. This is a String of the form:
    *     `tagBindings/{id}` (e.g.
    *     `tagBindings/%2F%2Fcloudresourcemanager.googleapis.com%2Fprojects%2F123/tagValues/456`).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTagBindingMetadata> deleteTagBindingAsync(
-      TagBindingName name) {
+      @Nullable TagBindingName name) {
     DeleteTagBindingRequest request =
         DeleteTagBindingRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteTagBindingAsync(request);
@@ -612,6 +673,16 @@ public class TagBindingsClient implements BackgroundResource {
   /**
    * Deletes a TagBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -619,7 +690,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   String name = TagBindingName.of("[TAG_BINDING]").toString();
    *   tagBindingsClient.deleteTagBindingAsync(name).get();
@@ -629,7 +700,6 @@ public class TagBindingsClient implements BackgroundResource {
    * @param name Required. The name of the TagBinding. This is a String of the form:
    *     `tagBindings/{id}` (e.g.
    *     `tagBindings/%2F%2Fcloudresourcemanager.googleapis.com%2Fprojects%2F123/tagValues/456`).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTagBindingMetadata> deleteTagBindingAsync(String name) {
     DeleteTagBindingRequest request = DeleteTagBindingRequest.newBuilder().setName(name).build();
@@ -640,6 +710,16 @@ public class TagBindingsClient implements BackgroundResource {
   /**
    * Deletes a TagBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -647,7 +727,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   DeleteTagBindingRequest request =
    *       DeleteTagBindingRequest.newBuilder()
@@ -658,7 +738,6 @@ public class TagBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteTagBindingMetadata> deleteTagBindingAsync(
       DeleteTagBindingRequest request) {
@@ -667,7 +746,16 @@ public class TagBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTagBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a TagBinding.
    *
    * <p>Sample code:
    *
@@ -676,7 +764,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   DeleteTagBindingRequest request =
    *       DeleteTagBindingRequest.newBuilder()
@@ -696,7 +784,15 @@ public class TagBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TagBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTagBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TagBindingsSettings}.
+   *
+   * <p>Deletes a TagBinding.
    *
    * <p>Sample code:
    *
@@ -705,7 +801,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   DeleteTagBindingRequest request =
    *       DeleteTagBindingRequest.newBuilder()
@@ -733,7 +829,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   String parent = "parent-995424086";
    *   for (EffectiveTag element : tagBindingsClient.listEffectiveTags(parent).iterateAll()) {
@@ -763,7 +859,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ListEffectiveTagsRequest request =
    *       ListEffectiveTagsRequest.newBuilder()
@@ -795,7 +891,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ListEffectiveTagsRequest request =
    *       ListEffectiveTagsRequest.newBuilder()
@@ -819,7 +915,15 @@ public class TagBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Return a list of effective tags for the given Google Cloud resource, as specified in `parent`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEffectiveTags(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TagBindingsSettings}.
+   *
+   * <p>Return a list of effective tags for the given Google Cloud resource, as specified in
+   * `parent`.
    *
    * <p>Sample code:
    *
@@ -828,7 +932,7 @@ public class TagBindingsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TagBindingsClient tagBindingsClient = TagBindingsClient.create()) {
    *   ListEffectiveTagsRequest request =
    *       ListEffectiveTagsRequest.newBuilder()
@@ -916,8 +1020,8 @@ public class TagBindingsClient implements BackgroundResource {
           ListTagBindingsRequest, ListTagBindingsResponse, TagBinding, ListTagBindingsPage> {
 
     private ListTagBindingsPage(
-        PageContext<ListTagBindingsRequest, ListTagBindingsResponse, TagBinding> context,
-        ListTagBindingsResponse response) {
+        @Nullable PageContext<ListTagBindingsRequest, ListTagBindingsResponse, TagBinding> context,
+        @Nullable ListTagBindingsResponse response) {
       super(context, response);
     }
 
@@ -927,14 +1031,14 @@ public class TagBindingsClient implements BackgroundResource {
 
     @Override
     protected ListTagBindingsPage createPage(
-        PageContext<ListTagBindingsRequest, ListTagBindingsResponse, TagBinding> context,
-        ListTagBindingsResponse response) {
+        @Nullable PageContext<ListTagBindingsRequest, ListTagBindingsResponse, TagBinding> context,
+        @Nullable ListTagBindingsResponse response) {
       return new ListTagBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTagBindingsPage> createPageAsync(
-        PageContext<ListTagBindingsRequest, ListTagBindingsResponse, TagBinding> context,
+        @Nullable PageContext<ListTagBindingsRequest, ListTagBindingsResponse, TagBinding> context,
         ApiFuture<ListTagBindingsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -949,7 +1053,7 @@ public class TagBindingsClient implements BackgroundResource {
           ListTagBindingsFixedSizeCollection> {
 
     private ListTagBindingsFixedSizeCollection(
-        List<ListTagBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListTagBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -959,7 +1063,7 @@ public class TagBindingsClient implements BackgroundResource {
 
     @Override
     protected ListTagBindingsFixedSizeCollection createCollection(
-        List<ListTagBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListTagBindingsPage> pages, int collectionSize) {
       return new ListTagBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -996,8 +1100,9 @@ public class TagBindingsClient implements BackgroundResource {
           ListEffectiveTagsPage> {
 
     private ListEffectiveTagsPage(
-        PageContext<ListEffectiveTagsRequest, ListEffectiveTagsResponse, EffectiveTag> context,
-        ListEffectiveTagsResponse response) {
+        @Nullable PageContext<ListEffectiveTagsRequest, ListEffectiveTagsResponse, EffectiveTag>
+            context,
+        @Nullable ListEffectiveTagsResponse response) {
       super(context, response);
     }
 
@@ -1007,14 +1112,16 @@ public class TagBindingsClient implements BackgroundResource {
 
     @Override
     protected ListEffectiveTagsPage createPage(
-        PageContext<ListEffectiveTagsRequest, ListEffectiveTagsResponse, EffectiveTag> context,
-        ListEffectiveTagsResponse response) {
+        @Nullable PageContext<ListEffectiveTagsRequest, ListEffectiveTagsResponse, EffectiveTag>
+            context,
+        @Nullable ListEffectiveTagsResponse response) {
       return new ListEffectiveTagsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEffectiveTagsPage> createPageAsync(
-        PageContext<ListEffectiveTagsRequest, ListEffectiveTagsResponse, EffectiveTag> context,
+        @Nullable PageContext<ListEffectiveTagsRequest, ListEffectiveTagsResponse, EffectiveTag>
+            context,
         ApiFuture<ListEffectiveTagsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1029,7 +1136,7 @@ public class TagBindingsClient implements BackgroundResource {
           ListEffectiveTagsFixedSizeCollection> {
 
     private ListEffectiveTagsFixedSizeCollection(
-        List<ListEffectiveTagsPage> pages, int collectionSize) {
+        @Nullable List<ListEffectiveTagsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1039,7 +1146,7 @@ public class TagBindingsClient implements BackgroundResource {
 
     @Override
     protected ListEffectiveTagsFixedSizeCollection createCollection(
-        List<ListEffectiveTagsPage> pages, int collectionSize) {
+        @Nullable List<ListEffectiveTagsPage> pages, int collectionSize) {
       return new ListEffectiveTagsFixedSizeCollection(pages, collectionSize);
     }
   }

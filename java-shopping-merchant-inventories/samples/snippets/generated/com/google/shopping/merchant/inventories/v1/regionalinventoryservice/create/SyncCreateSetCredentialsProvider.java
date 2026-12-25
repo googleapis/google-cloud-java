@@ -18,9 +18,9 @@ package com.google.shopping.merchant.inventories.v1.samples;
 
 // [START merchantapi_v1_generated_RegionalInventoryService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.shopping.merchant.inventories.v1.RegionalInventoryServiceClient;
 import com.google.shopping.merchant.inventories.v1.RegionalInventoryServiceSettings;
-import com.google.shopping.merchant.inventories.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     RegionalInventoryServiceSettings regionalInventoryServiceSettings =
         RegionalInventoryServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     RegionalInventoryServiceClient regionalInventoryServiceClient =
         RegionalInventoryServiceClient.create(regionalInventoryServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    regionalInventoryServiceClient.close();
   }
 }
 // [END merchantapi_v1_generated_RegionalInventoryService_Create_SetCredentialsProvider_sync]

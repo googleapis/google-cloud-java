@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MobileCarrierServiceClient mobileCarrierServiceClient =
  *     MobileCarrierServiceClient.create()) {
  *   MobileCarrierName name = MobileCarrierName.of("[NETWORK_CODE]", "[MOBILE_CARRIER]");
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetMobileCarrier</td>
- *      <td><p> API to retrieve a `MobileCarrier` object.</td>
+ *      <td><p> Retrieves a `MobileCarrier` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListMobileCarriers</td>
- *      <td><p> API to retrieve a list of `MobileCarrier` objects.</td>
+ *      <td><p> Lists `MobileCarrier` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -108,8 +109,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MobileCarrierServiceSettings
  * to create(). For example:
@@ -121,13 +123,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MobileCarrierServiceSettings mobileCarrierServiceSettings =
  *     MobileCarrierServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MobileCarrierServiceClient mobileCarrierServiceClient =
  *     MobileCarrierServiceClient.create(mobileCarrierServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mobileCarrierServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +142,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MobileCarrierServiceSettings mobileCarrierServiceSettings =
  *     MobileCarrierServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MobileCarrierServiceClient mobileCarrierServiceClient =
  *     MobileCarrierServiceClient.create(mobileCarrierServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mobileCarrierServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -149,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MobileCarrierServiceClient implements BackgroundResource {
-  private final MobileCarrierServiceSettings settings;
+  private final @Nullable MobileCarrierServiceSettings settings;
   private final MobileCarrierServiceStub stub;
 
   /** Constructs an instance of MobileCarrierServiceClient with default settings. */
@@ -189,7 +197,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MobileCarrierServiceSettings getSettings() {
+  public final @Nullable MobileCarrierServiceSettings getSettings() {
     return settings;
   }
 
@@ -199,7 +207,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `MobileCarrier` object.
+   * Retrieves a `MobileCarrier` object.
    *
    * <p>Sample code:
    *
@@ -208,7 +216,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   MobileCarrierName name = MobileCarrierName.of("[NETWORK_CODE]", "[MOBILE_CARRIER]");
@@ -220,7 +228,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    *     `networks/{network_code}/mobileCarriers/{mobile_carrier_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MobileCarrier getMobileCarrier(MobileCarrierName name) {
+  public final MobileCarrier getMobileCarrier(@Nullable MobileCarrierName name) {
     GetMobileCarrierRequest request =
         GetMobileCarrierRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMobileCarrier(request);
@@ -228,7 +236,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `MobileCarrier` object.
+   * Retrieves a `MobileCarrier` object.
    *
    * <p>Sample code:
    *
@@ -237,7 +245,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   String name = MobileCarrierName.of("[NETWORK_CODE]", "[MOBILE_CARRIER]").toString();
@@ -256,7 +264,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `MobileCarrier` object.
+   * Retrieves a `MobileCarrier` object.
    *
    * <p>Sample code:
    *
@@ -265,7 +273,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   GetMobileCarrierRequest request =
@@ -285,7 +293,14 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `MobileCarrier` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMobileCarrier(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MobileCarrierServiceSettings}.
+   *
+   * <p>Retrieves a `MobileCarrier` object.
    *
    * <p>Sample code:
    *
@@ -294,7 +309,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   GetMobileCarrierRequest request =
@@ -314,7 +329,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `MobileCarrier` objects.
+   * Lists `MobileCarrier` objects.
    *
    * <p>Sample code:
    *
@@ -323,7 +338,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -338,7 +353,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMobileCarriersPagedResponse listMobileCarriers(NetworkName parent) {
+  public final ListMobileCarriersPagedResponse listMobileCarriers(@Nullable NetworkName parent) {
     ListMobileCarriersRequest request =
         ListMobileCarriersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -348,7 +363,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `MobileCarrier` objects.
+   * Lists `MobileCarrier` objects.
    *
    * <p>Sample code:
    *
@@ -357,7 +372,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -380,7 +395,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `MobileCarrier` objects.
+   * Lists `MobileCarrier` objects.
    *
    * <p>Sample code:
    *
@@ -389,7 +404,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   ListMobileCarriersRequest request =
@@ -418,7 +433,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `MobileCarrier` objects.
+   * Lists `MobileCarrier` objects.
    *
    * <p>Sample code:
    *
@@ -427,7 +442,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   ListMobileCarriersRequest request =
@@ -455,7 +470,14 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `MobileCarrier` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMobileCarriers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MobileCarrierServiceSettings}.
+   *
+   * <p>Lists `MobileCarrier` objects.
    *
    * <p>Sample code:
    *
@@ -464,7 +486,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MobileCarrierServiceClient mobileCarrierServiceClient =
    *     MobileCarrierServiceClient.create()) {
    *   ListMobileCarriersRequest request =
@@ -559,8 +581,9 @@ public class MobileCarrierServiceClient implements BackgroundResource {
           ListMobileCarriersPage> {
 
     private ListMobileCarriersPage(
-        PageContext<ListMobileCarriersRequest, ListMobileCarriersResponse, MobileCarrier> context,
-        ListMobileCarriersResponse response) {
+        @Nullable PageContext<ListMobileCarriersRequest, ListMobileCarriersResponse, MobileCarrier>
+            context,
+        @Nullable ListMobileCarriersResponse response) {
       super(context, response);
     }
 
@@ -570,14 +593,16 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
     @Override
     protected ListMobileCarriersPage createPage(
-        PageContext<ListMobileCarriersRequest, ListMobileCarriersResponse, MobileCarrier> context,
-        ListMobileCarriersResponse response) {
+        @Nullable PageContext<ListMobileCarriersRequest, ListMobileCarriersResponse, MobileCarrier>
+            context,
+        @Nullable ListMobileCarriersResponse response) {
       return new ListMobileCarriersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMobileCarriersPage> createPageAsync(
-        PageContext<ListMobileCarriersRequest, ListMobileCarriersResponse, MobileCarrier> context,
+        @Nullable PageContext<ListMobileCarriersRequest, ListMobileCarriersResponse, MobileCarrier>
+            context,
         ApiFuture<ListMobileCarriersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -592,7 +617,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
           ListMobileCarriersFixedSizeCollection> {
 
     private ListMobileCarriersFixedSizeCollection(
-        List<ListMobileCarriersPage> pages, int collectionSize) {
+        @Nullable List<ListMobileCarriersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -602,7 +627,7 @@ public class MobileCarrierServiceClient implements BackgroundResource {
 
     @Override
     protected ListMobileCarriersFixedSizeCollection createCollection(
-        List<ListMobileCarriersPage> pages, int collectionSize) {
+        @Nullable List<ListMobileCarriersPage> pages, int collectionSize) {
       return new ListMobileCarriersFixedSizeCollection(pages, collectionSize);
     }
   }

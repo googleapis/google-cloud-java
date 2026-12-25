@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -43,7 +44,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
  *   ProjectName name = ProjectName.of("[PROJECT]");
  *   Project response = projectServiceClient.getProject(name);
@@ -88,7 +89,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> provisionProjectAsync(ProvisionProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> provisionProjectAsync(ProjectName name)
  *           <li><p> provisionProjectAsync(String name)
@@ -129,8 +130,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProjectServiceSettings to
  * create(). For example:
@@ -142,12 +144,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProjectServiceSettings projectServiceSettings =
  *     ProjectServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProjectServiceClient projectServiceClient = ProjectServiceClient.create(projectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -157,10 +162,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProjectServiceSettings projectServiceSettings =
  *     ProjectServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProjectServiceClient projectServiceClient = ProjectServiceClient.create(projectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -171,10 +179,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProjectServiceSettings projectServiceSettings =
  *     ProjectServiceSettings.newHttpJsonBuilder().build();
  * ProjectServiceClient projectServiceClient = ProjectServiceClient.create(projectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * projectServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -183,7 +193,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ProjectServiceClient implements BackgroundResource {
-  private final ProjectServiceSettings settings;
+  private final @Nullable ProjectServiceSettings settings;
   private final ProjectServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -231,7 +241,7 @@ public class ProjectServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ProjectServiceSettings getSettings() {
+  public final @Nullable ProjectServiceSettings getSettings() {
     return settings;
   }
 
@@ -268,7 +278,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   Project response = projectServiceClient.getProject(name);
@@ -280,7 +290,7 @@ public class ProjectServiceClient implements BackgroundResource {
    *     `projects/{project_id_or_number}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Project getProject(ProjectName name) {
+  public final Project getProject(@Nullable ProjectName name) {
     GetProjectRequest request =
         GetProjectRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProject(request);
@@ -298,7 +308,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   Project response = projectServiceClient.getProject(name);
@@ -327,7 +337,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder().setName(ProjectName.of("[PROJECT]").toString()).build();
@@ -344,7 +354,13 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [Project][google.cloud.discoveryengine.v1alpha.Project]. Returns NOT_FOUND when the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProject(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProjectServiceSettings}.
+   *
+   * <p>Gets a [Project][google.cloud.discoveryengine.v1alpha.Project]. Returns NOT_FOUND when the
    * project is not yet created.
    *
    * <p>Sample code:
@@ -354,7 +370,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   GetProjectRequest request =
    *       GetProjectRequest.newBuilder().setName(ProjectName.of("[PROJECT]").toString()).build();
@@ -376,6 +392,16 @@ public class ProjectServiceClient implements BackgroundResource {
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
    * and optionally specify in request to provide consent to that service terms.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -383,7 +409,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   Project response = projectServiceClient.provisionProjectAsync(name).get();
@@ -393,10 +419,9 @@ public class ProjectServiceClient implements BackgroundResource {
    * @param name Required. Full resource name of a
    *     [Project][google.cloud.discoveryengine.v1alpha.Project], such as
    *     `projects/{project_id_or_number}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, ProvisionProjectMetadata> provisionProjectAsync(
-      ProjectName name) {
+      @Nullable ProjectName name) {
     ProvisionProjectRequest request =
         ProvisionProjectRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return provisionProjectAsync(request);
@@ -410,6 +435,16 @@ public class ProjectServiceClient implements BackgroundResource {
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
    * and optionally specify in request to provide consent to that service terms.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -417,7 +452,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   Project response = projectServiceClient.provisionProjectAsync(name).get();
@@ -427,7 +462,6 @@ public class ProjectServiceClient implements BackgroundResource {
    * @param name Required. Full resource name of a
    *     [Project][google.cloud.discoveryengine.v1alpha.Project], such as
    *     `projects/{project_id_or_number}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, ProvisionProjectMetadata> provisionProjectAsync(
       String name) {
@@ -443,6 +477,16 @@ public class ProjectServiceClient implements BackgroundResource {
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
    * and optionally specify in request to provide consent to that service terms.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -450,7 +494,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ProvisionProjectRequest request =
    *       ProvisionProjectRequest.newBuilder()
@@ -463,7 +507,6 @@ public class ProjectServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Project, ProvisionProjectMetadata> provisionProjectAsync(
       ProvisionProjectRequest request) {
@@ -472,7 +515,16 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions the project resource. During the process, related systems will get prepared and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code provisionProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Provisions the project resource. During the process, related systems will get prepared and
    * initialized.
    *
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
@@ -485,7 +537,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ProvisionProjectRequest request =
    *       ProvisionProjectRequest.newBuilder()
@@ -507,7 +559,15 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions the project resource. During the process, related systems will get prepared and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code provisionProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProjectServiceSettings}.
+   *
+   * <p>Provisions the project resource. During the process, related systems will get prepared and
    * initialized.
    *
    * <p>Caller must read the [Terms for data use](https://cloud.google.com/retail/data-use-terms),
@@ -520,7 +580,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ProvisionProjectRequest request =
    *       ProvisionProjectRequest.newBuilder()
@@ -558,7 +618,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ReportConsentChangeRequest.ConsentChangeAction consentChangeAction =
    *       ReportConsentChangeRequest.ConsentChangeAction.forNumber(0);
@@ -592,7 +652,7 @@ public class ProjectServiceClient implements BackgroundResource {
    */
   public final Project reportConsentChange(
       ReportConsentChangeRequest.ConsentChangeAction consentChangeAction,
-      ProjectName project,
+      @Nullable ProjectName project,
       String serviceTermId,
       String serviceTermVersion) {
     ReportConsentChangeRequest request =
@@ -624,7 +684,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ReportConsentChangeRequest.ConsentChangeAction consentChangeAction =
    *       ReportConsentChangeRequest.ConsentChangeAction.forNumber(0);
@@ -690,7 +750,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ReportConsentChangeRequest request =
    *       ReportConsentChangeRequest.newBuilder()
@@ -711,7 +771,14 @@ public class ProjectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates service terms for this project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportConsentChange(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProjectServiceSettings}.
+   *
+   * <p>Updates service terms for this project.
    *
    * <p>This method can be used to retroactively accept the latest terms.
    *
@@ -728,7 +795,7 @@ public class ProjectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
    *   ReportConsentChangeRequest request =
    *       ReportConsentChangeRequest.newBuilder()

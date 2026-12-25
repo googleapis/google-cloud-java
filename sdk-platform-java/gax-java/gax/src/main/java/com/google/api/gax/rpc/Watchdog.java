@@ -49,7 +49,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Prevents the streams from hanging indefinitely. This middleware garbage collects idle streams in
@@ -66,6 +66,7 @@ import javax.annotation.Nonnull;
  *       had no outstanding demand. Duration.ZERO disables the timeout.
  * </ul>
  */
+@NullMarked
 public final class Watchdog implements Runnable, BackgroundResource {
 
   private static final Logger LOG = Logger.getLogger(Watchdog.class.getName());
@@ -79,11 +80,8 @@ public final class Watchdog implements Runnable, BackgroundResource {
   private final ScheduledExecutorService executor;
   private ScheduledFuture<?> future;
 
-  /**
-   * This method is obsolete. Use {@link #createDuration(ApiClock, java.time.Duration,
-   * ScheduledExecutorService)} instead.
-   */
-  @ObsoleteApi("Use create(ApiClock, java.time.Duration, ScheduledExecutorService) instead")
+  /** This method is obsolete. Use {@link #createDuration} instead. */
+  @ObsoleteApi("Use createDuration(ApiClock, java.time.Duration, ScheduledExecutorService) instead")
   public static Watchdog create(
       ApiClock clock,
       org.threeten.bp.Duration scheduleInterval,
@@ -113,15 +111,15 @@ public final class Watchdog implements Runnable, BackgroundResource {
   }
 
   /**
-   * This method is obsolete. Use {@link #watchDuration(ResponseObserver, java.time.Duration,
-   * java.time.Duration)} instead.
+   * This method is obsolete. Use the {@code java.time.Duration} overload {@link
+   * #watchDuration(ResponseObserver, java.time.Duration, java.time.Duration)} instead.
    */
   @ObsoleteApi(
       "Use watchDuration(ResponseObserver, java.time.Duration, java.time.Duration) instead")
   public <ResponseT> ResponseObserver<ResponseT> watch(
       ResponseObserver<ResponseT> innerObserver,
-      @Nonnull org.threeten.bp.Duration waitTimeout,
-      @Nonnull org.threeten.bp.Duration idleTimeout) {
+      org.threeten.bp.Duration waitTimeout,
+      org.threeten.bp.Duration idleTimeout) {
     return watchDuration(
         innerObserver, toJavaTimeDuration(waitTimeout), toJavaTimeDuration(idleTimeout));
   }
@@ -129,8 +127,8 @@ public final class Watchdog implements Runnable, BackgroundResource {
   /** Wraps the target observer with timing constraints. */
   public <ResponseT> ResponseObserver<ResponseT> watchDuration(
       ResponseObserver<ResponseT> innerObserver,
-      @Nonnull java.time.Duration waitTimeout,
-      @Nonnull java.time.Duration idleTimeout) {
+      java.time.Duration waitTimeout,
+      java.time.Duration idleTimeout) {
     Preconditions.checkNotNull(innerObserver, "innerObserver can't be null");
     Preconditions.checkNotNull(waitTimeout, "waitTimeout can't be null");
     Preconditions.checkNotNull(idleTimeout, "idleTimeout can't be null");

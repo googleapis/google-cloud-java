@@ -38,14 +38,25 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 /**
  * An interface for Google Cloud BigQuery.
  *
- * @see <a href="https://cloud.google.com/bigquery/what-is-bigquery">Google Cloud BigQuery</a>
+ * <p>Provides synchronous operations to manage BigQuery resources ({@link Dataset}, {@link Table},
+ * {@link Model}, {@link Routine}), run SQL queries ({@link #query}), submit and monitor
+ * asynchronous {@link Job}s, and ingest data ({@link #writer}, {@link #insertAll}).
+ *
+ * <p>Typically, create one {@code BigQuery} instance per application via {@link
+ * BigQueryOptions#getService()} and reuse it across threads. Call {@link #close()} on application
+ * shutdown to release cached background resources (such as Storage Read API clients used for query
+ * streaming). Operations on {@code BigQuery} are thread-safe, except for stateful helpers returned
+ * by this client such as {@link Connection} and {@link TableDataWriteChannel}.
+ *
+ * @see <a href="https://docs.cloud.google.com/bigquery/docs/introduction">Google Cloud BigQuery</a>
  */
-public interface BigQuery extends Service<BigQueryOptions> {
+public interface BigQuery extends Service<BigQueryOptions>, AutoCloseable {
 
   /**
    * Fields of a BigQuery Dataset resource.
    *
-   * @see <a href= "https://cloud.google.com/bigquery/docs/reference/v2/datasets#resource">Dataset
+   * @see <a href=
+   *     "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/datasets#resource:-dataset">Dataset
    *     Resource</a>
    */
   enum DatasetField implements FieldSelector {
@@ -57,6 +68,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
     ETAG("etag"),
     FRIENDLY_NAME("friendlyName"),
     ID("id"),
+    IS_CASE_INSENSITIVE("isCaseInsensitive"),
     LABELS("labels"),
     LAST_MODIFIED_TIME("lastModifiedTime"),
     LOCATION("location"),
@@ -116,7 +128,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Fields of a BigQuery Table resource.
    *
-   * @see <a href= "https://cloud.google.com/bigquery/docs/reference/v2/tables#resource">Table
+   * @see <a href=
+   *     "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables#resource:-table">Table
    *     Resource</a>
    */
   enum TableField implements FieldSelector {
@@ -160,9 +173,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Metadata of a BigQuery Table.
    *
-   * @see <a href=
-   *     "https://cloud.google.com/bigquery/docs/reference/rest/v2/tables/get#tablemetadataview">Table
-   *     Resource</a>
+   * @see <a
+   *     href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/tables/get#tablemetadataview">TableMetadataView</a>
    */
   enum TableMetadataView {
     BASIC,
@@ -174,7 +186,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Fields of a BigQuery Model resource.
    *
-   * @see <a href= "https://cloud.google.com/bigquery/docs/reference/v2/models#resource">Model
+   * @see <a href=
+   *     "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/models#Model">Model
    *     Resource</a>
    */
   enum ModelField implements FieldSelector {
@@ -209,7 +222,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Fields of a BigQuery Routine resource.
    *
-   * @see <a href= "https://cloud.google.com/bigquery/docs/reference/v2/routines#resource">Routine
+   * @see <a href=
+   *     "https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/routines#resource:-routine">Routine
    *     Resource</a>
    */
   enum RoutineField implements FieldSelector {
@@ -242,8 +256,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Fields of a BigQuery Job resource.
    *
-   * @see <a href= "https://cloud.google.com/bigquery/docs/reference/v2/jobs#resource">Job Resource
-   *     </a>
+   * @see <a href="https://docs.cloud.google.com/bigquery/docs/reference/rest/v2/Job">Job
+   *     Resource</a>
    */
   enum JobField implements FieldSelector {
     CONFIGURATION("configuration"),
@@ -281,7 +295,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
     /**
      * Returns an option to specify a label filter. @see <a href=
-     * "https://cloud.google.com/bigquery/docs/adding-using-labels#filtering_datasets_using_labels">Filtering
+     * "https://docs.cloud.google.com/bigquery/docs/filtering-labels#filtering_datasets_using_labels">Filtering
      * using labels</a>
      *
      * @param labelFilter In the form "labels.key:value"
@@ -336,7 +350,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
     /**
      * Returns an option to specify the dataset's fields to be returned by the RPC call. If this
      * option is not provided all dataset's fields are returned. {@code DatasetOption.fields} can be
-     * used to specify only the fields of interest. {@link Dataset#getDatasetId()} is always
+     * used to specify only the fields of interest. {@link DatasetInfo#getDatasetId()} is always
      * returned, even if not specified.
      */
     public static DatasetOption fields(DatasetField... fields) {
@@ -351,11 +365,11 @@ public interface BigQuery extends Service<BigQueryOptions> {
      * for conditional access policy binding in datasets must specify version 3. Datasets with no
      * conditional role bindings in access policy may specify any valid value or leave the field
      * unset. This field will be mapped to <a
-     * href="https://cloud.google.com/iam/docs/policies#versions">IAM Policy version</a> and will be
-     * used to fetch the policy from IAM. If unset or if 0 or 1 the value is used for a dataset with
-     * conditional bindings, access entry with condition will have role string appended by
-     * 'withcond' string followed by a hash value. Please refer to <a
-     * href="https://cloud.google.com/iam/docs/troubleshooting-withcond">Troubleshooting
+     * href="https://docs.cloud.google.com/iam/docs/allow-policies#versions">IAM Policy version</a>
+     * and will be used to fetch the policy from IAM. If unset or if 0 or 1 the value is used for a
+     * dataset with conditional bindings, access entry with condition will have role string appended
+     * by 'withcond' string followed by a hash value. Please refer to <a
+     * href="https://docs.cloud.google.com/iam/docs/troubleshooting-withcond">Troubleshooting
      * withcond</a> for more details.
      */
     public static DatasetOption accessPolicyVersion(Integer accessPolicyVersion) {
@@ -397,7 +411,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
     }
   }
 
-  /** Class for specifying table list options. */
+  /** Class for specifying model list options. */
   class ModelListOption extends Option {
 
     private static final long serialVersionUID = 8660294969063322498L;
@@ -472,8 +486,9 @@ public interface BigQuery extends Service<BigQueryOptions> {
     /**
      * Returns an option to specify the table's fields to be returned by the RPC call. If this
      * option is not provided all table's fields are returned. {@code TableOption.fields} can be
-     * used to specify only the fields of interest. {@link Table#getTableId()} and type (which is
-     * part of {@link Table#getDefinition()}) are always returned, even if not specified.
+     * used to specify only the fields of interest. {@link TableInfo#getTableId()} and type (which
+     * is part of {@link com.google.cloud.bigquery.TableInfo#getDefinition()
+     * TableInfo#getDefinition()}) are always returned, even if not specified.
      */
     public static TableOption fields(TableField... fields) {
       return new TableOption(
@@ -528,7 +543,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
     }
   }
 
-  /** Class for specifying table get, create and update options. */
+  /** Class for specifying routine get, create and update options. */
   class RoutineOption extends Option {
 
     private static final long serialVersionUID = -1723870122095226772L;
@@ -538,8 +553,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
     }
 
     /**
-     * Returns an option to specify the routines's fields to be returned by the RPC call. If this
-     * option is not provided all model's fields are returned. {@code RoutineOption.fields} can be
+     * Returns an option to specify the routine's fields to be returned by the RPC call. If this
+     * option is not provided all routine's fields are returned. {@code RoutineOption.fields} can be
      * used to specify only the fields of interest.
      */
     public static RoutineOption fields(RoutineField... fields) {
@@ -634,11 +649,12 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
     /**
      * Returns an option to specify the job's fields to be returned by the RPC call. If this option
-     * is not provided all job's fields are returned. {@code JobOption.fields()} can be used to
-     * specify only the fields of interest. {@link Job#getJobId()}, {@link JobStatus#getState()},
-     * {@link JobStatus#getError()} as well as type-specific configuration (e.g. {@link
-     * QueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if not specified.
-     * {@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when listing jobs.
+     * is not provided all job's fields are returned. {@code JobListOption.fields()} can be used to
+     * specify only the fields of interest. {@link JobInfo#getJobId()}, {@link
+     * JobStatus#getState()}, {@link JobStatus#getError()} as well as type-specific configuration
+     * (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always returned, even if
+     * not specified. {@link JobField#SELF_LINK} and {@link JobField#ETAG} can not be selected when
+     * listing jobs.
      */
     public static JobListOption fields(JobField... fields) {
       return new JobListOption(
@@ -647,7 +663,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
     }
   }
 
-  /** Class for specifying table get and create options. */
+  /** Class for specifying job get, create, and query options. */
   class JobOption extends Option {
 
     private static final long serialVersionUID = -3111736712316353664L;
@@ -659,7 +675,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
     /**
      * Returns an option to specify the job's fields to be returned by the RPC call. If this option
      * is not provided all job's fields are returned. {@code JobOption.fields()} can be used to
-     * specify only the fields of interest. {@link Job#getJobId()} as well as type-specific
+     * specify only the fields of interest. {@link JobInfo#getJobId()} as well as type-specific
      * configuration (e.g. {@link QueryJobConfiguration#getQuery()} for Query Jobs) are always
      * returned, even if not specified.
      */
@@ -952,8 +968,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
   /**
    * Lists the project's datasets. This method returns partial information on each dataset: ({@link
-   * Dataset#getDatasetId()}, {@link Dataset#getFriendlyName()} and {@link
-   * Dataset#getGeneratedId()}). To get complete information use {@link #getDataset}.
+   * DatasetInfo#getDatasetId()}, {@link DatasetInfo#getFriendlyName()} and {@link
+   * DatasetInfo#getGeneratedId()}). To get complete information use {@link #getDataset}.
    *
    * <p>Example of listing datasets, specifying the page size.
    *
@@ -980,8 +996,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
   /**
    * Lists the datasets in the provided project. This method returns partial information on each
-   * dataset: ({@link Dataset#getDatasetId()}, {@link Dataset#getFriendlyName()} and {@link
-   * Dataset#getGeneratedId()}). To get complete information use either {@link #getDataset}.
+   * dataset: ({@link DatasetInfo#getDatasetId()}, {@link DatasetInfo#getFriendlyName()} and {@link
+   * DatasetInfo#getGeneratedId()}). To get complete information use either {@link #getDataset}.
    *
    * <p>Example of listing datasets in a project, specifying the page size.
    *
@@ -1083,7 +1099,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * <pre>{@code
    * String projectId = "my_project_id";
    * String datasetName = "my_dataset_name";
-   * String tableName = "my_model_name";
+   * String modelName = "my_model_name";
    * ModelId modelId = ModelId.of(projectId, datasetName, modelName);
    * boolean deleted = bigquery.delete(modelId);
    * if (deleted) {
@@ -1106,8 +1122,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * <pre>{@code
    * String projectId = "my_project_id";
    * String datasetId = "my_dataset_id";
-   * String routineId = "my_routine_id";
-   * RoutineId routineId = RoutineId.of(projectId, datasetId, routineId);
+   * String routineName = "my_routine_id";
+   * RoutineId routineId = RoutineId.of(projectId, datasetId, routineName);
    * boolean deleted = bigquery.delete(routineId);
    * if (deleted) {
    *   // the routine was deleted
@@ -1133,20 +1149,14 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * Updates dataset information.
    *
    * <p>Example of updating a dataset by changing its description.
-   * <!--SNIPPET
-   * bigquery_update_table_description-->
    *
    * <pre>{@code
-   * // String datasetName = "my_dataset_name";
-   * // String tableName = "my_table_name";
-   * // String newDescription = "new_description";
-   *
-   * Table beforeTable = bigquery.getTable(datasetName, tableName);
-   * TableInfo tableInfo = beforeTable.toBuilder().setDescription(newDescription).build();
-   * Table afterTable = bigquery.update(tableInfo);
+   * String datasetName = "my_dataset_name";
+   * String newDescription = "new_description";
+   * Dataset beforeDataset = bigquery.getDataset(datasetName);
+   * DatasetInfo datasetInfo = beforeDataset.toBuilder().setDescription(newDescription).build();
+   * Dataset afterDataset = bigquery.update(datasetInfo);
    * }</pre>
-   *
-   * <!--SNIPPET bigquery_update_table_description-->
    *
    * @throws BigQueryException upon failure
    */
@@ -1269,7 +1279,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * String projectId = "my_project_id";
    * String datasetName = "my_dataset_name";
    * String modelName = "my_model_name";
-   * ModelId modelId = ModelId.of(projectId, datasetName, tableName);
+   * ModelId modelId = ModelId.of(projectId, datasetName, modelName);
    * Model model = bigquery.getModel(modelId);
    * }</pre>
    *
@@ -1299,9 +1309,10 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
   /**
    * Lists the tables in the dataset. This method returns partial information on each table: ({@link
-   * Table#getTableId()}, {@link Table#getFriendlyName()}, {@link Table#getGeneratedId()} and type,
-   * which is part of {@link Table#getDefinition()}). To get complete information use either {@link
-   * #getTable}.
+   * TableInfo#getTableId()}, {@link TableInfo#getFriendlyName()}, {@link
+   * TableInfo#getGeneratedId()} and type, which is part of {@link
+   * com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()}). To get
+   * complete information use either {@link #getTable}.
    *
    * <p>Example of listing the tables in a dataset, specifying the page size.
    *
@@ -1319,9 +1330,10 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
   /**
    * Lists the tables in the dataset. This method returns partial information on each table: ({@link
-   * Table#getTableId()}, {@link Table#getFriendlyName()}, {@link Table#getGeneratedId()} and type,
-   * which is part of {@link Table#getDefinition()}). To get complete information use either {@link
-   * #getTable}.
+   * TableInfo#getTableId()}, {@link TableInfo#getFriendlyName()}, {@link
+   * TableInfo#getGeneratedId()} and type, which is part of {@link
+   * com.google.cloud.bigquery.TableInfo#getDefinition() TableInfo#getDefinition()}). To get
+   * complete information use either {@link #getTable}.
    *
    * <p>Example of listing the tables in a dataset.
    *
@@ -1354,7 +1366,10 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Sends an insert all request.
    *
-   * <p>Example of inserting rows into a table without running a load job.
+   * <p>Example of inserting rows into a table without running a load job. To prevent duplicate
+   * rows, this method does not perform automatic retries unless insert IDs are provided. Transient
+   * service errors (such as UNAVAILABLE) may be thrown and should be handled by the caller when
+   * insert IDs are not provided.
    *
    * <pre>{@code
    * String datasetName = "my_dataset_name";
@@ -1472,7 +1487,7 @@ public interface BigQuery extends Service<BigQueryOptions> {
 
   /**
    * Returns the requested job or {@code null} if not found. If the location of the job is not "US"
-   * or "EU", {@link #getJob(JobId, JobOption...)} must be used instead.
+   * or "EU", {@link #getJob(JobId, BigQuery.JobOption[])} must be used instead.
    *
    * <p>Example of getting a job.
    *
@@ -1576,8 +1591,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
   /**
    * Runs the query associated with the request, using an internally-generated random JobId.
    *
-   * <p>If the location of the job is not "US" or "EU", {@link #query(QueryJobConfiguration, JobId,
-   * JobOption...)} must be used instead.
+   * <p>If the location of the job is not "US" or "EU", specify the job location via {@link
+   * #query(QueryJobConfiguration, JobId, BigQuery.JobOption[])} instead.
    *
    * <p>This method cannot be used in conjuction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
@@ -1598,16 +1613,6 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * }
    * }</pre>
    *
-   * This method supports query-related preview features via environmental variables (enabled by
-   * setting the {@code QUERY_PREVIEW_ENABLED} environment variable to "TRUE"). Specifically, this
-   * method supports:
-   *
-   * <ul>
-   *   <li><b>Stateless queries</b>: query execution without corresponding job metadata
-   * </ul>
-   *
-   * The behaviour of these preview features is controlled by the bigquery service as well
-   *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query
    *     to complete
@@ -1625,8 +1630,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * <p>This method cannot be used in conjunction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>See {@link #query(QueryJobConfiguration, JobOption...)} for examples on populating a {@link
-   * QueryJobConfiguration}.
+   * <p>See {@link #query(QueryJobConfiguration, BigQuery.JobOption[])} for examples on populating a
+   * {@link QueryJobConfiguration}.
    *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query
@@ -1635,6 +1640,74 @@ public interface BigQuery extends Service<BigQueryOptions> {
    */
   TableResult query(QueryJobConfiguration configuration, JobId jobId, JobOption... options)
       throws InterruptedException, JobException;
+
+  /**
+   * <b>[Beta]</b> Runs the query associated with the request and returns an {@link
+   * ArrowQueryResult} yielding Apache Arrow {@code VectorSchemaRoot} batches directly for zero-copy
+   * vector access.
+   *
+   * <p>Callers must manage off-heap native memory by closing the returned {@link ArrowQueryResult}
+   * (e.g. via a {@code try-with-resources} block).
+   *
+   * <p><b>Prerequisite:</b> Requires the BigQuery Storage Read API ({@code
+   * bigquerystorage.googleapis.com}) to be enabled on your GCP project.
+   *
+   * <p><b>JVM Requirements (Java 16+):</b> Apache Arrow uses internal {@code java.nio}
+   * DirectByteBuffer access for off-heap buffer management. Applications running on Java 16 or
+   * newer must supply the following JVM argument:
+   *
+   * <pre>{@code
+   * --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED
+   * }</pre>
+   *
+   * @param configuration the query configuration
+   * @param options query options
+   * @return an {@link ArrowQueryResult} streaming Arrow vectors
+   * @throws BigQueryException upon failure
+   * @throws InterruptedException if the current thread gets interrupted while waiting for the query
+   *     to complete
+   * @throws JobException if the job completes unsuccessfully
+   */
+  @BetaApi
+  default ArrowQueryResult queryArrow(QueryJobConfiguration configuration, JobOption... options)
+      throws InterruptedException, JobException {
+    throw new UnsupportedOperationException("queryArrow is not implemented");
+  }
+
+  /**
+   * <b>[Beta]</b> Runs the query associated with the request, using the given JobId, and returns an
+   * {@link ArrowQueryResult} yielding Apache Arrow {@code VectorSchemaRoot} batches directly for
+   * zero-copy vector access.
+   *
+   * <p>Callers must manage off-heap native memory by closing the returned {@link ArrowQueryResult}
+   * (e.g. via a {@code try-with-resources} block).
+   *
+   * <p><b>Prerequisite:</b> Requires the BigQuery Storage Read API ({@code
+   * bigquerystorage.googleapis.com}) to be enabled on your GCP project.
+   *
+   * <p><b>JVM Requirements (Java 16+):</b> Apache Arrow uses internal {@code java.nio}
+   * DirectByteBuffer access for off-heap buffer management. Applications running on Java 16 or
+   * newer must supply the following JVM argument:
+   *
+   * <pre>{@code
+   * --add-opens=java.base/java.nio=org.apache.arrow.memory.core,ALL-UNNAMED
+   * }</pre>
+   *
+   * @param configuration the query configuration
+   * @param jobId the job ID to use
+   * @param options query options
+   * @return an {@link ArrowQueryResult} streaming Arrow vectors
+   * @throws BigQueryException upon failure
+   * @throws InterruptedException if the current thread gets interrupted while waiting for the query
+   *     to complete
+   * @throws JobException if the job completes unsuccessfully
+   */
+  @BetaApi
+  default ArrowQueryResult queryArrow(
+      QueryJobConfiguration configuration, JobId jobId, JobOption... options)
+      throws InterruptedException, JobException {
+    throw new UnsupportedOperationException("queryArrow is not implemented");
+  }
 
   /**
    * Starts the query associated with the request, using the given JobId. It returns either
@@ -1646,8 +1719,8 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * <p>This method cannot be used in conjunction with {@link QueryJobConfiguration#dryRun()}
    * queries. Since dry-run queries are not actually executed, there's no way to retrieve results.
    *
-   * <p>See {@link #query(QueryJobConfiguration, JobOption...)} for examples on populating a {@link
-   * QueryJobConfiguration}.
+   * <p>See {@link #query(QueryJobConfiguration, BigQuery.JobOption[])} for examples on populating a
+   * {@link QueryJobConfiguration}.
    *
    * @throws BigQueryException upon failure
    * @throws InterruptedException if the current thread gets interrupted while waiting for the query
@@ -1766,4 +1839,14 @@ public interface BigQuery extends Service<BigQueryOptions> {
    * represents the subset of granted permissions.
    */
   List<String> testIamPermissions(TableId table, List<String> permissions, IAMOption... options);
+
+  /**
+   * Closes any background resources and transport channels held by this service.
+   *
+   * <p>The default implementation does nothing. Implementations that manage background resources
+   * (such as gRPC channels or storage clients) should override this method to release them
+   * deterministically.
+   */
+  @Override
+  default void close() {}
 }

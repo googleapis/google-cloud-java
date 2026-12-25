@@ -34,6 +34,7 @@ import com.google.api.core.BetaApi;
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Preconditions;
 import java.time.Duration;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * Settings to control {@link ChannelPool} behavior.
@@ -52,6 +53,7 @@ import java.time.Duration;
  *
  * <p>The settings in this class will be applied every minute.
  */
+@NullMarked
 @BetaApi("surface for channel pool sizing is not yet stable")
 @AutoValue
 public abstract class ChannelPoolSettings {
@@ -215,8 +217,9 @@ public abstract class ChannelPoolSettings {
     /**
      * Sets the maximum number of channels that can be added or removed in a single resize cycle.
      * This acts as a rate limiter to prevent wild fluctuations. The pool resizes periodically
-     * according to {@link #RESIZE_INTERVAL} (default 1 minute). During resizing, this value is
-     * effectively capped by the bound configured via {@link #setMaxChannelCount}.
+     * according to <code>{@link #RESIZE_INTERVAL RESIZE_INTERVAL}</code> (default 1 minute). During
+     * resizing, this value is effectively capped by the bound configured via {@link
+     * #setMaxChannelCount}.
      *
      * <p><b>Warning:</b> Higher values for resize delta may still result in performance degradation
      * during spikes due to rapid scaling.

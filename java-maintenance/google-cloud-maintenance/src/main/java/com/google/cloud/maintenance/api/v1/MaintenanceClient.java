@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -49,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
  *   ResourceMaintenanceName name =
  *       ResourceMaintenanceName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_MAINTENANCE]");
@@ -160,8 +161,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MaintenanceSettings to
  * create(). For example:
@@ -173,12 +175,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MaintenanceSettings maintenanceSettings =
  *     MaintenanceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MaintenanceClient maintenanceClient = MaintenanceClient.create(maintenanceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * maintenanceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -188,10 +193,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MaintenanceSettings maintenanceSettings =
  *     MaintenanceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MaintenanceClient maintenanceClient = MaintenanceClient.create(maintenanceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * maintenanceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -202,9 +210,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MaintenanceSettings maintenanceSettings = MaintenanceSettings.newHttpJsonBuilder().build();
  * MaintenanceClient maintenanceClient = MaintenanceClient.create(maintenanceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * maintenanceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -212,7 +222,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MaintenanceClient implements BackgroundResource {
-  private final MaintenanceSettings settings;
+  private final @Nullable MaintenanceSettings settings;
   private final MaintenanceStub stub;
 
   /** Constructs an instance of MaintenanceClient with default settings. */
@@ -251,7 +261,7 @@ public class MaintenanceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MaintenanceSettings getSettings() {
+  public final @Nullable MaintenanceSettings getSettings() {
     return settings;
   }
 
@@ -270,7 +280,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (MaintenanceSummary element :
@@ -284,7 +294,8 @@ public class MaintenanceClient implements BackgroundResource {
    *     `projects/123/locations/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SummarizeMaintenancesPagedResponse summarizeMaintenances(LocationName parent) {
+  public final SummarizeMaintenancesPagedResponse summarizeMaintenances(
+      @Nullable LocationName parent) {
     SummarizeMaintenancesRequest request =
         SummarizeMaintenancesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -303,7 +314,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (MaintenanceSummary element :
@@ -334,7 +345,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   SummarizeMaintenancesRequest request =
    *       SummarizeMaintenancesRequest.newBuilder()
@@ -370,7 +381,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   SummarizeMaintenancesRequest request =
    *       SummarizeMaintenancesRequest.newBuilder()
@@ -396,7 +407,14 @@ public class MaintenanceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the statistics of a specific maintenance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code summarizeMaintenances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MaintenanceSettings}.
+   *
+   * <p>Retrieves the statistics of a specific maintenance.
    *
    * <p>Sample code:
    *
@@ -405,7 +423,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   SummarizeMaintenancesRequest request =
    *       SummarizeMaintenancesRequest.newBuilder()
@@ -447,7 +465,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ResourceMaintenance element :
@@ -460,7 +478,8 @@ public class MaintenanceClient implements BackgroundResource {
    * @param parent Required. The parent of the resource maintenance.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListResourceMaintenancesPagedResponse listResourceMaintenances(LocationName parent) {
+  public final ListResourceMaintenancesPagedResponse listResourceMaintenances(
+      @Nullable LocationName parent) {
     ListResourceMaintenancesRequest request =
         ListResourceMaintenancesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -479,7 +498,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ResourceMaintenance element :
@@ -509,7 +528,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ListResourceMaintenancesRequest request =
    *       ListResourceMaintenancesRequest.newBuilder()
@@ -545,7 +564,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ListResourceMaintenancesRequest request =
    *       ListResourceMaintenancesRequest.newBuilder()
@@ -571,7 +590,14 @@ public class MaintenanceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of resource maintenances.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listResourceMaintenances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MaintenanceSettings}.
+   *
+   * <p>Retrieve a collection of resource maintenances.
    *
    * <p>Sample code:
    *
@@ -580,7 +606,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ListResourceMaintenancesRequest request =
    *       ListResourceMaintenancesRequest.newBuilder()
@@ -622,7 +648,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ResourceMaintenanceName name =
    *       ResourceMaintenanceName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_MAINTENANCE]");
@@ -633,7 +659,7 @@ public class MaintenanceClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ResourceMaintenance getResourceMaintenance(ResourceMaintenanceName name) {
+  public final ResourceMaintenance getResourceMaintenance(@Nullable ResourceMaintenanceName name) {
     GetResourceMaintenanceRequest request =
         GetResourceMaintenanceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -652,7 +678,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   String name =
    *       ResourceMaintenanceName.of("[PROJECT]", "[LOCATION]", "[RESOURCE_MAINTENANCE]")
@@ -681,7 +707,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   GetResourceMaintenanceRequest request =
    *       GetResourceMaintenanceRequest.newBuilder()
@@ -702,7 +728,14 @@ public class MaintenanceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single resource maintenance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getResourceMaintenance(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MaintenanceSettings}.
+   *
+   * <p>Retrieve a single resource maintenance.
    *
    * <p>Sample code:
    *
@@ -711,7 +744,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   GetResourceMaintenanceRequest request =
    *       GetResourceMaintenanceRequest.newBuilder()
@@ -742,7 +775,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -775,7 +808,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -800,7 +833,14 @@ public class MaintenanceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MaintenanceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -809,7 +849,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -848,7 +888,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = maintenanceClient.getLocation(request);
@@ -864,7 +904,13 @@ public class MaintenanceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MaintenanceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -873,7 +919,7 @@ public class MaintenanceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MaintenanceClient maintenanceClient = MaintenanceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = maintenanceClient.getLocationCallable().futureCall(request);
@@ -949,9 +995,11 @@ public class MaintenanceClient implements BackgroundResource {
           SummarizeMaintenancesPage> {
 
     private SummarizeMaintenancesPage(
-        PageContext<SummarizeMaintenancesRequest, SummarizeMaintenancesResponse, MaintenanceSummary>
+        @Nullable
+            PageContext<
+                SummarizeMaintenancesRequest, SummarizeMaintenancesResponse, MaintenanceSummary>
             context,
-        SummarizeMaintenancesResponse response) {
+        @Nullable SummarizeMaintenancesResponse response) {
       super(context, response);
     }
 
@@ -961,15 +1009,19 @@ public class MaintenanceClient implements BackgroundResource {
 
     @Override
     protected SummarizeMaintenancesPage createPage(
-        PageContext<SummarizeMaintenancesRequest, SummarizeMaintenancesResponse, MaintenanceSummary>
+        @Nullable
+            PageContext<
+                SummarizeMaintenancesRequest, SummarizeMaintenancesResponse, MaintenanceSummary>
             context,
-        SummarizeMaintenancesResponse response) {
+        @Nullable SummarizeMaintenancesResponse response) {
       return new SummarizeMaintenancesPage(context, response);
     }
 
     @Override
     public ApiFuture<SummarizeMaintenancesPage> createPageAsync(
-        PageContext<SummarizeMaintenancesRequest, SummarizeMaintenancesResponse, MaintenanceSummary>
+        @Nullable
+            PageContext<
+                SummarizeMaintenancesRequest, SummarizeMaintenancesResponse, MaintenanceSummary>
             context,
         ApiFuture<SummarizeMaintenancesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -985,7 +1037,7 @@ public class MaintenanceClient implements BackgroundResource {
           SummarizeMaintenancesFixedSizeCollection> {
 
     private SummarizeMaintenancesFixedSizeCollection(
-        List<SummarizeMaintenancesPage> pages, int collectionSize) {
+        @Nullable List<SummarizeMaintenancesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -995,7 +1047,7 @@ public class MaintenanceClient implements BackgroundResource {
 
     @Override
     protected SummarizeMaintenancesFixedSizeCollection createCollection(
-        List<SummarizeMaintenancesPage> pages, int collectionSize) {
+        @Nullable List<SummarizeMaintenancesPage> pages, int collectionSize) {
       return new SummarizeMaintenancesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1036,12 +1088,13 @@ public class MaintenanceClient implements BackgroundResource {
           ListResourceMaintenancesPage> {
 
     private ListResourceMaintenancesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListResourceMaintenancesRequest,
                 ListResourceMaintenancesResponse,
                 ResourceMaintenance>
             context,
-        ListResourceMaintenancesResponse response) {
+        @Nullable ListResourceMaintenancesResponse response) {
       super(context, response);
     }
 
@@ -1051,18 +1104,20 @@ public class MaintenanceClient implements BackgroundResource {
 
     @Override
     protected ListResourceMaintenancesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListResourceMaintenancesRequest,
                 ListResourceMaintenancesResponse,
                 ResourceMaintenance>
             context,
-        ListResourceMaintenancesResponse response) {
+        @Nullable ListResourceMaintenancesResponse response) {
       return new ListResourceMaintenancesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListResourceMaintenancesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListResourceMaintenancesRequest,
                 ListResourceMaintenancesResponse,
                 ResourceMaintenance>
@@ -1081,7 +1136,7 @@ public class MaintenanceClient implements BackgroundResource {
           ListResourceMaintenancesFixedSizeCollection> {
 
     private ListResourceMaintenancesFixedSizeCollection(
-        List<ListResourceMaintenancesPage> pages, int collectionSize) {
+        @Nullable List<ListResourceMaintenancesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1091,7 +1146,7 @@ public class MaintenanceClient implements BackgroundResource {
 
     @Override
     protected ListResourceMaintenancesFixedSizeCollection createCollection(
-        List<ListResourceMaintenancesPage> pages, int collectionSize) {
+        @Nullable List<ListResourceMaintenancesPage> pages, int collectionSize) {
       return new ListResourceMaintenancesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1125,8 +1180,8 @@ public class MaintenanceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1136,14 +1191,14 @@ public class MaintenanceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1157,7 +1212,8 @@ public class MaintenanceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1167,7 +1223,7 @@ public class MaintenanceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

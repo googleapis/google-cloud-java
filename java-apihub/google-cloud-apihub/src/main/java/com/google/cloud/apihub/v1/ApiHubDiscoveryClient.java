@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
  *   DiscoveredApiObservationName name =
  *       DiscoveredApiObservationName.of(
@@ -150,7 +151,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -182,8 +185,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApiHubDiscoverySettings to
  * create(). For example:
@@ -195,13 +199,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApiHubDiscoverySettings apiHubDiscoverySettings =
  *     ApiHubDiscoverySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApiHubDiscoveryClient apiHubDiscoveryClient =
  *     ApiHubDiscoveryClient.create(apiHubDiscoverySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubDiscoveryClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -211,11 +218,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApiHubDiscoverySettings apiHubDiscoverySettings =
  *     ApiHubDiscoverySettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApiHubDiscoveryClient apiHubDiscoveryClient =
  *     ApiHubDiscoveryClient.create(apiHubDiscoverySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubDiscoveryClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -223,7 +233,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ApiHubDiscoveryClient implements BackgroundResource {
-  private final ApiHubDiscoverySettings settings;
+  private final @Nullable ApiHubDiscoverySettings settings;
   private final ApiHubDiscoveryStub stub;
 
   /** Constructs an instance of ApiHubDiscoveryClient with default settings. */
@@ -263,7 +273,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ApiHubDiscoverySettings getSettings() {
+  public final @Nullable ApiHubDiscoverySettings getSettings() {
     return settings;
   }
 
@@ -282,7 +292,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DiscoveredApiObservation element :
@@ -297,7 +307,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDiscoveredApiObservationsPagedResponse listDiscoveredApiObservations(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListDiscoveredApiObservationsRequest request =
         ListDiscoveredApiObservationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -316,7 +326,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DiscoveredApiObservation element :
@@ -348,7 +358,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListDiscoveredApiObservationsRequest request =
    *       ListDiscoveredApiObservationsRequest.newBuilder()
@@ -382,7 +392,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListDiscoveredApiObservationsRequest request =
    *       ListDiscoveredApiObservationsRequest.newBuilder()
@@ -407,7 +417,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DiscoveredAPIObservations in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiscoveredApiObservations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Lists all the DiscoveredAPIObservations in a given project and location.
    *
    * <p>Sample code:
    *
@@ -416,7 +433,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListDiscoveredApiObservationsRequest request =
    *       ListDiscoveredApiObservationsRequest.newBuilder()
@@ -457,7 +474,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   DiscoveredApiObservationName name =
    *       DiscoveredApiObservationName.of(
@@ -471,7 +488,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DiscoveredApiObservation getDiscoveredApiObservation(
-      DiscoveredApiObservationName name) {
+      @Nullable DiscoveredApiObservationName name) {
     GetDiscoveredApiObservationRequest request =
         GetDiscoveredApiObservationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -490,7 +507,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   String name =
    *       DiscoveredApiObservationName.of("[PROJECT]", "[LOCATION]", "[DISCOVERED_API_OBSERVATION]")
@@ -520,7 +537,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   GetDiscoveredApiObservationRequest request =
    *       GetDiscoveredApiObservationRequest.newBuilder()
@@ -544,7 +561,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DiscoveredAPIObservation in a given project, location and ApiObservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDiscoveredApiObservation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Gets a DiscoveredAPIObservation in a given project, location and ApiObservation.
    *
    * <p>Sample code:
    *
@@ -553,7 +577,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   GetDiscoveredApiObservationRequest request =
    *       GetDiscoveredApiObservationRequest.newBuilder()
@@ -585,7 +609,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   DiscoveredApiObservationName parent =
    *       DiscoveredApiObservationName.of(
@@ -603,7 +627,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListDiscoveredApiOperationsPagedResponse listDiscoveredApiOperations(
-      DiscoveredApiObservationName parent) {
+      @Nullable DiscoveredApiObservationName parent) {
     ListDiscoveredApiOperationsRequest request =
         ListDiscoveredApiOperationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -622,7 +646,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   String parent =
    *       DiscoveredApiObservationName.of("[PROJECT]", "[LOCATION]", "[DISCOVERED_API_OBSERVATION]")
@@ -656,7 +680,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListDiscoveredApiOperationsRequest request =
    *       ListDiscoveredApiOperationsRequest.newBuilder()
@@ -693,7 +717,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListDiscoveredApiOperationsRequest request =
    *       ListDiscoveredApiOperationsRequest.newBuilder()
@@ -721,7 +745,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DiscoveredAPIOperations in a given project, location and ApiObservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiscoveredApiOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Lists all the DiscoveredAPIOperations in a given project, location and ApiObservation.
    *
    * <p>Sample code:
    *
@@ -730,7 +761,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListDiscoveredApiOperationsRequest request =
    *       ListDiscoveredApiOperationsRequest.newBuilder()
@@ -774,7 +805,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   DiscoveredApiOperationName name =
    *       DiscoveredApiOperationName.of(
@@ -790,7 +821,8 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/discoveredApiObservations/{discovered_api_observation}/discoveredApiOperations/{discovered_api_operation}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DiscoveredApiOperation getDiscoveredApiOperation(DiscoveredApiOperationName name) {
+  public final DiscoveredApiOperation getDiscoveredApiOperation(
+      @Nullable DiscoveredApiOperationName name) {
     GetDiscoveredApiOperationRequest request =
         GetDiscoveredApiOperationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -809,7 +841,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   String name =
    *       DiscoveredApiOperationName.of(
@@ -843,7 +875,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   GetDiscoveredApiOperationRequest request =
    *       GetDiscoveredApiOperationRequest.newBuilder()
@@ -869,7 +901,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a DiscoveredAPIOperation in a given project, location, ApiObservation and ApiOperation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDiscoveredApiOperation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Gets a DiscoveredAPIOperation in a given project, location, ApiObservation and ApiOperation.
    *
    * <p>Sample code:
    *
@@ -878,7 +917,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   GetDiscoveredApiOperationRequest request =
    *       GetDiscoveredApiOperationRequest.newBuilder()
@@ -906,6 +945,18 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -913,7 +964,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -939,6 +990,18 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -946,7 +1009,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -971,7 +1034,26 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -980,7 +1062,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1020,7 +1102,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = apiHubDiscoveryClient.getLocation(request);
@@ -1036,7 +1118,13 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubDiscoverySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1045,7 +1133,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubDiscoveryClient apiHubDiscoveryClient = ApiHubDiscoveryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = apiHubDiscoveryClient.getLocationCallable().futureCall(request);
@@ -1125,12 +1213,13 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
           ListDiscoveredApiObservationsPage> {
 
     private ListDiscoveredApiObservationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDiscoveredApiObservationsRequest,
                 ListDiscoveredApiObservationsResponse,
                 DiscoveredApiObservation>
             context,
-        ListDiscoveredApiObservationsResponse response) {
+        @Nullable ListDiscoveredApiObservationsResponse response) {
       super(context, response);
     }
 
@@ -1140,18 +1229,20 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
     @Override
     protected ListDiscoveredApiObservationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDiscoveredApiObservationsRequest,
                 ListDiscoveredApiObservationsResponse,
                 DiscoveredApiObservation>
             context,
-        ListDiscoveredApiObservationsResponse response) {
+        @Nullable ListDiscoveredApiObservationsResponse response) {
       return new ListDiscoveredApiObservationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDiscoveredApiObservationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDiscoveredApiObservationsRequest,
                 ListDiscoveredApiObservationsResponse,
                 DiscoveredApiObservation>
@@ -1170,7 +1261,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
           ListDiscoveredApiObservationsFixedSizeCollection> {
 
     private ListDiscoveredApiObservationsFixedSizeCollection(
-        List<ListDiscoveredApiObservationsPage> pages, int collectionSize) {
+        @Nullable List<ListDiscoveredApiObservationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1180,7 +1271,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
     @Override
     protected ListDiscoveredApiObservationsFixedSizeCollection createCollection(
-        List<ListDiscoveredApiObservationsPage> pages, int collectionSize) {
+        @Nullable List<ListDiscoveredApiObservationsPage> pages, int collectionSize) {
       return new ListDiscoveredApiObservationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1222,12 +1313,13 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
           ListDiscoveredApiOperationsPage> {
 
     private ListDiscoveredApiOperationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDiscoveredApiOperationsRequest,
                 ListDiscoveredApiOperationsResponse,
                 DiscoveredApiOperation>
             context,
-        ListDiscoveredApiOperationsResponse response) {
+        @Nullable ListDiscoveredApiOperationsResponse response) {
       super(context, response);
     }
 
@@ -1237,18 +1329,20 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
     @Override
     protected ListDiscoveredApiOperationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDiscoveredApiOperationsRequest,
                 ListDiscoveredApiOperationsResponse,
                 DiscoveredApiOperation>
             context,
-        ListDiscoveredApiOperationsResponse response) {
+        @Nullable ListDiscoveredApiOperationsResponse response) {
       return new ListDiscoveredApiOperationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDiscoveredApiOperationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDiscoveredApiOperationsRequest,
                 ListDiscoveredApiOperationsResponse,
                 DiscoveredApiOperation>
@@ -1267,7 +1361,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
           ListDiscoveredApiOperationsFixedSizeCollection> {
 
     private ListDiscoveredApiOperationsFixedSizeCollection(
-        List<ListDiscoveredApiOperationsPage> pages, int collectionSize) {
+        @Nullable List<ListDiscoveredApiOperationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1277,7 +1371,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
     @Override
     protected ListDiscoveredApiOperationsFixedSizeCollection createCollection(
-        List<ListDiscoveredApiOperationsPage> pages, int collectionSize) {
+        @Nullable List<ListDiscoveredApiOperationsPage> pages, int collectionSize) {
       return new ListDiscoveredApiOperationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1311,8 +1405,8 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1322,14 +1416,14 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1343,7 +1437,8 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1353,7 +1448,7 @@ public class ApiHubDiscoveryClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

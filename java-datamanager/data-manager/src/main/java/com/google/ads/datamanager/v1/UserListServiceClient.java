@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
  *   UserListName name = UserListName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[USER_LIST]");
  *   UserList response = userListServiceClient.getUserList(name);
@@ -195,8 +196,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of UserListServiceSettings to
  * create(). For example:
@@ -208,13 +210,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UserListServiceSettings userListServiceSettings =
  *     UserListServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UserListServiceClient userListServiceClient =
  *     UserListServiceClient.create(userListServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -224,11 +229,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UserListServiceSettings userListServiceSettings =
  *     UserListServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UserListServiceClient userListServiceClient =
  *     UserListServiceClient.create(userListServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -239,11 +247,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UserListServiceSettings userListServiceSettings =
  *     UserListServiceSettings.newHttpJsonBuilder().build();
  * UserListServiceClient userListServiceClient =
  *     UserListServiceClient.create(userListServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -251,7 +261,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class UserListServiceClient implements BackgroundResource {
-  private final UserListServiceSettings settings;
+  private final @Nullable UserListServiceSettings settings;
   private final UserListServiceStub stub;
 
   /** Constructs an instance of UserListServiceClient with default settings. */
@@ -291,7 +301,7 @@ public class UserListServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final UserListServiceSettings getSettings() {
+  public final @Nullable UserListServiceSettings getSettings() {
     return settings;
   }
 
@@ -324,7 +334,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   UserListName name = UserListName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[USER_LIST]");
    *   UserList response = userListServiceClient.getUserList(name);
@@ -335,7 +345,7 @@ public class UserListServiceClient implements BackgroundResource {
    *     accountTypes/{account_type}/accounts/{account}/userLists/{user_list}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserList getUserList(UserListName name) {
+  public final UserList getUserList(@Nullable UserListName name) {
     GetUserListRequest request =
         GetUserListRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getUserList(request);
@@ -366,7 +376,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   String name = UserListName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[USER_LIST]").toString();
    *   UserList response = userListServiceClient.getUserList(name);
@@ -407,7 +417,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   GetUserListRequest request =
    *       GetUserListRequest.newBuilder()
@@ -426,7 +436,13 @@ public class UserListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a UserList.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUserList(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserListServiceSettings}.
+   *
+   * <p>Gets a UserList.
    *
    * <p>Authorization Headers:
    *
@@ -449,7 +465,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   GetUserListRequest request =
    *       GetUserListRequest.newBuilder()
@@ -490,7 +506,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
    *   for (UserList element : userListServiceClient.listUserLists(parent).iterateAll()) {
@@ -503,7 +519,7 @@ public class UserListServiceClient implements BackgroundResource {
    *     accountTypes/{account_type}/accounts/{account}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUserListsPagedResponse listUserLists(AccountName parent) {
+  public final ListUserListsPagedResponse listUserLists(@Nullable AccountName parent) {
     ListUserListsRequest request =
         ListUserListsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -536,7 +552,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
    *   for (UserList element : userListServiceClient.listUserLists(parent).iterateAll()) {
@@ -579,7 +595,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   ListUserListsRequest request =
    *       ListUserListsRequest.newBuilder()
@@ -626,7 +642,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   ListUserListsRequest request =
    *       ListUserListsRequest.newBuilder()
@@ -651,7 +667,14 @@ public class UserListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists UserLists.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserLists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListServiceSettings}.
+   *
+   * <p>Lists UserLists.
    *
    * <p>Authorization Headers:
    *
@@ -674,7 +697,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   ListUserListsRequest request =
    *       ListUserListsRequest.newBuilder()
@@ -728,7 +751,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
    *   UserList userList = UserList.newBuilder().build();
@@ -741,7 +764,7 @@ public class UserListServiceClient implements BackgroundResource {
    * @param userList Required. The user list to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserList createUserList(AccountName parent, UserList userList) {
+  public final UserList createUserList(@Nullable AccountName parent, UserList userList) {
     CreateUserListRequest request =
         CreateUserListRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -775,7 +798,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
    *   UserList userList = UserList.newBuilder().build();
@@ -819,7 +842,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   CreateUserListRequest request =
    *       CreateUserListRequest.newBuilder()
@@ -840,7 +863,13 @@ public class UserListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a UserList.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createUserList(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserListServiceSettings}.
+   *
+   * <p>Creates a UserList.
    *
    * <p>Authorization Headers:
    *
@@ -863,7 +892,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   CreateUserListRequest request =
    *       CreateUserListRequest.newBuilder()
@@ -907,7 +936,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   UserList userList = UserList.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -952,7 +981,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   UpdateUserListRequest request =
    *       UpdateUserListRequest.newBuilder()
@@ -973,7 +1002,13 @@ public class UserListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a UserList.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateUserList(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserListServiceSettings}.
+   *
+   * <p>Updates a UserList.
    *
    * <p>Authorization Headers:
    *
@@ -996,7 +1031,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   UpdateUserListRequest request =
    *       UpdateUserListRequest.newBuilder()
@@ -1040,7 +1075,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   UserListName name = UserListName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[USER_LIST]");
    *   userListServiceClient.deleteUserList(name);
@@ -1051,7 +1086,7 @@ public class UserListServiceClient implements BackgroundResource {
    *     accountTypes/{account_type}/accounts/{account}/userLists/{user_list}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteUserList(UserListName name) {
+  public final void deleteUserList(@Nullable UserListName name) {
     DeleteUserListRequest request =
         DeleteUserListRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteUserList(request);
@@ -1082,7 +1117,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   String name = UserListName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[USER_LIST]").toString();
    *   userListServiceClient.deleteUserList(name);
@@ -1123,7 +1158,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   DeleteUserListRequest request =
    *       DeleteUserListRequest.newBuilder()
@@ -1143,7 +1178,13 @@ public class UserListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a UserList.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteUserList(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link UserListServiceSettings}.
+   *
+   * <p>Deletes a UserList.
    *
    * <p>Authorization Headers:
    *
@@ -1166,7 +1207,7 @@ public class UserListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListServiceClient userListServiceClient = UserListServiceClient.create()) {
    *   DeleteUserListRequest request =
    *       DeleteUserListRequest.newBuilder()
@@ -1242,8 +1283,8 @@ public class UserListServiceClient implements BackgroundResource {
           ListUserListsRequest, ListUserListsResponse, UserList, ListUserListsPage> {
 
     private ListUserListsPage(
-        PageContext<ListUserListsRequest, ListUserListsResponse, UserList> context,
-        ListUserListsResponse response) {
+        @Nullable PageContext<ListUserListsRequest, ListUserListsResponse, UserList> context,
+        @Nullable ListUserListsResponse response) {
       super(context, response);
     }
 
@@ -1253,14 +1294,14 @@ public class UserListServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListsPage createPage(
-        PageContext<ListUserListsRequest, ListUserListsResponse, UserList> context,
-        ListUserListsResponse response) {
+        @Nullable PageContext<ListUserListsRequest, ListUserListsResponse, UserList> context,
+        @Nullable ListUserListsResponse response) {
       return new ListUserListsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUserListsPage> createPageAsync(
-        PageContext<ListUserListsRequest, ListUserListsResponse, UserList> context,
+        @Nullable PageContext<ListUserListsRequest, ListUserListsResponse, UserList> context,
         ApiFuture<ListUserListsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1274,7 +1315,8 @@ public class UserListServiceClient implements BackgroundResource {
           ListUserListsPage,
           ListUserListsFixedSizeCollection> {
 
-    private ListUserListsFixedSizeCollection(List<ListUserListsPage> pages, int collectionSize) {
+    private ListUserListsFixedSizeCollection(
+        @Nullable List<ListUserListsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1284,7 +1326,7 @@ public class UserListServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListsFixedSizeCollection createCollection(
-        List<ListUserListsPage> pages, int collectionSize) {
+        @Nullable List<ListUserListsPage> pages, int collectionSize) {
       return new ListUserListsFixedSizeCollection(pages, collectionSize);
     }
   }

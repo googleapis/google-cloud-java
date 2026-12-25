@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InsightsConfigServiceClient insightsConfigServiceClient =
  *     InsightsConfigServiceClient.create()) {
  *   InsightsConfigName name =
@@ -109,7 +110,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInsightsConfigAsync(CreateInsightsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInsightsConfigAsync(LocationName parent, InsightsConfig insightsConfig, String insightsConfigId)
  *           <li><p> createInsightsConfigAsync(String parent, InsightsConfig insightsConfig, String insightsConfigId)
@@ -163,7 +164,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInsightsConfigAsync(DeleteInsightsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInsightsConfigAsync(InsightsConfigName name)
  *           <li><p> deleteInsightsConfigAsync(String name)
@@ -249,8 +250,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InsightsConfigServiceSettings
  * to create(). For example:
@@ -262,13 +264,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InsightsConfigServiceSettings insightsConfigServiceSettings =
  *     InsightsConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InsightsConfigServiceClient insightsConfigServiceClient =
  *     InsightsConfigServiceClient.create(insightsConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * insightsConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -278,11 +283,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InsightsConfigServiceSettings insightsConfigServiceSettings =
  *     InsightsConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InsightsConfigServiceClient insightsConfigServiceClient =
  *     InsightsConfigServiceClient.create(insightsConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * insightsConfigServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -293,11 +301,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * InsightsConfigServiceSettings insightsConfigServiceSettings =
  *     InsightsConfigServiceSettings.newHttpJsonBuilder().build();
  * InsightsConfigServiceClient insightsConfigServiceClient =
  *     InsightsConfigServiceClient.create(insightsConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * insightsConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -305,7 +315,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class InsightsConfigServiceClient implements BackgroundResource {
-  private final InsightsConfigServiceSettings settings;
+  private final @Nullable InsightsConfigServiceSettings settings;
   private final InsightsConfigServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -353,7 +363,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final InsightsConfigServiceSettings getSettings() {
+  public final @Nullable InsightsConfigServiceSettings getSettings() {
     return settings;
   }
 
@@ -389,7 +399,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -403,7 +413,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * @param parent Required. Parent value for ListInsightsConfigsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListInsightsConfigsPagedResponse listInsightsConfigs(LocationName parent) {
+  public final ListInsightsConfigsPagedResponse listInsightsConfigs(@Nullable LocationName parent) {
     ListInsightsConfigsRequest request =
         ListInsightsConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -422,7 +432,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -453,7 +463,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListInsightsConfigsRequest request =
@@ -490,7 +500,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListInsightsConfigsRequest request =
@@ -517,7 +527,14 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists InsightsConfigs in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInsightsConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InsightsConfigServiceSettings}.
+   *
+   * <p>Lists InsightsConfigs in a given project and location.
    *
    * <p>Sample code:
    *
@@ -526,7 +543,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListInsightsConfigsRequest request =
@@ -562,6 +579,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Creates a new InsightsConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -569,7 +596,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -585,10 +612,9 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param insightsConfig Required. The resource being created.
    * @param insightsConfigId Required. ID of the requesting InsightsConfig.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InsightsConfig, OperationMetadata> createInsightsConfigAsync(
-      LocationName parent, InsightsConfig insightsConfig, String insightsConfigId) {
+      @Nullable LocationName parent, InsightsConfig insightsConfig, String insightsConfigId) {
     CreateInsightsConfigRequest request =
         CreateInsightsConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -602,6 +628,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Creates a new InsightsConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -609,7 +645,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -625,7 +661,6 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param insightsConfig Required. The resource being created.
    * @param insightsConfigId Required. ID of the requesting InsightsConfig.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InsightsConfig, OperationMetadata> createInsightsConfigAsync(
       String parent, InsightsConfig insightsConfig, String insightsConfigId) {
@@ -642,6 +677,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Creates a new InsightsConfig in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -649,7 +694,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   CreateInsightsConfigRequest request =
@@ -665,7 +710,6 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InsightsConfig, OperationMetadata> createInsightsConfigAsync(
       CreateInsightsConfigRequest request) {
@@ -674,7 +718,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new InsightsConfig in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInsightsConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InsightsConfigServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new InsightsConfig in a given project and location.
    *
    * <p>Sample code:
    *
@@ -683,7 +736,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   CreateInsightsConfigRequest request =
@@ -707,7 +760,15 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new InsightsConfig in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInsightsConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InsightsConfigServiceSettings}.
+   *
+   * <p>Creates a new InsightsConfig in a given project and location.
    *
    * <p>Sample code:
    *
@@ -716,7 +777,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   CreateInsightsConfigRequest request =
@@ -749,7 +810,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   InsightsConfigName name =
@@ -761,7 +822,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final InsightsConfig getInsightsConfig(InsightsConfigName name) {
+  public final InsightsConfig getInsightsConfig(@Nullable InsightsConfigName name) {
     GetInsightsConfigRequest request =
         GetInsightsConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -780,7 +841,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   String name =
@@ -808,7 +869,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   GetInsightsConfigRequest request =
@@ -829,7 +890,14 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Insight.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInsightsConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InsightsConfigServiceSettings}.
+   *
+   * <p>Gets details of a single Insight.
    *
    * <p>Sample code:
    *
@@ -838,7 +906,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   GetInsightsConfigRequest request =
@@ -861,6 +929,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single InsightsConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -868,7 +946,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   UpdateInsightsConfigRequest request =
@@ -884,7 +962,6 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InsightsConfig, OperationMetadata> updateInsightsConfigAsync(
       UpdateInsightsConfigRequest request) {
@@ -893,7 +970,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single InsightsConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInsightsConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InsightsConfigServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single InsightsConfig.
    *
    * <p>Sample code:
    *
@@ -902,7 +988,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   UpdateInsightsConfigRequest request =
@@ -926,7 +1012,15 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single InsightsConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInsightsConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InsightsConfigServiceSettings}.
+   *
+   * <p>Updates the parameters of a single InsightsConfig.
    *
    * <p>Sample code:
    *
@@ -935,7 +1029,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   UpdateInsightsConfigRequest request =
@@ -961,6 +1055,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Deletes a single Insight.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -968,7 +1072,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   InsightsConfigName name =
@@ -978,10 +1082,9 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Value for parent.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInsightsConfigAsync(
-      InsightsConfigName name) {
+      @Nullable InsightsConfigName name) {
     DeleteInsightsConfigRequest request =
         DeleteInsightsConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -993,6 +1096,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Deletes a single Insight.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1000,7 +1113,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   String name =
@@ -1010,7 +1123,6 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Value for parent.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInsightsConfigAsync(String name) {
     DeleteInsightsConfigRequest request =
@@ -1022,6 +1134,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
   /**
    * Deletes a single Insight.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1029,7 +1151,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   DeleteInsightsConfigRequest request =
@@ -1045,7 +1167,6 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInsightsConfigAsync(
       DeleteInsightsConfigRequest request) {
@@ -1054,7 +1175,16 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Insight.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInsightsConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InsightsConfigServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Insight.
    *
    * <p>Sample code:
    *
@@ -1063,7 +1193,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   DeleteInsightsConfigRequest request =
@@ -1088,7 +1218,15 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Insight.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInsightsConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InsightsConfigServiceSettings}.
+   *
+   * <p>Deletes a single Insight.
    *
    * <p>Sample code:
    *
@@ -1097,7 +1235,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   DeleteInsightsConfigRequest request =
@@ -1131,7 +1269,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   DeploymentEventName name =
@@ -1145,7 +1283,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/insightsConfigs/{insights_config}/deploymentEvents/{uuid}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeploymentEvent getDeploymentEvent(DeploymentEventName name) {
+  public final DeploymentEvent getDeploymentEvent(@Nullable DeploymentEventName name) {
     GetDeploymentEventRequest request =
         GetDeploymentEventRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1164,7 +1302,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   String name =
@@ -1196,7 +1334,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   GetDeploymentEventRequest request =
@@ -1219,7 +1357,14 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single Deployment Event.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeploymentEvent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InsightsConfigServiceSettings}.
+   *
+   * <p>Gets a single Deployment Event.
    *
    * <p>Sample code:
    *
@@ -1228,7 +1373,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   GetDeploymentEventRequest request =
@@ -1261,7 +1406,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   InsightsConfigName parent =
@@ -1277,7 +1422,8 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    *     events. Format: projects/{project}/locations/{location}/insightsConfigs/{insights_config}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeploymentEventsPagedResponse listDeploymentEvents(InsightsConfigName parent) {
+  public final ListDeploymentEventsPagedResponse listDeploymentEvents(
+      @Nullable InsightsConfigName parent) {
     ListDeploymentEventsRequest request =
         ListDeploymentEventsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1296,7 +1442,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   String parent =
@@ -1329,7 +1475,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListDeploymentEventsRequest request =
@@ -1366,7 +1512,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListDeploymentEventsRequest request =
@@ -1393,7 +1539,14 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Deployment Events in a given insights config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeploymentEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InsightsConfigServiceSettings}.
+   *
+   * <p>Lists Deployment Events in a given insights config.
    *
    * <p>Sample code:
    *
@@ -1402,7 +1555,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListDeploymentEventsRequest request =
@@ -1451,7 +1604,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1491,7 +1644,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1517,8 +1670,15 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InsightsConfigServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.This method can be called
+   * in two ways:
    *
    * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
    * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
@@ -1532,7 +1692,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1573,7 +1733,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1590,7 +1750,13 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InsightsConfigServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1599,7 +1765,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InsightsConfigServiceClient insightsConfigServiceClient =
    *     InsightsConfigServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1677,9 +1843,10 @@ public class InsightsConfigServiceClient implements BackgroundResource {
           ListInsightsConfigsPage> {
 
     private ListInsightsConfigsPage(
-        PageContext<ListInsightsConfigsRequest, ListInsightsConfigsResponse, InsightsConfig>
+        @Nullable
+            PageContext<ListInsightsConfigsRequest, ListInsightsConfigsResponse, InsightsConfig>
             context,
-        ListInsightsConfigsResponse response) {
+        @Nullable ListInsightsConfigsResponse response) {
       super(context, response);
     }
 
@@ -1689,15 +1856,17 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListInsightsConfigsPage createPage(
-        PageContext<ListInsightsConfigsRequest, ListInsightsConfigsResponse, InsightsConfig>
+        @Nullable
+            PageContext<ListInsightsConfigsRequest, ListInsightsConfigsResponse, InsightsConfig>
             context,
-        ListInsightsConfigsResponse response) {
+        @Nullable ListInsightsConfigsResponse response) {
       return new ListInsightsConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInsightsConfigsPage> createPageAsync(
-        PageContext<ListInsightsConfigsRequest, ListInsightsConfigsResponse, InsightsConfig>
+        @Nullable
+            PageContext<ListInsightsConfigsRequest, ListInsightsConfigsResponse, InsightsConfig>
             context,
         ApiFuture<ListInsightsConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1713,7 +1882,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
           ListInsightsConfigsFixedSizeCollection> {
 
     private ListInsightsConfigsFixedSizeCollection(
-        List<ListInsightsConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListInsightsConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1723,7 +1892,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListInsightsConfigsFixedSizeCollection createCollection(
-        List<ListInsightsConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListInsightsConfigsPage> pages, int collectionSize) {
       return new ListInsightsConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1761,9 +1930,10 @@ public class InsightsConfigServiceClient implements BackgroundResource {
           ListDeploymentEventsPage> {
 
     private ListDeploymentEventsPage(
-        PageContext<ListDeploymentEventsRequest, ListDeploymentEventsResponse, DeploymentEvent>
+        @Nullable
+            PageContext<ListDeploymentEventsRequest, ListDeploymentEventsResponse, DeploymentEvent>
             context,
-        ListDeploymentEventsResponse response) {
+        @Nullable ListDeploymentEventsResponse response) {
       super(context, response);
     }
 
@@ -1773,15 +1943,17 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentEventsPage createPage(
-        PageContext<ListDeploymentEventsRequest, ListDeploymentEventsResponse, DeploymentEvent>
+        @Nullable
+            PageContext<ListDeploymentEventsRequest, ListDeploymentEventsResponse, DeploymentEvent>
             context,
-        ListDeploymentEventsResponse response) {
+        @Nullable ListDeploymentEventsResponse response) {
       return new ListDeploymentEventsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeploymentEventsPage> createPageAsync(
-        PageContext<ListDeploymentEventsRequest, ListDeploymentEventsResponse, DeploymentEvent>
+        @Nullable
+            PageContext<ListDeploymentEventsRequest, ListDeploymentEventsResponse, DeploymentEvent>
             context,
         ApiFuture<ListDeploymentEventsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1797,7 +1969,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
           ListDeploymentEventsFixedSizeCollection> {
 
     private ListDeploymentEventsFixedSizeCollection(
-        List<ListDeploymentEventsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentEventsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1807,7 +1979,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentEventsFixedSizeCollection createCollection(
-        List<ListDeploymentEventsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentEventsPage> pages, int collectionSize) {
       return new ListDeploymentEventsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1841,8 +2013,8 @@ public class InsightsConfigServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1852,14 +2024,14 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1873,7 +2045,8 @@ public class InsightsConfigServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1883,7 +2056,7 @@ public class InsightsConfigServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

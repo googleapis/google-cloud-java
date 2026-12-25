@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NotificationsApiServiceClient notificationsApiServiceClient =
  *     NotificationsApiServiceClient.create()) {
  *   NotificationSubscriptionName name =
@@ -195,8 +196,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * NotificationsApiServiceSettings to create(). For example:
@@ -208,13 +210,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NotificationsApiServiceSettings notificationsApiServiceSettings =
  *     NotificationsApiServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NotificationsApiServiceClient notificationsApiServiceClient =
  *     NotificationsApiServiceClient.create(notificationsApiServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * notificationsApiServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -224,11 +229,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NotificationsApiServiceSettings notificationsApiServiceSettings =
  *     NotificationsApiServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NotificationsApiServiceClient notificationsApiServiceClient =
  *     NotificationsApiServiceClient.create(notificationsApiServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * notificationsApiServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -239,11 +247,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NotificationsApiServiceSettings notificationsApiServiceSettings =
  *     NotificationsApiServiceSettings.newHttpJsonBuilder().build();
  * NotificationsApiServiceClient notificationsApiServiceClient =
  *     NotificationsApiServiceClient.create(notificationsApiServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * notificationsApiServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -251,7 +261,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NotificationsApiServiceClient implements BackgroundResource {
-  private final NotificationsApiServiceSettings settings;
+  private final @Nullable NotificationsApiServiceSettings settings;
   private final NotificationsApiServiceStub stub;
 
   /** Constructs an instance of NotificationsApiServiceClient with default settings. */
@@ -292,7 +302,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final NotificationsApiServiceSettings getSettings() {
+  public final @Nullable NotificationsApiServiceSettings getSettings() {
     return settings;
   }
 
@@ -311,7 +321,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   NotificationSubscriptionName name =
@@ -325,7 +335,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationSubscription getNotificationSubscription(
-      NotificationSubscriptionName name) {
+      @Nullable NotificationSubscriptionName name) {
     GetNotificationSubscriptionRequest request =
         GetNotificationSubscriptionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -344,7 +354,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   String name =
@@ -374,7 +384,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   GetNotificationSubscriptionRequest request =
@@ -398,7 +408,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets notification subscriptions for an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Gets notification subscriptions for an account.
    *
    * <p>Sample code:
    *
@@ -407,7 +424,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   GetNotificationSubscriptionRequest request =
@@ -458,7 +475,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -476,7 +493,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationSubscription createNotificationSubscription(
-      AccountName parent, NotificationSubscription notificationSubscription) {
+      @Nullable AccountName parent, NotificationSubscription notificationSubscription) {
     CreateNotificationSubscriptionRequest request =
         CreateNotificationSubscriptionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -515,7 +532,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -572,7 +589,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   CreateNotificationSubscriptionRequest request =
@@ -595,9 +612,16 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a notification subscription for a business. For standalone or subaccounts accounts, the
-   * business can create a subscription for self. For MCAs, the business can create a subscription
-   * for all managed accounts or for a specific subaccount.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Creates a notification subscription for a business. For standalone or subaccounts accounts,
+   * the business can create a subscription for self. For MCAs, the business can create a
+   * subscription for all managed accounts or for a specific subaccount.
    *
    * <p>We will allow the following types of notification subscriptions to exist together (per
    * business as a subscriber per event type):
@@ -623,7 +647,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   CreateNotificationSubscriptionRequest request =
@@ -656,7 +680,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   NotificationSubscription notificationSubscription =
@@ -694,7 +718,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   UpdateNotificationSubscriptionRequest request =
@@ -717,7 +741,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing notification subscription for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Updates an existing notification subscription for a merchant.
    *
    * <p>Sample code:
    *
@@ -726,7 +757,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   UpdateNotificationSubscriptionRequest request =
@@ -759,7 +790,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   NotificationSubscriptionName name =
@@ -771,7 +802,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * @param name Required. The name of the notification subscription to be deleted.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteNotificationSubscription(NotificationSubscriptionName name) {
+  public final void deleteNotificationSubscription(@Nullable NotificationSubscriptionName name) {
     DeleteNotificationSubscriptionRequest request =
         DeleteNotificationSubscriptionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -790,7 +821,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   String name =
@@ -819,7 +850,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   DeleteNotificationSubscriptionRequest request =
@@ -841,7 +872,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a notification subscription for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteNotificationSubscription(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Deletes a notification subscription for a merchant.
    *
    * <p>Sample code:
    *
@@ -850,7 +888,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   DeleteNotificationSubscriptionRequest request =
@@ -884,7 +922,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -900,7 +938,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListNotificationSubscriptionsPagedResponse listNotificationSubscriptions(
-      AccountName parent) {
+      @Nullable AccountName parent) {
     ListNotificationSubscriptionsRequest request =
         ListNotificationSubscriptionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -919,7 +957,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -952,7 +990,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   ListNotificationSubscriptionsRequest request =
@@ -987,7 +1025,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   ListNotificationSubscriptionsRequest request =
@@ -1015,7 +1053,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets all the notification subscriptions for a merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotificationSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Gets all the notification subscriptions for a merchant.
    *
    * <p>Sample code:
    *
@@ -1024,7 +1069,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   ListNotificationSubscriptionsRequest request =
@@ -1067,7 +1112,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   NotificationSubscriptionHealthMetricsName name =
@@ -1083,7 +1128,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NotificationSubscriptionHealthMetrics getNotificationSubscriptionHealthMetrics(
-      NotificationSubscriptionHealthMetricsName name) {
+      @Nullable NotificationSubscriptionHealthMetricsName name) {
     GetNotificationSubscriptionHealthMetricsRequest request =
         GetNotificationSubscriptionHealthMetricsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1103,7 +1148,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   String name =
@@ -1138,7 +1183,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   GetNotificationSubscriptionHealthMetricsRequest request =
@@ -1163,7 +1208,14 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves notification subscription health metrics for a merchant. We recommend calling this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getNotificationSubscriptionHealthMetrics(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NotificationsApiServiceSettings}.
+   *
+   * <p>Retrieves notification subscription health metrics for a merchant. We recommend calling this
    * periodically (hourly or daily) to monitor health of your callback endpoint.
    *
    * <p>Sample code:
@@ -1173,7 +1225,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NotificationsApiServiceClient notificationsApiServiceClient =
    *     NotificationsApiServiceClient.create()) {
    *   GetNotificationSubscriptionHealthMetricsRequest request =
@@ -1265,12 +1317,13 @@ public class NotificationsApiServiceClient implements BackgroundResource {
           ListNotificationSubscriptionsPage> {
 
     private ListNotificationSubscriptionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationSubscriptionsRequest,
                 ListNotificationSubscriptionsResponse,
                 NotificationSubscription>
             context,
-        ListNotificationSubscriptionsResponse response) {
+        @Nullable ListNotificationSubscriptionsResponse response) {
       super(context, response);
     }
 
@@ -1280,18 +1333,20 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
     @Override
     protected ListNotificationSubscriptionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationSubscriptionsRequest,
                 ListNotificationSubscriptionsResponse,
                 NotificationSubscription>
             context,
-        ListNotificationSubscriptionsResponse response) {
+        @Nullable ListNotificationSubscriptionsResponse response) {
       return new ListNotificationSubscriptionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNotificationSubscriptionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListNotificationSubscriptionsRequest,
                 ListNotificationSubscriptionsResponse,
                 NotificationSubscription>
@@ -1310,7 +1365,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
           ListNotificationSubscriptionsFixedSizeCollection> {
 
     private ListNotificationSubscriptionsFixedSizeCollection(
-        List<ListNotificationSubscriptionsPage> pages, int collectionSize) {
+        @Nullable List<ListNotificationSubscriptionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1320,7 +1375,7 @@ public class NotificationsApiServiceClient implements BackgroundResource {
 
     @Override
     protected ListNotificationSubscriptionsFixedSizeCollection createCollection(
-        List<ListNotificationSubscriptionsPage> pages, int collectionSize) {
+        @Nullable List<ListNotificationSubscriptionsPage> pages, int collectionSize) {
       return new ListNotificationSubscriptionsFixedSizeCollection(pages, collectionSize);
     }
   }

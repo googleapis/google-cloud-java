@@ -29,6 +29,11 @@
  */
 package com.google.api.gax.rpc;
 
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * A BidiStreamingCallable is an immutable object which is capable of making RPC calls to
  * bidirectional streaming API methods. Not all transports support streaming.
@@ -37,7 +42,9 @@ package com.google.api.gax.rpc;
  * class is intended to be created by a generated client class, and configured by instances of
  * StreamingCallSettings.Builder which are exposed through the client settings class.
  */
+@NullMarked
 public abstract class BidiStreamingCallable<RequestT, ResponseT> {
+  private static final Logger LOG = Logger.getLogger(BidiStreamingCallable.class.getName());
 
   protected BidiStreamingCallable() {}
 
@@ -99,7 +106,8 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
 
   /** Listens to server responses and send requests when the network is free. */
   public void call(
-      final BidiStreamObserver<RequestT, ResponseT> bidiObserver, ApiCallContext context) {
+      final BidiStreamObserver<RequestT, ResponseT> bidiObserver,
+      @Nullable ApiCallContext context) {
     internalCall(bidiObserver, bidiObserver, context);
   }
 
@@ -129,7 +137,7 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
    *
    * <p>This returns a live stream that must either be fully consumed or cancelled.
    */
-  public BidiStream<RequestT, ResponseT> call(ApiCallContext context) {
+  public BidiStream<RequestT, ResponseT> call(@Nullable ApiCallContext context) {
     BidiStream<RequestT, ResponseT> stream = new BidiStream<>();
     ClientStream<RequestT> clientStream = splitCall(stream.observer(), context);
     stream.setClientStream(clientStream);
@@ -172,7 +180,7 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
 
   /** Send requests to the server and listens to responses. */
   public ClientStream<RequestT> splitCall(
-      ResponseObserver<ResponseT> responseObserver, ApiCallContext context) {
+      ResponseObserver<ResponseT> responseObserver, @Nullable ApiCallContext context) {
     return internalCall(
         responseObserver,
         stream -> {
@@ -191,7 +199,7 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
    */
   @Deprecated
   public ApiStreamObserver<RequestT> bidiStreamingCall(
-      ApiStreamObserver<ResponseT> responseObserver, ApiCallContext context) {
+      ApiStreamObserver<ResponseT> responseObserver, @Nullable ApiCallContext context) {
     final ClientStream<RequestT> stream =
         splitCall(new ApiStreamObserverAdapter<>(responseObserver), context);
     return new ApiStreamObserver<RequestT>() {
@@ -217,7 +225,8 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
    *
    * @param responseObserver {@link ApiStreamObserver} to observe the streaming responses
    * @return {@link ApiStreamObserver} which is used for making streaming requests.
-   * @deprecated Please use {@link #splitCall(ResponseObserver)} instead.
+   * @deprecated Please use {@link #splitCall(com.google.api.gax.rpc.ResponseObserver)
+   *     splitCall(ResponseObserver)} instead.
    */
   @Deprecated
   public ApiStreamObserver<RequestT> bidiStreamingCall(
@@ -236,11 +245,47 @@ public abstract class BidiStreamingCallable<RequestT, ResponseT> {
     return new BidiStreamingCallable<RequestT, ResponseT>() {
       @Override
       public ClientStream<RequestT> internalCall(
-          ResponseObserver<ResponseT> responseObserver,
+          final ResponseObserver<ResponseT> responseObserver,
           ClientStreamReadyObserver<RequestT> onReady,
           ApiCallContext thisCallContext) {
-        return BidiStreamingCallable.this.internalCall(
-            responseObserver, onReady, defaultCallContext.merge(thisCallContext));
+        final ApiCallContext mergedContext = defaultCallContext.merge(thisCallContext);
+        ResponseObserver<ResponseT> refreshingObserver =
+            new ResponseObserver<ResponseT>() {
+              @Override
+              public void onStart(StreamController controller) {
+                responseObserver.onStart(controller);
+              }
+
+              @Override
+              public void onResponse(ResponseT response) {
+                responseObserver.onResponse(response);
+              }
+
+              @Override
+              public void onError(Throwable t) {
+                if (t instanceof UnauthenticatedException) {
+                  TransportChannel transportChannel = mergedContext.getTransportChannel();
+                  if (transportChannel != null && transportChannel.shouldRefresh()) {
+                    try {
+                      transportChannel.refresh();
+                    } catch (Exception e) {
+                      LOG.log(
+                          Level.WARNING,
+                          "Failed to refresh transport channel after authentication error",
+                          e);
+                    }
+                  }
+                }
+                responseObserver.onError(t);
+              }
+
+              @Override
+              public void onComplete() {
+                responseObserver.onComplete();
+              }
+            };
+
+        return BidiStreamingCallable.this.internalCall(refreshingObserver, onReady, mergedContext);
       }
     };
   }

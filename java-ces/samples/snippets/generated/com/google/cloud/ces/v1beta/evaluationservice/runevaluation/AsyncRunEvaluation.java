@@ -22,6 +22,7 @@ import com.google.cloud.ces.v1beta.AppName;
 import com.google.cloud.ces.v1beta.AppVersionName;
 import com.google.cloud.ces.v1beta.EvaluationConfig;
 import com.google.cloud.ces.v1beta.EvaluationDatasetName;
+import com.google.cloud.ces.v1beta.EvaluationRunCachingSettings;
 import com.google.cloud.ces.v1beta.EvaluationServiceClient;
 import com.google.cloud.ces.v1beta.GoldenRunMethod;
 import com.google.cloud.ces.v1beta.OptimizationConfig;
@@ -42,7 +43,7 @@ public class AsyncRunEvaluation {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (EvaluationServiceClient evaluationServiceClient = EvaluationServiceClient.create()) {
       RunEvaluationRequest request =
           RunEvaluationRequest.newBuilder()
@@ -65,6 +66,7 @@ public class AsyncRunEvaluation {
                       .toString())
               .setGoldenRunMethod(GoldenRunMethod.forNumber(0))
               .setGenerateLatencyReport(true)
+              .setEvaluationRunCachingSettings(EvaluationRunCachingSettings.newBuilder().build())
               .build();
       ApiFuture<Operation> future =
           evaluationServiceClient.runEvaluationCallable().futureCall(request);

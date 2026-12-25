@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
  *     ConversionSourcesServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -182,8 +183,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ConversionSourcesServiceSettings to create(). For example:
@@ -195,13 +197,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConversionSourcesServiceSettings conversionSourcesServiceSettings =
  *     ConversionSourcesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConversionSourcesServiceClient conversionSourcesServiceClient =
  *     ConversionSourcesServiceClient.create(conversionSourcesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversionSourcesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -211,11 +216,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConversionSourcesServiceSettings conversionSourcesServiceSettings =
  *     ConversionSourcesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConversionSourcesServiceClient conversionSourcesServiceClient =
  *     ConversionSourcesServiceClient.create(conversionSourcesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversionSourcesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -226,11 +234,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConversionSourcesServiceSettings conversionSourcesServiceSettings =
  *     ConversionSourcesServiceSettings.newHttpJsonBuilder().build();
  * ConversionSourcesServiceClient conversionSourcesServiceClient =
  *     ConversionSourcesServiceClient.create(conversionSourcesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversionSourcesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -238,7 +248,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ConversionSourcesServiceClient implements BackgroundResource {
-  private final ConversionSourcesServiceSettings settings;
+  private final @Nullable ConversionSourcesServiceSettings settings;
   private final ConversionSourcesServiceStub stub;
 
   /** Constructs an instance of ConversionSourcesServiceClient with default settings. */
@@ -280,7 +290,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ConversionSourcesServiceSettings getSettings() {
+  public final @Nullable ConversionSourcesServiceSettings getSettings() {
     return settings;
   }
 
@@ -299,7 +309,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -316,7 +326,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ConversionSource createConversionSource(
-      AccountName parent, ConversionSource conversionSource) {
+      @Nullable AccountName parent, ConversionSource conversionSource) {
     CreateConversionSourceRequest request =
         CreateConversionSourceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -336,7 +346,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -373,7 +383,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   CreateConversionSourceRequest request =
@@ -394,7 +404,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new conversion source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConversionSource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Creates a new conversion source.
    *
    * <p>Sample code:
    *
@@ -403,7 +420,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   CreateConversionSourceRequest request =
@@ -435,7 +452,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   ConversionSource conversionSource = ConversionSource.newBuilder().build();
@@ -471,7 +488,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   UpdateConversionSourceRequest request =
@@ -492,7 +509,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates information of an existing conversion source. Available only for Merchant Center
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConversionSource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Updates information of an existing conversion source. Available only for Merchant Center
    * Destination conversion sources.
    *
    * <p>Sample code:
@@ -502,7 +526,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   UpdateConversionSourceRequest request =
@@ -535,7 +559,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   ConversionSourceName name = ConversionSourceName.of("[ACCOUNT]", "[CONVERSION_SOURCE]");
@@ -547,7 +571,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    *     `accounts/{account}/conversionSources/{conversion_source}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteConversionSource(ConversionSourceName name) {
+  public final void deleteConversionSource(@Nullable ConversionSourceName name) {
     DeleteConversionSourceRequest request =
         DeleteConversionSourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -568,7 +592,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   String name = ConversionSourceName.of("[ACCOUNT]", "[CONVERSION_SOURCE]").toString();
@@ -599,7 +623,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   DeleteConversionSourceRequest request =
@@ -619,7 +643,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives an existing conversion source. If the conversion source is a Merchant Center
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConversionSource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Archives an existing conversion source. If the conversion source is a Merchant Center
    * Destination, it will be recoverable for 30 days. If the conversion source is a Google Analytics
    * Link, it will be deleted immediately and can be restored by creating a new one.
    *
@@ -630,7 +661,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   DeleteConversionSourceRequest request =
@@ -661,7 +692,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   UndeleteConversionSourceRequest request =
@@ -681,7 +712,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Re-enables an archived conversion source. Only Available for Merchant Center Destination
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * undeleteConversionSource(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Re-enables an archived conversion source. Only Available for Merchant Center Destination
    * conversion sources.
    *
    * <p>Sample code:
@@ -691,7 +729,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   UndeleteConversionSourceRequest request =
@@ -721,7 +759,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   ConversionSourceName name = ConversionSourceName.of("[ACCOUNT]", "[CONVERSION_SOURCE]");
@@ -733,7 +771,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    *     `accounts/{account}/conversionSources/{conversion_source}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ConversionSource getConversionSource(ConversionSourceName name) {
+  public final ConversionSource getConversionSource(@Nullable ConversionSourceName name) {
     GetConversionSourceRequest request =
         GetConversionSourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -752,7 +790,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   String name = ConversionSourceName.of("[ACCOUNT]", "[CONVERSION_SOURCE]").toString();
@@ -781,7 +819,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   GetConversionSourceRequest request =
@@ -801,7 +839,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches a conversion source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConversionSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Fetches a conversion source.
    *
    * <p>Sample code:
    *
@@ -810,7 +855,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   GetConversionSourceRequest request =
@@ -840,7 +885,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -855,7 +900,8 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    *     Format: `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConversionSourcesPagedResponse listConversionSources(AccountName parent) {
+  public final ListConversionSourcesPagedResponse listConversionSources(
+      @Nullable AccountName parent) {
     ListConversionSourcesRequest request =
         ListConversionSourcesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -874,7 +920,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -906,7 +952,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   ListConversionSourcesRequest request =
@@ -942,7 +988,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   ListConversionSourcesRequest request =
@@ -968,7 +1014,14 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of conversion sources the caller has access to.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConversionSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversionSourcesServiceSettings}.
+   *
+   * <p>Retrieves the list of conversion sources the caller has access to.
    *
    * <p>Sample code:
    *
@@ -977,7 +1030,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversionSourcesServiceClient conversionSourcesServiceClient =
    *     ConversionSourcesServiceClient.create()) {
    *   ListConversionSourcesRequest request =
@@ -1071,9 +1124,11 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
           ListConversionSourcesPage> {
 
     private ListConversionSourcesPage(
-        PageContext<ListConversionSourcesRequest, ListConversionSourcesResponse, ConversionSource>
+        @Nullable
+            PageContext<
+                ListConversionSourcesRequest, ListConversionSourcesResponse, ConversionSource>
             context,
-        ListConversionSourcesResponse response) {
+        @Nullable ListConversionSourcesResponse response) {
       super(context, response);
     }
 
@@ -1083,15 +1138,19 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
     @Override
     protected ListConversionSourcesPage createPage(
-        PageContext<ListConversionSourcesRequest, ListConversionSourcesResponse, ConversionSource>
+        @Nullable
+            PageContext<
+                ListConversionSourcesRequest, ListConversionSourcesResponse, ConversionSource>
             context,
-        ListConversionSourcesResponse response) {
+        @Nullable ListConversionSourcesResponse response) {
       return new ListConversionSourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListConversionSourcesPage> createPageAsync(
-        PageContext<ListConversionSourcesRequest, ListConversionSourcesResponse, ConversionSource>
+        @Nullable
+            PageContext<
+                ListConversionSourcesRequest, ListConversionSourcesResponse, ConversionSource>
             context,
         ApiFuture<ListConversionSourcesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1107,7 +1166,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
           ListConversionSourcesFixedSizeCollection> {
 
     private ListConversionSourcesFixedSizeCollection(
-        List<ListConversionSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListConversionSourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1117,7 +1176,7 @@ public class ConversionSourcesServiceClient implements BackgroundResource {
 
     @Override
     protected ListConversionSourcesFixedSizeCollection createCollection(
-        List<ListConversionSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListConversionSourcesPage> pages, int collectionSize) {
       return new ListConversionSourcesFixedSizeCollection(pages, collectionSize);
     }
   }

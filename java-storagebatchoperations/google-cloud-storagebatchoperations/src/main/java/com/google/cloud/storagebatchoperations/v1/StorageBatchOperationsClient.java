@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (StorageBatchOperationsClient storageBatchOperationsClient =
  *     StorageBatchOperationsClient.create()) {
  *   JobName name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
@@ -123,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createJobAsync(CreateJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createJobAsync(LocationName parent, Job job, String jobId)
  *           <li><p> createJobAsync(String parent, Job job, String jobId)
@@ -246,8 +247,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of StorageBatchOperationsSettings
  * to create(). For example:
@@ -259,13 +261,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * StorageBatchOperationsSettings storageBatchOperationsSettings =
  *     StorageBatchOperationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * StorageBatchOperationsClient storageBatchOperationsClient =
  *     StorageBatchOperationsClient.create(storageBatchOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageBatchOperationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -275,11 +280,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * StorageBatchOperationsSettings storageBatchOperationsSettings =
  *     StorageBatchOperationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * StorageBatchOperationsClient storageBatchOperationsClient =
  *     StorageBatchOperationsClient.create(storageBatchOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageBatchOperationsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -290,11 +298,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * StorageBatchOperationsSettings storageBatchOperationsSettings =
  *     StorageBatchOperationsSettings.newHttpJsonBuilder().build();
  * StorageBatchOperationsClient storageBatchOperationsClient =
  *     StorageBatchOperationsClient.create(storageBatchOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageBatchOperationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -302,7 +312,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class StorageBatchOperationsClient implements BackgroundResource {
-  private final StorageBatchOperationsSettings settings;
+  private final @Nullable StorageBatchOperationsSettings settings;
   private final StorageBatchOperationsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -351,7 +361,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final StorageBatchOperationsSettings getSettings() {
+  public final @Nullable StorageBatchOperationsSettings getSettings() {
     return settings;
   }
 
@@ -387,7 +397,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -400,7 +410,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * @param parent Required. Format: projects/{project_id}/locations/global.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListJobsPagedResponse listJobs(LocationName parent) {
+  public final ListJobsPagedResponse listJobs(@Nullable LocationName parent) {
     ListJobsRequest request =
         ListJobsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listJobs(request);
@@ -417,7 +427,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -446,7 +456,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListJobsRequest request =
@@ -481,7 +491,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListJobsRequest request =
@@ -507,7 +517,14 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Jobs in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Lists Jobs in a given project.
    *
    * <p>Sample code:
    *
@@ -516,7 +533,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListJobsRequest request =
@@ -557,7 +574,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   JobName name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
@@ -569,7 +586,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    *     projects/{project_id}/locations/global/jobs/{job_id} .
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Job getJob(JobName name) {
+  public final Job getJob(@Nullable JobName name) {
     GetJobRequest request =
         GetJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getJob(request);
@@ -586,7 +603,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
@@ -614,7 +631,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   GetJobRequest request =
@@ -634,7 +651,13 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a batch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Gets a batch job.
    *
    * <p>Sample code:
    *
@@ -643,7 +666,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   GetJobRequest request =
@@ -664,6 +687,16 @@ public class StorageBatchOperationsClient implements BackgroundResource {
   /**
    * Creates a batch job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -671,7 +704,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -686,10 +719,9 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * @param jobId Required. The optional `job_id` for this Job . If not specified, an id is
    *     generated. `job_id` should be no more than 128 characters and must include only characters
    *     available in DNS names, as defined by RFC-1123.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Job, OperationMetadata> createJobAsync(
-      LocationName parent, Job job, String jobId) {
+      @Nullable LocationName parent, Job job, String jobId) {
     CreateJobRequest request =
         CreateJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -703,6 +735,16 @@ public class StorageBatchOperationsClient implements BackgroundResource {
   /**
    * Creates a batch job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -710,7 +752,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -725,7 +767,6 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * @param jobId Required. The optional `job_id` for this Job . If not specified, an id is
    *     generated. `job_id` should be no more than 128 characters and must include only characters
    *     available in DNS names, as defined by RFC-1123.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Job, OperationMetadata> createJobAsync(
       String parent, Job job, String jobId) {
@@ -738,6 +779,16 @@ public class StorageBatchOperationsClient implements BackgroundResource {
   /**
    * Creates a batch job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -745,7 +796,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   CreateJobRequest request =
@@ -760,7 +811,6 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Job, OperationMetadata> createJobAsync(CreateJobRequest request) {
     return createJobOperationCallable().futureCall(request);
@@ -768,7 +818,16 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a batch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageBatchOperationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a batch job.
    *
    * <p>Sample code:
    *
@@ -777,7 +836,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   CreateJobRequest request =
@@ -801,7 +860,15 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a batch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createJobAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageBatchOperationsSettings}.
+   *
+   * <p>Creates a batch job.
    *
    * <p>Sample code:
    *
@@ -810,7 +877,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   CreateJobRequest request =
@@ -842,7 +909,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   JobName name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
@@ -854,7 +921,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    *     projects/{project_id}/locations/global/jobs/{job_id} .
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteJob(JobName name) {
+  public final void deleteJob(@Nullable JobName name) {
     DeleteJobRequest request =
         DeleteJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteJob(request);
@@ -871,7 +938,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
@@ -899,7 +966,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   DeleteJobRequest request =
@@ -921,7 +988,13 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a batch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Deletes a batch job.
    *
    * <p>Sample code:
    *
@@ -930,7 +1003,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   DeleteJobRequest request =
@@ -961,7 +1034,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   JobName name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
@@ -973,7 +1046,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    *     projects/{project_id}/locations/global/jobs/{job_id}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CancelJobResponse cancelJob(JobName name) {
+  public final CancelJobResponse cancelJob(@Nullable JobName name) {
     CancelJobRequest request =
         CancelJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return cancelJob(request);
@@ -990,7 +1063,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
@@ -1018,7 +1091,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   CancelJobRequest request =
@@ -1039,7 +1112,13 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a batch job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Cancels a batch job.
    *
    * <p>Sample code:
    *
@@ -1048,7 +1127,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   CancelJobRequest request =
@@ -1078,7 +1157,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   JobName parent = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
@@ -1092,7 +1171,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * @param parent Required. Format: projects/{project_id}/locations/global/jobs/{job_id}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBucketOperationsPagedResponse listBucketOperations(JobName parent) {
+  public final ListBucketOperationsPagedResponse listBucketOperations(@Nullable JobName parent) {
     ListBucketOperationsRequest request =
         ListBucketOperationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1111,7 +1190,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String parent = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
@@ -1142,7 +1221,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListBucketOperationsRequest request =
@@ -1179,7 +1258,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListBucketOperationsRequest request =
@@ -1206,7 +1285,14 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BucketOperations in a given project and job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBucketOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Lists BucketOperations in a given project and job.
    *
    * <p>Sample code:
    *
@@ -1215,7 +1301,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListBucketOperationsRequest request =
@@ -1258,7 +1344,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   BucketOperationName name =
@@ -1271,7 +1357,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    *     projects/{project_id}/locations/global/jobs/{job_id}/bucketOperations/{bucket_operation_id}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BucketOperation getBucketOperation(BucketOperationName name) {
+  public final BucketOperation getBucketOperation(@Nullable BucketOperationName name) {
     GetBucketOperationRequest request =
         GetBucketOperationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1290,7 +1376,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   String name =
@@ -1321,7 +1407,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   GetBucketOperationRequest request =
@@ -1343,7 +1429,14 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a BucketOperation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBucketOperation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Gets a BucketOperation.
    *
    * <p>Sample code:
    *
@@ -1352,7 +1445,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   GetBucketOperationRequest request =
@@ -1384,7 +1477,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListLocationsRequest request =
@@ -1418,7 +1511,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListLocationsRequest request =
@@ -1444,7 +1537,14 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1453,7 +1553,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   ListLocationsRequest request =
@@ -1494,7 +1594,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1511,7 +1611,13 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageBatchOperationsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1520,7 +1626,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageBatchOperationsClient storageBatchOperationsClient =
    *     StorageBatchOperationsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1587,7 +1693,8 @@ public class StorageBatchOperationsClient implements BackgroundResource {
       extends AbstractPage<ListJobsRequest, ListJobsResponse, Job, ListJobsPage> {
 
     private ListJobsPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       super(context, response);
     }
 
@@ -1597,13 +1704,14 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
     @Override
     protected ListJobsPage createPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       return new ListJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListJobsPage> createPageAsync(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
         ApiFuture<ListJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1613,7 +1721,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListJobsRequest, ListJobsResponse, Job, ListJobsPage, ListJobsFixedSizeCollection> {
 
-    private ListJobsFixedSizeCollection(List<ListJobsPage> pages, int collectionSize) {
+    private ListJobsFixedSizeCollection(@Nullable List<ListJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1623,7 +1731,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
     @Override
     protected ListJobsFixedSizeCollection createCollection(
-        List<ListJobsPage> pages, int collectionSize) {
+        @Nullable List<ListJobsPage> pages, int collectionSize) {
       return new ListJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1661,9 +1769,10 @@ public class StorageBatchOperationsClient implements BackgroundResource {
           ListBucketOperationsPage> {
 
     private ListBucketOperationsPage(
-        PageContext<ListBucketOperationsRequest, ListBucketOperationsResponse, BucketOperation>
+        @Nullable
+            PageContext<ListBucketOperationsRequest, ListBucketOperationsResponse, BucketOperation>
             context,
-        ListBucketOperationsResponse response) {
+        @Nullable ListBucketOperationsResponse response) {
       super(context, response);
     }
 
@@ -1673,15 +1782,17 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
     @Override
     protected ListBucketOperationsPage createPage(
-        PageContext<ListBucketOperationsRequest, ListBucketOperationsResponse, BucketOperation>
+        @Nullable
+            PageContext<ListBucketOperationsRequest, ListBucketOperationsResponse, BucketOperation>
             context,
-        ListBucketOperationsResponse response) {
+        @Nullable ListBucketOperationsResponse response) {
       return new ListBucketOperationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBucketOperationsPage> createPageAsync(
-        PageContext<ListBucketOperationsRequest, ListBucketOperationsResponse, BucketOperation>
+        @Nullable
+            PageContext<ListBucketOperationsRequest, ListBucketOperationsResponse, BucketOperation>
             context,
         ApiFuture<ListBucketOperationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1697,7 +1808,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
           ListBucketOperationsFixedSizeCollection> {
 
     private ListBucketOperationsFixedSizeCollection(
-        List<ListBucketOperationsPage> pages, int collectionSize) {
+        @Nullable List<ListBucketOperationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1707,7 +1818,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
     @Override
     protected ListBucketOperationsFixedSizeCollection createCollection(
-        List<ListBucketOperationsPage> pages, int collectionSize) {
+        @Nullable List<ListBucketOperationsPage> pages, int collectionSize) {
       return new ListBucketOperationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1741,8 +1852,8 @@ public class StorageBatchOperationsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1752,14 +1863,14 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1773,7 +1884,8 @@ public class StorageBatchOperationsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1783,7 +1895,7 @@ public class StorageBatchOperationsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

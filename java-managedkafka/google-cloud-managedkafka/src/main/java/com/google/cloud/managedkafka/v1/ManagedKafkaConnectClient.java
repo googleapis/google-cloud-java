@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
  *   ConnectClusterName name =
  *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]");
@@ -123,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createConnectClusterAsync(CreateConnectClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createConnectClusterAsync(LocationName parent, ConnectCluster connectCluster, String connectClusterId)
  *           <li><p> createConnectClusterAsync(String parent, ConnectCluster connectCluster, String connectClusterId)
@@ -143,7 +144,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateConnectClusterAsync(UpdateConnectClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateConnectClusterAsync(ConnectCluster connectCluster, FieldMask updateMask)
  *      </ul>
@@ -162,7 +163,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteConnectClusterAsync(DeleteConnectClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteConnectClusterAsync(ConnectClusterName name)
  *           <li><p> deleteConnectClusterAsync(String name)
@@ -379,8 +380,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ManagedKafkaConnectSettings to
  * create(). For example:
@@ -392,13 +394,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ManagedKafkaConnectSettings managedKafkaConnectSettings =
  *     ManagedKafkaConnectSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ManagedKafkaConnectClient managedKafkaConnectClient =
  *     ManagedKafkaConnectClient.create(managedKafkaConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * managedKafkaConnectClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -408,11 +413,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ManagedKafkaConnectSettings managedKafkaConnectSettings =
  *     ManagedKafkaConnectSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ManagedKafkaConnectClient managedKafkaConnectClient =
  *     ManagedKafkaConnectClient.create(managedKafkaConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * managedKafkaConnectClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -423,11 +431,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ManagedKafkaConnectSettings managedKafkaConnectSettings =
  *     ManagedKafkaConnectSettings.newHttpJsonBuilder().build();
  * ManagedKafkaConnectClient managedKafkaConnectClient =
  *     ManagedKafkaConnectClient.create(managedKafkaConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * managedKafkaConnectClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -435,7 +445,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ManagedKafkaConnectClient implements BackgroundResource {
-  private final ManagedKafkaConnectSettings settings;
+  private final @Nullable ManagedKafkaConnectSettings settings;
   private final ManagedKafkaConnectStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -483,7 +493,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ManagedKafkaConnectSettings getSettings() {
+  public final @Nullable ManagedKafkaConnectSettings getSettings() {
     return settings;
   }
 
@@ -519,7 +529,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ConnectCluster element :
@@ -533,7 +543,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     Structured like `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConnectClustersPagedResponse listConnectClusters(LocationName parent) {
+  public final ListConnectClustersPagedResponse listConnectClusters(@Nullable LocationName parent) {
     ListConnectClustersRequest request =
         ListConnectClustersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -552,7 +562,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ConnectCluster element :
@@ -583,7 +593,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListConnectClustersRequest request =
    *       ListConnectClustersRequest.newBuilder()
@@ -619,7 +629,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListConnectClustersRequest request =
    *       ListConnectClustersRequest.newBuilder()
@@ -645,7 +655,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Kafka Connect clusters in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnectClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Lists the Kafka Connect clusters in a given project and location.
    *
    * <p>Sample code:
    *
@@ -654,7 +671,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListConnectClustersRequest request =
    *       ListConnectClustersRequest.newBuilder()
@@ -696,7 +713,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectClusterName name =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]");
@@ -709,7 +726,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ConnectCluster getConnectCluster(ConnectClusterName name) {
+  public final ConnectCluster getConnectCluster(@Nullable ConnectClusterName name) {
     GetConnectClusterRequest request =
         GetConnectClusterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -728,7 +745,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]").toString();
@@ -757,7 +774,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   GetConnectClusterRequest request =
    *       GetConnectClusterRequest.newBuilder()
@@ -777,7 +794,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the properties of a single Kafka Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConnectCluster(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Returns the properties of a single Kafka Connect cluster.
    *
    * <p>Sample code:
    *
@@ -786,7 +810,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   GetConnectClusterRequest request =
    *       GetConnectClusterRequest.newBuilder()
@@ -808,6 +832,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Creates a new Kafka Connect cluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -815,7 +849,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ConnectCluster connectCluster = ConnectCluster.newBuilder().build();
@@ -835,10 +869,9 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     final component of the cluster's name. The ID must be 1-63 characters long, and match the
    *     regular expression `[a-z]([-a-z0-9]&#42;[a-z0-9])?` to comply with RFC 1035.
    *     <p>This value is structured like: `my-cluster-id`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConnectCluster, OperationMetadata> createConnectClusterAsync(
-      LocationName parent, ConnectCluster connectCluster, String connectClusterId) {
+      @Nullable LocationName parent, ConnectCluster connectCluster, String connectClusterId) {
     CreateConnectClusterRequest request =
         CreateConnectClusterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -852,6 +885,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Creates a new Kafka Connect cluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -859,7 +902,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ConnectCluster connectCluster = ConnectCluster.newBuilder().build();
@@ -879,7 +922,6 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     final component of the cluster's name. The ID must be 1-63 characters long, and match the
    *     regular expression `[a-z]([-a-z0-9]&#42;[a-z0-9])?` to comply with RFC 1035.
    *     <p>This value is structured like: `my-cluster-id`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConnectCluster, OperationMetadata> createConnectClusterAsync(
       String parent, ConnectCluster connectCluster, String connectClusterId) {
@@ -896,6 +938,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Creates a new Kafka Connect cluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -903,7 +955,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   CreateConnectClusterRequest request =
    *       CreateConnectClusterRequest.newBuilder()
@@ -917,7 +969,6 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConnectCluster, OperationMetadata> createConnectClusterAsync(
       CreateConnectClusterRequest request) {
@@ -926,7 +977,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Kafka Connect cluster in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createConnectClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ManagedKafkaConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Kafka Connect cluster in a given project and location.
    *
    * <p>Sample code:
    *
@@ -935,7 +995,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   CreateConnectClusterRequest request =
    *       CreateConnectClusterRequest.newBuilder()
@@ -958,7 +1018,15 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Kafka Connect cluster in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createConnectClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ManagedKafkaConnectSettings}.
+   *
+   * <p>Creates a new Kafka Connect cluster in a given project and location.
    *
    * <p>Sample code:
    *
@@ -967,7 +1035,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   CreateConnectClusterRequest request =
    *       CreateConnectClusterRequest.newBuilder()
@@ -992,6 +1060,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Updates the properties of a single Kafka Connect cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -999,7 +1077,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectCluster connectCluster = ConnectCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1014,7 +1092,6 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     cluster resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. The mask
    *     is required and a value of &#42; will update all fields.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConnectCluster, OperationMetadata> updateConnectClusterAsync(
       ConnectCluster connectCluster, FieldMask updateMask) {
@@ -1030,6 +1107,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Updates the properties of a single Kafka Connect cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1037,7 +1124,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   UpdateConnectClusterRequest request =
    *       UpdateConnectClusterRequest.newBuilder()
@@ -1050,7 +1137,6 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConnectCluster, OperationMetadata> updateConnectClusterAsync(
       UpdateConnectClusterRequest request) {
@@ -1059,7 +1145,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the properties of a single Kafka Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateConnectClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ManagedKafkaConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the properties of a single Kafka Connect cluster.
    *
    * <p>Sample code:
    *
@@ -1068,7 +1163,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   UpdateConnectClusterRequest request =
    *       UpdateConnectClusterRequest.newBuilder()
@@ -1090,7 +1185,15 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the properties of a single Kafka Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateConnectClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ManagedKafkaConnectSettings}.
+   *
+   * <p>Updates the properties of a single Kafka Connect cluster.
    *
    * <p>Sample code:
    *
@@ -1099,7 +1202,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   UpdateConnectClusterRequest request =
    *       UpdateConnectClusterRequest.newBuilder()
@@ -1123,6 +1226,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Deletes a single Connect cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1130,7 +1243,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectClusterName name =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]");
@@ -1140,10 +1253,9 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *
    * @param name Required. The name of the Kafka Connect cluster to delete. Structured like
    *     `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConnectClusterAsync(
-      ConnectClusterName name) {
+      @Nullable ConnectClusterName name) {
     DeleteConnectClusterRequest request =
         DeleteConnectClusterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1155,6 +1267,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Deletes a single Connect cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1162,7 +1284,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]").toString();
@@ -1172,7 +1294,6 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *
    * @param name Required. The name of the Kafka Connect cluster to delete. Structured like
    *     `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConnectClusterAsync(String name) {
     DeleteConnectClusterRequest request =
@@ -1184,6 +1305,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
   /**
    * Deletes a single Connect cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1191,7 +1322,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   DeleteConnectClusterRequest request =
    *       DeleteConnectClusterRequest.newBuilder()
@@ -1204,7 +1335,6 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConnectClusterAsync(
       DeleteConnectClusterRequest request) {
@@ -1213,7 +1343,16 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteConnectClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ManagedKafkaConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Connect cluster.
    *
    * <p>Sample code:
    *
@@ -1222,7 +1361,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   DeleteConnectClusterRequest request =
    *       DeleteConnectClusterRequest.newBuilder()
@@ -1244,7 +1383,15 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteConnectClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ManagedKafkaConnectSettings}.
+   *
+   * <p>Deletes a single Connect cluster.
    *
    * <p>Sample code:
    *
@@ -1253,7 +1400,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   DeleteConnectClusterRequest request =
    *       DeleteConnectClusterRequest.newBuilder()
@@ -1284,7 +1431,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectClusterName parent =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]");
@@ -1299,7 +1446,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/connectClusters/{connect_cluster_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConnectorsPagedResponse listConnectors(ConnectClusterName parent) {
+  public final ListConnectorsPagedResponse listConnectors(@Nullable ConnectClusterName parent) {
     ListConnectorsRequest request =
         ListConnectorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1318,7 +1465,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String parent =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]").toString();
@@ -1349,7 +1496,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListConnectorsRequest request =
    *       ListConnectorsRequest.newBuilder()
@@ -1382,7 +1529,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListConnectorsRequest request =
    *       ListConnectorsRequest.newBuilder()
@@ -1407,7 +1554,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the connectors in a given Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnectors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Lists the connectors in a given Connect cluster.
    *
    * <p>Sample code:
    *
@@ -1416,7 +1570,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListConnectorsRequest request =
    *       ListConnectorsRequest.newBuilder()
@@ -1457,7 +1611,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectorName name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]");
@@ -1469,7 +1623,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Connector getConnector(ConnectorName name) {
+  public final Connector getConnector(@Nullable ConnectorName name) {
     GetConnectorRequest request =
         GetConnectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getConnector(request);
@@ -1486,7 +1640,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]")
@@ -1515,7 +1669,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   GetConnectorRequest request =
    *       GetConnectorRequest.newBuilder()
@@ -1536,7 +1690,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the properties of a single connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Returns the properties of a single connector.
    *
    * <p>Sample code:
    *
@@ -1545,7 +1705,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   GetConnectorRequest request =
    *       GetConnectorRequest.newBuilder()
@@ -1575,7 +1735,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectClusterName parent =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]");
@@ -1596,7 +1756,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Connector createConnector(
-      ConnectClusterName parent, Connector connector, String connectorId) {
+      @Nullable ConnectClusterName parent, Connector connector, String connectorId) {
     CreateConnectorRequest request =
         CreateConnectorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1617,7 +1777,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String parent =
    *       ConnectClusterName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]").toString();
@@ -1658,7 +1818,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   CreateConnectorRequest request =
    *       CreateConnectorRequest.newBuilder()
@@ -1680,7 +1840,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new connector in a given Connect cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Creates a new connector in a given Connect cluster.
    *
    * <p>Sample code:
    *
@@ -1689,7 +1855,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   CreateConnectorRequest request =
    *       CreateConnectorRequest.newBuilder()
@@ -1720,7 +1886,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   Connector connector = Connector.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1755,7 +1921,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   UpdateConnectorRequest request =
    *       UpdateConnectorRequest.newBuilder()
@@ -1775,7 +1941,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the properties of a connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Updates the properties of a connector.
    *
    * <p>Sample code:
    *
@@ -1784,7 +1956,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   UpdateConnectorRequest request =
    *       UpdateConnectorRequest.newBuilder()
@@ -1813,7 +1985,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectorName name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]");
@@ -1825,7 +1997,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteConnector(ConnectorName name) {
+  public final void deleteConnector(@Nullable ConnectorName name) {
     DeleteConnectorRequest request =
         DeleteConnectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteConnector(request);
@@ -1842,7 +2014,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]")
@@ -1871,7 +2043,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   DeleteConnectorRequest request =
    *       DeleteConnectorRequest.newBuilder()
@@ -1892,7 +2064,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Deletes a connector.
    *
    * <p>Sample code:
    *
@@ -1901,7 +2079,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   DeleteConnectorRequest request =
    *       DeleteConnectorRequest.newBuilder()
@@ -1931,7 +2109,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectorName name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]");
@@ -1943,7 +2121,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PauseConnectorResponse pauseConnector(ConnectorName name) {
+  public final PauseConnectorResponse pauseConnector(@Nullable ConnectorName name) {
     PauseConnectorRequest request =
         PauseConnectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return pauseConnector(request);
@@ -1960,7 +2138,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]")
@@ -1989,7 +2167,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   PauseConnectorRequest request =
    *       PauseConnectorRequest.newBuilder()
@@ -2010,7 +2188,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses the connector and its tasks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pauseConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Pauses the connector and its tasks.
    *
    * <p>Sample code:
    *
@@ -2019,7 +2203,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   PauseConnectorRequest request =
    *       PauseConnectorRequest.newBuilder()
@@ -2050,7 +2234,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectorName name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]");
@@ -2062,7 +2246,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ResumeConnectorResponse resumeConnector(ConnectorName name) {
+  public final ResumeConnectorResponse resumeConnector(@Nullable ConnectorName name) {
     ResumeConnectorRequest request =
         ResumeConnectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return resumeConnector(request);
@@ -2079,7 +2263,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]")
@@ -2108,7 +2292,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ResumeConnectorRequest request =
    *       ResumeConnectorRequest.newBuilder()
@@ -2129,7 +2313,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes the connector and its tasks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumeConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Resumes the connector and its tasks.
    *
    * <p>Sample code:
    *
@@ -2138,7 +2328,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ResumeConnectorRequest request =
    *       ResumeConnectorRequest.newBuilder()
@@ -2169,7 +2359,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectorName name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]");
@@ -2181,7 +2371,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RestartConnectorResponse restartConnector(ConnectorName name) {
+  public final RestartConnectorResponse restartConnector(@Nullable ConnectorName name) {
     RestartConnectorRequest request =
         RestartConnectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return restartConnector(request);
@@ -2198,7 +2388,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]")
@@ -2227,7 +2417,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   RestartConnectorRequest request =
    *       RestartConnectorRequest.newBuilder()
@@ -2248,7 +2438,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restarts the connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code restartConnector(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Restarts the connector.
    *
    * <p>Sample code:
    *
@@ -2257,7 +2454,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   RestartConnectorRequest request =
    *       RestartConnectorRequest.newBuilder()
@@ -2288,7 +2485,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ConnectorName name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]");
@@ -2300,7 +2497,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/connectClusters/{connectCluster}/connectors/{connector}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final StopConnectorResponse stopConnector(ConnectorName name) {
+  public final StopConnectorResponse stopConnector(@Nullable ConnectorName name) {
     StopConnectorRequest request =
         StopConnectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return stopConnector(request);
@@ -2317,7 +2514,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   String name =
    *       ConnectorName.of("[PROJECT]", "[LOCATION]", "[CONNECT_CLUSTER]", "[CONNECTOR]")
@@ -2346,7 +2543,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   StopConnectorRequest request =
    *       StopConnectorRequest.newBuilder()
@@ -2367,7 +2564,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops the connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code stopConnector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Stops the connector.
    *
    * <p>Sample code:
    *
@@ -2376,7 +2579,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   StopConnectorRequest request =
    *       StopConnectorRequest.newBuilder()
@@ -2406,7 +2609,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2439,7 +2642,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2464,7 +2667,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2473,7 +2683,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2513,7 +2723,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = managedKafkaConnectClient.getLocation(request);
@@ -2529,7 +2739,13 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ManagedKafkaConnectSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2538,7 +2754,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ManagedKafkaConnectClient managedKafkaConnectClient = ManagedKafkaConnectClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -2615,9 +2831,10 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
           ListConnectClustersPage> {
 
     private ListConnectClustersPage(
-        PageContext<ListConnectClustersRequest, ListConnectClustersResponse, ConnectCluster>
+        @Nullable
+            PageContext<ListConnectClustersRequest, ListConnectClustersResponse, ConnectCluster>
             context,
-        ListConnectClustersResponse response) {
+        @Nullable ListConnectClustersResponse response) {
       super(context, response);
     }
 
@@ -2627,15 +2844,17 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
     @Override
     protected ListConnectClustersPage createPage(
-        PageContext<ListConnectClustersRequest, ListConnectClustersResponse, ConnectCluster>
+        @Nullable
+            PageContext<ListConnectClustersRequest, ListConnectClustersResponse, ConnectCluster>
             context,
-        ListConnectClustersResponse response) {
+        @Nullable ListConnectClustersResponse response) {
       return new ListConnectClustersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListConnectClustersPage> createPageAsync(
-        PageContext<ListConnectClustersRequest, ListConnectClustersResponse, ConnectCluster>
+        @Nullable
+            PageContext<ListConnectClustersRequest, ListConnectClustersResponse, ConnectCluster>
             context,
         ApiFuture<ListConnectClustersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2651,7 +2870,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
           ListConnectClustersFixedSizeCollection> {
 
     private ListConnectClustersFixedSizeCollection(
-        List<ListConnectClustersPage> pages, int collectionSize) {
+        @Nullable List<ListConnectClustersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2661,7 +2880,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
     @Override
     protected ListConnectClustersFixedSizeCollection createCollection(
-        List<ListConnectClustersPage> pages, int collectionSize) {
+        @Nullable List<ListConnectClustersPage> pages, int collectionSize) {
       return new ListConnectClustersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2695,8 +2914,8 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
           ListConnectorsRequest, ListConnectorsResponse, Connector, ListConnectorsPage> {
 
     private ListConnectorsPage(
-        PageContext<ListConnectorsRequest, ListConnectorsResponse, Connector> context,
-        ListConnectorsResponse response) {
+        @Nullable PageContext<ListConnectorsRequest, ListConnectorsResponse, Connector> context,
+        @Nullable ListConnectorsResponse response) {
       super(context, response);
     }
 
@@ -2706,14 +2925,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
     @Override
     protected ListConnectorsPage createPage(
-        PageContext<ListConnectorsRequest, ListConnectorsResponse, Connector> context,
-        ListConnectorsResponse response) {
+        @Nullable PageContext<ListConnectorsRequest, ListConnectorsResponse, Connector> context,
+        @Nullable ListConnectorsResponse response) {
       return new ListConnectorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListConnectorsPage> createPageAsync(
-        PageContext<ListConnectorsRequest, ListConnectorsResponse, Connector> context,
+        @Nullable PageContext<ListConnectorsRequest, ListConnectorsResponse, Connector> context,
         ApiFuture<ListConnectorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2727,7 +2946,8 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
           ListConnectorsPage,
           ListConnectorsFixedSizeCollection> {
 
-    private ListConnectorsFixedSizeCollection(List<ListConnectorsPage> pages, int collectionSize) {
+    private ListConnectorsFixedSizeCollection(
+        @Nullable List<ListConnectorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2737,7 +2957,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
     @Override
     protected ListConnectorsFixedSizeCollection createCollection(
-        List<ListConnectorsPage> pages, int collectionSize) {
+        @Nullable List<ListConnectorsPage> pages, int collectionSize) {
       return new ListConnectorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2771,8 +2991,8 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2782,14 +3002,14 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2803,7 +3023,8 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2813,7 +3034,7 @@ public class ManagedKafkaConnectClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -37,7 +38,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BuildsClient buildsClient = BuildsClient.create()) {
  *   SubmitBuildRequest request =
  *       SubmitBuildRequest.newBuilder()
@@ -84,8 +85,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BuildsSettings to create().
  * For example:
@@ -97,12 +99,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BuildsSettings buildsSettings =
  *     BuildsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BuildsClient buildsClient = BuildsClient.create(buildsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * buildsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -112,9 +117,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BuildsSettings buildsSettings = BuildsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BuildsClient buildsClient = BuildsClient.create(buildsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * buildsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -125,9 +133,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BuildsSettings buildsSettings = BuildsSettings.newHttpJsonBuilder().build();
  * BuildsClient buildsClient = BuildsClient.create(buildsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * buildsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -135,7 +145,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BuildsClient implements BackgroundResource {
-  private final BuildsSettings settings;
+  private final @Nullable BuildsSettings settings;
   private final BuildsStub stub;
 
   /** Constructs an instance of BuildsClient with default settings. */
@@ -173,7 +183,7 @@ public class BuildsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BuildsSettings getSettings() {
+  public final @Nullable BuildsSettings getSettings() {
     return settings;
   }
 
@@ -192,7 +202,7 @@ public class BuildsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BuildsClient buildsClient = BuildsClient.create()) {
    *   SubmitBuildRequest request =
    *       SubmitBuildRequest.newBuilder()
@@ -219,7 +229,13 @@ public class BuildsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a build in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code submitBuild(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BuildsSettings}.
+   *
+   * <p>Submits a build in a given project.
    *
    * <p>Sample code:
    *
@@ -228,7 +244,7 @@ public class BuildsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BuildsClient buildsClient = BuildsClient.create()) {
    *   SubmitBuildRequest request =
    *       SubmitBuildRequest.newBuilder()

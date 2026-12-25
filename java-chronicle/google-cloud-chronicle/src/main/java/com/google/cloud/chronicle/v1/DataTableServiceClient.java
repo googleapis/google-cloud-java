@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   DataTable dataTable = DataTable.newBuilder().build();
@@ -345,8 +346,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataTableServiceSettings to
  * create(). For example:
@@ -358,13 +360,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataTableServiceSettings dataTableServiceSettings =
  *     DataTableServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataTableServiceClient dataTableServiceClient =
  *     DataTableServiceClient.create(dataTableServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataTableServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -374,11 +379,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataTableServiceSettings dataTableServiceSettings =
  *     DataTableServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataTableServiceClient dataTableServiceClient =
  *     DataTableServiceClient.create(dataTableServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataTableServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -389,11 +397,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataTableServiceSettings dataTableServiceSettings =
  *     DataTableServiceSettings.newHttpJsonBuilder().build();
  * DataTableServiceClient dataTableServiceClient =
  *     DataTableServiceClient.create(dataTableServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataTableServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -401,7 +411,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DataTableServiceClient implements BackgroundResource {
-  private final DataTableServiceSettings settings;
+  private final @Nullable DataTableServiceSettings settings;
   private final DataTableServiceStub stub;
 
   /** Constructs an instance of DataTableServiceClient with default settings. */
@@ -441,7 +451,7 @@ public class DataTableServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DataTableServiceSettings getSettings() {
+  public final @Nullable DataTableServiceSettings getSettings() {
     return settings;
   }
 
@@ -460,7 +470,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   DataTable dataTable = DataTable.newBuilder().build();
@@ -478,7 +488,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataTable createDataTable(
-      InstanceName parent, DataTable dataTable, String dataTableId) {
+      @Nullable InstanceName parent, DataTable dataTable, String dataTableId) {
     CreateDataTableRequest request =
         CreateDataTableRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -499,7 +509,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   DataTable dataTable = DataTable.newBuilder().build();
@@ -537,7 +547,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   CreateDataTableRequest request =
    *       CreateDataTableRequest.newBuilder()
@@ -558,7 +568,13 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new data table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataTable(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTableServiceSettings}.
+   *
+   * <p>Create a new data table.
    *
    * <p>Sample code:
    *
@@ -567,7 +583,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   CreateDataTableRequest request =
    *       CreateDataTableRequest.newBuilder()
@@ -597,7 +613,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (DataTable element : dataTableServiceClient.listDataTables(parent).iterateAll()) {
@@ -610,7 +626,7 @@ public class DataTableServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataTablesPagedResponse listDataTables(InstanceName parent) {
+  public final ListDataTablesPagedResponse listDataTables(@Nullable InstanceName parent) {
     ListDataTablesRequest request =
         ListDataTablesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -629,7 +645,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (DataTable element : dataTableServiceClient.listDataTables(parent).iterateAll()) {
@@ -658,7 +674,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   ListDataTablesRequest request =
    *       ListDataTablesRequest.newBuilder()
@@ -691,7 +707,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   ListDataTablesRequest request =
    *       ListDataTablesRequest.newBuilder()
@@ -716,7 +732,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List data tables.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataTables(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>List data tables.
    *
    * <p>Sample code:
    *
@@ -725,7 +748,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   ListDataTablesRequest request =
    *       ListDataTablesRequest.newBuilder()
@@ -766,7 +789,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName name =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -778,7 +801,7 @@ public class DataTableServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instances}/dataTables/{data_table}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataTable getDataTable(DataTableName name) {
+  public final DataTable getDataTable(@Nullable DataTableName name) {
     GetDataTableRequest request =
         GetDataTableRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataTable(request);
@@ -795,7 +818,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String name =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -823,7 +846,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   GetDataTableRequest request =
    *       GetDataTableRequest.newBuilder()
@@ -844,7 +867,13 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get data table info.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataTable(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTableServiceSettings}.
+   *
+   * <p>Get data table info.
    *
    * <p>Sample code:
    *
@@ -853,7 +882,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   GetDataTableRequest request =
    *       GetDataTableRequest.newBuilder()
@@ -883,7 +912,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTable dataTable = DataTable.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -919,7 +948,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   UpdateDataTableRequest request =
    *       UpdateDataTableRequest.newBuilder()
@@ -939,7 +968,13 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update data table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataTable(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTableServiceSettings}.
+   *
+   * <p>Update data table.
    *
    * <p>Sample code:
    *
@@ -948,7 +983,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   UpdateDataTableRequest request =
    *       UpdateDataTableRequest.newBuilder()
@@ -977,7 +1012,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName name =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -992,7 +1027,7 @@ public class DataTableServiceClient implements BackgroundResource {
    *     (Otherwise, the request will only work if the data table has no rows.)
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataTable(DataTableName name, boolean force) {
+  public final void deleteDataTable(@Nullable DataTableName name, boolean force) {
     DeleteDataTableRequest request =
         DeleteDataTableRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1012,7 +1047,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String name =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -1044,7 +1079,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DeleteDataTableRequest request =
    *       DeleteDataTableRequest.newBuilder()
@@ -1066,7 +1101,13 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete data table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataTable(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTableServiceSettings}.
+   *
+   * <p>Delete data table.
    *
    * <p>Sample code:
    *
@@ -1075,7 +1116,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DeleteDataTableRequest request =
    *       DeleteDataTableRequest.newBuilder()
@@ -1106,7 +1147,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -1120,7 +1161,8 @@ public class DataTableServiceClient implements BackgroundResource {
    * @param dataTableRow Required. The data table row to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataTableRow createDataTableRow(DataTableName parent, DataTableRow dataTableRow) {
+  public final DataTableRow createDataTableRow(
+      @Nullable DataTableName parent, DataTableRow dataTableRow) {
     CreateDataTableRowRequest request =
         CreateDataTableRowRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1140,7 +1182,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -1174,7 +1216,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   CreateDataTableRowRequest request =
    *       CreateDataTableRowRequest.newBuilder()
@@ -1196,7 +1238,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new data table row.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataTableRow(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Create a new data table row.
    *
    * <p>Sample code:
    *
@@ -1205,7 +1254,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   CreateDataTableRowRequest request =
    *       CreateDataTableRowRequest.newBuilder()
@@ -1236,7 +1285,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableRow dataTableRow = DataTableRow.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1271,7 +1320,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   UpdateDataTableRowRequest request =
    *       UpdateDataTableRowRequest.newBuilder()
@@ -1291,7 +1340,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update data table row
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataTableRow(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Update data table row
    *
    * <p>Sample code:
    *
@@ -1300,7 +1356,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   UpdateDataTableRowRequest request =
    *       UpdateDataTableRowRequest.newBuilder()
@@ -1329,7 +1385,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -1343,7 +1399,7 @@ public class DataTableServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{locations}/instances/{instance}/dataTables/{data_table}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataTableRowsPagedResponse listDataTableRows(DataTableName parent) {
+  public final ListDataTableRowsPagedResponse listDataTableRows(@Nullable DataTableName parent) {
     ListDataTableRowsRequest request =
         ListDataTableRowsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1362,7 +1418,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -1393,7 +1449,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   ListDataTableRowsRequest request =
    *       ListDataTableRowsRequest.newBuilder()
@@ -1429,7 +1485,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   ListDataTableRowsRequest request =
    *       ListDataTableRowsRequest.newBuilder()
@@ -1457,7 +1513,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List data table rows.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataTableRows(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>List data table rows.
    *
    * <p>Sample code:
    *
@@ -1466,7 +1529,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   ListDataTableRowsRequest request =
    *       ListDataTableRowsRequest.newBuilder()
@@ -1510,7 +1573,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableRowName name =
    *       DataTableRowName.of(
@@ -1523,7 +1586,7 @@ public class DataTableServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/dataTables/{data_table}/dataTableRows/{data_table_row}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataTableRow getDataTableRow(DataTableRowName name) {
+  public final DataTableRow getDataTableRow(@Nullable DataTableRowName name) {
     GetDataTableRowRequest request =
         GetDataTableRowRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataTableRow(request);
@@ -1540,7 +1603,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String name =
    *       DataTableRowName.of(
@@ -1570,7 +1633,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   GetDataTableRowRequest request =
    *       GetDataTableRowRequest.newBuilder()
@@ -1596,7 +1659,13 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get data table row
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataTableRow(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataTableServiceSettings}.
+   *
+   * <p>Get data table row
    *
    * <p>Sample code:
    *
@@ -1605,7 +1674,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   GetDataTableRowRequest request =
    *       GetDataTableRowRequest.newBuilder()
@@ -1640,7 +1709,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableRowName name =
    *       DataTableRowName.of(
@@ -1653,7 +1722,7 @@ public class DataTableServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/dataTables/{data_table}/dataTableRows/{data_table_row}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataTableRow(DataTableRowName name) {
+  public final void deleteDataTableRow(@Nullable DataTableRowName name) {
     DeleteDataTableRowRequest request =
         DeleteDataTableRowRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1672,7 +1741,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String name =
    *       DataTableRowName.of(
@@ -1703,7 +1772,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DeleteDataTableRowRequest request =
    *       DeleteDataTableRowRequest.newBuilder()
@@ -1729,7 +1798,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete data table row.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataTableRow(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Delete data table row.
    *
    * <p>Sample code:
    *
@@ -1738,7 +1814,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DeleteDataTableRowRequest request =
    *       DeleteDataTableRowRequest.newBuilder()
@@ -1773,7 +1849,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -1791,7 +1867,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BulkCreateDataTableRowsResponse bulkCreateDataTableRows(
-      DataTableName parent, List<CreateDataTableRowRequest> requests) {
+      @Nullable DataTableName parent, List<CreateDataTableRowRequest> requests) {
     BulkCreateDataTableRowsRequest request =
         BulkCreateDataTableRowsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1811,7 +1887,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -1849,7 +1925,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkCreateDataTableRowsRequest request =
    *       BulkCreateDataTableRowsRequest.newBuilder()
@@ -1873,7 +1949,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create data table rows in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code bulkCreateDataTableRows(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Create data table rows in bulk.
    *
    * <p>Sample code:
    *
@@ -1882,7 +1965,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkCreateDataTableRowsRequest request =
    *       BulkCreateDataTableRowsRequest.newBuilder()
@@ -1914,7 +1997,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -1930,7 +2013,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BulkGetDataTableRowsResponse bulkGetDataTableRows(
-      DataTableName parent, List<GetDataTableRowRequest> requests) {
+      @Nullable DataTableName parent, List<GetDataTableRowRequest> requests) {
     BulkGetDataTableRowsRequest request =
         BulkGetDataTableRowsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1950,7 +2033,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -1983,7 +2066,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkGetDataTableRowsRequest request =
    *       BulkGetDataTableRowsRequest.newBuilder()
@@ -2006,7 +2089,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get data table rows in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code bulkGetDataTableRows(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Get data table rows in bulk.
    *
    * <p>Sample code:
    *
@@ -2015,7 +2105,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkGetDataTableRowsRequest request =
    *       BulkGetDataTableRowsRequest.newBuilder()
@@ -2047,7 +2137,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -2065,7 +2155,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BulkReplaceDataTableRowsResponse bulkReplaceDataTableRows(
-      DataTableName parent, List<CreateDataTableRowRequest> requests) {
+      @Nullable DataTableName parent, List<CreateDataTableRowRequest> requests) {
     BulkReplaceDataTableRowsRequest request =
         BulkReplaceDataTableRowsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2085,7 +2175,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -2123,7 +2213,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkReplaceDataTableRowsRequest request =
    *       BulkReplaceDataTableRowsRequest.newBuilder()
@@ -2147,7 +2237,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replace all existing data table rows with new data table rows.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * bulkReplaceDataTableRows(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Replace all existing data table rows with new data table rows.
    *
    * <p>Sample code:
    *
@@ -2156,7 +2253,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkReplaceDataTableRowsRequest request =
    *       BulkReplaceDataTableRowsRequest.newBuilder()
@@ -2188,7 +2285,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableName parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]");
@@ -2205,7 +2302,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BulkUpdateDataTableRowsResponse bulkUpdateDataTableRows(
-      DataTableName parent, List<UpdateDataTableRowRequest> requests) {
+      @Nullable DataTableName parent, List<UpdateDataTableRowRequest> requests) {
     BulkUpdateDataTableRowsRequest request =
         BulkUpdateDataTableRowsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2225,7 +2322,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String parent =
    *       DataTableName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[DATA_TABLE]").toString();
@@ -2262,7 +2359,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkUpdateDataTableRowsRequest request =
    *       BulkUpdateDataTableRowsRequest.newBuilder()
@@ -2286,7 +2383,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update data table rows in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code bulkUpdateDataTableRows(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Update data table rows in bulk.
    *
    * <p>Sample code:
    *
@@ -2295,7 +2399,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   BulkUpdateDataTableRowsRequest request =
    *       BulkUpdateDataTableRowsRequest.newBuilder()
@@ -2327,7 +2431,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   DataTableOperationErrorsName name =
    *       DataTableOperationErrorsName.of(
@@ -2341,7 +2445,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataTableOperationErrors getDataTableOperationErrors(
-      DataTableOperationErrorsName name) {
+      @Nullable DataTableOperationErrorsName name) {
     GetDataTableOperationErrorsRequest request =
         GetDataTableOperationErrorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2360,7 +2464,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   String name =
    *       DataTableOperationErrorsName.of(
@@ -2391,7 +2495,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   GetDataTableOperationErrorsRequest request =
    *       GetDataTableOperationErrorsRequest.newBuilder()
@@ -2415,7 +2519,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the error for a data table operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDataTableOperationErrors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataTableServiceSettings}.
+   *
+   * <p>Get the error for a data table operation.
    *
    * <p>Sample code:
    *
@@ -2424,7 +2535,7 @@ public class DataTableServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
    *   GetDataTableOperationErrorsRequest request =
    *       GetDataTableOperationErrorsRequest.newBuilder()
@@ -2504,8 +2615,8 @@ public class DataTableServiceClient implements BackgroundResource {
           ListDataTablesRequest, ListDataTablesResponse, DataTable, ListDataTablesPage> {
 
     private ListDataTablesPage(
-        PageContext<ListDataTablesRequest, ListDataTablesResponse, DataTable> context,
-        ListDataTablesResponse response) {
+        @Nullable PageContext<ListDataTablesRequest, ListDataTablesResponse, DataTable> context,
+        @Nullable ListDataTablesResponse response) {
       super(context, response);
     }
 
@@ -2515,14 +2626,14 @@ public class DataTableServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataTablesPage createPage(
-        PageContext<ListDataTablesRequest, ListDataTablesResponse, DataTable> context,
-        ListDataTablesResponse response) {
+        @Nullable PageContext<ListDataTablesRequest, ListDataTablesResponse, DataTable> context,
+        @Nullable ListDataTablesResponse response) {
       return new ListDataTablesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataTablesPage> createPageAsync(
-        PageContext<ListDataTablesRequest, ListDataTablesResponse, DataTable> context,
+        @Nullable PageContext<ListDataTablesRequest, ListDataTablesResponse, DataTable> context,
         ApiFuture<ListDataTablesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2536,7 +2647,8 @@ public class DataTableServiceClient implements BackgroundResource {
           ListDataTablesPage,
           ListDataTablesFixedSizeCollection> {
 
-    private ListDataTablesFixedSizeCollection(List<ListDataTablesPage> pages, int collectionSize) {
+    private ListDataTablesFixedSizeCollection(
+        @Nullable List<ListDataTablesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2546,7 +2658,7 @@ public class DataTableServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataTablesFixedSizeCollection createCollection(
-        List<ListDataTablesPage> pages, int collectionSize) {
+        @Nullable List<ListDataTablesPage> pages, int collectionSize) {
       return new ListDataTablesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2583,8 +2695,9 @@ public class DataTableServiceClient implements BackgroundResource {
           ListDataTableRowsPage> {
 
     private ListDataTableRowsPage(
-        PageContext<ListDataTableRowsRequest, ListDataTableRowsResponse, DataTableRow> context,
-        ListDataTableRowsResponse response) {
+        @Nullable PageContext<ListDataTableRowsRequest, ListDataTableRowsResponse, DataTableRow>
+            context,
+        @Nullable ListDataTableRowsResponse response) {
       super(context, response);
     }
 
@@ -2594,14 +2707,16 @@ public class DataTableServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataTableRowsPage createPage(
-        PageContext<ListDataTableRowsRequest, ListDataTableRowsResponse, DataTableRow> context,
-        ListDataTableRowsResponse response) {
+        @Nullable PageContext<ListDataTableRowsRequest, ListDataTableRowsResponse, DataTableRow>
+            context,
+        @Nullable ListDataTableRowsResponse response) {
       return new ListDataTableRowsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataTableRowsPage> createPageAsync(
-        PageContext<ListDataTableRowsRequest, ListDataTableRowsResponse, DataTableRow> context,
+        @Nullable PageContext<ListDataTableRowsRequest, ListDataTableRowsResponse, DataTableRow>
+            context,
         ApiFuture<ListDataTableRowsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2616,7 +2731,7 @@ public class DataTableServiceClient implements BackgroundResource {
           ListDataTableRowsFixedSizeCollection> {
 
     private ListDataTableRowsFixedSizeCollection(
-        List<ListDataTableRowsPage> pages, int collectionSize) {
+        @Nullable List<ListDataTableRowsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2626,7 +2741,7 @@ public class DataTableServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataTableRowsFixedSizeCollection createCollection(
-        List<ListDataTableRowsPage> pages, int collectionSize) {
+        @Nullable List<ListDataTableRowsPage> pages, int collectionSize) {
       return new ListDataTableRowsFixedSizeCollection(pages, collectionSize);
     }
   }

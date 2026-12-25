@@ -36,11 +36,13 @@ import com.google.cloud.location.Location;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.longrunning.Operation;
 import com.google.protobuf.Empty;
+import com.google.protobuf.FieldMask;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -55,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
  *   ApiHubInstanceName name =
  *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]");
@@ -81,7 +83,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createApiHubInstanceAsync(CreateApiHubInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createApiHubInstanceAsync(LocationName parent, ApiHubInstance apiHubInstance, String apiHubInstanceId)
  *           <li><p> createApiHubInstanceAsync(String parent, ApiHubInstance apiHubInstance, String apiHubInstanceId)
@@ -95,13 +97,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> DeleteApiHubInstance</td>
- *      <td><p> Deletes the API hub instance.</td>
+ *      <td><p> Deletes the API hub instance. Deleting the API hub instance will also result in the removal of all associated runtime project attachments and the host project registration.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> deleteApiHubInstanceAsync(DeleteApiHubInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteApiHubInstanceAsync(ApiHubInstanceName name)
  *           <li><p> deleteApiHubInstanceAsync(String name)
@@ -133,8 +135,33 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> UpdateApiHubInstance</td>
+ *      <td><p> Update an Api Hub instance. The following fields in the [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
+ * <ul>
+ * <li>  [disable_search][ApiHubInstance.config.disable_search]
+ * <li>  [vertex_location][ApiHubInstance.config.vertex_location]
+ * <li>  [agent_registry_sync_config][ApiHubInstance.config.agent_registry_sync_config]
+ * </ul>
+ * <p>  The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be used to specify the fields being updated.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateApiHubInstanceAsync(UpdateApiHubInstanceRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> updateApiHubInstanceAsync(ApiHubInstance apiHubInstance, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateApiHubInstanceOperationCallable()
+ *           <li><p> updateApiHubInstanceCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> LookupApiHubInstance</td>
- *      <td><p> Looks up an Api Hub instance in a given GCP project. There will always be only one Api Hub instance for a GCP project across all locations.</td>
+ *      <td><p> Looks up an Api Hub instance in a given Google Cloud project. There will always be only one Api Hub instance for a Google Cloud project across all locations.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -153,7 +180,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -185,8 +214,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProvisioningSettings to
  * create(). For example:
@@ -198,12 +228,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProvisioningSettings provisioningSettings =
  *     ProvisioningSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProvisioningClient provisioningClient = ProvisioningClient.create(provisioningSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * provisioningClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -213,10 +246,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProvisioningSettings provisioningSettings =
  *     ProvisioningSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProvisioningClient provisioningClient = ProvisioningClient.create(provisioningSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * provisioningClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -224,7 +260,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ProvisioningClient implements BackgroundResource {
-  private final ProvisioningSettings settings;
+  private final @Nullable ProvisioningSettings settings;
   private final ProvisioningStub stub;
   private final OperationsClient httpJsonOperationsClient;
 
@@ -266,7 +302,7 @@ public class ProvisioningClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ProvisioningSettings getSettings() {
+  public final @Nullable ProvisioningSettings getSettings() {
     return settings;
   }
 
@@ -286,6 +322,16 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Provisions instance resources for the API Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -293,7 +339,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ApiHubInstance apiHubInstance = ApiHubInstance.newBuilder().build();
@@ -312,10 +358,9 @@ public class ProvisioningClient implements BackgroundResource {
    *     within scope of the parent resource. If the field is not provided, system generated id will
    *     be used.
    *     <p>This value should be 4-40 characters, and valid characters are `/[a-z][A-Z][0-9]-_/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> createApiHubInstanceAsync(
-      LocationName parent, ApiHubInstance apiHubInstance, String apiHubInstanceId) {
+      @Nullable LocationName parent, ApiHubInstance apiHubInstance, String apiHubInstanceId) {
     CreateApiHubInstanceRequest request =
         CreateApiHubInstanceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -329,6 +374,16 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Provisions instance resources for the API Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -336,7 +391,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ApiHubInstance apiHubInstance = ApiHubInstance.newBuilder().build();
@@ -355,7 +410,6 @@ public class ProvisioningClient implements BackgroundResource {
    *     within scope of the parent resource. If the field is not provided, system generated id will
    *     be used.
    *     <p>This value should be 4-40 characters, and valid characters are `/[a-z][A-Z][0-9]-_/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> createApiHubInstanceAsync(
       String parent, ApiHubInstance apiHubInstance, String apiHubInstanceId) {
@@ -372,6 +426,16 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Provisions instance resources for the API Hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -379,7 +443,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   CreateApiHubInstanceRequest request =
    *       CreateApiHubInstanceRequest.newBuilder()
@@ -392,7 +456,6 @@ public class ProvisioningClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ApiHubInstance, OperationMetadata> createApiHubInstanceAsync(
       CreateApiHubInstanceRequest request) {
@@ -401,7 +464,16 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions instance resources for the API Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createApiHubInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Provisions instance resources for the API Hub.
    *
    * <p>Sample code:
    *
@@ -410,7 +482,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   CreateApiHubInstanceRequest request =
    *       CreateApiHubInstanceRequest.newBuilder()
@@ -432,7 +504,15 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions instance resources for the API Hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createApiHubInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}.
+   *
+   * <p>Provisions instance resources for the API Hub.
    *
    * <p>Sample code:
    *
@@ -441,7 +521,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   CreateApiHubInstanceRequest request =
    *       CreateApiHubInstanceRequest.newBuilder()
@@ -463,7 +543,18 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance.
+   * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
+   * all associated runtime project attachments and the host project registration.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -472,7 +563,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ApiHubInstanceName name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]");
@@ -482,10 +573,9 @@ public class ProvisioningClient implements BackgroundResource {
    *
    * @param name Required. The name of the Api Hub instance to delete. Format:
    *     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApiHubInstanceAsync(
-      ApiHubInstanceName name) {
+      @Nullable ApiHubInstanceName name) {
     DeleteApiHubInstanceRequest request =
         DeleteApiHubInstanceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -495,7 +585,18 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance.
+   * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
+   * all associated runtime project attachments and the host project registration.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -504,7 +605,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]").toString();
@@ -514,7 +615,6 @@ public class ProvisioningClient implements BackgroundResource {
    *
    * @param name Required. The name of the Api Hub instance to delete. Format:
    *     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApiHubInstanceAsync(String name) {
     DeleteApiHubInstanceRequest request =
@@ -524,7 +624,18 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance.
+   * Deletes the API hub instance. Deleting the API hub instance will also result in the removal of
+   * all associated runtime project attachments and the host project registration.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -533,7 +644,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   DeleteApiHubInstanceRequest request =
    *       DeleteApiHubInstanceRequest.newBuilder()
@@ -545,7 +656,6 @@ public class ProvisioningClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteApiHubInstanceAsync(
       DeleteApiHubInstanceRequest request) {
@@ -554,7 +664,17 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteApiHubInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the API hub instance. Deleting the API hub instance will also result in the removal
+   * of all associated runtime project attachments and the host project registration.
    *
    * <p>Sample code:
    *
@@ -563,7 +683,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   DeleteApiHubInstanceRequest request =
    *       DeleteApiHubInstanceRequest.newBuilder()
@@ -584,7 +704,16 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the API hub instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteApiHubInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}.
+   *
+   * <p>Deletes the API hub instance. Deleting the API hub instance will also result in the removal
+   * of all associated runtime project attachments and the host project registration.
    *
    * <p>Sample code:
    *
@@ -593,7 +722,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   DeleteApiHubInstanceRequest request =
    *       DeleteApiHubInstanceRequest.newBuilder()
@@ -623,7 +752,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ApiHubInstanceName name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]");
@@ -635,7 +764,7 @@ public class ProvisioningClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ApiHubInstance getApiHubInstance(ApiHubInstanceName name) {
+  public final ApiHubInstance getApiHubInstance(@Nullable ApiHubInstanceName name) {
     GetApiHubInstanceRequest request =
         GetApiHubInstanceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -654,7 +783,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String name =
    *       ApiHubInstanceName.of("[PROJECT]", "[LOCATION]", "[API_HUB_INSTANCE]").toString();
@@ -682,7 +811,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetApiHubInstanceRequest request =
    *       GetApiHubInstanceRequest.newBuilder()
@@ -702,7 +831,14 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single API Hub instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApiHubInstance(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProvisioningSettings}.
+   *
+   * <p>Gets details of a single API Hub instance.
    *
    * <p>Sample code:
    *
@@ -711,7 +847,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetApiHubInstanceRequest request =
    *       GetApiHubInstanceRequest.newBuilder()
@@ -731,8 +867,27 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up an Api Hub instance in a given GCP project. There will always be only one Api Hub
-   * instance for a GCP project across all locations.
+   * Update an Api Hub instance. The following fields in the
+   * [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
+   *
+   * <ul>
+   *   <li>[disable_search][ApiHubInstance.config.disable_search]
+   *   <li>[vertex_location][ApiHubInstance.config.vertex_location]
+   *   <li>[agent_registry_sync_config][ApiHubInstance.config.agent_registry_sync_config]
+   * </ul>
+   *
+   * <p>The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be
+   * used to specify the fields being updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -741,19 +896,201 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
+   *   ApiHubInstance apiHubInstance = ApiHubInstance.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   ApiHubInstance response =
+   *       provisioningClient.updateApiHubInstanceAsync(apiHubInstance, updateMask).get();
+   * }
+   * }</pre>
+   *
+   * @param apiHubInstance Required. The ApiHub instance to update.
+   *     <p>The ApiHub instance's `name` field is used to identify the ApiHub instance to update.
+   *     Format: `projects/{project}/locations/{location}/apiHubInstances/{apiHubInstance}`.
+   * @param updateMask Required. The list of fields to update.
+   */
+  public final OperationFuture<ApiHubInstance, OperationMetadata> updateApiHubInstanceAsync(
+      ApiHubInstance apiHubInstance, FieldMask updateMask) {
+    UpdateApiHubInstanceRequest request =
+        UpdateApiHubInstanceRequest.newBuilder()
+            .setApiHubInstance(apiHubInstance)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateApiHubInstanceAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Update an Api Hub instance. The following fields in the
+   * [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
+   *
+   * <ul>
+   *   <li>[disable_search][ApiHubInstance.config.disable_search]
+   *   <li>[vertex_location][ApiHubInstance.config.vertex_location]
+   *   <li>[agent_registry_sync_config][ApiHubInstance.config.agent_registry_sync_config]
+   * </ul>
+   *
+   * <p>The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be
+   * used to specify the fields being updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
+   *   UpdateApiHubInstanceRequest request =
+   *       UpdateApiHubInstanceRequest.newBuilder()
+   *           .setApiHubInstance(ApiHubInstance.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiHubInstance response = provisioningClient.updateApiHubInstanceAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<ApiHubInstance, OperationMetadata> updateApiHubInstanceAsync(
+      UpdateApiHubInstanceRequest request) {
+    return updateApiHubInstanceOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateApiHubInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update an Api Hub instance. The following fields in the
+   * [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
+   *
+   * <ul>
+   *   <li>[disable_search][ApiHubInstance.config.disable_search]
+   *   <li>[vertex_location][ApiHubInstance.config.vertex_location]
+   *   <li>[agent_registry_sync_config][ApiHubInstance.config.agent_registry_sync_config]
+   * </ul>
+   *
+   * <p>The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be
+   * used to specify the fields being updated.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
+   *   UpdateApiHubInstanceRequest request =
+   *       UpdateApiHubInstanceRequest.newBuilder()
+   *           .setApiHubInstance(ApiHubInstance.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   OperationFuture<ApiHubInstance, OperationMetadata> future =
+   *       provisioningClient.updateApiHubInstanceOperationCallable().futureCall(request);
+   *   // Do something.
+   *   ApiHubInstance response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<UpdateApiHubInstanceRequest, ApiHubInstance, OperationMetadata>
+      updateApiHubInstanceOperationCallable() {
+    return stub.updateApiHubInstanceOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateApiHubInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ProvisioningSettings}.
+   *
+   * <p>Update an Api Hub instance. The following fields in the
+   * [ApiHubInstance][google.cloud.apihub.v1.ApiHubInstance] can be updated:
+   *
+   * <ul>
+   *   <li>[disable_search][ApiHubInstance.config.disable_search]
+   *   <li>[vertex_location][ApiHubInstance.config.vertex_location]
+   *   <li>[agent_registry_sync_config][ApiHubInstance.config.agent_registry_sync_config]
+   * </ul>
+   *
+   * <p>The [update_mask][google.cloud.apihub.v1.UpdateApiHubInstanceRequest.update_mask] should be
+   * used to specify the fields being updated.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
+   *   UpdateApiHubInstanceRequest request =
+   *       UpdateApiHubInstanceRequest.newBuilder()
+   *           .setApiHubInstance(ApiHubInstance.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       provisioningClient.updateApiHubInstanceCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateApiHubInstanceRequest, Operation>
+      updateApiHubInstanceCallable() {
+    return stub.updateApiHubInstanceCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Looks up an Api Hub instance in a given Google Cloud project. There will always be only one Api
+   * Hub instance for a Google Cloud project across all locations.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   LookupApiHubInstanceResponse response = provisioningClient.lookupApiHubInstance(parent);
    * }
    * }</pre>
    *
-   * @param parent Required. There will always be only one Api Hub instance for a GCP project across
-   *     all locations. The parent resource for the Api Hub instance resource. Format:
-   *     `projects/{project}/locations/{location}`
+   * @param parent Required. There will always be only one Api Hub instance for a Google Cloud
+   *     project across all locations. The parent resource for the Api Hub instance resource.
+   *     Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LookupApiHubInstanceResponse lookupApiHubInstance(LocationName parent) {
+  public final LookupApiHubInstanceResponse lookupApiHubInstance(@Nullable LocationName parent) {
     LookupApiHubInstanceRequest request =
         LookupApiHubInstanceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -763,8 +1100,8 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up an Api Hub instance in a given GCP project. There will always be only one Api Hub
-   * instance for a GCP project across all locations.
+   * Looks up an Api Hub instance in a given Google Cloud project. There will always be only one Api
+   * Hub instance for a Google Cloud project across all locations.
    *
    * <p>Sample code:
    *
@@ -773,16 +1110,16 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   LookupApiHubInstanceResponse response = provisioningClient.lookupApiHubInstance(parent);
    * }
    * }</pre>
    *
-   * @param parent Required. There will always be only one Api Hub instance for a GCP project across
-   *     all locations. The parent resource for the Api Hub instance resource. Format:
-   *     `projects/{project}/locations/{location}`
+   * @param parent Required. There will always be only one Api Hub instance for a Google Cloud
+   *     project across all locations. The parent resource for the Api Hub instance resource.
+   *     Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final LookupApiHubInstanceResponse lookupApiHubInstance(String parent) {
@@ -793,8 +1130,8 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up an Api Hub instance in a given GCP project. There will always be only one Api Hub
-   * instance for a GCP project across all locations.
+   * Looks up an Api Hub instance in a given Google Cloud project. There will always be only one Api
+   * Hub instance for a Google Cloud project across all locations.
    *
    * <p>Sample code:
    *
@@ -803,7 +1140,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LookupApiHubInstanceRequest request =
    *       LookupApiHubInstanceRequest.newBuilder()
@@ -823,8 +1160,15 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Looks up an Api Hub instance in a given GCP project. There will always be only one Api Hub
-   * instance for a GCP project across all locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupApiHubInstance(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProvisioningSettings}.
+   *
+   * <p>Looks up an Api Hub instance in a given Google Cloud project. There will always be only one
+   * Api Hub instance for a Google Cloud project across all locations.
    *
    * <p>Sample code:
    *
@@ -833,7 +1177,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   LookupApiHubInstanceRequest request =
    *       LookupApiHubInstanceRequest.newBuilder()
@@ -855,6 +1199,18 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -862,7 +1218,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -888,6 +1244,18 @@ public class ProvisioningClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -895,7 +1263,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -920,7 +1288,26 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProvisioningSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -929,7 +1316,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -968,7 +1355,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = provisioningClient.getLocation(request);
@@ -984,7 +1371,13 @@ public class ProvisioningClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ProvisioningSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -993,7 +1386,7 @@ public class ProvisioningClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProvisioningClient provisioningClient = ProvisioningClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = provisioningClient.getLocationCallable().futureCall(request);
@@ -1065,8 +1458,8 @@ public class ProvisioningClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1076,14 +1469,14 @@ public class ProvisioningClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1097,7 +1490,8 @@ public class ProvisioningClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1107,7 +1501,7 @@ public class ProvisioningClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

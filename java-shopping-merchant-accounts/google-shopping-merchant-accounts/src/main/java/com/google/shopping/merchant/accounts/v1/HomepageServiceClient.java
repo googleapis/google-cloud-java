@@ -25,10 +25,14 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support an API for a store's homepage.
+ *
+ * <p>For step-by-step instructions, see [Manage homepage
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-homepage-settings).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -38,7 +42,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
  *   HomepageName name = HomepageName.of("[ACCOUNT]");
  *   Homepage response = homepageServiceClient.getHomepage(name);
@@ -116,7 +120,8 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UnclaimHomepage</td>
- *      <td><p> Unclaims a store's homepage. Executing this method requires admin access.</td>
+ *      <td><p> Unclaims a store's homepage. Executing this method requires admin access.
+ * <p>  This method only removes a claim made directly on the account. If the account inherits the claim from its advanced account (for example, from an advanced account that is exempted from claiming), the homepage stays claimed: the method returns a successful response and `claimed` remains `true`. If the account itself is exempted from claiming, the method returns a `FAILED_PRECONDITION` error.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -133,8 +138,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of HomepageServiceSettings to
  * create(). For example:
@@ -146,13 +152,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HomepageServiceSettings homepageServiceSettings =
  *     HomepageServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HomepageServiceClient homepageServiceClient =
  *     HomepageServiceClient.create(homepageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * homepageServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -162,11 +171,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HomepageServiceSettings homepageServiceSettings =
  *     HomepageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HomepageServiceClient homepageServiceClient =
  *     HomepageServiceClient.create(homepageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * homepageServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -177,11 +189,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HomepageServiceSettings homepageServiceSettings =
  *     HomepageServiceSettings.newHttpJsonBuilder().build();
  * HomepageServiceClient homepageServiceClient =
  *     HomepageServiceClient.create(homepageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * homepageServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -189,7 +203,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class HomepageServiceClient implements BackgroundResource {
-  private final HomepageServiceSettings settings;
+  private final @Nullable HomepageServiceSettings settings;
   private final HomepageServiceStub stub;
 
   /** Constructs an instance of HomepageServiceClient with default settings. */
@@ -229,7 +243,7 @@ public class HomepageServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final HomepageServiceSettings getSettings() {
+  public final @Nullable HomepageServiceSettings getSettings() {
     return settings;
   }
 
@@ -248,7 +262,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   HomepageName name = HomepageName.of("[ACCOUNT]");
    *   Homepage response = homepageServiceClient.getHomepage(name);
@@ -259,7 +273,7 @@ public class HomepageServiceClient implements BackgroundResource {
    *     `accounts/{account}/homepage`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Homepage getHomepage(HomepageName name) {
+  public final Homepage getHomepage(@Nullable HomepageName name) {
     GetHomepageRequest request =
         GetHomepageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getHomepage(request);
@@ -276,7 +290,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   String name = HomepageName.of("[ACCOUNT]").toString();
    *   Homepage response = homepageServiceClient.getHomepage(name);
@@ -303,7 +317,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   GetHomepageRequest request =
    *       GetHomepageRequest.newBuilder().setName(HomepageName.of("[ACCOUNT]").toString()).build();
@@ -320,7 +334,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a store's homepage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Retrieves a store's homepage.
    *
    * <p>Sample code:
    *
@@ -329,7 +349,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   GetHomepageRequest request =
    *       GetHomepageRequest.newBuilder().setName(HomepageName.of("[ACCOUNT]").toString()).build();
@@ -354,7 +374,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   Homepage homepage = Homepage.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -385,7 +405,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   UpdateHomepageRequest request =
    *       UpdateHomepageRequest.newBuilder()
@@ -405,7 +425,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a store's homepage. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Updates a store's homepage. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -414,7 +440,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   UpdateHomepageRequest request =
    *       UpdateHomepageRequest.newBuilder()
@@ -461,7 +487,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   ClaimHomepageRequest request =
    *       ClaimHomepageRequest.newBuilder()
@@ -481,7 +507,13 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Claims a store's homepage. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code claimHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Claims a store's homepage. Executing this method requires admin access.
    *
    * <p>If the homepage is already claimed, this will recheck the verification (unless the business
    * is exempted from claiming, which also exempts from verification) and return a successful
@@ -508,7 +540,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   ClaimHomepageRequest request =
    *       ClaimHomepageRequest.newBuilder()
@@ -530,6 +562,12 @@ public class HomepageServiceClient implements BackgroundResource {
   /**
    * Unclaims a store's homepage. Executing this method requires admin access.
    *
+   * <p>This method only removes a claim made directly on the account. If the account inherits the
+   * claim from its advanced account (for example, from an advanced account that is exempted from
+   * claiming), the homepage stays claimed: the method returns a successful response and `claimed`
+   * remains `true`. If the account itself is exempted from claiming, the method returns a
+   * `FAILED_PRECONDITION` error.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -537,7 +575,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   UnclaimHomepageRequest request =
    *       UnclaimHomepageRequest.newBuilder()
@@ -556,7 +594,19 @@ public class HomepageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unclaims a store's homepage. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unclaimHomepage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HomepageServiceSettings}.
+   *
+   * <p>Unclaims a store's homepage. Executing this method requires admin access.
+   *
+   * <p>This method only removes a claim made directly on the account. If the account inherits the
+   * claim from its advanced account (for example, from an advanced account that is exempted from
+   * claiming), the homepage stays claimed: the method returns a successful response and `claimed`
+   * remains `true`. If the account itself is exempted from claiming, the method returns a
+   * `FAILED_PRECONDITION` error.
    *
    * <p>Sample code:
    *
@@ -565,7 +615,7 @@ public class HomepageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
    *   UnclaimHomepageRequest request =
    *       UnclaimHomepageRequest.newBuilder()

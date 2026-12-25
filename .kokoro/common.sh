@@ -50,7 +50,7 @@ function retry_with_backoff {
   attempts_left=$1
   sleep_seconds=$2
   shift 2
-  command=$@
+  command=("$@")
 
   # store current flag state
   flags=$-
@@ -58,7 +58,7 @@ function retry_with_backoff {
   # allow a failures to continue
   set +e
   unset IFS
-  ${command}
+  "${command[@]}"
   exit_code=$?
 
   # restore "e" flag
@@ -74,11 +74,16 @@ function retry_with_backoff {
 
   # failure
   if [[ ${attempts_left} -gt 0 ]]; then
+    # Clear Maven's negative-cache *.lastUpdated markers before retrying so transient
+    # download errors (e.g., HTTP 429) are actually reattempted.
+    if [[ "$1" == "mvn" && -n "${HOME:-}" && -d "${HOME}/.m2/repository" ]]; then
+      find "${HOME}/.m2/repository" -type f -name '*.lastUpdated' -delete || true
+    fi
     echo "failure (${exit_code}), sleeping ${sleep_seconds}..."
     sleep ${sleep_seconds}
     new_attempts=$((${attempts_left} - 1))
     new_sleep=$((${sleep_seconds} * 2))
-    retry_with_backoff ${new_attempts} ${new_sleep} ${command}
+    retry_with_backoff ${new_attempts} ${new_sleep} "${command[@]}"
   fi
 
   return $exit_code
@@ -90,53 +95,56 @@ function retry_with_backoff {
 # and naturally survives single-module components without throwing exit signals.
 function extract_pom_modules() {
   local pom_file="$1"
-  local modules_list=""
+  if [[ ! -f "${pom_file}" ]]; then
+    return 1
+  fi
+  local line module
   local in_profiles=false
   local in_modules=false
-  
-  while IFS= read -r line || [ -n "$line" ]; do
-    if [[ "$line" == *"<profiles>"* ]]; then
+  local -a modules=()
+
+  while IFS= read -r line || [[ -n "${line}" ]]; do
+    if [[ "${line}" == *"<profiles>"* ]]; then
       in_profiles=true
-    elif [[ "$line" == *"</profiles>"* ]]; then
+    elif [[ "${line}" == *"</profiles>"* ]]; then
       in_profiles=false
-    elif [[ "$line" == *"<modules>"* ]] && [ "$in_profiles" = false ]; then
+    elif [[ "${line}" == *"<modules>"* && "${in_profiles}" == "false" ]]; then
       in_modules=true
-    elif [[ "$line" == *"</modules>"* ]] && [ "$in_profiles" = false ]; then
+    elif [[ "${line}" == *"</modules>"* && "${in_profiles}" == "false" ]]; then
       in_modules=false
       break
-    elif [ "$in_modules" = true ] && [[ "$line" == *"<module>"* ]]; then
+    elif [[ "${in_modules}" == "true" && "${line}" == *"<module>"* ]]; then
       # Extract text between tags
-      local module="${line#*<module>}"
+      module="${line#*<module>}"
       module="${module%</module>*}"
-      
-      # Trim whitespace natively
+
+      # Trim leading/trailing whitespace without spawning external processes
       module="${module#"${module%%[![:space:]]*}"}"
       module="${module%"${module##*[![:space:]]}"}"
-      
-      if [ -z "$modules_list" ]; then
-        modules_list="$module"
-      else
-        modules_list="${modules_list} ${module}"
+
+      if [[ -n "${module}" ]]; then
+        modules+=("${module}")
       fi
     fi
-  done < "$pom_file"
-  
-  echo "$modules_list"
+  done < "${pom_file}"
+
+  echo "${modules[*]}"
 }
 
 # Given a folder containing a maven multi-module, assign the variable 'submodules' to a
 # comma-delimited list of <folder>/<submodule>.
 function parse_submodules() {
   submodules_array=()
-  if [ -f "$1/pom.xml" ]; then
+  if [[ -f "$1/pom.xml" ]]; then
     local modules
+    local submodule
 
     # Use pure Bash extraction to find the modules in the aggregator pom file.
     # Faster than invoking mvn help:evaluate to list all the project modules,
     # cleanly ignores optional <profiles>, and gracefully skips flat POMs.
     modules=$(extract_pom_modules "$1/pom.xml")
-    if [ -n "$modules" ]; then
-      for submodule in $modules; do
+    if [[ -n "${modules}" ]]; then
+      for submodule in ${modules}; do
         # Each entry = <folder>/<submodule>
         submodules_array+=("$1/${submodule}")
       done
@@ -149,11 +157,13 @@ function parse_submodules() {
     exit 1
   fi
 
-  # Convert from array to comma-delimited string
-  submodules=$(
-    IFS=,
-    echo "${submodules_array[*]}"
-  )
+  # Convert array to a comma-delimited string:
+  # Declaring 'local IFS=,' restricts delimiter changes to this function's scope,
+  # preventing global IFS pollution (which breaks word splitting in subsequent code).
+  # Expanding "${submodules_array[*]}" joins elements using IFS entirely in-memory
+  # without spawning a subshell process.
+  local IFS=,
+  submodules="${submodules_array[*]}"
   export submodules
 }
 
@@ -172,11 +182,9 @@ function parse_all_submodules() {
     all_submodules_array+=("$submodules")
   done
 
-  # Convert from array to comma-delimited string
-  all_submodules=$(
-    IFS=,
-    echo "${all_submodules_array[*]}"
-  )
+  # 'local IFS=,' safely joins array elements within function scope without subshells:
+  local IFS=,
+  all_submodules="${all_submodules_array[*]}"
   export all_submodules
 }
 
@@ -192,6 +200,15 @@ function setup_application_credentials() {
   fi
 }
 
+function destroy_cloud() {
+  echo "Exiting via destroy()"
+
+  ## cd to the parent directory, i.e. the root of the git repo
+  cd "${commonScriptDir}/.." || return
+
+  time source ./.cloud/helpers/destroy.sh
+}
+
 function setup_cloud() {
   gcloud config set project "$GOOGLE_CLOUD_PROJECT"
 
@@ -203,17 +220,17 @@ function setup_cloud() {
 
   destroy() {
     arguments=$?
-    echo "Exiting via destroy()"
-
-    ## Get the directory of the build script
-    scriptDir=$(realpath $(dirname "${BASH_SOURCE[0]}"))
-    ## cd to the parent directory, i.e. the root of the git repo
-    cd ${scriptDir}/..
-
-    time source ./.cloud/helpers/destroy.sh
+    destroy_cloud
     exit $arguments
   }
-  trap destroy EXIT
+  # When a caller (such as .kokoro/build.sh) manages its own EXIT trap and sets
+  # SETUP_CLOUD_DEFER_TRAP=true, record that destroy_cloud must run instead of
+  # overwriting the caller's EXIT trap.
+  if [[ "${SETUP_CLOUD_DEFER_TRAP:-false}" == "true" ]]; then
+    SETUP_CLOUD_DESTROY_REGISTERED="true"
+  else
+    trap destroy EXIT
+  fi
 }
 
 # Prints "true" if this pull pull request is made by Release Please
@@ -231,60 +248,194 @@ function release_please_snapshot_pull_request() {
   fi
 }
 
-# Sets bash variables for maven_modules and modified_module_list
-# maven_modules is the list of all maven submodules of the root pom
-# modified_module_list is the subset of maven_modules that have been touched
-# in the current pull request
-#
-# The first positional argument is a value true/false. If true (default), then
-# exclude modules from the global exclusion list.
-function generate_modified_modules_list() {
-  # Find the files changed from when the PR branched to the last commit
-  # Filter for java modules and get all the unique elements
-  # grep returns 1 (error code) and exits the pipeline if there is no match
-  # If there is no match, it will return true so the rest of the commands can run
-  git config --global --add safe.directory $(realpath .)
-  modified_files=$(git diff --name-only "${KOKORO_GITHUB_PULL_REQUEST_TARGET_BRANCH}...${KOKORO_GITHUB_PULL_REQUEST_COMMIT}")
-  printf "Modified files:\n%s\n" "${modified_files}"
+# Returns the list of modified files in the current PR diff via git diff.
+function get_modified_files() {
+  # In Kokoro Docker containers, the build runs as root (UID 0) while repository files
+  # belong to the host user (UID 1000). Git 2.35.2+ flags this UID mismatch as 'dubious ownership'
+  # and aborts git commands; safe.directory allows Git to operate in this directory.
+  git config --global --add safe.directory "$(realpath .)" 2>/dev/null || true
 
-  # Generate the list of valid maven modules
-  maven_modules_list=$(mvn help:evaluate -Dexpression=project.modules | grep '<.*>.*</.*>' | sed -e 's/<.*>\(.*\)<\/.*>/\1/g')
+  # '${VAR:-DEFAULT}' uses $VAR if set and non-empty, otherwise falls back to DEFAULT.
+  # This allows developers to run these scripts locally outside the Kokoro CI environment.
+  local target_branch="${KOKORO_GITHUB_PULL_REQUEST_TARGET_BRANCH:-origin/main}"
+  local target_commit="${KOKORO_GITHUB_PULL_REQUEST_COMMIT:-HEAD}"
+
+  # 'git diff A...B' (triple-dot) diffs between the merge-base (common ancestor) of
+  # target_branch and target_commit, listing only files changed in this branch.
+  git diff --name-only "${target_branch}...${target_commit}"
+}
+
+# Determines if the entire monorepo must be tested.
+#
+# Monorepo-wide testing is triggered under four conditions:
+# 1. TEST_ALL_MODULES is set to "true" (used by nightly and scheduled CI builds).
+# 2. Root parent POMs (google-cloud-jar-parent, google-cloud-pom-parent, or java-shared-config)
+#    are modified, as changes to parent POMs affect shared dependency versions and compiler/build plugins.
+# 3. Core SDK platform libraries (sdk-platform-java) are modified, as gax, generators,
+#    and core transport changes can break downstream client library integration tests.
+# 4. Core authentication libraries (google-auth-library-java) are modified, as auth/credential
+#    changes affect all client libraries.
+function should_test_all_modules() {
+  local files
+  files=$(get_modified_files)
+
+  # '<<< STRING' is a Bash "here-string" that feeds the string variable directly to
+  # stdin of grep, avoiding an external subshell pipeline (like 'echo "$var" | grep').
+  if [[ "${TEST_ALL_MODULES}" == "true" ]] || \
+     grep -q -E '^google-cloud-(pom|jar)-parent/pom.xml$' <<< "${files}" || \
+     grep -q -E '^java-shared-config/' <<< "${files}" || \
+     grep -q -E '^sdk-platform-java/' <<< "${files}" || \
+     grep -q -E '^google-auth-library-java/' <<< "${files}"; then
+    return 0
+  fi
+  return 1
+}
+
+# Generates the list of modified Maven modules for batch integration/GraalVM test jobs.
+# Sets global variables:
+# - maven_modules: list of all Maven modules defined in the root POM.
+# - modified_module_list: modules that need to be tested for the current PR.
+#
+# Positional parameter $1 (default "true") specifies whether to filter out modules
+# defined in the 'excluded_modules' array.
+function generate_modified_modules_list() {
+  local files
+  files=$(get_modified_files)
+  printf "Modified files:\n%s\n" "${files}"
+
+  # Extract valid maven modules directly from pom.xml in pure Bash (~0.02s).
+  # This replaces 'mvn help:evaluate -Dexpression=project.modules' which previously
+  # spent 20-30+ seconds booting a JVM and evaluating the monorepo POMs on every run.
+  local root_pom="${commonScriptDir}/../pom.xml"
+  if [[ ! -f "${root_pom}" ]]; then
+    root_pom="pom.xml"
+  fi
+  local maven_modules_list
+  maven_modules_list=$(extract_pom_modules "${root_pom}")
   maven_modules=()
 
-  # If the first argument is "true" (default), then use the module exclusion list
-  use_exclusion_list=${1:-true}
+  # Positional parameter $1 specifies whether to apply the exclusion list (defaults to true).
+  local use_exclusion_list="${1:-true}"
+  local -a all_modules=()
+  read -r -a all_modules <<< "${maven_modules_list}"
+
+  local module
   if [[ "${use_exclusion_list}" == "true" ]]; then
     echo "Excluding modules from the global exclusion list"
-    for module in $maven_modules_list; do
-      if [[ ! " ${excluded_modules[*]} " =~ " ${module} " ]]; then
+    for module in "${all_modules[@]}"; do
+      if [[ ! " ${excluded_modules[*]} " == *" ${module} "* ]]; then
         maven_modules+=("${module}")
       fi
     done
   else
-    maven_modules=(${maven_modules_list[*]})
+    maven_modules=("${all_modules[@]}")
   fi
 
   modified_module_list=()
-  # If either parent pom.xml is touched, run ITs on all the modules
-  parent_pom_modified=$(echo "${modified_files}" | grep -E '^google-cloud-(pom|jar)-parent/pom.xml$' || true)
-  shared_dependencies_modified=$(echo "${modified_files}" | grep -E '^java-shared-dependencies' || true)
-  if [[ (-n $parent_pom_modified) || (-n $shared_dependencies_modified) || ("${TEST_ALL_MODULES}" == "true") ]]; then
-    modified_module_list=(${maven_modules[*]})
+  # If either parent pom.xml or core shared dependency is touched, run ITs on all the modules
+  if should_test_all_modules; then
+    # '("${maven_modules[@]}")' copies the array elements safely.
+    modified_module_list=("${maven_modules[@]}")
     echo "Testing the entire monorepo"
   else
-    modules=$(echo "${modified_files}" | grep -E '(google-auth|java)-.*' || true)
+    # Extract the top-level directory from each modified file path:
+    # 'cut -d '/' -f1' takes the first path segment (e.g. 'java-bigquery/src/...' -> 'java-bigquery').
+    # 'sort -u' sorts and deduplicates the candidate directory names.
+    local modules
+    modules=$(cut -d '/' -f1 <<< "${files}" | sort -u)
     printf "Files in java modules:\n%s\n" "${modules}"
-    if [[ -n $modules ]]; then
-      modules=$(echo "${modules}" | cut -d '/' -f1 | sort -u)
-      for module in $modules; do
-        if [[ " ${maven_modules[*]} " =~ " ${module} " ]]; then
-          modified_module_list+=("${module}")
-        fi
-      done
-    else
+    for module in ${modules}; do
+      # If this top-level directory is a recognized Maven module, add it to our list.
+      if [[ " ${maven_modules[*]} " == *" ${module} "* ]]; then
+        modified_module_list+=("${module}")
+      fi
+    done
+    if [[ ${#modified_module_list[@]} -eq 0 ]]; then
       echo "Found no changes in the java modules"
     fi
+
+    # Also include downstream modules if any of their upstream dependencies were modified,
+    # ensuring batch integration tests cover dependent client libraries.
+    for module in "${maven_modules[@]}"; do
+      if is_upstream_module_modified "${module}"; then
+        if [[ ! " ${modified_module_list[*]} " =~ " ${module} " ]]; then
+          modified_module_list+=("${module}")
+        fi
+      fi
+    done
   fi
+}
+
+# Checks if files within a specific module directory were modified in the PR diff.
+#
+# Uses exact directory prefix matching ('^${module}/') to prevent substring collisions
+# where modifying one module triggers tests for another module that shares its prefix
+# (e.g. java-bigquery vs java-bigquerystorage).
+function is_module_modified() {
+  local module="$1"
+  if [[ -z "${module}" ]]; then
+    return 1
+  fi
+
+  local files
+  files=$(get_modified_files)
+  # '<<< "${files}"' feeds the diff string directly to grep via stdin.
+  grep -q -E "^${module}/" <<< "${files}"
+}
+
+# Maps a module to its intra-monorepo upstream dependencies.
+#
+# Certain libraries in this repository directly depend on sibling modules (for example,
+# java-bigquery depends on java-bigquerystorage, JDBC drivers wrap client SDKs, and
+# java-spanner depends on grpc-gcp-java). Without this mapping, changes to an upstream
+# dependency would not trigger integration tests for downstream consumers in PR CI.
+#
+# Returns space-separated module names that the given module depends on, or empty if none.
+function get_upstream_modules() {
+  local module="$1"
+  case "${module}" in
+    java-bigquery)
+      echo "java-bigquerystorage"
+      ;;
+    java-bigquery-jdbc)
+      echo "java-bigquery java-bigquerystorage"
+      ;;
+    java-spanner)
+      echo "grpc-gcp-java"
+      ;;
+    java-spanner-jdbc)
+      echo "java-spanner grpc-gcp-java"
+      ;;
+    java-storage-nio)
+      echo "java-storage"
+      ;;
+    java-logging-logback)
+      echo "java-logging"
+      ;;
+    *)
+      ;;
+  esac
+}
+
+# Checks if any upstream dependency of the given module was modified in the PR diff.
+#
+# Takes a module name (e.g. BUILD_SUBDIR), retrieves its upstream dependencies using
+# get_upstream_modules, and checks if any of those upstream directories were touched.
+# Returns 0 (true) if an upstream module was modified, triggering downstream tests;
+# otherwise returns 1 (false).
+function is_upstream_module_modified() {
+  local module="$1"
+  if [[ -z "${module}" ]]; then
+    return 1
+  fi
+
+  local upstream
+  for upstream in $(get_upstream_modules "${module}"); do
+    if is_module_modified "${upstream}"; then
+      return 0
+    fi
+  done
+  return 1
 }
 
 # Filters the modified_module_list to only include modules that contain
@@ -348,10 +499,9 @@ function generate_graalvm_presubmit_modules_list() {
   generate_modified_modules_list
   if [[ ${#modified_module_list[@]} -gt 0 && ${#modified_module_list[@]} -lt 5 ]]; then
     # If only a few modules have been modified, focus presubmit testing only on them.
-    module_list=$(
-      IFS=,
-      echo "${modified_module_list[*]}"
-    )
+    # Join array into comma-delimited string without subshell:
+    local IFS=,
+    module_list="${modified_module_list[*]}"
   else
     # If no modules have been modified or if too many have been modified, just test the modules
     # specified in the MAVEN_MODULES env var.
@@ -392,67 +542,178 @@ function generate_graalvm_modules_list() {
       fi
     done
   fi
-  module_list=$(
-    IFS=,
-    echo "${modules_assigned_list[*]}"
-  )
+  # Join array into comma-delimited string without subshell:
+  local IFS=,
+  module_list="${modules_assigned_list[*]}"
 }
 
-function install_modules() {
-  if [ -z "$1" ]; then
-    mvn install \
+# Modules that the nightly GraalVM jobs build and test as native images.
+#
+# Generated modules share one generator and one build setup, so the nightly
+# tests a few of them instead of all of them:
+# - java-aiplatform (gRPC) and java-compute (REST) are the two largest generated
+#   modules. Their native image builds need the most memory.
+# - java-ftp is a small REST client with google.longrunning operations, numeric
+#   enums and the Locations mixin. java-compute has none of these.
+#
+# The remaining modules contain handwritten code with integration tests. They
+# have no GraalVM job of their own, so the nightly is their only regular native
+# image run.
+graalvm_nightly_modules=(
+  'java-aiplatform'
+  'java-compute'
+  'java-ftp'
+  'java-containeranalysis'
+  'java-dns'
+  'java-notification'
+  'java-resourcemanager'
+  'java-samples'
+  'java-translate'
+)
+
+# Assigns the variable 'module_list' to a comma-delimited list of the modules
+# in graalvm_nightly_modules.
+function generate_graalvm_nightly_modules_list() {
+  # Join array into comma-delimited string without subshell:
+  local IFS=,
+  module_list="${graalvm_nightly_modules[*]}"
+}
+
+# Shared core monorepo dependencies installed before building client modules.
+# Module-specific upstream dependencies such as grpc-gcp-java (required for
+# java-spanner and java-spanner-jdbc) are declared in get_upstream_modules.
+core_always_install_deps=(
+  'java-monitoring/google-cloud-monitoring'
+  'java-monitoring/google-cloud-monitoring-bom'
+  'java-kms/google-cloud-kms'
+  'java-kms/proto-google-cloud-kms-v1'
+  'java-kms/grpc-google-cloud-kms-v1'
+  'google-auth-library-java/appengine'
+  'google-auth-library-java/bom'
+  'google-auth-library-java/cab-token-generator'
+  'google-auth-library-java/credentials'
+  'google-auth-library-java/oauth2_http'
+  'java-common-protos/grpc-google-common-protos'
+  'java-common-protos/proto-google-common-protos'
+  'java-iam/grpc-google-iam-v1'
+  'java-iam/grpc-google-iam-v2'
+  'java-iam/grpc-google-iam-v2beta'
+  'java-iam/grpc-google-iam-v3'
+  'java-iam/grpc-google-iam-v3beta'
+  'java-iam/proto-google-iam-v1'
+  'java-iam/proto-google-iam-v2'
+  'java-iam/proto-google-iam-v2beta'
+  'java-iam/proto-google-iam-v3'
+  'java-iam/proto-google-iam-v3beta'
+  'gapic-libraries-bom'
+  # Required upstream dependency for gax-java, google-cloud-core, and all client libraries
+  'sdk-platform-java/api-common-java'
+  'sdk-platform-java/java-shared-dependencies'
+  'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
+  'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
+  'sdk-platform-java/gapic-generator-java-bom'
+  'sdk-platform-java/java-core/google-cloud-core-bom'
+  'sdk-platform-java/java-core/google-cloud-core'
+  'sdk-platform-java/java-core/google-cloud-core-grpc'
+  'sdk-platform-java/java-core/google-cloud-core-http'
+  'sdk-platform-java/gax-java/gax-bom'
+  'sdk-platform-java/gax-java/gax'
+  'sdk-platform-java/gax-java/gax-grpc'
+  'sdk-platform-java/gax-java/gax-httpjson'
+)
+
+# Returns 0 if the given Maven argument string restricts the reactor via
+# -pl or --projects, or 1 otherwise.
+function has_maven_project_filter() {
+  local args="$1"
+  local -a tokens=()
+  read -r -a tokens <<< "${args}"
+  local token
+  for token in "${tokens[@]}"; do
+    case "${token}" in
+      -pl|-pl=*|--projects|--projects=*)
+        return 0
+        ;;
+    esac
+  done
+  return 1
+}
+
+# Builds the comma-delimited Maven --projects list of monorepo upstream
+# dependencies required by the given module ($1), without including the module
+# itself. Combines core_always_install_deps (excluding grpc-gcp-java) with any
+# module-specific upstream dependencies from get_upstream_modules (expanded via
+# parse_all_submodules).
+function build_upstream_deps_list() {
+  local target_module="$1"
+  local -a deps_list=("${core_always_install_deps[@]}")
+
+  local upstream_modules
+  upstream_modules=$(get_upstream_modules "${target_module}")
+  if [[ -n "${upstream_modules}" ]]; then
+    parse_all_submodules "${upstream_modules// /,}"
+    if [[ -n "${all_submodules}" ]]; then
+      deps_list+=("${all_submodules}")
+    fi
+  fi
+
+  local IFS=,
+  echo "${deps_list[*]}"
+}
+
+# Installs only the monorepo upstream dependencies needed to build and test
+# the given module ($1), without compiling the module itself.
+# Deactivates clirr-compatibility-check so clirr:check does not fork a
+# duplicate compile lifecycle even when -Pquick-build sets <clirr.skip>true</clirr.skip>.
+function install_upstream_deps() {
+  local target_module="$1"
+  local upstream_deps
+  upstream_deps=$(build_upstream_deps_list "${target_module}")
+  printf "Installing upstream dependencies for %s:\n%s\n" "${target_module}" "${upstream_deps}"
+
+  retry_with_backoff 3 10 \
+    mvn install --projects "${upstream_deps}" --also-make \
       -B -ntp \
+      -U \
       -Pquick-build \
+      -P=-clirr-compatibility-check \
       -DtrimStackTrace=false \
       -Dorg.slf4j.simpleLogger.showDateTime=true \
       -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
       -DskipTests=true \
       -Dmaven.javadoc.skip=true \
       -Dgcloud.download.skip=true \
+      -Dmaven.wagon.http.retryHandler.count=5 \
       -T 1C
+}
+
+function install_modules() {
+  if [ -z "$1" ]; then
+    retry_with_backoff 3 10 \
+      mvn install \
+        -B -ntp \
+        -Pquick-build \
+        -DtrimStackTrace=false \
+        -Dorg.slf4j.simpleLogger.showDateTime=true \
+        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+        -DskipTests=true \
+        -Dmaven.javadoc.skip=true \
+        -Dgcloud.download.skip=true \
+        -T 1C
   else
     printf "Installing modules:\n%s\n" "$1"
     parse_all_submodules "$1"
     printf "Installing submodules:\n%s\n" "$all_submodules"
 
     always_install_deps_list=(
-      'java-monitoring/google-cloud-monitoring'
-      'java-monitoring/google-cloud-monitoring-bom'
-      'google-auth-library-java/appengine'
-      'google-auth-library-java/bom'
-      'google-auth-library-java/cab-token-generator'
-      'google-auth-library-java/credentials'
-      'google-auth-library-java/oauth2_http'
-      'java-common-protos/grpc-google-common-protos'
-      'java-common-protos/proto-google-common-protos'
-      'java-iam/grpc-google-iam-v1'
-      'java-iam/grpc-google-iam-v2'
-      'java-iam/grpc-google-iam-v2beta'
-      'java-iam/grpc-google-iam-v3'
-      'java-iam/grpc-google-iam-v3beta'
-      'java-iam/proto-google-iam-v1'
-      'java-iam/proto-google-iam-v2'
-      'java-iam/proto-google-iam-v2beta'
-      'java-iam/proto-google-iam-v3'
-      'java-iam/proto-google-iam-v3beta'
-      'gapic-libraries-bom'
-      'sdk-platform-java/java-shared-dependencies'
-      'sdk-platform-java/java-shared-dependencies/first-party-dependencies'
-      'sdk-platform-java/java-shared-dependencies/third-party-dependencies'
-      'sdk-platform-java/gapic-generator-java-bom'
-      'sdk-platform-java/java-core/google-cloud-core-bom'
-      'sdk-platform-java/java-core/google-cloud-core'
-      'sdk-platform-java/java-core/google-cloud-core-grpc'
-      'sdk-platform-java/java-core/google-cloud-core-http'
-      'sdk-platform-java/gax-java/gax-bom'
-      'sdk-platform-java/gax-java/gax'
-      'sdk-platform-java/gax-java/gax-grpc'
-      'sdk-platform-java/gax-java/gax-httpjson'
+      # Required upstream dependency for java-spanner and java-spanner-jdbc
+      'grpc-gcp-java'
+      "${core_always_install_deps[@]}"
     )
-    always_install_deps=$(
-      IFS=,
-      echo "${always_install_deps_list[*]}"
-    )
+    # Join dependencies into comma-delimited string without subshell:
+    local IFS=,
+    always_install_deps="${always_install_deps_list[*]}"
+    unset IFS
     printf "with always_install_deps:\n%s\n" "$all_submodules,$always_install_deps"
 
     # When working with a maven multi-module project containing other multi-module projects,
@@ -470,16 +731,17 @@ function install_modules() {
     #
     #   mvn install --projects java-kms/google-cloud-kms --also-make
     #      Correctly builds dependencies without building dependents.
-    mvn install --projects "$all_submodules,$always_install_deps" --also-make \
-      -B -ntp \
-      -Pquick-build \
-      -DtrimStackTrace=false \
-      -Dorg.slf4j.simpleLogger.showDateTime=true \
-      -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
-      -DskipTests=true \
-      -Dmaven.javadoc.skip=true \
-      -Dgcloud.download.skip=true \
-      -T 1C
+    retry_with_backoff 3 10 \
+      mvn install --projects "$all_submodules,$always_install_deps" --also-make \
+        -B -ntp \
+        -Pquick-build \
+        -DtrimStackTrace=false \
+        -Dorg.slf4j.simpleLogger.showDateTime=true \
+        -Dorg.slf4j.simpleLogger.dateTimeFormat=HH:mm:ss:SSS \
+        -DskipTests=true \
+        -Dmaven.javadoc.skip=true \
+        -Dgcloud.download.skip=true \
+        -T 1C
   fi
 }
 
@@ -561,12 +823,10 @@ function find_last_release_version {
   echo "${parts[1]}"
 }
 
-# copies settings.xml from the root of sdk-platform-java into Maven's home
-# folder
+# Deprecated no-op kept for external callers that source .kokoro/common.sh.
+# Builds resolve directly from Maven Central without configuring a mirror.
 function setup_maven_mirror {
-  echo "Setup maven mirror"
-  mkdir -p "${HOME}/.m2"
-  cp "${commonScriptDir}/../settings.xml" "${HOME}/.m2"
+  echo "setup_maven_mirror is deprecated and a no-op; using Maven Central directly"
 }
 
 function install_repo_modules {
@@ -578,4 +838,56 @@ function install_repo_modules {
   echo "Installing this repo's modules to local maven."
   mvn -q -B -ntp install ${projects_arg} \
     -Dcheckstyle.skip -Dfmt.skip -DskipTests -T 1C
+}
+
+# Removes non-report Maven build artifacts from **/target/ directories while
+# preserving Kokoro/Sponge log files (*sponge_log.xml and *sponge_log.txt)
+# and pruning any directories left empty underneath target/ (including target/
+# itself if empty).
+#
+# Kokoro's artifact collection rsyncs the entire workspace delta from the VM
+# before filtering by define_artifacts, so stripping compiled .class/.jar and
+# generated files from target/ avoids transferring hundreds of MBs of build
+# outputs back to the host.
+#
+# Optional $1: root directory to scan (defaults to '.').
+function cleanup_non_report_targets() {
+  local root_dir="."
+  if [[ $# -gt 0 ]]; then
+    root_dir="$1"
+  fi
+  if [[ -z "${root_dir}" ]]; then
+    echo "Refusing to clean target directories: empty root path" >&2
+    return 1
+  fi
+  if [[ ! -d "${root_dir}" ]]; then
+    return 0
+  fi
+
+  local resolved_root
+  resolved_root=$(realpath "${root_dir}")
+  if [[ -z "${resolved_root}" || "${resolved_root}" == "/" ]]; then
+    echo "Refusing to clean target directories under root path: ${root_dir}" >&2
+    return 1
+  fi
+
+  local start_seconds="${SECONDS}"
+  local cleaned_dirs=0
+  local target_dir
+
+  while IFS= read -r -d '' target_dir; do
+    cleaned_dirs=$((cleaned_dirs + 1))
+    find "${target_dir}" ! -type d \
+      ! -name '*sponge_log.xml' \
+      ! -name '*sponge_log.txt' \
+      -delete 2>/dev/null || true
+    find "${target_dir}" -depth -type d -empty -delete 2>/dev/null || true
+  done < <(
+    find -H "${resolved_root}" -mindepth 1 \
+      \( -name .git -o -name target \) -prune \
+      -name target -type d -print0 2>/dev/null || true
+  )
+
+  local elapsed=$((SECONDS - start_seconds))
+  echo "Cleaned non-report artifacts from ${cleaned_dirs} target directory(ies) in ${elapsed}s"
 }

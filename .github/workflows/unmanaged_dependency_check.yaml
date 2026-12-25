@@ -3,24 +3,51 @@ permissions:
 
 on:
   pull_request:
+
 name: sdk-platform-java Unmanaged dependency check
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  unmanaged_dependency_check:
+  filter:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      pull-requests: read
+    outputs:
+      run_check: ${{ steps.filter.outputs.run_check }}
     steps:
-    - uses: actions/checkout@f43a0e5ff2bd294095638e18286ca9a3d1956744 # v3
-      with:
-        persist-credentials: false
-    - uses: actions/setup-java@17f84c3641ba7b8f6deff6309fc4c864478f5d62 # v3
-      with:
-        distribution: temurin
-        java-version: 11
-    - name: Install all modules first
-      shell: bash
-      run: .kokoro/build.sh
-      env:
-        JOB_TYPE: install
-    - name: Unmanaged dependency check
-      uses: ./sdk-platform-java/java-shared-dependencies/unmanaged-dependency-check
-      with:
-        bom-path: gapic-libraries-bom/pom.xml
+      - uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        id: filter
+        with:
+          filters: |
+            run_check:
+              - '**/pom.xml'
+              - 'gapic-libraries-bom/**'
+              - 'sdk-platform-java/java-shared-dependencies/**'
+              - '.github/workflows/unmanaged_dependency_check.yaml'
+
+  unmanaged_dependency_check:
+    needs: filter
+    if: ${{ needs.filter.outputs.run_check == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 11
+          cache: maven
+      - name: Install all modules
+        shell: bash
+        run: |
+          mvn install -Pquick-build -DskipTests -B -ntp -T 1C
+      - name: Unmanaged dependency check
+        uses: ./sdk-platform-java/java-shared-dependencies/unmanaged-dependency-check
+        with:
+          bom-path: gapic-libraries-bom/pom.xml

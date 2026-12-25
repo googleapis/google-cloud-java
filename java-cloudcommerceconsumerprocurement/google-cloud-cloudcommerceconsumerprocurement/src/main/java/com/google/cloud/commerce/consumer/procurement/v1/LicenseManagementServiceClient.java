@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LicenseManagementServiceClient licenseManagementServiceClient =
  *     LicenseManagementServiceClient.create()) {
  *   String name = "name3373707";
@@ -161,8 +162,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * LicenseManagementServiceSettings to create(). For example:
@@ -174,13 +176,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LicenseManagementServiceSettings licenseManagementServiceSettings =
  *     LicenseManagementServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LicenseManagementServiceClient licenseManagementServiceClient =
  *     LicenseManagementServiceClient.create(licenseManagementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licenseManagementServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -190,11 +195,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LicenseManagementServiceSettings licenseManagementServiceSettings =
  *     LicenseManagementServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LicenseManagementServiceClient licenseManagementServiceClient =
  *     LicenseManagementServiceClient.create(licenseManagementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licenseManagementServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -205,11 +213,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LicenseManagementServiceSettings licenseManagementServiceSettings =
  *     LicenseManagementServiceSettings.newHttpJsonBuilder().build();
  * LicenseManagementServiceClient licenseManagementServiceClient =
  *     LicenseManagementServiceClient.create(licenseManagementServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * licenseManagementServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -217,7 +227,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LicenseManagementServiceClient implements BackgroundResource {
-  private final LicenseManagementServiceSettings settings;
+  private final @Nullable LicenseManagementServiceSettings settings;
   private final LicenseManagementServiceStub stub;
 
   /** Constructs an instance of LicenseManagementServiceClient with default settings. */
@@ -259,7 +269,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final LicenseManagementServiceSettings getSettings() {
+  public final @Nullable LicenseManagementServiceSettings getSettings() {
     return settings;
   }
 
@@ -278,7 +288,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   String name = "name3373707";
@@ -306,7 +316,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   GetLicensePoolRequest request =
@@ -324,7 +334,13 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the license pool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLicensePool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LicenseManagementServiceSettings}.
+   *
+   * <p>Gets the license pool.
    *
    * <p>Sample code:
    *
@@ -333,7 +349,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   GetLicensePoolRequest request =
@@ -360,7 +376,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   LicensePool licensePool = LicensePool.newBuilder().build();
@@ -396,7 +412,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   UpdateLicensePoolRequest request =
@@ -417,7 +433,14 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the license pool if one exists for this Order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLicensePool(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseManagementServiceSettings}.
+   *
+   * <p>Updates the license pool if one exists for this Order.
    *
    * <p>Sample code:
    *
@@ -426,7 +449,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   UpdateLicensePoolRequest request =
@@ -456,7 +479,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   String parent = "parent-995424086";
@@ -486,7 +509,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   AssignRequest request =
@@ -507,7 +530,13 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Assigns a license to a user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code assign(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LicenseManagementServiceSettings}.
+   *
+   * <p>Assigns a license to a user.
    *
    * <p>Sample code:
    *
@@ -516,7 +545,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   AssignRequest request =
@@ -546,7 +575,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   String parent = "parent-995424086";
@@ -576,7 +605,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   UnassignRequest request =
@@ -597,7 +626,13 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unassigns a license from a user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unassign(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LicenseManagementServiceSettings}.
+   *
+   * <p>Unassigns a license from a user.
    *
    * <p>Sample code:
    *
@@ -606,7 +641,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   UnassignRequest request =
@@ -636,7 +671,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   String parent = "parent-995424086";
@@ -667,7 +702,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   EnumerateLicensedUsersRequest request =
@@ -702,7 +737,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   EnumerateLicensedUsersRequest request =
@@ -727,7 +762,14 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enumerates all users assigned a license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code enumerateLicensedUsers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseManagementServiceSettings}.
+   *
+   * <p>Enumerates all users assigned a license.
    *
    * <p>Sample code:
    *
@@ -736,7 +778,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LicenseManagementServiceClient licenseManagementServiceClient =
    *     LicenseManagementServiceClient.create()) {
    *   EnumerateLicensedUsersRequest request =
@@ -829,9 +871,10 @@ public class LicenseManagementServiceClient implements BackgroundResource {
           EnumerateLicensedUsersPage> {
 
     private EnumerateLicensedUsersPage(
-        PageContext<EnumerateLicensedUsersRequest, EnumerateLicensedUsersResponse, LicensedUser>
+        @Nullable
+            PageContext<EnumerateLicensedUsersRequest, EnumerateLicensedUsersResponse, LicensedUser>
             context,
-        EnumerateLicensedUsersResponse response) {
+        @Nullable EnumerateLicensedUsersResponse response) {
       super(context, response);
     }
 
@@ -841,15 +884,17 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
     @Override
     protected EnumerateLicensedUsersPage createPage(
-        PageContext<EnumerateLicensedUsersRequest, EnumerateLicensedUsersResponse, LicensedUser>
+        @Nullable
+            PageContext<EnumerateLicensedUsersRequest, EnumerateLicensedUsersResponse, LicensedUser>
             context,
-        EnumerateLicensedUsersResponse response) {
+        @Nullable EnumerateLicensedUsersResponse response) {
       return new EnumerateLicensedUsersPage(context, response);
     }
 
     @Override
     public ApiFuture<EnumerateLicensedUsersPage> createPageAsync(
-        PageContext<EnumerateLicensedUsersRequest, EnumerateLicensedUsersResponse, LicensedUser>
+        @Nullable
+            PageContext<EnumerateLicensedUsersRequest, EnumerateLicensedUsersResponse, LicensedUser>
             context,
         ApiFuture<EnumerateLicensedUsersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -865,7 +910,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
           EnumerateLicensedUsersFixedSizeCollection> {
 
     private EnumerateLicensedUsersFixedSizeCollection(
-        List<EnumerateLicensedUsersPage> pages, int collectionSize) {
+        @Nullable List<EnumerateLicensedUsersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -875,7 +920,7 @@ public class LicenseManagementServiceClient implements BackgroundResource {
 
     @Override
     protected EnumerateLicensedUsersFixedSizeCollection createCollection(
-        List<EnumerateLicensedUsersPage> pages, int collectionSize) {
+        @Nullable List<EnumerateLicensedUsersPage> pages, int collectionSize) {
       return new EnumerateLicensedUsersFixedSizeCollection(pages, collectionSize);
     }
   }

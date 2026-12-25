@@ -19,6 +19,8 @@ package com.google.cloud.parametermanager.v1;
 import static com.google.cloud.parametermanager.v1.ParameterManagerClient.ListLocationsPagedResponse;
 import static com.google.cloud.parametermanager.v1.ParameterManagerClient.ListParameterVersionsPagedResponse;
 import static com.google.cloud.parametermanager.v1.ParameterManagerClient.ListParametersPagedResponse;
+import static com.google.cloud.parametermanager.v1.ParameterManagerClient.ListTemplateVersionsPagedResponse;
+import static com.google.cloud.parametermanager.v1.ParameterManagerClient.ListTemplatesPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.BetaApi;
@@ -42,6 +44,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -59,8 +62,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getParameter:
  *
  * <pre>{@code
@@ -68,7 +71,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ParameterManagerSettings.Builder parameterManagerSettingsBuilder =
  *     ParameterManagerSettings.newBuilder();
  * parameterManagerSettingsBuilder
@@ -90,9 +93,8 @@ import org.jspecify.annotations.NullMarked;
  * ParameterManagerSettings parameterManagerSettings = parameterManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -163,6 +165,70 @@ public class ParameterManagerSettings extends ClientSettings<ParameterManagerSet
     return ((ParameterManagerStubSettings) getStubSettings()).deleteParameterVersionSettings();
   }
 
+  /** Returns the object with the settings used for calls to listTemplates. */
+  public PagedCallSettings<ListTemplatesRequest, ListTemplatesResponse, ListTemplatesPagedResponse>
+      listTemplatesSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).listTemplatesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getTemplate. */
+  public UnaryCallSettings<GetTemplateRequest, Template> getTemplateSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).getTemplateSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createTemplate. */
+  public UnaryCallSettings<CreateTemplateRequest, Template> createTemplateSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).createTemplateSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateTemplate. */
+  public UnaryCallSettings<UpdateTemplateRequest, Template> updateTemplateSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).updateTemplateSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteTemplate. */
+  public UnaryCallSettings<DeleteTemplateRequest, Empty> deleteTemplateSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).deleteTemplateSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listTemplateVersions. */
+  public PagedCallSettings<
+          ListTemplateVersionsRequest,
+          ListTemplateVersionsResponse,
+          ListTemplateVersionsPagedResponse>
+      listTemplateVersionsSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).listTemplateVersionsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getTemplateVersion. */
+  public UnaryCallSettings<GetTemplateVersionRequest, TemplateVersion>
+      getTemplateVersionSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).getTemplateVersionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createTemplateVersion. */
+  public UnaryCallSettings<CreateTemplateVersionRequest, TemplateVersion>
+      createTemplateVersionSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).createTemplateVersionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateTemplateVersion. */
+  public UnaryCallSettings<UpdateTemplateVersionRequest, TemplateVersion>
+      updateTemplateVersionSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).updateTemplateVersionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteTemplateVersion. */
+  public UnaryCallSettings<DeleteTemplateVersionRequest, Empty> deleteTemplateVersionSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).deleteTemplateVersionSettings();
+  }
+
+  /** Returns the object with the settings used for calls to renderTemplateVersion. */
+  public UnaryCallSettings<RenderTemplateVersionRequest, RenderTemplateVersionResponse>
+      renderTemplateVersionSettings() {
+    return ((ParameterManagerStubSettings) getStubSettings()).renderTemplateVersionSettings();
+  }
+
   /** Returns the object with the settings used for calls to listLocations. */
   public PagedCallSettings<ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings() {
@@ -230,7 +296,7 @@ public class ParameterManagerSettings extends ClientSettings<ParameterManagerSet
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -250,7 +316,7 @@ public class ParameterManagerSettings extends ClientSettings<ParameterManagerSet
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(ParameterManagerStubSettings.newBuilder(clientContext));
     }
 
@@ -350,6 +416,72 @@ public class ParameterManagerSettings extends ClientSettings<ParameterManagerSet
     public UnaryCallSettings.Builder<DeleteParameterVersionRequest, Empty>
         deleteParameterVersionSettings() {
       return getStubSettingsBuilder().deleteParameterVersionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listTemplates. */
+    public PagedCallSettings.Builder<
+            ListTemplatesRequest, ListTemplatesResponse, ListTemplatesPagedResponse>
+        listTemplatesSettings() {
+      return getStubSettingsBuilder().listTemplatesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getTemplate. */
+    public UnaryCallSettings.Builder<GetTemplateRequest, Template> getTemplateSettings() {
+      return getStubSettingsBuilder().getTemplateSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createTemplate. */
+    public UnaryCallSettings.Builder<CreateTemplateRequest, Template> createTemplateSettings() {
+      return getStubSettingsBuilder().createTemplateSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateTemplate. */
+    public UnaryCallSettings.Builder<UpdateTemplateRequest, Template> updateTemplateSettings() {
+      return getStubSettingsBuilder().updateTemplateSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteTemplate. */
+    public UnaryCallSettings.Builder<DeleteTemplateRequest, Empty> deleteTemplateSettings() {
+      return getStubSettingsBuilder().deleteTemplateSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listTemplateVersions. */
+    public PagedCallSettings.Builder<
+            ListTemplateVersionsRequest,
+            ListTemplateVersionsResponse,
+            ListTemplateVersionsPagedResponse>
+        listTemplateVersionsSettings() {
+      return getStubSettingsBuilder().listTemplateVersionsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getTemplateVersion. */
+    public UnaryCallSettings.Builder<GetTemplateVersionRequest, TemplateVersion>
+        getTemplateVersionSettings() {
+      return getStubSettingsBuilder().getTemplateVersionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createTemplateVersion. */
+    public UnaryCallSettings.Builder<CreateTemplateVersionRequest, TemplateVersion>
+        createTemplateVersionSettings() {
+      return getStubSettingsBuilder().createTemplateVersionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateTemplateVersion. */
+    public UnaryCallSettings.Builder<UpdateTemplateVersionRequest, TemplateVersion>
+        updateTemplateVersionSettings() {
+      return getStubSettingsBuilder().updateTemplateVersionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteTemplateVersion. */
+    public UnaryCallSettings.Builder<DeleteTemplateVersionRequest, Empty>
+        deleteTemplateVersionSettings() {
+      return getStubSettingsBuilder().deleteTemplateVersionSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to renderTemplateVersion. */
+    public UnaryCallSettings.Builder<RenderTemplateVersionRequest, RenderTemplateVersionResponse>
+        renderTemplateVersionSettings() {
+      return getStubSettingsBuilder().renderTemplateVersionSettings();
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

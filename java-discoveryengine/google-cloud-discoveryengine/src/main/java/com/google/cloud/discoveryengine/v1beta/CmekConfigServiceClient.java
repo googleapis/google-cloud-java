@@ -30,6 +30,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -43,7 +44,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
  *   CmekConfigName name = CmekConfigName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
  *   CmekConfig response = cmekConfigServiceClient.getCmekConfig(name);
@@ -69,7 +70,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCmekConfigAsync(UpdateCmekConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCmekConfigAsync(CmekConfig config)
  *      </ul>
@@ -126,7 +127,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCmekConfigAsync(DeleteCmekConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCmekConfigAsync(CmekConfigName name)
  *           <li><p> deleteCmekConfigAsync(String name)
@@ -143,8 +144,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CmekConfigServiceSettings to
  * create(). For example:
@@ -156,13 +158,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CmekConfigServiceSettings cmekConfigServiceSettings =
  *     CmekConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CmekConfigServiceClient cmekConfigServiceClient =
  *     CmekConfigServiceClient.create(cmekConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmekConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -172,11 +177,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CmekConfigServiceSettings cmekConfigServiceSettings =
  *     CmekConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CmekConfigServiceClient cmekConfigServiceClient =
  *     CmekConfigServiceClient.create(cmekConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmekConfigServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -187,11 +195,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CmekConfigServiceSettings cmekConfigServiceSettings =
  *     CmekConfigServiceSettings.newHttpJsonBuilder().build();
  * CmekConfigServiceClient cmekConfigServiceClient =
  *     CmekConfigServiceClient.create(cmekConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmekConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -200,7 +210,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class CmekConfigServiceClient implements BackgroundResource {
-  private final CmekConfigServiceSettings settings;
+  private final @Nullable CmekConfigServiceSettings settings;
   private final CmekConfigServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -248,7 +258,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final CmekConfigServiceSettings getSettings() {
+  public final @Nullable CmekConfigServiceSettings getSettings() {
     return settings;
   }
 
@@ -279,6 +289,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * conduct location validation on the provided cmekConfig to make sure the key is valid and can be
    * used in the selected location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -286,7 +306,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   CmekConfig config = CmekConfig.newBuilder().build();
    *   CmekConfig response = cmekConfigServiceClient.updateCmekConfigAsync(config).get();
@@ -294,7 +314,6 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param config Required. The CmekConfig resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CmekConfig, UpdateCmekConfigMetadata> updateCmekConfigAsync(
       CmekConfig config) {
@@ -309,6 +328,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * conduct location validation on the provided cmekConfig to make sure the key is valid and can be
    * used in the selected location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -316,7 +345,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   UpdateCmekConfigRequest request =
    *       UpdateCmekConfigRequest.newBuilder()
@@ -328,7 +357,6 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CmekConfig, UpdateCmekConfigMetadata> updateCmekConfigAsync(
       UpdateCmekConfigRequest request) {
@@ -337,7 +365,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions a CMEK key for use in a location of a customer's project. This method will also
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCmekConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CmekConfigServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Provisions a CMEK key for use in a location of a customer's project. This method will also
    * conduct location validation on the provided cmekConfig to make sure the key is valid and can be
    * used in the selected location.
    *
@@ -348,7 +385,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   UpdateCmekConfigRequest request =
    *       UpdateCmekConfigRequest.newBuilder()
@@ -369,7 +406,15 @@ public class CmekConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provisions a CMEK key for use in a location of a customer's project. This method will also
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCmekConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CmekConfigServiceSettings}.
+   *
+   * <p>Provisions a CMEK key for use in a location of a customer's project. This method will also
    * conduct location validation on the provided cmekConfig to make sure the key is valid and can be
    * used in the selected location.
    *
@@ -380,7 +425,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   UpdateCmekConfigRequest request =
    *       UpdateCmekConfigRequest.newBuilder()
@@ -409,7 +454,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   CmekConfigName name = CmekConfigName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
    *   CmekConfig response = cmekConfigServiceClient.getCmekConfig(name);
@@ -425,7 +470,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    *     it exists, a PERMISSION_DENIED error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CmekConfig getCmekConfig(CmekConfigName name) {
+  public final CmekConfig getCmekConfig(@Nullable CmekConfigName name) {
     GetCmekConfigRequest request =
         GetCmekConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCmekConfig(request);
@@ -442,7 +487,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   String name = CmekConfigName.ofProjectLocationName("[PROJECT]", "[LOCATION]").toString();
    *   CmekConfig response = cmekConfigServiceClient.getCmekConfig(name);
@@ -474,7 +519,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   GetCmekConfigRequest request =
    *       GetCmekConfigRequest.newBuilder()
@@ -493,7 +538,13 @@ public class CmekConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [CmekConfig][google.cloud.discoveryengine.v1beta.CmekConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCmekConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CmekConfigServiceSettings}.
+   *
+   * <p>Gets the [CmekConfig][google.cloud.discoveryengine.v1beta.CmekConfig].
    *
    * <p>Sample code:
    *
@@ -502,7 +553,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   GetCmekConfigRequest request =
    *       GetCmekConfigRequest.newBuilder()
@@ -530,7 +581,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ListCmekConfigsResponse response = cmekConfigServiceClient.listCmekConfigs(parent);
@@ -544,7 +595,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    *     regardless of whether or not a CmekConfig exists, a PERMISSION_DENIED error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCmekConfigsResponse listCmekConfigs(LocationName parent) {
+  public final ListCmekConfigsResponse listCmekConfigs(@Nullable LocationName parent) {
     ListCmekConfigsRequest request =
         ListCmekConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -563,7 +614,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ListCmekConfigsResponse response = cmekConfigServiceClient.listCmekConfigs(parent);
@@ -593,7 +644,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   ListCmekConfigsRequest request =
    *       ListCmekConfigsRequest.newBuilder()
@@ -612,7 +663,14 @@ public class CmekConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [CmekConfig][google.cloud.discoveryengine.v1beta.CmekConfig]s with the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listCmekConfigs(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CmekConfigServiceSettings}.
+   *
+   * <p>Lists all the [CmekConfig][google.cloud.discoveryengine.v1beta.CmekConfig]s with the
+   * project.
    *
    * <p>Sample code:
    *
@@ -621,7 +679,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   ListCmekConfigsRequest request =
    *       ListCmekConfigsRequest.newBuilder()
@@ -643,6 +701,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
   /**
    * De-provisions a CmekConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -650,7 +718,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   CmekConfigName name =
    *       CmekConfigName.ofProjectLocationCmekConfigName(
@@ -662,10 +730,9 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the
    *     [CmekConfig][google.cloud.discoveryengine.v1beta.CmekConfig] to delete, such as
    *     `projects/{project}/locations/{location}/cmekConfigs/{cmek_config}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteCmekConfigMetadata> deleteCmekConfigAsync(
-      CmekConfigName name) {
+      @Nullable CmekConfigName name) {
     DeleteCmekConfigRequest request =
         DeleteCmekConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteCmekConfigAsync(request);
@@ -675,6 +742,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
   /**
    * De-provisions a CmekConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -682,7 +759,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   String name = CmekConfigName.ofProjectLocationName("[PROJECT]", "[LOCATION]").toString();
    *   cmekConfigServiceClient.deleteCmekConfigAsync(name).get();
@@ -692,7 +769,6 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the
    *     [CmekConfig][google.cloud.discoveryengine.v1beta.CmekConfig] to delete, such as
    *     `projects/{project}/locations/{location}/cmekConfigs/{cmek_config}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteCmekConfigMetadata> deleteCmekConfigAsync(String name) {
     DeleteCmekConfigRequest request = DeleteCmekConfigRequest.newBuilder().setName(name).build();
@@ -703,6 +779,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
   /**
    * De-provisions a CmekConfig.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -710,7 +796,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   DeleteCmekConfigRequest request =
    *       DeleteCmekConfigRequest.newBuilder()
@@ -724,7 +810,6 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteCmekConfigMetadata> deleteCmekConfigAsync(
       DeleteCmekConfigRequest request) {
@@ -733,7 +818,16 @@ public class CmekConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * De-provisions a CmekConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCmekConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CmekConfigServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>De-provisions a CmekConfig.
    *
    * <p>Sample code:
    *
@@ -742,7 +836,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   DeleteCmekConfigRequest request =
    *       DeleteCmekConfigRequest.newBuilder()
@@ -765,7 +859,15 @@ public class CmekConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * De-provisions a CmekConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCmekConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CmekConfigServiceSettings}.
+   *
+   * <p>De-provisions a CmekConfig.
    *
    * <p>Sample code:
    *
@@ -774,7 +876,7 @@ public class CmekConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmekConfigServiceClient cmekConfigServiceClient = CmekConfigServiceClient.create()) {
    *   DeleteCmekConfigRequest request =
    *       DeleteCmekConfigRequest.newBuilder()

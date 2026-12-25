@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,7 +40,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
  *     GenerativeQuestionServiceClient.create()) {
  *   GenerativeQuestionsFeatureConfig generativeQuestionsFeatureConfig =
@@ -157,8 +158,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * GenerativeQuestionServiceSettings to create(). For example:
@@ -170,13 +172,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GenerativeQuestionServiceSettings generativeQuestionServiceSettings =
  *     GenerativeQuestionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GenerativeQuestionServiceClient generativeQuestionServiceClient =
  *     GenerativeQuestionServiceClient.create(generativeQuestionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * generativeQuestionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -186,11 +191,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GenerativeQuestionServiceSettings generativeQuestionServiceSettings =
  *     GenerativeQuestionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GenerativeQuestionServiceClient generativeQuestionServiceClient =
  *     GenerativeQuestionServiceClient.create(generativeQuestionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * generativeQuestionServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -201,11 +209,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GenerativeQuestionServiceSettings generativeQuestionServiceSettings =
  *     GenerativeQuestionServiceSettings.newHttpJsonBuilder().build();
  * GenerativeQuestionServiceClient generativeQuestionServiceClient =
  *     GenerativeQuestionServiceClient.create(generativeQuestionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * generativeQuestionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -213,7 +223,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GenerativeQuestionServiceClient implements BackgroundResource {
-  private final GenerativeQuestionServiceSettings settings;
+  private final @Nullable GenerativeQuestionServiceSettings settings;
   private final GenerativeQuestionServiceStub stub;
 
   /** Constructs an instance of GenerativeQuestionServiceClient with default settings. */
@@ -255,7 +265,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GenerativeQuestionServiceSettings getSettings() {
+  public final @Nullable GenerativeQuestionServiceSettings getSettings() {
     return settings;
   }
 
@@ -274,7 +284,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   GenerativeQuestionsFeatureConfig generativeQuestionsFeatureConfig =
@@ -313,7 +323,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   UpdateGenerativeQuestionsFeatureConfigRequest request =
@@ -337,7 +347,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manages overal generative question feature state -- enables toggling feature on and off.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateGenerativeQuestionsFeatureConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Manages overal generative question feature state -- enables toggling feature on and off.
    *
    * <p>Sample code:
    *
@@ -346,7 +363,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   UpdateGenerativeQuestionsFeatureConfigRequest request =
@@ -381,7 +398,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   CatalogName catalog = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
@@ -395,7 +412,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final GenerativeQuestionsFeatureConfig getGenerativeQuestionsFeatureConfig(
-      CatalogName catalog) {
+      @Nullable CatalogName catalog) {
     GetGenerativeQuestionsFeatureConfigRequest request =
         GetGenerativeQuestionsFeatureConfigRequest.newBuilder()
             .setCatalog(catalog == null ? null : catalog.toString())
@@ -414,7 +431,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   String catalog = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
@@ -445,7 +462,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   GetGenerativeQuestionsFeatureConfigRequest request =
@@ -467,7 +484,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manages overal generative question feature state -- enables toggling feature on and off.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getGenerativeQuestionsFeatureConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Manages overal generative question feature state -- enables toggling feature on and off.
    *
    * <p>Sample code:
    *
@@ -476,7 +500,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   GetGenerativeQuestionsFeatureConfigRequest request =
@@ -509,7 +533,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
@@ -523,7 +547,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListGenerativeQuestionConfigsResponse listGenerativeQuestionConfigs(
-      CatalogName parent) {
+      @Nullable CatalogName parent) {
     ListGenerativeQuestionConfigsRequest request =
         ListGenerativeQuestionConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -542,7 +566,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
@@ -572,7 +596,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   ListGenerativeQuestionConfigsRequest request =
@@ -594,7 +618,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all questions for a given catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listGenerativeQuestionConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Returns all questions for a given catalog.
    *
    * <p>Sample code:
    *
@@ -603,7 +634,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   ListGenerativeQuestionConfigsRequest request =
@@ -636,7 +667,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   GenerativeQuestionConfig generativeQuestionConfig =
@@ -679,7 +710,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   UpdateGenerativeQuestionConfigRequest request =
@@ -702,7 +733,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows management of individual questions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateGenerativeQuestionConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Allows management of individual questions.
    *
    * <p>Sample code:
    *
@@ -711,7 +749,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   UpdateGenerativeQuestionConfigRequest request =
@@ -744,7 +782,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
@@ -760,7 +798,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateGenerativeQuestionConfigsResponse batchUpdateGenerativeQuestionConfigs(
-      CatalogName parent, List<UpdateGenerativeQuestionConfigRequest> requests) {
+      @Nullable CatalogName parent, List<UpdateGenerativeQuestionConfigRequest> requests) {
     BatchUpdateGenerativeQuestionConfigsRequest request =
         BatchUpdateGenerativeQuestionConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -780,7 +818,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
@@ -816,7 +854,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   BatchUpdateGenerativeQuestionConfigsRequest request =
@@ -839,7 +877,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows management of multiple questions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateGenerativeQuestionConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Allows management of multiple questions.
    *
    * <p>Sample code:
    *
@@ -848,7 +893,7 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GenerativeQuestionServiceClient generativeQuestionServiceClient =
    *     GenerativeQuestionServiceClient.create()) {
    *   BatchUpdateGenerativeQuestionConfigsRequest request =

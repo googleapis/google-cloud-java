@@ -17,7 +17,6 @@
 package com.google.cloud.bigquery;
 
 import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.base.Preconditions.checkState;
 import static java.time.temporal.ChronoUnit.MICROS;
 
 import com.google.api.client.util.Data;
@@ -88,14 +87,14 @@ public class FieldValue implements Serializable {
   /**
    * Returns the attribute of this Field Value.
    *
-   * @return {@link Attribute#PRIMITIVE} if the field is a primitive type ({@link
+   * @return {@link FieldValue.Attribute#PRIMITIVE} if the field is a primitive type ({@link
    *     LegacySQLTypeName#BYTES}, {@link LegacySQLTypeName#BOOLEAN}, {@link
    *     LegacySQLTypeName#STRING}, {@link LegacySQLTypeName#FLOAT}, {@link
    *     LegacySQLTypeName#INTEGER}, {@link LegacySQLTypeName#NUMERIC}, {@link
    *     LegacySQLTypeName#TIMESTAMP}, {@link LegacySQLTypeName#GEOGRAPHY}) or is {@code null}.
-   *     <p>Returns {@link Attribute#REPEATED} if the corresponding field has ({@link
-   *     Field.Mode#REPEATED}) mode. Returns {@link Attribute#RECORD} if the corresponding field is
-   *     a {@link LegacySQLTypeName#RECORD} type.
+   *     <p>Returns {@link FieldValue.Attribute#REPEATED} if the corresponding field has ({@link
+   *     Field.Mode#REPEATED}) mode. Returns {@link FieldValue.Attribute#RECORD} if the
+   *     corresponding field is a {@link LegacySQLTypeName#RECORD} type.
    */
   public Attribute getAttribute() {
     return attribute;
@@ -201,10 +200,16 @@ public class FieldValue implements Serializable {
   @SuppressWarnings("unchecked")
   public boolean getBooleanValue() {
     String stringValue = getStringValue();
-    checkState(
-        stringValue.equalsIgnoreCase("true") || stringValue.equalsIgnoreCase("false"),
-        "Field value is not of boolean type");
-    return Boolean.parseBoolean(stringValue);
+    // Validate both literals explicitly rather than delegating directly to Boolean.parseBoolean,
+    // which silently returns false for non-boolean strings instead of throwing
+    // IllegalStateException.
+    if ("true".equalsIgnoreCase(stringValue)) {
+      return true;
+    }
+    if ("false".equalsIgnoreCase(stringValue)) {
+      return false;
+    }
+    throw new IllegalStateException("Field value is not of boolean type");
   }
 
   /**
@@ -232,9 +237,8 @@ public class FieldValue implements Serializable {
   }
 
   /**
-   * Returns this field's value as a {@code String}, representing a timestamp as an Instant. This
-   * method should only be used if the corresponding field has {@link LegacySQLTypeName#TIMESTAMP}
-   * type.
+   * Returns this field's value as an {@link Instant}. This method should only be used if the
+   * corresponding field has {@link LegacySQLTypeName#TIMESTAMP} type.
    *
    * @throws ClassCastException if the field is not a primitive type
    * @throws NumberFormatException if the field's value could not be converted to {@link Long}
@@ -280,7 +284,7 @@ public class FieldValue implements Serializable {
   /**
    * Returns this field's value as a list of {@link FieldValue}. This method should only be used if
    * the corresponding field has {@link Field.Mode#REPEATED} mode (i.e. {@link #getAttribute()} is
-   * {@link Attribute#REPEATED}).
+   * {@link FieldValue.Attribute#REPEATED}).
    *
    * @throws ClassCastException if the field has not {@link Field.Mode#REPEATED} mode
    * @throws NullPointerException if {@link #isNull()} returns {@code true}
@@ -316,7 +320,7 @@ public class FieldValue implements Serializable {
   /**
    * Returns this field's value as a {@link FieldValueList} instance. This method should only be
    * used if the corresponding field has {@link LegacySQLTypeName#RECORD} type (i.e. {@link
-   * #getAttribute()} is {@link Attribute#RECORD}).
+   * #getAttribute()} is {@link FieldValue.Attribute#RECORD}).
    *
    * @throws ClassCastException if the field is not a {@link LegacySQLTypeName#RECORD} type
    * @throws NullPointerException if {@link #isNull()} returns {@code true}
@@ -357,12 +361,12 @@ public class FieldValue implements Serializable {
   /**
    * Creates an instance of {@code FieldValue}, useful for testing.
    *
-   * <p>If the {@code attribute} is {@link Attribute#PRIMITIVE}, the {@code value} should be the
-   * string representation of the underlying value, eg {@code "123"} for number {@code 123}.
+   * <p>If the {@code attribute} is {@link FieldValue.Attribute#PRIMITIVE}, the {@code value} should
+   * be the string representation of the underlying value, eg {@code "123"} for number {@code 123}.
    *
-   * <p>If the {@code attribute} is {@link Attribute#REPEATED} or {@link Attribute#RECORD}, the
-   * {@code value} should be {@code List} of {@link FieldValue}s or {@link FieldValueList},
-   * respectively.
+   * <p>If the {@code attribute} is {@link FieldValue.Attribute#REPEATED} or {@link
+   * FieldValue.Attribute#RECORD}, the {@code value} should be {@code List} of {@link FieldValue}s
+   * or {@link FieldValueList}, respectively.
    *
    * <p>This method is unstable. See <a
    * href="https://github.com/googleapis/google-cloud-java/pull/2891">this discussion</a> for more
@@ -426,7 +430,7 @@ public class FieldValue implements Serializable {
    *
    * <p>The parameter {@code interval} should be an interval in the canonical format: "[sign]Y-M
    * [sign]D [sign]H:M:S[.F]". More details <a href=
-   * "https://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#canonical_format_3">
+   * "https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-types#canonical_format_3">
    * here</a>
    *
    * @throws IllegalArgumentException if the {@code interval} is not a valid interval
@@ -435,7 +439,8 @@ public class FieldValue implements Serializable {
     // Pattern is [sign]Y-M [sign]D [sign]H:M:S[.F]
     Pattern pattern =
         Pattern.compile(
-            "(?<sign1>[+-])?(?<year>\\d+)-(?<month>\\d+) (?<sign2>[-|+])?(?<day>\\d+) (?<sign3>[-|+])?(?<hours>\\d+):(?<minutes>\\d+):(?<seconds>\\d+)(\\.(?<fraction>\\d+))?");
+            "(?<sign1>[+-])?(?<year>\\d+)-(?<month>\\d+) (?<sign2>[-|+])?(?<day>\\d+)"
+                + " (?<sign3>[-|+])?(?<hours>\\d+):(?<minutes>\\d+):(?<seconds>\\d+)(\\.(?<fraction>\\d+))?");
     Matcher matcher = pattern.matcher(interval);
     if (!matcher.find()) {
       throw new IllegalArgumentException();

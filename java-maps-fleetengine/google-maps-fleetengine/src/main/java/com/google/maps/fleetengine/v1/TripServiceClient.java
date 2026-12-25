@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
  *   CreateTripRequest request =
  *       CreateTripRequest.newBuilder()
@@ -165,8 +166,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TripServiceSettings to
  * create(). For example:
@@ -178,12 +180,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TripServiceSettings tripServiceSettings =
  *     TripServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TripServiceClient tripServiceClient = TripServiceClient.create(tripServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tripServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -193,10 +198,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TripServiceSettings tripServiceSettings =
  *     TripServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TripServiceClient tripServiceClient = TripServiceClient.create(tripServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tripServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -204,7 +212,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TripServiceClient implements BackgroundResource {
-  private final TripServiceSettings settings;
+  private final @Nullable TripServiceSettings settings;
   private final TripServiceStub stub;
 
   /** Constructs an instance of TripServiceClient with default settings. */
@@ -243,7 +251,7 @@ public class TripServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TripServiceSettings getSettings() {
+  public final @Nullable TripServiceSettings getSettings() {
     return settings;
   }
 
@@ -262,7 +270,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   CreateTripRequest request =
    *       CreateTripRequest.newBuilder()
@@ -284,7 +292,13 @@ public class TripServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a trip in the Fleet Engine and returns the new trip.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTrip(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TripServiceSettings}.
+   *
+   * <p>Creates a trip in the Fleet Engine and returns the new trip.
    *
    * <p>Sample code:
    *
@@ -293,7 +307,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   CreateTripRequest request =
    *       CreateTripRequest.newBuilder()
@@ -323,7 +337,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   GetTripRequest request =
    *       GetTripRequest.newBuilder()
@@ -349,7 +363,13 @@ public class TripServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get information about a single trip.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTrip(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link TripServiceSettings}.
+   *
+   * <p>Get information about a single trip.
    *
    * <p>Sample code:
    *
@@ -358,7 +378,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   GetTripRequest request =
    *       GetTripRequest.newBuilder()
@@ -394,7 +414,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   TripName name = TripName.of("[PROVIDER]", "[TRIP]");
    *   tripServiceClient.deleteTrip(name);
@@ -406,7 +426,7 @@ public class TripServiceClient implements BackgroundResource {
    *     which the service account making this call is a member.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteTrip(TripName name) {
+  public final void deleteTrip(@Nullable TripName name) {
     DeleteTripRequest request =
         DeleteTripRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteTrip(request);
@@ -425,7 +445,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   String name = TripName.of("[PROVIDER]", "[TRIP]").toString();
    *   tripServiceClient.deleteTrip(name);
@@ -455,7 +475,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   DeleteTripRequest request =
    *       DeleteTripRequest.newBuilder()
@@ -475,7 +495,13 @@ public class TripServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Trip.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTrip(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TripServiceSettings}.
+   *
+   * <p>Deletes a single Trip.
    *
    * <p>Returns FAILED_PRECONDITION if the Trip is active and assigned to a vehicle.
    *
@@ -486,7 +512,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   DeleteTripRequest request =
    *       DeleteTripRequest.newBuilder()
@@ -514,7 +540,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   ReportBillableTripRequest request =
    *       ReportBillableTripRequest.newBuilder()
@@ -536,7 +562,14 @@ public class TripServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Report billable trip usage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportBillableTrip(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TripServiceSettings}.
+   *
+   * <p>Report billable trip usage.
    *
    * <p>Sample code:
    *
@@ -545,7 +578,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   ReportBillableTripRequest request =
    *       ReportBillableTripRequest.newBuilder()
@@ -575,7 +608,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   SearchTripsRequest request =
    *       SearchTripsRequest.newBuilder()
@@ -611,7 +644,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   SearchTripsRequest request =
    *       SearchTripsRequest.newBuilder()
@@ -638,7 +671,14 @@ public class TripServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get all the trips for a specific vehicle.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchTrips(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TripServiceSettings}.
+   *
+   * <p>Get all the trips for a specific vehicle.
    *
    * <p>Sample code:
    *
@@ -647,7 +687,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   SearchTripsRequest request =
    *       SearchTripsRequest.newBuilder()
@@ -689,7 +729,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   UpdateTripRequest request =
    *       UpdateTripRequest.newBuilder()
@@ -711,7 +751,13 @@ public class TripServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates trip data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTrip(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TripServiceSettings}.
+   *
+   * <p>Updates trip data.
    *
    * <p>Sample code:
    *
@@ -720,7 +766,7 @@ public class TripServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TripServiceClient tripServiceClient = TripServiceClient.create()) {
    *   UpdateTripRequest request =
    *       UpdateTripRequest.newBuilder()
@@ -795,8 +841,8 @@ public class TripServiceClient implements BackgroundResource {
       extends AbstractPage<SearchTripsRequest, SearchTripsResponse, Trip, SearchTripsPage> {
 
     private SearchTripsPage(
-        PageContext<SearchTripsRequest, SearchTripsResponse, Trip> context,
-        SearchTripsResponse response) {
+        @Nullable PageContext<SearchTripsRequest, SearchTripsResponse, Trip> context,
+        @Nullable SearchTripsResponse response) {
       super(context, response);
     }
 
@@ -806,14 +852,14 @@ public class TripServiceClient implements BackgroundResource {
 
     @Override
     protected SearchTripsPage createPage(
-        PageContext<SearchTripsRequest, SearchTripsResponse, Trip> context,
-        SearchTripsResponse response) {
+        @Nullable PageContext<SearchTripsRequest, SearchTripsResponse, Trip> context,
+        @Nullable SearchTripsResponse response) {
       return new SearchTripsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchTripsPage> createPageAsync(
-        PageContext<SearchTripsRequest, SearchTripsResponse, Trip> context,
+        @Nullable PageContext<SearchTripsRequest, SearchTripsResponse, Trip> context,
         ApiFuture<SearchTripsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -827,7 +873,8 @@ public class TripServiceClient implements BackgroundResource {
           SearchTripsPage,
           SearchTripsFixedSizeCollection> {
 
-    private SearchTripsFixedSizeCollection(List<SearchTripsPage> pages, int collectionSize) {
+    private SearchTripsFixedSizeCollection(
+        @Nullable List<SearchTripsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -837,7 +884,7 @@ public class TripServiceClient implements BackgroundResource {
 
     @Override
     protected SearchTripsFixedSizeCollection createCollection(
-        List<SearchTripsPage> pages, int collectionSize) {
+        @Nullable List<SearchTripsPage> pages, int collectionSize) {
       return new SearchTripsFixedSizeCollection(pages, collectionSize);
     }
   }

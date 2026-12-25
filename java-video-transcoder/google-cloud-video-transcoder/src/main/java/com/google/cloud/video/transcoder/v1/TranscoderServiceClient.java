@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   Job job = Job.newBuilder().build();
@@ -228,8 +229,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TranscoderServiceSettings to
  * create(). For example:
@@ -241,13 +243,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TranscoderServiceSettings transcoderServiceSettings =
  *     TranscoderServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TranscoderServiceClient transcoderServiceClient =
  *     TranscoderServiceClient.create(transcoderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * transcoderServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -257,11 +262,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TranscoderServiceSettings transcoderServiceSettings =
  *     TranscoderServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TranscoderServiceClient transcoderServiceClient =
  *     TranscoderServiceClient.create(transcoderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * transcoderServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -272,11 +280,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TranscoderServiceSettings transcoderServiceSettings =
  *     TranscoderServiceSettings.newHttpJsonBuilder().build();
  * TranscoderServiceClient transcoderServiceClient =
  *     TranscoderServiceClient.create(transcoderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * transcoderServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -284,7 +294,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TranscoderServiceClient implements BackgroundResource {
-  private final TranscoderServiceSettings settings;
+  private final @Nullable TranscoderServiceSettings settings;
   private final TranscoderServiceStub stub;
 
   /** Constructs an instance of TranscoderServiceClient with default settings. */
@@ -324,7 +334,7 @@ public class TranscoderServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TranscoderServiceSettings getSettings() {
+  public final @Nullable TranscoderServiceSettings getSettings() {
     return settings;
   }
 
@@ -343,7 +353,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Job job = Job.newBuilder().build();
@@ -356,7 +366,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * @param job Required. Parameters for creating transcoding job.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Job createJob(LocationName parent, Job job) {
+  public final Job createJob(@Nullable LocationName parent, Job job) {
     CreateJobRequest request =
         CreateJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -376,7 +386,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Job job = Job.newBuilder().build();
@@ -405,7 +415,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   CreateJobRequest request =
    *       CreateJobRequest.newBuilder()
@@ -425,7 +435,13 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a job in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranscoderServiceSettings}.
+   *
+   * <p>Creates a job in the specified region.
    *
    * <p>Sample code:
    *
@@ -434,7 +450,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   CreateJobRequest request =
    *       CreateJobRequest.newBuilder()
@@ -462,7 +478,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Job element : transcoderServiceClient.listJobs(parent).iterateAll()) {
@@ -474,7 +490,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * @param parent Required. Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListJobsPagedResponse listJobs(LocationName parent) {
+  public final ListJobsPagedResponse listJobs(@Nullable LocationName parent) {
     ListJobsRequest request =
         ListJobsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listJobs(request);
@@ -491,7 +507,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Job element : transcoderServiceClient.listJobs(parent).iterateAll()) {
@@ -519,7 +535,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -553,7 +569,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -577,7 +593,14 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists jobs in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranscoderServiceSettings}.
+   *
+   * <p>Lists jobs in the specified region.
    *
    * <p>Sample code:
    *
@@ -586,7 +609,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -626,7 +649,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   JobName name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   Job response = transcoderServiceClient.getJob(name);
@@ -637,7 +660,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/jobs/{job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Job getJob(JobName name) {
+  public final Job getJob(@Nullable JobName name) {
     GetJobRequest request =
         GetJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getJob(request);
@@ -654,7 +677,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   Job response = transcoderServiceClient.getJob(name);
@@ -681,7 +704,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   GetJobRequest request =
    *       GetJobRequest.newBuilder()
@@ -700,7 +723,13 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the job data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link TranscoderServiceSettings}.
+   *
+   * <p>Returns the job data.
    *
    * <p>Sample code:
    *
@@ -709,7 +738,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   GetJobRequest request =
    *       GetJobRequest.newBuilder()
@@ -736,7 +765,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   JobName name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   transcoderServiceClient.deleteJob(name);
@@ -747,7 +776,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/jobs/{job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteJob(JobName name) {
+  public final void deleteJob(@Nullable JobName name) {
     DeleteJobRequest request =
         DeleteJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteJob(request);
@@ -764,7 +793,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String name = JobName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   transcoderServiceClient.deleteJob(name);
@@ -791,7 +820,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   DeleteJobRequest request =
    *       DeleteJobRequest.newBuilder()
@@ -811,7 +840,13 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranscoderServiceSettings}.
+   *
+   * <p>Deletes a job.
    *
    * <p>Sample code:
    *
@@ -820,7 +855,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   DeleteJobRequest request =
    *       DeleteJobRequest.newBuilder()
@@ -848,7 +883,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   JobTemplate jobTemplate = JobTemplate.newBuilder().build();
@@ -868,7 +903,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final JobTemplate createJobTemplate(
-      LocationName parent, JobTemplate jobTemplate, String jobTemplateId) {
+      @Nullable LocationName parent, JobTemplate jobTemplate, String jobTemplateId) {
     CreateJobTemplateRequest request =
         CreateJobTemplateRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -889,7 +924,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   JobTemplate jobTemplate = JobTemplate.newBuilder().build();
@@ -930,7 +965,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   CreateJobTemplateRequest request =
    *       CreateJobTemplateRequest.newBuilder()
@@ -951,7 +986,14 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a job template in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJobTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranscoderServiceSettings}.
+   *
+   * <p>Creates a job template in the specified region.
    *
    * <p>Sample code:
    *
@@ -960,7 +1002,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   CreateJobTemplateRequest request =
    *       CreateJobTemplateRequest.newBuilder()
@@ -990,7 +1032,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (JobTemplate element : transcoderServiceClient.listJobTemplates(parent).iterateAll()) {
@@ -1003,7 +1045,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    *     templates. Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListJobTemplatesPagedResponse listJobTemplates(LocationName parent) {
+  public final ListJobTemplatesPagedResponse listJobTemplates(@Nullable LocationName parent) {
     ListJobTemplatesRequest request =
         ListJobTemplatesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1022,7 +1064,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (JobTemplate element : transcoderServiceClient.listJobTemplates(parent).iterateAll()) {
@@ -1052,7 +1094,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   ListJobTemplatesRequest request =
    *       ListJobTemplatesRequest.newBuilder()
@@ -1086,7 +1128,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   ListJobTemplatesRequest request =
    *       ListJobTemplatesRequest.newBuilder()
@@ -1112,7 +1154,14 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists job templates in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranscoderServiceSettings}.
+   *
+   * <p>Lists job templates in the specified region.
    *
    * <p>Sample code:
    *
@@ -1121,7 +1170,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   ListJobTemplatesRequest request =
    *       ListJobTemplatesRequest.newBuilder()
@@ -1163,7 +1212,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   JobTemplateName name = JobTemplateName.of("[PROJECT]", "[LOCATION]", "[JOB_TEMPLATE]");
    *   JobTemplate response = transcoderServiceClient.getJobTemplate(name);
@@ -1174,7 +1223,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/jobTemplates/{job_template}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final JobTemplate getJobTemplate(JobTemplateName name) {
+  public final JobTemplate getJobTemplate(@Nullable JobTemplateName name) {
     GetJobTemplateRequest request =
         GetJobTemplateRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getJobTemplate(request);
@@ -1191,7 +1240,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String name = JobTemplateName.of("[PROJECT]", "[LOCATION]", "[JOB_TEMPLATE]").toString();
    *   JobTemplate response = transcoderServiceClient.getJobTemplate(name);
@@ -1218,7 +1267,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   GetJobTemplateRequest request =
    *       GetJobTemplateRequest.newBuilder()
@@ -1237,7 +1286,13 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the job template data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJobTemplate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranscoderServiceSettings}.
+   *
+   * <p>Returns the job template data.
    *
    * <p>Sample code:
    *
@@ -1246,7 +1301,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   GetJobTemplateRequest request =
    *       GetJobTemplateRequest.newBuilder()
@@ -1274,7 +1329,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   JobTemplateName name = JobTemplateName.of("[PROJECT]", "[LOCATION]", "[JOB_TEMPLATE]");
    *   transcoderServiceClient.deleteJobTemplate(name);
@@ -1285,7 +1340,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/jobTemplates/{job_template}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteJobTemplate(JobTemplateName name) {
+  public final void deleteJobTemplate(@Nullable JobTemplateName name) {
     DeleteJobTemplateRequest request =
         DeleteJobTemplateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1304,7 +1359,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   String name = JobTemplateName.of("[PROJECT]", "[LOCATION]", "[JOB_TEMPLATE]").toString();
    *   transcoderServiceClient.deleteJobTemplate(name);
@@ -1331,7 +1386,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   DeleteJobTemplateRequest request =
    *       DeleteJobTemplateRequest.newBuilder()
@@ -1351,7 +1406,14 @@ public class TranscoderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a job template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteJobTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranscoderServiceSettings}.
+   *
+   * <p>Deletes a job template.
    *
    * <p>Sample code:
    *
@@ -1360,7 +1422,7 @@ public class TranscoderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranscoderServiceClient transcoderServiceClient = TranscoderServiceClient.create()) {
    *   DeleteJobTemplateRequest request =
    *       DeleteJobTemplateRequest.newBuilder()
@@ -1430,7 +1492,8 @@ public class TranscoderServiceClient implements BackgroundResource {
       extends AbstractPage<ListJobsRequest, ListJobsResponse, Job, ListJobsPage> {
 
     private ListJobsPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       super(context, response);
     }
 
@@ -1440,13 +1503,14 @@ public class TranscoderServiceClient implements BackgroundResource {
 
     @Override
     protected ListJobsPage createPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       return new ListJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListJobsPage> createPageAsync(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
         ApiFuture<ListJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1456,7 +1520,7 @@ public class TranscoderServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListJobsRequest, ListJobsResponse, Job, ListJobsPage, ListJobsFixedSizeCollection> {
 
-    private ListJobsFixedSizeCollection(List<ListJobsPage> pages, int collectionSize) {
+    private ListJobsFixedSizeCollection(@Nullable List<ListJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1466,7 +1530,7 @@ public class TranscoderServiceClient implements BackgroundResource {
 
     @Override
     protected ListJobsFixedSizeCollection createCollection(
-        List<ListJobsPage> pages, int collectionSize) {
+        @Nullable List<ListJobsPage> pages, int collectionSize) {
       return new ListJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1500,8 +1564,9 @@ public class TranscoderServiceClient implements BackgroundResource {
           ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate, ListJobTemplatesPage> {
 
     private ListJobTemplatesPage(
-        PageContext<ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate> context,
-        ListJobTemplatesResponse response) {
+        @Nullable PageContext<ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate>
+            context,
+        @Nullable ListJobTemplatesResponse response) {
       super(context, response);
     }
 
@@ -1511,14 +1576,16 @@ public class TranscoderServiceClient implements BackgroundResource {
 
     @Override
     protected ListJobTemplatesPage createPage(
-        PageContext<ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate> context,
-        ListJobTemplatesResponse response) {
+        @Nullable PageContext<ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate>
+            context,
+        @Nullable ListJobTemplatesResponse response) {
       return new ListJobTemplatesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListJobTemplatesPage> createPageAsync(
-        PageContext<ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate> context,
+        @Nullable PageContext<ListJobTemplatesRequest, ListJobTemplatesResponse, JobTemplate>
+            context,
         ApiFuture<ListJobTemplatesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1533,7 +1600,7 @@ public class TranscoderServiceClient implements BackgroundResource {
           ListJobTemplatesFixedSizeCollection> {
 
     private ListJobTemplatesFixedSizeCollection(
-        List<ListJobTemplatesPage> pages, int collectionSize) {
+        @Nullable List<ListJobTemplatesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1543,7 +1610,7 @@ public class TranscoderServiceClient implements BackgroundResource {
 
     @Override
     protected ListJobTemplatesFixedSizeCollection createCollection(
-        List<ListJobTemplatesPage> pages, int collectionSize) {
+        @Nullable List<ListJobTemplatesPage> pages, int collectionSize) {
       return new ListJobTemplatesFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -32,13 +32,14 @@ public class SyncGet {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ForwardingRulesClient forwardingRulesClient = ForwardingRulesClient.create()) {
       GetForwardingRuleRequest request =
           GetForwardingRuleRequest.newBuilder()
               .setForwardingRule("forwardingRule-1429104743")
               .setProject("project-309310695")
               .setRegion("region-934795532")
+              .setView("view3619493")
               .build();
       ForwardingRule response = forwardingRulesClient.get(request);
     }

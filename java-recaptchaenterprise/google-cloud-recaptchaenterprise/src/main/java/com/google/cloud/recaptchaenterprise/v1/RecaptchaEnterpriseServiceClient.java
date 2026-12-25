@@ -46,6 +46,7 @@ import com.google.recaptchaenterprise.v1.FirewallPolicyName;
 import com.google.recaptchaenterprise.v1.GetFirewallPolicyRequest;
 import com.google.recaptchaenterprise.v1.GetKeyRequest;
 import com.google.recaptchaenterprise.v1.GetMetricsRequest;
+import com.google.recaptchaenterprise.v1.GetPolicyRequest;
 import com.google.recaptchaenterprise.v1.IpOverrideData;
 import com.google.recaptchaenterprise.v1.Key;
 import com.google.recaptchaenterprise.v1.KeyName;
@@ -62,6 +63,8 @@ import com.google.recaptchaenterprise.v1.ListRelatedAccountGroupsResponse;
 import com.google.recaptchaenterprise.v1.Metrics;
 import com.google.recaptchaenterprise.v1.MetricsName;
 import com.google.recaptchaenterprise.v1.MigrateKeyRequest;
+import com.google.recaptchaenterprise.v1.Policy;
+import com.google.recaptchaenterprise.v1.PolicyName;
 import com.google.recaptchaenterprise.v1.ProjectName;
 import com.google.recaptchaenterprise.v1.RelatedAccountGroup;
 import com.google.recaptchaenterprise.v1.RelatedAccountGroupMembership;
@@ -76,11 +79,13 @@ import com.google.recaptchaenterprise.v1.SearchRelatedAccountGroupMembershipsReq
 import com.google.recaptchaenterprise.v1.SearchRelatedAccountGroupMembershipsResponse;
 import com.google.recaptchaenterprise.v1.UpdateFirewallPolicyRequest;
 import com.google.recaptchaenterprise.v1.UpdateKeyRequest;
+import com.google.recaptchaenterprise.v1.UpdatePolicyRequest;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -94,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
  *     RecaptchaEnterpriseServiceClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -366,6 +371,43 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> GetPolicy</td>
+ *      <td><p> Get the policy for a key.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getPolicy(GetPolicyRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getPolicy(PolicyName name)
+ *           <li><p> getPolicy(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getPolicyCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdatePolicy</td>
+ *      <td><p> Updates the policy for a key.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updatePolicy(UpdatePolicyRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updatePolicy(Policy policy, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updatePolicyCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateFirewallPolicy</td>
  *      <td><p> Creates a new FirewallPolicy, specifying conditions at which reCAPTCHA Enterprise actions can be executed. A project may have a maximum of 1000 policies.</td>
  *      <td>
@@ -544,8 +586,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RecaptchaEnterpriseServiceSettings to create(). For example:
@@ -557,13 +600,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RecaptchaEnterpriseServiceSettings recaptchaEnterpriseServiceSettings =
  *     RecaptchaEnterpriseServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
  *     RecaptchaEnterpriseServiceClient.create(recaptchaEnterpriseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recaptchaEnterpriseServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -573,11 +619,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RecaptchaEnterpriseServiceSettings recaptchaEnterpriseServiceSettings =
  *     RecaptchaEnterpriseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
  *     RecaptchaEnterpriseServiceClient.create(recaptchaEnterpriseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recaptchaEnterpriseServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -585,7 +634,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
-  private final RecaptchaEnterpriseServiceSettings settings;
+  private final @Nullable RecaptchaEnterpriseServiceSettings settings;
   private final RecaptchaEnterpriseServiceStub stub;
 
   /** Constructs an instance of RecaptchaEnterpriseServiceClient with default settings. */
@@ -627,7 +676,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RecaptchaEnterpriseServiceSettings getSettings() {
+  public final @Nullable RecaptchaEnterpriseServiceSettings getSettings() {
     return settings;
   }
 
@@ -646,7 +695,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -660,7 +709,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @param assessment Required. The assessment details.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Assessment createAssessment(ProjectName parent, Assessment assessment) {
+  public final Assessment createAssessment(@Nullable ProjectName parent, Assessment assessment) {
     CreateAssessmentRequest request =
         CreateAssessmentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -680,7 +729,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -711,7 +760,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   CreateAssessmentRequest request =
@@ -732,7 +781,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Assessment of the likelihood an event is legitimate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAssessment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Creates an Assessment of the likelihood an event is legitimate.
    *
    * <p>Sample code:
    *
@@ -741,7 +797,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   CreateAssessmentRequest request =
@@ -772,7 +828,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   AssessmentName name = AssessmentName.of("[PROJECT]", "[ASSESSMENT]");
@@ -791,7 +847,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AnnotateAssessmentResponse annotateAssessment(
-      AssessmentName name, AnnotateAssessmentRequest.Annotation annotation) {
+      @Nullable AssessmentName name, AnnotateAssessmentRequest.Annotation annotation) {
     AnnotateAssessmentRequest request =
         AnnotateAssessmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -812,7 +868,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = AssessmentName.of("[PROJECT]", "[ASSESSMENT]").toString();
@@ -849,7 +905,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   AnnotateAssessmentRequest request =
@@ -875,7 +931,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Annotates a previously created Assessment to provide additional information on whether the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code annotateAssessment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Annotates a previously created Assessment to provide additional information on whether the
    * event turned out to be authentic or fraudulent.
    *
    * <p>Sample code:
@@ -885,7 +948,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   AnnotateAssessmentRequest request =
@@ -920,7 +983,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -934,7 +997,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @param key Required. Information to create a reCAPTCHA Enterprise key.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Key createKey(ProjectName parent, Key key) {
+  public final Key createKey(@Nullable ProjectName parent, Key key) {
     CreateKeyRequest request =
         CreateKeyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -954,7 +1017,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -984,7 +1047,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   CreateKeyRequest request =
@@ -1005,7 +1068,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new reCAPTCHA Enterprise key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Creates a new reCAPTCHA Enterprise key.
    *
    * <p>Sample code:
    *
@@ -1014,7 +1083,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   CreateKeyRequest request =
@@ -1044,7 +1113,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -1058,7 +1127,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     format `projects/{project}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListKeysPagedResponse listKeys(ProjectName parent) {
+  public final ListKeysPagedResponse listKeys(@Nullable ProjectName parent) {
     ListKeysRequest request =
         ListKeysRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listKeys(request);
@@ -1075,7 +1144,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -1105,7 +1174,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListKeysRequest request =
@@ -1138,7 +1207,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListKeysRequest request =
@@ -1162,7 +1231,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all keys that belong to a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Returns the list of all keys that belong to a project.
    *
    * <p>Sample code:
    *
@@ -1171,7 +1247,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListKeysRequest request =
@@ -1212,7 +1288,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   KeyName key = KeyName.of("[PROJECT]", "[KEY]");
@@ -1225,7 +1301,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/keys/{key}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RetrieveLegacySecretKeyResponse retrieveLegacySecretKey(KeyName key) {
+  public final RetrieveLegacySecretKeyResponse retrieveLegacySecretKey(@Nullable KeyName key) {
     RetrieveLegacySecretKeyRequest request =
         RetrieveLegacySecretKeyRequest.newBuilder()
             .setKey(key == null ? null : key.toString())
@@ -1245,7 +1321,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String key = KeyName.of("[PROJECT]", "[KEY]").toString();
@@ -1276,7 +1352,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   RetrieveLegacySecretKeyRequest request =
@@ -1298,8 +1374,15 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the secret key related to the specified public key. You must use the legacy secret key
-   * only in a 3rd party integration with legacy reCAPTCHA.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code retrieveLegacySecretKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Returns the secret key related to the specified public key. You must use the legacy secret
+   * key only in a 3rd party integration with legacy reCAPTCHA.
    *
    * <p>Sample code:
    *
@@ -1308,7 +1391,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   RetrieveLegacySecretKeyRequest request =
@@ -1338,7 +1421,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[KEY]");
@@ -1350,7 +1433,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/keys/{key}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Key getKey(KeyName name) {
+  public final Key getKey(@Nullable KeyName name) {
     GetKeyRequest request =
         GetKeyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getKey(request);
@@ -1367,7 +1450,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[KEY]").toString();
@@ -1395,7 +1478,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   GetKeyRequest request =
@@ -1413,7 +1496,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getKey(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Returns the specified key.
    *
    * <p>Sample code:
    *
@@ -1422,7 +1511,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   GetKeyRequest request =
@@ -1448,7 +1537,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   Key key = Key.newBuilder().build();
@@ -1479,7 +1568,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   UpdateKeyRequest request =
@@ -1500,7 +1589,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Updates the specified key.
    *
    * <p>Sample code:
    *
@@ -1509,7 +1604,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   UpdateKeyRequest request =
@@ -1539,7 +1634,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[KEY]");
@@ -1551,7 +1646,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/keys/{key}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteKey(KeyName name) {
+  public final void deleteKey(@Nullable KeyName name) {
     DeleteKeyRequest request =
         DeleteKeyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteKey(request);
@@ -1568,7 +1663,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[KEY]").toString();
@@ -1596,7 +1691,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   DeleteKeyRequest request =
@@ -1616,7 +1711,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Deletes the specified key.
    *
    * <p>Sample code:
    *
@@ -1625,7 +1726,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   DeleteKeyRequest request =
@@ -1657,7 +1758,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   MigrateKeyRequest request =
@@ -1678,10 +1779,16 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Migrates an existing key from reCAPTCHA to reCAPTCHA Enterprise. Once a key is migrated, it can
-   * be used from either product. SiteVerify requests are billed as CreateAssessment calls. You must
-   * be authenticated as one of the current owners of the reCAPTCHA Key, and your user must have the
-   * reCAPTCHA Enterprise Admin IAM role in the destination project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code migrateKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Migrates an existing key from reCAPTCHA to reCAPTCHA Enterprise. Once a key is migrated, it
+   * can be used from either product. SiteVerify requests are billed as CreateAssessment calls. You
+   * must be authenticated as one of the current owners of the reCAPTCHA Key, and your user must
+   * have the reCAPTCHA Enterprise Admin IAM role in the destination project.
    *
    * <p>Sample code:
    *
@@ -1690,7 +1797,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   MigrateKeyRequest request =
@@ -1726,7 +1833,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[KEY]");
@@ -1741,7 +1848,8 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @param ipOverrideData Required. IP override added to the key.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AddIpOverrideResponse addIpOverride(KeyName name, IpOverrideData ipOverrideData) {
+  public final AddIpOverrideResponse addIpOverride(
+      @Nullable KeyName name, IpOverrideData ipOverrideData) {
     AddIpOverrideRequest request =
         AddIpOverrideRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1767,7 +1875,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[KEY]").toString();
@@ -1805,7 +1913,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   AddIpOverrideRequest request =
@@ -1826,7 +1934,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds an IP override to a key. The following restrictions hold:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addIpOverride(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Adds an IP override to a key. The following restrictions hold:
    *
    * <ul>
    *   <li>The maximum number of IP overrides per key is 1000.
@@ -1841,7 +1955,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   AddIpOverrideRequest request =
@@ -1877,7 +1991,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[KEY]");
@@ -1893,7 +2007,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RemoveIpOverrideResponse removeIpOverride(
-      KeyName name, IpOverrideData ipOverrideData) {
+      @Nullable KeyName name, IpOverrideData ipOverrideData) {
     RemoveIpOverrideRequest request =
         RemoveIpOverrideRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1919,7 +2033,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[KEY]").toString();
@@ -1961,7 +2075,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   RemoveIpOverrideRequest request =
@@ -1983,7 +2097,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes an IP override from a key. The following restrictions hold:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeIpOverride(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Removes an IP override from a key. The following restrictions hold:
    *
    * <ul>
    *   <li>If the IP isn't found in an existing IP override, a `NOT_FOUND` error is returned.
@@ -1998,7 +2119,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   RemoveIpOverrideRequest request =
@@ -2029,7 +2150,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   KeyName parent = KeyName.of("[PROJECT]", "[KEY]");
@@ -2044,7 +2165,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/keys/{key}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListIpOverridesPagedResponse listIpOverrides(KeyName parent) {
+  public final ListIpOverridesPagedResponse listIpOverrides(@Nullable KeyName parent) {
     ListIpOverridesRequest request =
         ListIpOverridesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2063,7 +2184,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = KeyName.of("[PROJECT]", "[KEY]").toString();
@@ -2094,7 +2215,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListIpOverridesRequest request =
@@ -2128,7 +2249,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListIpOverridesRequest request =
@@ -2153,7 +2274,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all IP overrides for a key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIpOverrides(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Lists all IP overrides for a key.
    *
    * <p>Sample code:
    *
@@ -2162,7 +2290,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListIpOverridesRequest request =
@@ -2203,7 +2331,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   MetricsName name = MetricsName.of("[PROJECT]", "[KEY]");
@@ -2215,7 +2343,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/keys/{key}/metrics`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Metrics getMetrics(MetricsName name) {
+  public final Metrics getMetrics(@Nullable MetricsName name) {
     GetMetricsRequest request =
         GetMetricsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMetrics(request);
@@ -2232,7 +2360,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = MetricsName.of("[PROJECT]", "[KEY]").toString();
@@ -2260,7 +2388,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   GetMetricsRequest request =
@@ -2280,7 +2408,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get some aggregated metrics for a Key. This data can be used to build dashboards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMetrics(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Get some aggregated metrics for a Key. This data can be used to build dashboards.
    *
    * <p>Sample code:
    *
@@ -2289,7 +2423,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   GetMetricsRequest request =
@@ -2309,6 +2443,225 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Get the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   PolicyName name = PolicyName.of("[PROJECT]", "[KEY]");
+   *   Policy response = recaptchaEnterpriseServiceClient.getPolicy(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the policy to get, in the format
+   *     `projects/{project}/keys/{key}/policy`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Policy getPolicy(@Nullable PolicyName name) {
+    GetPolicyRequest request =
+        GetPolicyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getPolicy(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Get the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   String name = PolicyName.of("[PROJECT]", "[KEY]").toString();
+   *   Policy response = recaptchaEnterpriseServiceClient.getPolicy(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the policy to get, in the format
+   *     `projects/{project}/keys/{key}/policy`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Policy getPolicy(String name) {
+    GetPolicyRequest request = GetPolicyRequest.newBuilder().setName(name).build();
+    return getPolicy(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Get the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   GetPolicyRequest request =
+   *       GetPolicyRequest.newBuilder()
+   *           .setName(PolicyName.of("[PROJECT]", "[KEY]").toString())
+   *           .build();
+   *   Policy response = recaptchaEnterpriseServiceClient.getPolicy(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Policy getPolicy(GetPolicyRequest request) {
+    return getPolicyCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Get the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   GetPolicyRequest request =
+   *       GetPolicyRequest.newBuilder()
+   *           .setName(PolicyName.of("[PROJECT]", "[KEY]").toString())
+   *           .build();
+   *   ApiFuture<Policy> future =
+   *       recaptchaEnterpriseServiceClient.getPolicyCallable().futureCall(request);
+   *   // Do something.
+   *   Policy response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetPolicyRequest, Policy> getPolicyCallable() {
+    return stub.getPolicyCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   Policy policy = Policy.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   Policy response = recaptchaEnterpriseServiceClient.updatePolicy(policy, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param policy Required. The Policy's name is used to identify the policy to update, in the
+   *     format `projects/{project}/keys/{key}/policy`.
+   * @param updateMask Optional. The mask to control which fields of the policy get updated. If the
+   *     mask is not present, all fields are updated.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Policy updatePolicy(Policy policy, FieldMask updateMask) {
+    UpdatePolicyRequest request =
+        UpdatePolicyRequest.newBuilder().setPolicy(policy).setUpdateMask(updateMask).build();
+    return updatePolicy(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   UpdatePolicyRequest request =
+   *       UpdatePolicyRequest.newBuilder()
+   *           .setPolicy(Policy.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   Policy response = recaptchaEnterpriseServiceClient.updatePolicy(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Policy updatePolicy(UpdatePolicyRequest request) {
+    return updatePolicyCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Updates the policy for a key.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
+   *     RecaptchaEnterpriseServiceClient.create()) {
+   *   UpdatePolicyRequest request =
+   *       UpdatePolicyRequest.newBuilder()
+   *           .setPolicy(Policy.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Policy> future =
+   *       recaptchaEnterpriseServiceClient.updatePolicyCallable().futureCall(request);
+   *   // Do something.
+   *   Policy response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdatePolicyRequest, Policy> updatePolicyCallable() {
+    return stub.updatePolicyCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Creates a new FirewallPolicy, specifying conditions at which reCAPTCHA Enterprise actions can
    * be executed. A project may have a maximum of 1000 policies.
    *
@@ -2319,7 +2672,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -2335,7 +2688,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FirewallPolicy createFirewallPolicy(
-      ProjectName parent, FirewallPolicy firewallPolicy) {
+      @Nullable ProjectName parent, FirewallPolicy firewallPolicy) {
     CreateFirewallPolicyRequest request =
         CreateFirewallPolicyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2356,7 +2709,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -2392,7 +2745,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   CreateFirewallPolicyRequest request =
@@ -2413,8 +2766,15 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FirewallPolicy, specifying conditions at which reCAPTCHA Enterprise actions can
-   * be executed. A project may have a maximum of 1000 policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFirewallPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Creates a new FirewallPolicy, specifying conditions at which reCAPTCHA Enterprise actions
+   * can be executed. A project may have a maximum of 1000 policies.
    *
    * <p>Sample code:
    *
@@ -2423,7 +2783,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   CreateFirewallPolicyRequest request =
@@ -2454,7 +2814,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -2469,7 +2829,8 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFirewallPoliciesPagedResponse listFirewallPolicies(ProjectName parent) {
+  public final ListFirewallPoliciesPagedResponse listFirewallPolicies(
+      @Nullable ProjectName parent) {
     ListFirewallPoliciesRequest request =
         ListFirewallPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2488,7 +2849,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -2520,7 +2881,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListFirewallPoliciesRequest request =
@@ -2555,7 +2916,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListFirewallPoliciesRequest request =
@@ -2580,7 +2941,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all firewall policies that belong to a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFirewallPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Returns the list of all firewall policies that belong to a project.
    *
    * <p>Sample code:
    *
@@ -2589,7 +2957,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListFirewallPoliciesRequest request =
@@ -2630,7 +2998,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   FirewallPolicyName name = FirewallPolicyName.of("[PROJECT]", "[FIREWALLPOLICY]");
@@ -2642,7 +3010,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/firewallpolicies/{firewallpolicy}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FirewallPolicy getFirewallPolicy(FirewallPolicyName name) {
+  public final FirewallPolicy getFirewallPolicy(@Nullable FirewallPolicyName name) {
     GetFirewallPolicyRequest request =
         GetFirewallPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2661,7 +3029,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = FirewallPolicyName.of("[PROJECT]", "[FIREWALLPOLICY]").toString();
@@ -2689,7 +3057,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   GetFirewallPolicyRequest request =
@@ -2709,7 +3077,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified firewall policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFirewallPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Returns the specified firewall policy.
    *
    * <p>Sample code:
    *
@@ -2718,7 +3093,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   GetFirewallPolicyRequest request =
@@ -2747,7 +3122,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   FirewallPolicy firewallPolicy = FirewallPolicy.newBuilder().build();
@@ -2783,7 +3158,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   UpdateFirewallPolicyRequest request =
@@ -2804,7 +3179,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified firewall policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFirewallPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Updates the specified firewall policy.
    *
    * <p>Sample code:
    *
@@ -2813,7 +3195,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   UpdateFirewallPolicyRequest request =
@@ -2844,7 +3226,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   FirewallPolicyName name = FirewallPolicyName.of("[PROJECT]", "[FIREWALLPOLICY]");
@@ -2856,7 +3238,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     `projects/{project}/firewallpolicies/{firewallpolicy}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteFirewallPolicy(FirewallPolicyName name) {
+  public final void deleteFirewallPolicy(@Nullable FirewallPolicyName name) {
     DeleteFirewallPolicyRequest request =
         DeleteFirewallPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2875,7 +3257,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String name = FirewallPolicyName.of("[PROJECT]", "[FIREWALLPOLICY]").toString();
@@ -2904,7 +3286,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   DeleteFirewallPolicyRequest request =
@@ -2924,7 +3306,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified firewall policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFirewallPolicy(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Deletes the specified firewall policy.
    *
    * <p>Sample code:
    *
@@ -2933,7 +3322,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   DeleteFirewallPolicyRequest request =
@@ -2962,7 +3351,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -2979,7 +3368,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ReorderFirewallPoliciesResponse reorderFirewallPolicies(
-      ProjectName parent, List<String> names) {
+      @Nullable ProjectName parent, List<String> names) {
     ReorderFirewallPoliciesRequest request =
         ReorderFirewallPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2999,7 +3388,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -3033,7 +3422,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ReorderFirewallPoliciesRequest request =
@@ -3056,7 +3445,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reorders all firewall policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reorderFirewallPolicies(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Reorders all firewall policies.
    *
    * <p>Sample code:
    *
@@ -3065,7 +3461,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ReorderFirewallPoliciesRequest request =
@@ -3096,7 +3492,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -3111,7 +3507,8 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    *     format `projects/{project}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRelatedAccountGroupsPagedResponse listRelatedAccountGroups(ProjectName parent) {
+  public final ListRelatedAccountGroupsPagedResponse listRelatedAccountGroups(
+      @Nullable ProjectName parent) {
     ListRelatedAccountGroupsRequest request =
         ListRelatedAccountGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3130,7 +3527,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -3162,7 +3559,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListRelatedAccountGroupsRequest request =
@@ -3197,7 +3594,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListRelatedAccountGroupsRequest request =
@@ -3224,7 +3621,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List groups of related accounts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRelatedAccountGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>List groups of related accounts.
    *
    * <p>Sample code:
    *
@@ -3233,7 +3637,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListRelatedAccountGroupsRequest request =
@@ -3274,7 +3678,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   RelatedAccountGroupName parent =
@@ -3293,7 +3697,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListRelatedAccountGroupMembershipsPagedResponse listRelatedAccountGroupMemberships(
-      RelatedAccountGroupName parent) {
+      @Nullable RelatedAccountGroupName parent) {
     ListRelatedAccountGroupMembershipsRequest request =
         ListRelatedAccountGroupMembershipsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3312,7 +3716,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String parent = RelatedAccountGroupName.of("[PROJECT]", "[RELATEDACCOUNTGROUP]").toString();
@@ -3347,7 +3751,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListRelatedAccountGroupMembershipsRequest request =
@@ -3385,7 +3789,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListRelatedAccountGroupMembershipsRequest request =
@@ -3415,7 +3819,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get memberships in a group of related accounts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRelatedAccountGroupMemberships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Get memberships in a group of related accounts.
    *
    * <p>Sample code:
    *
@@ -3424,7 +3835,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ListRelatedAccountGroupMembershipsRequest request =
@@ -3470,7 +3881,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   ProjectName project = ProjectName.of("[PROJECT]");
@@ -3493,7 +3904,8 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchRelatedAccountGroupMembershipsPagedResponse
-      searchRelatedAccountGroupMemberships(ProjectName project, ByteString hashedAccountId) {
+      searchRelatedAccountGroupMemberships(
+          @Nullable ProjectName project, ByteString hashedAccountId) {
     SearchRelatedAccountGroupMembershipsRequest request =
         SearchRelatedAccountGroupMembershipsRequest.newBuilder()
             .setProject(project == null ? null : project.toString())
@@ -3513,7 +3925,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   String project = ProjectName.of("[PROJECT]").toString();
@@ -3556,7 +3968,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   SearchRelatedAccountGroupMembershipsRequest request =
@@ -3595,7 +4007,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   SearchRelatedAccountGroupMembershipsRequest request =
@@ -3626,7 +4038,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search group memberships related to a given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchRelatedAccountGroupMemberships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecaptchaEnterpriseServiceSettings}.
+   *
+   * <p>Search group memberships related to a given account.
    *
    * <p>Sample code:
    *
@@ -3635,7 +4054,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecaptchaEnterpriseServiceClient recaptchaEnterpriseServiceClient =
    *     RecaptchaEnterpriseServiceClient.create()) {
    *   SearchRelatedAccountGroupMembershipsRequest request =
@@ -3723,7 +4142,8 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
       extends AbstractPage<ListKeysRequest, ListKeysResponse, Key, ListKeysPage> {
 
     private ListKeysPage(
-        PageContext<ListKeysRequest, ListKeysResponse, Key> context, ListKeysResponse response) {
+        @Nullable PageContext<ListKeysRequest, ListKeysResponse, Key> context,
+        @Nullable ListKeysResponse response) {
       super(context, response);
     }
 
@@ -3733,13 +4153,14 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListKeysPage createPage(
-        PageContext<ListKeysRequest, ListKeysResponse, Key> context, ListKeysResponse response) {
+        @Nullable PageContext<ListKeysRequest, ListKeysResponse, Key> context,
+        @Nullable ListKeysResponse response) {
       return new ListKeysPage(context, response);
     }
 
     @Override
     public ApiFuture<ListKeysPage> createPageAsync(
-        PageContext<ListKeysRequest, ListKeysResponse, Key> context,
+        @Nullable PageContext<ListKeysRequest, ListKeysResponse, Key> context,
         ApiFuture<ListKeysResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3749,7 +4170,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListKeysRequest, ListKeysResponse, Key, ListKeysPage, ListKeysFixedSizeCollection> {
 
-    private ListKeysFixedSizeCollection(List<ListKeysPage> pages, int collectionSize) {
+    private ListKeysFixedSizeCollection(@Nullable List<ListKeysPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3759,7 +4180,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListKeysFixedSizeCollection createCollection(
-        List<ListKeysPage> pages, int collectionSize) {
+        @Nullable List<ListKeysPage> pages, int collectionSize) {
       return new ListKeysFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3793,8 +4214,9 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData, ListIpOverridesPage> {
 
     private ListIpOverridesPage(
-        PageContext<ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData> context,
-        ListIpOverridesResponse response) {
+        @Nullable PageContext<ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData>
+            context,
+        @Nullable ListIpOverridesResponse response) {
       super(context, response);
     }
 
@@ -3804,14 +4226,16 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListIpOverridesPage createPage(
-        PageContext<ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData> context,
-        ListIpOverridesResponse response) {
+        @Nullable PageContext<ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData>
+            context,
+        @Nullable ListIpOverridesResponse response) {
       return new ListIpOverridesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIpOverridesPage> createPageAsync(
-        PageContext<ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData> context,
+        @Nullable PageContext<ListIpOverridesRequest, ListIpOverridesResponse, IpOverrideData>
+            context,
         ApiFuture<ListIpOverridesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3826,7 +4250,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListIpOverridesFixedSizeCollection> {
 
     private ListIpOverridesFixedSizeCollection(
-        List<ListIpOverridesPage> pages, int collectionSize) {
+        @Nullable List<ListIpOverridesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3836,7 +4260,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListIpOverridesFixedSizeCollection createCollection(
-        List<ListIpOverridesPage> pages, int collectionSize) {
+        @Nullable List<ListIpOverridesPage> pages, int collectionSize) {
       return new ListIpOverridesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3874,9 +4298,10 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListFirewallPoliciesPage> {
 
     private ListFirewallPoliciesPage(
-        PageContext<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse, FirewallPolicy>
+        @Nullable
+            PageContext<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse, FirewallPolicy>
             context,
-        ListFirewallPoliciesResponse response) {
+        @Nullable ListFirewallPoliciesResponse response) {
       super(context, response);
     }
 
@@ -3886,15 +4311,17 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListFirewallPoliciesPage createPage(
-        PageContext<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse, FirewallPolicy>
+        @Nullable
+            PageContext<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse, FirewallPolicy>
             context,
-        ListFirewallPoliciesResponse response) {
+        @Nullable ListFirewallPoliciesResponse response) {
       return new ListFirewallPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFirewallPoliciesPage> createPageAsync(
-        PageContext<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse, FirewallPolicy>
+        @Nullable
+            PageContext<ListFirewallPoliciesRequest, ListFirewallPoliciesResponse, FirewallPolicy>
             context,
         ApiFuture<ListFirewallPoliciesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -3910,7 +4337,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListFirewallPoliciesFixedSizeCollection> {
 
     private ListFirewallPoliciesFixedSizeCollection(
-        List<ListFirewallPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListFirewallPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3920,7 +4347,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListFirewallPoliciesFixedSizeCollection createCollection(
-        List<ListFirewallPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListFirewallPoliciesPage> pages, int collectionSize) {
       return new ListFirewallPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3961,12 +4388,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListRelatedAccountGroupsPage> {
 
     private ListRelatedAccountGroupsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRelatedAccountGroupsRequest,
                 ListRelatedAccountGroupsResponse,
                 RelatedAccountGroup>
             context,
-        ListRelatedAccountGroupsResponse response) {
+        @Nullable ListRelatedAccountGroupsResponse response) {
       super(context, response);
     }
 
@@ -3976,18 +4404,20 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListRelatedAccountGroupsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRelatedAccountGroupsRequest,
                 ListRelatedAccountGroupsResponse,
                 RelatedAccountGroup>
             context,
-        ListRelatedAccountGroupsResponse response) {
+        @Nullable ListRelatedAccountGroupsResponse response) {
       return new ListRelatedAccountGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRelatedAccountGroupsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRelatedAccountGroupsRequest,
                 ListRelatedAccountGroupsResponse,
                 RelatedAccountGroup>
@@ -4006,7 +4436,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListRelatedAccountGroupsFixedSizeCollection> {
 
     private ListRelatedAccountGroupsFixedSizeCollection(
-        List<ListRelatedAccountGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListRelatedAccountGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4016,7 +4446,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListRelatedAccountGroupsFixedSizeCollection createCollection(
-        List<ListRelatedAccountGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListRelatedAccountGroupsPage> pages, int collectionSize) {
       return new ListRelatedAccountGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4059,12 +4489,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListRelatedAccountGroupMembershipsPage> {
 
     private ListRelatedAccountGroupMembershipsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRelatedAccountGroupMembershipsRequest,
                 ListRelatedAccountGroupMembershipsResponse,
                 RelatedAccountGroupMembership>
             context,
-        ListRelatedAccountGroupMembershipsResponse response) {
+        @Nullable ListRelatedAccountGroupMembershipsResponse response) {
       super(context, response);
     }
 
@@ -4074,18 +4505,20 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListRelatedAccountGroupMembershipsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRelatedAccountGroupMembershipsRequest,
                 ListRelatedAccountGroupMembershipsResponse,
                 RelatedAccountGroupMembership>
             context,
-        ListRelatedAccountGroupMembershipsResponse response) {
+        @Nullable ListRelatedAccountGroupMembershipsResponse response) {
       return new ListRelatedAccountGroupMembershipsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRelatedAccountGroupMembershipsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRelatedAccountGroupMembershipsRequest,
                 ListRelatedAccountGroupMembershipsResponse,
                 RelatedAccountGroupMembership>
@@ -4104,7 +4537,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           ListRelatedAccountGroupMembershipsFixedSizeCollection> {
 
     private ListRelatedAccountGroupMembershipsFixedSizeCollection(
-        List<ListRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4114,7 +4547,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected ListRelatedAccountGroupMembershipsFixedSizeCollection createCollection(
-        List<ListRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
       return new ListRelatedAccountGroupMembershipsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4157,12 +4590,13 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           SearchRelatedAccountGroupMembershipsPage> {
 
     private SearchRelatedAccountGroupMembershipsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchRelatedAccountGroupMembershipsRequest,
                 SearchRelatedAccountGroupMembershipsResponse,
                 RelatedAccountGroupMembership>
             context,
-        SearchRelatedAccountGroupMembershipsResponse response) {
+        @Nullable SearchRelatedAccountGroupMembershipsResponse response) {
       super(context, response);
     }
 
@@ -4172,18 +4606,20 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected SearchRelatedAccountGroupMembershipsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchRelatedAccountGroupMembershipsRequest,
                 SearchRelatedAccountGroupMembershipsResponse,
                 RelatedAccountGroupMembership>
             context,
-        SearchRelatedAccountGroupMembershipsResponse response) {
+        @Nullable SearchRelatedAccountGroupMembershipsResponse response) {
       return new SearchRelatedAccountGroupMembershipsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchRelatedAccountGroupMembershipsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchRelatedAccountGroupMembershipsRequest,
                 SearchRelatedAccountGroupMembershipsResponse,
                 RelatedAccountGroupMembership>
@@ -4202,7 +4638,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
           SearchRelatedAccountGroupMembershipsFixedSizeCollection> {
 
     private SearchRelatedAccountGroupMembershipsFixedSizeCollection(
-        List<SearchRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
+        @Nullable List<SearchRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4212,7 +4648,7 @@ public class RecaptchaEnterpriseServiceClient implements BackgroundResource {
 
     @Override
     protected SearchRelatedAccountGroupMembershipsFixedSizeCollection createCollection(
-        List<SearchRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
+        @Nullable List<SearchRelatedAccountGroupMembershipsPage> pages, int collectionSize) {
       return new SearchRelatedAccountGroupMembershipsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -22,6 +22,7 @@ import com.google.cloud.documentai.v1beta3.DocumentProcessorServiceClient;
 import com.google.cloud.documentai.v1beta3.DocumentSchema;
 import com.google.cloud.documentai.v1beta3.ProcessorName;
 import com.google.cloud.documentai.v1beta3.ProcessorVersion;
+import com.google.cloud.documentai.v1beta3.ProcessorVersionOverrides;
 import com.google.cloud.documentai.v1beta3.TrainProcessorVersionRequest;
 import com.google.longrunning.Operation;
 
@@ -36,7 +37,7 @@ public class AsyncTrainProcessorVersion {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (DocumentProcessorServiceClient documentProcessorServiceClient =
         DocumentProcessorServiceClient.create()) {
       TrainProcessorVersionRequest request =
@@ -46,6 +47,7 @@ public class AsyncTrainProcessorVersion {
               .setDocumentSchema(DocumentSchema.newBuilder().build())
               .setInputData(TrainProcessorVersionRequest.InputData.newBuilder().build())
               .setBaseProcessorVersion("baseProcessorVersion337709271")
+              .setProcessorVersionOverrides(ProcessorVersionOverrides.newBuilder().build())
               .build();
       ApiFuture<Operation> future =
           documentProcessorServiceClient.trainProcessorVersionCallable().futureCall(request);

@@ -17,6 +17,8 @@
 package com.google.cloud.dataform.v1beta1.stub;
 
 import static com.google.cloud.dataform.v1beta1.DataformClient.FetchRepositoryHistoryPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceBranchesPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceHistoryPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListCompilationResultsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListLocationsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListReleaseConfigsPagedResponse;
@@ -53,6 +55,7 @@ import com.google.api.gax.rpc.RequestParamsBuilder;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.dataform.v1beta1.CancelWorkflowInvocationRequest;
 import com.google.cloud.dataform.v1beta1.CancelWorkflowInvocationResponse;
+import com.google.cloud.dataform.v1beta1.CheckoutWorkspaceBranchRequest;
 import com.google.cloud.dataform.v1beta1.CommitRepositoryChangesRequest;
 import com.google.cloud.dataform.v1beta1.CommitRepositoryChangesResponse;
 import com.google.cloud.dataform.v1beta1.CommitWorkspaceChangesRequest;
@@ -61,6 +64,7 @@ import com.google.cloud.dataform.v1beta1.CompilationResult;
 import com.google.cloud.dataform.v1beta1.ComputeRepositoryAccessTokenStatusRequest;
 import com.google.cloud.dataform.v1beta1.ComputeRepositoryAccessTokenStatusResponse;
 import com.google.cloud.dataform.v1beta1.Config;
+import com.google.cloud.dataform.v1beta1.CreateCompilationResultMetadata;
 import com.google.cloud.dataform.v1beta1.CreateCompilationResultRequest;
 import com.google.cloud.dataform.v1beta1.CreateFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateReleaseConfigRequest;
@@ -68,7 +72,10 @@ import com.google.cloud.dataform.v1beta1.CreateRepositoryRequest;
 import com.google.cloud.dataform.v1beta1.CreateTeamFolderRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.CreateWorkflowInvocationRequest;
+import com.google.cloud.dataform.v1beta1.CreateWorkspaceMetadata;
 import com.google.cloud.dataform.v1beta1.CreateWorkspaceRequest;
+import com.google.cloud.dataform.v1beta1.DeleteBranchRequest;
+import com.google.cloud.dataform.v1beta1.DeleteBranchResponse;
 import com.google.cloud.dataform.v1beta1.DeleteFolderRequest;
 import com.google.cloud.dataform.v1beta1.DeleteFolderTreeMetadata;
 import com.google.cloud.dataform.v1beta1.DeleteFolderTreeRequest;
@@ -82,6 +89,8 @@ import com.google.cloud.dataform.v1beta1.DeleteTeamFolderTreeRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkflowConfigRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkflowInvocationRequest;
 import com.google.cloud.dataform.v1beta1.DeleteWorkspaceRequest;
+import com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchRequest;
+import com.google.cloud.dataform.v1beta1.FetchCurrentWorkspaceBranchResponse;
 import com.google.cloud.dataform.v1beta1.FetchFileDiffRequest;
 import com.google.cloud.dataform.v1beta1.FetchFileDiffResponse;
 import com.google.cloud.dataform.v1beta1.FetchFileGitStatusesRequest;
@@ -92,6 +101,10 @@ import com.google.cloud.dataform.v1beta1.FetchRemoteBranchesRequest;
 import com.google.cloud.dataform.v1beta1.FetchRemoteBranchesResponse;
 import com.google.cloud.dataform.v1beta1.FetchRepositoryHistoryRequest;
 import com.google.cloud.dataform.v1beta1.FetchRepositoryHistoryResponse;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesRequest;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceBranchesResponse;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryRequest;
+import com.google.cloud.dataform.v1beta1.FetchWorkspaceHistoryResponse;
 import com.google.cloud.dataform.v1beta1.Folder;
 import com.google.cloud.dataform.v1beta1.GetCompilationResultRequest;
 import com.google.cloud.dataform.v1beta1.GetConfigRequest;
@@ -160,6 +173,8 @@ import com.google.cloud.dataform.v1beta1.SearchFilesRequest;
 import com.google.cloud.dataform.v1beta1.SearchFilesResponse;
 import com.google.cloud.dataform.v1beta1.SearchTeamFoldersRequest;
 import com.google.cloud.dataform.v1beta1.SearchTeamFoldersResponse;
+import com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsRequest;
+import com.google.cloud.dataform.v1beta1.SyncWorkspaceRefsResponse;
 import com.google.cloud.dataform.v1beta1.TeamFolder;
 import com.google.cloud.dataform.v1beta1.UpdateConfigRequest;
 import com.google.cloud.dataform.v1beta1.UpdateFolderRequest;
@@ -210,7 +225,11 @@ public class HttpJsonDataformStub extends DataformStub {
           .add(DeleteRepositoryLongRunningResponse.getDescriptor())
           .add(DeleteRepositoryLongRunningMetadata.getDescriptor())
           .add(MoveRepositoryMetadata.getDescriptor())
+          .add(CreateCompilationResultMetadata.getDescriptor())
+          .add(Workspace.getDescriptor())
+          .add(CompilationResult.getDescriptor())
           .add(DeleteFolderTreeMetadata.getDescriptor())
+          .add(CreateWorkspaceMetadata.getDescriptor())
           .add(MoveFolderMetadata.getDescriptor())
           .build();
 
@@ -1389,6 +1408,49 @@ public class HttpJsonDataformStub extends DataformStub {
                       .build())
               .build();
 
+  private static final ApiMethodDescriptor<CreateWorkspaceRequest, Operation>
+      createWorkspaceLongRunningMethodDescriptor =
+          ApiMethodDescriptor.<CreateWorkspaceRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataform.v1beta1.Dataform/CreateWorkspaceLongRunning")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CreateWorkspaceRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{parent=projects/*/locations/*/repositories/*}/workspaces:createLongRunning",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateWorkspaceRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateWorkspaceRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(
+                                fields, "workspaceId", request.getWorkspaceId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("workspace", request.getWorkspace(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (CreateWorkspaceRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
+              .build();
+
   private static final ApiMethodDescriptor<DeleteWorkspaceRequest, Empty>
       deleteWorkspaceMethodDescriptor =
           ApiMethodDescriptor.<DeleteWorkspaceRequest, Empty>newBuilder()
@@ -1493,6 +1555,193 @@ public class HttpJsonDataformStub extends DataformStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<PullGitCommitsResponse>newBuilder()
                       .setDefaultInstance(PullGitCommitsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsMethodDescriptor =
+          ApiMethodDescriptor.<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>newBuilder()
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/SyncWorkspaceRefs")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<SyncWorkspaceRefsRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{name=projects/*/locations/*/repositories/*/workspaces/*}:syncWorkspaceRefs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<SyncWorkspaceRefsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<SyncWorkspaceRefsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<SyncWorkspaceRefsResponse>newBuilder()
+                      .setDefaultInstance(SyncWorkspaceRefsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+      fetchWorkspaceBranchesMethodDescriptor =
+          ApiMethodDescriptor
+              .<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>newBuilder()
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/FetchWorkspaceBranches")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<FetchWorkspaceBranchesRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{name=projects/*/locations/*/repositories/*/workspaces/*}:fetchBranches",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchWorkspaceBranchesRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchWorkspaceBranchesRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "filter", request.getFilterValue());
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<FetchWorkspaceBranchesResponse>newBuilder()
+                      .setDefaultInstance(FetchWorkspaceBranchesResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<DeleteBranchRequest, DeleteBranchResponse>
+      deleteBranchMethodDescriptor =
+          ApiMethodDescriptor.<DeleteBranchRequest, DeleteBranchResponse>newBuilder()
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/DeleteBranch")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<DeleteBranchRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{name=projects/*/locations/*/repositories/*/workspaces/*}:deleteBranch",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteBranchRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteBranchRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<DeleteBranchResponse>newBuilder()
+                      .setDefaultInstance(DeleteBranchResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<CheckoutWorkspaceBranchRequest, Empty>
+      checkoutWorkspaceBranchMethodDescriptor =
+          ApiMethodDescriptor.<CheckoutWorkspaceBranchRequest, Empty>newBuilder()
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/CheckoutWorkspaceBranch")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CheckoutWorkspaceBranchRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{name=projects/*/locations/*/repositories/*/workspaces/*}:checkout",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CheckoutWorkspaceBranchRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CheckoutWorkspaceBranchRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearName().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Empty>newBuilder()
+                      .setDefaultInstance(Empty.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchMethodDescriptor =
+          ApiMethodDescriptor
+              .<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataform.v1beta1.Dataform/FetchCurrentWorkspaceBranch")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<FetchCurrentWorkspaceBranchRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{name=projects/*/locations/*/repositories/*/workspaces/*}:fetchCurrentBranch",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchCurrentWorkspaceBranchRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchCurrentWorkspaceBranchRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<FetchCurrentWorkspaceBranchResponse>newBuilder()
+                      .setDefaultInstance(FetchCurrentWorkspaceBranchResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -1602,6 +1851,44 @@ public class HttpJsonDataformStub extends DataformStub {
               .setResponseParser(
                   ProtoMessageResponseParser.<FetchGitAheadBehindResponse>newBuilder()
                       .setDefaultInstance(FetchGitAheadBehindResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryMethodDescriptor =
+          ApiMethodDescriptor
+              .<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>newBuilder()
+              .setFullMethodName("google.cloud.dataform.v1beta1.Dataform/FetchWorkspaceHistory")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<FetchWorkspaceHistoryRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{name=projects/*/locations/*/repositories/*/workspaces/*}:fetchHistory",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchWorkspaceHistoryRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<FetchWorkspaceHistoryRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<FetchWorkspaceHistoryResponse>newBuilder()
+                      .setDefaultInstance(FetchWorkspaceHistoryResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
               .build();
@@ -2346,6 +2633,48 @@ public class HttpJsonDataformStub extends DataformStub {
                       .setDefaultInstance(CompilationResult.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
+              .build();
+
+  private static final ApiMethodDescriptor<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningMethodDescriptor =
+          ApiMethodDescriptor.<CreateCompilationResultRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.cloud.dataform.v1beta1.Dataform/CreateCompilationResultLongRunning")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CreateCompilationResultRequest>newBuilder()
+                      .setPath(
+                          "/v1beta1/{parent=projects/*/locations/*/repositories/*}/compilationResults:createLongRunning",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateCompilationResultRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateCompilationResultRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody(
+                                      "compilationResult", request.getCompilationResult(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (CreateCompilationResultRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
               .build();
 
   private static final ApiMethodDescriptor<
@@ -3136,15 +3465,34 @@ public class HttpJsonDataformStub extends DataformStub {
       listWorkspacesPagedCallable;
   private final UnaryCallable<GetWorkspaceRequest, Workspace> getWorkspaceCallable;
   private final UnaryCallable<CreateWorkspaceRequest, Workspace> createWorkspaceCallable;
+  private final UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable;
+  private final OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable;
   private final UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable;
   private final UnaryCallable<InstallNpmPackagesRequest, InstallNpmPackagesResponse>
       installNpmPackagesCallable;
   private final UnaryCallable<PullGitCommitsRequest, PullGitCommitsResponse> pullGitCommitsCallable;
+  private final UnaryCallable<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsCallable;
+  private final UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+      fetchWorkspaceBranchesCallable;
+  private final UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesPagedResponse>
+      fetchWorkspaceBranchesPagedCallable;
+  private final UnaryCallable<DeleteBranchRequest, DeleteBranchResponse> deleteBranchCallable;
+  private final UnaryCallable<CheckoutWorkspaceBranchRequest, Empty>
+      checkoutWorkspaceBranchCallable;
+  private final UnaryCallable<
+          FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchCallable;
   private final UnaryCallable<PushGitCommitsRequest, PushGitCommitsResponse> pushGitCommitsCallable;
   private final UnaryCallable<FetchFileGitStatusesRequest, FetchFileGitStatusesResponse>
       fetchFileGitStatusesCallable;
   private final UnaryCallable<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindCallable;
+  private final UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryCallable;
+  private final UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistoryPagedCallable;
   private final UnaryCallable<CommitWorkspaceChangesRequest, CommitWorkspaceChangesResponse>
       commitWorkspaceChangesCallable;
   private final UnaryCallable<ResetWorkspaceChangesRequest, ResetWorkspaceChangesResponse>
@@ -3183,6 +3531,11 @@ public class HttpJsonDataformStub extends DataformStub {
       getCompilationResultCallable;
   private final UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable;
+  private final UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable;
+  private final OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable;
   private final UnaryCallable<
           QueryCompilationResultActionsRequest, QueryCompilationResultActionsResponse>
       queryCompilationResultActionsCallable;
@@ -3694,6 +4047,19 @@ public class HttpJsonDataformStub extends DataformStub {
                 })
             .setResourceNameExtractor(request -> request.getParent())
             .build();
+    HttpJsonCallSettings<CreateWorkspaceRequest, Operation>
+        createWorkspaceLongRunningTransportSettings =
+            HttpJsonCallSettings.<CreateWorkspaceRequest, Operation>newBuilder()
+                .setMethodDescriptor(createWorkspaceLongRunningMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
     HttpJsonCallSettings<DeleteWorkspaceRequest, Empty> deleteWorkspaceTransportSettings =
         HttpJsonCallSettings.<DeleteWorkspaceRequest, Empty>newBuilder()
             .setMethodDescriptor(deleteWorkspaceMethodDescriptor)
@@ -3723,6 +4089,73 @@ public class HttpJsonDataformStub extends DataformStub {
         pullGitCommitsTransportSettings =
             HttpJsonCallSettings.<PullGitCommitsRequest, PullGitCommitsResponse>newBuilder()
                 .setMethodDescriptor(pullGitCommitsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+        syncWorkspaceRefsTransportSettings =
+            HttpJsonCallSettings.<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>newBuilder()
+                .setMethodDescriptor(syncWorkspaceRefsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+        fetchWorkspaceBranchesTransportSettings =
+            HttpJsonCallSettings
+                .<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>newBuilder()
+                .setMethodDescriptor(fetchWorkspaceBranchesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<DeleteBranchRequest, DeleteBranchResponse> deleteBranchTransportSettings =
+        HttpJsonCallSettings.<DeleteBranchRequest, DeleteBranchResponse>newBuilder()
+            .setMethodDescriptor(deleteBranchMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("name", String.valueOf(request.getName()));
+                  return builder.build();
+                })
+            .setResourceNameExtractor(request -> request.getName())
+            .build();
+    HttpJsonCallSettings<CheckoutWorkspaceBranchRequest, Empty>
+        checkoutWorkspaceBranchTransportSettings =
+            HttpJsonCallSettings.<CheckoutWorkspaceBranchRequest, Empty>newBuilder()
+                .setMethodDescriptor(checkoutWorkspaceBranchMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+        fetchCurrentWorkspaceBranchTransportSettings =
+            HttpJsonCallSettings
+                .<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+                    newBuilder()
+                .setMethodDescriptor(fetchCurrentWorkspaceBranchMethodDescriptor)
                 .setTypeRegistry(typeRegistry)
                 .setParamsExtractor(
                     request -> {
@@ -3764,6 +4197,20 @@ public class HttpJsonDataformStub extends DataformStub {
             HttpJsonCallSettings
                 .<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>newBuilder()
                 .setMethodDescriptor(fetchGitAheadBehindMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("name", String.valueOf(request.getName()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+        fetchWorkspaceHistoryTransportSettings =
+            HttpJsonCallSettings
+                .<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>newBuilder()
+                .setMethodDescriptor(fetchWorkspaceHistoryMethodDescriptor)
                 .setTypeRegistry(typeRegistry)
                 .setParamsExtractor(
                     request -> {
@@ -4022,6 +4469,19 @@ public class HttpJsonDataformStub extends DataformStub {
         createCompilationResultTransportSettings =
             HttpJsonCallSettings.<CreateCompilationResultRequest, CompilationResult>newBuilder()
                 .setMethodDescriptor(createCompilationResultMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add("parent", String.valueOf(request.getParent()));
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<CreateCompilationResultRequest, Operation>
+        createCompilationResultLongRunningTransportSettings =
+            HttpJsonCallSettings.<CreateCompilationResultRequest, Operation>newBuilder()
+                .setMethodDescriptor(createCompilationResultLongRunningMethodDescriptor)
                 .setTypeRegistry(typeRegistry)
                 .setParamsExtractor(
                     request -> {
@@ -4463,6 +4923,17 @@ public class HttpJsonDataformStub extends DataformStub {
     this.createWorkspaceCallable =
         callableFactory.createUnaryCallable(
             createWorkspaceTransportSettings, settings.createWorkspaceSettings(), clientContext);
+    this.createWorkspaceLongRunningCallable =
+        callableFactory.createUnaryCallable(
+            createWorkspaceLongRunningTransportSettings,
+            settings.createWorkspaceLongRunningSettings(),
+            clientContext);
+    this.createWorkspaceLongRunningOperationCallable =
+        callableFactory.createOperationCallable(
+            createWorkspaceLongRunningTransportSettings,
+            settings.createWorkspaceLongRunningOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
     this.deleteWorkspaceCallable =
         callableFactory.createUnaryCallable(
             deleteWorkspaceTransportSettings, settings.deleteWorkspaceSettings(), clientContext);
@@ -4474,6 +4945,34 @@ public class HttpJsonDataformStub extends DataformStub {
     this.pullGitCommitsCallable =
         callableFactory.createUnaryCallable(
             pullGitCommitsTransportSettings, settings.pullGitCommitsSettings(), clientContext);
+    this.syncWorkspaceRefsCallable =
+        callableFactory.createUnaryCallable(
+            syncWorkspaceRefsTransportSettings,
+            settings.syncWorkspaceRefsSettings(),
+            clientContext);
+    this.fetchWorkspaceBranchesCallable =
+        callableFactory.createUnaryCallable(
+            fetchWorkspaceBranchesTransportSettings,
+            settings.fetchWorkspaceBranchesSettings(),
+            clientContext);
+    this.fetchWorkspaceBranchesPagedCallable =
+        callableFactory.createPagedCallable(
+            fetchWorkspaceBranchesTransportSettings,
+            settings.fetchWorkspaceBranchesSettings(),
+            clientContext);
+    this.deleteBranchCallable =
+        callableFactory.createUnaryCallable(
+            deleteBranchTransportSettings, settings.deleteBranchSettings(), clientContext);
+    this.checkoutWorkspaceBranchCallable =
+        callableFactory.createUnaryCallable(
+            checkoutWorkspaceBranchTransportSettings,
+            settings.checkoutWorkspaceBranchSettings(),
+            clientContext);
+    this.fetchCurrentWorkspaceBranchCallable =
+        callableFactory.createUnaryCallable(
+            fetchCurrentWorkspaceBranchTransportSettings,
+            settings.fetchCurrentWorkspaceBranchSettings(),
+            clientContext);
     this.pushGitCommitsCallable =
         callableFactory.createUnaryCallable(
             pushGitCommitsTransportSettings, settings.pushGitCommitsSettings(), clientContext);
@@ -4486,6 +4985,16 @@ public class HttpJsonDataformStub extends DataformStub {
         callableFactory.createUnaryCallable(
             fetchGitAheadBehindTransportSettings,
             settings.fetchGitAheadBehindSettings(),
+            clientContext);
+    this.fetchWorkspaceHistoryCallable =
+        callableFactory.createUnaryCallable(
+            fetchWorkspaceHistoryTransportSettings,
+            settings.fetchWorkspaceHistorySettings(),
+            clientContext);
+    this.fetchWorkspaceHistoryPagedCallable =
+        callableFactory.createPagedCallable(
+            fetchWorkspaceHistoryTransportSettings,
+            settings.fetchWorkspaceHistorySettings(),
             clientContext);
     this.commitWorkspaceChangesCallable =
         callableFactory.createUnaryCallable(
@@ -4585,6 +5094,17 @@ public class HttpJsonDataformStub extends DataformStub {
             createCompilationResultTransportSettings,
             settings.createCompilationResultSettings(),
             clientContext);
+    this.createCompilationResultLongRunningCallable =
+        callableFactory.createUnaryCallable(
+            createCompilationResultLongRunningTransportSettings,
+            settings.createCompilationResultLongRunningSettings(),
+            clientContext);
+    this.createCompilationResultLongRunningOperationCallable =
+        callableFactory.createOperationCallable(
+            createCompilationResultLongRunningTransportSettings,
+            settings.createCompilationResultLongRunningOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
     this.queryCompilationResultActionsCallable =
         callableFactory.createUnaryCallable(
             queryCompilationResultActionsTransportSettings,
@@ -4730,12 +5250,19 @@ public class HttpJsonDataformStub extends DataformStub {
     methodDescriptors.add(listWorkspacesMethodDescriptor);
     methodDescriptors.add(getWorkspaceMethodDescriptor);
     methodDescriptors.add(createWorkspaceMethodDescriptor);
+    methodDescriptors.add(createWorkspaceLongRunningMethodDescriptor);
     methodDescriptors.add(deleteWorkspaceMethodDescriptor);
     methodDescriptors.add(installNpmPackagesMethodDescriptor);
     methodDescriptors.add(pullGitCommitsMethodDescriptor);
+    methodDescriptors.add(syncWorkspaceRefsMethodDescriptor);
+    methodDescriptors.add(fetchWorkspaceBranchesMethodDescriptor);
+    methodDescriptors.add(deleteBranchMethodDescriptor);
+    methodDescriptors.add(checkoutWorkspaceBranchMethodDescriptor);
+    methodDescriptors.add(fetchCurrentWorkspaceBranchMethodDescriptor);
     methodDescriptors.add(pushGitCommitsMethodDescriptor);
     methodDescriptors.add(fetchFileGitStatusesMethodDescriptor);
     methodDescriptors.add(fetchGitAheadBehindMethodDescriptor);
+    methodDescriptors.add(fetchWorkspaceHistoryMethodDescriptor);
     methodDescriptors.add(commitWorkspaceChangesMethodDescriptor);
     methodDescriptors.add(resetWorkspaceChangesMethodDescriptor);
     methodDescriptors.add(fetchFileDiffMethodDescriptor);
@@ -4756,6 +5283,7 @@ public class HttpJsonDataformStub extends DataformStub {
     methodDescriptors.add(listCompilationResultsMethodDescriptor);
     methodDescriptors.add(getCompilationResultMethodDescriptor);
     methodDescriptors.add(createCompilationResultMethodDescriptor);
+    methodDescriptors.add(createCompilationResultLongRunningMethodDescriptor);
     methodDescriptors.add(queryCompilationResultActionsMethodDescriptor);
     methodDescriptors.add(listWorkflowConfigsMethodDescriptor);
     methodDescriptors.add(getWorkflowConfigMethodDescriptor);
@@ -5034,6 +5562,17 @@ public class HttpJsonDataformStub extends DataformStub {
   }
 
   @Override
+  public UnaryCallable<CreateWorkspaceRequest, Operation> createWorkspaceLongRunningCallable() {
+    return createWorkspaceLongRunningCallable;
+  }
+
+  @Override
+  public OperationCallable<CreateWorkspaceRequest, Workspace, CreateWorkspaceMetadata>
+      createWorkspaceLongRunningOperationCallable() {
+    return createWorkspaceLongRunningOperationCallable;
+  }
+
+  @Override
   public UnaryCallable<DeleteWorkspaceRequest, Empty> deleteWorkspaceCallable() {
     return deleteWorkspaceCallable;
   }
@@ -5047,6 +5586,40 @@ public class HttpJsonDataformStub extends DataformStub {
   @Override
   public UnaryCallable<PullGitCommitsRequest, PullGitCommitsResponse> pullGitCommitsCallable() {
     return pullGitCommitsCallable;
+  }
+
+  @Override
+  public UnaryCallable<SyncWorkspaceRefsRequest, SyncWorkspaceRefsResponse>
+      syncWorkspaceRefsCallable() {
+    return syncWorkspaceRefsCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesResponse>
+      fetchWorkspaceBranchesCallable() {
+    return fetchWorkspaceBranchesCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceBranchesRequest, FetchWorkspaceBranchesPagedResponse>
+      fetchWorkspaceBranchesPagedCallable() {
+    return fetchWorkspaceBranchesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteBranchRequest, DeleteBranchResponse> deleteBranchCallable() {
+    return deleteBranchCallable;
+  }
+
+  @Override
+  public UnaryCallable<CheckoutWorkspaceBranchRequest, Empty> checkoutWorkspaceBranchCallable() {
+    return checkoutWorkspaceBranchCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchCurrentWorkspaceBranchRequest, FetchCurrentWorkspaceBranchResponse>
+      fetchCurrentWorkspaceBranchCallable() {
+    return fetchCurrentWorkspaceBranchCallable;
   }
 
   @Override
@@ -5064,6 +5637,18 @@ public class HttpJsonDataformStub extends DataformStub {
   public UnaryCallable<FetchGitAheadBehindRequest, FetchGitAheadBehindResponse>
       fetchGitAheadBehindCallable() {
     return fetchGitAheadBehindCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryResponse>
+      fetchWorkspaceHistoryCallable() {
+    return fetchWorkspaceHistoryCallable;
+  }
+
+  @Override
+  public UnaryCallable<FetchWorkspaceHistoryRequest, FetchWorkspaceHistoryPagedResponse>
+      fetchWorkspaceHistoryPagedCallable() {
+    return fetchWorkspaceHistoryPagedCallable;
   }
 
   @Override
@@ -5194,6 +5779,19 @@ public class HttpJsonDataformStub extends DataformStub {
   public UnaryCallable<CreateCompilationResultRequest, CompilationResult>
       createCompilationResultCallable() {
     return createCompilationResultCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateCompilationResultRequest, Operation>
+      createCompilationResultLongRunningCallable() {
+    return createCompilationResultLongRunningCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          CreateCompilationResultRequest, CompilationResult, CreateCompilationResultMetadata>
+      createCompilationResultLongRunningOperationCallable() {
+    return createCompilationResultLongRunningOperationCallable;
   }
 
   @Override

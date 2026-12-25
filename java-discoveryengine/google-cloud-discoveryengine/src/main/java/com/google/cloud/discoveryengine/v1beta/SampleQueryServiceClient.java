@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -53,7 +54,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
  *   SampleQueryName name =
  *       SampleQueryName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]", "[SAMPLE_QUERY]");
@@ -188,8 +189,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SampleQueryServiceSettings to
  * create(). For example:
@@ -201,13 +203,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SampleQueryServiceSettings sampleQueryServiceSettings =
  *     SampleQueryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SampleQueryServiceClient sampleQueryServiceClient =
  *     SampleQueryServiceClient.create(sampleQueryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sampleQueryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -217,11 +222,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SampleQueryServiceSettings sampleQueryServiceSettings =
  *     SampleQueryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SampleQueryServiceClient sampleQueryServiceClient =
  *     SampleQueryServiceClient.create(sampleQueryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sampleQueryServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -232,11 +240,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SampleQueryServiceSettings sampleQueryServiceSettings =
  *     SampleQueryServiceSettings.newHttpJsonBuilder().build();
  * SampleQueryServiceClient sampleQueryServiceClient =
  *     SampleQueryServiceClient.create(sampleQueryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sampleQueryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -245,7 +255,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class SampleQueryServiceClient implements BackgroundResource {
-  private final SampleQueryServiceSettings settings;
+  private final @Nullable SampleQueryServiceSettings settings;
   private final SampleQueryServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -293,7 +303,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final SampleQueryServiceSettings getSettings() {
+  public final @Nullable SampleQueryServiceSettings getSettings() {
     return settings;
   }
 
@@ -329,7 +339,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   SampleQueryName name =
    *       SampleQueryName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]", "[SAMPLE_QUERY]");
@@ -347,7 +357,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    *     exist, a NOT_FOUND error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SampleQuery getSampleQuery(SampleQueryName name) {
+  public final SampleQuery getSampleQuery(@Nullable SampleQueryName name) {
     GetSampleQueryRequest request =
         GetSampleQueryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSampleQuery(request);
@@ -364,7 +374,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   String name =
    *       SampleQueryName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]", "[SAMPLE_QUERY]")
@@ -399,7 +409,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   GetSampleQueryRequest request =
    *       GetSampleQueryRequest.newBuilder()
@@ -421,7 +431,13 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSampleQuery(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SampleQueryServiceSettings}.
+   *
+   * <p>Gets a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery].
    *
    * <p>Sample code:
    *
@@ -430,7 +446,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   GetSampleQueryRequest request =
    *       GetSampleQueryRequest.newBuilder()
@@ -461,7 +477,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   SampleQuerySetName parent =
    *       SampleQuerySetName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]");
@@ -479,7 +495,8 @@ public class SampleQueryServiceClient implements BackgroundResource {
    *     is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSampleQueriesPagedResponse listSampleQueries(SampleQuerySetName parent) {
+  public final ListSampleQueriesPagedResponse listSampleQueries(
+      @Nullable SampleQuerySetName parent) {
     ListSampleQueriesRequest request =
         ListSampleQueriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -498,7 +515,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   String parent =
    *       SampleQuerySetName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]").toString();
@@ -533,7 +550,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   ListSampleQueriesRequest request =
    *       ListSampleQueriesRequest.newBuilder()
@@ -566,7 +583,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   ListSampleQueriesRequest request =
    *       ListSampleQueriesRequest.newBuilder()
@@ -591,7 +608,14 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a list of [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSampleQueries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQueryServiceSettings}.
+   *
+   * <p>Gets a list of [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s.
    *
    * <p>Sample code:
    *
@@ -600,7 +624,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   ListSampleQueriesRequest request =
    *       ListSampleQueriesRequest.newBuilder()
@@ -641,7 +665,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   SampleQuerySetName parent =
    *       SampleQuerySetName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]");
@@ -671,7 +695,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SampleQuery createSampleQuery(
-      SampleQuerySetName parent, SampleQuery sampleQuery, String sampleQueryId) {
+      @Nullable SampleQuerySetName parent, SampleQuery sampleQuery, String sampleQueryId) {
     CreateSampleQueryRequest request =
         CreateSampleQueryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -692,7 +716,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   String parent =
    *       SampleQuerySetName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]").toString();
@@ -743,7 +767,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   CreateSampleQueryRequest request =
    *       CreateSampleQueryRequest.newBuilder()
@@ -765,7 +789,14 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSampleQuery(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQueryServiceSettings}.
+   *
+   * <p>Creates a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]
    *
    * <p>Sample code:
    *
@@ -774,7 +805,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   CreateSampleQueryRequest request =
    *       CreateSampleQueryRequest.newBuilder()
@@ -805,7 +836,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   SampleQuery sampleQuery = SampleQuery.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -843,7 +874,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   UpdateSampleQueryRequest request =
    *       UpdateSampleQueryRequest.newBuilder()
@@ -863,7 +894,14 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSampleQuery(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQueryServiceSettings}.
+   *
+   * <p>Updates a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery].
    *
    * <p>Sample code:
    *
@@ -872,7 +910,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   UpdateSampleQueryRequest request =
    *       UpdateSampleQueryRequest.newBuilder()
@@ -901,7 +939,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   SampleQueryName name =
    *       SampleQueryName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]", "[SAMPLE_QUERY]");
@@ -919,7 +957,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    *     exist, a `NOT_FOUND` error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSampleQuery(SampleQueryName name) {
+  public final void deleteSampleQuery(@Nullable SampleQueryName name) {
     DeleteSampleQueryRequest request =
         DeleteSampleQueryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -938,7 +976,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   String name =
    *       SampleQueryName.of("[PROJECT]", "[LOCATION]", "[SAMPLE_QUERY_SET]", "[SAMPLE_QUERY]")
@@ -973,7 +1011,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   DeleteSampleQueryRequest request =
    *       DeleteSampleQueryRequest.newBuilder()
@@ -995,7 +1033,14 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSampleQuery(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SampleQueryServiceSettings}.
+   *
+   * <p>Deletes a [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery].
    *
    * <p>Sample code:
    *
@@ -1004,7 +1049,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   DeleteSampleQueryRequest request =
    *       DeleteSampleQueryRequest.newBuilder()
@@ -1032,6 +1077,16 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * <p>Note: It is possible for a subset of the
    * [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s to be successfully imported.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1039,7 +1094,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   ImportSampleQueriesRequest request =
    *       ImportSampleQueriesRequest.newBuilder()
@@ -1053,7 +1108,6 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportSampleQueriesResponse, ImportSampleQueriesMetadata>
       importSampleQueriesAsync(ImportSampleQueriesRequest request) {
@@ -1062,8 +1116,17 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s. Sample
-   * queries that already exist may be deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importSampleQueriesAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SampleQueryServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Bulk import of multiple [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s.
+   * Sample queries that already exist may be deleted.
    *
    * <p>Note: It is possible for a subset of the
    * [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s to be successfully imported.
@@ -1075,7 +1138,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   ImportSampleQueriesRequest request =
    *       ImportSampleQueriesRequest.newBuilder()
@@ -1098,8 +1161,16 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk import of multiple [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s. Sample
-   * queries that already exist may be deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importSampleQueriesAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SampleQueryServiceSettings}.
+   *
+   * <p>Bulk import of multiple [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s.
+   * Sample queries that already exist may be deleted.
    *
    * <p>Note: It is possible for a subset of the
    * [SampleQuery][google.cloud.discoveryengine.v1beta.SampleQuery]s to be successfully imported.
@@ -1111,7 +1182,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SampleQueryServiceClient sampleQueryServiceClient = SampleQueryServiceClient.create()) {
    *   ImportSampleQueriesRequest request =
    *       ImportSampleQueriesRequest.newBuilder()
@@ -1189,8 +1260,9 @@ public class SampleQueryServiceClient implements BackgroundResource {
           ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery, ListSampleQueriesPage> {
 
     private ListSampleQueriesPage(
-        PageContext<ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery> context,
-        ListSampleQueriesResponse response) {
+        @Nullable PageContext<ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery>
+            context,
+        @Nullable ListSampleQueriesResponse response) {
       super(context, response);
     }
 
@@ -1200,14 +1272,16 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
     @Override
     protected ListSampleQueriesPage createPage(
-        PageContext<ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery> context,
-        ListSampleQueriesResponse response) {
+        @Nullable PageContext<ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery>
+            context,
+        @Nullable ListSampleQueriesResponse response) {
       return new ListSampleQueriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSampleQueriesPage> createPageAsync(
-        PageContext<ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery> context,
+        @Nullable PageContext<ListSampleQueriesRequest, ListSampleQueriesResponse, SampleQuery>
+            context,
         ApiFuture<ListSampleQueriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1222,7 +1296,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
           ListSampleQueriesFixedSizeCollection> {
 
     private ListSampleQueriesFixedSizeCollection(
-        List<ListSampleQueriesPage> pages, int collectionSize) {
+        @Nullable List<ListSampleQueriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1232,7 +1306,7 @@ public class SampleQueryServiceClient implements BackgroundResource {
 
     @Override
     protected ListSampleQueriesFixedSizeCollection createCollection(
-        List<ListSampleQueriesPage> pages, int collectionSize) {
+        @Nullable List<ListSampleQueriesPage> pages, int collectionSize) {
       return new ListSampleQueriesFixedSizeCollection(pages, collectionSize);
     }
   }

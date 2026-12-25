@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
  *   WatchlistName name = WatchlistName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[WATCHLIST]");
  *   Watchlist response = entityServiceClient.getWatchlist(name);
@@ -164,8 +165,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EntityServiceSettings to
  * create(). For example:
@@ -177,12 +179,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EntityServiceSettings entityServiceSettings =
  *     EntityServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EntityServiceClient entityServiceClient = EntityServiceClient.create(entityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * entityServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -192,10 +197,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EntityServiceSettings entityServiceSettings =
  *     EntityServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EntityServiceClient entityServiceClient = EntityServiceClient.create(entityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * entityServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -206,10 +214,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EntityServiceSettings entityServiceSettings =
  *     EntityServiceSettings.newHttpJsonBuilder().build();
  * EntityServiceClient entityServiceClient = EntityServiceClient.create(entityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * entityServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -217,7 +227,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class EntityServiceClient implements BackgroundResource {
-  private final EntityServiceSettings settings;
+  private final @Nullable EntityServiceSettings settings;
   private final EntityServiceStub stub;
 
   /** Constructs an instance of EntityServiceClient with default settings. */
@@ -257,7 +267,7 @@ public class EntityServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final EntityServiceSettings getSettings() {
+  public final @Nullable EntityServiceSettings getSettings() {
     return settings;
   }
 
@@ -276,7 +286,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   WatchlistName name = WatchlistName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[WATCHLIST]");
    *   Watchlist response = entityServiceClient.getWatchlist(name);
@@ -288,7 +298,7 @@ public class EntityServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/watchlists/{watchlist}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Watchlist getWatchlist(WatchlistName name) {
+  public final Watchlist getWatchlist(@Nullable WatchlistName name) {
     GetWatchlistRequest request =
         GetWatchlistRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getWatchlist(request);
@@ -305,7 +315,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   String name =
    *       WatchlistName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[WATCHLIST]").toString();
@@ -334,7 +344,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   GetWatchlistRequest request =
    *       GetWatchlistRequest.newBuilder()
@@ -355,7 +365,13 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets watchlist details for the given watchlist ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Gets watchlist details for the given watchlist ID.
    *
    * <p>Sample code:
    *
@@ -364,7 +380,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   GetWatchlistRequest request =
    *       GetWatchlistRequest.newBuilder()
@@ -393,7 +409,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (Watchlist element : entityServiceClient.listWatchlists(parent).iterateAll()) {
@@ -406,7 +422,7 @@ public class EntityServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListWatchlistsPagedResponse listWatchlists(InstanceName parent) {
+  public final ListWatchlistsPagedResponse listWatchlists(@Nullable InstanceName parent) {
     ListWatchlistsRequest request =
         ListWatchlistsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -425,7 +441,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (Watchlist element : entityServiceClient.listWatchlists(parent).iterateAll()) {
@@ -454,7 +470,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   ListWatchlistsRequest request =
    *       ListWatchlistsRequest.newBuilder()
@@ -487,7 +503,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   ListWatchlistsRequest request =
    *       ListWatchlistsRequest.newBuilder()
@@ -512,7 +528,14 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all watchlists for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWatchlists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntityServiceSettings}.
+   *
+   * <p>Lists all watchlists for the given instance.
    *
    * <p>Sample code:
    *
@@ -521,7 +544,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   ListWatchlistsRequest request =
    *       ListWatchlistsRequest.newBuilder()
@@ -563,7 +586,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Watchlist watchlist = Watchlist.newBuilder().build();
@@ -581,7 +604,7 @@ public class EntityServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Watchlist createWatchlist(
-      InstanceName parent, Watchlist watchlist, String watchlistId) {
+      @Nullable InstanceName parent, Watchlist watchlist, String watchlistId) {
     CreateWatchlistRequest request =
         CreateWatchlistRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -603,7 +626,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Watchlist watchlist = Watchlist.newBuilder().build();
@@ -642,7 +665,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   CreateWatchlistRequest request =
    *       CreateWatchlistRequest.newBuilder()
@@ -663,8 +686,14 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a watchlist for the given instance. Note that there can be at most 200 watchlists per
-   * instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Creates a watchlist for the given instance. Note that there can be at most 200 watchlists
+   * per instance.
    *
    * <p>Sample code:
    *
@@ -673,7 +702,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   CreateWatchlistRequest request =
    *       CreateWatchlistRequest.newBuilder()
@@ -703,7 +732,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   Watchlist watchlist = Watchlist.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -737,7 +766,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   UpdateWatchlistRequest request =
    *       UpdateWatchlistRequest.newBuilder()
@@ -757,7 +786,13 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the watchlist for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Updates the watchlist for the given instance.
    *
    * <p>Sample code:
    *
@@ -766,7 +801,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   UpdateWatchlistRequest request =
    *       UpdateWatchlistRequest.newBuilder()
@@ -795,7 +830,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   WatchlistName name = WatchlistName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[WATCHLIST]");
    *   boolean force = true;
@@ -809,7 +844,7 @@ public class EntityServiceClient implements BackgroundResource {
    *     (Otherwise, the request will only work if the watchlist has no entities.)
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteWatchlist(WatchlistName name, boolean force) {
+  public final void deleteWatchlist(@Nullable WatchlistName name, boolean force) {
     DeleteWatchlistRequest request =
         DeleteWatchlistRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -829,7 +864,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   String name =
    *       WatchlistName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[WATCHLIST]").toString();
@@ -861,7 +896,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   DeleteWatchlistRequest request =
    *       DeleteWatchlistRequest.newBuilder()
@@ -883,7 +918,13 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the watchlist for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Deletes the watchlist for the given instance.
    *
    * <p>Sample code:
    *
@@ -892,7 +933,7 @@ public class EntityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
    *   DeleteWatchlistRequest request =
    *       DeleteWatchlistRequest.newBuilder()
@@ -970,8 +1011,8 @@ public class EntityServiceClient implements BackgroundResource {
           ListWatchlistsRequest, ListWatchlistsResponse, Watchlist, ListWatchlistsPage> {
 
     private ListWatchlistsPage(
-        PageContext<ListWatchlistsRequest, ListWatchlistsResponse, Watchlist> context,
-        ListWatchlistsResponse response) {
+        @Nullable PageContext<ListWatchlistsRequest, ListWatchlistsResponse, Watchlist> context,
+        @Nullable ListWatchlistsResponse response) {
       super(context, response);
     }
 
@@ -981,14 +1022,14 @@ public class EntityServiceClient implements BackgroundResource {
 
     @Override
     protected ListWatchlistsPage createPage(
-        PageContext<ListWatchlistsRequest, ListWatchlistsResponse, Watchlist> context,
-        ListWatchlistsResponse response) {
+        @Nullable PageContext<ListWatchlistsRequest, ListWatchlistsResponse, Watchlist> context,
+        @Nullable ListWatchlistsResponse response) {
       return new ListWatchlistsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListWatchlistsPage> createPageAsync(
-        PageContext<ListWatchlistsRequest, ListWatchlistsResponse, Watchlist> context,
+        @Nullable PageContext<ListWatchlistsRequest, ListWatchlistsResponse, Watchlist> context,
         ApiFuture<ListWatchlistsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1002,7 +1043,8 @@ public class EntityServiceClient implements BackgroundResource {
           ListWatchlistsPage,
           ListWatchlistsFixedSizeCollection> {
 
-    private ListWatchlistsFixedSizeCollection(List<ListWatchlistsPage> pages, int collectionSize) {
+    private ListWatchlistsFixedSizeCollection(
+        @Nullable List<ListWatchlistsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1012,7 +1054,7 @@ public class EntityServiceClient implements BackgroundResource {
 
     @Override
     protected ListWatchlistsFixedSizeCollection createCollection(
-        List<ListWatchlistsPage> pages, int collectionSize) {
+        @Nullable List<ListWatchlistsPage> pages, int collectionSize) {
       return new ListWatchlistsFixedSizeCollection(pages, collectionSize);
     }
   }

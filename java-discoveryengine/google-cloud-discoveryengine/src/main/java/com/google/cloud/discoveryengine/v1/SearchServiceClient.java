@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
  *   SearchRequest request =
  *       SearchRequest.newBuilder()
@@ -65,6 +66,7 @@ import org.jspecify.annotations.NullMarked;
  *           .setOffset(-1019779949)
  *           .setOneBoxPageSize(1988477988)
  *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+ *           .setNumResultsPerDataStore(397658288)
  *           .setFilter("filter-1274492040")
  *           .setCanonicalFilter("canonicalFilter-722283124")
  *           .setOrderBy("orderBy-1207110587")
@@ -90,7 +92,11 @@ import org.jspecify.annotations.NullMarked;
  *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
  *                   .toString())
  *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+ *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
  *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+ *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+ *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+ *           .setEntity("entity-1298275357")
  *           .build();
  *   for (SearchResponse.SearchResult element : searchServiceClient.search(request).iterateAll()) {
  *     // doThingsWith(element);
@@ -145,8 +151,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SearchServiceSettings to
  * create(). For example:
@@ -158,12 +165,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SearchServiceSettings searchServiceSettings =
  *     SearchServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SearchServiceClient searchServiceClient = SearchServiceClient.create(searchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * searchServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -173,10 +183,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SearchServiceSettings searchServiceSettings =
  *     SearchServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SearchServiceClient searchServiceClient = SearchServiceClient.create(searchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * searchServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -187,10 +200,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SearchServiceSettings searchServiceSettings =
  *     SearchServiceSettings.newHttpJsonBuilder().build();
  * SearchServiceClient searchServiceClient = SearchServiceClient.create(searchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * searchServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -198,7 +213,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SearchServiceClient implements BackgroundResource {
-  private final SearchServiceSettings settings;
+  private final @Nullable SearchServiceSettings settings;
   private final SearchServiceStub stub;
 
   /** Constructs an instance of SearchServiceClient with default settings. */
@@ -238,7 +253,7 @@ public class SearchServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SearchServiceSettings getSettings() {
+  public final @Nullable SearchServiceSettings getSettings() {
     return settings;
   }
 
@@ -257,7 +272,7 @@ public class SearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
    *   SearchRequest request =
    *       SearchRequest.newBuilder()
@@ -277,6 +292,7 @@ public class SearchServiceClient implements BackgroundResource {
    *           .setOffset(-1019779949)
    *           .setOneBoxPageSize(1988477988)
    *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+   *           .setNumResultsPerDataStore(397658288)
    *           .setFilter("filter-1274492040")
    *           .setCanonicalFilter("canonicalFilter-722283124")
    *           .setOrderBy("orderBy-1207110587")
@@ -302,7 +318,11 @@ public class SearchServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+   *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
    *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+   *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+   *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+   *           .setEntity("entity-1298275357")
    *           .build();
    *   for (SearchResponse.SearchResult element : searchServiceClient.search(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -328,7 +348,7 @@ public class SearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
    *   SearchRequest request =
    *       SearchRequest.newBuilder()
@@ -348,6 +368,7 @@ public class SearchServiceClient implements BackgroundResource {
    *           .setOffset(-1019779949)
    *           .setOneBoxPageSize(1988477988)
    *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+   *           .setNumResultsPerDataStore(397658288)
    *           .setFilter("filter-1274492040")
    *           .setCanonicalFilter("canonicalFilter-722283124")
    *           .setOrderBy("orderBy-1207110587")
@@ -373,7 +394,11 @@ public class SearchServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+   *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
    *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+   *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+   *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+   *           .setEntity("entity-1298275357")
    *           .build();
    *   ApiFuture<SearchResponse.SearchResult> future =
    *       searchServiceClient.searchPagedCallable().futureCall(request);
@@ -390,7 +415,14 @@ public class SearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs a search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code search(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SearchServiceSettings}.
+   *
+   * <p>Performs a search.
    *
    * <p>Sample code:
    *
@@ -399,7 +431,7 @@ public class SearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
    *   SearchRequest request =
    *       SearchRequest.newBuilder()
@@ -419,6 +451,7 @@ public class SearchServiceClient implements BackgroundResource {
    *           .setOffset(-1019779949)
    *           .setOneBoxPageSize(1988477988)
    *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+   *           .setNumResultsPerDataStore(397658288)
    *           .setFilter("filter-1274492040")
    *           .setCanonicalFilter("canonicalFilter-722283124")
    *           .setOrderBy("orderBy-1207110587")
@@ -444,7 +477,11 @@ public class SearchServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+   *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
    *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+   *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+   *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+   *           .setEntity("entity-1298275357")
    *           .build();
    *   while (true) {
    *     SearchResponse response = searchServiceClient.searchCallable().call(request);
@@ -486,7 +523,7 @@ public class SearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
    *   SearchRequest request =
    *       SearchRequest.newBuilder()
@@ -506,6 +543,7 @@ public class SearchServiceClient implements BackgroundResource {
    *           .setOffset(-1019779949)
    *           .setOneBoxPageSize(1988477988)
    *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+   *           .setNumResultsPerDataStore(397658288)
    *           .setFilter("filter-1274492040")
    *           .setCanonicalFilter("canonicalFilter-722283124")
    *           .setOrderBy("orderBy-1207110587")
@@ -531,7 +569,11 @@ public class SearchServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+   *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
    *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+   *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+   *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+   *           .setEntity("entity-1298275357")
    *           .build();
    *   for (SearchResponse.SearchResult element :
    *       searchServiceClient.searchLite(request).iterateAll()) {
@@ -568,7 +610,7 @@ public class SearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
    *   SearchRequest request =
    *       SearchRequest.newBuilder()
@@ -588,6 +630,7 @@ public class SearchServiceClient implements BackgroundResource {
    *           .setOffset(-1019779949)
    *           .setOneBoxPageSize(1988477988)
    *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+   *           .setNumResultsPerDataStore(397658288)
    *           .setFilter("filter-1274492040")
    *           .setCanonicalFilter("canonicalFilter-722283124")
    *           .setOrderBy("orderBy-1207110587")
@@ -613,7 +656,11 @@ public class SearchServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+   *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
    *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+   *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+   *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+   *           .setEntity("entity-1298275357")
    *           .build();
    *   ApiFuture<SearchResponse.SearchResult> future =
    *       searchServiceClient.searchLitePagedCallable().futureCall(request);
@@ -630,7 +677,14 @@ public class SearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs a search. Similar to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchLite(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SearchServiceSettings}.
+   *
+   * <p>Performs a search. Similar to the
    * [SearchService.Search][google.cloud.discoveryengine.v1.SearchService.Search] method, but a lite
    * version that allows API key for authentication, where OAuth and IAM checks are not required.
    *
@@ -649,7 +703,7 @@ public class SearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
    *   SearchRequest request =
    *       SearchRequest.newBuilder()
@@ -669,6 +723,7 @@ public class SearchServiceClient implements BackgroundResource {
    *           .setOffset(-1019779949)
    *           .setOneBoxPageSize(1988477988)
    *           .addAllDataStoreSpecs(new ArrayList<SearchRequest.DataStoreSpec>())
+   *           .setNumResultsPerDataStore(397658288)
    *           .setFilter("filter-1274492040")
    *           .setCanonicalFilter("canonicalFilter-722283124")
    *           .setOrderBy("orderBy-1207110587")
@@ -694,7 +749,11 @@ public class SearchServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setSessionSpec(SearchRequest.SessionSpec.newBuilder().build())
+   *           .setRelevanceFilterSpec(SearchRequest.RelevanceFilterSpec.newBuilder().build())
    *           .setRelevanceScoreSpec(SearchRequest.RelevanceScoreSpec.newBuilder().build())
+   *           .setSearchAddonSpec(SearchRequest.SearchAddonSpec.newBuilder().build())
+   *           .setCustomRankingParams(SearchRequest.CustomRankingParams.newBuilder().build())
+   *           .setEntity("entity-1298275357")
    *           .build();
    *   while (true) {
    *     SearchResponse response = searchServiceClient.searchLiteCallable().call(request);
@@ -771,8 +830,8 @@ public class SearchServiceClient implements BackgroundResource {
       extends AbstractPage<SearchRequest, SearchResponse, SearchResponse.SearchResult, SearchPage> {
 
     private SearchPage(
-        PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
-        SearchResponse response) {
+        @Nullable PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
+        @Nullable SearchResponse response) {
       super(context, response);
     }
 
@@ -782,14 +841,14 @@ public class SearchServiceClient implements BackgroundResource {
 
     @Override
     protected SearchPage createPage(
-        PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
-        SearchResponse response) {
+        @Nullable PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
+        @Nullable SearchResponse response) {
       return new SearchPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchPage> createPageAsync(
-        PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
+        @Nullable PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
         ApiFuture<SearchResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -803,7 +862,7 @@ public class SearchServiceClient implements BackgroundResource {
           SearchPage,
           SearchFixedSizeCollection> {
 
-    private SearchFixedSizeCollection(List<SearchPage> pages, int collectionSize) {
+    private SearchFixedSizeCollection(@Nullable List<SearchPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -813,7 +872,7 @@ public class SearchServiceClient implements BackgroundResource {
 
     @Override
     protected SearchFixedSizeCollection createCollection(
-        List<SearchPage> pages, int collectionSize) {
+        @Nullable List<SearchPage> pages, int collectionSize) {
       return new SearchFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -845,8 +904,8 @@ public class SearchServiceClient implements BackgroundResource {
           SearchRequest, SearchResponse, SearchResponse.SearchResult, SearchLitePage> {
 
     private SearchLitePage(
-        PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
-        SearchResponse response) {
+        @Nullable PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
+        @Nullable SearchResponse response) {
       super(context, response);
     }
 
@@ -856,14 +915,14 @@ public class SearchServiceClient implements BackgroundResource {
 
     @Override
     protected SearchLitePage createPage(
-        PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
-        SearchResponse response) {
+        @Nullable PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
+        @Nullable SearchResponse response) {
       return new SearchLitePage(context, response);
     }
 
     @Override
     public ApiFuture<SearchLitePage> createPageAsync(
-        PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
+        @Nullable PageContext<SearchRequest, SearchResponse, SearchResponse.SearchResult> context,
         ApiFuture<SearchResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -877,7 +936,8 @@ public class SearchServiceClient implements BackgroundResource {
           SearchLitePage,
           SearchLiteFixedSizeCollection> {
 
-    private SearchLiteFixedSizeCollection(List<SearchLitePage> pages, int collectionSize) {
+    private SearchLiteFixedSizeCollection(
+        @Nullable List<SearchLitePage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -887,7 +947,7 @@ public class SearchServiceClient implements BackgroundResource {
 
     @Override
     protected SearchLiteFixedSizeCollection createCollection(
-        List<SearchLitePage> pages, int collectionSize) {
+        @Nullable List<SearchLitePage> pages, int collectionSize) {
       return new SearchLiteFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -32,12 +32,16 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The service facilitates the management of a merchant's Google Business
  * Profile (GBP) account settings. This API defines the following resource model: -
  * [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+ *
+ * <p>For more information, see [Link a Google business
+ * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
  *   LinkGbpAccountResponse response = gbpAccountsServiceClient.linkGbpAccount(parent);
@@ -110,8 +114,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GbpAccountsServiceSettings to
  * create(). For example:
@@ -123,13 +128,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GbpAccountsServiceSettings gbpAccountsServiceSettings =
  *     GbpAccountsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GbpAccountsServiceClient gbpAccountsServiceClient =
  *     GbpAccountsServiceClient.create(gbpAccountsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gbpAccountsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -139,11 +147,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GbpAccountsServiceSettings gbpAccountsServiceSettings =
  *     GbpAccountsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GbpAccountsServiceClient gbpAccountsServiceClient =
  *     GbpAccountsServiceClient.create(gbpAccountsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gbpAccountsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -154,11 +165,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GbpAccountsServiceSettings gbpAccountsServiceSettings =
  *     GbpAccountsServiceSettings.newHttpJsonBuilder().build();
  * GbpAccountsServiceClient gbpAccountsServiceClient =
  *     GbpAccountsServiceClient.create(gbpAccountsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gbpAccountsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -166,7 +179,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GbpAccountsServiceClient implements BackgroundResource {
-  private final GbpAccountsServiceSettings settings;
+  private final @Nullable GbpAccountsServiceSettings settings;
   private final GbpAccountsServiceStub stub;
 
   /** Constructs an instance of GbpAccountsServiceClient with default settings. */
@@ -206,7 +219,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GbpAccountsServiceSettings getSettings() {
+  public final @Nullable GbpAccountsServiceSettings getSettings() {
     return settings;
   }
 
@@ -225,7 +238,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (GbpAccount element : gbpAccountsServiceClient.listGbpAccounts(parent).iterateAll()) {
@@ -238,7 +251,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    *     listed. Format: `accounts/{account}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGbpAccountsPagedResponse listGbpAccounts(AccountName parent) {
+  public final ListGbpAccountsPagedResponse listGbpAccounts(@Nullable AccountName parent) {
     ListGbpAccountsRequest request =
         ListGbpAccountsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -257,7 +270,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (GbpAccount element : gbpAccountsServiceClient.listGbpAccounts(parent).iterateAll()) {
@@ -286,7 +299,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   ListGbpAccountsRequest request =
    *       ListGbpAccountsRequest.newBuilder()
@@ -318,7 +331,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   ListGbpAccountsRequest request =
    *       ListGbpAccountsRequest.newBuilder()
@@ -342,7 +355,14 @@ public class GbpAccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the GBP accounts for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGbpAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GbpAccountsServiceSettings}.
+   *
+   * <p>List the GBP accounts for a given merchant.
    *
    * <p>Sample code:
    *
@@ -351,7 +371,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   ListGbpAccountsRequest request =
    *       ListGbpAccountsRequest.newBuilder()
@@ -395,7 +415,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   LinkGbpAccountResponse response = gbpAccountsServiceClient.linkGbpAccount(parent);
@@ -406,7 +426,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    *     Format: `accounts/{account}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LinkGbpAccountResponse linkGbpAccount(AccountName parent) {
+  public final LinkGbpAccountResponse linkGbpAccount(@Nullable AccountName parent) {
     LinkGbpAccountRequest request =
         LinkGbpAccountRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -429,7 +449,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   LinkGbpAccountResponse response = gbpAccountsServiceClient.linkGbpAccount(parent);
@@ -460,7 +480,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   LinkGbpAccountRequest request =
    *       LinkGbpAccountRequest.newBuilder()
@@ -480,7 +500,13 @@ public class GbpAccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Link the specified merchant to a GBP account for all countries.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code linkGbpAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GbpAccountsServiceSettings}.
+   *
+   * <p>Link the specified merchant to a GBP account for all countries.
    *
    * <p>To run this method, you must have admin access to the Merchant Center account. If you don't
    * have admin access, the request fails with the error message `User is not an administrator of
@@ -493,7 +519,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
    *   LinkGbpAccountRequest request =
    *       LinkGbpAccountRequest.newBuilder()
@@ -571,8 +597,8 @@ public class GbpAccountsServiceClient implements BackgroundResource {
           ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount, ListGbpAccountsPage> {
 
     private ListGbpAccountsPage(
-        PageContext<ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount> context,
-        ListGbpAccountsResponse response) {
+        @Nullable PageContext<ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount> context,
+        @Nullable ListGbpAccountsResponse response) {
       super(context, response);
     }
 
@@ -582,14 +608,14 @@ public class GbpAccountsServiceClient implements BackgroundResource {
 
     @Override
     protected ListGbpAccountsPage createPage(
-        PageContext<ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount> context,
-        ListGbpAccountsResponse response) {
+        @Nullable PageContext<ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount> context,
+        @Nullable ListGbpAccountsResponse response) {
       return new ListGbpAccountsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGbpAccountsPage> createPageAsync(
-        PageContext<ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount> context,
+        @Nullable PageContext<ListGbpAccountsRequest, ListGbpAccountsResponse, GbpAccount> context,
         ApiFuture<ListGbpAccountsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -604,7 +630,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
           ListGbpAccountsFixedSizeCollection> {
 
     private ListGbpAccountsFixedSizeCollection(
-        List<ListGbpAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListGbpAccountsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -614,7 +640,7 @@ public class GbpAccountsServiceClient implements BackgroundResource {
 
     @Override
     protected ListGbpAccountsFixedSizeCollection createCollection(
-        List<ListGbpAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListGbpAccountsPage> pages, int collectionSize) {
       return new ListGbpAccountsFixedSizeCollection(pages, collectionSize);
     }
   }

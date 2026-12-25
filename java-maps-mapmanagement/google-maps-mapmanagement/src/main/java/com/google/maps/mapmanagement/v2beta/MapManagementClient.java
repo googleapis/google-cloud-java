@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -63,7 +64,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
  *   MapConfig mapConfig = MapConfig.newBuilder().build();
@@ -371,8 +372,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MapManagementSettings to
  * create(). For example:
@@ -384,12 +386,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MapManagementSettings mapManagementSettings =
  *     MapManagementSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MapManagementClient mapManagementClient = MapManagementClient.create(mapManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mapManagementClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -399,10 +404,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MapManagementSettings mapManagementSettings =
  *     MapManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MapManagementClient mapManagementClient = MapManagementClient.create(mapManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mapManagementClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -413,10 +421,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MapManagementSettings mapManagementSettings =
  *     MapManagementSettings.newHttpJsonBuilder().build();
  * MapManagementClient mapManagementClient = MapManagementClient.create(mapManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mapManagementClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -425,7 +435,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class MapManagementClient implements BackgroundResource {
-  private final MapManagementSettings settings;
+  private final @Nullable MapManagementSettings settings;
   private final MapManagementStub stub;
 
   /** Constructs an instance of MapManagementClient with default settings. */
@@ -465,7 +475,7 @@ public class MapManagementClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MapManagementSettings getSettings() {
+  public final @Nullable MapManagementSettings getSettings() {
     return settings;
   }
 
@@ -484,7 +494,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   MapConfig mapConfig = MapConfig.newBuilder().build();
@@ -497,7 +507,7 @@ public class MapManagementClient implements BackgroundResource {
    * @param mapConfig Required. The MapConfig to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MapConfig createMapConfig(ProjectName parent, MapConfig mapConfig) {
+  public final MapConfig createMapConfig(@Nullable ProjectName parent, MapConfig mapConfig) {
     CreateMapConfigRequest request =
         CreateMapConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -517,7 +527,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   MapConfig mapConfig = MapConfig.newBuilder().build();
@@ -547,7 +557,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   CreateMapConfigRequest request =
    *       CreateMapConfigRequest.newBuilder()
@@ -567,7 +577,13 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a MapConfig in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMapConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapManagementSettings}.
+   *
+   * <p>Creates a MapConfig in a project.
    *
    * <p>Sample code:
    *
@@ -576,7 +592,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   CreateMapConfigRequest request =
    *       CreateMapConfigRequest.newBuilder()
@@ -605,7 +621,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapConfigName name = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]");
    *   MapConfig response = mapManagementClient.getMapConfig(name);
@@ -616,7 +632,7 @@ public class MapManagementClient implements BackgroundResource {
    *     `projects/{project}/mapConfigs/{map_config}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MapConfig getMapConfig(MapConfigName name) {
+  public final MapConfig getMapConfig(@Nullable MapConfigName name) {
     GetMapConfigRequest request =
         GetMapConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMapConfig(request);
@@ -633,7 +649,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String name = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]").toString();
    *   MapConfig response = mapManagementClient.getMapConfig(name);
@@ -660,7 +676,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   GetMapConfigRequest request =
    *       GetMapConfigRequest.newBuilder()
@@ -679,7 +695,13 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a MapConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMapConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapManagementSettings}.
+   *
+   * <p>Gets a MapConfig.
    *
    * <p>Sample code:
    *
@@ -688,7 +710,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   GetMapConfigRequest request =
    *       GetMapConfigRequest.newBuilder()
@@ -715,7 +737,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (MapConfig element : mapManagementClient.listMapConfigs(parent).iterateAll()) {
@@ -727,7 +749,7 @@ public class MapManagementClient implements BackgroundResource {
    * @param parent Required. Parent project that owns the MapConfigs. Format: `projects/{project}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMapConfigsPagedResponse listMapConfigs(ProjectName parent) {
+  public final ListMapConfigsPagedResponse listMapConfigs(@Nullable ProjectName parent) {
     ListMapConfigsRequest request =
         ListMapConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -746,7 +768,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (MapConfig element : mapManagementClient.listMapConfigs(parent).iterateAll()) {
@@ -774,7 +796,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListMapConfigsRequest request =
    *       ListMapConfigsRequest.newBuilder()
@@ -806,7 +828,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListMapConfigsRequest request =
    *       ListMapConfigsRequest.newBuilder()
@@ -830,7 +852,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists MapConfigs for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMapConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Lists MapConfigs for a project.
    *
    * <p>Sample code:
    *
@@ -839,7 +868,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListMapConfigsRequest request =
    *       ListMapConfigsRequest.newBuilder()
@@ -879,7 +908,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapConfig mapConfig = MapConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -920,7 +949,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   UpdateMapConfigRequest request =
    *       UpdateMapConfigRequest.newBuilder()
@@ -940,7 +969,13 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a MapConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMapConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapManagementSettings}.
+   *
+   * <p>Updates a MapConfig.
    *
    * <p>Sample code:
    *
@@ -949,7 +984,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   UpdateMapConfigRequest request =
    *       UpdateMapConfigRequest.newBuilder()
@@ -978,7 +1013,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapConfigName name = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]");
    *   boolean force = true;
@@ -992,7 +1027,7 @@ public class MapManagementClient implements BackgroundResource {
    *     deleted. (Otherwise, the request will only work if the MapConfig has no MapContextConfigs.)
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMapConfig(MapConfigName name, boolean force) {
+  public final void deleteMapConfig(@Nullable MapConfigName name, boolean force) {
     DeleteMapConfigRequest request =
         DeleteMapConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1012,7 +1047,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String name = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]").toString();
    *   boolean force = true;
@@ -1043,7 +1078,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   DeleteMapConfigRequest request =
    *       DeleteMapConfigRequest.newBuilder()
@@ -1063,7 +1098,13 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a MapConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMapConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapManagementSettings}.
+   *
+   * <p>Deletes a MapConfig.
    *
    * <p>Sample code:
    *
@@ -1072,7 +1113,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   DeleteMapConfigRequest request =
    *       DeleteMapConfigRequest.newBuilder()
@@ -1100,7 +1141,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   StyleConfig styleConfig = StyleConfig.newBuilder().build();
@@ -1113,7 +1154,8 @@ public class MapManagementClient implements BackgroundResource {
    * @param styleConfig Required. The StyleConfig to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final StyleConfig createStyleConfig(ProjectName parent, StyleConfig styleConfig) {
+  public final StyleConfig createStyleConfig(
+      @Nullable ProjectName parent, StyleConfig styleConfig) {
     CreateStyleConfigRequest request =
         CreateStyleConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1133,7 +1175,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   StyleConfig styleConfig = StyleConfig.newBuilder().build();
@@ -1163,7 +1205,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   CreateStyleConfigRequest request =
    *       CreateStyleConfigRequest.newBuilder()
@@ -1183,7 +1225,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a StyleConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createStyleConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Creates a StyleConfig.
    *
    * <p>Sample code:
    *
@@ -1192,7 +1241,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   CreateStyleConfigRequest request =
    *       CreateStyleConfigRequest.newBuilder()
@@ -1221,7 +1270,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   StyleConfigName name = StyleConfigName.of("[PROJECT]", "[STYLE_CONFIG]");
    *   StyleConfig response = mapManagementClient.getStyleConfig(name);
@@ -1232,7 +1281,7 @@ public class MapManagementClient implements BackgroundResource {
    *     `projects/{project}/styleConfigs/{style_config}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final StyleConfig getStyleConfig(StyleConfigName name) {
+  public final StyleConfig getStyleConfig(@Nullable StyleConfigName name) {
     GetStyleConfigRequest request =
         GetStyleConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getStyleConfig(request);
@@ -1249,7 +1298,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String name = StyleConfigName.of("[PROJECT]", "[STYLE_CONFIG]").toString();
    *   StyleConfig response = mapManagementClient.getStyleConfig(name);
@@ -1276,7 +1325,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   GetStyleConfigRequest request =
    *       GetStyleConfigRequest.newBuilder()
@@ -1295,7 +1344,13 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a StyleConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStyleConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MapManagementSettings}.
+   *
+   * <p>Gets a StyleConfig.
    *
    * <p>Sample code:
    *
@@ -1304,7 +1359,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   GetStyleConfigRequest request =
    *       GetStyleConfigRequest.newBuilder()
@@ -1332,7 +1387,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (StyleConfig element : mapManagementClient.listStyleConfigs(parent).iterateAll()) {
@@ -1344,7 +1399,7 @@ public class MapManagementClient implements BackgroundResource {
    * @param parent Required. Parent project that owns the StyleConfigs. Format: `projects/{project}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListStyleConfigsPagedResponse listStyleConfigs(ProjectName parent) {
+  public final ListStyleConfigsPagedResponse listStyleConfigs(@Nullable ProjectName parent) {
     ListStyleConfigsRequest request =
         ListStyleConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1363,7 +1418,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (StyleConfig element : mapManagementClient.listStyleConfigs(parent).iterateAll()) {
@@ -1392,7 +1447,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListStyleConfigsRequest request =
    *       ListStyleConfigsRequest.newBuilder()
@@ -1426,7 +1481,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListStyleConfigsRequest request =
    *       ListStyleConfigsRequest.newBuilder()
@@ -1452,7 +1507,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists StyleConfigs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listStyleConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Lists StyleConfigs.
    *
    * <p>Sample code:
    *
@@ -1461,7 +1523,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListStyleConfigsRequest request =
    *       ListStyleConfigsRequest.newBuilder()
@@ -1503,7 +1565,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   StyleConfig styleConfig = StyleConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1544,7 +1606,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   UpdateStyleConfigRequest request =
    *       UpdateStyleConfigRequest.newBuilder()
@@ -1564,7 +1626,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a StyleConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateStyleConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Updates a StyleConfig.
    *
    * <p>Sample code:
    *
@@ -1573,7 +1642,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   UpdateStyleConfigRequest request =
    *       UpdateStyleConfigRequest.newBuilder()
@@ -1602,7 +1671,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   StyleConfigName name = StyleConfigName.of("[PROJECT]", "[STYLE_CONFIG]");
    *   mapManagementClient.deleteStyleConfig(name);
@@ -1613,7 +1682,7 @@ public class MapManagementClient implements BackgroundResource {
    *     `projects/{project}/styleConfigs/{style_config}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteStyleConfig(StyleConfigName name) {
+  public final void deleteStyleConfig(@Nullable StyleConfigName name) {
     DeleteStyleConfigRequest request =
         DeleteStyleConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1632,7 +1701,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String name = StyleConfigName.of("[PROJECT]", "[STYLE_CONFIG]").toString();
    *   mapManagementClient.deleteStyleConfig(name);
@@ -1659,7 +1728,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   DeleteStyleConfigRequest request =
    *       DeleteStyleConfigRequest.newBuilder()
@@ -1678,7 +1747,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a StyleConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteStyleConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Deletes a StyleConfig.
    *
    * <p>Sample code:
    *
@@ -1687,7 +1763,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   DeleteStyleConfigRequest request =
    *       DeleteStyleConfigRequest.newBuilder()
@@ -1714,7 +1790,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapConfigName parent = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]");
    *   MapContextConfig mapContextConfig = MapContextConfig.newBuilder().build();
@@ -1729,7 +1805,7 @@ public class MapManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MapContextConfig createMapContextConfig(
-      MapConfigName parent, MapContextConfig mapContextConfig) {
+      @Nullable MapConfigName parent, MapContextConfig mapContextConfig) {
     CreateMapContextConfigRequest request =
         CreateMapContextConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1749,7 +1825,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String parent = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]").toString();
    *   MapContextConfig mapContextConfig = MapContextConfig.newBuilder().build();
@@ -1784,7 +1860,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   CreateMapContextConfigRequest request =
    *       CreateMapContextConfigRequest.newBuilder()
@@ -1804,7 +1880,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a MapContextConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMapContextConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Creates a MapContextConfig.
    *
    * <p>Sample code:
    *
@@ -1813,7 +1896,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   CreateMapContextConfigRequest request =
    *       CreateMapContextConfigRequest.newBuilder()
@@ -1843,7 +1926,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapContextConfigName name =
    *       MapContextConfigName.of("[PROJECT]", "[MAP_CONFIG]", "[MAP_CONTEXT_CONFIG]");
@@ -1855,7 +1938,7 @@ public class MapManagementClient implements BackgroundResource {
    *     `projects/{project}/mapConfigs/{map_config}/mapContextConfigs/{map_context_config}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MapContextConfig getMapContextConfig(MapContextConfigName name) {
+  public final MapContextConfig getMapContextConfig(@Nullable MapContextConfigName name) {
     GetMapContextConfigRequest request =
         GetMapContextConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1874,7 +1957,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String name =
    *       MapContextConfigName.of("[PROJECT]", "[MAP_CONFIG]", "[MAP_CONTEXT_CONFIG]").toString();
@@ -1903,7 +1986,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   GetMapContextConfigRequest request =
    *       GetMapContextConfigRequest.newBuilder()
@@ -1924,7 +2007,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a MapContextConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMapContextConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Gets a MapContextConfig.
    *
    * <p>Sample code:
    *
@@ -1933,7 +2023,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   GetMapContextConfigRequest request =
    *       GetMapContextConfigRequest.newBuilder()
@@ -1964,7 +2054,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapConfigName parent = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]");
    *   for (MapContextConfig element :
@@ -1978,7 +2068,8 @@ public class MapManagementClient implements BackgroundResource {
    *     `projects/{project}/mapConfigs/{map_config}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMapContextConfigsPagedResponse listMapContextConfigs(MapConfigName parent) {
+  public final ListMapContextConfigsPagedResponse listMapContextConfigs(
+      @Nullable MapConfigName parent) {
     ListMapContextConfigsRequest request =
         ListMapContextConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1997,7 +2088,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String parent = MapConfigName.of("[PROJECT]", "[MAP_CONFIG]").toString();
    *   for (MapContextConfig element :
@@ -2028,7 +2119,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListMapContextConfigsRequest request =
    *       ListMapContextConfigsRequest.newBuilder()
@@ -2062,7 +2153,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListMapContextConfigsRequest request =
    *       ListMapContextConfigsRequest.newBuilder()
@@ -2086,7 +2177,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists MapContextConfigs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMapContextConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Lists MapContextConfigs.
    *
    * <p>Sample code:
    *
@@ -2095,7 +2193,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   ListMapContextConfigsRequest request =
    *       ListMapContextConfigsRequest.newBuilder()
@@ -2135,7 +2233,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapContextConfig mapContextConfig = MapContextConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2180,7 +2278,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   UpdateMapContextConfigRequest request =
    *       UpdateMapContextConfigRequest.newBuilder()
@@ -2200,7 +2298,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a MapContextConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMapContextConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Updates a MapContextConfig.
    *
    * <p>Sample code:
    *
@@ -2209,7 +2314,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   UpdateMapContextConfigRequest request =
    *       UpdateMapContextConfigRequest.newBuilder()
@@ -2239,7 +2344,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   MapContextConfigName name =
    *       MapContextConfigName.of("[PROJECT]", "[MAP_CONFIG]", "[MAP_CONTEXT_CONFIG]");
@@ -2251,7 +2356,7 @@ public class MapManagementClient implements BackgroundResource {
    *     `projects/{project}/mapConfigs/{map_config}/mapContextConfigs/{map_context_config}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMapContextConfig(MapContextConfigName name) {
+  public final void deleteMapContextConfig(@Nullable MapContextConfigName name) {
     DeleteMapContextConfigRequest request =
         DeleteMapContextConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2270,7 +2375,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   String name =
    *       MapContextConfigName.of("[PROJECT]", "[MAP_CONFIG]", "[MAP_CONTEXT_CONFIG]").toString();
@@ -2299,7 +2404,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   DeleteMapContextConfigRequest request =
    *       DeleteMapContextConfigRequest.newBuilder()
@@ -2320,7 +2425,14 @@ public class MapManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a MapContextConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMapContextConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MapManagementSettings}.
+   *
+   * <p>Deletes a MapContextConfig.
    *
    * <p>Sample code:
    *
@@ -2329,7 +2441,7 @@ public class MapManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MapManagementClient mapManagementClient = MapManagementClient.create()) {
    *   DeleteMapContextConfigRequest request =
    *       DeleteMapContextConfigRequest.newBuilder()
@@ -2408,8 +2520,8 @@ public class MapManagementClient implements BackgroundResource {
           ListMapConfigsRequest, ListMapConfigsResponse, MapConfig, ListMapConfigsPage> {
 
     private ListMapConfigsPage(
-        PageContext<ListMapConfigsRequest, ListMapConfigsResponse, MapConfig> context,
-        ListMapConfigsResponse response) {
+        @Nullable PageContext<ListMapConfigsRequest, ListMapConfigsResponse, MapConfig> context,
+        @Nullable ListMapConfigsResponse response) {
       super(context, response);
     }
 
@@ -2419,14 +2531,14 @@ public class MapManagementClient implements BackgroundResource {
 
     @Override
     protected ListMapConfigsPage createPage(
-        PageContext<ListMapConfigsRequest, ListMapConfigsResponse, MapConfig> context,
-        ListMapConfigsResponse response) {
+        @Nullable PageContext<ListMapConfigsRequest, ListMapConfigsResponse, MapConfig> context,
+        @Nullable ListMapConfigsResponse response) {
       return new ListMapConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMapConfigsPage> createPageAsync(
-        PageContext<ListMapConfigsRequest, ListMapConfigsResponse, MapConfig> context,
+        @Nullable PageContext<ListMapConfigsRequest, ListMapConfigsResponse, MapConfig> context,
         ApiFuture<ListMapConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2440,7 +2552,8 @@ public class MapManagementClient implements BackgroundResource {
           ListMapConfigsPage,
           ListMapConfigsFixedSizeCollection> {
 
-    private ListMapConfigsFixedSizeCollection(List<ListMapConfigsPage> pages, int collectionSize) {
+    private ListMapConfigsFixedSizeCollection(
+        @Nullable List<ListMapConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2450,7 +2563,7 @@ public class MapManagementClient implements BackgroundResource {
 
     @Override
     protected ListMapConfigsFixedSizeCollection createCollection(
-        List<ListMapConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListMapConfigsPage> pages, int collectionSize) {
       return new ListMapConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2484,8 +2597,9 @@ public class MapManagementClient implements BackgroundResource {
           ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig, ListStyleConfigsPage> {
 
     private ListStyleConfigsPage(
-        PageContext<ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig> context,
-        ListStyleConfigsResponse response) {
+        @Nullable PageContext<ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig>
+            context,
+        @Nullable ListStyleConfigsResponse response) {
       super(context, response);
     }
 
@@ -2495,14 +2609,16 @@ public class MapManagementClient implements BackgroundResource {
 
     @Override
     protected ListStyleConfigsPage createPage(
-        PageContext<ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig> context,
-        ListStyleConfigsResponse response) {
+        @Nullable PageContext<ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig>
+            context,
+        @Nullable ListStyleConfigsResponse response) {
       return new ListStyleConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListStyleConfigsPage> createPageAsync(
-        PageContext<ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig> context,
+        @Nullable PageContext<ListStyleConfigsRequest, ListStyleConfigsResponse, StyleConfig>
+            context,
         ApiFuture<ListStyleConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2517,7 +2633,7 @@ public class MapManagementClient implements BackgroundResource {
           ListStyleConfigsFixedSizeCollection> {
 
     private ListStyleConfigsFixedSizeCollection(
-        List<ListStyleConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListStyleConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2527,7 +2643,7 @@ public class MapManagementClient implements BackgroundResource {
 
     @Override
     protected ListStyleConfigsFixedSizeCollection createCollection(
-        List<ListStyleConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListStyleConfigsPage> pages, int collectionSize) {
       return new ListStyleConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2565,9 +2681,11 @@ public class MapManagementClient implements BackgroundResource {
           ListMapContextConfigsPage> {
 
     private ListMapContextConfigsPage(
-        PageContext<ListMapContextConfigsRequest, ListMapContextConfigsResponse, MapContextConfig>
+        @Nullable
+            PageContext<
+                ListMapContextConfigsRequest, ListMapContextConfigsResponse, MapContextConfig>
             context,
-        ListMapContextConfigsResponse response) {
+        @Nullable ListMapContextConfigsResponse response) {
       super(context, response);
     }
 
@@ -2577,15 +2695,19 @@ public class MapManagementClient implements BackgroundResource {
 
     @Override
     protected ListMapContextConfigsPage createPage(
-        PageContext<ListMapContextConfigsRequest, ListMapContextConfigsResponse, MapContextConfig>
+        @Nullable
+            PageContext<
+                ListMapContextConfigsRequest, ListMapContextConfigsResponse, MapContextConfig>
             context,
-        ListMapContextConfigsResponse response) {
+        @Nullable ListMapContextConfigsResponse response) {
       return new ListMapContextConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMapContextConfigsPage> createPageAsync(
-        PageContext<ListMapContextConfigsRequest, ListMapContextConfigsResponse, MapContextConfig>
+        @Nullable
+            PageContext<
+                ListMapContextConfigsRequest, ListMapContextConfigsResponse, MapContextConfig>
             context,
         ApiFuture<ListMapContextConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2601,7 +2723,7 @@ public class MapManagementClient implements BackgroundResource {
           ListMapContextConfigsFixedSizeCollection> {
 
     private ListMapContextConfigsFixedSizeCollection(
-        List<ListMapContextConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListMapContextConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2611,7 +2733,7 @@ public class MapManagementClient implements BackgroundResource {
 
     @Override
     protected ListMapContextConfigsFixedSizeCollection createCollection(
-        List<ListMapContextConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListMapContextConfigsPage> pages, int collectionSize) {
       return new ListMapContextConfigsFixedSizeCollection(pages, collectionSize);
     }
   }

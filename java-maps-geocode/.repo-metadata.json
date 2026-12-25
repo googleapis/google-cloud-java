@@ -12,5 +12,5 @@
   "distribution_name": "com.google.maps:google-maps-geocode",
   "api_id": "geocode.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=188871\u0026template=788907"
 }

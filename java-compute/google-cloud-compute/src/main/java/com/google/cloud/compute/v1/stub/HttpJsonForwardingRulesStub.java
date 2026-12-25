@@ -110,12 +110,6 @@ public class HttpJsonForwardingRulesStub extends ForwardingRulesStub {
                             if (request.hasPageToken()) {
                               serializer.putQueryParam(fields, "pageToken", request.getPageToken());
                             }
-                            if (request.hasReturnPartialSuccess()) {
-                              serializer.putQueryParam(
-                                  fields,
-                                  "returnPartialSuccess",
-                                  request.getReturnPartialSuccess());
-                            }
                             if (request.hasServiceProjectNumber()) {
                               serializer.putQueryParam(
                                   fields,
@@ -210,6 +204,9 @@ public class HttpJsonForwardingRulesStub extends ForwardingRulesStub {
                             Map<String, List<String>> fields = new HashMap<>();
                             ProtoRestSerializer<GetForwardingRuleRequest> serializer =
                                 ProtoRestSerializer.create();
+                            if (request.hasView()) {
+                              serializer.putQueryParam(fields, "view", request.getView());
+                            }
                             return fields;
                           })
                       .setRequestBodyExtractor(request -> null)
@@ -312,12 +309,6 @@ public class HttpJsonForwardingRulesStub extends ForwardingRulesStub {
                             }
                             if (request.hasPageToken()) {
                               serializer.putQueryParam(fields, "pageToken", request.getPageToken());
-                            }
-                            if (request.hasReturnPartialSuccess()) {
-                              serializer.putQueryParam(
-                                  fields,
-                                  "returnPartialSuccess",
-                                  request.getReturnPartialSuccess());
                             }
                             return fields;
                           })

@@ -37,12 +37,15 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.lenient;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.withSettings;
 
 import com.google.auth.oauth2.IdentityPoolCredentialSource.CertificateConfig;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.ObjectStreamClass;
 import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -57,17 +60,13 @@ import java.util.Base64;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
 
 /** Tests for {@link CertificateIdentityPoolSubjectTokenSupplier}. */
-@ExtendWith(MockitoExtension.class)
 class CertificateIdentityPoolSubjectTokenSupplierTest {
 
-  @Mock private IdentityPoolCredentialSource mockCredentialSource;
-  @Mock private CertificateConfig mockCertificateConfig;
-  @Mock private ExternalAccountSupplierContext mockContext;
+  private IdentityPoolCredentialSource mockCredentialSource;
+  private CertificateConfig mockCertificateConfig;
+  private ExternalAccountSupplierContext mockContext;
 
   private CertificateIdentityPoolSubjectTokenSupplier supplier;
 
@@ -85,6 +84,11 @@ class CertificateIdentityPoolSubjectTokenSupplierTest {
 
   @BeforeEach
   void setUp() throws IOException, URISyntaxException {
+    mockCredentialSource =
+        mock(IdentityPoolCredentialSource.class, withSettings().withoutAnnotations());
+    mockCertificateConfig = mock(CertificateConfig.class, withSettings().withoutAnnotations());
+    mockContext = mock(ExternalAccountSupplierContext.class, withSettings().withoutAnnotations());
+
     ClassLoader classLoader = getClass().getClassLoader();
     URL leafCertUrl = classLoader.getResource("x509_leaf_certificate.pem");
     assertNotNull(leafCertUrl, "Test leaf certificate file not found!");
@@ -436,5 +440,13 @@ class CertificateIdentityPoolSubjectTokenSupplierTest {
         CertificateIdentityPoolSubjectTokenSupplier.readTrustChain(emptyFilePath);
     assertNotNull(certs);
     assertTrue(certs.isEmpty());
+  }
+
+  @Test
+  void serialVersionUID_matchesReleasedVersions() {
+    assertEquals(
+        -7726329500407809830L,
+        ObjectStreamClass.lookup(CertificateIdentityPoolSubjectTokenSupplier.class)
+            .getSerialVersionUID());
   }
 }

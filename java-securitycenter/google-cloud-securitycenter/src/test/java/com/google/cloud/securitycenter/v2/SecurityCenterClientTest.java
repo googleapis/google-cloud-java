@@ -335,6 +335,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -391,6 +392,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -447,6 +449,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -503,6 +506,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -608,6 +612,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -711,6 +718,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -1126,6 +1136,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -1179,6 +1190,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -1232,6 +1244,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -1285,6 +1298,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -1721,6 +1735,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -1773,6 +1788,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -2178,6 +2194,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -2228,6 +2245,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -3912,6 +3930,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -4014,6 +4035,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -4202,6 +4226,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -4304,6 +4331,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -4433,6 +4463,7 @@ public class SecurityCenterClientTest {
             .setUpdateTime(Timestamp.newBuilder().build())
             .setMostRecentEditor("mostRecentEditor-833861941")
             .setPrincipal("principal-1812041682")
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -4586,6 +4617,9 @@ public class SecurityCenterClientTest {
             .setAiModel(AiModel.newBuilder().build())
             .setChokepoint(Chokepoint.newBuilder().build())
             .setVertexAi(VertexAi.newBuilder().build())
+            .setAgent(Agent.newBuilder().build())
+            .addAllAgentSessions(new ArrayList<AgentSession>())
+            .setAgentAnomaly(AgentAnomaly.newBuilder().build())
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 
@@ -4683,6 +4717,7 @@ public class SecurityCenterClientTest {
             .setPubsubTopic("pubsubTopic255880396")
             .setServiceAccount("serviceAccount1079137720")
             .setUpdateTime(Timestamp.newBuilder().build())
+            .setDeletionNotificationsEnabled(true)
             .build();
     mockSecurityCenter.addResponse(expectedResponse);
 

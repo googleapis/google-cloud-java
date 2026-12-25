@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
  *     CustomTargetingKeyServiceClient.create()) {
  *   CustomTargetingKeyName name =
@@ -68,7 +69,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetCustomTargetingKey</td>
- *      <td><p> API to retrieve a `CustomTargetingKey` object.</td>
+ *      <td><p> Retrieves a `CustomTargetingKey` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -87,7 +88,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListCustomTargetingKeys</td>
- *      <td><p> API to retrieve a list of `CustomTargetingKey` objects.</td>
+ *      <td><p> Lists `CustomTargetingKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -107,7 +108,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateCustomTargetingKey</td>
- *      <td><p> API to create a `CustomTargetingKey` object.</td>
+ *      <td><p> Creates a `CustomTargetingKey` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -126,7 +127,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateCustomTargetingKeys</td>
- *      <td><p> API to batch create `CustomTargetingKey` objects.</td>
+ *      <td><p> Creates `CustomTargetingKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -142,7 +143,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateCustomTargetingKey</td>
- *      <td><p> API to update a `CustomTargetingKey` object.</td>
+ *      <td><p> Updates a `CustomTargetingKey` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateCustomTargetingKeys</td>
- *      <td><p> API to batch update `CustomTargetingKey` objects.</td>
+ *      <td><p> Batch updates `CustomTargetingKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -176,7 +177,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchActivateCustomTargetingKeys</td>
- *      <td><p> API to batch activate `CustomTargetingKey` objects.</td>
+ *      <td><p> Batch activates `CustomTargetingKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -217,8 +218,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CustomTargetingKeyServiceSettings to create(). For example:
@@ -230,13 +232,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CustomTargetingKeyServiceSettings customTargetingKeyServiceSettings =
  *     CustomTargetingKeyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
  *     CustomTargetingKeyServiceClient.create(customTargetingKeyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * customTargetingKeyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -246,11 +251,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CustomTargetingKeyServiceSettings customTargetingKeyServiceSettings =
  *     CustomTargetingKeyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
  *     CustomTargetingKeyServiceClient.create(customTargetingKeyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * customTargetingKeyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -258,7 +266,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CustomTargetingKeyServiceClient implements BackgroundResource {
-  private final CustomTargetingKeyServiceSettings settings;
+  private final @Nullable CustomTargetingKeyServiceSettings settings;
   private final CustomTargetingKeyServiceStub stub;
 
   /** Constructs an instance of CustomTargetingKeyServiceClient with default settings. */
@@ -300,7 +308,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CustomTargetingKeyServiceSettings getSettings() {
+  public final @Nullable CustomTargetingKeyServiceSettings getSettings() {
     return settings;
   }
 
@@ -310,7 +318,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomTargetingKey` object.
+   * Retrieves a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -319,7 +327,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   CustomTargetingKeyName name =
@@ -332,7 +340,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    *     `networks/{network_code}/customTargetingKeys/{custom_targeting_key_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomTargetingKey getCustomTargetingKey(CustomTargetingKeyName name) {
+  public final CustomTargetingKey getCustomTargetingKey(@Nullable CustomTargetingKeyName name) {
     GetCustomTargetingKeyRequest request =
         GetCustomTargetingKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -342,7 +350,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomTargetingKey` object.
+   * Retrieves a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -351,7 +359,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String name =
@@ -372,7 +380,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomTargetingKey` object.
+   * Retrieves a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -381,7 +389,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   GetCustomTargetingKeyRequest request =
@@ -402,7 +410,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CustomTargetingKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomTargetingKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Retrieves a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -411,7 +426,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   GetCustomTargetingKeyRequest request =
@@ -433,7 +448,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomTargetingKey` objects.
+   * Lists `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -442,7 +457,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -457,7 +472,8 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomTargetingKeysPagedResponse listCustomTargetingKeys(NetworkName parent) {
+  public final ListCustomTargetingKeysPagedResponse listCustomTargetingKeys(
+      @Nullable NetworkName parent) {
     ListCustomTargetingKeysRequest request =
         ListCustomTargetingKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -467,7 +483,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomTargetingKey` objects.
+   * Lists `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -476,7 +492,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -499,7 +515,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomTargetingKey` objects.
+   * Lists `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -508,7 +524,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   ListCustomTargetingKeysRequest request =
@@ -537,7 +553,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomTargetingKey` objects.
+   * Lists `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -546,7 +562,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   ListCustomTargetingKeysRequest request =
@@ -576,7 +592,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Lists `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -585,7 +608,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   ListCustomTargetingKeysRequest request =
@@ -620,7 +643,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomTargetingKey` object.
+   * Creates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -629,7 +652,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -645,7 +668,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CustomTargetingKey createCustomTargetingKey(
-      NetworkName parent, CustomTargetingKey customTargetingKey) {
+      @Nullable NetworkName parent, CustomTargetingKey customTargetingKey) {
     CreateCustomTargetingKeyRequest request =
         CreateCustomTargetingKeyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -656,7 +679,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomTargetingKey` object.
+   * Creates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -665,7 +688,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -692,7 +715,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomTargetingKey` object.
+   * Creates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -701,7 +724,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   CreateCustomTargetingKeyRequest request =
@@ -724,7 +747,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `CustomTargetingKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createCustomTargetingKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Creates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -733,7 +763,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   CreateCustomTargetingKeyRequest request =
@@ -755,7 +785,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomTargetingKey` objects.
+   * Creates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -764,7 +794,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -782,7 +812,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateCustomTargetingKeysResponse batchCreateCustomTargetingKeys(
-      NetworkName parent, List<CreateCustomTargetingKeyRequest> requests) {
+      @Nullable NetworkName parent, List<CreateCustomTargetingKeyRequest> requests) {
     BatchCreateCustomTargetingKeysRequest request =
         BatchCreateCustomTargetingKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -793,7 +823,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomTargetingKey` objects.
+   * Creates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -802,7 +832,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -831,7 +861,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomTargetingKey` objects.
+   * Creates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -840,7 +870,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchCreateCustomTargetingKeysRequest request =
@@ -863,7 +893,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Creates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -872,7 +909,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchCreateCustomTargetingKeysRequest request =
@@ -897,7 +934,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `CustomTargetingKey` object.
+   * Updates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -906,7 +943,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   CustomTargetingKey customTargetingKey = CustomTargetingKey.newBuilder().build();
@@ -934,7 +971,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `CustomTargetingKey` object.
+   * Updates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -943,7 +980,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   UpdateCustomTargetingKeyRequest request =
@@ -966,7 +1003,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `CustomTargetingKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCustomTargetingKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Updates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -975,7 +1019,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   UpdateCustomTargetingKeyRequest request =
@@ -997,7 +1041,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomTargetingKey` objects.
+   * Batch updates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1006,7 +1050,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1024,7 +1068,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateCustomTargetingKeysResponse batchUpdateCustomTargetingKeys(
-      NetworkName parent, List<UpdateCustomTargetingKeyRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateCustomTargetingKeyRequest> requests) {
     BatchUpdateCustomTargetingKeysRequest request =
         BatchUpdateCustomTargetingKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1035,7 +1079,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomTargetingKey` objects.
+   * Batch updates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1044,7 +1088,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1073,7 +1117,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomTargetingKey` objects.
+   * Batch updates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1082,7 +1126,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchUpdateCustomTargetingKeysRequest request =
@@ -1105,7 +1149,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Batch updates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1114,7 +1165,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchUpdateCustomTargetingKeysRequest request =
@@ -1139,7 +1190,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `CustomTargetingKey` objects.
+   * Batch activates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1148,7 +1199,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1164,7 +1215,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateCustomTargetingKeysResponse batchActivateCustomTargetingKeys(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchActivateCustomTargetingKeysRequest request =
         BatchActivateCustomTargetingKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1175,7 +1226,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `CustomTargetingKey` objects.
+   * Batch activates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1184,7 +1235,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1211,7 +1262,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `CustomTargetingKey` objects.
+   * Batch activates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1220,7 +1271,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchActivateCustomTargetingKeysRequest request =
@@ -1243,7 +1294,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Batch activates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1252,7 +1310,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchActivateCustomTargetingKeysRequest request =
@@ -1286,7 +1344,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1302,7 +1360,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateCustomTargetingKeysResponse batchDeactivateCustomTargetingKeys(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchDeactivateCustomTargetingKeysRequest request =
         BatchDeactivateCustomTargetingKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1322,7 +1380,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1358,7 +1416,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchDeactivateCustomTargetingKeysRequest request =
@@ -1381,7 +1439,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Deactivates a list of `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1390,7 +1455,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
    *     CustomTargetingKeyServiceClient.create()) {
    *   BatchDeactivateCustomTargetingKeysRequest request =
@@ -1477,10 +1542,11 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
           ListCustomTargetingKeysPage> {
 
     private ListCustomTargetingKeysPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCustomTargetingKeysRequest, ListCustomTargetingKeysResponse, CustomTargetingKey>
             context,
-        ListCustomTargetingKeysResponse response) {
+        @Nullable ListCustomTargetingKeysResponse response) {
       super(context, response);
     }
 
@@ -1490,16 +1556,18 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomTargetingKeysPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCustomTargetingKeysRequest, ListCustomTargetingKeysResponse, CustomTargetingKey>
             context,
-        ListCustomTargetingKeysResponse response) {
+        @Nullable ListCustomTargetingKeysResponse response) {
       return new ListCustomTargetingKeysPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomTargetingKeysPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCustomTargetingKeysRequest, ListCustomTargetingKeysResponse, CustomTargetingKey>
             context,
         ApiFuture<ListCustomTargetingKeysResponse> futureResponse) {
@@ -1516,7 +1584,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
           ListCustomTargetingKeysFixedSizeCollection> {
 
     private ListCustomTargetingKeysFixedSizeCollection(
-        List<ListCustomTargetingKeysPage> pages, int collectionSize) {
+        @Nullable List<ListCustomTargetingKeysPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1526,7 +1594,7 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomTargetingKeysFixedSizeCollection createCollection(
-        List<ListCustomTargetingKeysPage> pages, int collectionSize) {
+        @Nullable List<ListCustomTargetingKeysPage> pages, int collectionSize) {
       return new ListCustomTargetingKeysFixedSizeCollection(pages, collectionSize);
     }
   }

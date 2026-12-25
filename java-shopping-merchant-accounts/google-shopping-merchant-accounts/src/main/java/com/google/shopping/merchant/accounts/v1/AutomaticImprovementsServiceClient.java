@@ -25,12 +25,17 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to manage the automatic improvements of an account. The automatic
  * improvements of the account can be used to automatically update products, improve images and
  * shipping.
+ *
+ * <p>For more information, see [Automatic
+ * improvements](https://support.google.com/merchants/answer/12157888) and [Enable automatic
+ * improvements](https://developers.google.com/merchant/api/guides/automatic-improvements/overview).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -40,7 +45,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
  *     AutomaticImprovementsServiceClient.create()) {
  *   AutomaticImprovementsName name = AutomaticImprovementsName.of("[ACCOUNT]");
@@ -102,8 +107,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AutomaticImprovementsServiceSettings to create(). For example:
@@ -115,13 +121,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AutomaticImprovementsServiceSettings automaticImprovementsServiceSettings =
  *     AutomaticImprovementsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
  *     AutomaticImprovementsServiceClient.create(automaticImprovementsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * automaticImprovementsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -131,11 +140,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AutomaticImprovementsServiceSettings automaticImprovementsServiceSettings =
  *     AutomaticImprovementsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
  *     AutomaticImprovementsServiceClient.create(automaticImprovementsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * automaticImprovementsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -146,11 +158,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AutomaticImprovementsServiceSettings automaticImprovementsServiceSettings =
  *     AutomaticImprovementsServiceSettings.newHttpJsonBuilder().build();
  * AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
  *     AutomaticImprovementsServiceClient.create(automaticImprovementsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * automaticImprovementsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -158,7 +172,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AutomaticImprovementsServiceClient implements BackgroundResource {
-  private final AutomaticImprovementsServiceSettings settings;
+  private final @Nullable AutomaticImprovementsServiceSettings settings;
   private final AutomaticImprovementsServiceStub stub;
 
   /** Constructs an instance of AutomaticImprovementsServiceClient with default settings. */
@@ -202,7 +216,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AutomaticImprovementsServiceSettings getSettings() {
+  public final @Nullable AutomaticImprovementsServiceSettings getSettings() {
     return settings;
   }
 
@@ -221,7 +235,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   AutomaticImprovementsName name = AutomaticImprovementsName.of("[ACCOUNT]");
@@ -234,7 +248,8 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    *     `accounts/{account}/automaticImprovements`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AutomaticImprovements getAutomaticImprovements(AutomaticImprovementsName name) {
+  public final AutomaticImprovements getAutomaticImprovements(
+      @Nullable AutomaticImprovementsName name) {
     GetAutomaticImprovementsRequest request =
         GetAutomaticImprovementsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -253,7 +268,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   String name = AutomaticImprovementsName.of("[ACCOUNT]").toString();
@@ -283,7 +298,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   GetAutomaticImprovementsRequest request =
@@ -305,7 +320,14 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the automatic improvements of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAutomaticImprovements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutomaticImprovementsServiceSettings}.
+   *
+   * <p>Retrieves the automatic improvements of an account.
    *
    * <p>Sample code:
    *
@@ -314,7 +336,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   GetAutomaticImprovementsRequest request =
@@ -344,7 +366,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   AutomaticImprovements automaticImprovements = AutomaticImprovements.newBuilder().build();
@@ -384,7 +406,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   UpdateAutomaticImprovementsRequest request =
@@ -407,7 +429,14 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the automatic improvements of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAutomaticImprovements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AutomaticImprovementsServiceSettings}.
+   *
+   * <p>Updates the automatic improvements of an account.
    *
    * <p>Sample code:
    *
@@ -416,7 +445,7 @@ public class AutomaticImprovementsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
    *     AutomaticImprovementsServiceClient.create()) {
    *   UpdateAutomaticImprovementsRequest request =

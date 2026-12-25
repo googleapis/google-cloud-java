@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-secretmanager",
   "api_id": "secretmanager.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": false
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=784854\u0026template=1380926"
 }

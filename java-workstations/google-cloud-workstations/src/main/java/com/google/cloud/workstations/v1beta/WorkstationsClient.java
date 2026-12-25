@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
  *   WorkstationClusterName name =
  *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -121,7 +122,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createWorkstationClusterAsync(CreateWorkstationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkstationClusterAsync(LocationName parent, WorkstationCluster workstationCluster, String workstationClusterId)
  *           <li><p> createWorkstationClusterAsync(String parent, WorkstationCluster workstationCluster, String workstationClusterId)
@@ -141,7 +142,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateWorkstationClusterAsync(UpdateWorkstationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkstationClusterAsync(WorkstationCluster workstationCluster, FieldMask updateMask)
  *      </ul>
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteWorkstationClusterAsync(DeleteWorkstationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkstationClusterAsync(WorkstationClusterName name)
  *           <li><p> deleteWorkstationClusterAsync(String name)
@@ -239,7 +240,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createWorkstationConfigAsync(CreateWorkstationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkstationConfigAsync(WorkstationClusterName parent, WorkstationConfig workstationConfig, String workstationConfigId)
  *           <li><p> createWorkstationConfigAsync(String parent, WorkstationConfig workstationConfig, String workstationConfigId)
@@ -259,7 +260,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateWorkstationConfigAsync(UpdateWorkstationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkstationConfigAsync(WorkstationConfig workstationConfig, FieldMask updateMask)
  *      </ul>
@@ -278,7 +279,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteWorkstationConfigAsync(DeleteWorkstationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkstationConfigAsync(WorkstationConfigName name)
  *           <li><p> deleteWorkstationConfigAsync(String name)
@@ -357,7 +358,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createWorkstationAsync(CreateWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkstationAsync(WorkstationConfigName parent, Workstation workstation, String workstationId)
  *           <li><p> createWorkstationAsync(String parent, Workstation workstation, String workstationId)
@@ -377,7 +378,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateWorkstationAsync(UpdateWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkstationAsync(Workstation workstation, FieldMask updateMask)
  *      </ul>
@@ -396,7 +397,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteWorkstationAsync(DeleteWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkstationAsync(WorkstationName name)
  *           <li><p> deleteWorkstationAsync(String name)
@@ -416,7 +417,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> startWorkstationAsync(StartWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startWorkstationAsync(WorkstationName name)
  *           <li><p> startWorkstationAsync(String name)
@@ -436,7 +437,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> stopWorkstationAsync(StopWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopWorkstationAsync(WorkstationName name)
  *           <li><p> stopWorkstationAsync(String name)
@@ -475,7 +476,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> pushCredentialsAsync(PushCredentialsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> pushCredentialsAsync(WorkstationName workstation)
  *           <li><p> pushCredentialsAsync(String workstation)
@@ -536,8 +537,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WorkstationsSettings to
  * create(). For example:
@@ -549,12 +551,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WorkstationsSettings workstationsSettings =
  *     WorkstationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WorkstationsClient workstationsClient = WorkstationsClient.create(workstationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workstationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -564,10 +569,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WorkstationsSettings workstationsSettings =
  *     WorkstationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WorkstationsClient workstationsClient = WorkstationsClient.create(workstationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workstationsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -578,9 +586,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WorkstationsSettings workstationsSettings = WorkstationsSettings.newHttpJsonBuilder().build();
  * WorkstationsClient workstationsClient = WorkstationsClient.create(workstationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workstationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -589,7 +599,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class WorkstationsClient implements BackgroundResource {
-  private final WorkstationsSettings settings;
+  private final @Nullable WorkstationsSettings settings;
   private final WorkstationsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -636,7 +646,7 @@ public class WorkstationsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final WorkstationsSettings getSettings() {
+  public final @Nullable WorkstationsSettings getSettings() {
     return settings;
   }
 
@@ -672,7 +682,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -683,7 +693,7 @@ public class WorkstationsClient implements BackgroundResource {
    * @param name Required. Name of the requested resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final WorkstationCluster getWorkstationCluster(WorkstationClusterName name) {
+  public final WorkstationCluster getWorkstationCluster(@Nullable WorkstationClusterName name) {
     GetWorkstationClusterRequest request =
         GetWorkstationClusterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -702,7 +712,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -730,7 +740,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationClusterRequest request =
    *       GetWorkstationClusterRequest.newBuilder()
@@ -751,7 +761,14 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkstationCluster(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns the requested workstation cluster.
    *
    * <p>Sample code:
    *
@@ -760,7 +777,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationClusterRequest request =
    *       GetWorkstationClusterRequest.newBuilder()
@@ -791,7 +808,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (WorkstationCluster element :
@@ -804,7 +821,8 @@ public class WorkstationsClient implements BackgroundResource {
    * @param parent Required. Parent resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListWorkstationClustersPagedResponse listWorkstationClusters(LocationName parent) {
+  public final ListWorkstationClustersPagedResponse listWorkstationClusters(
+      @Nullable LocationName parent) {
     ListWorkstationClustersRequest request =
         ListWorkstationClustersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -823,7 +841,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (WorkstationCluster element :
@@ -853,7 +871,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationClustersRequest request =
    *       ListWorkstationClustersRequest.newBuilder()
@@ -888,7 +906,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationClustersRequest request =
    *       ListWorkstationClustersRequest.newBuilder()
@@ -913,7 +931,14 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all workstation clusters in the specified location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkstationClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns all workstation clusters in the specified location.
    *
    * <p>Sample code:
    *
@@ -922,7 +947,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationClustersRequest request =
    *       ListWorkstationClustersRequest.newBuilder()
@@ -956,6 +981,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -963,7 +998,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   WorkstationCluster workstationCluster = WorkstationCluster.newBuilder().build();
@@ -978,10 +1013,11 @@ public class WorkstationsClient implements BackgroundResource {
    * @param parent Required. Parent resource name.
    * @param workstationCluster Required. Workstation cluster to create.
    * @param workstationClusterId Required. ID to use for the workstation cluster.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> createWorkstationClusterAsync(
-      LocationName parent, WorkstationCluster workstationCluster, String workstationClusterId) {
+      @Nullable LocationName parent,
+      WorkstationCluster workstationCluster,
+      String workstationClusterId) {
     CreateWorkstationClusterRequest request =
         CreateWorkstationClusterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -995,6 +1031,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1002,7 +1048,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   WorkstationCluster workstationCluster = WorkstationCluster.newBuilder().build();
@@ -1017,7 +1063,6 @@ public class WorkstationsClient implements BackgroundResource {
    * @param parent Required. Parent resource name.
    * @param workstationCluster Required. Workstation cluster to create.
    * @param workstationClusterId Required. ID to use for the workstation cluster.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> createWorkstationClusterAsync(
       String parent, WorkstationCluster workstationCluster, String workstationClusterId) {
@@ -1034,6 +1079,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1041,7 +1096,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationClusterRequest request =
    *       CreateWorkstationClusterRequest.newBuilder()
@@ -1055,7 +1110,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> createWorkstationClusterAsync(
       CreateWorkstationClusterRequest request) {
@@ -1064,7 +1118,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkstationClusterAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new workstation cluster.
    *
    * <p>Sample code:
    *
@@ -1073,7 +1136,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationClusterRequest request =
    *       CreateWorkstationClusterRequest.newBuilder()
@@ -1097,7 +1160,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkstationClusterAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Creates a new workstation cluster.
    *
    * <p>Sample code:
    *
@@ -1106,7 +1178,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationClusterRequest request =
    *       CreateWorkstationClusterRequest.newBuilder()
@@ -1131,6 +1203,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Updates an existing workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1138,7 +1220,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationCluster workstationCluster = WorkstationCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1150,7 +1232,6 @@ public class WorkstationsClient implements BackgroundResource {
    * @param workstationCluster Required. Workstation cluster to update.
    * @param updateMask Required. Mask that specifies which fields in the workstation cluster should
    *     be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> updateWorkstationClusterAsync(
       WorkstationCluster workstationCluster, FieldMask updateMask) {
@@ -1166,6 +1247,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Updates an existing workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1173,7 +1264,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationClusterRequest request =
    *       UpdateWorkstationClusterRequest.newBuilder()
@@ -1187,7 +1278,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> updateWorkstationClusterAsync(
       UpdateWorkstationClusterRequest request) {
@@ -1196,7 +1286,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateWorkstationClusterAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing workstation cluster.
    *
    * <p>Sample code:
    *
@@ -1205,7 +1304,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationClusterRequest request =
    *       UpdateWorkstationClusterRequest.newBuilder()
@@ -1229,7 +1328,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateWorkstationClusterAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Updates an existing workstation cluster.
    *
    * <p>Sample code:
    *
@@ -1238,7 +1346,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationClusterRequest request =
    *       UpdateWorkstationClusterRequest.newBuilder()
@@ -1263,6 +1371,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1270,7 +1388,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1279,10 +1397,9 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation cluster to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> deleteWorkstationClusterAsync(
-      WorkstationClusterName name) {
+      @Nullable WorkstationClusterName name) {
     DeleteWorkstationClusterRequest request =
         DeleteWorkstationClusterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1294,6 +1411,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1301,7 +1428,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1310,7 +1437,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation cluster to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> deleteWorkstationClusterAsync(
       String name) {
@@ -1323,6 +1449,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1330,7 +1466,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationClusterRequest request =
    *       DeleteWorkstationClusterRequest.newBuilder()
@@ -1346,7 +1482,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationCluster, OperationMetadata> deleteWorkstationClusterAsync(
       DeleteWorkstationClusterRequest request) {
@@ -1355,7 +1490,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteWorkstationClusterAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified workstation cluster.
    *
    * <p>Sample code:
    *
@@ -1364,7 +1508,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationClusterRequest request =
    *       DeleteWorkstationClusterRequest.newBuilder()
@@ -1390,7 +1534,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified workstation cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteWorkstationClusterAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Deletes the specified workstation cluster.
    *
    * <p>Sample code:
    *
@@ -1399,7 +1552,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationClusterRequest request =
    *       DeleteWorkstationClusterRequest.newBuilder()
@@ -1433,7 +1586,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName name =
    *       WorkstationConfigName.of(
@@ -1445,7 +1598,7 @@ public class WorkstationsClient implements BackgroundResource {
    * @param name Required. Name of the requested resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final WorkstationConfig getWorkstationConfig(WorkstationConfigName name) {
+  public final WorkstationConfig getWorkstationConfig(@Nullable WorkstationConfigName name) {
     GetWorkstationConfigRequest request =
         GetWorkstationConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1464,7 +1617,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationConfigName.of(
@@ -1494,7 +1647,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationConfigRequest request =
    *       GetWorkstationConfigRequest.newBuilder()
@@ -1519,7 +1672,14 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkstationConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns the requested workstation configuration.
    *
    * <p>Sample code:
    *
@@ -1528,7 +1688,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationConfigRequest request =
    *       GetWorkstationConfigRequest.newBuilder()
@@ -1563,7 +1723,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1578,7 +1738,7 @@ public class WorkstationsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListWorkstationConfigsPagedResponse listWorkstationConfigs(
-      WorkstationClusterName parent) {
+      @Nullable WorkstationClusterName parent) {
     ListWorkstationConfigsRequest request =
         ListWorkstationConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1597,7 +1757,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1628,7 +1788,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationConfigsRequest request =
    *       ListWorkstationConfigsRequest.newBuilder()
@@ -1665,7 +1825,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationConfigsRequest request =
    *       ListWorkstationConfigsRequest.newBuilder()
@@ -1692,7 +1852,14 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all workstation configurations in the specified cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkstationConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns all workstation configurations in the specified cluster.
    *
    * <p>Sample code:
    *
@@ -1701,7 +1868,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationConfigsRequest request =
    *       ListWorkstationConfigsRequest.newBuilder()
@@ -1745,7 +1912,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1760,7 +1927,7 @@ public class WorkstationsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListUsableWorkstationConfigsPagedResponse listUsableWorkstationConfigs(
-      WorkstationClusterName parent) {
+      @Nullable WorkstationClusterName parent) {
     ListUsableWorkstationConfigsRequest request =
         ListUsableWorkstationConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1780,7 +1947,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1813,7 +1980,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationConfigsRequest request =
    *       ListUsableWorkstationConfigsRequest.newBuilder()
@@ -1850,7 +2017,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationConfigsRequest request =
    *       ListUsableWorkstationConfigsRequest.newBuilder()
@@ -1877,7 +2044,14 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all workstation configurations in the specified cluster on which the caller has the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUsableWorkstationConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns all workstation configurations in the specified cluster on which the caller has the
    * "workstations.workstation.create" permission.
    *
    * <p>Sample code:
@@ -1887,7 +2061,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationConfigsRequest request =
    *       ListUsableWorkstationConfigsRequest.newBuilder()
@@ -1923,6 +2097,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1930,7 +2114,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1946,10 +2130,9 @@ public class WorkstationsClient implements BackgroundResource {
    * @param parent Required. Parent resource name.
    * @param workstationConfig Required. Workstation configuration to create.
    * @param workstationConfigId Required. ID to use for the workstation configuration.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> createWorkstationConfigAsync(
-      WorkstationClusterName parent,
+      @Nullable WorkstationClusterName parent,
       WorkstationConfig workstationConfig,
       String workstationConfigId) {
     CreateWorkstationConfigRequest request =
@@ -1965,6 +2148,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1972,7 +2165,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1988,7 +2181,6 @@ public class WorkstationsClient implements BackgroundResource {
    * @param parent Required. Parent resource name.
    * @param workstationConfig Required. Workstation configuration to create.
    * @param workstationConfigId Required. ID to use for the workstation configuration.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> createWorkstationConfigAsync(
       String parent, WorkstationConfig workstationConfig, String workstationConfigId) {
@@ -2005,6 +2197,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2012,7 +2214,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationConfigRequest request =
    *       CreateWorkstationConfigRequest.newBuilder()
@@ -2028,7 +2230,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> createWorkstationConfigAsync(
       CreateWorkstationConfigRequest request) {
@@ -2037,7 +2238,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkstationConfigAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2046,7 +2256,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationConfigRequest request =
    *       CreateWorkstationConfigRequest.newBuilder()
@@ -2072,7 +2282,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkstationConfigAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Creates a new workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2081,7 +2300,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationConfigRequest request =
    *       CreateWorkstationConfigRequest.newBuilder()
@@ -2108,6 +2327,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Updates an existing workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2115,7 +2344,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfig workstationConfig = WorkstationConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2127,7 +2356,6 @@ public class WorkstationsClient implements BackgroundResource {
    * @param workstationConfig Required. Workstation configuration to update.
    * @param updateMask Required. Mask specifying which fields in the workstation configuration
    *     should be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> updateWorkstationConfigAsync(
       WorkstationConfig workstationConfig, FieldMask updateMask) {
@@ -2143,6 +2371,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Updates an existing workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2150,7 +2388,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationConfigRequest request =
    *       UpdateWorkstationConfigRequest.newBuilder()
@@ -2164,7 +2402,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> updateWorkstationConfigAsync(
       UpdateWorkstationConfigRequest request) {
@@ -2173,7 +2410,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateWorkstationConfigAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2182,7 +2428,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationConfigRequest request =
    *       UpdateWorkstationConfigRequest.newBuilder()
@@ -2206,7 +2452,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateWorkstationConfigAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Updates an existing workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2215,7 +2470,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationConfigRequest request =
    *       UpdateWorkstationConfigRequest.newBuilder()
@@ -2240,6 +2495,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2247,7 +2512,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName name =
    *       WorkstationConfigName.of(
@@ -2257,10 +2522,9 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation configuration to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> deleteWorkstationConfigAsync(
-      WorkstationConfigName name) {
+      @Nullable WorkstationConfigName name) {
     DeleteWorkstationConfigRequest request =
         DeleteWorkstationConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2272,6 +2536,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2279,7 +2553,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationConfigName.of(
@@ -2290,7 +2564,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation configuration to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> deleteWorkstationConfigAsync(
       String name) {
@@ -2303,6 +2576,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2310,7 +2593,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationConfigRequest request =
    *       DeleteWorkstationConfigRequest.newBuilder()
@@ -2330,7 +2613,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkstationConfig, OperationMetadata> deleteWorkstationConfigAsync(
       DeleteWorkstationConfigRequest request) {
@@ -2339,7 +2621,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteWorkstationConfigAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2348,7 +2639,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationConfigRequest request =
    *       DeleteWorkstationConfigRequest.newBuilder()
@@ -2378,7 +2669,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteWorkstationConfigAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Deletes the specified workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2387,7 +2687,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationConfigRequest request =
    *       DeleteWorkstationConfigRequest.newBuilder()
@@ -2425,7 +2725,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -2441,7 +2741,7 @@ public class WorkstationsClient implements BackgroundResource {
    * @param name Required. Name of the requested resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Workstation getWorkstation(WorkstationName name) {
+  public final Workstation getWorkstation(@Nullable WorkstationName name) {
     GetWorkstationRequest request =
         GetWorkstationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getWorkstation(request);
@@ -2458,7 +2758,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -2491,7 +2791,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationRequest request =
    *       GetWorkstationRequest.newBuilder()
@@ -2517,7 +2817,13 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkstation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkstationsSettings}.
+   *
+   * <p>Returns the requested workstation.
    *
    * <p>Sample code:
    *
@@ -2526,7 +2832,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationRequest request =
    *       GetWorkstationRequest.newBuilder()
@@ -2561,7 +2867,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName parent =
    *       WorkstationConfigName.of(
@@ -2575,7 +2881,8 @@ public class WorkstationsClient implements BackgroundResource {
    * @param parent Required. Parent resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListWorkstationsPagedResponse listWorkstations(WorkstationConfigName parent) {
+  public final ListWorkstationsPagedResponse listWorkstations(
+      @Nullable WorkstationConfigName parent) {
     ListWorkstationsRequest request =
         ListWorkstationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2594,7 +2901,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationConfigName.of(
@@ -2626,7 +2933,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationsRequest request =
    *       ListWorkstationsRequest.newBuilder()
@@ -2665,7 +2972,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationsRequest request =
    *       ListWorkstationsRequest.newBuilder()
@@ -2696,7 +3003,14 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all Workstations using the specified workstation configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkstations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns all Workstations using the specified workstation configuration.
    *
    * <p>Sample code:
    *
@@ -2705,7 +3019,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationsRequest request =
    *       ListWorkstationsRequest.newBuilder()
@@ -2753,7 +3067,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName parent =
    *       WorkstationConfigName.of(
@@ -2768,7 +3082,7 @@ public class WorkstationsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListUsableWorkstationsPagedResponse listUsableWorkstations(
-      WorkstationConfigName parent) {
+      @Nullable WorkstationConfigName parent) {
     ListUsableWorkstationsRequest request =
         ListUsableWorkstationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2788,7 +3102,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationConfigName.of(
@@ -2821,7 +3135,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationsRequest request =
    *       ListUsableWorkstationsRequest.newBuilder()
@@ -2861,7 +3175,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationsRequest request =
    *       ListUsableWorkstationsRequest.newBuilder()
@@ -2891,8 +3205,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all workstations using the specified workstation configuration on which the caller has
-   * the "workstations.workstations.use" permission.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUsableWorkstations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns all workstations using the specified workstation configuration on which the caller
+   * has the "workstations.workstations.use" permission.
    *
    * <p>Sample code:
    *
@@ -2901,7 +3222,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationsRequest request =
    *       ListUsableWorkstationsRequest.newBuilder()
@@ -2940,6 +3261,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2947,7 +3278,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName parent =
    *       WorkstationConfigName.of(
@@ -2966,10 +3297,9 @@ public class WorkstationsClient implements BackgroundResource {
    *     workstation must have compute.disks.createSnapshot and compute.snapshots.useReadOnly on the
    *     source project.
    * @param workstationId Required. ID to use for the workstation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> createWorkstationAsync(
-      WorkstationConfigName parent, Workstation workstation, String workstationId) {
+      @Nullable WorkstationConfigName parent, Workstation workstation, String workstationId) {
     CreateWorkstationRequest request =
         CreateWorkstationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2983,6 +3313,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2990,7 +3330,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationConfigName.of(
@@ -3010,7 +3350,6 @@ public class WorkstationsClient implements BackgroundResource {
    *     workstation must have compute.disks.createSnapshot and compute.snapshots.useReadOnly on the
    *     source project.
    * @param workstationId Required. ID to use for the workstation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> createWorkstationAsync(
       String parent, Workstation workstation, String workstationId) {
@@ -3027,6 +3366,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Creates a new workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3034,7 +3383,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationRequest request =
    *       CreateWorkstationRequest.newBuilder()
@@ -3054,7 +3403,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> createWorkstationAsync(
       CreateWorkstationRequest request) {
@@ -3063,7 +3411,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkstationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new workstation.
    *
    * <p>Sample code:
    *
@@ -3072,7 +3429,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationRequest request =
    *       CreateWorkstationRequest.newBuilder()
@@ -3101,7 +3458,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkstationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Creates a new workstation.
    *
    * <p>Sample code:
    *
@@ -3110,7 +3475,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationRequest request =
    *       CreateWorkstationRequest.newBuilder()
@@ -3140,6 +3505,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Updates an existing workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3147,7 +3522,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   Workstation workstation = Workstation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3158,7 +3533,6 @@ public class WorkstationsClient implements BackgroundResource {
    *
    * @param workstation Required. Workstation to update.
    * @param updateMask Required. Mask specifying which fields in the workstation should be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> updateWorkstationAsync(
       Workstation workstation, FieldMask updateMask) {
@@ -3174,6 +3548,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Updates an existing workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3181,7 +3565,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationRequest request =
    *       UpdateWorkstationRequest.newBuilder()
@@ -3195,7 +3579,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> updateWorkstationAsync(
       UpdateWorkstationRequest request) {
@@ -3204,7 +3587,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateWorkstationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing workstation.
    *
    * <p>Sample code:
    *
@@ -3213,7 +3605,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationRequest request =
    *       UpdateWorkstationRequest.newBuilder()
@@ -3236,7 +3628,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateWorkstationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Updates an existing workstation.
    *
    * <p>Sample code:
    *
@@ -3245,7 +3645,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationRequest request =
    *       UpdateWorkstationRequest.newBuilder()
@@ -3269,6 +3669,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3276,7 +3686,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -3290,10 +3700,9 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> deleteWorkstationAsync(
-      WorkstationName name) {
+      @Nullable WorkstationName name) {
     DeleteWorkstationRequest request =
         DeleteWorkstationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3305,6 +3714,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3312,7 +3731,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -3327,7 +3746,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> deleteWorkstationAsync(String name) {
     DeleteWorkstationRequest request = DeleteWorkstationRequest.newBuilder().setName(name).build();
@@ -3338,6 +3756,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Deletes the specified workstation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3345,7 +3773,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationRequest request =
    *       DeleteWorkstationRequest.newBuilder()
@@ -3365,7 +3793,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> deleteWorkstationAsync(
       DeleteWorkstationRequest request) {
@@ -3374,7 +3801,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteWorkstationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified workstation.
    *
    * <p>Sample code:
    *
@@ -3383,7 +3819,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationRequest request =
    *       DeleteWorkstationRequest.newBuilder()
@@ -3412,7 +3848,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified workstation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteWorkstationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Deletes the specified workstation.
    *
    * <p>Sample code:
    *
@@ -3421,7 +3865,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationRequest request =
    *       DeleteWorkstationRequest.newBuilder()
@@ -3451,6 +3895,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Starts running a workstation so that users can connect to it.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3458,7 +3912,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -3472,10 +3926,9 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation to start.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> startWorkstationAsync(
-      WorkstationName name) {
+      @Nullable WorkstationName name) {
     StartWorkstationRequest request =
         StartWorkstationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return startWorkstationAsync(request);
@@ -3485,6 +3938,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Starts running a workstation so that users can connect to it.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3492,7 +3955,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -3507,7 +3970,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation to start.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> startWorkstationAsync(String name) {
     StartWorkstationRequest request = StartWorkstationRequest.newBuilder().setName(name).build();
@@ -3518,6 +3980,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Starts running a workstation so that users can connect to it.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3525,7 +3997,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StartWorkstationRequest request =
    *       StartWorkstationRequest.newBuilder()
@@ -3546,7 +4018,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> startWorkstationAsync(
       StartWorkstationRequest request) {
@@ -3555,7 +4026,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts running a workstation so that users can connect to it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startWorkstationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts running a workstation so that users can connect to it.
    *
    * <p>Sample code:
    *
@@ -3564,7 +4044,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StartWorkstationRequest request =
    *       StartWorkstationRequest.newBuilder()
@@ -3594,7 +4074,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts running a workstation so that users can connect to it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startWorkstationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Starts running a workstation so that users can connect to it.
    *
    * <p>Sample code:
    *
@@ -3603,7 +4091,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StartWorkstationRequest request =
    *       StartWorkstationRequest.newBuilder()
@@ -3634,6 +4122,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Stops running a workstation, reducing costs.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3641,7 +4139,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -3655,10 +4153,9 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation to stop.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> stopWorkstationAsync(
-      WorkstationName name) {
+      @Nullable WorkstationName name) {
     StopWorkstationRequest request =
         StopWorkstationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return stopWorkstationAsync(request);
@@ -3668,6 +4165,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Stops running a workstation, reducing costs.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3675,7 +4182,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -3690,7 +4197,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the workstation to stop.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> stopWorkstationAsync(String name) {
     StopWorkstationRequest request = StopWorkstationRequest.newBuilder().setName(name).build();
@@ -3701,6 +4207,16 @@ public class WorkstationsClient implements BackgroundResource {
   /**
    * Stops running a workstation, reducing costs.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3708,7 +4224,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StopWorkstationRequest request =
    *       StopWorkstationRequest.newBuilder()
@@ -3728,7 +4244,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, OperationMetadata> stopWorkstationAsync(
       StopWorkstationRequest request) {
@@ -3737,7 +4252,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops running a workstation, reducing costs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopWorkstationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stops running a workstation, reducing costs.
    *
    * <p>Sample code:
    *
@@ -3746,7 +4270,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StopWorkstationRequest request =
    *       StopWorkstationRequest.newBuilder()
@@ -3775,7 +4299,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops running a workstation, reducing costs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopWorkstationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Stops running a workstation, reducing costs.
    *
    * <p>Sample code:
    *
@@ -3784,7 +4316,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StopWorkstationRequest request =
    *       StopWorkstationRequest.newBuilder()
@@ -3823,7 +4355,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName workstation =
    *       WorkstationName.of(
@@ -3840,7 +4372,8 @@ public class WorkstationsClient implements BackgroundResource {
    *     generated.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GenerateAccessTokenResponse generateAccessToken(WorkstationName workstation) {
+  public final GenerateAccessTokenResponse generateAccessToken(
+      @Nullable WorkstationName workstation) {
     GenerateAccessTokenRequest request =
         GenerateAccessTokenRequest.newBuilder()
             .setWorkstation(workstation == null ? null : workstation.toString())
@@ -3861,7 +4394,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String workstation =
    *       WorkstationName.of(
@@ -3898,7 +4431,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GenerateAccessTokenRequest request =
    *       GenerateAccessTokenRequest.newBuilder()
@@ -3925,9 +4458,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a short-lived credential that can be used to send authenticated and authorized traffic
-   * to a workstation. Once generated this token cannot be revoked and is good for the lifetime of
-   * the token.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateAccessToken(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns a short-lived credential that can be used to send authenticated and authorized
+   * traffic to a workstation. Once generated this token cannot be revoked and is good for the
+   * lifetime of the token.
    *
    * <p>Sample code:
    *
@@ -3936,7 +4476,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GenerateAccessTokenRequest request =
    *       GenerateAccessTokenRequest.newBuilder()
@@ -3968,6 +4508,16 @@ public class WorkstationsClient implements BackgroundResource {
    * credential types (application_default_credentials) are made available to processes running in
    * the user container.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3975,7 +4525,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName workstation =
    *       WorkstationName.of(
@@ -3990,10 +4540,9 @@ public class WorkstationsClient implements BackgroundResource {
    *
    * @param workstation Required. Name of the workstation for which the credentials should be
    *     pushed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, PushCredentialsMetadata> pushCredentialsAsync(
-      WorkstationName workstation) {
+      @Nullable WorkstationName workstation) {
     PushCredentialsRequest request =
         PushCredentialsRequest.newBuilder()
             .setWorkstation(workstation == null ? null : workstation.toString())
@@ -4007,6 +4556,16 @@ public class WorkstationsClient implements BackgroundResource {
    * credential types (application_default_credentials) are made available to processes running in
    * the user container.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4014,7 +4573,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String workstation =
    *       WorkstationName.of(
@@ -4030,7 +4589,6 @@ public class WorkstationsClient implements BackgroundResource {
    *
    * @param workstation Required. Name of the workstation for which the credentials should be
    *     pushed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, PushCredentialsMetadata> pushCredentialsAsync(
       String workstation) {
@@ -4045,6 +4603,16 @@ public class WorkstationsClient implements BackgroundResource {
    * credential types (application_default_credentials) are made available to processes running in
    * the user container.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4052,7 +4620,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   PushCredentialsRequest request =
    *       PushCredentialsRequest.newBuilder()
@@ -4072,7 +4640,6 @@ public class WorkstationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workstation, PushCredentialsMetadata> pushCredentialsAsync(
       PushCredentialsRequest request) {
@@ -4081,7 +4648,16 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pushes credentials to a running workstation on behalf of a user. Once complete, supported
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code pushCredentialsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Pushes credentials to a running workstation on behalf of a user. Once complete, supported
    * credential types (application_default_credentials) are made available to processes running in
    * the user container.
    *
@@ -4092,7 +4668,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   PushCredentialsRequest request =
    *       PushCredentialsRequest.newBuilder()
@@ -4121,7 +4697,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pushes credentials to a running workstation on behalf of a user. Once complete, supported
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code pushCredentialsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WorkstationsSettings}.
+   *
+   * <p>Pushes credentials to a running workstation on behalf of a user. Once complete, supported
    * credential types (application_default_credentials) are made available to processes running in
    * the user container.
    *
@@ -4132,7 +4716,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   PushCredentialsRequest request =
    *       PushCredentialsRequest.newBuilder()
@@ -4171,7 +4755,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4199,7 +4783,13 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkstationsSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -4210,7 +4800,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4247,7 +4837,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4274,7 +4864,13 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WorkstationsSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -4284,7 +4880,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4324,7 +4920,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4351,8 +4947,15 @@ public class WorkstationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WorkstationsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -4365,7 +4968,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4455,10 +5058,11 @@ public class WorkstationsClient implements BackgroundResource {
           ListWorkstationClustersPage> {
 
     private ListWorkstationClustersPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListWorkstationClustersRequest, ListWorkstationClustersResponse, WorkstationCluster>
             context,
-        ListWorkstationClustersResponse response) {
+        @Nullable ListWorkstationClustersResponse response) {
       super(context, response);
     }
 
@@ -4468,16 +5072,18 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListWorkstationClustersPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListWorkstationClustersRequest, ListWorkstationClustersResponse, WorkstationCluster>
             context,
-        ListWorkstationClustersResponse response) {
+        @Nullable ListWorkstationClustersResponse response) {
       return new ListWorkstationClustersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListWorkstationClustersPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListWorkstationClustersRequest, ListWorkstationClustersResponse, WorkstationCluster>
             context,
         ApiFuture<ListWorkstationClustersResponse> futureResponse) {
@@ -4494,7 +5100,7 @@ public class WorkstationsClient implements BackgroundResource {
           ListWorkstationClustersFixedSizeCollection> {
 
     private ListWorkstationClustersFixedSizeCollection(
-        List<ListWorkstationClustersPage> pages, int collectionSize) {
+        @Nullable List<ListWorkstationClustersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4504,7 +5110,7 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListWorkstationClustersFixedSizeCollection createCollection(
-        List<ListWorkstationClustersPage> pages, int collectionSize) {
+        @Nullable List<ListWorkstationClustersPage> pages, int collectionSize) {
       return new ListWorkstationClustersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4543,10 +5149,11 @@ public class WorkstationsClient implements BackgroundResource {
           ListWorkstationConfigsPage> {
 
     private ListWorkstationConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListWorkstationConfigsRequest, ListWorkstationConfigsResponse, WorkstationConfig>
             context,
-        ListWorkstationConfigsResponse response) {
+        @Nullable ListWorkstationConfigsResponse response) {
       super(context, response);
     }
 
@@ -4556,16 +5163,18 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListWorkstationConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListWorkstationConfigsRequest, ListWorkstationConfigsResponse, WorkstationConfig>
             context,
-        ListWorkstationConfigsResponse response) {
+        @Nullable ListWorkstationConfigsResponse response) {
       return new ListWorkstationConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListWorkstationConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListWorkstationConfigsRequest, ListWorkstationConfigsResponse, WorkstationConfig>
             context,
         ApiFuture<ListWorkstationConfigsResponse> futureResponse) {
@@ -4582,7 +5191,7 @@ public class WorkstationsClient implements BackgroundResource {
           ListWorkstationConfigsFixedSizeCollection> {
 
     private ListWorkstationConfigsFixedSizeCollection(
-        List<ListWorkstationConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListWorkstationConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4592,7 +5201,7 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListWorkstationConfigsFixedSizeCollection createCollection(
-        List<ListWorkstationConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListWorkstationConfigsPage> pages, int collectionSize) {
       return new ListWorkstationConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4634,12 +5243,13 @@ public class WorkstationsClient implements BackgroundResource {
           ListUsableWorkstationConfigsPage> {
 
     private ListUsableWorkstationConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUsableWorkstationConfigsRequest,
                 ListUsableWorkstationConfigsResponse,
                 WorkstationConfig>
             context,
-        ListUsableWorkstationConfigsResponse response) {
+        @Nullable ListUsableWorkstationConfigsResponse response) {
       super(context, response);
     }
 
@@ -4649,18 +5259,20 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListUsableWorkstationConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUsableWorkstationConfigsRequest,
                 ListUsableWorkstationConfigsResponse,
                 WorkstationConfig>
             context,
-        ListUsableWorkstationConfigsResponse response) {
+        @Nullable ListUsableWorkstationConfigsResponse response) {
       return new ListUsableWorkstationConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUsableWorkstationConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUsableWorkstationConfigsRequest,
                 ListUsableWorkstationConfigsResponse,
                 WorkstationConfig>
@@ -4679,7 +5291,7 @@ public class WorkstationsClient implements BackgroundResource {
           ListUsableWorkstationConfigsFixedSizeCollection> {
 
     private ListUsableWorkstationConfigsFixedSizeCollection(
-        List<ListUsableWorkstationConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListUsableWorkstationConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4689,7 +5301,7 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListUsableWorkstationConfigsFixedSizeCollection createCollection(
-        List<ListUsableWorkstationConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListUsableWorkstationConfigsPage> pages, int collectionSize) {
       return new ListUsableWorkstationConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4723,8 +5335,9 @@ public class WorkstationsClient implements BackgroundResource {
           ListWorkstationsRequest, ListWorkstationsResponse, Workstation, ListWorkstationsPage> {
 
     private ListWorkstationsPage(
-        PageContext<ListWorkstationsRequest, ListWorkstationsResponse, Workstation> context,
-        ListWorkstationsResponse response) {
+        @Nullable PageContext<ListWorkstationsRequest, ListWorkstationsResponse, Workstation>
+            context,
+        @Nullable ListWorkstationsResponse response) {
       super(context, response);
     }
 
@@ -4734,14 +5347,16 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListWorkstationsPage createPage(
-        PageContext<ListWorkstationsRequest, ListWorkstationsResponse, Workstation> context,
-        ListWorkstationsResponse response) {
+        @Nullable PageContext<ListWorkstationsRequest, ListWorkstationsResponse, Workstation>
+            context,
+        @Nullable ListWorkstationsResponse response) {
       return new ListWorkstationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListWorkstationsPage> createPageAsync(
-        PageContext<ListWorkstationsRequest, ListWorkstationsResponse, Workstation> context,
+        @Nullable PageContext<ListWorkstationsRequest, ListWorkstationsResponse, Workstation>
+            context,
         ApiFuture<ListWorkstationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4756,7 +5371,7 @@ public class WorkstationsClient implements BackgroundResource {
           ListWorkstationsFixedSizeCollection> {
 
     private ListWorkstationsFixedSizeCollection(
-        List<ListWorkstationsPage> pages, int collectionSize) {
+        @Nullable List<ListWorkstationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4766,7 +5381,7 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListWorkstationsFixedSizeCollection createCollection(
-        List<ListWorkstationsPage> pages, int collectionSize) {
+        @Nullable List<ListWorkstationsPage> pages, int collectionSize) {
       return new ListWorkstationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4804,9 +5419,10 @@ public class WorkstationsClient implements BackgroundResource {
           ListUsableWorkstationsPage> {
 
     private ListUsableWorkstationsPage(
-        PageContext<ListUsableWorkstationsRequest, ListUsableWorkstationsResponse, Workstation>
+        @Nullable
+            PageContext<ListUsableWorkstationsRequest, ListUsableWorkstationsResponse, Workstation>
             context,
-        ListUsableWorkstationsResponse response) {
+        @Nullable ListUsableWorkstationsResponse response) {
       super(context, response);
     }
 
@@ -4816,15 +5432,17 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListUsableWorkstationsPage createPage(
-        PageContext<ListUsableWorkstationsRequest, ListUsableWorkstationsResponse, Workstation>
+        @Nullable
+            PageContext<ListUsableWorkstationsRequest, ListUsableWorkstationsResponse, Workstation>
             context,
-        ListUsableWorkstationsResponse response) {
+        @Nullable ListUsableWorkstationsResponse response) {
       return new ListUsableWorkstationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUsableWorkstationsPage> createPageAsync(
-        PageContext<ListUsableWorkstationsRequest, ListUsableWorkstationsResponse, Workstation>
+        @Nullable
+            PageContext<ListUsableWorkstationsRequest, ListUsableWorkstationsResponse, Workstation>
             context,
         ApiFuture<ListUsableWorkstationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -4840,7 +5458,7 @@ public class WorkstationsClient implements BackgroundResource {
           ListUsableWorkstationsFixedSizeCollection> {
 
     private ListUsableWorkstationsFixedSizeCollection(
-        List<ListUsableWorkstationsPage> pages, int collectionSize) {
+        @Nullable List<ListUsableWorkstationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4850,7 +5468,7 @@ public class WorkstationsClient implements BackgroundResource {
 
     @Override
     protected ListUsableWorkstationsFixedSizeCollection createCollection(
-        List<ListUsableWorkstationsPage> pages, int collectionSize) {
+        @Nullable List<ListUsableWorkstationsPage> pages, int collectionSize) {
       return new ListUsableWorkstationsFixedSizeCollection(pages, collectionSize);
     }
   }

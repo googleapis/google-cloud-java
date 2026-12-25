@@ -36,12 +36,14 @@ import static com.google.common.base.Preconditions.checkArgument;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The IdentityPool credential source. Dictates the retrieval method of the external credential,
  * which can either be through a metadata server or a local file.
  */
+@NullMarked
 public class IdentityPoolCredentialSource extends ExternalAccountCredentials.CredentialSource {
 
   private static final long serialVersionUID = -745855247050085694L;
@@ -49,6 +51,7 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
   CredentialFormatType credentialFormatType;
   private String credentialLocation;
   @Nullable String subjectTokenFieldName;
+  @Nullable String actorTokenFieldName;
   @Nullable Map<String, String> headers;
   @Nullable private CertificateConfig certificateConfig;
 
@@ -75,11 +78,10 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
   /**
    * Gets the configuration for X.509-based workload credentials (mTLS), if configured.
    *
-   * @return The {@link CertificateConfig} object, or {@code null} if not configured for
-   *     certificate-based credentials.
+   * @return The {@link IdentityPoolCredentialSource.CertificateConfig} object, or {@code null} if
+   *     not configured for certificate-based credentials.
    */
-  @Nullable
-  public CertificateConfig getCertificateConfig() {
+  public @Nullable CertificateConfig getCertificateConfig() {
     return certificateConfig;
   }
 
@@ -206,11 +208,13 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
 
       checkArgument(
           (useDefault || locationIsPresent),
-          "Invalid 'certificate' configuration in credential source: Must specify either 'certificate_config_location' or set 'use_default_certificate_config' to true.");
+          "Invalid 'certificate' configuration in credential source: Must specify either"
+              + " 'certificate_config_location' or set 'use_default_certificate_config' to true.");
 
       checkArgument(
           !(useDefault && locationIsPresent),
-          "Invalid 'certificate' configuration in credential source: Cannot specify both 'certificate_config_location' and set 'use_default_certificate_config' to true.");
+          "Invalid 'certificate' configuration in credential source: Cannot specify both"
+              + " 'certificate_config_location' and set 'use_default_certificate_config' to true.");
 
       this.useDefaultCertificateConfig = useDefault;
       this.certificateConfigLocation = certificateConfigLocation;
@@ -223,14 +227,12 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
     }
 
     /** Returns the path to the client certificate file, or null if not set. */
-    @Nullable
-    public String getCertificateConfigLocation() {
+    public @Nullable String getCertificateConfigLocation() {
       return certificateConfigLocation;
     }
 
     /** Returns the path to the trust chain file, or null if not set. */
-    @Nullable
-    public String getTrustChainPath() {
+    public @Nullable String getTrustChainPath() {
       return trustChainPath;
     }
   }
@@ -239,17 +241,18 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
    * The source of the 3P credential.
    *
    * <p>If this is a file based 3P credential, the credentials file can be retrieved using the
-   * `file` key.
+   * {@code file} key.
    *
-   * <p>If this is URL-based 3p credential, the metadata server URL can be retrieved using the `url`
-   * key.
+   * <p>If this is URL-based 3p credential, the metadata server URL can be retrieved using the
+   * {@code url} key.
    *
    * <p>The third party credential can be provided in different formats, such as text or JSON. The
-   * format can be specified using the `format` header, which returns a map with keys `type` and
-   * `subject_token_field_name`. If the `type` is json, the `subject_token_field_name` must be
-   * provided. If no format is provided, we expect the token to be in the raw text format.
+   * format can be specified using the {@code format} field, which returns a map with keys {@code
+   * type} and {@code subject_token_field_name}. If the {@code type} is json, the {@code
+   * subject_token_field_name} must be provided. If no format is provided, we expect the token to be
+   * in the raw text format.
    *
-   * <p>Optional headers can be present, and should be keyed by `headers`.
+   * <p>Optional headers can be present, and should be keyed by {@code headers}.
    */
   @SuppressWarnings("unchecked")
   public IdentityPoolCredentialSource(Map<String, Object> credentialSourceMap) {
@@ -259,16 +262,17 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
     boolean urlPresent = credentialSourceMap.containsKey("url");
     boolean certificatePresent = credentialSourceMap.containsKey("certificate");
 
-    if ((filePresent && urlPresent)
-        || (filePresent && certificatePresent)
-        || (urlPresent && certificatePresent)) {
+    if ((filePresent && urlPresent) || (urlPresent && certificatePresent)) {
       throw new IllegalArgumentException(
-          "Only one credential source type can be set: 'file', 'url', or 'certificate'.");
+          "A credential source type of URL can not be used with other credential source types.");
     }
 
     if (filePresent) {
       credentialLocation = (String) credentialSourceMap.get("file");
       credentialSourceType = IdentityPoolCredentialSourceType.FILE;
+      if (certificatePresent) {
+        this.certificateConfig = certificateConfigFromSourceMap(credentialSourceMap);
+      }
     } else if (urlPresent) {
       credentialLocation = (String) credentialSourceMap.get("url");
       credentialSourceType = IdentityPoolCredentialSourceType.URL;
@@ -277,7 +281,8 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
       this.certificateConfig = certificateConfigFromSourceMap(credentialSourceMap);
     } else {
       throw new IllegalArgumentException(
-          "Missing credential source file location, URL, or certificate. At least one must be specified.");
+          "Missing credential source file location, URL, or certificate. At least one must be"
+              + " specified.");
     }
 
     Map<String, String> headersMap = (Map<String, String>) credentialSourceMap.get("headers");
@@ -301,8 +306,23 @@ public class IdentityPoolCredentialSource extends ExternalAccountCredentials.Cre
         }
         credentialFormatType = CredentialFormatType.JSON;
         subjectTokenFieldName = formatMap.get("subject_token_field_name");
+        actorTokenFieldName = formatMap.get("actor_token_field_name");
+        if (actorTokenFieldName != null) {
+          if (actorTokenFieldName.trim().isEmpty()) {
+            throw new IllegalArgumentException("The actor_token_field_name must not be empty.");
+          }
+          if (actorTokenFieldName.equals(subjectTokenFieldName)) {
+            throw new IllegalArgumentException(
+                "The actor_token_field_name must differ from the subject_token_field_name.");
+          }
+        }
       } else if (type != null && "text".equals(type.toLowerCase(Locale.US))) {
         credentialFormatType = CredentialFormatType.TEXT;
+        if (formatMap.containsKey("actor_token_field_name")
+            && formatMap.get("actor_token_field_name") != null) {
+          throw new IllegalArgumentException(
+              "Actor tokens are only supported for JSON-formatted credential sources.");
+        }
       } else {
         throw new IllegalArgumentException(
             String.format("Invalid credential source format type: %s.", type));

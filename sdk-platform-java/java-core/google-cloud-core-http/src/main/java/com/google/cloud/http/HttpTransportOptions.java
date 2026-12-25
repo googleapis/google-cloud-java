@@ -25,12 +25,14 @@ import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.javanet.NetHttpTransport;
 import com.google.api.gax.core.GaxProperties;
 import com.google.api.gax.httpjson.HttpHeadersUtils;
+import com.google.api.gax.httpjson.HttpJsonConscryptUtils;
 import com.google.api.gax.httpjson.HttpJsonStatusCode;
 import com.google.api.gax.rpc.ApiClientHeaderProvider;
 import com.google.api.gax.rpc.EndpointContext;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.UnauthenticatedException;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpCredentialsAdapter;
 import com.google.auth.http.HttpTransportFactory;
@@ -41,6 +43,7 @@ import com.google.cloud.TransportOptions;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.util.Objects;
+import java.util.logging.Logger;
 
 /** Class representing service options for those services that use HTTP as the transport layer. */
 public class HttpTransportOptions implements TransportOptions {
@@ -54,6 +57,7 @@ public class HttpTransportOptions implements TransportOptions {
 
   public static class DefaultHttpTransportFactory implements HttpTransportFactory {
 
+    private static final Logger LOG = Logger.getLogger(DefaultHttpTransportFactory.class.getName());
     private static final HttpTransportFactory INSTANCE = new DefaultHttpTransportFactory();
 
     @Override
@@ -66,7 +70,10 @@ public class HttpTransportOptions implements TransportOptions {
           // Maybe not on App Engine
         }
       }
-      return new NetHttpTransport();
+
+      return HttpJsonConscryptUtils.configureConscryptSecurityProvider(
+              new NetHttpTransport.Builder())
+          .build();
     }
   }
 
@@ -171,19 +178,22 @@ public class HttpTransportOptions implements TransportOptions {
         return universeDomain == null ? Credentials.GOOGLE_DEFAULT_UNIVERSE : universeDomain;
       }
 
-      @Override
-      public void initialize(HttpRequest httpRequest) throws IOException {
-        String configuredUniverseDomain = determineUniverseDomain();
+      private void validateUniverseDomain() throws IOException {
         // Default to the GDU. Override with value in the Credentials if needed
         String credentialsUniverseDomain = Credentials.GOOGLE_DEFAULT_UNIVERSE;
 
         // delegate is always HttpCredentialsAdapter or null (NoCredentials)
         if (delegate != null) {
-          HttpCredentialsAdapter httpCredentialsAdapter = (HttpCredentialsAdapter) delegate;
-          credentialsUniverseDomain = httpCredentialsAdapter.getCredentials().getUniverseDomain();
+          Credentials credentials = ((HttpCredentialsAdapter) delegate).getCredentials();
+          // API keys carry no universe domain metadata. Callers are responsible for ensuring the
+          // API key belongs to the configured universe domain.
+          if (credentials instanceof ApiKeyCredentials) {
+            return;
+          }
+          credentialsUniverseDomain = credentials.getUniverseDomain();
         }
 
-        // Validate the universe domain before initializing the request
+        String configuredUniverseDomain = determineUniverseDomain();
         if (!configuredUniverseDomain.equals(credentialsUniverseDomain)) {
           throw new UnauthenticatedException(
               new Throwable(
@@ -194,10 +204,17 @@ public class HttpTransportOptions implements TransportOptions {
               HttpJsonStatusCode.of(StatusCode.Code.UNAUTHENTICATED),
               false);
         }
+      }
+
+      @Override
+      public void initialize(HttpRequest httpRequest) throws IOException {
+        validateUniverseDomain();
 
         if (delegate != null) {
           delegate.initialize(httpRequest);
         }
+
+        httpRequest.setFollowRedirects(false);
 
         if (connectTimeout >= 0) {
           httpRequest.setConnectTimeout(connectTimeout);
@@ -262,7 +279,8 @@ public class HttpTransportOptions implements TransportOptions {
 
   private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
     input.defaultReadObject();
-    httpTransportFactory = ServiceOptions.newInstance(httpTransportFactoryClassName);
+    httpTransportFactory =
+        ServiceOptions.newInstance(httpTransportFactoryClassName, HttpTransportFactory.class);
   }
 
   public static Builder newBuilder() {

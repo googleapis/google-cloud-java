@@ -35,6 +35,7 @@ import com.google.api.gax.batching.ElementCounter;
 import com.google.api.gax.batching.RequestBuilder;
 import java.util.ArrayList;
 import java.util.List;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * A Batch contains a collection of requests that are to be batched into a single API call.
@@ -43,11 +44,13 @@ import java.util.List;
  * call, and a list of {@link BatchedRequestIssuer} objects, which represent the individual requests
  * in the batch.
  *
- * <p>Additional batches can be merged into an existing batch using the {@link #merge(Batch)}
- * method. Request objects are combined using a {@link RequestBuilder} into a single request.
+ * <p>Additional batches can be merged into an existing batch using the {@link
+ * #merge(com.google.api.gax.rpc.Batch) merge(Batch)} method. Request objects are combined using a
+ * {@link RequestBuilder} into a single request.
  *
  * <p>This is public only for technical reasons, for advanced usage.
  */
+@NullMarked
 @InternalApi
 public class Batch<RequestT, ResponseT> {
   private final List<BatchedRequestIssuer<ResponseT>> requestIssuerList;

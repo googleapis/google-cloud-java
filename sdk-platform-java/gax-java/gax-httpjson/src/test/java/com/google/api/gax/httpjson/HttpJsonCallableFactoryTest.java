@@ -31,8 +31,12 @@ package com.google.api.gax.httpjson;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.mockito.Mockito.mock;
 
 import com.google.api.client.http.HttpMethods;
+import com.google.api.gax.rpc.ClientContext;
+import com.google.api.gax.rpc.ResumableUploadCallable;
+import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.tracing.ApiTracerContext;
 import com.google.api.gax.tracing.SpanName;
 import com.google.api.pathtemplate.PathTemplate;
@@ -46,7 +50,8 @@ import org.mockito.Mockito;
 
 class HttpJsonCallableFactoryTest {
   private HttpRequestFormatter createMockRequestFormatter() {
-    HttpRequestFormatter formatter = Mockito.mock(HttpRequestFormatter.class);
+    HttpRequestFormatter formatter =
+        mock(HttpRequestFormatter.class, Mockito.withSettings().withoutAnnotations());
     PathTemplate template = PathTemplate.create("/test/path/template");
     Mockito.when(formatter.getPathTemplate()).thenReturn(template);
     return formatter;
@@ -66,7 +71,8 @@ class HttpJsonCallableFactoryTest {
               .setFullMethodName(entry.getKey())
               .setHttpMethod(HttpMethods.POST)
               .setRequestFormatter(createMockRequestFormatter())
-              .setResponseParser(Mockito.mock(HttpResponseParser.class))
+              .setResponseParser(
+                  mock(HttpResponseParser.class, Mockito.withSettings().withoutAnnotations()))
               .build();
 
       ApiTracerContext context = HttpJsonCallableFactory.getApiTracerContext(descriptor);
@@ -87,7 +93,8 @@ class HttpJsonCallableFactoryTest {
               .setFullMethodName(invalidName)
               .setHttpMethod(HttpMethods.POST)
               .setRequestFormatter(createMockRequestFormatter())
-              .setResponseParser(Mockito.mock(HttpResponseParser.class))
+              .setResponseParser(
+                  mock(HttpResponseParser.class, Mockito.withSettings().withoutAnnotations()))
               .build();
 
       IllegalArgumentException actualError = null;
@@ -102,5 +109,35 @@ class HttpJsonCallableFactoryTest {
       }
       assertThat(actualError).isNotNull();
     }
+  }
+
+  @Test
+  void testCreateResumableUploadCallable() {
+    @SuppressWarnings("unchecked")
+    ApiMethodDescriptor<String, String> descriptor =
+        ApiMethodDescriptor.<String, String>newBuilder()
+            .setFullMethodName("test/upload")
+            .setHttpMethod(HttpMethods.POST)
+            .setRequestFormatter(createMockRequestFormatter())
+            .setResponseParser(
+                mock(HttpResponseParser.class, Mockito.withSettings().withoutAnnotations()))
+            .build();
+
+    HttpJsonCallSettings<String, String> httpJsonCallSettings =
+        HttpJsonCallSettings.<String, String>newBuilder().setMethodDescriptor(descriptor).build();
+
+    UnaryCallSettings<String, String> callSettings =
+        UnaryCallSettings.<String, String>newUnaryCallSettingsBuilder().build();
+
+    ClientContext clientContext =
+        ClientContext.newBuilder()
+            .setDefaultCallContext(HttpJsonCallContext.createDefault())
+            .build();
+
+    ResumableUploadCallable<String, String> callable =
+        HttpJsonCallableFactory.createResumableUploadCallable(
+            httpJsonCallSettings, callSettings, clientContext);
+
+    assertThat(callable).isNotNull();
   }
 }

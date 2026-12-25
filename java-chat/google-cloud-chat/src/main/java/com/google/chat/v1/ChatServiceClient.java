@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -48,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
  *   SpaceName parent = SpaceName.of("[SPACE]");
  *   Message message = Message.newBuilder().build();
@@ -232,6 +233,125 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> SearchMessages</td>
+ *      <td><p> Searches for messages in Google Chat that the calling user has access to. Returns a list of messages matching the search criteria.
+ * <p>  To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any other value for `parent` results in an `INVALID_ARGUMENT` error. The returned messages have their `name` field populated with the full resource name, which includes the specific `space` in which the message resides.
+ * <p>  This API doesn't return all message types. The types of messages listed below aren't included in the response. Use [ListMessages][google.chat.v1.ChatService.ListMessages] to list all messages.
+ * <p>  - Private Messages that are visible to the authenticated user. - Messages posted by Chat apps in spaces or group chats. - Messages in a Chat app DM. - Messages from blocked users. - Messages in spaces that the caller has muted.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.messages.readonly`   - `https://www.googleapis.com/auth/chat.messages`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> searchMessages(SearchMessagesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> searchMessages(SpaceName parent, String filter)
+ *           <li><p> searchMessages(String parent, String filter)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> searchMessagesPagedCallable()
+ *           <li><p> searchMessagesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> CreateStreamMessage</td>
+ *      <td><p> Initiates a new stream message in a Google Chat space.
+ * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:
+ * <p>    - `https://www.googleapis.com/auth/chat.bot`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createStreamMessage(CreateStreamMessageRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> createStreamMessage(SpaceName parent, StreamMessage streamMessage)
+ *           <li><p> createStreamMessage(String parent, StreamMessage streamMessage)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createStreamMessageCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> AppendStreamMessageContent</td>
+ *      <td><p> Appends content chunks to an existing stream message in a Google Chat space.
+ * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:
+ * <p>    - `https://www.googleapis.com/auth/chat.bot`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> appendStreamMessageContent(AppendStreamMessageContentRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> appendStreamMessageContentCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateStreamMessage</td>
+ *      <td><p> Updates fields in an active stream message in a Google Chat space.
+ * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:
+ * <p>    - `https://www.googleapis.com/auth/chat.bot`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateStreamMessage(UpdateStreamMessageRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateStreamMessage(StreamMessage streamMessage, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateStreamMessageCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> CommitStreamMessage</td>
+ *      <td><p> Commits an active stream message into a finalized message in a Google Chat space.
+ * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:
+ * <p>    - `https://www.googleapis.com/auth/chat.bot`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> commitStreamMessage(CommitStreamMessageRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> commitStreamMessageCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> DeleteStreamMessage</td>
+ *      <td><p> Deletes an active stream message in a Google Chat space.
+ * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:
+ * <p>    - `https://www.googleapis.com/auth/chat.bot`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> deleteStreamMessage(DeleteStreamMessageRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> deleteStreamMessage(StreamMessageName name)
+ *           <li><p> deleteStreamMessage(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> deleteStreamMessageCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> GetAttachment</td>
  *      <td><p> Gets the metadata of a message attachment. The attachment data is fetched using the [media API](https://developers.google.com/workspace/chat/api/reference/rest/v1/media/download). For an example, see [Get metadata about a message attachment](https://developers.google.com/workspace/chat/get-media-attachments).
  * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
@@ -255,8 +375,9 @@ import org.jspecify.annotations.NullMarked;
  *    <tr>
  *      <td><p> UploadAttachment</td>
  *      <td><p> Uploads an attachment. For an example, see [Upload media as a file attachment](https://developers.google.com/workspace/chat/upload-media-attachments).
- * <p>  Requires user [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
- * <p>    - `https://www.googleapis.com/auth/chat.messages.create`   - `https://www.googleapis.com/auth/chat.messages`   - `https://www.googleapis.com/auth/chat.import` (import mode spaces only)
+ * <p>  Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+ * <p>  - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:     - `https://www.googleapis.com/auth/chat.bot` - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes:     - `https://www.googleapis.com/auth/chat.messages.create`     - `https://www.googleapis.com/auth/chat.messages`     - `https://www.googleapis.com/auth/chat.import` (import mode spaces     only)
+ * <p>  App authentication is only supported for private apps, which are Chat apps that aren't published publicly to the Google Workspace Marketplace and are only available to a single Google Workspace organization. Private apps can only upload attachments to spaces and direct messages that belong to that organization and don't allow external users.
  * <p>  You can upload attachments up to 200 MB. Certain file types aren't supported. For details, see [File types blocked by Google Chat](https://support.google.com/chat/answer/7651457?&amp;co=GENIE.Platform%3DDesktop#File%20types%20blocked%20in%20Google%20Chat).</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
@@ -294,9 +415,11 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> SearchSpaces</td>
- *      <td><p> Returns a list of spaces in a Google Workspace organization based on an administrator's search. In the request, set `use_admin_access` to `true`. For an example, see [Search for and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
- * <p>  Requires [user authentication with administrator privileges](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user#admin-privileges) and one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
- * <p>    - `https://www.googleapis.com/auth/chat.admin.spaces.readonly`   - `https://www.googleapis.com/auth/chat.admin.spaces`</td>
+ *      <td><p> Returns a list of spaces in a Google Workspace organization. For an example, see [Search for and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
+ * <p>  When `use_admin_access` is set to `false`, the results are limited to spaces where the calling user is a joined member. To search with administrator privileges, set `use_admin_access` to `true`.
+ * <p>  Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+ * <p>  - [User authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following authorization scopes:     - `https://www.googleapis.com/auth/chat.spaces.readonly`     - `https://www.googleapis.com/auth/chat.spaces`
+ * <p>  - [User authentication with administrator privileges](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user#admin-privileges) and one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):     - `https://www.googleapis.com/auth/chat.admin.spaces.readonly`     - `https://www.googleapis.com/auth/chat.admin.spaces`</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -627,6 +750,70 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> ListMessagePins</td>
+ *      <td><p> Lists message pins in a space. Users can pin important messages in spaces for easy access. For more information, see [Pin or unpin a conversation in Google Chat](https://support.google.com/chat/answer/15622437).
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.spaces.pins.readonly`   - `https://www.googleapis.com/auth/chat.spaces.pins`   - `https://www.googleapis.com/auth/chat.spaces.readonly`   - `https://www.googleapis.com/auth/chat.spaces`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listMessagePins(ListMessagePinsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listMessagePins(SpaceName parent)
+ *           <li><p> listMessagePins(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listMessagePinsPagedCallable()
+ *           <li><p> listMessagePinsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> CreateMessagePin</td>
+ *      <td><p> Creates a message pin.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.spaces.pins`   - `https://www.googleapis.com/auth/chat.spaces`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createMessagePin(CreateMessagePinRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> createMessagePin(SpaceName parent, MessagePin messagePin)
+ *           <li><p> createMessagePin(String parent, MessagePin messagePin)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createMessagePinCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> DeleteMessagePin</td>
+ *      <td><p> Deletes a message pin.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.spaces.pins`   - `https://www.googleapis.com/auth/chat.spaces`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> deleteMessagePin(DeleteMessagePinRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> deleteMessagePin(MessagePinName name)
+ *           <li><p> deleteMessagePin(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> deleteMessagePinCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateCustomEmoji</td>
  *      <td><p> Creates a custom emoji.
  * <p>  Custom emojis are only available for Google Workspace accounts, and the administrator must turn custom emojis on for the organization. For more information, see [Learn about custom emojis in Google Chat](https://support.google.com/chat/answer/12800149) and [Manage custom emoji permissions](https://support.google.com/a/answer/12850085).
@@ -755,6 +942,26 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> UpdateThreadReadState</td>
+ *      <td><p> Updates a user's read state within a thread, used to identify read and unread messages. For an example, see [Update a user's thread read state](https://developers.google.com/workspace/chat/update-thread-read-state).
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with the [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.users.readstate`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateThreadReadState(UpdateThreadReadStateRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateThreadReadState(ThreadReadState threadReadState, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateThreadReadStateCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> GetThreadReadState</td>
  *      <td><p> Returns details about a user's read state within a thread, used to identify read and unread messages. For an example, see [Get details about a user's thread read state](https://developers.google.com/workspace/chat/get-thread-read-state).
  * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
@@ -772,6 +979,169 @@ import org.jspecify.annotations.NullMarked;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> getThreadReadStateCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> GetThread</td>
+ *      <td><p> Gets details about a thread in a 1:1 App DM space.
+ * <p>  Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+ * <p>  - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:     - `https://www.googleapis.com/auth/chat.bot`
+ * <p>  Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getThread(GetThreadRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getThread(ThreadName name)
+ *           <li><p> getThread(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getThreadCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateThread</td>
+ *      <td><p> Updates a thread in a 1:1 App DM space.
+ * <p>  Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+ * <p>  - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:     - `https://www.googleapis.com/auth/chat.bot`
+ * <p>  Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateThread(UpdateThreadRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateThread(Thread thread, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateThreadCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListThreads</td>
+ *      <td><p> Lists threads in a 1:1 App DM space.
+ * <p>  Supports the following types of [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+ * <p>  - [App authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the authorization scope:     - `https://www.googleapis.com/auth/chat.bot`
+ * <p>  Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication will return an error.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listThreads(ListThreadsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listThreads(SpaceName parent)
+ *           <li><p> listThreads(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listThreadsPagedCallable()
+ *           <li><p> listThreadsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> GetAvailability</td>
+ *      <td><p> Returns availability information for a human user in Google Chat. For example, this can be used to check if a user is online or away, or to retrieve their custom status message.
+ * <p>  This method only retrieves the authenticated user's availability.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.users.availability.readonly`   - `https://www.googleapis.com/auth/chat.users.availability`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getAvailability(GetAvailabilityRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getAvailability(AvailabilityName name)
+ *           <li><p> getAvailability(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getAvailabilityCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> MarkAsActive</td>
+ *      <td><p> Marks user as `ACTIVE` in Google Chat.
+ * <p>  Sets the user's availability state to `ACTIVE`. The `ACTIVE` state lasts until the specified expiration, at which point the user's state becomes `AWAY`. Note that if the user is actively using Chat, the `ACTIVE` state duration may extend beyond the provided expiration.
+ * <p>  This method only updates the authenticated user's availability.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.users.availability`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> markAsActive(MarkAsActiveRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> markAsActiveCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> MarkAsAway</td>
+ *      <td><p> Marks user as `AWAY` in Google Chat.
+ * <p>  Sets the user's state to away and is not affected by the user's activity.
+ * <p>  This method only updates the authenticated user's availability.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.users.availability`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> markAsAway(MarkAsAwayRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> markAsAwayCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> MarkAsDoNotDisturb</td>
+ *      <td><p> Marks user as `DO_NOT_DISTURB` in Google Chat.
+ * <p>  Sets a user's availability state to `DO_NOT_DISTURB` until a specified expiration time. When in `DO_NOT_DISTURB`, users typically won't receive notifications.
+ * <p>  This method only updates the authenticated user's availability.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.users.availability`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> markAsDoNotDisturb(MarkAsDoNotDisturbRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> markAsDoNotDisturbCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateAvailability</td>
+ *      <td><p> Updates availability information for a human user. Only the `custom_status` field can be updated through this method.
+ * <p>  This method only updates the authenticated user's availability.
+ * <p>  Requires [user authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user) with one of the following [authorization scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+ * <p>    - `https://www.googleapis.com/auth/chat.users.availability`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateAvailability(UpdateAvailabilityRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateAvailability(Availability availability, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateAvailabilityCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -1014,13 +1384,31 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> ReplaceMessageCards</td>
+ *      <td><p> Replaces the cards included in a message.
+ * <p>  A Chat app can only replace cards on a human-created message if the message already contains cards, and the cards were created by the app.
+ * <p>  If the app replaces the cards with an empty list, the cards are removed. After removing the cards, the app cannot add cards back to the message.
+ * <p>  Requires [app authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app) with the [authorization scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):   - `https://www.googleapis.com/auth/chat.bot`</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> replaceMessageCards(ReplaceMessageCardsRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> replaceMessageCardsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ChatServiceSettings to
  * create(). For example:
@@ -1032,12 +1420,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ChatServiceSettings chatServiceSettings =
  *     ChatServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chatServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1047,10 +1438,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ChatServiceSettings chatServiceSettings =
  *     ChatServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chatServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1061,9 +1455,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ChatServiceSettings chatServiceSettings = ChatServiceSettings.newHttpJsonBuilder().build();
  * ChatServiceClient chatServiceClient = ChatServiceClient.create(chatServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * chatServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1071,7 +1467,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ChatServiceClient implements BackgroundResource {
-  private final ChatServiceSettings settings;
+  private final @Nullable ChatServiceSettings settings;
   private final ChatServiceStub stub;
 
   /** Constructs an instance of ChatServiceClient with default settings. */
@@ -1110,7 +1506,7 @@ public class ChatServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ChatServiceSettings getSettings() {
+  public final @Nullable ChatServiceSettings getSettings() {
     return settings;
   }
 
@@ -1165,7 +1561,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   Message message = Message.newBuilder().build();
@@ -1192,7 +1588,8 @@ public class ChatServiceClient implements BackgroundResource {
    *     message](https://developers.google.com/workspace/chat/create-messages#name_a_created_message).
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Message createMessage(SpaceName parent, Message message, String messageId) {
+  public final Message createMessage(
+      @Nullable SpaceName parent, Message message, String messageId) {
     CreateMessageRequest request =
         CreateMessageRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1249,7 +1646,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   Message message = Message.newBuilder().build();
@@ -1333,7 +1730,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMessageRequest request =
    *       CreateMessageRequest.newBuilder()
@@ -1358,7 +1755,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a message in a Google Chat space. For an example, see [Send a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a message in a Google Chat space. For an example, see [Send a
    * message](https://developers.google.com/workspace/chat/create-messages).
    *
    * <p>Supports the following types of
@@ -1403,7 +1806,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMessageRequest request =
    *       CreateMessageRequest.newBuilder()
@@ -1457,7 +1860,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   for (Message element : chatServiceClient.listMessages(parent).iterateAll()) {
@@ -1470,7 +1873,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMessagesPagedResponse listMessages(SpaceName parent) {
+  public final ListMessagesPagedResponse listMessages(@Nullable SpaceName parent) {
     ListMessagesRequest request =
         ListMessagesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1510,7 +1913,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   for (Message element : chatServiceClient.listMessages(parent).iterateAll()) {
@@ -1560,7 +1963,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagesRequest request =
    *       ListMessagesRequest.newBuilder()
@@ -1570,6 +1973,7 @@ public class ChatServiceClient implements BackgroundResource {
    *           .setFilter("filter-1274492040")
    *           .setOrderBy("orderBy-1207110587")
    *           .setShowDeleted(true)
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
    *           .build();
    *   for (Message element : chatServiceClient.listMessages(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1616,7 +2020,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagesRequest request =
    *       ListMessagesRequest.newBuilder()
@@ -1626,6 +2030,7 @@ public class ChatServiceClient implements BackgroundResource {
    *           .setFilter("filter-1274492040")
    *           .setOrderBy("orderBy-1207110587")
    *           .setShowDeleted(true)
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
    *           .build();
    *   ApiFuture<Message> future = chatServiceClient.listMessagesPagedCallable().futureCall(request);
    *   // Do something.
@@ -1642,7 +2047,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists messages in a space that the caller is a member of, including messages from blocked
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMessages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists messages in a space that the caller is a member of, including messages from blocked
    * members and spaces. System messages, like those announcing new space members, aren't included.
    * If you list messages from a space with no messages, the response is an empty object. When using
    * a REST/HTTP interface, the response contains an empty JSON object, `{}`. For an example, see
@@ -1672,7 +2084,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMessagesRequest request =
    *       ListMessagesRequest.newBuilder()
@@ -1682,6 +2094,7 @@ public class ChatServiceClient implements BackgroundResource {
    *           .setFilter("filter-1274492040")
    *           .setOrderBy("orderBy-1207110587")
    *           .setShowDeleted(true)
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
    *           .build();
    *   while (true) {
    *     ListMessagesResponse response = chatServiceClient.listMessagesCallable().call(request);
@@ -1740,7 +2153,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   for (Membership element : chatServiceClient.listMemberships(parent).iterateAll()) {
@@ -1753,7 +2166,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: spaces/{space}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMembershipsPagedResponse listMemberships(SpaceName parent) {
+  public final ListMembershipsPagedResponse listMemberships(@Nullable SpaceName parent) {
     ListMembershipsRequest request =
         ListMembershipsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1799,7 +2212,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   for (Membership element : chatServiceClient.listMemberships(parent).iterateAll()) {
@@ -1855,7 +2268,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1918,7 +2331,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1946,7 +2359,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists memberships in a space. For an example, see [List users and Google Chat apps in a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMemberships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists memberships in a space. For an example, see [List users and Google Chat apps in a
    * space](https://developers.google.com/workspace/chat/list-members). Listing memberships with
    * [app
    * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
@@ -1982,7 +2402,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -2046,7 +2466,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MembershipName name = MembershipName.of("[SPACE]", "[MEMBER]");
    *   Membership response = chatServiceClient.getMembership(name);
@@ -2063,7 +2483,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     is the email of the Google Chat user.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Membership getMembership(MembershipName name) {
+  public final Membership getMembership(@Nullable MembershipName name) {
     GetMembershipRequest request =
         GetMembershipRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMembership(request);
@@ -2100,7 +2520,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MembershipName.of("[SPACE]", "[MEMBER]").toString();
    *   Membership response = chatServiceClient.getMembership(name);
@@ -2153,7 +2573,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -2173,8 +2593,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a membership. For an example, see [Get details about a user's or Google
-   * Chat app's membership](https://developers.google.com/workspace/chat/get-members).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMembership(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a membership. For an example, see [Get details about a user's or
+   * Google Chat app's membership](https://developers.google.com/workspace/chat/get-members).
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -2202,7 +2628,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -2252,7 +2678,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName name = MessageName.of("[SPACE]", "[MESSAGE]");
    *   Message response = chatServiceClient.getMessage(name);
@@ -2266,7 +2692,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     (https://developers.google.com/workspace/chat/create-messages#name_a_created_message).
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Message getMessage(MessageName name) {
+  public final Message getMessage(@Nullable MessageName name) {
     GetMessageRequest request =
         GetMessageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMessage(request);
@@ -2305,7 +2731,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   Message response = chatServiceClient.getMessage(name);
@@ -2357,11 +2783,12 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMessageRequest request =
    *       GetMessageRequest.newBuilder()
    *           .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
    *           .build();
    *   Message response = chatServiceClient.getMessage(request);
    * }
@@ -2376,7 +2803,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a message. For an example, see [Get details about a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a message. For an example, see [Get details about a
    * message](https://developers.google.com/workspace/chat/get-messages).
    *
    * <p>Supports the following types of
@@ -2407,11 +2840,12 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetMessageRequest request =
    *       GetMessageRequest.newBuilder()
    *           .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
    *           .build();
    *   ApiFuture<Message> future = chatServiceClient.getMessageCallable().futureCall(request);
    *   // Do something.
@@ -2453,7 +2887,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Message message = Message.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2510,7 +2944,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMessageRequest request =
    *       UpdateMessageRequest.newBuilder()
@@ -2531,9 +2965,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a message. There's a difference between the `patch` and `update` methods. The `patch`
-   * method uses a `patch` request while the `update` method uses a `put` request. We recommend
-   * using the `patch` method. For an example, see [Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a message. There's a difference between the `patch` and `update` methods. The
+   * `patch` method uses a `patch` request while the `update` method uses a `put` request. We
+   * recommend using the `patch` method. For an example, see [Update a
    * message](https://developers.google.com/workspace/chat/update-messages).
    *
    * <p>Supports the following types of
@@ -2559,7 +2999,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMessageRequest request =
    *       UpdateMessageRequest.newBuilder()
@@ -2605,7 +3045,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName name = MessageName.of("[SPACE]", "[MESSAGE]");
    *   chatServiceClient.deleteMessage(name);
@@ -2619,7 +3059,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     (https://developers.google.com/workspace/chat/create-messages#name_a_created_message).
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMessage(MessageName name) {
+  public final void deleteMessage(@Nullable MessageName name) {
     DeleteMessageRequest request =
         DeleteMessageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteMessage(request);
@@ -2653,7 +3093,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   chatServiceClient.deleteMessage(name);
@@ -2700,7 +3140,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMessageRequest request =
    *       DeleteMessageRequest.newBuilder()
@@ -2720,7 +3160,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a message. For an example, see [Delete a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a message. For an example, see [Delete a
    * message](https://developers.google.com/workspace/chat/delete-messages).
    *
    * <p>Supports the following types of
@@ -2746,7 +3192,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMessageRequest request =
    *       DeleteMessageRequest.newBuilder()
@@ -2761,6 +3207,1052 @@ public class ChatServiceClient implements BackgroundResource {
    */
   public final UnaryCallable<DeleteMessageRequest, Empty> deleteMessageCallable() {
     return stub.deleteMessageCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Searches for messages in Google Chat that the calling user has access to. Returns a list of
+   * messages matching the search criteria.
+   *
+   * <p>To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any
+   * other value for `parent` results in an `INVALID_ARGUMENT` error. The returned messages have
+   * their `name` field populated with the full resource name, which includes the specific `space`
+   * in which the message resides.
+   *
+   * <p>This API doesn't return all message types. The types of messages listed below aren't
+   * included in the response. Use [ListMessages][google.chat.v1.ChatService.ListMessages] to list
+   * all messages.
+   *
+   * <p>- Private Messages that are visible to the authenticated user. - Messages posted by Chat
+   * apps in spaces or group chats. - Messages in a Chat app DM. - Messages from blocked users. -
+   * Messages in spaces that the caller has muted.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.messages.readonly` -
+   * `https://www.googleapis.com/auth/chat.messages`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SpaceName parent = SpaceName.of("[SPACE]");
+   *   String filter = "filter-1274492040";
+   *   for (SearchMessageResult element :
+   *       chatServiceClient.searchMessages(parent, filter).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The resource name of the space to search within.
+   *     <p>To search across all spaces the user has access to, set this field to `spaces/-`. Using
+   *     any other value for `parent` results in an `INVALID_ARGUMENT` error.
+   *     <p>To limit the search to one or more spaces, use `space.name` or `space.display_name` in
+   *     the `filter`.
+   * @param filter Required. A search query.
+   *     <p>The query can specify one or more search keywords, which are used to filter the results,
+   *     <p>You can also filter the results using the following message fields:
+   *     <p>- `create_time`: Accepts a timestamp in
+   *     [RFC-3339](https://www.rfc-editor.org/rfc/rfc3339) format and the supported comparison
+   *     operators are: `&lt;` and `&gt;=`. - `sender.name`: The resource name of the sender
+   *     (`users/{user}`). Only supports `=`. You can use the e-mail as an alias for `{user}`. For
+   *     example, `users/example{@literal @}gmail.com`, where `example{@literal @}gmail.com` is the
+   *     e-mail of the Google Chat user. - `space.name`: The resource name of the space where the
+   *     message is posted. (`spaces/{space}`). Only supports `=`. If this filter is not set, the
+   *     search is performed across all direct messages and spaces the user has access to as a space
+   *     member. - `space.display_name`: Supports the operator `:` (has) and filters spaces based on
+   *     a partial match of their display name. Results are limited to the top five space matches.
+   *     For example, `space.display_name:Project` searches for messages in the top five spaces that
+   *     contain the word "Project" in their display names. - `space.space_type`: The type of the
+   *     space. Only supports `=`. For example, `space.space_type="DIRECT_MESSAGE"` returns only
+   *     messages from direct messages. The possible values are `DIRECT_MESSAGE`, `GROUP_CHAT`, and
+   *     `SPACE`. - `attachment`: Supports the operator `:&#42;` (has any) to check for the presence
+   *     of attachments. If `attachment:&#42;` is specified, only messages that have at least one
+   *     attachment are returned. - `annotations.user_mentions.user.name`: The resource name of the
+   *     mentioned user (`users/{user}`). Only supports `:` (has). For example:
+   *     `annotations.user_mentions.user.name:"users/1234567890"` returns only messages that contain
+   *     a mention to the specified user. Alternatively, the alias `me` can be used to filter for
+   *     messages that mention the caller user, for example:
+   *     `annotations.user_mentions.user.name:users/me`. You can also use the e-mail as an alias for
+   *     `{user}`, for example, `users/example{@literal @}gmail.com`.
+   *     <p>For advanced filtering, the following functions are also available:
+   *     <p>- `has_link()`: Returns only messages that have at least one hyperlink in the message
+   *     text. - `is_unread()`: Filters out messages that have been read by the calling user.
+   *     <p>Using the `space.display_name` or the `space.space_type` filters requires that the
+   *     calling credentials include one of the following [authorization
+   *     scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *     <p>- `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   *     `https://www.googleapis.com/auth/chat.spaces`
+   *     <p>Using the `is_unread()` filter requires that the calling credentials include one of the
+   *     following [authorization
+   *     scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *     <p>- `https://www.googleapis.com/auth/chat.users.readstate.readonly` -
+   *     `https://www.googleapis.com/auth/chat.users.readstate`
+   *     <p>Across different fields, only `AND` operators are supported. A valid example is
+   *     `sender.name = "users/1234567890" AND is_unread()`. The word `AND` is optional and is
+   *     implied if omitted. For example, `sender.name = "users/1234567890" is_unread()` is valid
+   *     and is equivalent to the previous example. An invalid example is `sender.name =
+   *     "users/1234567890" OR is_unread()` because `OR` is not supported between different fields.
+   *     <p>Among the same field:
+   *     <p>- `create_time` supports only `AND`, and can only be used to represent an interval, such
+   *     as `create_time &gt;= "2022-01-01T00:00:00+00:00" AND create_time &lt;
+   *     "2023-01-01T00:00:00+00:00"`. - `sender.name` supports only the `OR` operator, for example:
+   *     `sender.name = "users/1234567890" OR sender.name = "users/0987654321"`. - `space.name`
+   *     supports only the `OR` operator, for example: `space.name = "spaces/ABCDEFGH" OR space.name
+   *     = "spaces/QWERTYUI"`. - `space.display_name` supports the operators `AND` and `OR`, but not
+   *     a mix of both. For example: `space.display_name:Project AND space.display_name:Tasks`
+   *     returns messages that are in spaces with display names containing both `Project` and
+   *     `Tasks`, whereas `space.display_name:Project OR space.display_name:Tasks` returns messages
+   *     that are in spaces with display names containing either `Project` or `Tasks` or both. -
+   *     `space.space_type` supports only the `OR` operator, for example: `space.space_type =
+   *     "DIRECT_MESSAGE" OR space.space_type = "GROUP_CHAT"`. -
+   *     `annotations.user_mentions.user.name` supports the operators `AND` and `OR`, but not a mix
+   *     of both. For example: `annotations.user_mentions.user.name:"users/1234567890" AND
+   *     annotations.user_mentions.user.name:"users/0987654321"` returns only messages that mentions
+   *     both users, whereas `annotations.user_mentions.user.name:"users/1234567890" OR
+   *     annotations.user_mentions.user.name:"users/0987654321"` returns messages that mention
+   *     either user or both.
+   *     <p>Parentheses are required to disambiguate operator precedence when combining `AND` and
+   *     `OR` operators in the same query. For example: `(sender.name="users/me" OR
+   *     sender.name="users/123456") AND is_unread()`. Otherwise, parentheses are optional.
+   *     <p>The following example queries are valid:
+   *     <p>``` "Pending reports" AND create_time &gt;= "2023-01-01T00:00:00Z"
+   *     <p>sender.name = "users/example{@literal @}gmail.com"
+   *     <p>annotations.user_mentions.user.name:"users/0987654321"
+   *     <p>attachment:&#42; AND space.name = "spaces/ABCDEFGH"
+   *     <p>tasks AND is_unread() AND sender.name = "users/1234567890"
+   *     <p>"things to do" "urgent"
+   *     <p>(sender.name = "users/1234567890") AND (create_time &lt; "2023-05-01T00:00:00Z")
+   *     <p>tasks AND space.name = "spaces/ABCDEFGH" AND has_link()
+   *     <p>"project one" is_unread()
+   *     <p>space.display_name:Project tasks ```
+   *     <p>The maximum query length is 1,000 characters.
+   *     <p>Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final SearchMessagesPagedResponse searchMessages(
+      @Nullable SpaceName parent, String filter) {
+    SearchMessagesRequest request =
+        SearchMessagesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setFilter(filter)
+            .build();
+    return searchMessages(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Searches for messages in Google Chat that the calling user has access to. Returns a list of
+   * messages matching the search criteria.
+   *
+   * <p>To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any
+   * other value for `parent` results in an `INVALID_ARGUMENT` error. The returned messages have
+   * their `name` field populated with the full resource name, which includes the specific `space`
+   * in which the message resides.
+   *
+   * <p>This API doesn't return all message types. The types of messages listed below aren't
+   * included in the response. Use [ListMessages][google.chat.v1.ChatService.ListMessages] to list
+   * all messages.
+   *
+   * <p>- Private Messages that are visible to the authenticated user. - Messages posted by Chat
+   * apps in spaces or group chats. - Messages in a Chat app DM. - Messages from blocked users. -
+   * Messages in spaces that the caller has muted.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.messages.readonly` -
+   * `https://www.googleapis.com/auth/chat.messages`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String parent = SpaceName.of("[SPACE]").toString();
+   *   String filter = "filter-1274492040";
+   *   for (SearchMessageResult element :
+   *       chatServiceClient.searchMessages(parent, filter).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The resource name of the space to search within.
+   *     <p>To search across all spaces the user has access to, set this field to `spaces/-`. Using
+   *     any other value for `parent` results in an `INVALID_ARGUMENT` error.
+   *     <p>To limit the search to one or more spaces, use `space.name` or `space.display_name` in
+   *     the `filter`.
+   * @param filter Required. A search query.
+   *     <p>The query can specify one or more search keywords, which are used to filter the results,
+   *     <p>You can also filter the results using the following message fields:
+   *     <p>- `create_time`: Accepts a timestamp in
+   *     [RFC-3339](https://www.rfc-editor.org/rfc/rfc3339) format and the supported comparison
+   *     operators are: `&lt;` and `&gt;=`. - `sender.name`: The resource name of the sender
+   *     (`users/{user}`). Only supports `=`. You can use the e-mail as an alias for `{user}`. For
+   *     example, `users/example{@literal @}gmail.com`, where `example{@literal @}gmail.com` is the
+   *     e-mail of the Google Chat user. - `space.name`: The resource name of the space where the
+   *     message is posted. (`spaces/{space}`). Only supports `=`. If this filter is not set, the
+   *     search is performed across all direct messages and spaces the user has access to as a space
+   *     member. - `space.display_name`: Supports the operator `:` (has) and filters spaces based on
+   *     a partial match of their display name. Results are limited to the top five space matches.
+   *     For example, `space.display_name:Project` searches for messages in the top five spaces that
+   *     contain the word "Project" in their display names. - `space.space_type`: The type of the
+   *     space. Only supports `=`. For example, `space.space_type="DIRECT_MESSAGE"` returns only
+   *     messages from direct messages. The possible values are `DIRECT_MESSAGE`, `GROUP_CHAT`, and
+   *     `SPACE`. - `attachment`: Supports the operator `:&#42;` (has any) to check for the presence
+   *     of attachments. If `attachment:&#42;` is specified, only messages that have at least one
+   *     attachment are returned. - `annotations.user_mentions.user.name`: The resource name of the
+   *     mentioned user (`users/{user}`). Only supports `:` (has). For example:
+   *     `annotations.user_mentions.user.name:"users/1234567890"` returns only messages that contain
+   *     a mention to the specified user. Alternatively, the alias `me` can be used to filter for
+   *     messages that mention the caller user, for example:
+   *     `annotations.user_mentions.user.name:users/me`. You can also use the e-mail as an alias for
+   *     `{user}`, for example, `users/example{@literal @}gmail.com`.
+   *     <p>For advanced filtering, the following functions are also available:
+   *     <p>- `has_link()`: Returns only messages that have at least one hyperlink in the message
+   *     text. - `is_unread()`: Filters out messages that have been read by the calling user.
+   *     <p>Using the `space.display_name` or the `space.space_type` filters requires that the
+   *     calling credentials include one of the following [authorization
+   *     scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *     <p>- `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   *     `https://www.googleapis.com/auth/chat.spaces`
+   *     <p>Using the `is_unread()` filter requires that the calling credentials include one of the
+   *     following [authorization
+   *     scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *     <p>- `https://www.googleapis.com/auth/chat.users.readstate.readonly` -
+   *     `https://www.googleapis.com/auth/chat.users.readstate`
+   *     <p>Across different fields, only `AND` operators are supported. A valid example is
+   *     `sender.name = "users/1234567890" AND is_unread()`. The word `AND` is optional and is
+   *     implied if omitted. For example, `sender.name = "users/1234567890" is_unread()` is valid
+   *     and is equivalent to the previous example. An invalid example is `sender.name =
+   *     "users/1234567890" OR is_unread()` because `OR` is not supported between different fields.
+   *     <p>Among the same field:
+   *     <p>- `create_time` supports only `AND`, and can only be used to represent an interval, such
+   *     as `create_time &gt;= "2022-01-01T00:00:00+00:00" AND create_time &lt;
+   *     "2023-01-01T00:00:00+00:00"`. - `sender.name` supports only the `OR` operator, for example:
+   *     `sender.name = "users/1234567890" OR sender.name = "users/0987654321"`. - `space.name`
+   *     supports only the `OR` operator, for example: `space.name = "spaces/ABCDEFGH" OR space.name
+   *     = "spaces/QWERTYUI"`. - `space.display_name` supports the operators `AND` and `OR`, but not
+   *     a mix of both. For example: `space.display_name:Project AND space.display_name:Tasks`
+   *     returns messages that are in spaces with display names containing both `Project` and
+   *     `Tasks`, whereas `space.display_name:Project OR space.display_name:Tasks` returns messages
+   *     that are in spaces with display names containing either `Project` or `Tasks` or both. -
+   *     `space.space_type` supports only the `OR` operator, for example: `space.space_type =
+   *     "DIRECT_MESSAGE" OR space.space_type = "GROUP_CHAT"`. -
+   *     `annotations.user_mentions.user.name` supports the operators `AND` and `OR`, but not a mix
+   *     of both. For example: `annotations.user_mentions.user.name:"users/1234567890" AND
+   *     annotations.user_mentions.user.name:"users/0987654321"` returns only messages that mentions
+   *     both users, whereas `annotations.user_mentions.user.name:"users/1234567890" OR
+   *     annotations.user_mentions.user.name:"users/0987654321"` returns messages that mention
+   *     either user or both.
+   *     <p>Parentheses are required to disambiguate operator precedence when combining `AND` and
+   *     `OR` operators in the same query. For example: `(sender.name="users/me" OR
+   *     sender.name="users/123456") AND is_unread()`. Otherwise, parentheses are optional.
+   *     <p>The following example queries are valid:
+   *     <p>``` "Pending reports" AND create_time &gt;= "2023-01-01T00:00:00Z"
+   *     <p>sender.name = "users/example{@literal @}gmail.com"
+   *     <p>annotations.user_mentions.user.name:"users/0987654321"
+   *     <p>attachment:&#42; AND space.name = "spaces/ABCDEFGH"
+   *     <p>tasks AND is_unread() AND sender.name = "users/1234567890"
+   *     <p>"things to do" "urgent"
+   *     <p>(sender.name = "users/1234567890") AND (create_time &lt; "2023-05-01T00:00:00Z")
+   *     <p>tasks AND space.name = "spaces/ABCDEFGH" AND has_link()
+   *     <p>"project one" is_unread()
+   *     <p>space.display_name:Project tasks ```
+   *     <p>The maximum query length is 1,000 characters.
+   *     <p>Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final SearchMessagesPagedResponse searchMessages(String parent, String filter) {
+    SearchMessagesRequest request =
+        SearchMessagesRequest.newBuilder().setParent(parent).setFilter(filter).build();
+    return searchMessages(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Searches for messages in Google Chat that the calling user has access to. Returns a list of
+   * messages matching the search criteria.
+   *
+   * <p>To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any
+   * other value for `parent` results in an `INVALID_ARGUMENT` error. The returned messages have
+   * their `name` field populated with the full resource name, which includes the specific `space`
+   * in which the message resides.
+   *
+   * <p>This API doesn't return all message types. The types of messages listed below aren't
+   * included in the response. Use [ListMessages][google.chat.v1.ChatService.ListMessages] to list
+   * all messages.
+   *
+   * <p>- Private Messages that are visible to the authenticated user. - Messages posted by Chat
+   * apps in spaces or group chats. - Messages in a Chat app DM. - Messages from blocked users. -
+   * Messages in spaces that the caller has muted.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.messages.readonly` -
+   * `https://www.googleapis.com/auth/chat.messages`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SearchMessagesRequest request =
+   *       SearchMessagesRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setFilter("filter-1274492040")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setOrderBy("orderBy-1207110587")
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
+   *           .build();
+   *   for (SearchMessageResult element : chatServiceClient.searchMessages(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final SearchMessagesPagedResponse searchMessages(SearchMessagesRequest request) {
+    return searchMessagesPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Searches for messages in Google Chat that the calling user has access to. Returns a list of
+   * messages matching the search criteria.
+   *
+   * <p>To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any
+   * other value for `parent` results in an `INVALID_ARGUMENT` error. The returned messages have
+   * their `name` field populated with the full resource name, which includes the specific `space`
+   * in which the message resides.
+   *
+   * <p>This API doesn't return all message types. The types of messages listed below aren't
+   * included in the response. Use [ListMessages][google.chat.v1.ChatService.ListMessages] to list
+   * all messages.
+   *
+   * <p>- Private Messages that are visible to the authenticated user. - Messages posted by Chat
+   * apps in spaces or group chats. - Messages in a Chat app DM. - Messages from blocked users. -
+   * Messages in spaces that the caller has muted.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.messages.readonly` -
+   * `https://www.googleapis.com/auth/chat.messages`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SearchMessagesRequest request =
+   *       SearchMessagesRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setFilter("filter-1274492040")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setOrderBy("orderBy-1207110587")
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
+   *           .build();
+   *   ApiFuture<SearchMessageResult> future =
+   *       chatServiceClient.searchMessagesPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (SearchMessageResult element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<SearchMessagesRequest, SearchMessagesPagedResponse>
+      searchMessagesPagedCallable() {
+    return stub.searchMessagesPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchMessages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Searches for messages in Google Chat that the calling user has access to. Returns a list of
+   * messages matching the search criteria.
+   *
+   * <p>To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any
+   * other value for `parent` results in an `INVALID_ARGUMENT` error. The returned messages have
+   * their `name` field populated with the full resource name, which includes the specific `space`
+   * in which the message resides.
+   *
+   * <p>This API doesn't return all message types. The types of messages listed below aren't
+   * included in the response. Use [ListMessages][google.chat.v1.ChatService.ListMessages] to list
+   * all messages.
+   *
+   * <p>- Private Messages that are visible to the authenticated user. - Messages posted by Chat
+   * apps in spaces or group chats. - Messages in a Chat app DM. - Messages from blocked users. -
+   * Messages in spaces that the caller has muted.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.messages.readonly` -
+   * `https://www.googleapis.com/auth/chat.messages`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SearchMessagesRequest request =
+   *       SearchMessagesRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setFilter("filter-1274492040")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setOrderBy("orderBy-1207110587")
+   *           .setMarkupSyntax(MarkupSyntax.forNumber(0))
+   *           .build();
+   *   while (true) {
+   *     SearchMessagesResponse response = chatServiceClient.searchMessagesCallable().call(request);
+   *     for (SearchMessageResult element : response.getResultsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<SearchMessagesRequest, SearchMessagesResponse>
+      searchMessagesCallable() {
+    return stub.searchMessagesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Initiates a new stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SpaceName parent = SpaceName.of("[SPACE]");
+   *   StreamMessage streamMessage = StreamMessage.newBuilder().build();
+   *   StreamMessage response = chatServiceClient.createStreamMessage(parent, streamMessage);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The resource name of the space where the stream message will be
+   *     created. Format: `spaces/{space}`
+   * @param streamMessage Required. The stream message to create.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final StreamMessage createStreamMessage(
+      @Nullable SpaceName parent, StreamMessage streamMessage) {
+    CreateStreamMessageRequest request =
+        CreateStreamMessageRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setStreamMessage(streamMessage)
+            .build();
+    return createStreamMessage(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Initiates a new stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String parent = SpaceName.of("[SPACE]").toString();
+   *   StreamMessage streamMessage = StreamMessage.newBuilder().build();
+   *   StreamMessage response = chatServiceClient.createStreamMessage(parent, streamMessage);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The resource name of the space where the stream message will be
+   *     created. Format: `spaces/{space}`
+   * @param streamMessage Required. The stream message to create.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final StreamMessage createStreamMessage(String parent, StreamMessage streamMessage) {
+    CreateStreamMessageRequest request =
+        CreateStreamMessageRequest.newBuilder()
+            .setParent(parent)
+            .setStreamMessage(streamMessage)
+            .build();
+    return createStreamMessage(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Initiates a new stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   CreateStreamMessageRequest request =
+   *       CreateStreamMessageRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setStreamMessage(StreamMessage.newBuilder().build())
+   *           .build();
+   *   StreamMessage response = chatServiceClient.createStreamMessage(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final StreamMessage createStreamMessage(CreateStreamMessageRequest request) {
+    return createStreamMessageCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createStreamMessage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Initiates a new stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   CreateStreamMessageRequest request =
+   *       CreateStreamMessageRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setStreamMessage(StreamMessage.newBuilder().build())
+   *           .build();
+   *   ApiFuture<StreamMessage> future =
+   *       chatServiceClient.createStreamMessageCallable().futureCall(request);
+   *   // Do something.
+   *   StreamMessage response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageCallable() {
+    return stub.createStreamMessageCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Appends content chunks to an existing stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   AppendStreamMessageContentRequest request =
+   *       AppendStreamMessageContentRequest.newBuilder()
+   *           .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+   *           .setChunkToken("chunkToken-1535827060")
+   *           .setProgressText("progressText717593850")
+   *           .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+   *           .build();
+   *   StreamMessage response = chatServiceClient.appendStreamMessageContent(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final StreamMessage appendStreamMessageContent(AppendStreamMessageContentRequest request) {
+    return appendStreamMessageContentCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * appendStreamMessageContent(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Appends content chunks to an existing stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   AppendStreamMessageContentRequest request =
+   *       AppendStreamMessageContentRequest.newBuilder()
+   *           .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+   *           .setChunkToken("chunkToken-1535827060")
+   *           .setProgressText("progressText717593850")
+   *           .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+   *           .build();
+   *   ApiFuture<StreamMessage> future =
+   *       chatServiceClient.appendStreamMessageContentCallable().futureCall(request);
+   *   // Do something.
+   *   StreamMessage response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentCallable() {
+    return stub.appendStreamMessageContentCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates fields in an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   StreamMessage streamMessage = StreamMessage.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   StreamMessage response = chatServiceClient.updateStreamMessage(streamMessage, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param streamMessage Required. The stream message with fields to update, including the latest
+   *     `next_chunk_token`.
+   * @param updateMask Required. The field paths to update. Separate multiple values with commas.
+   *     <p>Currently supported field paths:
+   *     <p>- `progress_text`
+   *     <p>- `stream_content_chunks`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final StreamMessage updateStreamMessage(
+      StreamMessage streamMessage, FieldMask updateMask) {
+    UpdateStreamMessageRequest request =
+        UpdateStreamMessageRequest.newBuilder()
+            .setStreamMessage(streamMessage)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateStreamMessage(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates fields in an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateStreamMessageRequest request =
+   *       UpdateStreamMessageRequest.newBuilder()
+   *           .setStreamMessage(StreamMessage.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   StreamMessage response = chatServiceClient.updateStreamMessage(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final StreamMessage updateStreamMessage(UpdateStreamMessageRequest request) {
+    return updateStreamMessageCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateStreamMessage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates fields in an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateStreamMessageRequest request =
+   *       UpdateStreamMessageRequest.newBuilder()
+   *           .setStreamMessage(StreamMessage.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<StreamMessage> future =
+   *       chatServiceClient.updateStreamMessageCallable().futureCall(request);
+   *   // Do something.
+   *   StreamMessage response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageCallable() {
+    return stub.updateStreamMessageCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Commits an active stream message into a finalized message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   CommitStreamMessageRequest request =
+   *       CommitStreamMessageRequest.newBuilder()
+   *           .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+   *           .setChunkToken("chunkToken-1535827060")
+   *           .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+   *           .build();
+   *   CommitStreamMessageResponse response = chatServiceClient.commitStreamMessage(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final CommitStreamMessageResponse commitStreamMessage(CommitStreamMessageRequest request) {
+    return commitStreamMessageCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code commitStreamMessage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Commits an active stream message into a finalized message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   CommitStreamMessageRequest request =
+   *       CommitStreamMessageRequest.newBuilder()
+   *           .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+   *           .setChunkToken("chunkToken-1535827060")
+   *           .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+   *           .build();
+   *   ApiFuture<CommitStreamMessageResponse> future =
+   *       chatServiceClient.commitStreamMessageCallable().futureCall(request);
+   *   // Do something.
+   *   CommitStreamMessageResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageCallable() {
+    return stub.commitStreamMessageCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   StreamMessageName name = StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]");
+   *   chatServiceClient.deleteStreamMessage(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the stream message to delete. Format:
+   *     `spaces/{space}/streamMessages/{stream_message}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteStreamMessage(@Nullable StreamMessageName name) {
+    DeleteStreamMessageRequest request =
+        DeleteStreamMessageRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    deleteStreamMessage(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String name = StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString();
+   *   chatServiceClient.deleteStreamMessage(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the stream message to delete. Format:
+   *     `spaces/{space}/streamMessages/{stream_message}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteStreamMessage(String name) {
+    DeleteStreamMessageRequest request =
+        DeleteStreamMessageRequest.newBuilder().setName(name).build();
+    deleteStreamMessage(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   DeleteStreamMessageRequest request =
+   *       DeleteStreamMessageRequest.newBuilder()
+   *           .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+   *           .build();
+   *   chatServiceClient.deleteStreamMessage(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteStreamMessage(DeleteStreamMessageRequest request) {
+    deleteStreamMessageCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteStreamMessage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes an active stream message in a Google Chat space.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope:
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   DeleteStreamMessageRequest request =
+   *       DeleteStreamMessageRequest.newBuilder()
+   *           .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+   *           .build();
+   *   ApiFuture<Empty> future = chatServiceClient.deleteStreamMessageCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DeleteStreamMessageRequest, Empty> deleteStreamMessageCallable() {
+    return stub.deleteStreamMessageCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -2784,7 +4276,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   AttachmentName name = AttachmentName.of("[SPACE]", "[MESSAGE]", "[ATTACHMENT]");
    *   Attachment response = chatServiceClient.getAttachment(name);
@@ -2795,7 +4287,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     `spaces/{space}/messages/{message}/attachments/{attachment}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Attachment getAttachment(AttachmentName name) {
+  public final Attachment getAttachment(@Nullable AttachmentName name) {
     GetAttachmentRequest request =
         GetAttachmentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAttachment(request);
@@ -2822,7 +4314,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = AttachmentName.of("[SPACE]", "[MESSAGE]", "[ATTACHMENT]").toString();
    *   Attachment response = chatServiceClient.getAttachment(name);
@@ -2859,7 +4351,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetAttachmentRequest request =
    *       GetAttachmentRequest.newBuilder()
@@ -2878,7 +4370,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the metadata of a message attachment. The attachment data is fetched using the [media
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttachment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Gets the metadata of a message attachment. The attachment data is fetched using the [media
    * API](https://developers.google.com/workspace/chat/api/reference/rest/v1/media/download). For an
    * example, see [Get metadata about a message
    * attachment](https://developers.google.com/workspace/chat/get-media-attachments).
@@ -2897,7 +4395,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetAttachmentRequest request =
    *       GetAttachmentRequest.newBuilder()
@@ -2918,14 +4416,22 @@ public class ChatServiceClient implements BackgroundResource {
    * Uploads an attachment. For an example, see [Upload media as a file
    * attachment](https://developers.google.com/workspace/chat/upload-media-attachments).
    *
-   * <p>Requires user
-   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-   * with one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
    *
-   * <p>- `https://www.googleapis.com/auth/chat.messages.create` -
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` - [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following authorization scopes: -
+   * `https://www.googleapis.com/auth/chat.messages.create` -
    * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
    * (import mode spaces only)
+   *
+   * <p>App authentication is only supported for private apps, which are Chat apps that aren't
+   * published publicly to the Google Workspace Marketplace and are only available to a single
+   * Google Workspace organization. Private apps can only upload attachments to spaces and direct
+   * messages that belong to that organization and don't allow external users.
    *
    * <p>You can upload attachments up to 200 MB. Certain file types aren't supported. For details,
    * see [File types blocked by Google
@@ -2938,7 +4444,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UploadAttachmentRequest request =
    *       UploadAttachmentRequest.newBuilder()
@@ -2958,17 +4464,32 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads an attachment. For an example, see [Upload media as a file
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadAttachment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Uploads an attachment. For an example, see [Upload media as a file
    * attachment](https://developers.google.com/workspace/chat/upload-media-attachments).
    *
-   * <p>Requires user
-   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
-   * with one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
    *
-   * <p>- `https://www.googleapis.com/auth/chat.messages.create` -
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot` - [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following authorization scopes: -
+   * `https://www.googleapis.com/auth/chat.messages.create` -
    * `https://www.googleapis.com/auth/chat.messages` - `https://www.googleapis.com/auth/chat.import`
    * (import mode spaces only)
+   *
+   * <p>App authentication is only supported for private apps, which are Chat apps that aren't
+   * published publicly to the Google Workspace Marketplace and are only available to a single
+   * Google Workspace organization. Private apps can only upload attachments to spaces and direct
+   * messages that belong to that organization and don't allow external users.
    *
    * <p>You can upload attachments up to 200 MB. Certain file types aren't supported. For details,
    * see [File types blocked by Google
@@ -2981,7 +4502,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UploadAttachmentRequest request =
    *       UploadAttachmentRequest.newBuilder()
@@ -3030,7 +4551,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   for (Space element : chatServiceClient.listSpaces().iterateAll()) {
    *     // doThingsWith(element);
@@ -3076,7 +4597,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -3127,7 +4648,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -3149,7 +4670,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists spaces the caller is a member of. Group chats and DMs aren't listed until the first
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSpaces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists spaces the caller is a member of. Group chats and DMs aren't listed until the first
    * message is sent. For an example, see [List
    * spaces](https://developers.google.com/workspace/chat/list-spaces).
    *
@@ -3177,7 +4705,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -3206,16 +4734,27 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of spaces in a Google Workspace organization based on an administrator's search.
-   * In the request, set `use_admin_access` to `true`. For an example, see [Search for and manage
-   * spaces](https://developers.google.com/workspace/chat/search-manage-admin).
+   * Returns a list of spaces in a Google Workspace organization. For an example, see [Search for
+   * and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
    *
-   * <p>Requires [user authentication with administrator
+   * <p>When `use_admin_access` is set to `false`, the results are limited to spaces where the
+   * calling user is a joined member. To search with administrator privileges, set
+   * `use_admin_access` to `true`.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following authorization scopes: -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>- [User authentication with administrator
    * privileges](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user#admin-privileges)
    * and one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
-   *
-   * <p>- `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+   * `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
    * `https://www.googleapis.com/auth/chat.admin.spaces`
    *
    * <p>Sample code:
@@ -3225,7 +4764,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   for (Space element : chatServiceClient.searchSpaces().iterateAll()) {
    *     // doThingsWith(element);
@@ -3243,16 +4782,27 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of spaces in a Google Workspace organization based on an administrator's search.
-   * In the request, set `use_admin_access` to `true`. For an example, see [Search for and manage
-   * spaces](https://developers.google.com/workspace/chat/search-manage-admin).
+   * Returns a list of spaces in a Google Workspace organization. For an example, see [Search for
+   * and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
    *
-   * <p>Requires [user authentication with administrator
+   * <p>When `use_admin_access` is set to `false`, the results are limited to spaces where the
+   * calling user is a joined member. To search with administrator privileges, set
+   * `use_admin_access` to `true`.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following authorization scopes: -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>- [User authentication with administrator
    * privileges](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user#admin-privileges)
    * and one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
-   *
-   * <p>- `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+   * `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
    * `https://www.googleapis.com/auth/chat.admin.spaces`
    *
    * <p>Sample code:
@@ -3262,7 +4812,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchSpacesRequest request =
    *       SearchSpacesRequest.newBuilder()
@@ -3287,16 +4837,27 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of spaces in a Google Workspace organization based on an administrator's search.
-   * In the request, set `use_admin_access` to `true`. For an example, see [Search for and manage
-   * spaces](https://developers.google.com/workspace/chat/search-manage-admin).
+   * Returns a list of spaces in a Google Workspace organization. For an example, see [Search for
+   * and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
    *
-   * <p>Requires [user authentication with administrator
+   * <p>When `use_admin_access` is set to `false`, the results are limited to spaces where the
+   * calling user is a joined member. To search with administrator privileges, set
+   * `use_admin_access` to `true`.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following authorization scopes: -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>- [User authentication with administrator
    * privileges](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user#admin-privileges)
    * and one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
-   *
-   * <p>- `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+   * `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
    * `https://www.googleapis.com/auth/chat.admin.spaces`
    *
    * <p>Sample code:
@@ -3306,7 +4867,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchSpacesRequest request =
    *       SearchSpacesRequest.newBuilder()
@@ -3331,16 +4892,34 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of spaces in a Google Workspace organization based on an administrator's search.
-   * In the request, set `use_admin_access` to `true`. For an example, see [Search for and manage
-   * spaces](https://developers.google.com/workspace/chat/search-manage-admin).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchSpaces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
    *
-   * <p>Requires [user authentication with administrator
+   * <p>Returns a list of spaces in a Google Workspace organization. For an example, see [Search for
+   * and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
+   *
+   * <p>When `use_admin_access` is set to `false`, the results are limited to spaces where the
+   * calling user is a joined member. To search with administrator privileges, set
+   * `use_admin_access` to `true`.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [User
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following authorization scopes: -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>- [User authentication with administrator
    * privileges](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user#admin-privileges)
    * and one of the following [authorization
-   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
-   *
-   * <p>- `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+   * `https://www.googleapis.com/auth/chat.admin.spaces.readonly` -
    * `https://www.googleapis.com/auth/chat.admin.spaces`
    *
    * <p>Sample code:
@@ -3350,7 +4929,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SearchSpacesRequest request =
    *       SearchSpacesRequest.newBuilder()
@@ -3416,7 +4995,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   Space response = chatServiceClient.getSpace(name);
@@ -3427,7 +5006,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Space getSpace(SpaceName name) {
+  public final Space getSpace(@Nullable SpaceName name) {
     GetSpaceRequest request =
         GetSpaceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSpace(request);
@@ -3470,7 +5049,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   Space response = chatServiceClient.getSpace(name);
@@ -3523,7 +5102,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -3543,7 +5122,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a space. For an example, see [Get details about a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpace(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a space. For an example, see [Get details about a
    * space](https://developers.google.com/workspace/chat/get-spaces).
    *
    * <p>Supports the following types of
@@ -3578,7 +5163,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -3643,7 +5228,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   Space response = chatServiceClient.createSpace(space);
@@ -3713,7 +5298,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -3733,8 +5318,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a space. Can be used to create a named space, or a group chat in `Import mode`. For an
-   * example, see [Create a space](https://developers.google.com/workspace/chat/create-spaces).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a space. Can be used to create a named space, or a group chat in `Import mode`. For
+   * an example, see [Create a space](https://developers.google.com/workspace/chat/create-spaces).
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -3779,7 +5370,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -3855,7 +5446,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SetUpSpaceRequest request =
    *       SetUpSpaceRequest.newBuilder()
@@ -3876,9 +5467,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a space and adds specified users to it. The calling user is automatically added to the
-   * space, and shouldn't be specified as a membership in the request. For an example, see [Set up a
-   * space with initial members](https://developers.google.com/workspace/chat/set-up-spaces).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setUpSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a space and adds specified users to it. The calling user is automatically added to
+   * the space, and shouldn't be specified as a membership in the request. For an example, see [Set
+   * up a space with initial members](https://developers.google.com/workspace/chat/set-up-spaces).
    *
    * <p>To specify the human members to add, add memberships with the appropriate
    * `membership.member.name`. To add a human user, use `users/{user}`, where `{user}` can be the
@@ -3933,7 +5530,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SetUpSpaceRequest request =
    *       SetUpSpaceRequest.newBuilder()
@@ -3989,7 +5586,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4032,6 +5629,20 @@ public class ChatServiceClient implements BackgroundResource {
    *     see [Make a space discoverable to specific
    *     users](https://developers.google.com/workspace/chat/space-target-audience).
    *     `access_settings.audience` is not supported with `useAdminAccess`.
+   *     <p>`access_settings.access_permission_settings`: Updates the [access permission
+   *     settings](https://support.google.com/chat/answer/11971020) of who can discover and join the
+   *     space where `spaceType` field is `SPACE`. Principals allowed to join the space must also be
+   *     allowed to discover it. To update access permission settings for a space, the
+   *     authenticating user must be a space manager or assistant manager and omit all other field
+   *     masks in the request. You can't update this field if the space is in [import
+   *     mode](https://developers.google.com/workspace/chat/import-data-overview). To learn more,
+   *     see [Make a space discoverable to specific
+   *     users](https://developers.google.com/workspace/chat/space-target-audience).
+   *     `access_settings.access_permission_settings` is not supported with `useAdminAccess`. The
+   *     supported field masks include:
+   *     <p>- `access_settings.access_permission_settings.discoverSpaceSetting` -
+   *     `access_settings.access_permission_settings.joinSpaceSetting` -
+   *     `access_settings.access_permission_settings.viewSpaceMembershipSetting`
    *     <p>`permission_settings`: Supports changing the [permission
    *     settings](https://support.google.com/chat/answer/13340792) of a space. When updating
    *     permission settings, you can only specify `permissionSettings` field masks; you cannot
@@ -4039,7 +5650,8 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>- `permission_settings.manageMembersAndGroups` -
    *     `permission_settings.modifySpaceDetails` - `permission_settings.toggleHistory` -
    *     `permission_settings.useAtMentionAll` - `permission_settings.manageApps` -
-   *     `permission_settings.manageWebhooks` - `permission_settings.replyMessages`
+   *     `permission_settings.manageWebhooks` - `permission_settings.replyMessages` -
+   *     `permission_settings.viewSpaceMembership`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Space updateSpace(Space space, FieldMask updateMask) {
@@ -4086,7 +5698,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -4107,7 +5719,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a space. For an example, see [Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a space. For an example, see [Update a
    * space](https://developers.google.com/workspace/chat/update-spaces).
    *
    * <p>If you're updating the `displayName` field and receive the error message `ALREADY_EXISTS`,
@@ -4143,7 +5761,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -4191,7 +5809,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName name = SpaceName.of("[SPACE]");
    *   chatServiceClient.deleteSpace(name);
@@ -4202,7 +5820,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSpace(SpaceName name) {
+  public final void deleteSpace(@Nullable SpaceName name) {
     DeleteSpaceRequest request =
         DeleteSpaceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteSpace(request);
@@ -4238,7 +5856,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceName.of("[SPACE]").toString();
    *   chatServiceClient.deleteSpace(name);
@@ -4284,7 +5902,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -4304,9 +5922,16 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a named space. Always performs a cascading delete, which means that the space's child
-   * resources—like messages posted in the space and memberships in the space—are also deleted. For
-   * an example, see [Delete a space](https://developers.google.com/workspace/chat/delete-spaces).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a named space. Always performs a cascading delete, which means that the space's
+   * child resources—like messages posted in the space and memberships in the space—are also
+   * deleted. For an example, see [Delete a
+   * space](https://developers.google.com/workspace/chat/delete-spaces).
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -4332,7 +5957,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -4371,7 +5996,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CompleteImportSpaceRequest request =
    *       CompleteImportSpaceRequest.newBuilder()
@@ -4390,7 +6015,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Completes the [import process](https://developers.google.com/workspace/chat/import-data) for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code completeImportSpace(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Completes the [import process](https://developers.google.com/workspace/chat/import-data) for
    * the specified space and makes it visible to users.
    *
    * <p>Requires [user
@@ -4410,7 +6042,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CompleteImportSpaceRequest request =
    *       CompleteImportSpaceRequest.newBuilder()
@@ -4462,7 +6094,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindDirectMessageRequest request =
    *       FindDirectMessageRequest.newBuilder().setName("name3373707").build();
@@ -4479,7 +6111,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the existing direct message with the specified user. If no direct message space is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code findDirectMessage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns the existing direct message with the specified user. If no direct message space is
    * found, returns a `404 NOT_FOUND` error. For an example, see [Find a direct
    * message](/chat/api/guides/v1/spaces/find-direct-message).
    *
@@ -4511,7 +6150,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindDirectMessageRequest request =
    *       FindDirectMessageRequest.newBuilder().setName("name3373707").build();
@@ -4554,7 +6193,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindGroupChatsRequest request =
    *       FindGroupChatsRequest.newBuilder()
@@ -4605,7 +6244,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindGroupChatsRequest request =
    *       FindGroupChatsRequest.newBuilder()
@@ -4629,9 +6268,16 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all spaces with `spaceType == GROUP_CHAT`, whose human memberships contain exactly the
-   * calling user, and the users specified in `FindGroupChatsRequest.users`. Only members that have
-   * joined the conversation are supported. For an example, see [Find group
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code findGroupChats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns all spaces with `spaceType == GROUP_CHAT`, whose human memberships contain exactly
+   * the calling user, and the users specified in `FindGroupChatsRequest.users`. Only members that
+   * have joined the conversation are supported. For an example, see [Find group
    * chats](https://developers.google.com/workspace/chat/find-group-chats).
    *
    * <p>If the calling user blocks, or is blocked by, some users, and no spaces with the entire
@@ -4656,7 +6302,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   FindGroupChatsRequest request =
    *       FindGroupChatsRequest.newBuilder()
@@ -4732,7 +6378,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   Membership membership = Membership.newBuilder().build();
@@ -4769,7 +6415,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     `users/app`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Membership createMembership(SpaceName parent, Membership membership) {
+  public final Membership createMembership(@Nullable SpaceName parent, Membership membership) {
     CreateMembershipRequest request =
         CreateMembershipRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4825,7 +6471,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   Membership membership = Membership.newBuilder().build();
@@ -4915,7 +6561,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -4936,11 +6582,18 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a membership for the calling Chat app, a user, or a Google Group. Creating memberships
-   * for other Chat apps isn't supported. When creating a membership, if the specified member has
-   * their auto-accept policy turned off, then they're invited, and must accept the space invitation
-   * before joining. Otherwise, creating a membership adds the member directly to the specified
-   * space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMembership(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Creates a membership for the calling Chat app, a user, or a Google Group. Creating
+   * memberships for other Chat apps isn't supported. When creating a membership, if the specified
+   * member has their auto-accept policy turned off, then they're invited, and must accept the space
+   * invitation before joining. Otherwise, creating a membership adds the member directly to the
+   * specified space.
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -4981,7 +6634,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -5030,7 +6683,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Membership membership = Membership.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5085,7 +6738,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -5106,7 +6759,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a membership. For an example, see [Update a user's membership in a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMembership(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates a membership. For an example, see [Update a user's membership in a
    * space](https://developers.google.com/workspace/chat/update-members).
    *
    * <p>Supports the following types of
@@ -5134,7 +6794,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -5192,7 +6852,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MembershipName name = MembershipName.of("[SPACE]", "[MEMBER]");
    *   Membership response = chatServiceClient.deleteMembership(name);
@@ -5213,7 +6873,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}/members/{member}` or `spaces/{space}/members/app`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Membership deleteMembership(MembershipName name) {
+  public final Membership deleteMembership(@Nullable MembershipName name) {
     DeleteMembershipRequest request =
         DeleteMembershipRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteMembership(request);
@@ -5258,7 +6918,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = MembershipName.of("[SPACE]", "[MEMBER]").toString();
    *   Membership response = chatServiceClient.deleteMembership(name);
@@ -5323,7 +6983,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -5343,7 +7003,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a membership. For an example, see [Remove a user or a Google Chat app from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMembership(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a membership. For an example, see [Remove a user or a Google Chat app from a
    * space](https://developers.google.com/workspace/chat/delete-members).
    *
    * <p>Supports the following types of
@@ -5380,7 +7047,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -5420,7 +7087,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName parent = MessageName.of("[SPACE]", "[MESSAGE]");
    *   Reaction reaction = Reaction.newBuilder().build();
@@ -5433,7 +7100,7 @@ public class ChatServiceClient implements BackgroundResource {
    * @param reaction Required. The reaction to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Reaction createReaction(MessageName parent, Reaction reaction) {
+  public final Reaction createReaction(@Nullable MessageName parent, Reaction reaction) {
     CreateReactionRequest request =
         CreateReactionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5464,7 +7131,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   Reaction reaction = Reaction.newBuilder().build();
@@ -5505,7 +7172,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateReactionRequest request =
    *       CreateReactionRequest.newBuilder()
@@ -5525,7 +7192,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReaction(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
    * message](https://developers.google.com/workspace/chat/create-reactions).
    *
    * <p>Requires [user
@@ -5545,7 +7218,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateReactionRequest request =
    *       CreateReactionRequest.newBuilder()
@@ -5584,7 +7257,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MessageName parent = MessageName.of("[SPACE]", "[MESSAGE]");
    *   for (Reaction element : chatServiceClient.listReactions(parent).iterateAll()) {
@@ -5597,7 +7270,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}/messages/{message}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReactionsPagedResponse listReactions(MessageName parent) {
+  public final ListReactionsPagedResponse listReactions(@Nullable MessageName parent) {
     ListReactionsRequest request =
         ListReactionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5627,7 +7300,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = MessageName.of("[SPACE]", "[MESSAGE]").toString();
    *   for (Reaction element : chatServiceClient.listReactions(parent).iterateAll()) {
@@ -5667,7 +7340,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListReactionsRequest request =
    *       ListReactionsRequest.newBuilder()
@@ -5711,7 +7384,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListReactionsRequest request =
    *       ListReactionsRequest.newBuilder()
@@ -5736,7 +7409,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists reactions to a message. For an example, see [List reactions for a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReactions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists reactions to a message. For an example, see [List reactions for a
    * message](https://developers.google.com/workspace/chat/list-reactions).
    *
    * <p>Requires [user
@@ -5756,7 +7436,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListReactionsRequest request =
    *       ListReactionsRequest.newBuilder()
@@ -5805,7 +7485,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ReactionName name = ReactionName.of("[SPACE]", "[MESSAGE]", "[REACTION]");
    *   chatServiceClient.deleteReaction(name);
@@ -5816,7 +7496,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}/messages/{message}/reactions/{reaction}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteReaction(ReactionName name) {
+  public final void deleteReaction(@Nullable ReactionName name) {
     DeleteReactionRequest request =
         DeleteReactionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteReaction(request);
@@ -5843,7 +7523,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = ReactionName.of("[SPACE]", "[MESSAGE]", "[REACTION]").toString();
    *   chatServiceClient.deleteReaction(name);
@@ -5880,7 +7560,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteReactionRequest request =
    *       DeleteReactionRequest.newBuilder()
@@ -5899,7 +7579,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reaction to a message. For an example, see [Delete a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReaction(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a reaction to a message. For an example, see [Delete a
    * reaction](https://developers.google.com/workspace/chat/delete-reactions).
    *
    * <p>Requires [user
@@ -5918,7 +7604,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteReactionRequest request =
    *       DeleteReactionRequest.newBuilder()
@@ -5932,6 +7618,548 @@ public class ChatServiceClient implements BackgroundResource {
    */
   public final UnaryCallable<DeleteReactionRequest, Empty> deleteReactionCallable() {
     return stub.deleteReactionCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists message pins in a space. Users can pin important messages in spaces for easy access. For
+   * more information, see [Pin or unpin a conversation in Google
+   * Chat](https://support.google.com/chat/answer/15622437).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SpaceName parent = SpaceName.of("[SPACE]");
+   *   for (MessagePin element : chatServiceClient.listMessagePins(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent space which owns the collection of pinned items Format:
+   *     `spaces/{space}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListMessagePinsPagedResponse listMessagePins(@Nullable SpaceName parent) {
+    ListMessagePinsRequest request =
+        ListMessagePinsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listMessagePins(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists message pins in a space. Users can pin important messages in spaces for easy access. For
+   * more information, see [Pin or unpin a conversation in Google
+   * Chat](https://support.google.com/chat/answer/15622437).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String parent = SpaceName.of("[SPACE]").toString();
+   *   for (MessagePin element : chatServiceClient.listMessagePins(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent space which owns the collection of pinned items Format:
+   *     `spaces/{space}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListMessagePinsPagedResponse listMessagePins(String parent) {
+    ListMessagePinsRequest request = ListMessagePinsRequest.newBuilder().setParent(parent).build();
+    return listMessagePins(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists message pins in a space. Users can pin important messages in spaces for easy access. For
+   * more information, see [Pin or unpin a conversation in Google
+   * Chat](https://support.google.com/chat/answer/15622437).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ListMessagePinsRequest request =
+   *       ListMessagePinsRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (MessagePin element : chatServiceClient.listMessagePins(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListMessagePinsPagedResponse listMessagePins(ListMessagePinsRequest request) {
+    return listMessagePinsPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists message pins in a space. Users can pin important messages in spaces for easy access. For
+   * more information, see [Pin or unpin a conversation in Google
+   * Chat](https://support.google.com/chat/answer/15622437).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ListMessagePinsRequest request =
+   *       ListMessagePinsRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<MessagePin> future =
+   *       chatServiceClient.listMessagePinsPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (MessagePin element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListMessagePinsRequest, ListMessagePinsPagedResponse>
+      listMessagePinsPagedCallable() {
+    return stub.listMessagePinsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMessagePins(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists message pins in a space. Users can pin important messages in spaces for easy access.
+   * For more information, see [Pin or unpin a conversation in Google
+   * Chat](https://support.google.com/chat/answer/15622437).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces.readonly` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ListMessagePinsRequest request =
+   *       ListMessagePinsRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     ListMessagePinsResponse response =
+   *         chatServiceClient.listMessagePinsCallable().call(request);
+   *     for (MessagePin element : response.getMessagePinsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListMessagePinsRequest, ListMessagePinsResponse>
+      listMessagePinsCallable() {
+    return stub.listMessagePinsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SpaceName parent = SpaceName.of("[SPACE]");
+   *   MessagePin messagePin = MessagePin.newBuilder().build();
+   *   MessagePin response = chatServiceClient.createMessagePin(parent, messagePin);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent space in which to create the message pin. Format:
+   *     spaces/{space}
+   * @param messagePin Required. The MessagePin to create.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final MessagePin createMessagePin(@Nullable SpaceName parent, MessagePin messagePin) {
+    CreateMessagePinRequest request =
+        CreateMessagePinRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setMessagePin(messagePin)
+            .build();
+    return createMessagePin(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String parent = SpaceName.of("[SPACE]").toString();
+   *   MessagePin messagePin = MessagePin.newBuilder().build();
+   *   MessagePin response = chatServiceClient.createMessagePin(parent, messagePin);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent space in which to create the message pin. Format:
+   *     spaces/{space}
+   * @param messagePin Required. The MessagePin to create.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final MessagePin createMessagePin(String parent, MessagePin messagePin) {
+    CreateMessagePinRequest request =
+        CreateMessagePinRequest.newBuilder().setParent(parent).setMessagePin(messagePin).build();
+    return createMessagePin(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   CreateMessagePinRequest request =
+   *       CreateMessagePinRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setMessagePin(MessagePin.newBuilder().build())
+   *           .build();
+   *   MessagePin response = chatServiceClient.createMessagePin(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final MessagePin createMessagePin(CreateMessagePinRequest request) {
+    return createMessagePinCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMessagePin(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Creates a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   CreateMessagePinRequest request =
+   *       CreateMessagePinRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setMessagePin(MessagePin.newBuilder().build())
+   *           .build();
+   *   ApiFuture<MessagePin> future =
+   *       chatServiceClient.createMessagePinCallable().futureCall(request);
+   *   // Do something.
+   *   MessagePin response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateMessagePinRequest, MessagePin> createMessagePinCallable() {
+    return stub.createMessagePinCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MessagePinName name = MessagePinName.of("[SPACE]", "[MESSAGE_PIN]");
+   *   chatServiceClient.deleteMessagePin(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the message pin to remove. Format:
+   *     spaces/{space}/messagePins/{message_pin}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteMessagePin(@Nullable MessagePinName name) {
+    DeleteMessagePinRequest request =
+        DeleteMessagePinRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    deleteMessagePin(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String name = MessagePinName.of("[SPACE]", "[MESSAGE_PIN]").toString();
+   *   chatServiceClient.deleteMessagePin(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the message pin to remove. Format:
+   *     spaces/{space}/messagePins/{message_pin}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteMessagePin(String name) {
+    DeleteMessagePinRequest request = DeleteMessagePinRequest.newBuilder().setName(name).build();
+    deleteMessagePin(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   DeleteMessagePinRequest request =
+   *       DeleteMessagePinRequest.newBuilder()
+   *           .setName(MessagePinName.of("[SPACE]", "[MESSAGE_PIN]").toString())
+   *           .build();
+   *   chatServiceClient.deleteMessagePin(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void deleteMessagePin(DeleteMessagePinRequest request) {
+    deleteMessagePinCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMessagePin(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a message pin.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.spaces.pins` -
+   * `https://www.googleapis.com/auth/chat.spaces`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   DeleteMessagePinRequest request =
+   *       DeleteMessagePinRequest.newBuilder()
+   *           .setName(MessagePinName.of("[SPACE]", "[MESSAGE_PIN]").toString())
+   *           .build();
+   *   ApiFuture<Empty> future = chatServiceClient.deleteMessagePinCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DeleteMessagePinRequest, Empty> deleteMessagePinCallable() {
+    return stub.deleteMessagePinCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -5957,7 +8185,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CustomEmoji customEmoji = CustomEmoji.newBuilder().build();
    *   CustomEmoji response = chatServiceClient.createCustomEmoji(customEmoji);
@@ -5996,7 +8224,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateCustomEmojiRequest request =
    *       CreateCustomEmojiRequest.newBuilder()
@@ -6015,7 +8243,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom emoji.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomEmoji(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Creates a custom emoji.
    *
    * <p>Custom emojis are only available for Google Workspace accounts, and the administrator must
    * turn custom emojis on for the organization. For more information, see [Learn about custom
@@ -6036,7 +8271,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateCustomEmojiRequest request =
    *       CreateCustomEmojiRequest.newBuilder()
@@ -6077,7 +8312,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CustomEmojiName name = CustomEmojiName.of("[CUSTOM_EMOJI]");
    *   CustomEmoji response = chatServiceClient.getCustomEmoji(name);
@@ -6091,7 +8326,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     emoji.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomEmoji getCustomEmoji(CustomEmojiName name) {
+  public final CustomEmoji getCustomEmoji(@Nullable CustomEmojiName name) {
     GetCustomEmojiRequest request =
         GetCustomEmojiRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomEmoji(request);
@@ -6121,7 +8356,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = CustomEmojiName.of("[CUSTOM_EMOJI]").toString();
    *   CustomEmoji response = chatServiceClient.getCustomEmoji(name);
@@ -6164,7 +8399,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetCustomEmojiRequest request =
    *       GetCustomEmojiRequest.newBuilder()
@@ -6183,7 +8418,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a custom emoji.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomEmoji(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a custom emoji.
    *
    * <p>Custom emojis are only available for Google Workspace accounts, and the administrator must
    * turn custom emojis on for the organization. For more information, see [Learn about custom
@@ -6205,7 +8446,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetCustomEmojiRequest request =
    *       GetCustomEmojiRequest.newBuilder()
@@ -6246,7 +8487,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   for (CustomEmoji element : chatServiceClient.listCustomEmojis().iterateAll()) {
    *     // doThingsWith(element);
@@ -6286,7 +8527,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListCustomEmojisRequest request =
    *       ListCustomEmojisRequest.newBuilder()
@@ -6331,7 +8572,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListCustomEmojisRequest request =
    *       ListCustomEmojisRequest.newBuilder()
@@ -6355,7 +8596,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists custom emojis visible to the authenticated user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomEmojis(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists custom emojis visible to the authenticated user.
    *
    * <p>Custom emojis are only available for Google Workspace accounts, and the administrator must
    * turn custom emojis on for the organization. For more information, see [Learn about custom
@@ -6377,7 +8625,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListCustomEmojisRequest request =
    *       ListCustomEmojisRequest.newBuilder()
@@ -6432,7 +8680,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CustomEmojiName name = CustomEmojiName.of("[CUSTOM_EMOJI]");
    *   chatServiceClient.deleteCustomEmoji(name);
@@ -6446,7 +8694,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     emoji.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCustomEmoji(CustomEmojiName name) {
+  public final void deleteCustomEmoji(@Nullable CustomEmojiName name) {
     DeleteCustomEmojiRequest request =
         DeleteCustomEmojiRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6480,7 +8728,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = CustomEmojiName.of("[CUSTOM_EMOJI]").toString();
    *   chatServiceClient.deleteCustomEmoji(name);
@@ -6525,7 +8773,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteCustomEmojiRequest request =
    *       DeleteCustomEmojiRequest.newBuilder()
@@ -6544,7 +8792,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom emoji. By default, users can only delete custom emoji they created. [Emoji
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCustomEmoji(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a custom emoji. By default, users can only delete custom emoji they created. [Emoji
    * managers](https://support.google.com/a/answer/12850085) assigned by the administrator can
    * delete any custom emoji in the organization. See [Learn about custom emojis in Google
    * Chat](https://support.google.com/chat/answer/12800149).
@@ -6568,7 +8823,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteCustomEmojiRequest request =
    *       DeleteCustomEmojiRequest.newBuilder()
@@ -6605,7 +8860,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceReadStateName name = SpaceReadStateName.of("[USER]", "[SPACE]");
    *   SpaceReadState response = chatServiceClient.getSpaceReadState(name);
@@ -6622,7 +8877,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: users/{user}/spaces/{space}/spaceReadState
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SpaceReadState getSpaceReadState(SpaceReadStateName name) {
+  public final SpaceReadState getSpaceReadState(@Nullable SpaceReadStateName name) {
     GetSpaceReadStateRequest request =
         GetSpaceReadStateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6651,7 +8906,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceReadStateName.of("[USER]", "[SPACE]").toString();
    *   SpaceReadState response = chatServiceClient.getSpaceReadState(name);
@@ -6694,7 +8949,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceReadStateRequest request =
    *       GetSpaceReadStateRequest.newBuilder()
@@ -6713,7 +8968,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a user's read state within a space, used to identify read and unread
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpaceReadState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a user's read state within a space, used to identify read and unread
    * messages. For an example, see [Get details about a user's space read
    * state](https://developers.google.com/workspace/chat/get-space-read-state).
    *
@@ -6732,7 +8994,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceReadStateRequest request =
    *       GetSpaceReadStateRequest.newBuilder()
@@ -6769,7 +9031,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceReadState spaceReadState = SpaceReadState.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6826,7 +9088,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceReadStateRequest request =
    *       UpdateSpaceReadStateRequest.newBuilder()
@@ -6846,8 +9108,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user's read state within a space, used to identify read and unread messages. For an
-   * example, see [Update a user's space read
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSpaceReadState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates a user's read state within a space, used to identify read and unread messages. For
+   * an example, see [Update a user's space read
    * state](https://developers.google.com/workspace/chat/update-space-read-state).
    *
    * <p>Requires [user
@@ -6864,7 +9133,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceReadStateRequest request =
    *       UpdateSpaceReadStateRequest.newBuilder()
@@ -6881,6 +9150,149 @@ public class ChatServiceClient implements BackgroundResource {
   public final UnaryCallable<UpdateSpaceReadStateRequest, SpaceReadState>
       updateSpaceReadStateCallable() {
     return stub.updateSpaceReadStateCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates a user's read state within a thread, used to identify read and unread messages. For an
+   * example, see [Update a user's thread read
+   * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with the [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.readstate`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ThreadReadState threadReadState = ThreadReadState.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   ThreadReadState response =
+   *       chatServiceClient.updateThreadReadState(threadReadState, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param threadReadState Required. The thread read state and fields to update.
+   *     <p>Only supports updating read state for the calling user.
+   *     <p>To refer to the calling user, set one of the following:
+   *     <p>- The `me` alias. For example,
+   *     `users/me/spaces/{space}/threads/{thread}/threadReadState`.
+   *     <p>- Their Workspace email address. For example,
+   *     `users/user{@literal @}example.com/spaces/{space}/threads/{thread}/threadReadState`.
+   *     <p>- Their user id. For example,
+   *     `users/123456789/spaces/{space}/threads/{thread}/threadReadState`.
+   *     <p>Format: `users/{user}/spaces/{space}/threads/{thread}/threadReadState`
+   * @param updateMask Required. The field paths to update. Currently supported field paths:
+   *     <p>- `last_read_time`
+   *     <p>When `last_read_time` is before the latest message create time, the thread appears as
+   *     unread in the UI.
+   *     <p>To mark the thread as read, set `last_read_time` to a timestamp equal to or later than
+   *     the latest message create time. Future timestamps are coerced to the current request time.
+   *     Setting a negative timestamp (before `1970-01-01T00:00:00Z`) returns an `INVALID_ARGUMENT`
+   *     error.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ThreadReadState updateThreadReadState(
+      ThreadReadState threadReadState, FieldMask updateMask) {
+    UpdateThreadReadStateRequest request =
+        UpdateThreadReadStateRequest.newBuilder()
+            .setThreadReadState(threadReadState)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateThreadReadState(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates a user's read state within a thread, used to identify read and unread messages. For an
+   * example, see [Update a user's thread read
+   * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with the [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.readstate`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateThreadReadStateRequest request =
+   *       UpdateThreadReadStateRequest.newBuilder()
+   *           .setThreadReadState(ThreadReadState.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ThreadReadState response = chatServiceClient.updateThreadReadState(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ThreadReadState updateThreadReadState(UpdateThreadReadStateRequest request) {
+    return updateThreadReadStateCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateThreadReadState(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates a user's read state within a thread, used to identify read and unread messages. For
+   * an example, see [Update a user's thread read
+   * state](https://developers.google.com/workspace/chat/update-thread-read-state).
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with the [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.readstate`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateThreadReadStateRequest request =
+   *       UpdateThreadReadStateRequest.newBuilder()
+   *           .setThreadReadState(ThreadReadState.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<ThreadReadState> future =
+   *       chatServiceClient.updateThreadReadStateCallable().futureCall(request);
+   *   // Do something.
+   *   ThreadReadState response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateCallable() {
+    return stub.updateThreadReadStateCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -6904,7 +9316,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ThreadReadStateName name = ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]");
    *   ThreadReadState response = chatServiceClient.getThreadReadState(name);
@@ -6923,7 +9335,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: users/{user}/spaces/{space}/threads/{thread}/threadReadState
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ThreadReadState getThreadReadState(ThreadReadStateName name) {
+  public final ThreadReadState getThreadReadState(@Nullable ThreadReadStateName name) {
     GetThreadReadStateRequest request =
         GetThreadReadStateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6952,7 +9364,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]").toString();
    *   ThreadReadState response = chatServiceClient.getThreadReadState(name);
@@ -6998,7 +9410,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetThreadReadStateRequest request =
    *       GetThreadReadStateRequest.newBuilder()
@@ -7017,7 +9429,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a user's read state within a thread, used to identify read and unread
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getThreadReadState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a user's read state within a thread, used to identify read and unread
    * messages. For an example, see [Get details about a user's thread read
    * state](https://developers.google.com/workspace/chat/get-thread-read-state).
    *
@@ -7036,7 +9455,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetThreadReadStateRequest request =
    *       GetThreadReadStateRequest.newBuilder()
@@ -7052,6 +9471,1059 @@ public class ChatServiceClient implements BackgroundResource {
   public final UnaryCallable<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateCallable() {
     return stub.getThreadReadStateCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details about a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ThreadName name = ThreadName.of("[SPACE]", "[THREAD]");
+   *   Thread response = chatServiceClient.getThread(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. Resource name of the thread to retrieve.
+   *     <p>Format: `spaces/{space}/threads/{thread}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Thread getThread(@Nullable ThreadName name) {
+    GetThreadRequest request =
+        GetThreadRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getThread(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details about a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String name = ThreadName.of("[SPACE]", "[THREAD]").toString();
+   *   Thread response = chatServiceClient.getThread(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. Resource name of the thread to retrieve.
+   *     <p>Format: `spaces/{space}/threads/{thread}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Thread getThread(String name) {
+    GetThreadRequest request = GetThreadRequest.newBuilder().setName(name).build();
+    return getThread(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details about a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   GetThreadRequest request =
+   *       GetThreadRequest.newBuilder()
+   *           .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+   *           .build();
+   *   Thread response = chatServiceClient.getThread(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Thread getThread(GetThreadRequest request) {
+    return getThreadCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getThread(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Gets details about a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   GetThreadRequest request =
+   *       GetThreadRequest.newBuilder()
+   *           .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+   *           .build();
+   *   ApiFuture<Thread> future = chatServiceClient.getThreadCallable().futureCall(request);
+   *   // Do something.
+   *   Thread response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetThreadRequest, Thread> getThreadCallable() {
+    return stub.getThreadCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   Thread thread = Thread.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   Thread response = chatServiceClient.updateThread(thread, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param thread Required. The thread with updated fields.
+   * @param updateMask Required. The list of fields to update. Specifying `&#42;` or
+   *     `thread_metadata` replaces all `thread_metadata` fields, so the request must include both
+   *     `title` and `icon`. To update a single field, specify `thread_metadata.title` or
+   *     `thread_metadata.icon`.
+   *     <p>Currently supported field paths: - `thread_metadata` - `thread_metadata.title` -
+   *     `thread_metadata.icon`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Thread updateThread(Thread thread, FieldMask updateMask) {
+    UpdateThreadRequest request =
+        UpdateThreadRequest.newBuilder().setThread(thread).setUpdateMask(updateMask).build();
+    return updateThread(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateThreadRequest request =
+   *       UpdateThreadRequest.newBuilder()
+   *           .setThread(Thread.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   Thread response = chatServiceClient.updateThread(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Thread updateThread(UpdateThreadRequest request) {
+    return updateThreadCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateThread(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a thread in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateThreadRequest request =
+   *       UpdateThreadRequest.newBuilder()
+   *           .setThread(Thread.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Thread> future = chatServiceClient.updateThreadCallable().futureCall(request);
+   *   // Do something.
+   *   Thread response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateThreadRequest, Thread> updateThreadCallable() {
+    return stub.updateThreadCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists threads in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   SpaceName parent = SpaceName.of("[SPACE]");
+   *   for (Thread element : chatServiceClient.listThreads(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The resource name of the space to list threads from. Format:
+   *     `spaces/{space}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListThreadsPagedResponse listThreads(@Nullable SpaceName parent) {
+    ListThreadsRequest request =
+        ListThreadsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listThreads(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists threads in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String parent = SpaceName.of("[SPACE]").toString();
+   *   for (Thread element : chatServiceClient.listThreads(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The resource name of the space to list threads from. Format:
+   *     `spaces/{space}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListThreadsPagedResponse listThreads(String parent) {
+    ListThreadsRequest request = ListThreadsRequest.newBuilder().setParent(parent).build();
+    return listThreads(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists threads in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ListThreadsRequest request =
+   *       ListThreadsRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (Thread element : chatServiceClient.listThreads(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListThreadsPagedResponse listThreads(ListThreadsRequest request) {
+    return listThreadsPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists threads in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ListThreadsRequest request =
+   *       ListThreadsRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<Thread> future = chatServiceClient.listThreadsPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (Thread element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListThreadsRequest, ListThreadsPagedResponse>
+      listThreadsPagedCallable() {
+    return stub.listThreadsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listThreads(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists threads in a 1:1 App DM space.
+   *
+   * <p>Supports the following types of
+   * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
+   *
+   * <p>- [App
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the authorization scope: - `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Only supported in 1:1 App DM spaces. Calls in other space types or using user authentication
+   * will return an error.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ListThreadsRequest request =
+   *       ListThreadsRequest.newBuilder()
+   *           .setParent(SpaceName.of("[SPACE]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     ListThreadsResponse response = chatServiceClient.listThreadsCallable().call(request);
+   *     for (Thread element : response.getThreadsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListThreadsRequest, ListThreadsResponse> listThreadsCallable() {
+    return stub.listThreadsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns availability information for a human user in Google Chat. For example, this can be used
+   * to check if a user is online or away, or to retrieve their custom status message.
+   *
+   * <p>This method only retrieves the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability.readonly` -
+   * `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   AvailabilityName name = AvailabilityName.of("[USER]");
+   *   Availability response = chatServiceClient.getAvailability(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the availability to retrieve.
+   *     <p>Format: users/{user}/availability
+   *     <p>`{user}` is the id for the Person in the People API or Admin SDK directory API. For
+   *     example, `users/123456789`.
+   *     <p>The user's email address or `me` can also be used as an alias to refer to the caller.
+   *     For example, `users/user{@literal @}example.com` or `users/me`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability getAvailability(@Nullable AvailabilityName name) {
+    GetAvailabilityRequest request =
+        GetAvailabilityRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getAvailability(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns availability information for a human user in Google Chat. For example, this can be used
+   * to check if a user is online or away, or to retrieve their custom status message.
+   *
+   * <p>This method only retrieves the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability.readonly` -
+   * `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   String name = AvailabilityName.of("[USER]").toString();
+   *   Availability response = chatServiceClient.getAvailability(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the availability to retrieve.
+   *     <p>Format: users/{user}/availability
+   *     <p>`{user}` is the id for the Person in the People API or Admin SDK directory API. For
+   *     example, `users/123456789`.
+   *     <p>The user's email address or `me` can also be used as an alias to refer to the caller.
+   *     For example, `users/user{@literal @}example.com` or `users/me`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability getAvailability(String name) {
+    GetAvailabilityRequest request = GetAvailabilityRequest.newBuilder().setName(name).build();
+    return getAvailability(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns availability information for a human user in Google Chat. For example, this can be used
+   * to check if a user is online or away, or to retrieve their custom status message.
+   *
+   * <p>This method only retrieves the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability.readonly` -
+   * `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   GetAvailabilityRequest request =
+   *       GetAvailabilityRequest.newBuilder()
+   *           .setName(AvailabilityName.of("[USER]").toString())
+   *           .build();
+   *   Availability response = chatServiceClient.getAvailability(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability getAvailability(GetAvailabilityRequest request) {
+    return getAvailabilityCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAvailability(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns availability information for a human user in Google Chat. For example, this can be
+   * used to check if a user is online or away, or to retrieve their custom status message.
+   *
+   * <p>This method only retrieves the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability.readonly` -
+   * `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   GetAvailabilityRequest request =
+   *       GetAvailabilityRequest.newBuilder()
+   *           .setName(AvailabilityName.of("[USER]").toString())
+   *           .build();
+   *   ApiFuture<Availability> future =
+   *       chatServiceClient.getAvailabilityCallable().futureCall(request);
+   *   // Do something.
+   *   Availability response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetAvailabilityRequest, Availability> getAvailabilityCallable() {
+    return stub.getAvailabilityCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Marks user as `ACTIVE` in Google Chat.
+   *
+   * <p>Sets the user's availability state to `ACTIVE`. The `ACTIVE` state lasts until the specified
+   * expiration, at which point the user's state becomes `AWAY`. Note that if the user is actively
+   * using Chat, the `ACTIVE` state duration may extend beyond the provided expiration.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MarkAsActiveRequest request =
+   *       MarkAsActiveRequest.newBuilder()
+   *           .setName(AvailabilityName.of("[USER]").toString())
+   *           .build();
+   *   Availability response = chatServiceClient.markAsActive(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability markAsActive(MarkAsActiveRequest request) {
+    return markAsActiveCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markAsActive(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Marks user as `ACTIVE` in Google Chat.
+   *
+   * <p>Sets the user's availability state to `ACTIVE`. The `ACTIVE` state lasts until the specified
+   * expiration, at which point the user's state becomes `AWAY`. Note that if the user is actively
+   * using Chat, the `ACTIVE` state duration may extend beyond the provided expiration.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MarkAsActiveRequest request =
+   *       MarkAsActiveRequest.newBuilder()
+   *           .setName(AvailabilityName.of("[USER]").toString())
+   *           .build();
+   *   ApiFuture<Availability> future = chatServiceClient.markAsActiveCallable().futureCall(request);
+   *   // Do something.
+   *   Availability response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<MarkAsActiveRequest, Availability> markAsActiveCallable() {
+    return stub.markAsActiveCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Marks user as `AWAY` in Google Chat.
+   *
+   * <p>Sets the user's state to away and is not affected by the user's activity.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MarkAsAwayRequest request =
+   *       MarkAsAwayRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
+   *   Availability response = chatServiceClient.markAsAway(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability markAsAway(MarkAsAwayRequest request) {
+    return markAsAwayCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markAsAway(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Marks user as `AWAY` in Google Chat.
+   *
+   * <p>Sets the user's state to away and is not affected by the user's activity.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MarkAsAwayRequest request =
+   *       MarkAsAwayRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
+   *   ApiFuture<Availability> future = chatServiceClient.markAsAwayCallable().futureCall(request);
+   *   // Do something.
+   *   Availability response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<MarkAsAwayRequest, Availability> markAsAwayCallable() {
+    return stub.markAsAwayCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Marks user as `DO_NOT_DISTURB` in Google Chat.
+   *
+   * <p>Sets a user's availability state to `DO_NOT_DISTURB` until a specified expiration time. When
+   * in `DO_NOT_DISTURB`, users typically won't receive notifications.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MarkAsDoNotDisturbRequest request =
+   *       MarkAsDoNotDisturbRequest.newBuilder()
+   *           .setName(AvailabilityName.of("[USER]").toString())
+   *           .build();
+   *   Availability response = chatServiceClient.markAsDoNotDisturb(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability markAsDoNotDisturb(MarkAsDoNotDisturbRequest request) {
+    return markAsDoNotDisturbCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markAsDoNotDisturb(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Marks user as `DO_NOT_DISTURB` in Google Chat.
+   *
+   * <p>Sets a user's availability state to `DO_NOT_DISTURB` until a specified expiration time. When
+   * in `DO_NOT_DISTURB`, users typically won't receive notifications.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   MarkAsDoNotDisturbRequest request =
+   *       MarkAsDoNotDisturbRequest.newBuilder()
+   *           .setName(AvailabilityName.of("[USER]").toString())
+   *           .build();
+   *   ApiFuture<Availability> future =
+   *       chatServiceClient.markAsDoNotDisturbCallable().futureCall(request);
+   *   // Do something.
+   *   Availability response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<MarkAsDoNotDisturbRequest, Availability> markAsDoNotDisturbCallable() {
+    return stub.markAsDoNotDisturbCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates availability information for a human user. Only the `custom_status` field can be
+   * updated through this method.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   Availability availability = Availability.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   Availability response = chatServiceClient.updateAvailability(availability, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param availability Required. The availability to update.
+   * @param updateMask Required. The list of fields to update. The only field that can be updated is
+   *     `custom_status`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability updateAvailability(Availability availability, FieldMask updateMask) {
+    UpdateAvailabilityRequest request =
+        UpdateAvailabilityRequest.newBuilder()
+            .setAvailability(availability)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateAvailability(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates availability information for a human user. Only the `custom_status` field can be
+   * updated through this method.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateAvailabilityRequest request =
+   *       UpdateAvailabilityRequest.newBuilder()
+   *           .setAvailability(Availability.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   Availability response = chatServiceClient.updateAvailability(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final Availability updateAvailability(UpdateAvailabilityRequest request) {
+    return updateAvailabilityCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAvailability(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates availability information for a human user. Only the `custom_status` field can be
+   * updated through this method.
+   *
+   * <p>This method only updates the authenticated user's availability.
+   *
+   * <p>Requires [user
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
+   * with one of the following [authorization
+   * scopes](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes):
+   *
+   * <p>- `https://www.googleapis.com/auth/chat.users.availability`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   UpdateAvailabilityRequest request =
+   *       UpdateAvailabilityRequest.newBuilder()
+   *           .setAvailability(Availability.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Availability> future =
+   *       chatServiceClient.updateAvailabilityCallable().futureCall(request);
+   *   // Do something.
+   *   Availability response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateAvailabilityRequest, Availability> updateAvailabilityCallable() {
+    return stub.updateAvailabilityCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -7104,7 +10576,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceEventName name = SpaceEventName.of("[SPACE]", "[SPACE_EVENT]");
    *   SpaceEvent response = chatServiceClient.getSpaceEvent(name);
@@ -7115,7 +10587,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `spaces/{space}/spaceEvents/{spaceEvent}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SpaceEvent getSpaceEvent(SpaceEventName name) {
+  public final SpaceEvent getSpaceEvent(@Nullable SpaceEventName name) {
     GetSpaceEventRequest request =
         GetSpaceEventRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSpaceEvent(request);
@@ -7171,7 +10643,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceEventName.of("[SPACE]", "[SPACE_EVENT]").toString();
    *   SpaceEvent response = chatServiceClient.getSpaceEvent(name);
@@ -7237,7 +10709,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceEventRequest request =
    *       GetSpaceEventRequest.newBuilder()
@@ -7256,7 +10728,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns an event from a Google Chat space. The [event
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpaceEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns an event from a Google Chat space. The [event
    * payload](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents#SpaceEvent.FIELDS.oneof_payload)
    * contains the most recent version of the resource that changed. For example, if you request an
    * event about a new message but the message was later updated, the server returns the updated
@@ -7304,7 +10782,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceEventRequest request =
    *       GetSpaceEventRequest.newBuilder()
@@ -7368,7 +10846,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceName parent = SpaceName.of("[SPACE]");
    *   String filter = "filter-1274492040";
@@ -7413,7 +10891,8 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Invalid queries are rejected by the server with an `INVALID_ARGUMENT` error.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSpaceEventsPagedResponse listSpaceEvents(SpaceName parent, String filter) {
+  public final ListSpaceEventsPagedResponse listSpaceEvents(
+      @Nullable SpaceName parent, String filter) {
     ListSpaceEventsRequest request =
         ListSpaceEventsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7470,7 +10949,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SpaceName.of("[SPACE]").toString();
    *   String filter = "filter-1274492040";
@@ -7569,7 +11048,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpaceEventsRequest request =
    *       ListSpaceEventsRequest.newBuilder()
@@ -7639,7 +11118,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpaceEventsRequest request =
    *       ListSpaceEventsRequest.newBuilder()
@@ -7664,7 +11143,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists events from a Google Chat space. For each event, the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSpaceEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists events from a Google Chat space. For each event, the
    * [payload](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents#SpaceEvent.FIELDS.oneof_payload)
    * contains the most recent version of the Chat resource. For example, if you list events about
    * new space members, the server returns `Membership` resources that contain the latest membership
@@ -7710,7 +11196,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSpaceEventsRequest request =
    *       ListSpaceEventsRequest.newBuilder()
@@ -7759,7 +11245,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceNotificationSettingName name = SpaceNotificationSettingName.of("[USER]", "[SPACE]");
    *   SpaceNotificationSetting response = chatServiceClient.getSpaceNotificationSetting(name);
@@ -7774,7 +11260,7 @@ public class ChatServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SpaceNotificationSetting getSpaceNotificationSetting(
-      SpaceNotificationSettingName name) {
+      @Nullable SpaceNotificationSettingName name) {
     GetSpaceNotificationSettingRequest request =
         GetSpaceNotificationSettingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7801,7 +11287,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SpaceNotificationSettingName.of("[USER]", "[SPACE]").toString();
    *   SpaceNotificationSetting response = chatServiceClient.getSpaceNotificationSetting(name);
@@ -7840,7 +11326,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceNotificationSettingRequest request =
    *       GetSpaceNotificationSettingRequest.newBuilder()
@@ -7860,7 +11346,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the space notification setting. For an example, see [Get the caller's space notification
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSpaceNotificationSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Gets the space notification setting. For an example, see [Get the caller's space
+   * notification
    * setting](https://developers.google.com/workspace/chat/get-space-notification-setting).
    *
    * <p>Requires [user
@@ -7877,7 +11371,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   GetSpaceNotificationSettingRequest request =
    *       GetSpaceNotificationSettingRequest.newBuilder()
@@ -7915,7 +11409,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SpaceNotificationSetting spaceNotificationSetting =
    *       SpaceNotificationSetting.newBuilder().build();
@@ -7963,7 +11457,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceNotificationSettingRequest request =
    *       UpdateSpaceNotificationSettingRequest.newBuilder()
@@ -7984,7 +11478,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the space notification setting. For an example, see [Update the caller's space
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSpaceNotificationSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates the space notification setting. For an example, see [Update the caller's space
    * notification
    * setting](https://developers.google.com/workspace/chat/update-space-notification-setting).
    *
@@ -8002,7 +11503,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSpaceNotificationSettingRequest request =
    *       UpdateSpaceNotificationSettingRequest.newBuilder()
@@ -8042,7 +11543,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UserName parent = UserName.of("[USER]");
    *   Section section = Section.newBuilder().build();
@@ -8055,7 +11556,7 @@ public class ChatServiceClient implements BackgroundResource {
    * @param section Required. The section to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Section createSection(UserName parent, Section section) {
+  public final Section createSection(@Nullable UserName parent, Section section) {
     CreateSectionRequest request =
         CreateSectionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8085,7 +11586,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = UserName.of("[USER]").toString();
    *   Section section = Section.newBuilder().build();
@@ -8125,7 +11626,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSectionRequest request =
    *       CreateSectionRequest.newBuilder()
@@ -8145,7 +11646,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a section in Google Chat. Sections help users group conversations and customize the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a section in Google Chat. Sections help users group conversations and customize the
    * list of spaces displayed in Chat navigation panel. Only sections of type `CUSTOM_SECTION` can
    * be created. For details, see [Create and organize sections in Google
    * Chat](https://support.google.com/chat/answer/16059854).
@@ -8164,7 +11671,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   CreateSectionRequest request =
    *       CreateSectionRequest.newBuilder()
@@ -8205,7 +11712,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionName name = SectionName.of("[USER]", "[SECTION]");
    *   chatServiceClient.deleteSection(name);
@@ -8216,7 +11723,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `users/{user}/sections/{section}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteSection(SectionName name) {
+  public final void deleteSection(@Nullable SectionName name) {
     DeleteSectionRequest request =
         DeleteSectionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteSection(request);
@@ -8246,7 +11753,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SectionName.of("[USER]", "[SECTION]").toString();
    *   chatServiceClient.deleteSection(name);
@@ -8286,7 +11793,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSectionRequest request =
    *       DeleteSectionRequest.newBuilder()
@@ -8305,7 +11812,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a section of type `CUSTOM_SECTION`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a section of type `CUSTOM_SECTION`.
    *
    * <p>If the section contains items, such as spaces, the items are moved to Google Chat's default
    * sections and are not deleted.
@@ -8327,7 +11840,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   DeleteSectionRequest request =
    *       DeleteSectionRequest.newBuilder()
@@ -8362,7 +11875,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   Section section = Section.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8401,7 +11914,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSectionRequest request =
    *       UpdateSectionRequest.newBuilder()
@@ -8421,7 +11934,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a section. Only sections of type `CUSTOM_SECTION` can be updated. For details, see
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a section. Only sections of type `CUSTOM_SECTION` can be updated. For details, see
    * [Create and organize sections in Google Chat](https://support.google.com/chat/answer/16059854).
    *
    * <p>Requires [user
@@ -8438,7 +11957,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UpdateSectionRequest request =
    *       UpdateSectionRequest.newBuilder()
@@ -8476,7 +11995,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   UserName parent = UserName.of("[USER]");
    *   for (Section element : chatServiceClient.listSections(parent).iterateAll()) {
@@ -8494,7 +12013,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `users/{user}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSectionsPagedResponse listSections(UserName parent) {
+  public final ListSectionsPagedResponse listSections(@Nullable UserName parent) {
     ListSectionsRequest request =
         ListSectionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8523,7 +12042,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = UserName.of("[USER]").toString();
    *   for (Section element : chatServiceClient.listSections(parent).iterateAll()) {
@@ -8567,7 +12086,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionsRequest request =
    *       ListSectionsRequest.newBuilder()
@@ -8609,7 +12128,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionsRequest request =
    *       ListSectionsRequest.newBuilder()
@@ -8632,7 +12151,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists sections available to the Chat user. Sections help users group their conversations and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists sections available to the Chat user. Sections help users group their conversations and
    * customize the list of spaces displayed in Chat navigation panel. For details, see [Create and
    * organize sections in Google Chat](https://support.google.com/chat/answer/16059854).
    *
@@ -8651,7 +12177,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionsRequest request =
    *       ListSectionsRequest.newBuilder()
@@ -8697,7 +12223,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   PositionSectionRequest request =
    *       PositionSectionRequest.newBuilder()
@@ -8716,8 +12242,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Changes the sort order of a section. For details, see [Create and organize sections in Google
-   * Chat](https://support.google.com/chat/answer/16059854).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code positionSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Changes the sort order of a section. For details, see [Create and organize sections in
+   * Google Chat](https://support.google.com/chat/answer/16059854).
    *
    * <p>Requires [user
    * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
@@ -8733,7 +12265,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   PositionSectionRequest request =
    *       PositionSectionRequest.newBuilder()
@@ -8773,7 +12305,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionName parent = SectionName.of("[USER]", "[SECTION]");
    *   for (SectionItem element : chatServiceClient.listSectionItems(parent).iterateAll()) {
@@ -8789,7 +12321,7 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `users/{user}/sections/{section}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSectionItemsPagedResponse listSectionItems(SectionName parent) {
+  public final ListSectionItemsPagedResponse listSectionItems(@Nullable SectionName parent) {
     ListSectionItemsRequest request =
         ListSectionItemsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8819,7 +12351,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String parent = SectionName.of("[USER]", "[SECTION]").toString();
    *   for (SectionItem element : chatServiceClient.listSectionItems(parent).iterateAll()) {
@@ -8863,7 +12395,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionItemsRequest request =
    *       ListSectionItemsRequest.newBuilder()
@@ -8907,7 +12439,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionItemsRequest request =
    *       ListSectionItemsRequest.newBuilder()
@@ -8932,7 +12464,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists items in a section.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSectionItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists items in a section.
    *
    * <p>Only spaces can be section items. For details, see [Create and organize sections in Google
    * Chat](https://support.google.com/chat/answer/16059854).
@@ -8952,7 +12491,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   ListSectionItemsRequest request =
    *       ListSectionItemsRequest.newBuilder()
@@ -9002,7 +12541,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionItemName name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]");
    *   SectionName targetSection = SectionName.of("[USER]", "[SECTION]");
@@ -9017,7 +12556,7 @@ public class ChatServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MoveSectionItemResponse moveSectionItem(
-      SectionItemName name, SectionName targetSection) {
+      @Nullable SectionItemName name, @Nullable SectionName targetSection) {
     MoveSectionItemRequest request =
         MoveSectionItemRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9046,7 +12585,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   SectionItemName name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]");
    *   String targetSection = SectionName.of("[USER]", "[SECTION]").toString();
@@ -9060,7 +12599,8 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `users/{user}/sections/{section}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MoveSectionItemResponse moveSectionItem(SectionItemName name, String targetSection) {
+  public final MoveSectionItemResponse moveSectionItem(
+      @Nullable SectionItemName name, String targetSection) {
     MoveSectionItemRequest request =
         MoveSectionItemRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9089,7 +12629,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]").toString();
    *   SectionName targetSection = SectionName.of("[USER]", "[SECTION]");
@@ -9103,7 +12643,8 @@ public class ChatServiceClient implements BackgroundResource {
    *     <p>Format: `users/{user}/sections/{section}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MoveSectionItemResponse moveSectionItem(String name, SectionName targetSection) {
+  public final MoveSectionItemResponse moveSectionItem(
+      String name, @Nullable SectionName targetSection) {
     MoveSectionItemRequest request =
         MoveSectionItemRequest.newBuilder()
             .setName(name)
@@ -9132,7 +12673,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   String name = SectionItemName.of("[USER]", "[SECTION]", "[ITEM]").toString();
    *   String targetSection = SectionName.of("[USER]", "[SECTION]").toString();
@@ -9172,7 +12713,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MoveSectionItemRequest request =
    *       MoveSectionItemRequest.newBuilder()
@@ -9192,7 +12733,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an item from one section to another. For example, if a section contains spaces, this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code moveSectionItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Moves an item from one section to another. For example, if a section contains spaces, this
    * method can be used to move a space to a different section. For details, see [Create and
    * organize sections in Google Chat](https://support.google.com/chat/answer/16059854).
    *
@@ -9210,7 +12757,7 @@ public class ChatServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
    *   MoveSectionItemRequest request =
    *       MoveSectionItemRequest.newBuilder()
@@ -9227,6 +12774,96 @@ public class ChatServiceClient implements BackgroundResource {
   public final UnaryCallable<MoveSectionItemRequest, MoveSectionItemResponse>
       moveSectionItemCallable() {
     return stub.moveSectionItemCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Replaces the cards included in a message.
+   *
+   * <p>A Chat app can only replace cards on a human-created message if the message already contains
+   * cards, and the cards were created by the app.
+   *
+   * <p>If the app replaces the cards with an empty list, the cards are removed. After removing the
+   * cards, the app cannot add cards back to the message.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+   * `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ReplaceMessageCardsRequest request =
+   *       ReplaceMessageCardsRequest.newBuilder()
+   *           .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+   *           .addAllCardsV2(new ArrayList<CardWithId>())
+   *           .build();
+   *   ReplaceMessageCardsResponse response = chatServiceClient.replaceMessageCards(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ReplaceMessageCardsResponse replaceMessageCards(ReplaceMessageCardsRequest request) {
+    return replaceMessageCardsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code replaceMessageCards(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Replaces the cards included in a message.
+   *
+   * <p>A Chat app can only replace cards on a human-created message if the message already contains
+   * cards, and the cards were created by the app.
+   *
+   * <p>If the app replaces the cards with an empty list, the cards are removed. After removing the
+   * cards, the app cannot add cards back to the message.
+   *
+   * <p>Requires [app
+   * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
+   * with the [authorization
+   * scope](https://developers.google.com/workspace/chat/authenticate-authorize#chat-api-scopes): -
+   * `https://www.googleapis.com/auth/chat.bot`
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
+   *   ReplaceMessageCardsRequest request =
+   *       ReplaceMessageCardsRequest.newBuilder()
+   *           .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+   *           .addAllCardsV2(new ArrayList<CardWithId>())
+   *           .build();
+   *   ApiFuture<ReplaceMessageCardsResponse> future =
+   *       chatServiceClient.replaceMessageCardsCallable().futureCall(request);
+   *   // Do something.
+   *   ReplaceMessageCardsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsCallable() {
+    return stub.replaceMessageCardsCallable();
   }
 
   @Override
@@ -9287,8 +12924,8 @@ public class ChatServiceClient implements BackgroundResource {
       extends AbstractPage<ListMessagesRequest, ListMessagesResponse, Message, ListMessagesPage> {
 
     private ListMessagesPage(
-        PageContext<ListMessagesRequest, ListMessagesResponse, Message> context,
-        ListMessagesResponse response) {
+        @Nullable PageContext<ListMessagesRequest, ListMessagesResponse, Message> context,
+        @Nullable ListMessagesResponse response) {
       super(context, response);
     }
 
@@ -9298,14 +12935,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListMessagesPage createPage(
-        PageContext<ListMessagesRequest, ListMessagesResponse, Message> context,
-        ListMessagesResponse response) {
+        @Nullable PageContext<ListMessagesRequest, ListMessagesResponse, Message> context,
+        @Nullable ListMessagesResponse response) {
       return new ListMessagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMessagesPage> createPageAsync(
-        PageContext<ListMessagesRequest, ListMessagesResponse, Message> context,
+        @Nullable PageContext<ListMessagesRequest, ListMessagesResponse, Message> context,
         ApiFuture<ListMessagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9319,7 +12956,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListMessagesPage,
           ListMessagesFixedSizeCollection> {
 
-    private ListMessagesFixedSizeCollection(List<ListMessagesPage> pages, int collectionSize) {
+    private ListMessagesFixedSizeCollection(
+        @Nullable List<ListMessagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9329,7 +12967,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListMessagesFixedSizeCollection createCollection(
-        List<ListMessagesPage> pages, int collectionSize) {
+        @Nullable List<ListMessagesPage> pages, int collectionSize) {
       return new ListMessagesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9363,8 +13001,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListMembershipsRequest, ListMembershipsResponse, Membership, ListMembershipsPage> {
 
     private ListMembershipsPage(
-        PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
-        ListMembershipsResponse response) {
+        @Nullable PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
+        @Nullable ListMembershipsResponse response) {
       super(context, response);
     }
 
@@ -9374,14 +13012,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListMembershipsPage createPage(
-        PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
-        ListMembershipsResponse response) {
+        @Nullable PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
+        @Nullable ListMembershipsResponse response) {
       return new ListMembershipsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMembershipsPage> createPageAsync(
-        PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
+        @Nullable PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
         ApiFuture<ListMembershipsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9396,7 +13034,7 @@ public class ChatServiceClient implements BackgroundResource {
           ListMembershipsFixedSizeCollection> {
 
     private ListMembershipsFixedSizeCollection(
-        List<ListMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9406,8 +13044,88 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListMembershipsFixedSizeCollection createCollection(
-        List<ListMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipsPage> pages, int collectionSize) {
       return new ListMembershipsFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class SearchMessagesPagedResponse
+      extends AbstractPagedListResponse<
+          SearchMessagesRequest,
+          SearchMessagesResponse,
+          SearchMessageResult,
+          SearchMessagesPage,
+          SearchMessagesFixedSizeCollection> {
+
+    public static ApiFuture<SearchMessagesPagedResponse> createAsync(
+        PageContext<SearchMessagesRequest, SearchMessagesResponse, SearchMessageResult> context,
+        ApiFuture<SearchMessagesResponse> futureResponse) {
+      ApiFuture<SearchMessagesPage> futurePage =
+          SearchMessagesPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new SearchMessagesPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private SearchMessagesPagedResponse(SearchMessagesPage page) {
+      super(page, SearchMessagesFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class SearchMessagesPage
+      extends AbstractPage<
+          SearchMessagesRequest, SearchMessagesResponse, SearchMessageResult, SearchMessagesPage> {
+
+    private SearchMessagesPage(
+        @Nullable PageContext<SearchMessagesRequest, SearchMessagesResponse, SearchMessageResult>
+            context,
+        @Nullable SearchMessagesResponse response) {
+      super(context, response);
+    }
+
+    private static SearchMessagesPage createEmptyPage() {
+      return new SearchMessagesPage(null, null);
+    }
+
+    @Override
+    protected SearchMessagesPage createPage(
+        @Nullable PageContext<SearchMessagesRequest, SearchMessagesResponse, SearchMessageResult>
+            context,
+        @Nullable SearchMessagesResponse response) {
+      return new SearchMessagesPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<SearchMessagesPage> createPageAsync(
+        @Nullable PageContext<SearchMessagesRequest, SearchMessagesResponse, SearchMessageResult>
+            context,
+        ApiFuture<SearchMessagesResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class SearchMessagesFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          SearchMessagesRequest,
+          SearchMessagesResponse,
+          SearchMessageResult,
+          SearchMessagesPage,
+          SearchMessagesFixedSizeCollection> {
+
+    private SearchMessagesFixedSizeCollection(
+        @Nullable List<SearchMessagesPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static SearchMessagesFixedSizeCollection createEmptyCollection() {
+      return new SearchMessagesFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected SearchMessagesFixedSizeCollection createCollection(
+        @Nullable List<SearchMessagesPage> pages, int collectionSize) {
+      return new SearchMessagesFixedSizeCollection(pages, collectionSize);
     }
   }
 
@@ -9437,8 +13155,8 @@ public class ChatServiceClient implements BackgroundResource {
       extends AbstractPage<ListSpacesRequest, ListSpacesResponse, Space, ListSpacesPage> {
 
     private ListSpacesPage(
-        PageContext<ListSpacesRequest, ListSpacesResponse, Space> context,
-        ListSpacesResponse response) {
+        @Nullable PageContext<ListSpacesRequest, ListSpacesResponse, Space> context,
+        @Nullable ListSpacesResponse response) {
       super(context, response);
     }
 
@@ -9448,14 +13166,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSpacesPage createPage(
-        PageContext<ListSpacesRequest, ListSpacesResponse, Space> context,
-        ListSpacesResponse response) {
+        @Nullable PageContext<ListSpacesRequest, ListSpacesResponse, Space> context,
+        @Nullable ListSpacesResponse response) {
       return new ListSpacesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSpacesPage> createPageAsync(
-        PageContext<ListSpacesRequest, ListSpacesResponse, Space> context,
+        @Nullable PageContext<ListSpacesRequest, ListSpacesResponse, Space> context,
         ApiFuture<ListSpacesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9469,7 +13187,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListSpacesPage,
           ListSpacesFixedSizeCollection> {
 
-    private ListSpacesFixedSizeCollection(List<ListSpacesPage> pages, int collectionSize) {
+    private ListSpacesFixedSizeCollection(
+        @Nullable List<ListSpacesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9479,7 +13198,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSpacesFixedSizeCollection createCollection(
-        List<ListSpacesPage> pages, int collectionSize) {
+        @Nullable List<ListSpacesPage> pages, int collectionSize) {
       return new ListSpacesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9512,8 +13231,8 @@ public class ChatServiceClient implements BackgroundResource {
       extends AbstractPage<SearchSpacesRequest, SearchSpacesResponse, Space, SearchSpacesPage> {
 
     private SearchSpacesPage(
-        PageContext<SearchSpacesRequest, SearchSpacesResponse, Space> context,
-        SearchSpacesResponse response) {
+        @Nullable PageContext<SearchSpacesRequest, SearchSpacesResponse, Space> context,
+        @Nullable SearchSpacesResponse response) {
       super(context, response);
     }
 
@@ -9523,14 +13242,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected SearchSpacesPage createPage(
-        PageContext<SearchSpacesRequest, SearchSpacesResponse, Space> context,
-        SearchSpacesResponse response) {
+        @Nullable PageContext<SearchSpacesRequest, SearchSpacesResponse, Space> context,
+        @Nullable SearchSpacesResponse response) {
       return new SearchSpacesPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchSpacesPage> createPageAsync(
-        PageContext<SearchSpacesRequest, SearchSpacesResponse, Space> context,
+        @Nullable PageContext<SearchSpacesRequest, SearchSpacesResponse, Space> context,
         ApiFuture<SearchSpacesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9544,7 +13263,8 @@ public class ChatServiceClient implements BackgroundResource {
           SearchSpacesPage,
           SearchSpacesFixedSizeCollection> {
 
-    private SearchSpacesFixedSizeCollection(List<SearchSpacesPage> pages, int collectionSize) {
+    private SearchSpacesFixedSizeCollection(
+        @Nullable List<SearchSpacesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9554,7 +13274,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected SearchSpacesFixedSizeCollection createCollection(
-        List<SearchSpacesPage> pages, int collectionSize) {
+        @Nullable List<SearchSpacesPage> pages, int collectionSize) {
       return new SearchSpacesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9588,8 +13308,8 @@ public class ChatServiceClient implements BackgroundResource {
           FindGroupChatsRequest, FindGroupChatsResponse, Space, FindGroupChatsPage> {
 
     private FindGroupChatsPage(
-        PageContext<FindGroupChatsRequest, FindGroupChatsResponse, Space> context,
-        FindGroupChatsResponse response) {
+        @Nullable PageContext<FindGroupChatsRequest, FindGroupChatsResponse, Space> context,
+        @Nullable FindGroupChatsResponse response) {
       super(context, response);
     }
 
@@ -9599,14 +13319,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected FindGroupChatsPage createPage(
-        PageContext<FindGroupChatsRequest, FindGroupChatsResponse, Space> context,
-        FindGroupChatsResponse response) {
+        @Nullable PageContext<FindGroupChatsRequest, FindGroupChatsResponse, Space> context,
+        @Nullable FindGroupChatsResponse response) {
       return new FindGroupChatsPage(context, response);
     }
 
     @Override
     public ApiFuture<FindGroupChatsPage> createPageAsync(
-        PageContext<FindGroupChatsRequest, FindGroupChatsResponse, Space> context,
+        @Nullable PageContext<FindGroupChatsRequest, FindGroupChatsResponse, Space> context,
         ApiFuture<FindGroupChatsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9620,7 +13340,8 @@ public class ChatServiceClient implements BackgroundResource {
           FindGroupChatsPage,
           FindGroupChatsFixedSizeCollection> {
 
-    private FindGroupChatsFixedSizeCollection(List<FindGroupChatsPage> pages, int collectionSize) {
+    private FindGroupChatsFixedSizeCollection(
+        @Nullable List<FindGroupChatsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9630,7 +13351,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected FindGroupChatsFixedSizeCollection createCollection(
-        List<FindGroupChatsPage> pages, int collectionSize) {
+        @Nullable List<FindGroupChatsPage> pages, int collectionSize) {
       return new FindGroupChatsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9664,8 +13385,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListReactionsRequest, ListReactionsResponse, Reaction, ListReactionsPage> {
 
     private ListReactionsPage(
-        PageContext<ListReactionsRequest, ListReactionsResponse, Reaction> context,
-        ListReactionsResponse response) {
+        @Nullable PageContext<ListReactionsRequest, ListReactionsResponse, Reaction> context,
+        @Nullable ListReactionsResponse response) {
       super(context, response);
     }
 
@@ -9675,14 +13396,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListReactionsPage createPage(
-        PageContext<ListReactionsRequest, ListReactionsResponse, Reaction> context,
-        ListReactionsResponse response) {
+        @Nullable PageContext<ListReactionsRequest, ListReactionsResponse, Reaction> context,
+        @Nullable ListReactionsResponse response) {
       return new ListReactionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReactionsPage> createPageAsync(
-        PageContext<ListReactionsRequest, ListReactionsResponse, Reaction> context,
+        @Nullable PageContext<ListReactionsRequest, ListReactionsResponse, Reaction> context,
         ApiFuture<ListReactionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9696,7 +13417,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListReactionsPage,
           ListReactionsFixedSizeCollection> {
 
-    private ListReactionsFixedSizeCollection(List<ListReactionsPage> pages, int collectionSize) {
+    private ListReactionsFixedSizeCollection(
+        @Nullable List<ListReactionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9706,8 +13428,85 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListReactionsFixedSizeCollection createCollection(
-        List<ListReactionsPage> pages, int collectionSize) {
+        @Nullable List<ListReactionsPage> pages, int collectionSize) {
       return new ListReactionsFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class ListMessagePinsPagedResponse
+      extends AbstractPagedListResponse<
+          ListMessagePinsRequest,
+          ListMessagePinsResponse,
+          MessagePin,
+          ListMessagePinsPage,
+          ListMessagePinsFixedSizeCollection> {
+
+    public static ApiFuture<ListMessagePinsPagedResponse> createAsync(
+        PageContext<ListMessagePinsRequest, ListMessagePinsResponse, MessagePin> context,
+        ApiFuture<ListMessagePinsResponse> futureResponse) {
+      ApiFuture<ListMessagePinsPage> futurePage =
+          ListMessagePinsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new ListMessagePinsPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private ListMessagePinsPagedResponse(ListMessagePinsPage page) {
+      super(page, ListMessagePinsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListMessagePinsPage
+      extends AbstractPage<
+          ListMessagePinsRequest, ListMessagePinsResponse, MessagePin, ListMessagePinsPage> {
+
+    private ListMessagePinsPage(
+        @Nullable PageContext<ListMessagePinsRequest, ListMessagePinsResponse, MessagePin> context,
+        @Nullable ListMessagePinsResponse response) {
+      super(context, response);
+    }
+
+    private static ListMessagePinsPage createEmptyPage() {
+      return new ListMessagePinsPage(null, null);
+    }
+
+    @Override
+    protected ListMessagePinsPage createPage(
+        @Nullable PageContext<ListMessagePinsRequest, ListMessagePinsResponse, MessagePin> context,
+        @Nullable ListMessagePinsResponse response) {
+      return new ListMessagePinsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListMessagePinsPage> createPageAsync(
+        @Nullable PageContext<ListMessagePinsRequest, ListMessagePinsResponse, MessagePin> context,
+        ApiFuture<ListMessagePinsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListMessagePinsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListMessagePinsRequest,
+          ListMessagePinsResponse,
+          MessagePin,
+          ListMessagePinsPage,
+          ListMessagePinsFixedSizeCollection> {
+
+    private ListMessagePinsFixedSizeCollection(
+        @Nullable List<ListMessagePinsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListMessagePinsFixedSizeCollection createEmptyCollection() {
+      return new ListMessagePinsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListMessagePinsFixedSizeCollection createCollection(
+        @Nullable List<ListMessagePinsPage> pages, int collectionSize) {
+      return new ListMessagePinsFixedSizeCollection(pages, collectionSize);
     }
   }
 
@@ -9740,8 +13539,9 @@ public class ChatServiceClient implements BackgroundResource {
           ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji, ListCustomEmojisPage> {
 
     private ListCustomEmojisPage(
-        PageContext<ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji> context,
-        ListCustomEmojisResponse response) {
+        @Nullable PageContext<ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji>
+            context,
+        @Nullable ListCustomEmojisResponse response) {
       super(context, response);
     }
 
@@ -9751,14 +13551,16 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomEmojisPage createPage(
-        PageContext<ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji> context,
-        ListCustomEmojisResponse response) {
+        @Nullable PageContext<ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji>
+            context,
+        @Nullable ListCustomEmojisResponse response) {
       return new ListCustomEmojisPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomEmojisPage> createPageAsync(
-        PageContext<ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji> context,
+        @Nullable PageContext<ListCustomEmojisRequest, ListCustomEmojisResponse, CustomEmoji>
+            context,
         ApiFuture<ListCustomEmojisResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9773,7 +13575,7 @@ public class ChatServiceClient implements BackgroundResource {
           ListCustomEmojisFixedSizeCollection> {
 
     private ListCustomEmojisFixedSizeCollection(
-        List<ListCustomEmojisPage> pages, int collectionSize) {
+        @Nullable List<ListCustomEmojisPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9783,8 +13585,82 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomEmojisFixedSizeCollection createCollection(
-        List<ListCustomEmojisPage> pages, int collectionSize) {
+        @Nullable List<ListCustomEmojisPage> pages, int collectionSize) {
       return new ListCustomEmojisFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class ListThreadsPagedResponse
+      extends AbstractPagedListResponse<
+          ListThreadsRequest,
+          ListThreadsResponse,
+          Thread,
+          ListThreadsPage,
+          ListThreadsFixedSizeCollection> {
+
+    public static ApiFuture<ListThreadsPagedResponse> createAsync(
+        PageContext<ListThreadsRequest, ListThreadsResponse, Thread> context,
+        ApiFuture<ListThreadsResponse> futureResponse) {
+      ApiFuture<ListThreadsPage> futurePage =
+          ListThreadsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage, input -> new ListThreadsPagedResponse(input), MoreExecutors.directExecutor());
+    }
+
+    private ListThreadsPagedResponse(ListThreadsPage page) {
+      super(page, ListThreadsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListThreadsPage
+      extends AbstractPage<ListThreadsRequest, ListThreadsResponse, Thread, ListThreadsPage> {
+
+    private ListThreadsPage(
+        @Nullable PageContext<ListThreadsRequest, ListThreadsResponse, Thread> context,
+        @Nullable ListThreadsResponse response) {
+      super(context, response);
+    }
+
+    private static ListThreadsPage createEmptyPage() {
+      return new ListThreadsPage(null, null);
+    }
+
+    @Override
+    protected ListThreadsPage createPage(
+        @Nullable PageContext<ListThreadsRequest, ListThreadsResponse, Thread> context,
+        @Nullable ListThreadsResponse response) {
+      return new ListThreadsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListThreadsPage> createPageAsync(
+        @Nullable PageContext<ListThreadsRequest, ListThreadsResponse, Thread> context,
+        ApiFuture<ListThreadsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListThreadsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListThreadsRequest,
+          ListThreadsResponse,
+          Thread,
+          ListThreadsPage,
+          ListThreadsFixedSizeCollection> {
+
+    private ListThreadsFixedSizeCollection(
+        @Nullable List<ListThreadsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListThreadsFixedSizeCollection createEmptyCollection() {
+      return new ListThreadsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListThreadsFixedSizeCollection createCollection(
+        @Nullable List<ListThreadsPage> pages, int collectionSize) {
+      return new ListThreadsFixedSizeCollection(pages, collectionSize);
     }
   }
 
@@ -9817,8 +13693,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent, ListSpaceEventsPage> {
 
     private ListSpaceEventsPage(
-        PageContext<ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent> context,
-        ListSpaceEventsResponse response) {
+        @Nullable PageContext<ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent> context,
+        @Nullable ListSpaceEventsResponse response) {
       super(context, response);
     }
 
@@ -9828,14 +13704,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSpaceEventsPage createPage(
-        PageContext<ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent> context,
-        ListSpaceEventsResponse response) {
+        @Nullable PageContext<ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent> context,
+        @Nullable ListSpaceEventsResponse response) {
       return new ListSpaceEventsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSpaceEventsPage> createPageAsync(
-        PageContext<ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent> context,
+        @Nullable PageContext<ListSpaceEventsRequest, ListSpaceEventsResponse, SpaceEvent> context,
         ApiFuture<ListSpaceEventsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9850,7 +13726,7 @@ public class ChatServiceClient implements BackgroundResource {
           ListSpaceEventsFixedSizeCollection> {
 
     private ListSpaceEventsFixedSizeCollection(
-        List<ListSpaceEventsPage> pages, int collectionSize) {
+        @Nullable List<ListSpaceEventsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9860,7 +13736,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSpaceEventsFixedSizeCollection createCollection(
-        List<ListSpaceEventsPage> pages, int collectionSize) {
+        @Nullable List<ListSpaceEventsPage> pages, int collectionSize) {
       return new ListSpaceEventsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9893,8 +13769,8 @@ public class ChatServiceClient implements BackgroundResource {
       extends AbstractPage<ListSectionsRequest, ListSectionsResponse, Section, ListSectionsPage> {
 
     private ListSectionsPage(
-        PageContext<ListSectionsRequest, ListSectionsResponse, Section> context,
-        ListSectionsResponse response) {
+        @Nullable PageContext<ListSectionsRequest, ListSectionsResponse, Section> context,
+        @Nullable ListSectionsResponse response) {
       super(context, response);
     }
 
@@ -9904,14 +13780,14 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSectionsPage createPage(
-        PageContext<ListSectionsRequest, ListSectionsResponse, Section> context,
-        ListSectionsResponse response) {
+        @Nullable PageContext<ListSectionsRequest, ListSectionsResponse, Section> context,
+        @Nullable ListSectionsResponse response) {
       return new ListSectionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSectionsPage> createPageAsync(
-        PageContext<ListSectionsRequest, ListSectionsResponse, Section> context,
+        @Nullable PageContext<ListSectionsRequest, ListSectionsResponse, Section> context,
         ApiFuture<ListSectionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9925,7 +13801,8 @@ public class ChatServiceClient implements BackgroundResource {
           ListSectionsPage,
           ListSectionsFixedSizeCollection> {
 
-    private ListSectionsFixedSizeCollection(List<ListSectionsPage> pages, int collectionSize) {
+    private ListSectionsFixedSizeCollection(
+        @Nullable List<ListSectionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9935,7 +13812,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSectionsFixedSizeCollection createCollection(
-        List<ListSectionsPage> pages, int collectionSize) {
+        @Nullable List<ListSectionsPage> pages, int collectionSize) {
       return new ListSectionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9969,8 +13846,9 @@ public class ChatServiceClient implements BackgroundResource {
           ListSectionItemsRequest, ListSectionItemsResponse, SectionItem, ListSectionItemsPage> {
 
     private ListSectionItemsPage(
-        PageContext<ListSectionItemsRequest, ListSectionItemsResponse, SectionItem> context,
-        ListSectionItemsResponse response) {
+        @Nullable PageContext<ListSectionItemsRequest, ListSectionItemsResponse, SectionItem>
+            context,
+        @Nullable ListSectionItemsResponse response) {
       super(context, response);
     }
 
@@ -9980,14 +13858,16 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSectionItemsPage createPage(
-        PageContext<ListSectionItemsRequest, ListSectionItemsResponse, SectionItem> context,
-        ListSectionItemsResponse response) {
+        @Nullable PageContext<ListSectionItemsRequest, ListSectionItemsResponse, SectionItem>
+            context,
+        @Nullable ListSectionItemsResponse response) {
       return new ListSectionItemsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSectionItemsPage> createPageAsync(
-        PageContext<ListSectionItemsRequest, ListSectionItemsResponse, SectionItem> context,
+        @Nullable PageContext<ListSectionItemsRequest, ListSectionItemsResponse, SectionItem>
+            context,
         ApiFuture<ListSectionItemsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10002,7 +13882,7 @@ public class ChatServiceClient implements BackgroundResource {
           ListSectionItemsFixedSizeCollection> {
 
     private ListSectionItemsFixedSizeCollection(
-        List<ListSectionItemsPage> pages, int collectionSize) {
+        @Nullable List<ListSectionItemsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10012,7 +13892,7 @@ public class ChatServiceClient implements BackgroundResource {
 
     @Override
     protected ListSectionItemsFixedSizeCollection createCollection(
-        List<ListSectionItemsPage> pages, int collectionSize) {
+        @Nullable List<ListSectionItemsPage> pages, int collectionSize) {
       return new ListSectionItemsFixedSizeCollection(pages, collectionSize);
     }
   }

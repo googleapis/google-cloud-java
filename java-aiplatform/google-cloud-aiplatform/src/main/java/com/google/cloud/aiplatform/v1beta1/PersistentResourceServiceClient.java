@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PersistentResourceServiceClient persistentResourceServiceClient =
  *     PersistentResourceServiceClient.create()) {
  *   PersistentResourceName name =
@@ -89,7 +90,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPersistentResourceAsync(CreatePersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPersistentResourceAsync(LocationName parent, PersistentResource persistentResource, String persistentResourceId)
  *           <li><p> createPersistentResourceAsync(String parent, PersistentResource persistentResource, String persistentResourceId)
@@ -148,7 +149,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePersistentResourceAsync(DeletePersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePersistentResourceAsync(PersistentResourceName name)
  *           <li><p> deletePersistentResourceAsync(String name)
@@ -168,7 +169,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePersistentResourceAsync(UpdatePersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePersistentResourceAsync(PersistentResource persistentResource, FieldMask updateMask)
  *      </ul>
@@ -187,7 +188,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> rebootPersistentResourceAsync(RebootPersistentResourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rebootPersistentResourceAsync(PersistentResourceName name)
  *           <li><p> rebootPersistentResourceAsync(String name)
@@ -277,8 +278,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PersistentResourceServiceSettings to create(). For example:
@@ -290,13 +292,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PersistentResourceServiceSettings persistentResourceServiceSettings =
  *     PersistentResourceServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PersistentResourceServiceClient persistentResourceServiceClient =
  *     PersistentResourceServiceClient.create(persistentResourceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * persistentResourceServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -306,11 +311,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PersistentResourceServiceSettings persistentResourceServiceSettings =
  *     PersistentResourceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PersistentResourceServiceClient persistentResourceServiceClient =
  *     PersistentResourceServiceClient.create(persistentResourceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * persistentResourceServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -319,7 +327,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class PersistentResourceServiceClient implements BackgroundResource {
-  private final PersistentResourceServiceSettings settings;
+  private final @Nullable PersistentResourceServiceSettings settings;
   private final PersistentResourceServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -364,7 +372,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final PersistentResourceServiceSettings getSettings() {
+  public final @Nullable PersistentResourceServiceSettings getSettings() {
     return settings;
   }
 
@@ -384,6 +392,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Creates a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -391,7 +409,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -411,11 +429,12 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *     the final component of the PersistentResource's resource name.
    *     <p>The maximum length is 63 characters, and valid characters are
    *     `/^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, CreatePersistentResourceOperationMetadata>
       createPersistentResourceAsync(
-          LocationName parent, PersistentResource persistentResource, String persistentResourceId) {
+          @Nullable LocationName parent,
+          PersistentResource persistentResource,
+          String persistentResourceId) {
     CreatePersistentResourceRequest request =
         CreatePersistentResourceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -429,6 +448,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Creates a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -436,7 +465,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -456,7 +485,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *     the final component of the PersistentResource's resource name.
    *     <p>The maximum length is 63 characters, and valid characters are
    *     `/^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, CreatePersistentResourceOperationMetadata>
       createPersistentResourceAsync(
@@ -474,6 +502,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Creates a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -481,7 +519,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   CreatePersistentResourceRequest request =
@@ -496,7 +534,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, CreatePersistentResourceOperationMetadata>
       createPersistentResourceAsync(CreatePersistentResourceRequest request) {
@@ -505,7 +542,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPersistentResourceAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -514,7 +560,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   CreatePersistentResourceRequest request =
@@ -542,7 +588,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPersistentResourceAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}.
+   *
+   * <p>Creates a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -551,7 +606,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   CreatePersistentResourceRequest request =
@@ -583,7 +638,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResourceName name =
@@ -596,7 +651,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *     `projects/{project_id_or_number}/locations/{location_id}/persistentResources/{persistent_resource_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PersistentResource getPersistentResource(PersistentResourceName name) {
+  public final PersistentResource getPersistentResource(@Nullable PersistentResourceName name) {
     GetPersistentResourceRequest request =
         GetPersistentResourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -615,7 +670,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String name =
@@ -645,7 +700,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetPersistentResourceRequest request =
@@ -667,7 +722,14 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPersistentResource(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Gets a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -676,7 +738,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetPersistentResourceRequest request =
@@ -708,7 +770,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -723,7 +785,8 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *     Format: `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPersistentResourcesPagedResponse listPersistentResources(LocationName parent) {
+  public final ListPersistentResourcesPagedResponse listPersistentResources(
+      @Nullable LocationName parent) {
     ListPersistentResourcesRequest request =
         ListPersistentResourcesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -742,7 +805,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -774,7 +837,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListPersistentResourcesRequest request =
@@ -809,7 +872,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListPersistentResourcesRequest request =
@@ -836,7 +899,14 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists PersistentResources in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPersistentResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Lists PersistentResources in a Location.
    *
    * <p>Sample code:
    *
@@ -845,7 +915,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListPersistentResourcesRequest request =
@@ -879,6 +949,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Deletes a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -886,7 +966,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResourceName name =
@@ -897,10 +977,9 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the PersistentResource to be deleted. Format:
    *     `projects/{project}/locations/{location}/persistentResources/{persistent_resource}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deletePersistentResourceAsync(
-      PersistentResourceName name) {
+      @Nullable PersistentResourceName name) {
     DeletePersistentResourceRequest request =
         DeletePersistentResourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -912,6 +991,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Deletes a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -919,7 +1008,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String name =
@@ -930,7 +1019,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the PersistentResource to be deleted. Format:
    *     `projects/{project}/locations/{location}/persistentResources/{persistent_resource}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deletePersistentResourceAsync(
       String name) {
@@ -943,6 +1031,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Deletes a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -950,7 +1048,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   DeletePersistentResourceRequest request =
@@ -964,7 +1062,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deletePersistentResourceAsync(
       DeletePersistentResourceRequest request) {
@@ -973,7 +1070,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePersistentResourceAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -982,7 +1088,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   DeletePersistentResourceRequest request =
@@ -1007,7 +1113,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePersistentResourceAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}.
+   *
+   * <p>Deletes a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -1016,7 +1131,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   DeletePersistentResourceRequest request =
@@ -1041,6 +1156,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Updates a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1048,7 +1173,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResource persistentResource = PersistentResource.newBuilder().build();
@@ -1066,7 +1191,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/persistentResources/{persistent_resource}`
    * @param updateMask Required. Specify the fields to be overwritten in the PersistentResource by
    *     the update method.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, UpdatePersistentResourceOperationMetadata>
       updatePersistentResourceAsync(PersistentResource persistentResource, FieldMask updateMask) {
@@ -1082,6 +1206,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Updates a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1089,7 +1223,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   UpdatePersistentResourceRequest request =
@@ -1103,7 +1237,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, UpdatePersistentResourceOperationMetadata>
       updatePersistentResourceAsync(UpdatePersistentResourceRequest request) {
@@ -1112,7 +1245,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePersistentResourceAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -1121,7 +1263,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   UpdatePersistentResourceRequest request =
@@ -1148,7 +1290,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePersistentResourceAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}.
+   *
+   * <p>Updates a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -1157,7 +1308,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   UpdatePersistentResourceRequest request =
@@ -1181,6 +1332,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Reboots a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1188,7 +1349,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   PersistentResourceName name =
@@ -1200,10 +1361,9 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the PersistentResource resource. Format:
    *     `projects/{project_id_or_number}/locations/{location_id}/persistentResources/{persistent_resource_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, RebootPersistentResourceOperationMetadata>
-      rebootPersistentResourceAsync(PersistentResourceName name) {
+      rebootPersistentResourceAsync(@Nullable PersistentResourceName name) {
     RebootPersistentResourceRequest request =
         RebootPersistentResourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1215,6 +1375,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Reboots a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1222,7 +1392,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   String name =
@@ -1234,7 +1404,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the PersistentResource resource. Format:
    *     `projects/{project_id_or_number}/locations/{location_id}/persistentResources/{persistent_resource_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, RebootPersistentResourceOperationMetadata>
       rebootPersistentResourceAsync(String name) {
@@ -1247,6 +1416,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
   /**
    * Reboots a PersistentResource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1254,7 +1433,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   RebootPersistentResourceRequest request =
@@ -1269,7 +1448,6 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PersistentResource, RebootPersistentResourceOperationMetadata>
       rebootPersistentResourceAsync(RebootPersistentResourceRequest request) {
@@ -1278,7 +1456,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reboots a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code rebootPersistentResourceAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Reboots a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -1287,7 +1474,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   RebootPersistentResourceRequest request =
@@ -1315,7 +1502,16 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reboots a PersistentResource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code rebootPersistentResourceAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PersistentResourceServiceSettings}.
+   *
+   * <p>Reboots a PersistentResource.
    *
    * <p>Sample code:
    *
@@ -1324,7 +1520,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   RebootPersistentResourceRequest request =
@@ -1356,7 +1552,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1390,7 +1586,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1416,7 +1612,14 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1425,7 +1628,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1466,7 +1669,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1483,7 +1686,13 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1492,7 +1701,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1520,7 +1729,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1545,7 +1754,13 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1556,7 +1771,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1591,7 +1806,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1615,7 +1830,13 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1625,7 +1846,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1663,7 +1884,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1688,8 +1909,15 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PersistentResourceServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1702,7 +1930,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PersistentResourceServiceClient persistentResourceServiceClient =
    *     PersistentResourceServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1789,10 +2017,11 @@ public class PersistentResourceServiceClient implements BackgroundResource {
           ListPersistentResourcesPage> {
 
     private ListPersistentResourcesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPersistentResourcesRequest, ListPersistentResourcesResponse, PersistentResource>
             context,
-        ListPersistentResourcesResponse response) {
+        @Nullable ListPersistentResourcesResponse response) {
       super(context, response);
     }
 
@@ -1802,16 +2031,18 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
     @Override
     protected ListPersistentResourcesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPersistentResourcesRequest, ListPersistentResourcesResponse, PersistentResource>
             context,
-        ListPersistentResourcesResponse response) {
+        @Nullable ListPersistentResourcesResponse response) {
       return new ListPersistentResourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPersistentResourcesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPersistentResourcesRequest, ListPersistentResourcesResponse, PersistentResource>
             context,
         ApiFuture<ListPersistentResourcesResponse> futureResponse) {
@@ -1828,7 +2059,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
           ListPersistentResourcesFixedSizeCollection> {
 
     private ListPersistentResourcesFixedSizeCollection(
-        List<ListPersistentResourcesPage> pages, int collectionSize) {
+        @Nullable List<ListPersistentResourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1838,7 +2069,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
     @Override
     protected ListPersistentResourcesFixedSizeCollection createCollection(
-        List<ListPersistentResourcesPage> pages, int collectionSize) {
+        @Nullable List<ListPersistentResourcesPage> pages, int collectionSize) {
       return new ListPersistentResourcesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1872,8 +2103,8 @@ public class PersistentResourceServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1883,14 +2114,14 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1904,7 +2135,8 @@ public class PersistentResourceServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1914,7 +2146,7 @@ public class PersistentResourceServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

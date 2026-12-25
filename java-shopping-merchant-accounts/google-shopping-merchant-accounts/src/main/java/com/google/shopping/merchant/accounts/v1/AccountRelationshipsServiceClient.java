@@ -33,10 +33,14 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support AccountRelationship API.
+ *
+ * <p>For more information, see [Account
+ * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -46,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
  *     AccountRelationshipsServiceClient.create()) {
  *   AccountRelationshipName name = AccountRelationshipName.of("[ACCOUNT]", "[RELATIONSHIP]");
@@ -127,8 +131,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AccountRelationshipsServiceSettings to create(). For example:
@@ -140,13 +145,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccountRelationshipsServiceSettings accountRelationshipsServiceSettings =
  *     AccountRelationshipsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccountRelationshipsServiceClient accountRelationshipsServiceClient =
  *     AccountRelationshipsServiceClient.create(accountRelationshipsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountRelationshipsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -156,11 +164,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccountRelationshipsServiceSettings accountRelationshipsServiceSettings =
  *     AccountRelationshipsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccountRelationshipsServiceClient accountRelationshipsServiceClient =
  *     AccountRelationshipsServiceClient.create(accountRelationshipsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountRelationshipsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -171,11 +182,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccountRelationshipsServiceSettings accountRelationshipsServiceSettings =
  *     AccountRelationshipsServiceSettings.newHttpJsonBuilder().build();
  * AccountRelationshipsServiceClient accountRelationshipsServiceClient =
  *     AccountRelationshipsServiceClient.create(accountRelationshipsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountRelationshipsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -183,7 +196,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccountRelationshipsServiceClient implements BackgroundResource {
-  private final AccountRelationshipsServiceSettings settings;
+  private final @Nullable AccountRelationshipsServiceSettings settings;
   private final AccountRelationshipsServiceStub stub;
 
   /** Constructs an instance of AccountRelationshipsServiceClient with default settings. */
@@ -226,7 +239,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AccountRelationshipsServiceSettings getSettings() {
+  public final @Nullable AccountRelationshipsServiceSettings getSettings() {
     return settings;
   }
 
@@ -245,7 +258,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   AccountRelationshipName name = AccountRelationshipName.of("[ACCOUNT]", "[RELATIONSHIP]");
@@ -258,7 +271,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    *     `accounts/123456/relationships/567890`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccountRelationship getAccountRelationship(AccountRelationshipName name) {
+  public final AccountRelationship getAccountRelationship(@Nullable AccountRelationshipName name) {
     GetAccountRelationshipRequest request =
         GetAccountRelationshipRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -277,7 +290,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   String name = AccountRelationshipName.of("[ACCOUNT]", "[RELATIONSHIP]").toString();
@@ -307,7 +320,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   GetAccountRelationshipRequest request =
@@ -328,7 +341,14 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve an account relationship.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccountRelationship(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountRelationshipsServiceSettings}.
+   *
+   * <p>Retrieve an account relationship.
    *
    * <p>Sample code:
    *
@@ -337,7 +357,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   GetAccountRelationshipRequest request =
@@ -367,7 +387,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   AccountRelationship accountRelationship = AccountRelationship.newBuilder().build();
@@ -405,7 +425,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   UpdateAccountRelationshipRequest request =
@@ -428,7 +448,14 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the account relationship. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAccountRelationship(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountRelationshipsServiceSettings}.
+   *
+   * <p>Updates the account relationship. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -437,7 +464,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   UpdateAccountRelationshipRequest request =
@@ -468,7 +495,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -483,7 +510,8 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccountRelationshipsPagedResponse listAccountRelationships(AccountName parent) {
+  public final ListAccountRelationshipsPagedResponse listAccountRelationships(
+      @Nullable AccountName parent) {
     ListAccountRelationshipsRequest request =
         ListAccountRelationshipsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -502,7 +530,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -534,7 +562,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   ListAccountRelationshipsRequest request =
@@ -569,7 +597,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   ListAccountRelationshipsRequest request =
@@ -596,7 +624,14 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List account relationships for the specified account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountRelationships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountRelationshipsServiceSettings}.
+   *
+   * <p>List account relationships for the specified account.
    *
    * <p>Sample code:
    *
@@ -605,7 +640,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
    *     AccountRelationshipsServiceClient.create()) {
    *   ListAccountRelationshipsRequest request =
@@ -701,12 +736,13 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
           ListAccountRelationshipsPage> {
 
     private ListAccountRelationshipsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAccountRelationshipsRequest,
                 ListAccountRelationshipsResponse,
                 AccountRelationship>
             context,
-        ListAccountRelationshipsResponse response) {
+        @Nullable ListAccountRelationshipsResponse response) {
       super(context, response);
     }
 
@@ -716,18 +752,20 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountRelationshipsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAccountRelationshipsRequest,
                 ListAccountRelationshipsResponse,
                 AccountRelationship>
             context,
-        ListAccountRelationshipsResponse response) {
+        @Nullable ListAccountRelationshipsResponse response) {
       return new ListAccountRelationshipsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountRelationshipsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAccountRelationshipsRequest,
                 ListAccountRelationshipsResponse,
                 AccountRelationship>
@@ -746,7 +784,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
           ListAccountRelationshipsFixedSizeCollection> {
 
     private ListAccountRelationshipsFixedSizeCollection(
-        List<ListAccountRelationshipsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountRelationshipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -756,7 +794,7 @@ public class AccountRelationshipsServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountRelationshipsFixedSizeCollection createCollection(
-        List<ListAccountRelationshipsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountRelationshipsPage> pages, int collectionSize) {
       return new ListAccountRelationshipsFixedSizeCollection(pages, collectionSize);
     }
   }

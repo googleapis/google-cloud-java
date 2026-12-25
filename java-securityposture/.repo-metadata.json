@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-securityposture",
   "api_id": "securityposture.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=936838\u0026template=1502786"
 }

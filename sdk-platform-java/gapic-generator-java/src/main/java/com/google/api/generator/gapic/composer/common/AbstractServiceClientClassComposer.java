@@ -24,10 +24,14 @@ import com.google.api.gax.longrunning.OperationFuture;
 import com.google.api.gax.paging.AbstractFixedSizeCollection;
 import com.google.api.gax.paging.AbstractPage;
 import com.google.api.gax.paging.AbstractPagedListResponse;
+import com.google.api.gax.rpc.ApiExceptions;
 import com.google.api.gax.rpc.BidiStreamingCallable;
 import com.google.api.gax.rpc.ClientStreamingCallable;
+import com.google.api.gax.rpc.InputStreamSupplier;
 import com.google.api.gax.rpc.OperationCallable;
 import com.google.api.gax.rpc.PageContext;
+import com.google.api.gax.rpc.ResumableUploadCallable;
+import com.google.api.gax.rpc.ResumableUploadOptions;
 import com.google.api.gax.rpc.ServerStreamingCallable;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.api.generator.engine.ast.AnnotationNode;
@@ -109,6 +113,7 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
   private static final String CALLABLE_NAME_PATTERN = "%sCallable";
   private static final String PAGED_CALLABLE_NAME_PATTERN = "%sPagedCallable";
   private static final String OPERATION_CALLABLE_NAME_PATTERN = "%sOperationCallable";
+  private static final String REQUEST_VAR_NAME = "request";
 
   private static final Reference LIST_REFERENCE = ConcreteReference.withClazz(List.class);
   private static final Reference MAP_REFERENCE = ConcreteReference.withClazz(Map.class);
@@ -289,15 +294,17 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
             e -> {
               String varName = e.getKey();
               TypeNode varType = e.getValue();
+              if (varName.equals("settings")) {
+                varType = TypeNode.withReference(varType.reference().copyAndSetNullable(true));
+              }
               Variable variable = Variable.builder().setName(varName).setType(varType).build();
-              VariableExpr varExpr =
+              VariableExpr.Builder varExprBuilder =
                   VariableExpr.builder()
                       .setVariable(variable)
                       .setScope(ScopeNode.PRIVATE)
                       .setIsFinal(true)
-                      .setIsDecl(true)
-                      .build();
-              return ExprStatement.withExpr(varExpr);
+                      .setIsDecl(true);
+              return ExprStatement.withExpr(varExprBuilder.build());
             })
         .collect(Collectors.toList());
   }
@@ -577,6 +584,10 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
                         ServiceClientCommentComposer.GET_OPERATIONS_CLIENT_METHOD_COMMENT);
                 methodBuilder.setAnnotations(annotations);
               }
+              if (methodName.equals("getSettings")) {
+                methodReturnType =
+                    TypeNode.withReference(methodReturnType.reference().copyAndSetNullable(true));
+              }
               return methodBuilder
                   .setScope(ScopeNode.PUBLIC)
                   .setName(methodName)
@@ -644,42 +655,46 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
         methodVariantsForClientHeader.put(method.name(), new ArrayList<>());
       }
       if (method.stream().equals(Stream.NONE)) {
-        List<MethodDefinition> generatedMethods =
-            createMethodVariants(
-                method,
-                ClassNames.getServiceClientClassName(service),
-                messageTypes,
-                typeStore,
-                resourceNames,
-                samples,
-                service);
+        if (!method.isResumableUpload()) {
+          List<MethodDefinition> generatedMethods =
+              createMethodVariants(
+                  method,
+                  ClassNames.getServiceClientClassName(service),
+                  messageTypes,
+                  typeStore,
+                  resourceNames,
+                  samples,
+                  service);
 
-        // Collect data for gapic_metadata.json.
-        grpcRpcToJavaMethodMetadata
-            .get(method.name())
-            .addAll(
-                generatedMethods.stream()
-                    .map(m -> javaMethodNameFn.apply(m))
-                    .collect(Collectors.toList()));
+          // Collect data for gapic_metadata.json.
+          grpcRpcToJavaMethodMetadata
+              .get(method.name())
+              .addAll(
+                  generatedMethods.stream()
+                      .map(m -> javaMethodNameFn.apply(m))
+                      .collect(Collectors.toList()));
 
-        // Collect data for Client header
-        methodVariantsForClientHeader
-            .get(method.name())
-            .addAll(
-                generatedMethods.stream()
-                    .map(AbstractServiceClientClassComposer::getJavaMethod)
-                    .collect(Collectors.toList()));
-        javaMethods.addAll(generatedMethods);
+          // Collect data for Client header
+          methodVariantsForClientHeader
+              .get(method.name())
+              .addAll(
+                  generatedMethods.stream()
+                      .map(AbstractServiceClientClassComposer::getJavaMethod)
+                      .collect(Collectors.toList()));
+          javaMethods.addAll(generatedMethods);
+        }
 
         MethodDefinition generatedMethod =
-            createMethodDefaultMethod(
-                method,
-                ClassNames.getServiceClientClassName(service),
-                messageTypes,
-                typeStore,
-                resourceNames,
-                samples,
-                service);
+            method.isResumableUpload()
+                ? createResumableUploadDefaultMethod(method, typeStore)
+                : createMethodDefaultMethod(
+                    method,
+                    ClassNames.getServiceClientClassName(service),
+                    messageTypes,
+                    typeStore,
+                    resourceNames,
+                    samples,
+                    service);
 
         // Collect data for gapic_metadata.json and client header.
         grpcRpcToJavaMethodMetadata.get(method.name()).add(javaMethodNameFn.apply(generatedMethod));
@@ -717,6 +732,23 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
     return javaMethods;
   }
 
+  // Mark resource name helper arguments as nullable since callers may pass null into the helper
+  // methods.
+  private static VariableExpr createMethodArgVariableExpr(MethodArgument methodArg) {
+    TypeNode argType = methodArg.type();
+    if (methodArg.isResourceNameHelper()) {
+      argType = TypeNode.withReference(argType.reference().copyAndSetNullable(true));
+    }
+    return VariableExpr.builder()
+        .setVariable(
+            Variable.builder()
+                .setName(JavaStyle.toLowerCamelCase(methodArg.name()))
+                .setType(argType)
+                .build())
+        .setIsDecl(true)
+        .build();
+  }
+
   private static List<MethodDefinition> createMethodVariants(
       Method method,
       String clientName,
@@ -749,22 +781,14 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
       // Get the argument list.
       List<VariableExpr> arguments =
           signature.stream()
-              .map(
-                  methodArg ->
-                      VariableExpr.builder()
-                          .setVariable(
-                              Variable.builder()
-                                  .setName(JavaStyle.toLowerCamelCase(methodArg.name()))
-                                  .setType(methodArg.type())
-                                  .build())
-                          .setIsDecl(true)
-                          .build())
+              .map(AbstractServiceClientClassComposer::createMethodArgVariableExpr)
               .collect(Collectors.toList());
 
       // Request proto builder.
       VariableExpr requestVarExpr =
           VariableExpr.builder()
-              .setVariable(Variable.builder().setName("request").setType(methodInputType).build())
+              .setVariable(
+                  Variable.builder().setName(REQUEST_VAR_NAME).setType(methodInputType).build())
               .setIsDecl(true)
               .build();
 
@@ -859,7 +883,8 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
     // Construct the method that accepts a request proto.
     VariableExpr requestArgVarExpr =
         VariableExpr.builder()
-            .setVariable(Variable.builder().setName("request").setType(methodInputType).build())
+            .setVariable(
+                Variable.builder().setName(REQUEST_VAR_NAME).setType(methodInputType).build())
             .setIsDecl(true)
             .build();
     String callableMethodName =
@@ -900,14 +925,100 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
             .setName(String.format(method.hasLro() ? "%sAsync" : "%s", methodName))
             .setArguments(Arrays.asList(requestArgVarExpr));
 
+    if (method.hasLro()) {
+      methodBuilder =
+          methodBuilder.setReturnExpr(callableMethodExpr).setReturnType(methodOutputType);
+    } else {
+      if (isProtoEmptyType(methodOutputType)) {
+        methodBuilder =
+            methodBuilder
+                .setBody(Arrays.asList(ExprStatement.withExpr(callableMethodExpr)))
+                .setReturnType(TypeNode.VOID);
+      } else {
+        methodBuilder =
+            methodBuilder.setReturnExpr(callableMethodExpr).setReturnType(methodOutputType);
+      }
+    }
+
+    methodBuilder.setAnnotations(createMethodAnnotations(method, typeStore));
+    return methodBuilder.build();
+  }
+
+  private static MethodDefinition createResumableUploadDefaultMethod(
+      Method method, TypeStore typeStore) {
+    String methodName = JavaStyle.toLowerCamelCase(method.name());
+    TypeNode methodInputType = method.inputType();
+    TypeNode methodOutputType = method.outputType();
+
+    VariableExpr requestArgVarExpr =
+        VariableExpr.builder()
+            .setVariable(
+                Variable.builder().setName(REQUEST_VAR_NAME).setType(methodInputType).build())
+            .setIsDecl(true)
+            .build();
+    VariableExpr payloadArgVarExpr =
+        VariableExpr.builder()
+            .setVariable(
+                Variable.builder()
+                    .setName("payload")
+                    .setType(typeStore.get("InputStreamSupplier"))
+                    .build())
+            .setIsDecl(true)
+            .build();
+    VariableExpr optionsArgVarExpr =
+        VariableExpr.builder()
+            .setVariable(
+                Variable.builder()
+                    .setName("options")
+                    .setType(
+                        TypeNode.withReference(
+                            typeStore
+                                .get("ResumableUploadOptions")
+                                .reference()
+                                .copyAndSetNullable(true)))
+                    .build())
+            .setIsDecl(true)
+            .build();
+
+    String callableMethodName = String.format(CALLABLE_NAME_PATTERN, methodName);
+    MethodInvocationExpr callableMethodExpr =
+        MethodInvocationExpr.builder().setMethodName(callableMethodName).build();
+    MethodInvocationExpr futureCallExpr =
+        MethodInvocationExpr.builder()
+            .setExprReferenceExpr(callableMethodExpr)
+            .setMethodName("futureCall")
+            .setArguments(
+                Arrays.asList(
+                    requestArgVarExpr.toBuilder().setIsDecl(false).build(),
+                    payloadArgVarExpr.toBuilder().setIsDecl(false).build(),
+                    optionsArgVarExpr.toBuilder().setIsDecl(false).build()))
+            .build();
+
+    MethodInvocationExpr callAndTranslateExpr =
+        MethodInvocationExpr.builder()
+            .setStaticReferenceType(typeStore.get("ApiExceptions"))
+            .setMethodName("callAndTranslateApiException")
+            .setArguments(Arrays.asList(futureCallExpr))
+            .setReturnType(methodOutputType)
+            .build();
+
+    MethodDefinition.Builder methodBuilder =
+        MethodDefinition.builder()
+            .setHeaderCommentStatements(
+                ServiceClientCommentComposer.createRpcMethodHeaderComment(method, Optional.empty()))
+            .setScope(ScopeNode.PUBLIC)
+            .setIsFinal(true)
+            .setName(methodName)
+            .setArguments(Arrays.asList(requestArgVarExpr, payloadArgVarExpr, optionsArgVarExpr));
+
     if (isProtoEmptyType(methodOutputType)) {
       methodBuilder =
           methodBuilder
-              .setBody(Arrays.asList(ExprStatement.withExpr(callableMethodExpr)))
+              .setBody(Arrays.asList(ExprStatement.withExpr(callAndTranslateExpr)))
               .setReturnType(TypeNode.VOID);
     } else {
       methodBuilder =
-          methodBuilder.setReturnExpr(callableMethodExpr).setReturnType(methodOutputType);
+          methodBuilder.setReturnExpr(callAndTranslateExpr).setReturnType(methodOutputType);
     }
 
     methodBuilder.setAnnotations(createMethodAnnotations(method, typeStore));
@@ -978,7 +1089,9 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
         case NONE:
         // Fall through.
         default:
-          rawCallableReturnType = typeStore.get("UnaryCallable");
+          rawCallableReturnType =
+              typeStore.get(
+                  method.isResumableUpload() ? "ResumableUploadCallable" : "UnaryCallable");
       }
     }
 
@@ -1022,24 +1135,26 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
                   messageTypes,
                   service));
     } else if (callableMethodKind.equals(CallableMethodKind.REGULAR)) {
-      if (method.stream().equals(Stream.NONE)) {
-        sampleCode =
-            Optional.of(
-                ServiceClientCallableMethodSampleComposer.composeRegularCallableMethod(
-                    method,
-                    typeStore.get(ClassNames.getServiceClientClassName(service)),
-                    resourceNames,
-                    messageTypes,
-                    service));
-      } else {
-        sampleCode =
-            Optional.of(
-                ServiceClientCallableMethodSampleComposer.composeStreamCallableMethod(
-                    method,
-                    typeStore.get(ClassNames.getServiceClientClassName(service)),
-                    resourceNames,
-                    messageTypes,
-                    service));
+      if (!method.isResumableUpload()) {
+        if (method.stream().equals(Stream.NONE)) {
+          sampleCode =
+              Optional.of(
+                  ServiceClientCallableMethodSampleComposer.composeRegularCallableMethod(
+                      method,
+                      typeStore.get(ClassNames.getServiceClientClassName(service)),
+                      resourceNames,
+                      messageTypes,
+                      service));
+        } else {
+          sampleCode =
+              Optional.of(
+                  ServiceClientCallableMethodSampleComposer.composeStreamCallableMethod(
+                      method,
+                      typeStore.get(ClassNames.getServiceClientClassName(service)),
+                      resourceNames,
+                      messageTypes,
+                      service));
+        }
       }
     }
     Optional<String> sampleDocCode = Optional.empty();
@@ -1055,13 +1170,29 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
     return methodDefBuilder
         .setHeaderCommentStatements(
             ServiceClientCommentComposer.createRpcCallableMethodHeaderComment(
-                method, sampleDocCode))
+                method,
+                sampleDocCode,
+                toCommentCallableKind(callableMethodKind),
+                ClassNames.getServiceSettingsClassName(service)))
         .setScope(ScopeNode.PUBLIC)
         .setIsFinal(true)
         .setName(methodName)
         .setReturnType(returnType)
         .setReturnExpr(returnExpr)
         .build();
+  }
+
+  private static ServiceClientCommentComposer.CallableKind toCommentCallableKind(
+      CallableMethodKind callableMethodKind) {
+    switch (callableMethodKind) {
+      case LRO:
+        return ServiceClientCommentComposer.CallableKind.LRO;
+      case PAGED:
+        return ServiceClientCommentComposer.CallableKind.PAGED;
+      case REGULAR:
+      default:
+        return ServiceClientCommentComposer.CallableKind.REGULAR;
+    }
   }
 
   private static List<MethodDefinition> createBackgroundResourceMethods(
@@ -1316,7 +1447,7 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
             Variable.builder().setName("input").setType(methodPageType).build());
 
     // Overrides ApiFunction.apply.
-    // (https://github.com/googleapis/api-common-java/blob/debf25960dea0367b0d3b5e16d57d76c1d01947e/src/main/java/com/google/api/core/ApiFunction.java).
+    // (https://github.com/googleapis/google-cloud-java/blob/e50b96b70826f173e6d23278fea96c2af9b6e817/sdk-platform-java/api-common-java/src/main/java/com/google/api/core/ApiFunction.java).
     Expr pageToTransformExpr =
         LambdaExpr.builder()
             .setArguments(inputVarExpr.toBuilder().setIsDecl(true).build())
@@ -1443,11 +1574,17 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
                                     .stream()
                                     .map(t -> t.reference())
                                     .collect(Collectors.toList()))
-                            .build()))
+                            .build()
+                            .copyAndSetNullable(true)))
                 .build());
     VariableExpr responseVarExpr =
         VariableExpr.withVariable(
-            Variable.builder().setName("response").setType(method.outputType()).build());
+            Variable.builder()
+                .setName("response")
+                .setType(
+                    TypeNode.withReference(
+                        method.outputType().reference().copyAndSetNullable(true)))
+                .build());
     MethodDefinition privateCtor =
         MethodDefinition.constructorBuilder()
             .setScope(ScopeNode.PRIVATE)
@@ -1583,7 +1720,8 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
                         ConcreteReference.builder()
                             .setClazz(List.class)
                             .setGenerics(Arrays.asList(methodPageType.reference()))
-                            .build()))
+                            .build()
+                            .copyAndSetNullable(true)))
                 .build());
     VariableExpr collectionSizeVarExpr =
         VariableExpr.withVariable(
@@ -1776,6 +1914,7 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
     List<Class<?>> concreteClazzes =
         Arrays.asList(
             AbstractPagedListResponse.class,
+            ApiExceptions.class,
             ApiFunction.class,
             ApiFuture.class,
             ApiFutures.class,
@@ -1785,6 +1924,7 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
             BidiStreamingCallable.class,
             ClientStreamingCallable.class,
             Generated.class,
+            InputStreamSupplier.class,
             InterruptedException.class,
             IOException.class,
             MoreExecutors.class,
@@ -1793,6 +1933,8 @@ public abstract class AbstractServiceClientClassComposer implements ClassCompose
             Operation.class,
             OperationFuture.class,
             OperationCallable.class,
+            ResumableUploadCallable.class,
+            ResumableUploadOptions.class,
             ServerStreamingCallable.class,
             Status.class,
             Strings.class,

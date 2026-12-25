@@ -133,6 +133,7 @@ class EndpointLifecycleManager {
   private final long probeIntervalSeconds;
   private final Duration idleEvictionDuration;
   private final Clock clock;
+  private final boolean enableBackgroundProbing;
   private final String defaultEndpointAddress;
 
   private ScheduledFuture<?> evictionFuture;
@@ -161,10 +162,26 @@ class EndpointLifecycleManager {
       long probeIntervalSeconds,
       Duration idleEvictionDuration,
       Clock clock) {
+    this(
+        endpointCache,
+        probeIntervalSeconds,
+        idleEvictionDuration,
+        clock,
+        /* enableBackgroundProbing= */ true);
+  }
+
+  @VisibleForTesting
+  EndpointLifecycleManager(
+      ChannelEndpointCache endpointCache,
+      long probeIntervalSeconds,
+      Duration idleEvictionDuration,
+      Clock clock,
+      boolean enableBackgroundProbing) {
     this.endpointCache = endpointCache;
     this.probeIntervalSeconds = probeIntervalSeconds;
     this.idleEvictionDuration = idleEvictionDuration;
     this.clock = clock;
+    this.enableBackgroundProbing = enableBackgroundProbing;
     this.defaultEndpointAddress = endpointCache.defaultChannel().getAddress();
     this.activeAddressUpdateExecutor =
         Executors.newSingleThreadExecutor(
@@ -439,6 +456,9 @@ class EndpointLifecycleManager {
 
   /** Starts periodic probing for an endpoint. */
   private void startProbing(String address) {
+    if (!enableBackgroundProbing) {
+      return;
+    }
     EndpointState state = endpoints.get(address);
     if (state == null || isShutdown.get()) {
       return;
@@ -621,6 +641,9 @@ class EndpointLifecycleManager {
    * Requests that an evicted endpoint be recreated. The endpoint is created in the background and
    * probing starts immediately. The endpoint will only become eligible for location-aware routing
    * once it reaches READY state.
+   *
+   * <p>Recreation is refused when no finder currently lists the address as active. Route lookups
+   * can race with cache updates that have already removed a tablet.
    */
   void requestEndpointRecreation(String address) {
     if (isShutdown.get() || address == null || address.isEmpty()) {
@@ -635,9 +658,32 @@ class EndpointLifecycleManager {
       return;
     }
 
-    logger.log(Level.FINE, "Recreating previously evicted endpoint for address: {0}", address);
-    EndpointState state = new EndpointState(address, clock.instant());
-    if (endpoints.putIfAbsent(address, state) == null) {
+    boolean stillActive = false;
+    boolean recreated = false;
+    // Check membership and insert under the reconciliation lock so active-set removal cannot
+    // complete between them and leave an inactive endpoint behind.
+    synchronized (activeAddressLock) {
+      for (Set<String> addresses : activeAddressesPerFinder.values()) {
+        if (addresses.contains(address)) {
+          stillActive = true;
+          break;
+        }
+      }
+      if (stillActive) {
+        EndpointState state = new EndpointState(address, clock.instant());
+        recreated = endpoints.putIfAbsent(address, state) == null;
+      }
+    }
+    if (!stillActive) {
+      logger.log(
+          Level.FINE,
+          "Skipping endpoint recreation for {0}: address is not in any finder's active set",
+          address);
+      return;
+    }
+
+    if (recreated) {
+      logger.log(Level.FINE, "Recreating previously evicted endpoint for address: {0}", address);
       // Schedule after putIfAbsent returns so the entry is visible to the scheduler thread.
       scheduler.submit(() -> createAndStartProbing(address));
     }

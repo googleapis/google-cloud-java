@@ -34,11 +34,12 @@ public class AsyncGetStatus {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (TransportManagerClient transportManagerClient = TransportManagerClient.create()) {
       GetStatusRequest request =
           GetStatusRequest.newBuilder()
               .setName(TransportName.of("[PROJECT]", "[LOCATION]", "[TRANSPORT]").toString())
+              .setSkipCache(true)
               .build();
       ApiFuture<GetStatusResponse> future =
           transportManagerClient.getStatusCallable().futureCall(request);

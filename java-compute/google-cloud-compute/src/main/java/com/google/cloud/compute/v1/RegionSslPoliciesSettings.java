@@ -34,6 +34,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,8 +51,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of get:
  *
  * <pre>{@code
@@ -59,7 +60,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RegionSslPoliciesSettings.Builder regionSslPoliciesSettingsBuilder =
  *     RegionSslPoliciesSettings.newBuilder();
  * regionSslPoliciesSettingsBuilder
@@ -81,20 +82,22 @@ import org.jspecify.annotations.NullMarked;
  * RegionSslPoliciesSettings regionSslPoliciesSettings = regionSslPoliciesSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for delete:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * delete:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RegionSslPoliciesSettings.Builder regionSslPoliciesSettingsBuilder =
  *     RegionSslPoliciesSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -131,6 +134,11 @@ public class RegionSslPoliciesSettings extends ClientSettings<RegionSslPoliciesS
     return ((RegionSslPoliciesStubSettings) getStubSettings()).getSettings();
   }
 
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRegionSslPolicyRequest, Policy> getIamPolicySettings() {
+    return ((RegionSslPoliciesStubSettings) getStubSettings()).getIamPolicySettings();
+  }
+
   /** Returns the object with the settings used for calls to insert. */
   public UnaryCallSettings<InsertRegionSslPolicyRequest, Operation> insertSettings() {
     return ((RegionSslPoliciesStubSettings) getStubSettings()).insertSettings();
@@ -164,6 +172,17 @@ public class RegionSslPoliciesSettings extends ClientSettings<RegionSslPoliciesS
   public OperationCallSettings<PatchRegionSslPolicyRequest, Operation, Operation>
       patchOperationSettings() {
     return ((RegionSslPoliciesStubSettings) getStubSettings()).patchOperationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRegionSslPolicyRequest, Policy> setIamPolicySettings() {
+    return ((RegionSslPoliciesStubSettings) getStubSettings()).setIamPolicySettings();
+  }
+
+  /** Returns the object with the settings used for calls to testIamPermissions. */
+  public UnaryCallSettings<TestIamPermissionsRegionSslPolicyRequest, TestPermissionsResponse>
+      testIamPermissionsSettings() {
+    return ((RegionSslPoliciesStubSettings) getStubSettings()).testIamPermissionsSettings();
   }
 
   public static final RegionSslPoliciesSettings create(RegionSslPoliciesStubSettings stub)
@@ -211,7 +230,7 @@ public class RegionSslPoliciesSettings extends ClientSettings<RegionSslPoliciesS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -231,7 +250,7 @@ public class RegionSslPoliciesSettings extends ClientSettings<RegionSslPoliciesS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(RegionSslPoliciesStubSettings.newBuilder(clientContext));
     }
 
@@ -279,6 +298,12 @@ public class RegionSslPoliciesSettings extends ClientSettings<RegionSslPoliciesS
       return getStubSettingsBuilder().getSettings();
     }
 
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRegionSslPolicyRequest, Policy>
+        getIamPolicySettings() {
+      return getStubSettingsBuilder().getIamPolicySettings();
+    }
+
     /** Returns the builder for the settings used for calls to insert. */
     public UnaryCallSettings.Builder<InsertRegionSslPolicyRequest, Operation> insertSettings() {
       return getStubSettingsBuilder().insertSettings();
@@ -313,6 +338,19 @@ public class RegionSslPoliciesSettings extends ClientSettings<RegionSslPoliciesS
     public OperationCallSettings.Builder<PatchRegionSslPolicyRequest, Operation, Operation>
         patchOperationSettings() {
       return getStubSettingsBuilder().patchOperationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRegionSslPolicyRequest, Policy>
+        setIamPolicySettings() {
+      return getStubSettingsBuilder().setIamPolicySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to testIamPermissions. */
+    public UnaryCallSettings.Builder<
+            TestIamPermissionsRegionSslPolicyRequest, TestPermissionsResponse>
+        testIamPermissionsSettings() {
+      return getStubSettingsBuilder().testIamPermissionsSettings();
     }
 
     @Override

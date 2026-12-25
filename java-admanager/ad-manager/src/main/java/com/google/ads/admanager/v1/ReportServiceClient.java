@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
  *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
  *   Report response = reportServiceClient.getReport(name);
@@ -69,7 +70,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetReport</td>
- *      <td><p> API to retrieve a `Report` object.</td>
+ *      <td><p> Retrieves a `Report` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -88,7 +89,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListReports</td>
- *      <td><p> API to retrieve a list of `Report` objects.</td>
+ *      <td><p> Lists `Report` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -108,7 +109,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateReport</td>
- *      <td><p> API to create a `Report` object.</td>
+ *      <td><p> Creates a `Report` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -127,7 +128,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateReport</td>
- *      <td><p> API to update a `Report` object.</td>
+ *      <td><p> Updates a `Report` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -151,7 +152,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> runReportAsync(RunReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runReportAsync(ReportName name)
  *           <li><p> runReportAsync(String name)
@@ -187,8 +188,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ReportServiceSettings to
  * create(). For example:
@@ -200,12 +202,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReportServiceSettings reportServiceSettings =
  *     ReportServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReportServiceClient reportServiceClient = ReportServiceClient.create(reportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reportServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -215,10 +220,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReportServiceSettings reportServiceSettings =
  *     ReportServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReportServiceClient reportServiceClient = ReportServiceClient.create(reportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reportServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -226,7 +234,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ReportServiceClient implements BackgroundResource {
-  private final ReportServiceSettings settings;
+  private final @Nullable ReportServiceSettings settings;
   private final ReportServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
 
@@ -269,7 +277,7 @@ public class ReportServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ReportServiceSettings getSettings() {
+  public final @Nullable ReportServiceSettings getSettings() {
     return settings;
   }
 
@@ -287,7 +295,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Report` object.
+   * Retrieves a `Report` object.
    *
    * <p>Sample code:
    *
@@ -296,7 +304,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
    *   Report response = reportServiceClient.getReport(name);
@@ -307,7 +315,7 @@ public class ReportServiceClient implements BackgroundResource {
    *     `networks/{network_code}/reports/{report_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Report getReport(ReportName name) {
+  public final Report getReport(@Nullable ReportName name) {
     GetReportRequest request =
         GetReportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getReport(request);
@@ -315,7 +323,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Report` object.
+   * Retrieves a `Report` object.
    *
    * <p>Sample code:
    *
@@ -324,7 +332,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String name = ReportName.of("[NETWORK_CODE]", "[REPORT]").toString();
    *   Report response = reportServiceClient.getReport(name);
@@ -342,7 +350,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Report` object.
+   * Retrieves a `Report` object.
    *
    * <p>Sample code:
    *
@@ -351,7 +359,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -370,7 +378,13 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Report` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReportServiceSettings}.
+   *
+   * <p>Retrieves a `Report` object.
    *
    * <p>Sample code:
    *
@@ -379,7 +393,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   GetReportRequest request =
    *       GetReportRequest.newBuilder()
@@ -397,7 +411,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Report` objects.
+   * Lists `Report` objects.
    *
    * <p>Sample code:
    *
@@ -406,7 +420,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Report element : reportServiceClient.listReports(parent).iterateAll()) {
@@ -419,7 +433,7 @@ public class ReportServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReportsPagedResponse listReports(NetworkName parent) {
+  public final ListReportsPagedResponse listReports(@Nullable NetworkName parent) {
     ListReportsRequest request =
         ListReportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -429,7 +443,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Report` objects.
+   * Lists `Report` objects.
    *
    * <p>Sample code:
    *
@@ -438,7 +452,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Report element : reportServiceClient.listReports(parent).iterateAll()) {
@@ -458,7 +472,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Report` objects.
+   * Lists `Report` objects.
    *
    * <p>Sample code:
    *
@@ -467,7 +481,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -493,7 +507,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Report` objects.
+   * Lists `Report` objects.
    *
    * <p>Sample code:
    *
@@ -502,7 +516,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -528,7 +542,14 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Report` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReportServiceSettings}.
+   *
+   * <p>Lists `Report` objects.
    *
    * <p>Sample code:
    *
@@ -537,7 +558,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ListReportsRequest request =
    *       ListReportsRequest.newBuilder()
@@ -569,7 +590,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Report` object.
+   * Creates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -578,7 +599,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Report report = Report.newBuilder().build();
@@ -591,7 +612,7 @@ public class ReportServiceClient implements BackgroundResource {
    * @param report Required. The `Report` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Report createReport(NetworkName parent, Report report) {
+  public final Report createReport(@Nullable NetworkName parent, Report report) {
     CreateReportRequest request =
         CreateReportRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -602,7 +623,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Report` object.
+   * Creates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -611,7 +632,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Report report = Report.newBuilder().build();
@@ -632,7 +653,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Report` object.
+   * Creates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -641,7 +662,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -661,7 +682,13 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Report` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReportServiceSettings}.
+   *
+   * <p>Creates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -670,7 +697,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   CreateReportRequest request =
    *       CreateReportRequest.newBuilder()
@@ -689,7 +716,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Report` object.
+   * Updates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -698,7 +725,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   Report report = Report.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -718,7 +745,7 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Report` object.
+   * Updates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -727,7 +754,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   UpdateReportRequest request =
    *       UpdateReportRequest.newBuilder()
@@ -747,7 +774,13 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Report` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReportServiceSettings}.
+   *
+   * <p>Updates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -756,7 +789,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   UpdateReportRequest request =
    *       UpdateReportRequest.newBuilder()
@@ -781,6 +814,16 @@ public class ReportServiceClient implements BackgroundResource {
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
    * `FetchReportResultRows` method to retrieve the report data.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -788,7 +831,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
    *   RunReportResponse response = reportServiceClient.runReportAsync(name).get();
@@ -796,10 +839,9 @@ public class ReportServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The report to run. Format: `networks/{network_code}/reports/{report_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunReportResponse, RunReportMetadata> runReportAsync(
-      ReportName name) {
+      @Nullable ReportName name) {
     RunReportRequest request =
         RunReportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return runReportAsync(request);
@@ -813,6 +855,16 @@ public class ReportServiceClient implements BackgroundResource {
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
    * `FetchReportResultRows` method to retrieve the report data.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -820,7 +872,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String name = ReportName.of("[NETWORK_CODE]", "[REPORT]").toString();
    *   RunReportResponse response = reportServiceClient.runReportAsync(name).get();
@@ -828,7 +880,6 @@ public class ReportServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The report to run. Format: `networks/{network_code}/reports/{report_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunReportResponse, RunReportMetadata> runReportAsync(String name) {
     RunReportRequest request = RunReportRequest.newBuilder().setName(name).build();
@@ -843,6 +894,16 @@ public class ReportServiceClient implements BackgroundResource {
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
    * `FetchReportResultRows` method to retrieve the report data.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -850,7 +911,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   RunReportRequest request =
    *       RunReportRequest.newBuilder()
@@ -861,7 +922,6 @@ public class ReportServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunReportResponse, RunReportMetadata> runReportAsync(
       RunReportRequest request) {
@@ -870,7 +930,16 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the execution of an existing report asynchronously. Users can get the report by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runReportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReportServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates the execution of an existing report asynchronously. Users can get the report by
    * polling this operation using `OperationsService.GetOperation`. Poll every 5 seconds initially,
    * with an exponential backoff. Once a report is complete, the operation will contain a
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
@@ -883,7 +952,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   RunReportRequest request =
    *       RunReportRequest.newBuilder()
@@ -903,7 +972,15 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the execution of an existing report asynchronously. Users can get the report by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runReportAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReportServiceSettings}.
+   *
+   * <p>Initiates the execution of an existing report asynchronously. Users can get the report by
    * polling this operation using `OperationsService.GetOperation`. Poll every 5 seconds initially,
    * with an exponential backoff. Once a report is complete, the operation will contain a
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
@@ -916,7 +993,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   RunReportRequest request =
    *       RunReportRequest.newBuilder()
@@ -945,7 +1022,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   String name = "name3373707";
    *   for (ReportDataTable.Row element :
@@ -978,7 +1055,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   FetchReportResultRowsRequest request =
    *       FetchReportResultRowsRequest.newBuilder()
@@ -1014,7 +1091,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   FetchReportResultRowsRequest request =
    *       FetchReportResultRowsRequest.newBuilder()
@@ -1038,7 +1115,14 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the result rows from a completed report. The caller must have previously called
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchReportResultRows(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReportServiceSettings}.
+   *
+   * <p>Returns the result rows from a completed report. The caller must have previously called
    * `RunReport` and waited for that operation to complete. The rows will be returned according to
    * the order specified by the `sorts` member of the report definition.
    *
@@ -1049,7 +1133,7 @@ public class ReportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
    *   FetchReportResultRowsRequest request =
    *       FetchReportResultRowsRequest.newBuilder()
@@ -1134,8 +1218,8 @@ public class ReportServiceClient implements BackgroundResource {
       extends AbstractPage<ListReportsRequest, ListReportsResponse, Report, ListReportsPage> {
 
     private ListReportsPage(
-        PageContext<ListReportsRequest, ListReportsResponse, Report> context,
-        ListReportsResponse response) {
+        @Nullable PageContext<ListReportsRequest, ListReportsResponse, Report> context,
+        @Nullable ListReportsResponse response) {
       super(context, response);
     }
 
@@ -1145,14 +1229,14 @@ public class ReportServiceClient implements BackgroundResource {
 
     @Override
     protected ListReportsPage createPage(
-        PageContext<ListReportsRequest, ListReportsResponse, Report> context,
-        ListReportsResponse response) {
+        @Nullable PageContext<ListReportsRequest, ListReportsResponse, Report> context,
+        @Nullable ListReportsResponse response) {
       return new ListReportsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReportsPage> createPageAsync(
-        PageContext<ListReportsRequest, ListReportsResponse, Report> context,
+        @Nullable PageContext<ListReportsRequest, ListReportsResponse, Report> context,
         ApiFuture<ListReportsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1166,7 +1250,8 @@ public class ReportServiceClient implements BackgroundResource {
           ListReportsPage,
           ListReportsFixedSizeCollection> {
 
-    private ListReportsFixedSizeCollection(List<ListReportsPage> pages, int collectionSize) {
+    private ListReportsFixedSizeCollection(
+        @Nullable List<ListReportsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1176,7 +1261,7 @@ public class ReportServiceClient implements BackgroundResource {
 
     @Override
     protected ListReportsFixedSizeCollection createCollection(
-        List<ListReportsPage> pages, int collectionSize) {
+        @Nullable List<ListReportsPage> pages, int collectionSize) {
       return new ListReportsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1215,10 +1300,11 @@ public class ReportServiceClient implements BackgroundResource {
           FetchReportResultRowsPage> {
 
     private FetchReportResultRowsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchReportResultRowsRequest, FetchReportResultRowsResponse, ReportDataTable.Row>
             context,
-        FetchReportResultRowsResponse response) {
+        @Nullable FetchReportResultRowsResponse response) {
       super(context, response);
     }
 
@@ -1228,16 +1314,18 @@ public class ReportServiceClient implements BackgroundResource {
 
     @Override
     protected FetchReportResultRowsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchReportResultRowsRequest, FetchReportResultRowsResponse, ReportDataTable.Row>
             context,
-        FetchReportResultRowsResponse response) {
+        @Nullable FetchReportResultRowsResponse response) {
       return new FetchReportResultRowsPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchReportResultRowsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchReportResultRowsRequest, FetchReportResultRowsResponse, ReportDataTable.Row>
             context,
         ApiFuture<FetchReportResultRowsResponse> futureResponse) {
@@ -1254,7 +1342,7 @@ public class ReportServiceClient implements BackgroundResource {
           FetchReportResultRowsFixedSizeCollection> {
 
     private FetchReportResultRowsFixedSizeCollection(
-        List<FetchReportResultRowsPage> pages, int collectionSize) {
+        @Nullable List<FetchReportResultRowsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1264,7 +1352,7 @@ public class ReportServiceClient implements BackgroundResource {
 
     @Override
     protected FetchReportResultRowsFixedSizeCollection createCollection(
-        List<FetchReportResultRowsPage> pages, int collectionSize) {
+        @Nullable List<FetchReportResultRowsPage> pages, int collectionSize) {
       return new FetchReportResultRowsFixedSizeCollection(pages, collectionSize);
     }
   }

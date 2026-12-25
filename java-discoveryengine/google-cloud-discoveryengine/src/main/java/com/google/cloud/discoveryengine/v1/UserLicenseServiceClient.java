@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,12 +51,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
  *   UserStoreName parent = UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]");
- *   for (UserLicense element : userLicenseServiceClient.listUserLicenses(parent).iterateAll()) {
- *     // doThingsWith(element);
- *   }
+ *   ListLicenseConfigsUsageStatsResponse response =
+ *       userLicenseServiceClient.listLicenseConfigsUsageStats(parent);
  * }
  * }</pre>
  *
@@ -91,6 +91,25 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> ListLicenseConfigsUsageStats</td>
+ *      <td><p> Lists all the [LicenseConfigUsageStats][google.cloud.discoveryengine.v1.LicenseConfigUsageStats]s associated with the project.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listLicenseConfigsUsageStats(ListLicenseConfigsUsageStatsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listLicenseConfigsUsageStats(UserStoreName parent)
+ *           <li><p> listLicenseConfigsUsageStats(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listLicenseConfigsUsageStatsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> BatchUpdateUserLicenses</td>
  *      <td><p> Updates the User License. This method is used for batch assign/unassign licenses to users.</td>
  *      <td>
@@ -110,8 +129,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of UserLicenseServiceSettings to
  * create(). For example:
@@ -123,13 +143,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UserLicenseServiceSettings userLicenseServiceSettings =
  *     UserLicenseServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UserLicenseServiceClient userLicenseServiceClient =
  *     UserLicenseServiceClient.create(userLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userLicenseServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -139,11 +162,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UserLicenseServiceSettings userLicenseServiceSettings =
  *     UserLicenseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UserLicenseServiceClient userLicenseServiceClient =
  *     UserLicenseServiceClient.create(userLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userLicenseServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -154,11 +180,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UserLicenseServiceSettings userLicenseServiceSettings =
  *     UserLicenseServiceSettings.newHttpJsonBuilder().build();
  * UserLicenseServiceClient userLicenseServiceClient =
  *     UserLicenseServiceClient.create(userLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userLicenseServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -166,7 +194,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class UserLicenseServiceClient implements BackgroundResource {
-  private final UserLicenseServiceSettings settings;
+  private final @Nullable UserLicenseServiceSettings settings;
   private final UserLicenseServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -214,7 +242,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final UserLicenseServiceSettings getSettings() {
+  public final @Nullable UserLicenseServiceSettings getSettings() {
     return settings;
   }
 
@@ -250,7 +278,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   UserStoreName parent = UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]");
    *   for (UserLicense element : userLicenseServiceClient.listUserLicenses(parent).iterateAll()) {
@@ -259,11 +287,12 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent [UserStore][] resource name, format:
+   * @param parent Required. The parent [UserStore][google.cloud.discoveryengine.v1.UserStore]
+   *     resource name, format:
    *     `projects/{project}/locations/{location}/userStores/{user_store_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUserLicensesPagedResponse listUserLicenses(UserStoreName parent) {
+  public final ListUserLicensesPagedResponse listUserLicenses(@Nullable UserStoreName parent) {
     ListUserLicensesRequest request =
         ListUserLicensesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -282,7 +311,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   String parent = UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]").toString();
    *   for (UserLicense element : userLicenseServiceClient.listUserLicenses(parent).iterateAll()) {
@@ -291,7 +320,8 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent [UserStore][] resource name, format:
+   * @param parent Required. The parent [UserStore][google.cloud.discoveryengine.v1.UserStore]
+   *     resource name, format:
    *     `projects/{project}/locations/{location}/userStores/{user_store_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
@@ -312,7 +342,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   ListUserLicensesRequest request =
    *       ListUserLicensesRequest.newBuilder()
@@ -320,6 +350,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setFilter("filter-1274492040")
+   *           .setOrderBy("orderBy-1207110587")
    *           .build();
    *   for (UserLicense element : userLicenseServiceClient.listUserLicenses(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -345,7 +376,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   ListUserLicensesRequest request =
    *       ListUserLicensesRequest.newBuilder()
@@ -353,6 +384,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setFilter("filter-1274492040")
+   *           .setOrderBy("orderBy-1207110587")
    *           .build();
    *   ApiFuture<UserLicense> future =
    *       userLicenseServiceClient.listUserLicensesPagedCallable().futureCall(request);
@@ -370,7 +402,14 @@ public class UserLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the User Licenses.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserLicenses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserLicenseServiceSettings}.
+   *
+   * <p>Lists the User Licenses.
    *
    * <p>Sample code:
    *
@@ -379,7 +418,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   ListUserLicensesRequest request =
    *       ListUserLicensesRequest.newBuilder()
@@ -387,6 +426,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setFilter("filter-1274492040")
+   *           .setOrderBy("orderBy-1207110587")
    *           .build();
    *   while (true) {
    *     ListUserLicensesResponse response =
@@ -411,7 +451,9 @@ public class UserLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the User License. This method is used for batch assign/unassign licenses to users.
+   * Lists all the
+   * [LicenseConfigUsageStats][google.cloud.discoveryengine.v1.LicenseConfigUsageStats]s associated
+   * with the project.
    *
    * <p>Sample code:
    *
@@ -420,7 +462,151 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
+   *   UserStoreName parent = UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]");
+   *   ListLicenseConfigsUsageStatsResponse response =
+   *       userLicenseServiceClient.listLicenseConfigsUsageStats(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent branch resource name, such as
+   *     `projects/{project}/locations/{location}/userStores/{user_store_id}`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListLicenseConfigsUsageStatsResponse listLicenseConfigsUsageStats(
+      @Nullable UserStoreName parent) {
+    ListLicenseConfigsUsageStatsRequest request =
+        ListLicenseConfigsUsageStatsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listLicenseConfigsUsageStats(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all the
+   * [LicenseConfigUsageStats][google.cloud.discoveryengine.v1.LicenseConfigUsageStats]s associated
+   * with the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
+   *   String parent = UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]").toString();
+   *   ListLicenseConfigsUsageStatsResponse response =
+   *       userLicenseServiceClient.listLicenseConfigsUsageStats(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent branch resource name, such as
+   *     `projects/{project}/locations/{location}/userStores/{user_store_id}`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListLicenseConfigsUsageStatsResponse listLicenseConfigsUsageStats(String parent) {
+    ListLicenseConfigsUsageStatsRequest request =
+        ListLicenseConfigsUsageStatsRequest.newBuilder().setParent(parent).build();
+    return listLicenseConfigsUsageStats(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists all the
+   * [LicenseConfigUsageStats][google.cloud.discoveryengine.v1.LicenseConfigUsageStats]s associated
+   * with the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
+   *   ListLicenseConfigsUsageStatsRequest request =
+   *       ListLicenseConfigsUsageStatsRequest.newBuilder()
+   *           .setParent(UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]").toString())
+   *           .build();
+   *   ListLicenseConfigsUsageStatsResponse response =
+   *       userLicenseServiceClient.listLicenseConfigsUsageStats(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListLicenseConfigsUsageStatsResponse listLicenseConfigsUsageStats(
+      ListLicenseConfigsUsageStatsRequest request) {
+    return listLicenseConfigsUsageStatsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listLicenseConfigsUsageStats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserLicenseServiceSettings}.
+   *
+   * <p>Lists all the
+   * [LicenseConfigUsageStats][google.cloud.discoveryengine.v1.LicenseConfigUsageStats]s associated
+   * with the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
+   *   ListLicenseConfigsUsageStatsRequest request =
+   *       ListLicenseConfigsUsageStatsRequest.newBuilder()
+   *           .setParent(UserStoreName.of("[PROJECT]", "[LOCATION]", "[USER_STORE]").toString())
+   *           .build();
+   *   ApiFuture<ListLicenseConfigsUsageStatsResponse> future =
+   *       userLicenseServiceClient.listLicenseConfigsUsageStatsCallable().futureCall(request);
+   *   // Do something.
+   *   ListLicenseConfigsUsageStatsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          ListLicenseConfigsUsageStatsRequest, ListLicenseConfigsUsageStatsResponse>
+      listLicenseConfigsUsageStatsCallable() {
+    return stub.listLicenseConfigsUsageStatsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the User License. This method is used for batch assign/unassign licenses to users.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   BatchUpdateUserLicensesRequest request =
    *       BatchUpdateUserLicensesRequest.newBuilder()
@@ -433,7 +619,6 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchUpdateUserLicensesResponse, BatchUpdateUserLicensesMetadata>
       batchUpdateUserLicensesAsync(BatchUpdateUserLicensesRequest request) {
@@ -442,7 +627,16 @@ public class UserLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the User License. This method is used for batch assign/unassign licenses to users.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchUpdateUserLicensesAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UserLicenseServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the User License. This method is used for batch assign/unassign licenses to users.
    *
    * <p>Sample code:
    *
@@ -451,7 +645,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   BatchUpdateUserLicensesRequest request =
    *       BatchUpdateUserLicensesRequest.newBuilder()
@@ -475,7 +669,16 @@ public class UserLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the User License. This method is used for batch assign/unassign licenses to users.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchUpdateUserLicensesAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UserLicenseServiceSettings}.
+   *
+   * <p>Updates the User License. This method is used for batch assign/unassign licenses to users.
    *
    * <p>Sample code:
    *
@@ -484,7 +687,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserLicenseServiceClient userLicenseServiceClient = UserLicenseServiceClient.create()) {
    *   BatchUpdateUserLicensesRequest request =
    *       BatchUpdateUserLicensesRequest.newBuilder()
@@ -562,8 +765,9 @@ public class UserLicenseServiceClient implements BackgroundResource {
           ListUserLicensesRequest, ListUserLicensesResponse, UserLicense, ListUserLicensesPage> {
 
     private ListUserLicensesPage(
-        PageContext<ListUserLicensesRequest, ListUserLicensesResponse, UserLicense> context,
-        ListUserLicensesResponse response) {
+        @Nullable PageContext<ListUserLicensesRequest, ListUserLicensesResponse, UserLicense>
+            context,
+        @Nullable ListUserLicensesResponse response) {
       super(context, response);
     }
 
@@ -573,14 +777,16 @@ public class UserLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserLicensesPage createPage(
-        PageContext<ListUserLicensesRequest, ListUserLicensesResponse, UserLicense> context,
-        ListUserLicensesResponse response) {
+        @Nullable PageContext<ListUserLicensesRequest, ListUserLicensesResponse, UserLicense>
+            context,
+        @Nullable ListUserLicensesResponse response) {
       return new ListUserLicensesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUserLicensesPage> createPageAsync(
-        PageContext<ListUserLicensesRequest, ListUserLicensesResponse, UserLicense> context,
+        @Nullable PageContext<ListUserLicensesRequest, ListUserLicensesResponse, UserLicense>
+            context,
         ApiFuture<ListUserLicensesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -595,7 +801,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
           ListUserLicensesFixedSizeCollection> {
 
     private ListUserLicensesFixedSizeCollection(
-        List<ListUserLicensesPage> pages, int collectionSize) {
+        @Nullable List<ListUserLicensesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -605,7 +811,7 @@ public class UserLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserLicensesFixedSizeCollection createCollection(
-        List<ListUserLicensesPage> pages, int collectionSize) {
+        @Nullable List<ListUserLicensesPage> pages, int collectionSize) {
       return new ListUserLicensesFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -40,7 +40,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * PluggableAuthCredentials enables the exchange of workload identity pool external credentials for
@@ -87,16 +88,20 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  *
- * <p>The `expiration_time` field in the JSON response is only required for successful responses
- * when an output file was specified in the credential configuration.
+ * <p>The {@code expiration_time} field in the JSON response is only required for successful
+ * responses when an output file was specified in the credential configuration.
  *
  * <p>The auth libraries will populate certain environment variables that will be accessible by the
  * executable, such as: GOOGLE_EXTERNAL_ACCOUNT_AUDIENCE, GOOGLE_EXTERNAL_ACCOUNT_TOKEN_TYPE,
  * GOOGLE_EXTERNAL_ACCOUNT_INTERACTIVE, GOOGLE_EXTERNAL_ACCOUNT_IMPERSONATED_EMAIL, and
  * GOOGLE_EXTERNAL_ACCOUNT_OUTPUT_FILE.
  *
- * <p>Please see this repositories README for a complete executable request/response specification.
+ * <p>See <a
+ * href="https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-providers#create-credential-config">Create
+ * a credential configuration (Executable-sourced credentials)</a> for the complete executable
+ * request and response specification.
  */
+@NullMarked
 public class PluggableAuthCredentials extends ExternalAccountCredentials {
 
   static final String PLUGGABLE_AUTH_METRICS_HEADER_VALUE = "executable";
@@ -119,6 +124,16 @@ public class PluggableAuthCredentials extends ExternalAccountCredentials {
 
   @Override
   public AccessToken refreshAccessToken() throws IOException {
+    // Delegate to ImpersonatedCredentials before calling retrieveSubjectToken().
+    // ImpersonatedCredentials refreshes its own non-impersonated sourceCredentials copy (and
+    // caches the intermediate STS token via refreshIfExpired()), so calling retrieveSubjectToken()
+    // here would redundantly execute the subject token retrieval only for
+    // exchangeExternalCredentialForAccessToken() to discard the built StsTokenExchangeRequest.
+    ImpersonatedCredentials impersonated = getImpersonatedCredentials();
+    if (impersonated != null) {
+      return impersonated.refreshAccessToken();
+    }
+
     String credential = retrieveSubjectToken();
     StsTokenExchangeRequest.Builder stsTokenExchangeRequest =
         StsTokenExchangeRequest.newBuilder(credential, getSubjectTokenType())
@@ -186,8 +201,7 @@ public class PluggableAuthCredentials extends ExternalAccountCredentials {
   /** Clones the PluggableAuthCredentials with the specified scopes. */
   @Override
   public PluggableAuthCredentials createScoped(Collection<String> newScopes) {
-    return new PluggableAuthCredentials(
-        (PluggableAuthCredentials.Builder) newBuilder(this).setScopes(newScopes));
+    return newBuilder(this).setScopes(newScopes).build();
   }
 
   @Override
@@ -209,14 +223,13 @@ public class PluggableAuthCredentials extends ExternalAccountCredentials {
   }
 
   @VisibleForTesting
-  @Nullable
   ExecutableHandler getExecutableHandler() {
     return this.handler;
   }
 
   public static class Builder extends ExternalAccountCredentials.Builder {
 
-    private ExecutableHandler handler;
+    private @Nullable ExecutableHandler handler;
 
     Builder() {}
 
@@ -231,30 +244,35 @@ public class PluggableAuthCredentials extends ExternalAccountCredentials {
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setHttpTransportFactory(HttpTransportFactory transportFactory) {
       super.setHttpTransportFactory(transportFactory);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setAudience(String audience) {
       super.setAudience(audience);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setSubjectTokenType(String subjectTokenType) {
       super.setSubjectTokenType(subjectTokenType);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setSubjectTokenType(SubjectTokenTypes subjectTokenType) {
       super.setSubjectTokenType(subjectTokenType);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setTokenUrl(String tokenUrl) {
       super.setTokenUrl(tokenUrl);
@@ -267,60 +285,71 @@ public class PluggableAuthCredentials extends ExternalAccountCredentials {
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
-    public Builder setServiceAccountImpersonationUrl(String serviceAccountImpersonationUrl) {
+    public Builder setServiceAccountImpersonationUrl(
+        @Nullable String serviceAccountImpersonationUrl) {
       super.setServiceAccountImpersonationUrl(serviceAccountImpersonationUrl);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setTokenInfoUrl(String tokenInfoUrl) {
       super.setTokenInfoUrl(tokenInfoUrl);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
-    public Builder setQuotaProjectId(String quotaProjectId) {
+    public Builder setQuotaProjectId(@Nullable String quotaProjectId) {
       super.setQuotaProjectId(quotaProjectId);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setClientId(String clientId) {
       super.setClientId(clientId);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setClientSecret(String clientSecret) {
       super.setClientSecret(clientSecret);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setScopes(Collection<String> scopes) {
       super.setScopes(scopes);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setWorkforcePoolUserProject(String workforcePoolUserProject) {
       super.setWorkforcePoolUserProject(workforcePoolUserProject);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setServiceAccountImpersonationOptions(Map<String, Object> optionsMap) {
       super.setServiceAccountImpersonationOptions(optionsMap);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     public Builder setUniverseDomain(String universeDomain) {
       super.setUniverseDomain(universeDomain);
       return this;
     }
 
+    @Override
     @CanIgnoreReturnValue
     Builder setEnvironmentProvider(EnvironmentProvider environmentProvider) {
       super.setEnvironmentProvider(environmentProvider);

@@ -33,8 +33,21 @@ import com.google.api.core.InternalExtensionOnly;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.auto.value.AutoValue;
 import io.grpc.Status;
+import org.jspecify.annotations.NullMarked;
 
-/** A failure code specific to a gRPC call. */
+/**
+ * {@link StatusCode} implementation for gRPC calls.
+ *
+ * <p>Wraps gRPC-Java's {@code io.grpc.Status.Code} (returned by {@link #getTransportCode()}) and
+ * exposes it as GAX's transport-independent {@link StatusCode.Code} (returned by {@link
+ * #getCode()}). Use {@link #getCode()} so your error-handling code works the same across gRPC and
+ * HTTP/JSON, or {@link #getTransportCode()} if you need gRPC-Java's enum directly. Every {@code
+ * io.grpc.Status.Code} maps 1:1 to the same-named {@link StatusCode.Code}.
+ *
+ * <p>For more information, see <a href="https://grpc.io/docs/guides/status-codes/">gRPC status
+ * codes</a>.
+ */
+@NullMarked
 @InternalExtensionOnly
 @AutoValue
 public abstract class GrpcStatusCode implements StatusCode {
@@ -84,12 +97,13 @@ public abstract class GrpcStatusCode implements StatusCode {
     }
   }
 
-  /** Returns the {@link Status.Code} from grpc. */
+  /** Returns the canonical {@link StatusCode.Code} corresponding to {@link #getTransportCode()}. */
   @Override
   public StatusCode.Code getCode() {
     return grpcCodeToStatusCode(getTransportCode());
   }
 
+  /** Returns the underlying gRPC {@code io.grpc.Status.Code} from the call. */
   @Override
   public abstract Status.Code getTransportCode();
 }

@@ -28,36 +28,17 @@ import com.google.cloud.gsuiteaddons.v1.stub.GSuiteAddOnsStub;
 import com.google.cloud.gsuiteaddons.v1.stub.GSuiteAddOnsStubSettings;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.Empty;
+import com.google.protobuf.FieldMask;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
- * Service Description: A service for managing Google Workspace add-ons deployments.
- *
- * <p>A Google Workspace add-on is a third-party embedded component that can be installed in Google
- * Workspace Applications like Gmail, Calendar, Drive, and the Google Docs, Sheets, and Slides
- * editors. Google Workspace add-ons can display UI cards, receive contextual information from the
- * host application, and perform actions in the host application (See:
- * https://developers.google.com/gsuite/add-ons/overview for more information).
- *
- * <p>A Google Workspace add-on deployment resource specifies metadata about the add-on, including a
- * specification of the entry points in the host application that trigger add-on executions (see:
- * https://developers.google.com/gsuite/add-ons/concepts/gsuite-manifests). Add-on deployments
- * defined via the Google Workspace add-ons API define their entrypoints using HTTPS URLs (See:
- * https://developers.google.com/gsuite/add-ons/guides/alternate-runtimes),
- *
- * <p>A Google Workspace add-on deployment can be installed in developer mode, which allows an
- * add-on developer to test the experience an end-user would see when installing and running the
- * add-on in their G Suite applications. When running in developer mode, more detailed error
- * messages are exposed in the add-on UI to aid in debugging.
- *
- * <p>A Google Workspace add-on deployment can be published to Google Workspace Marketplace, which
- * allows other Google Workspace users to discover and install the add-on. See:
- * https://developers.google.com/gsuite/add-ons/how-tos/publish-add-on-overview for details.
+ * Service Description: A service for managing Google Workspace add-ons.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -67,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
  *   AuthorizationName name = AuthorizationName.of("[PROJECT]");
  *   Authorization response = gSuiteAddOnsClient.getAuthorization(name);
@@ -255,13 +236,53 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> GetChatAppConfig</td>
+ *      <td><p> Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
+ * <p>  Requires authenticating and authorizing with user credentials and the `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on the project.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getChatAppConfig(GetChatAppConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getChatAppConfig(ChatAppConfigName name)
+ *           <li><p> getChatAppConfig(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getChatAppConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateChatAppConfig</td>
+ *      <td><p> Updates the Chat app configuration of a project. Only Chat apps built as Google Workspace add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
+ * <p>  Requires authenticating and authorizing with user credentials and the `gsuiteaddons.chatAppConfigs.update`, `chat.bots.update` and `chat.bots.get` IAM permissions on the project.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateChatAppConfig(UpdateChatAppConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateChatAppConfig(ChatAppConfig chatAppConfig, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateChatAppConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GSuiteAddOnsSettings to
  * create(). For example:
@@ -273,12 +294,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GSuiteAddOnsSettings gSuiteAddOnsSettings =
  *     GSuiteAddOnsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create(gSuiteAddOnsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gSuiteAddOnsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -288,10 +312,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GSuiteAddOnsSettings gSuiteAddOnsSettings =
  *     GSuiteAddOnsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create(gSuiteAddOnsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gSuiteAddOnsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -302,9 +329,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GSuiteAddOnsSettings gSuiteAddOnsSettings = GSuiteAddOnsSettings.newHttpJsonBuilder().build();
  * GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create(gSuiteAddOnsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gSuiteAddOnsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -312,7 +341,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GSuiteAddOnsClient implements BackgroundResource {
-  private final GSuiteAddOnsSettings settings;
+  private final @Nullable GSuiteAddOnsSettings settings;
   private final GSuiteAddOnsStub stub;
 
   /** Constructs an instance of GSuiteAddOnsClient with default settings. */
@@ -351,7 +380,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GSuiteAddOnsSettings getSettings() {
+  public final @Nullable GSuiteAddOnsSettings getSettings() {
     return settings;
   }
 
@@ -370,7 +399,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   AuthorizationName name = AuthorizationName.of("[PROJECT]");
    *   Authorization response = gSuiteAddOnsClient.getAuthorization(name);
@@ -382,7 +411,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project/authorization`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Authorization getAuthorization(AuthorizationName name) {
+  public final Authorization getAuthorization(@Nullable AuthorizationName name) {
     GetAuthorizationRequest request =
         GetAuthorizationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAuthorization(request);
@@ -399,7 +428,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String name = AuthorizationName.of("[PROJECT]").toString();
    *   Authorization response = gSuiteAddOnsClient.getAuthorization(name);
@@ -427,7 +456,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   GetAuthorizationRequest request =
    *       GetAuthorizationRequest.newBuilder()
@@ -446,7 +475,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the authorization information for deployments in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAuthorization(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Gets the authorization information for deployments in a given project.
    *
    * <p>Sample code:
    *
@@ -455,7 +491,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   GetAuthorizationRequest request =
    *       GetAuthorizationRequest.newBuilder()
@@ -483,7 +519,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -500,7 +536,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Deployment createDeployment(
-      ProjectName parent, Deployment deployment, String deploymentId) {
+      @Nullable ProjectName parent, Deployment deployment, String deploymentId) {
     CreateDeploymentRequest request =
         CreateDeploymentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -521,7 +557,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Deployment deployment = Deployment.newBuilder().build();
@@ -559,7 +595,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -580,7 +616,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment with the specified name and configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Creates a deployment with the specified name and configuration.
    *
    * <p>Sample code:
    *
@@ -589,7 +632,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   CreateDeploymentRequest request =
    *       CreateDeploymentRequest.newBuilder()
@@ -619,7 +662,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   Deployment deployment = Deployment.newBuilder().build();
    *   Deployment response = gSuiteAddOnsClient.replaceDeployment(deployment);
@@ -646,7 +689,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ReplaceDeploymentRequest request =
    *       ReplaceDeploymentRequest.newBuilder()
@@ -665,7 +708,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or replaces a deployment with the specified name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code replaceDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Creates or replaces a deployment with the specified name.
    *
    * <p>Sample code:
    *
@@ -674,7 +724,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ReplaceDeploymentRequest request =
    *       ReplaceDeploymentRequest.newBuilder()
@@ -702,7 +752,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]");
    *   Deployment response = gSuiteAddOnsClient.getDeployment(name);
@@ -713,7 +763,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project/deployments/my_deployment`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Deployment getDeployment(DeploymentName name) {
+  public final Deployment getDeployment(@Nullable DeploymentName name) {
     GetDeploymentRequest request =
         GetDeploymentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDeployment(request);
@@ -730,7 +780,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]").toString();
    *   Deployment response = gSuiteAddOnsClient.getDeployment(name);
@@ -757,7 +807,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -776,7 +826,13 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the deployment with the specified name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeployment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Gets the deployment with the specified name.
    *
    * <p>Sample code:
    *
@@ -785,7 +841,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   GetDeploymentRequest request =
    *       GetDeploymentRequest.newBuilder()
@@ -812,7 +868,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Deployment element : gSuiteAddOnsClient.listDeployments(parent).iterateAll()) {
@@ -825,7 +881,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeploymentsPagedResponse listDeployments(ProjectName parent) {
+  public final ListDeploymentsPagedResponse listDeployments(@Nullable ProjectName parent) {
     ListDeploymentsRequest request =
         ListDeploymentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -844,7 +900,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (Deployment element : gSuiteAddOnsClient.listDeployments(parent).iterateAll()) {
@@ -873,7 +929,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -905,7 +961,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -929,7 +985,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all deployments in a particular project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Lists all deployments in a particular project.
    *
    * <p>Sample code:
    *
@@ -938,7 +1001,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   ListDeploymentsRequest request =
    *       ListDeploymentsRequest.newBuilder()
@@ -978,7 +1041,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]");
    *   gSuiteAddOnsClient.deleteDeployment(name);
@@ -989,7 +1052,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project/deployments/my_deployment`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDeployment(DeploymentName name) {
+  public final void deleteDeployment(@Nullable DeploymentName name) {
     DeleteDeploymentRequest request =
         DeleteDeploymentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDeployment(request);
@@ -1006,7 +1069,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]").toString();
    *   gSuiteAddOnsClient.deleteDeployment(name);
@@ -1033,7 +1096,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -1053,7 +1116,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the deployment with the given name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Deletes the deployment with the given name.
    *
    * <p>Sample code:
    *
@@ -1062,7 +1132,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   DeleteDeploymentRequest request =
    *       DeleteDeploymentRequest.newBuilder()
@@ -1091,7 +1161,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]");
    *   gSuiteAddOnsClient.installDeployment(name);
@@ -1102,7 +1172,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project/deployments/my_deployment`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void installDeployment(DeploymentName name) {
+  public final void installDeployment(@Nullable DeploymentName name) {
     InstallDeploymentRequest request =
         InstallDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1122,7 +1192,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]").toString();
    *   gSuiteAddOnsClient.installDeployment(name);
@@ -1150,7 +1220,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   InstallDeploymentRequest request =
    *       InstallDeploymentRequest.newBuilder()
@@ -1169,7 +1239,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Installs a deployment in developer mode. See:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code installDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Installs a deployment in developer mode. See:
    * https://developers.google.com/gsuite/add-ons/how-tos/testing-gsuite-addons.
    *
    * <p>Sample code:
@@ -1179,7 +1256,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   InstallDeploymentRequest request =
    *       InstallDeploymentRequest.newBuilder()
@@ -1207,7 +1284,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   DeploymentName name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]");
    *   gSuiteAddOnsClient.uninstallDeployment(name);
@@ -1218,7 +1295,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project/deployments/my_deployment`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void uninstallDeployment(DeploymentName name) {
+  public final void uninstallDeployment(@Nullable DeploymentName name) {
     UninstallDeploymentRequest request =
         UninstallDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1238,7 +1315,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String name = DeploymentName.of("[PROJECT]", "[DEPLOYMENT]").toString();
    *   gSuiteAddOnsClient.uninstallDeployment(name);
@@ -1267,7 +1344,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   UninstallDeploymentRequest request =
    *       UninstallDeploymentRequest.newBuilder()
@@ -1286,7 +1363,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uninstalls a developer mode deployment. See:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uninstallDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Uninstalls a developer mode deployment. See:
    * https://developers.google.com/gsuite/add-ons/how-tos/testing-gsuite-addons.
    *
    * <p>Sample code:
@@ -1296,7 +1380,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   UninstallDeploymentRequest request =
    *       UninstallDeploymentRequest.newBuilder()
@@ -1324,7 +1408,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   InstallStatusName name = InstallStatusName.of("[PROJECT]", "[DEPLOYMENT]");
    *   InstallStatus response = gSuiteAddOnsClient.getInstallStatus(name);
@@ -1335,7 +1419,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    *     <p>Example: `projects/my_project/deployments/my_deployment/installStatus`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final InstallStatus getInstallStatus(InstallStatusName name) {
+  public final InstallStatus getInstallStatus(@Nullable InstallStatusName name) {
     GetInstallStatusRequest request =
         GetInstallStatusRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getInstallStatus(request);
@@ -1352,7 +1436,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   String name = InstallStatusName.of("[PROJECT]", "[DEPLOYMENT]").toString();
    *   InstallStatus response = gSuiteAddOnsClient.getInstallStatus(name);
@@ -1379,7 +1463,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   GetInstallStatusRequest request =
    *       GetInstallStatusRequest.newBuilder()
@@ -1398,7 +1482,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches the install status of a developer mode deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstallStatus(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Fetches the install status of a developer mode deployment.
    *
    * <p>Sample code:
    *
@@ -1407,7 +1498,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
    *   GetInstallStatusRequest request =
    *       GetInstallStatusRequest.newBuilder()
@@ -1422,6 +1513,258 @@ public class GSuiteAddOnsClient implements BackgroundResource {
    */
   public final UnaryCallable<GetInstallStatusRequest, InstallStatus> getInstallStatusCallable() {
     return stub.getInstallStatusCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace add-ons
+   * are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   ChatAppConfigName name = ChatAppConfigName.of("[PROJECT]");
+   *   ChatAppConfig response = gSuiteAddOnsClient.getChatAppConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. Resource name of the Chat app configuration.
+   *     <p>Format: `projects/{project}/chatAppConfig`, where `{project}` is the Google Cloud
+   *     project number.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ChatAppConfig getChatAppConfig(@Nullable ChatAppConfigName name) {
+    GetChatAppConfigRequest request =
+        GetChatAppConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getChatAppConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace add-ons
+   * are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   String name = ChatAppConfigName.of("[PROJECT]").toString();
+   *   ChatAppConfig response = gSuiteAddOnsClient.getChatAppConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. Resource name of the Chat app configuration.
+   *     <p>Format: `projects/{project}/chatAppConfig`, where `{project}` is the Google Cloud
+   *     project number.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ChatAppConfig getChatAppConfig(String name) {
+    GetChatAppConfigRequest request = GetChatAppConfigRequest.newBuilder().setName(name).build();
+    return getChatAppConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace add-ons
+   * are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   GetChatAppConfigRequest request =
+   *       GetChatAppConfigRequest.newBuilder()
+   *           .setName(ChatAppConfigName.of("[PROJECT]").toString())
+   *           .build();
+   *   ChatAppConfig response = gSuiteAddOnsClient.getChatAppConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ChatAppConfig getChatAppConfig(GetChatAppConfigRequest request) {
+    return getChatAppConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChatAppConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace
+   * add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   GetChatAppConfigRequest request =
+   *       GetChatAppConfigRequest.newBuilder()
+   *           .setName(ChatAppConfigName.of("[PROJECT]").toString())
+   *           .build();
+   *   ApiFuture<ChatAppConfig> future =
+   *       gSuiteAddOnsClient.getChatAppConfigCallable().futureCall(request);
+   *   // Do something.
+   *   ChatAppConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetChatAppConfigRequest, ChatAppConfig> getChatAppConfigCallable() {
+    return stub.getChatAppConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the Chat app configuration of a project. Only Chat apps built as Google Workspace
+   * add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.update`, `chat.bots.update` and `chat.bots.get` IAM permissions on
+   * the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   ChatAppConfig chatAppConfig = ChatAppConfig.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   ChatAppConfig response = gSuiteAddOnsClient.updateChatAppConfig(chatAppConfig, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param chatAppConfig Required. The app configuration to update.
+   * @param updateMask Optional. The list of fields to update.
+   *     <p>If omitted, only the fields with non-empty values in the provided Chat app configuration
+   *     are updated.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ChatAppConfig updateChatAppConfig(
+      ChatAppConfig chatAppConfig, FieldMask updateMask) {
+    UpdateChatAppConfigRequest request =
+        UpdateChatAppConfigRequest.newBuilder()
+            .setChatAppConfig(chatAppConfig)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateChatAppConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the Chat app configuration of a project. Only Chat apps built as Google Workspace
+   * add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.update`, `chat.bots.update` and `chat.bots.get` IAM permissions on
+   * the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   UpdateChatAppConfigRequest request =
+   *       UpdateChatAppConfigRequest.newBuilder()
+   *           .setChatAppConfig(ChatAppConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ChatAppConfig response = gSuiteAddOnsClient.updateChatAppConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ChatAppConfig updateChatAppConfig(UpdateChatAppConfigRequest request) {
+    return updateChatAppConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateChatAppConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Updates the Chat app configuration of a project. Only Chat apps built as Google Workspace
+   * add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
+   *
+   * <p>Requires authenticating and authorizing with user credentials and the
+   * `gsuiteaddons.chatAppConfigs.update`, `chat.bots.update` and `chat.bots.get` IAM permissions on
+   * the project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (GSuiteAddOnsClient gSuiteAddOnsClient = GSuiteAddOnsClient.create()) {
+   *   UpdateChatAppConfigRequest request =
+   *       UpdateChatAppConfigRequest.newBuilder()
+   *           .setChatAppConfig(ChatAppConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<ChatAppConfig> future =
+   *       gSuiteAddOnsClient.updateChatAppConfigCallable().futureCall(request);
+   *   // Do something.
+   *   ChatAppConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateChatAppConfigRequest, ChatAppConfig>
+      updateChatAppConfigCallable() {
+    return stub.updateChatAppConfigCallable();
   }
 
   @Override
@@ -1483,8 +1826,8 @@ public class GSuiteAddOnsClient implements BackgroundResource {
           ListDeploymentsRequest, ListDeploymentsResponse, Deployment, ListDeploymentsPage> {
 
     private ListDeploymentsPage(
-        PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
-        ListDeploymentsResponse response) {
+        @Nullable PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
+        @Nullable ListDeploymentsResponse response) {
       super(context, response);
     }
 
@@ -1494,14 +1837,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentsPage createPage(
-        PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
-        ListDeploymentsResponse response) {
+        @Nullable PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
+        @Nullable ListDeploymentsResponse response) {
       return new ListDeploymentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeploymentsPage> createPageAsync(
-        PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
+        @Nullable PageContext<ListDeploymentsRequest, ListDeploymentsResponse, Deployment> context,
         ApiFuture<ListDeploymentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1516,7 +1859,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
           ListDeploymentsFixedSizeCollection> {
 
     private ListDeploymentsFixedSizeCollection(
-        List<ListDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1526,7 +1869,7 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
     @Override
     protected ListDeploymentsFixedSizeCollection createCollection(
-        List<ListDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListDeploymentsPage> pages, int collectionSize) {
       return new ListDeploymentsFixedSizeCollection(pages, collectionSize);
     }
   }

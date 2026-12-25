@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
  *   PartnerLink partnerLink = PartnerLink.newBuilder().build();
@@ -143,8 +144,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PartnerLinkServiceSettings to
  * create(). For example:
@@ -156,13 +158,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PartnerLinkServiceSettings partnerLinkServiceSettings =
  *     PartnerLinkServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PartnerLinkServiceClient partnerLinkServiceClient =
  *     PartnerLinkServiceClient.create(partnerLinkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * partnerLinkServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -172,11 +177,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PartnerLinkServiceSettings partnerLinkServiceSettings =
  *     PartnerLinkServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PartnerLinkServiceClient partnerLinkServiceClient =
  *     PartnerLinkServiceClient.create(partnerLinkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * partnerLinkServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -187,11 +195,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PartnerLinkServiceSettings partnerLinkServiceSettings =
  *     PartnerLinkServiceSettings.newHttpJsonBuilder().build();
  * PartnerLinkServiceClient partnerLinkServiceClient =
  *     PartnerLinkServiceClient.create(partnerLinkServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * partnerLinkServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -199,7 +209,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PartnerLinkServiceClient implements BackgroundResource {
-  private final PartnerLinkServiceSettings settings;
+  private final @Nullable PartnerLinkServiceSettings settings;
   private final PartnerLinkServiceStub stub;
 
   /** Constructs an instance of PartnerLinkServiceClient with default settings. */
@@ -239,7 +249,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PartnerLinkServiceSettings getSettings() {
+  public final @Nullable PartnerLinkServiceSettings getSettings() {
     return settings;
   }
 
@@ -269,7 +279,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
    *   PartnerLink partnerLink = PartnerLink.newBuilder().build();
@@ -282,7 +292,8 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * @param partnerLink Required. The partner link to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PartnerLink createPartnerLink(AccountName parent, PartnerLink partnerLink) {
+  public final PartnerLink createPartnerLink(
+      @Nullable AccountName parent, PartnerLink partnerLink) {
     CreatePartnerLinkRequest request =
         CreatePartnerLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -313,7 +324,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
    *   PartnerLink partnerLink = PartnerLink.newBuilder().build();
@@ -354,7 +365,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   CreatePartnerLinkRequest request =
    *       CreatePartnerLinkRequest.newBuilder()
@@ -374,7 +385,14 @@ public class PartnerLinkServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a partner link for the given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPartnerLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PartnerLinkServiceSettings}.
+   *
+   * <p>Creates a partner link for the given account.
    *
    * <p>Authorization Headers:
    *
@@ -394,7 +412,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   CreatePartnerLinkRequest request =
    *       CreatePartnerLinkRequest.newBuilder()
@@ -434,7 +452,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   PartnerLinkName name = PartnerLinkName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[PARTNER_LINK]");
    *   partnerLinkServiceClient.deletePartnerLink(name);
@@ -445,7 +463,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    *     accountTypes/{account_type}/accounts/{account}/partnerLinks/{partner_link}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deletePartnerLink(PartnerLinkName name) {
+  public final void deletePartnerLink(@Nullable PartnerLinkName name) {
     DeletePartnerLinkRequest request =
         DeletePartnerLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -475,7 +493,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   String name = PartnerLinkName.of("[ACCOUNT_TYPE]", "[ACCOUNT]", "[PARTNER_LINK]").toString();
    *   partnerLinkServiceClient.deletePartnerLink(name);
@@ -513,7 +531,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   DeletePartnerLinkRequest request =
    *       DeletePartnerLinkRequest.newBuilder()
@@ -533,7 +551,14 @@ public class PartnerLinkServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a partner link for the given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePartnerLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PartnerLinkServiceSettings}.
+   *
+   * <p>Deletes a partner link for the given account.
    *
    * <p>Authorization Headers:
    *
@@ -553,7 +578,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   DeletePartnerLinkRequest request =
    *       DeletePartnerLinkRequest.newBuilder()
@@ -593,7 +618,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
    *   for (PartnerLink element : partnerLinkServiceClient.searchPartnerLinks(parent).iterateAll()) {
@@ -608,7 +633,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    *     <p>Format: `accountTypes/{account_type}/accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SearchPartnerLinksPagedResponse searchPartnerLinks(AccountName parent) {
+  public final SearchPartnerLinksPagedResponse searchPartnerLinks(@Nullable AccountName parent) {
     SearchPartnerLinksRequest request =
         SearchPartnerLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -638,7 +663,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
    *   for (PartnerLink element : partnerLinkServiceClient.searchPartnerLinks(parent).iterateAll()) {
@@ -681,7 +706,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   SearchPartnerLinksRequest request =
    *       SearchPartnerLinksRequest.newBuilder()
@@ -727,7 +752,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   SearchPartnerLinksRequest request =
    *       SearchPartnerLinksRequest.newBuilder()
@@ -752,7 +777,14 @@ public class PartnerLinkServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for all partner links to and from a given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchPartnerLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PartnerLinkServiceSettings}.
+   *
+   * <p>Searches for all partner links to and from a given account.
    *
    * <p>Authorization Headers:
    *
@@ -772,7 +804,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PartnerLinkServiceClient partnerLinkServiceClient = PartnerLinkServiceClient.create()) {
    *   SearchPartnerLinksRequest request =
    *       SearchPartnerLinksRequest.newBuilder()
@@ -864,8 +896,9 @@ public class PartnerLinkServiceClient implements BackgroundResource {
           SearchPartnerLinksPage> {
 
     private SearchPartnerLinksPage(
-        PageContext<SearchPartnerLinksRequest, SearchPartnerLinksResponse, PartnerLink> context,
-        SearchPartnerLinksResponse response) {
+        @Nullable PageContext<SearchPartnerLinksRequest, SearchPartnerLinksResponse, PartnerLink>
+            context,
+        @Nullable SearchPartnerLinksResponse response) {
       super(context, response);
     }
 
@@ -875,14 +908,16 @@ public class PartnerLinkServiceClient implements BackgroundResource {
 
     @Override
     protected SearchPartnerLinksPage createPage(
-        PageContext<SearchPartnerLinksRequest, SearchPartnerLinksResponse, PartnerLink> context,
-        SearchPartnerLinksResponse response) {
+        @Nullable PageContext<SearchPartnerLinksRequest, SearchPartnerLinksResponse, PartnerLink>
+            context,
+        @Nullable SearchPartnerLinksResponse response) {
       return new SearchPartnerLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchPartnerLinksPage> createPageAsync(
-        PageContext<SearchPartnerLinksRequest, SearchPartnerLinksResponse, PartnerLink> context,
+        @Nullable PageContext<SearchPartnerLinksRequest, SearchPartnerLinksResponse, PartnerLink>
+            context,
         ApiFuture<SearchPartnerLinksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -897,7 +932,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
           SearchPartnerLinksFixedSizeCollection> {
 
     private SearchPartnerLinksFixedSizeCollection(
-        List<SearchPartnerLinksPage> pages, int collectionSize) {
+        @Nullable List<SearchPartnerLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -907,7 +942,7 @@ public class PartnerLinkServiceClient implements BackgroundResource {
 
     @Override
     protected SearchPartnerLinksFixedSizeCollection createCollection(
-        List<SearchPartnerLinksPage> pages, int collectionSize) {
+        @Nullable List<SearchPartnerLinksPage> pages, int collectionSize) {
       return new SearchPartnerLinksFixedSizeCollection(pages, collectionSize);
     }
   }

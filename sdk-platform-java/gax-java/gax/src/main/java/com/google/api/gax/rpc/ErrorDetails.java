@@ -45,9 +45,24 @@ import com.google.rpc.RequestInfo;
 import com.google.rpc.ResourceInfo;
 import com.google.rpc.RetryInfo;
 import java.util.List;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-/** This class contains a list of standard error messages that returns from server. */
+/**
+ * Structured error details returned by a Google Cloud API server following <a
+ * href="https://google.aip.dev/193#statusdetails">AIP-193: Errors</a>.
+ *
+ * <p>Obtain an instance from {@link ApiException#getErrorDetails()}. Start with {@link
+ * #getErrorInfo()} for stable, machine-readable error identifiers ({@code reason}, {@code domain},
+ * and {@code metadata}). Each typed accessor returns the matching standard {@code com.google.rpc}
+ * detail message, or {@code null} if that detail type is not present.
+ *
+ * <p>Over gRPC, both standard {@code com.google.rpc} details and custom protobuf details (unpacked
+ * via {@link #getMessage(java.lang.Class) getMessage(Class)}) are available. Over HTTP/JSON, only
+ * the standard {@code com.google.rpc} detail types exposed by the typed accessors below are parsed
+ * from error responses, and unrecognized custom detail types are dropped.
+ */
+@NullMarked
 @AutoValue
 public abstract class ErrorDetails {
 
@@ -55,35 +70,36 @@ public abstract class ErrorDetails {
    * This is the most important and special error message. It describes the cause of the error with
    * structured details that both humans and applications can depend on.
    */
-  @Nullable
-  public ErrorInfo getErrorInfo() {
+  public @Nullable ErrorInfo getErrorInfo() {
     return unpack(ErrorInfo.class);
   }
 
   /**
-   * Describes when the clients can retry a failed request. Clients could ignore the recommendation
-   * here or retry when this information is missing from error responses.
+   * Returns the <a
+   * href="https://docs.cloud.google.com/java/docs/reference/proto-google-common-protos/latest/com.google.rpc.RetryInfo">RetryInfo</a>
+   * detail specifying how long the server suggests waiting before retrying a failed request, or
+   * {@code null} if absent.
+   *
+   * <p>For details on GAX automatic retries, see <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">Configure client-side
+   * retries</a>.
    */
-  @Nullable
-  public RetryInfo getRetryInfo() {
+  public @Nullable RetryInfo getRetryInfo() {
     return unpack(RetryInfo.class);
   }
 
   /** Describes additional debugging info. */
-  @Nullable
-  public DebugInfo getDebugInfo() {
+  public @Nullable DebugInfo getDebugInfo() {
     return unpack(DebugInfo.class);
   }
 
   /** Describes how a quota check failed. */
-  @Nullable
-  public QuotaFailure getQuotaFailure() {
+  public @Nullable QuotaFailure getQuotaFailure() {
     return unpack(QuotaFailure.class);
   }
 
   /** Describes what preconditions have failed. */
-  @Nullable
-  public PreconditionFailure getPreconditionFailure() {
+  public @Nullable PreconditionFailure getPreconditionFailure() {
     return unpack(PreconditionFailure.class);
   }
 
@@ -91,8 +107,7 @@ public abstract class ErrorDetails {
    * Describes violations in a client request. This error type focuses on the syntactic aspects of
    * the request.
    */
-  @Nullable
-  public BadRequest getBadRequest() {
+  public @Nullable BadRequest getBadRequest() {
     return unpack(BadRequest.class);
   }
 
@@ -100,20 +115,17 @@ public abstract class ErrorDetails {
    * Contains metadata about the request that clients can attach when filing a bug or providing
    * other forms of feedback.
    */
-  @Nullable
-  public RequestInfo getRequestInfo() {
+  public @Nullable RequestInfo getRequestInfo() {
     return unpack(RequestInfo.class);
   }
 
   /** Describes the resource that is being accessed. */
-  @Nullable
-  public ResourceInfo getResourceInfo() {
+  public @Nullable ResourceInfo getResourceInfo() {
     return unpack(ResourceInfo.class);
   }
 
   /** Provides links to documentation or for performing an out-of-band action. */
-  @Nullable
-  public Help getHelp() {
+  public @Nullable Help getHelp() {
     return unpack(Help.class);
   }
 
@@ -121,23 +133,28 @@ public abstract class ErrorDetails {
    * Provides a localized error message that is safe to return to the user which can be attached to
    * an RPC error
    */
-  @Nullable
-  public LocalizedMessage getLocalizedMessage() {
+  public @Nullable LocalizedMessage getLocalizedMessage() {
     return unpack(LocalizedMessage.class);
   }
 
   /**
-   * Attempt to unpack a non-default error message type {@code T}. The first occurrence of a {@code
-   * T} is returned, null otherwise.
+   * Unpacks an error detail matching {@code messageClass}, or returns {@code null} if no matching
+   * detail is present.
+   *
+   * <p>Over gRPC, this can unpack both standard {@code com.google.rpc} messages and custom protobuf
+   * detail types defined by a service. Over HTTP/JSON, custom detail types (types outside the
+   * standard {@code com.google.rpc} error details) are dropped during error parsing, so this
+   * returns {@code null} for them.
+   *
+   * @throws ProtocolBufferParsingException if a matching detail is found but its protobuf payload
+   *     cannot be unpacked
    */
-  @Nullable
-  public <T extends Message> T getMessage(Class<T> messageClass) {
+  public <T extends Message> @Nullable T getMessage(Class<T> messageClass) {
     return unpack(messageClass);
   }
 
   /** This is a list of raw/unparsed error messages that returns from server. */
-  @Nullable
-  abstract List<Any> getRawErrorMessages();
+  abstract @Nullable List<Any> getRawErrorMessages();
 
   public static Builder builder() {
     return new AutoValue_ErrorDetails.Builder();
@@ -152,7 +169,7 @@ public abstract class ErrorDetails {
   }
 
   @VisibleForTesting
-  <T extends Message> T unpack(Class<T> errorTypeClazz) {
+  <T extends Message> @Nullable T unpack(Class<T> errorTypeClazz) {
     List<Any> rawErrorMessages = getRawErrorMessages();
     if (rawErrorMessages == null) {
       return null;

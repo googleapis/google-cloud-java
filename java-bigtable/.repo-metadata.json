@@ -12,9 +12,7 @@
   "distribution_name": "com.google.cloud:google-cloud-bigtable",
   "api_id": "bigtable.googleapis.com",
   "library_type": "GAPIC_COMBO",
-  "requires_billing": true,
   "codeowner_team": "@googleapis/bigtable-team",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/559777",
-  "extra_versioned_modules": "google-cloud-bigtable-emulator,google-cloud-bigtable-emulator-core",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187206\u0026template=0",
   "recommended_package": "com.google.cloud.bigtable"
 }

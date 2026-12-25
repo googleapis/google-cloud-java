@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
  *     DataObjectSearchServiceClient.create()) {
  *   AggregateDataObjectsRequest request =
@@ -169,8 +170,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DataObjectSearchServiceSettings to create(). For example:
@@ -182,13 +184,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataObjectSearchServiceSettings dataObjectSearchServiceSettings =
  *     DataObjectSearchServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataObjectSearchServiceClient dataObjectSearchServiceClient =
  *     DataObjectSearchServiceClient.create(dataObjectSearchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataObjectSearchServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -198,11 +203,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataObjectSearchServiceSettings dataObjectSearchServiceSettings =
  *     DataObjectSearchServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataObjectSearchServiceClient dataObjectSearchServiceClient =
  *     DataObjectSearchServiceClient.create(dataObjectSearchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataObjectSearchServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -213,11 +221,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataObjectSearchServiceSettings dataObjectSearchServiceSettings =
  *     DataObjectSearchServiceSettings.newHttpJsonBuilder().build();
  * DataObjectSearchServiceClient dataObjectSearchServiceClient =
  *     DataObjectSearchServiceClient.create(dataObjectSearchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataObjectSearchServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -226,7 +236,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class DataObjectSearchServiceClient implements BackgroundResource {
-  private final DataObjectSearchServiceSettings settings;
+  private final @Nullable DataObjectSearchServiceSettings settings;
   private final DataObjectSearchServiceStub stub;
 
   /** Constructs an instance of DataObjectSearchServiceClient with default settings. */
@@ -267,7 +277,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DataObjectSearchServiceSettings getSettings() {
+  public final @Nullable DataObjectSearchServiceSettings getSettings() {
     return settings;
   }
 
@@ -286,7 +296,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   SearchDataObjectsRequest request =
@@ -320,7 +330,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   SearchDataObjectsRequest request =
@@ -345,7 +355,14 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches data objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchDataObjects(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectSearchServiceSettings}.
+   *
+   * <p>Searches data objects.
    *
    * <p>Sample code:
    *
@@ -354,7 +371,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   SearchDataObjectsRequest request =
@@ -395,7 +412,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   QueryDataObjectsRequest request =
@@ -431,7 +448,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   QueryDataObjectsRequest request =
@@ -458,7 +475,14 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Queries data objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryDataObjects(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectSearchServiceSettings}.
+   *
+   * <p>Queries data objects.
    *
    * <p>Sample code:
    *
@@ -467,7 +491,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   QueryDataObjectsRequest request =
@@ -510,7 +534,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   AggregateDataObjectsRequest request =
@@ -534,7 +558,14 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Aggregates data objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code aggregateDataObjects(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectSearchServiceSettings}.
+   *
+   * <p>Aggregates data objects.
    *
    * <p>Sample code:
    *
@@ -543,7 +574,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   AggregateDataObjectsRequest request =
@@ -575,7 +606,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   BatchSearchDataObjectsRequest request =
@@ -583,6 +614,8 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    *           .setParent(CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString())
    *           .addAllSearches(new ArrayList<Search>())
    *           .setCombine(BatchSearchDataObjectsRequest.CombineResultsOptions.newBuilder().build())
+   *           .setMetadataOptions(
+   *               BatchSearchDataObjectsRequest.BatchSearchMetadataOptions.newBuilder().build())
    *           .build();
    *   BatchSearchDataObjectsResponse response =
    *       dataObjectSearchServiceClient.batchSearchDataObjects(request);
@@ -599,7 +632,14 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch searches data objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchSearchDataObjects(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectSearchServiceSettings}.
+   *
+   * <p>Batch searches data objects.
    *
    * <p>Sample code:
    *
@@ -608,7 +648,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   BatchSearchDataObjectsRequest request =
@@ -616,6 +656,8 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    *           .setParent(CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString())
    *           .addAllSearches(new ArrayList<Search>())
    *           .setCombine(BatchSearchDataObjectsRequest.CombineResultsOptions.newBuilder().build())
+   *           .setMetadataOptions(
+   *               BatchSearchDataObjectsRequest.BatchSearchMetadataOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<BatchSearchDataObjectsResponse> future =
    *       dataObjectSearchServiceClient.batchSearchDataObjectsCallable().futureCall(request);
@@ -652,7 +694,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -698,7 +740,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -724,7 +766,14 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataObjectSearchServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -745,7 +794,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -786,7 +835,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -803,7 +852,13 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataObjectSearchServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -812,7 +867,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataObjectSearchServiceClient dataObjectSearchServiceClient =
    *     DataObjectSearchServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -889,8 +944,9 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
           SearchDataObjectsPage> {
 
     private SearchDataObjectsPage(
-        PageContext<SearchDataObjectsRequest, SearchDataObjectsResponse, SearchResult> context,
-        SearchDataObjectsResponse response) {
+        @Nullable PageContext<SearchDataObjectsRequest, SearchDataObjectsResponse, SearchResult>
+            context,
+        @Nullable SearchDataObjectsResponse response) {
       super(context, response);
     }
 
@@ -900,14 +956,16 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
     @Override
     protected SearchDataObjectsPage createPage(
-        PageContext<SearchDataObjectsRequest, SearchDataObjectsResponse, SearchResult> context,
-        SearchDataObjectsResponse response) {
+        @Nullable PageContext<SearchDataObjectsRequest, SearchDataObjectsResponse, SearchResult>
+            context,
+        @Nullable SearchDataObjectsResponse response) {
       return new SearchDataObjectsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchDataObjectsPage> createPageAsync(
-        PageContext<SearchDataObjectsRequest, SearchDataObjectsResponse, SearchResult> context,
+        @Nullable PageContext<SearchDataObjectsRequest, SearchDataObjectsResponse, SearchResult>
+            context,
         ApiFuture<SearchDataObjectsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -922,7 +980,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
           SearchDataObjectsFixedSizeCollection> {
 
     private SearchDataObjectsFixedSizeCollection(
-        List<SearchDataObjectsPage> pages, int collectionSize) {
+        @Nullable List<SearchDataObjectsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -932,7 +990,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
     @Override
     protected SearchDataObjectsFixedSizeCollection createCollection(
-        List<SearchDataObjectsPage> pages, int collectionSize) {
+        @Nullable List<SearchDataObjectsPage> pages, int collectionSize) {
       return new SearchDataObjectsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -966,8 +1024,9 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
           QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject, QueryDataObjectsPage> {
 
     private QueryDataObjectsPage(
-        PageContext<QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject> context,
-        QueryDataObjectsResponse response) {
+        @Nullable PageContext<QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject>
+            context,
+        @Nullable QueryDataObjectsResponse response) {
       super(context, response);
     }
 
@@ -977,14 +1036,16 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
     @Override
     protected QueryDataObjectsPage createPage(
-        PageContext<QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject> context,
-        QueryDataObjectsResponse response) {
+        @Nullable PageContext<QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject>
+            context,
+        @Nullable QueryDataObjectsResponse response) {
       return new QueryDataObjectsPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryDataObjectsPage> createPageAsync(
-        PageContext<QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject> context,
+        @Nullable PageContext<QueryDataObjectsRequest, QueryDataObjectsResponse, DataObject>
+            context,
         ApiFuture<QueryDataObjectsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -999,7 +1060,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
           QueryDataObjectsFixedSizeCollection> {
 
     private QueryDataObjectsFixedSizeCollection(
-        List<QueryDataObjectsPage> pages, int collectionSize) {
+        @Nullable List<QueryDataObjectsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1009,7 +1070,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
     @Override
     protected QueryDataObjectsFixedSizeCollection createCollection(
-        List<QueryDataObjectsPage> pages, int collectionSize) {
+        @Nullable List<QueryDataObjectsPage> pages, int collectionSize) {
       return new QueryDataObjectsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1043,8 +1104,8 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1054,14 +1115,14 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1075,7 +1136,8 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1085,7 +1147,7 @@ public class DataObjectSearchServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

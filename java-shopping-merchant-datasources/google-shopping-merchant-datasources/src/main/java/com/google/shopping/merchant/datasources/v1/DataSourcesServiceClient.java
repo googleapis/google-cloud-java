@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -49,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
  *   DataSourceName name = DataSourceName.of("[ACCOUNT]", "[DATASOURCE]");
  *   DataSource response = dataSourcesServiceClient.getDataSource(name);
@@ -181,8 +182,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataSourcesServiceSettings to
  * create(). For example:
@@ -194,13 +196,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataSourcesServiceSettings dataSourcesServiceSettings =
  *     DataSourcesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataSourcesServiceClient dataSourcesServiceClient =
  *     DataSourcesServiceClient.create(dataSourcesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataSourcesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -210,11 +215,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataSourcesServiceSettings dataSourcesServiceSettings =
  *     DataSourcesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataSourcesServiceClient dataSourcesServiceClient =
  *     DataSourcesServiceClient.create(dataSourcesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataSourcesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -225,11 +233,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataSourcesServiceSettings dataSourcesServiceSettings =
  *     DataSourcesServiceSettings.newHttpJsonBuilder().build();
  * DataSourcesServiceClient dataSourcesServiceClient =
  *     DataSourcesServiceClient.create(dataSourcesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataSourcesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -237,7 +247,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DataSourcesServiceClient implements BackgroundResource {
-  private final DataSourcesServiceSettings settings;
+  private final @Nullable DataSourcesServiceSettings settings;
   private final DataSourcesServiceStub stub;
 
   /** Constructs an instance of DataSourcesServiceClient with default settings. */
@@ -277,7 +287,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DataSourcesServiceSettings getSettings() {
+  public final @Nullable DataSourcesServiceSettings getSettings() {
     return settings;
   }
 
@@ -296,7 +306,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   DataSourceName name = DataSourceName.of("[ACCOUNT]", "[DATASOURCE]");
    *   DataSource response = dataSourcesServiceClient.getDataSource(name);
@@ -307,7 +317,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    *     `accounts/{account}/dataSources/{datasource}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataSource getDataSource(DataSourceName name) {
+  public final DataSource getDataSource(@Nullable DataSourceName name) {
     GetDataSourceRequest request =
         GetDataSourceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataSource(request);
@@ -324,7 +334,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   String name = DataSourceName.of("[ACCOUNT]", "[DATASOURCE]").toString();
    *   DataSource response = dataSourcesServiceClient.getDataSource(name);
@@ -351,7 +361,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   GetDataSourceRequest request =
    *       GetDataSourceRequest.newBuilder()
@@ -370,7 +380,13 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the data source configuration for the given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataSourcesServiceSettings}.
+   *
+   * <p>Retrieves the data source configuration for the given account.
    *
    * <p>Sample code:
    *
@@ -379,7 +395,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   GetDataSourceRequest request =
    *       GetDataSourceRequest.newBuilder()
@@ -407,7 +423,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (DataSource element : dataSourcesServiceClient.listDataSources(parent).iterateAll()) {
@@ -419,7 +435,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * @param parent Required. The account to list data sources for. Format: `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataSourcesPagedResponse listDataSources(AccountName parent) {
+  public final ListDataSourcesPagedResponse listDataSources(@Nullable AccountName parent) {
     ListDataSourcesRequest request =
         ListDataSourcesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -438,7 +454,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (DataSource element : dataSourcesServiceClient.listDataSources(parent).iterateAll()) {
@@ -466,7 +482,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -498,7 +514,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -522,7 +538,14 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the configurations for data sources for the given account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Lists the configurations for data sources for the given account.
    *
    * <p>Sample code:
    *
@@ -531,7 +554,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -572,7 +595,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   DataSource dataSource = DataSource.newBuilder().build();
@@ -585,7 +608,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * @param dataSource Required. The data source to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataSource createDataSource(AccountName parent, DataSource dataSource) {
+  public final DataSource createDataSource(@Nullable AccountName parent, DataSource dataSource) {
     CreateDataSourceRequest request =
         CreateDataSourceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -606,7 +629,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   DataSource dataSource = DataSource.newBuilder().build();
@@ -637,7 +660,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   CreateDataSourceRequest request =
    *       CreateDataSourceRequest.newBuilder()
@@ -657,8 +680,15 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates the new data source configuration for the given account. This method always creates a
-   * new data source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Creates the new data source configuration for the given account. This method always creates
+   * a new data source.
    *
    * <p>Sample code:
    *
@@ -667,7 +697,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   CreateDataSourceRequest request =
    *       CreateDataSourceRequest.newBuilder()
@@ -697,7 +727,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   DataSource dataSource = DataSource.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -735,7 +765,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -755,8 +785,15 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the existing data source configuration. The fields that are set in the update mask but
-   * not provided in the resource will be deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Updates the existing data source configuration. The fields that are set in the update mask
+   * but not provided in the resource will be deleted.
    *
    * <p>Sample code:
    *
@@ -765,7 +802,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -794,7 +831,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   DataSourceName name = DataSourceName.of("[ACCOUNT]", "[DATASOURCE]");
    *   dataSourcesServiceClient.deleteDataSource(name);
@@ -805,7 +842,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    *     `accounts/{account}/dataSources/{datasource}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataSource(DataSourceName name) {
+  public final void deleteDataSource(@Nullable DataSourceName name) {
     DeleteDataSourceRequest request =
         DeleteDataSourceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDataSource(request);
@@ -822,7 +859,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   String name = DataSourceName.of("[ACCOUNT]", "[DATASOURCE]").toString();
    *   dataSourcesServiceClient.deleteDataSource(name);
@@ -849,7 +886,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   DeleteDataSourceRequest request =
    *       DeleteDataSourceRequest.newBuilder()
@@ -868,7 +905,14 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a data source from your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSourcesServiceSettings}.
+   *
+   * <p>Deletes a data source from your Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -877,7 +921,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   DeleteDataSourceRequest request =
    *       DeleteDataSourceRequest.newBuilder()
@@ -908,7 +952,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   FetchDataSourceRequest request =
    *       FetchDataSourceRequest.newBuilder()
@@ -927,7 +971,13 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Performs the data fetch immediately (even outside fetch schedule) on a data source from your
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchDataSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataSourcesServiceSettings}.
+   *
+   * <p>Performs the data fetch immediately (even outside fetch schedule) on a data source from your
    * Merchant Center Account. If you need to call this method more than once per day, you should use
    * the Products service to update your product data instead. This method only works on data
    * sources with a file input set.
@@ -939,7 +989,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSourcesServiceClient dataSourcesServiceClient = DataSourcesServiceClient.create()) {
    *   FetchDataSourceRequest request =
    *       FetchDataSourceRequest.newBuilder()
@@ -1015,8 +1065,8 @@ public class DataSourcesServiceClient implements BackgroundResource {
           ListDataSourcesRequest, ListDataSourcesResponse, DataSource, ListDataSourcesPage> {
 
     private ListDataSourcesPage(
-        PageContext<ListDataSourcesRequest, ListDataSourcesResponse, DataSource> context,
-        ListDataSourcesResponse response) {
+        @Nullable PageContext<ListDataSourcesRequest, ListDataSourcesResponse, DataSource> context,
+        @Nullable ListDataSourcesResponse response) {
       super(context, response);
     }
 
@@ -1026,14 +1076,14 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataSourcesPage createPage(
-        PageContext<ListDataSourcesRequest, ListDataSourcesResponse, DataSource> context,
-        ListDataSourcesResponse response) {
+        @Nullable PageContext<ListDataSourcesRequest, ListDataSourcesResponse, DataSource> context,
+        @Nullable ListDataSourcesResponse response) {
       return new ListDataSourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataSourcesPage> createPageAsync(
-        PageContext<ListDataSourcesRequest, ListDataSourcesResponse, DataSource> context,
+        @Nullable PageContext<ListDataSourcesRequest, ListDataSourcesResponse, DataSource> context,
         ApiFuture<ListDataSourcesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1048,7 +1098,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
           ListDataSourcesFixedSizeCollection> {
 
     private ListDataSourcesFixedSizeCollection(
-        List<ListDataSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListDataSourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1058,7 +1108,7 @@ public class DataSourcesServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataSourcesFixedSizeCollection createCollection(
-        List<ListDataSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListDataSourcesPage> pages, int collectionSize) {
       return new ListDataSourcesFixedSizeCollection(pages, collectionSize);
     }
   }

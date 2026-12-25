@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -55,7 +56,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create()) {
  *   AnnotationName name = AnnotationName.of("[PROJECT]", "[LOCATION]", "[ANNOTATION]");
@@ -82,7 +83,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCollectorAsync(CreateCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCollectorAsync(LocationName parent, Collector collector, String collectorId)
  *           <li><p> createCollectorAsync(String parent, Collector collector, String collectorId)
@@ -102,7 +103,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAnnotationAsync(CreateAnnotationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAnnotationAsync(LocationName parent, Annotation annotation)
  *           <li><p> createAnnotationAsync(String parent, Annotation annotation)
@@ -180,7 +181,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCollectorAsync(UpdateCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCollectorAsync(Collector collector, FieldMask updateMask)
  *      </ul>
@@ -199,7 +200,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCollectorAsync(DeleteCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCollectorAsync(CollectorName name)
  *           <li><p> deleteCollectorAsync(String name)
@@ -219,7 +220,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> resumeCollectorAsync(ResumeCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resumeCollectorAsync(CollectorName name)
  *           <li><p> resumeCollectorAsync(String name)
@@ -239,7 +240,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> registerCollectorAsync(RegisterCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> registerCollectorAsync(CollectorName name)
  *           <li><p> registerCollectorAsync(String name)
@@ -259,7 +260,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> pauseCollectorAsync(PauseCollectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> pauseCollectorAsync(CollectorName name)
  *           <li><p> pauseCollectorAsync(String name)
@@ -305,8 +306,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RapidMigrationAssessmentSettings to create(). For example:
@@ -318,13 +320,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
  *     RapidMigrationAssessmentSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rapidMigrationAssessmentClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -334,11 +339,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
  *     RapidMigrationAssessmentSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rapidMigrationAssessmentClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -349,11 +357,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RapidMigrationAssessmentSettings rapidMigrationAssessmentSettings =
  *     RapidMigrationAssessmentSettings.newHttpJsonBuilder().build();
  * RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
  *     RapidMigrationAssessmentClient.create(rapidMigrationAssessmentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * rapidMigrationAssessmentClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -361,7 +371,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RapidMigrationAssessmentClient implements BackgroundResource {
-  private final RapidMigrationAssessmentSettings settings;
+  private final @Nullable RapidMigrationAssessmentSettings settings;
   private final RapidMigrationAssessmentStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -411,7 +421,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final RapidMigrationAssessmentSettings getSettings() {
+  public final @Nullable RapidMigrationAssessmentSettings getSettings() {
     return settings;
   }
 
@@ -441,6 +451,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * Create a Collector to manage the on-prem appliance which collects information about Customer
    * assets.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -448,7 +468,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -462,10 +482,9 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * @param parent Required. Name of the parent (project+location).
    * @param collector Required. The resource being created.
    * @param collectorId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> createCollectorAsync(
-      LocationName parent, Collector collector, String collectorId) {
+      @Nullable LocationName parent, Collector collector, String collectorId) {
     CreateCollectorRequest request =
         CreateCollectorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -480,6 +499,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * Create a Collector to manage the on-prem appliance which collects information about Customer
    * assets.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -487,7 +516,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -501,7 +530,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * @param parent Required. Name of the parent (project+location).
    * @param collector Required. The resource being created.
    * @param collectorId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> createCollectorAsync(
       String parent, Collector collector, String collectorId) {
@@ -519,6 +547,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * Create a Collector to manage the on-prem appliance which collects information about Customer
    * assets.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -526,7 +564,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateCollectorRequest request =
@@ -541,7 +579,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> createCollectorAsync(
       CreateCollectorRequest request) {
@@ -550,7 +587,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a Collector to manage the on-prem appliance which collects information about Customer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCollectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a Collector to manage the on-prem appliance which collects information about Customer
    * assets.
    *
    * <p>Sample code:
@@ -560,7 +606,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateCollectorRequest request =
@@ -584,7 +630,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a Collector to manage the on-prem appliance which collects information about Customer
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCollectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Create a Collector to manage the on-prem appliance which collects information about Customer
    * assets.
    *
    * <p>Sample code:
@@ -594,7 +648,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateCollectorRequest request =
@@ -619,6 +673,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Creates an Annotation
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -626,7 +690,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -638,10 +702,9 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    *
    * @param parent Required. Name of the parent (project+location).
    * @param annotation Required. The resource being created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Annotation, OperationMetadata> createAnnotationAsync(
-      LocationName parent, Annotation annotation) {
+      @Nullable LocationName parent, Annotation annotation) {
     CreateAnnotationRequest request =
         CreateAnnotationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -654,6 +717,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Creates an Annotation
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -661,7 +734,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -673,7 +746,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    *
    * @param parent Required. Name of the parent (project+location).
    * @param annotation Required. The resource being created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Annotation, OperationMetadata> createAnnotationAsync(
       String parent, Annotation annotation) {
@@ -686,6 +758,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Creates an Annotation
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -693,7 +775,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateAnnotationRequest request =
@@ -707,7 +789,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Annotation, OperationMetadata> createAnnotationAsync(
       CreateAnnotationRequest request) {
@@ -716,7 +797,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Annotation
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAnnotationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an Annotation
    *
    * <p>Sample code:
    *
@@ -725,7 +815,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateAnnotationRequest request =
@@ -748,7 +838,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Annotation
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAnnotationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Creates an Annotation
    *
    * <p>Sample code:
    *
@@ -757,7 +855,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CreateAnnotationRequest request =
@@ -788,7 +886,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   AnnotationName name = AnnotationName.of("[PROJECT]", "[LOCATION]", "[ANNOTATION]");
@@ -799,7 +897,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Annotation getAnnotation(AnnotationName name) {
+  public final Annotation getAnnotation(@Nullable AnnotationName name) {
     GetAnnotationRequest request =
         GetAnnotationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAnnotation(request);
@@ -816,7 +914,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = AnnotationName.of("[PROJECT]", "[LOCATION]", "[ANNOTATION]").toString();
@@ -843,7 +941,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetAnnotationRequest request =
@@ -863,7 +961,13 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Annotation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnnotation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RapidMigrationAssessmentSettings}.
+   *
+   * <p>Gets details of a single Annotation.
    *
    * <p>Sample code:
    *
@@ -872,7 +976,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetAnnotationRequest request =
@@ -901,7 +1005,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -914,7 +1018,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * @param parent Required. Parent value for ListCollectorsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCollectorsPagedResponse listCollectors(LocationName parent) {
+  public final ListCollectorsPagedResponse listCollectors(@Nullable LocationName parent) {
     ListCollectorsRequest request =
         ListCollectorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -933,7 +1037,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -962,7 +1066,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListCollectorsRequest request =
@@ -998,7 +1102,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListCollectorsRequest request =
@@ -1025,7 +1129,14 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Collectors in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCollectors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RapidMigrationAssessmentSettings}.
+   *
+   * <p>Lists Collectors in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1034,7 +1145,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListCollectorsRequest request =
@@ -1077,7 +1188,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1088,7 +1199,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Collector getCollector(CollectorName name) {
+  public final Collector getCollector(@Nullable CollectorName name) {
     GetCollectorRequest request =
         GetCollectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCollector(request);
@@ -1105,7 +1216,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1132,7 +1243,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetCollectorRequest request =
@@ -1152,7 +1263,13 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCollector(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RapidMigrationAssessmentSettings}.
+   *
+   * <p>Gets details of a single Collector.
    *
    * <p>Sample code:
    *
@@ -1161,7 +1278,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetCollectorRequest request =
@@ -1183,6 +1300,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1190,7 +1317,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   Collector collector = Collector.newBuilder().build();
@@ -1205,7 +1332,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    *     Collector resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> updateCollectorAsync(
       Collector collector, FieldMask updateMask) {
@@ -1221,6 +1347,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1228,7 +1364,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   UpdateCollectorRequest request =
@@ -1242,7 +1378,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> updateCollectorAsync(
       UpdateCollectorRequest request) {
@@ -1251,7 +1386,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCollectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Collector.
    *
    * <p>Sample code:
    *
@@ -1260,7 +1404,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   UpdateCollectorRequest request =
@@ -1283,7 +1427,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCollectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Updates the parameters of a single Collector.
    *
    * <p>Sample code:
    *
@@ -1292,7 +1444,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   UpdateCollectorRequest request =
@@ -1317,6 +1469,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
    * final deletion through producer API.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1324,7 +1486,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1333,10 +1495,9 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> deleteCollectorAsync(
-      CollectorName name) {
+      @Nullable CollectorName name) {
     DeleteCollectorRequest request =
         DeleteCollectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteCollectorAsync(request);
@@ -1347,6 +1508,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
    * final deletion through producer API.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1354,7 +1525,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1363,7 +1534,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> deleteCollectorAsync(String name) {
     DeleteCollectorRequest request = DeleteCollectorRequest.newBuilder().setName(name).build();
@@ -1375,6 +1545,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
    * final deletion through producer API.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1382,7 +1562,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   DeleteCollectorRequest request =
@@ -1395,7 +1575,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> deleteCollectorAsync(
       DeleteCollectorRequest request) {
@@ -1404,7 +1583,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCollectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
    * final deletion through producer API.
    *
    * <p>Sample code:
@@ -1414,7 +1602,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   DeleteCollectorRequest request =
@@ -1436,7 +1624,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCollectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Deletes a single Collector - changes state of collector to "Deleting". Background jobs does
    * final deletion through producer API.
    *
    * <p>Sample code:
@@ -1446,7 +1642,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   DeleteCollectorRequest request =
@@ -1469,6 +1665,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Resumes the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1476,7 +1682,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1485,10 +1691,9 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> resumeCollectorAsync(
-      CollectorName name) {
+      @Nullable CollectorName name) {
     ResumeCollectorRequest request =
         ResumeCollectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return resumeCollectorAsync(request);
@@ -1498,6 +1703,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Resumes the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1505,7 +1720,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1514,7 +1729,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> resumeCollectorAsync(String name) {
     ResumeCollectorRequest request = ResumeCollectorRequest.newBuilder().setName(name).build();
@@ -1525,6 +1739,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Resumes the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1532,7 +1756,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ResumeCollectorRequest request =
@@ -1545,7 +1769,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> resumeCollectorAsync(
       ResumeCollectorRequest request) {
@@ -1554,7 +1777,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes the given collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code resumeCollectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Resumes the given collector.
    *
    * <p>Sample code:
    *
@@ -1563,7 +1795,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ResumeCollectorRequest request =
@@ -1585,7 +1817,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes the given collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code resumeCollectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Resumes the given collector.
    *
    * <p>Sample code:
    *
@@ -1594,7 +1834,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ResumeCollectorRequest request =
@@ -1617,6 +1857,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Registers the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1624,7 +1874,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1633,10 +1883,9 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> registerCollectorAsync(
-      CollectorName name) {
+      @Nullable CollectorName name) {
     RegisterCollectorRequest request =
         RegisterCollectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1648,6 +1897,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Registers the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1655,7 +1914,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1664,7 +1923,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> registerCollectorAsync(String name) {
     RegisterCollectorRequest request = RegisterCollectorRequest.newBuilder().setName(name).build();
@@ -1675,6 +1933,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Registers the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1682,7 +1950,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   RegisterCollectorRequest request =
@@ -1695,7 +1963,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> registerCollectorAsync(
       RegisterCollectorRequest request) {
@@ -1704,7 +1971,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the given collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code registerCollectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers the given collector.
    *
    * <p>Sample code:
    *
@@ -1713,7 +1989,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   RegisterCollectorRequest request =
@@ -1735,7 +2011,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the given collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code registerCollectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Registers the given collector.
    *
    * <p>Sample code:
    *
@@ -1744,7 +2028,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   RegisterCollectorRequest request =
@@ -1767,6 +2051,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Pauses the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1774,7 +2068,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   CollectorName name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]");
@@ -1783,10 +2077,9 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> pauseCollectorAsync(
-      CollectorName name) {
+      @Nullable CollectorName name) {
     PauseCollectorRequest request =
         PauseCollectorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return pauseCollectorAsync(request);
@@ -1796,6 +2089,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Pauses the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1803,7 +2106,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   String name = CollectorName.of("[PROJECT]", "[LOCATION]", "[COLLECTOR]").toString();
@@ -1812,7 +2115,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> pauseCollectorAsync(String name) {
     PauseCollectorRequest request = PauseCollectorRequest.newBuilder().setName(name).build();
@@ -1823,6 +2125,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
   /**
    * Pauses the given collector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1830,7 +2142,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   PauseCollectorRequest request =
@@ -1843,7 +2155,6 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collector, OperationMetadata> pauseCollectorAsync(
       PauseCollectorRequest request) {
@@ -1852,7 +2163,16 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses the given collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code pauseCollectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Pauses the given collector.
    *
    * <p>Sample code:
    *
@@ -1861,7 +2181,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   PauseCollectorRequest request =
@@ -1883,7 +2203,15 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses the given collector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code pauseCollectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RapidMigrationAssessmentSettings}.
+   *
+   * <p>Pauses the given collector.
    *
    * <p>Sample code:
    *
@@ -1892,7 +2220,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   PauseCollectorRequest request =
@@ -1922,7 +2250,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListLocationsRequest request =
@@ -1956,7 +2284,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListLocationsRequest request =
@@ -1982,7 +2310,14 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RapidMigrationAssessmentSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1991,7 +2326,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   ListLocationsRequest request =
@@ -2032,7 +2367,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2049,7 +2384,13 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RapidMigrationAssessmentSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2058,7 +2399,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RapidMigrationAssessmentClient rapidMigrationAssessmentClient =
    *     RapidMigrationAssessmentClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2132,8 +2473,8 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
           ListCollectorsRequest, ListCollectorsResponse, Collector, ListCollectorsPage> {
 
     private ListCollectorsPage(
-        PageContext<ListCollectorsRequest, ListCollectorsResponse, Collector> context,
-        ListCollectorsResponse response) {
+        @Nullable PageContext<ListCollectorsRequest, ListCollectorsResponse, Collector> context,
+        @Nullable ListCollectorsResponse response) {
       super(context, response);
     }
 
@@ -2143,14 +2484,14 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
     @Override
     protected ListCollectorsPage createPage(
-        PageContext<ListCollectorsRequest, ListCollectorsResponse, Collector> context,
-        ListCollectorsResponse response) {
+        @Nullable PageContext<ListCollectorsRequest, ListCollectorsResponse, Collector> context,
+        @Nullable ListCollectorsResponse response) {
       return new ListCollectorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCollectorsPage> createPageAsync(
-        PageContext<ListCollectorsRequest, ListCollectorsResponse, Collector> context,
+        @Nullable PageContext<ListCollectorsRequest, ListCollectorsResponse, Collector> context,
         ApiFuture<ListCollectorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2164,7 +2505,8 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
           ListCollectorsPage,
           ListCollectorsFixedSizeCollection> {
 
-    private ListCollectorsFixedSizeCollection(List<ListCollectorsPage> pages, int collectionSize) {
+    private ListCollectorsFixedSizeCollection(
+        @Nullable List<ListCollectorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2174,7 +2516,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
     @Override
     protected ListCollectorsFixedSizeCollection createCollection(
-        List<ListCollectorsPage> pages, int collectionSize) {
+        @Nullable List<ListCollectorsPage> pages, int collectionSize) {
       return new ListCollectorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2208,8 +2550,8 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2219,14 +2561,14 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2240,7 +2582,8 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2250,7 +2593,7 @@ public class RapidMigrationAssessmentClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

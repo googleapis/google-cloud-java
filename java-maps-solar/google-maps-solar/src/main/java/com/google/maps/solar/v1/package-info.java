@@ -30,7 +30,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SolarClient solarClient = SolarClient.create()) {
  *   FindClosestBuildingInsightsRequest request =
  *       FindClosestBuildingInsightsRequest.newBuilder()
@@ -38,6 +38,7 @@
  *           .setRequiredQuality(ImageryQuality.forNumber(0))
  *           .setExactQualityRequired(true)
  *           .addAllExperiments(new ArrayList<Experiment>())
+ *           .addAllAdditionalInsights(new ArrayList<AdditionalInsights>())
  *           .build();
  *   BuildingInsights response = solarClient.findClosestBuildingInsights(request);
  * }

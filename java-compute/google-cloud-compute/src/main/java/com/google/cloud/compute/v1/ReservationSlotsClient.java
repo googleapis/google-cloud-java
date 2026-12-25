@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The ReservationSlots API.
+ *
+ * <p>This client uses ReservationSlots version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -88,6 +91,25 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> GetHealth</td>
+ *      <td><p> Get health info on a reservation slot.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getHealthAsync(GetHealthReservationSlotRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> getHealthAsync(String project, String zone, String parentName, String reservationSlot)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getHealthOperationCallable()
+ *           <li><p> getHealthCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> GetVersion</td>
  *      <td><p> Allows customers to get SBOM versions of a reservation slot.</td>
  *      <td>
@@ -95,7 +117,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> getVersionAsync(GetVersionReservationSlotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> getVersionAsync(String project, String zone, String parentName, String reservationSlot, ReservationSlotsGetVersionRequest reservationSlotsGetVersionRequestResource)
  *      </ul>
@@ -133,7 +155,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAsync(UpdateReservationSlotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String zone, String parentName, String reservationSlot, ReservationSlot reservationSlotResource)
  *      </ul>
@@ -149,8 +171,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ReservationSlotsSettings to
  * create(). For example:
@@ -162,13 +185,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReservationSlotsSettings reservationSlotsSettings =
  *     ReservationSlotsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReservationSlotsClient reservationSlotsClient =
  *     ReservationSlotsClient.create(reservationSlotsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationSlotsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -178,11 +204,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReservationSlotsSettings reservationSlotsSettings =
  *     ReservationSlotsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReservationSlotsClient reservationSlotsClient =
  *     ReservationSlotsClient.create(reservationSlotsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reservationSlotsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -190,7 +219,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ReservationSlotsClient implements BackgroundResource {
-  private final ReservationSlotsSettings settings;
+  private final @Nullable ReservationSlotsSettings settings;
   private final ReservationSlotsStub stub;
 
   /** Constructs an instance of ReservationSlotsClient with default settings. */
@@ -230,7 +259,7 @@ public class ReservationSlotsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ReservationSlotsSettings getSettings() {
+  public final @Nullable ReservationSlotsSettings getSettings() {
     return settings;
   }
 
@@ -249,7 +278,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -291,7 +320,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   GetReservationSlotRequest request =
    *       GetReservationSlotRequest.newBuilder()
@@ -313,7 +342,13 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves information about the specified reservation slot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ReservationSlotsSettings}.
+   *
+   * <p>Retrieves information about the specified reservation slot.
    *
    * <p>Sample code:
    *
@@ -322,7 +357,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   GetReservationSlotRequest request =
    *       GetReservationSlotRequest.newBuilder()
@@ -344,7 +379,17 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to get SBOM versions of a reservation slot.
+   * Get health info on a reservation slot.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -353,7 +398,182 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
+   *   String project = "project-309310695";
+   *   String zone = "zone3744684";
+   *   String parentName = "parentName-244870571";
+   *   String reservationSlot = "reservationSlot-337781782";
+   *   Operation response =
+   *       reservationSlotsClient.getHealthAsync(project, zone, parentName, reservationSlot).get();
+   * }
+   * }</pre>
+   *
+   * @param project Project ID for this request.
+   * @param zone Name of the zone for this request. Zone name should conform to RFC1035.
+   * @param parentName The name of the parent reservation, parent block and parent sub-block. In the
+   *     format of
+   *     reservations/{reservation_name}/reservationBlocks/{reservation_block_name}/reservationSubBlocks/{reservation_sub_block_name}
+   * @param reservationSlot The name of the reservation slot. Name should conform to RFC1035 or be a
+   *     resource ID.
+   */
+  public final OperationFuture<Operation, Operation> getHealthAsync(
+      String project, String zone, String parentName, String reservationSlot) {
+    GetHealthReservationSlotRequest request =
+        GetHealthReservationSlotRequest.newBuilder()
+            .setProject(project)
+            .setZone(zone)
+            .setParentName(parentName)
+            .setReservationSlot(reservationSlot)
+            .build();
+    return getHealthAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Get health info on a reservation slot.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
+   *   GetHealthReservationSlotRequest request =
+   *       GetHealthReservationSlotRequest.newBuilder()
+   *           .setParentName("parentName-244870571")
+   *           .setProject("project-309310695")
+   *           .setRequestId("requestId693933066")
+   *           .setReservationSlot("reservationSlot-337781782")
+   *           .setZone("zone3744684")
+   *           .build();
+   *   Operation response = reservationSlotsClient.getHealthAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<Operation, Operation> getHealthAsync(
+      GetHealthReservationSlotRequest request) {
+    return getHealthOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code getHealthAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSlotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Get health info on a reservation slot.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
+   *   GetHealthReservationSlotRequest request =
+   *       GetHealthReservationSlotRequest.newBuilder()
+   *           .setParentName("parentName-244870571")
+   *           .setProject("project-309310695")
+   *           .setRequestId("requestId693933066")
+   *           .setReservationSlot("reservationSlot-337781782")
+   *           .setZone("zone3744684")
+   *           .build();
+   *   OperationFuture<Operation, Operation> future =
+   *       reservationSlotsClient.getHealthOperationCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<GetHealthReservationSlotRequest, Operation, Operation>
+      getHealthOperationCallable() {
+    return stub.getHealthOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code getHealthAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSlotsSettings}.
+   *
+   * <p>Get health info on a reservation slot.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
+   *   GetHealthReservationSlotRequest request =
+   *       GetHealthReservationSlotRequest.newBuilder()
+   *           .setParentName("parentName-244870571")
+   *           .setProject("project-309310695")
+   *           .setRequestId("requestId693933066")
+   *           .setReservationSlot("reservationSlot-337781782")
+   *           .setZone("zone3744684")
+   *           .build();
+   *   ApiFuture<Operation> future = reservationSlotsClient.getHealthCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetHealthReservationSlotRequest, Operation> getHealthCallable() {
+    return stub.getHealthCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Allows customers to get SBOM versions of a reservation slot.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -380,7 +600,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    * @param reservationSlot The name of the reservation slot. Name should conform to RFC1035 or be a
    *     resource ID.
    * @param reservationSlotsGetVersionRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> getVersionAsync(
       String project,
@@ -403,6 +622,16 @@ public class ReservationSlotsClient implements BackgroundResource {
   /**
    * Allows customers to get SBOM versions of a reservation slot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -410,7 +639,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   GetVersionReservationSlotRequest request =
    *       GetVersionReservationSlotRequest.newBuilder()
@@ -427,7 +656,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> getVersionAsync(
       GetVersionReservationSlotRequest request) {
@@ -436,7 +664,16 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to get SBOM versions of a reservation slot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code getVersionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSlotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Allows customers to get SBOM versions of a reservation slot.
    *
    * <p>Sample code:
    *
@@ -445,7 +682,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   GetVersionReservationSlotRequest request =
    *       GetVersionReservationSlotRequest.newBuilder()
@@ -471,7 +708,15 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows customers to get SBOM versions of a reservation slot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code getVersionAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSlotsSettings}.
+   *
+   * <p>Allows customers to get SBOM versions of a reservation slot.
    *
    * <p>Sample code:
    *
@@ -480,7 +725,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   GetVersionReservationSlotRequest request =
    *       GetVersionReservationSlotRequest.newBuilder()
@@ -513,7 +758,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -552,7 +797,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   ListReservationSlotsRequest request =
    *       ListReservationSlotsRequest.newBuilder()
@@ -562,7 +807,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setParentName("parentName-244870571")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   for (ReservationSlot element : reservationSlotsClient.list(request).iterateAll()) {
@@ -589,7 +833,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   ListReservationSlotsRequest request =
    *       ListReservationSlotsRequest.newBuilder()
@@ -599,7 +843,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setParentName("parentName-244870571")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   ApiFuture<ReservationSlot> future =
@@ -617,7 +860,14 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of reservation slots under a single reservation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReservationSlotsSettings}.
+   *
+   * <p>Retrieves a list of reservation slots under a single reservation.
    *
    * <p>Sample code:
    *
@@ -626,7 +876,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   ListReservationSlotsRequest request =
    *       ListReservationSlotsRequest.newBuilder()
@@ -636,7 +886,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setParentName("parentName-244870571")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   while (true) {
@@ -663,6 +912,16 @@ public class ReservationSlotsClient implements BackgroundResource {
   /**
    * Update a reservation slot in the specified sub-block.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -670,7 +929,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -689,7 +948,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    * @param parentName The name of the sub-block resource.
    * @param reservationSlot The name of the slot resource.
    * @param reservationSlotResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateAsync(
       String project,
@@ -712,6 +970,16 @@ public class ReservationSlotsClient implements BackgroundResource {
   /**
    * Update a reservation slot in the specified sub-block.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -719,7 +987,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   UpdateReservationSlotRequest request =
    *       UpdateReservationSlotRequest.newBuilder()
@@ -735,7 +1003,6 @@ public class ReservationSlotsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateAsync(
       UpdateReservationSlotRequest request) {
@@ -744,7 +1011,16 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a reservation slot in the specified sub-block.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSlotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a reservation slot in the specified sub-block.
    *
    * <p>Sample code:
    *
@@ -753,7 +1029,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   UpdateReservationSlotRequest request =
    *       UpdateReservationSlotRequest.newBuilder()
@@ -778,7 +1054,15 @@ public class ReservationSlotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a reservation slot in the specified sub-block.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReservationSlotsSettings}.
+   *
+   * <p>Update a reservation slot in the specified sub-block.
    *
    * <p>Sample code:
    *
@@ -787,7 +1071,7 @@ public class ReservationSlotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReservationSlotsClient reservationSlotsClient = ReservationSlotsClient.create()) {
    *   UpdateReservationSlotRequest request =
    *       UpdateReservationSlotRequest.newBuilder()
@@ -866,9 +1150,10 @@ public class ReservationSlotsClient implements BackgroundResource {
           ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot, ListPage> {
 
     private ListPage(
-        PageContext<ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot>
+        @Nullable
+            PageContext<ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot>
             context,
-        ReservationSlotsListResponse response) {
+        @Nullable ReservationSlotsListResponse response) {
       super(context, response);
     }
 
@@ -878,15 +1163,17 @@ public class ReservationSlotsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot>
+        @Nullable
+            PageContext<ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot>
             context,
-        ReservationSlotsListResponse response) {
+        @Nullable ReservationSlotsListResponse response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot>
+        @Nullable
+            PageContext<ListReservationSlotsRequest, ReservationSlotsListResponse, ReservationSlot>
             context,
         ApiFuture<ReservationSlotsListResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -901,7 +1188,7 @@ public class ReservationSlotsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -910,7 +1197,8 @@ public class ReservationSlotsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

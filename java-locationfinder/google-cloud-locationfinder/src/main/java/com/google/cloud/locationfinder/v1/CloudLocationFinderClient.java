@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
  *   CloudLocationName name = CloudLocationName.of("[PROJECT]", "[LOCATION]", "[CLOUD_LOCATION]");
  *   CloudLocation response = cloudLocationFinderClient.getCloudLocation(name);
@@ -129,8 +130,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudLocationFinderSettings to
  * create(). For example:
@@ -142,13 +144,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudLocationFinderSettings cloudLocationFinderSettings =
  *     CloudLocationFinderSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudLocationFinderClient cloudLocationFinderClient =
  *     CloudLocationFinderClient.create(cloudLocationFinderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudLocationFinderClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -158,11 +163,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudLocationFinderSettings cloudLocationFinderSettings =
  *     CloudLocationFinderSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudLocationFinderClient cloudLocationFinderClient =
  *     CloudLocationFinderClient.create(cloudLocationFinderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudLocationFinderClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -173,11 +181,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudLocationFinderSettings cloudLocationFinderSettings =
  *     CloudLocationFinderSettings.newHttpJsonBuilder().build();
  * CloudLocationFinderClient cloudLocationFinderClient =
  *     CloudLocationFinderClient.create(cloudLocationFinderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudLocationFinderClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -185,7 +195,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CloudLocationFinderClient implements BackgroundResource {
-  private final CloudLocationFinderSettings settings;
+  private final @Nullable CloudLocationFinderSettings settings;
   private final CloudLocationFinderStub stub;
 
   /** Constructs an instance of CloudLocationFinderClient with default settings. */
@@ -225,7 +235,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CloudLocationFinderSettings getSettings() {
+  public final @Nullable CloudLocationFinderSettings getSettings() {
     return settings;
   }
 
@@ -244,7 +254,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudLocation element :
@@ -258,7 +268,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    *     projects/{project}/locations/{location}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCloudLocationsPagedResponse listCloudLocations(LocationName parent) {
+  public final ListCloudLocationsPagedResponse listCloudLocations(@Nullable LocationName parent) {
     ListCloudLocationsRequest request =
         ListCloudLocationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -277,7 +287,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CloudLocation element :
@@ -308,7 +318,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   ListCloudLocationsRequest request =
    *       ListCloudLocationsRequest.newBuilder()
@@ -343,7 +353,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   ListCloudLocationsRequest request =
    *       ListCloudLocationsRequest.newBuilder()
@@ -368,7 +378,14 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists cloud locations under a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCloudLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudLocationFinderSettings}.
+   *
+   * <p>Lists cloud locations under a given project and location.
    *
    * <p>Sample code:
    *
@@ -377,7 +394,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   ListCloudLocationsRequest request =
    *       ListCloudLocationsRequest.newBuilder()
@@ -418,7 +435,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   CloudLocationName name = CloudLocationName.of("[PROJECT]", "[LOCATION]", "[CLOUD_LOCATION]");
    *   CloudLocation response = cloudLocationFinderClient.getCloudLocation(name);
@@ -428,7 +445,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CloudLocation getCloudLocation(CloudLocationName name) {
+  public final CloudLocation getCloudLocation(@Nullable CloudLocationName name) {
     GetCloudLocationRequest request =
         GetCloudLocationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCloudLocation(request);
@@ -445,7 +462,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   String name = CloudLocationName.of("[PROJECT]", "[LOCATION]", "[CLOUD_LOCATION]").toString();
    *   CloudLocation response = cloudLocationFinderClient.getCloudLocation(name);
@@ -471,7 +488,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   GetCloudLocationRequest request =
    *       GetCloudLocationRequest.newBuilder()
@@ -491,7 +508,14 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a resource containing information about a cloud location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCloudLocation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudLocationFinderSettings}.
+   *
+   * <p>Retrieves a resource containing information about a cloud location.
    *
    * <p>Sample code:
    *
@@ -500,7 +524,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   GetCloudLocationRequest request =
    *       GetCloudLocationRequest.newBuilder()
@@ -529,7 +553,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CloudLocationName sourceCloudLocation =
@@ -553,7 +577,9 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchCloudLocationsPagedResponse searchCloudLocations(
-      LocationName parent, CloudLocationName sourceCloudLocation, String query) {
+      @Nullable LocationName parent,
+      @Nullable CloudLocationName sourceCloudLocation,
+      String query) {
     SearchCloudLocationsRequest request =
         SearchCloudLocationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -575,7 +601,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String sourceCloudLocation =
@@ -599,7 +625,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchCloudLocationsPagedResponse searchCloudLocations(
-      LocationName parent, String sourceCloudLocation, String query) {
+      @Nullable LocationName parent, String sourceCloudLocation, String query) {
     SearchCloudLocationsRequest request =
         SearchCloudLocationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -620,7 +646,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CloudLocationName sourceCloudLocation =
@@ -644,7 +670,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchCloudLocationsPagedResponse searchCloudLocations(
-      String parent, CloudLocationName sourceCloudLocation, String query) {
+      String parent, @Nullable CloudLocationName sourceCloudLocation, String query) {
     SearchCloudLocationsRequest request =
         SearchCloudLocationsRequest.newBuilder()
             .setParent(parent)
@@ -666,7 +692,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String sourceCloudLocation =
@@ -711,7 +737,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   SearchCloudLocationsRequest request =
    *       SearchCloudLocationsRequest.newBuilder()
@@ -748,7 +774,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   SearchCloudLocationsRequest request =
    *       SearchCloudLocationsRequest.newBuilder()
@@ -775,7 +801,14 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for cloud locations from a given source location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCloudLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudLocationFinderSettings}.
+   *
+   * <p>Searches for cloud locations from a given source location.
    *
    * <p>Sample code:
    *
@@ -784,7 +817,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudLocationFinderClient cloudLocationFinderClient = CloudLocationFinderClient.create()) {
    *   SearchCloudLocationsRequest request =
    *       SearchCloudLocationsRequest.newBuilder()
@@ -878,8 +911,9 @@ public class CloudLocationFinderClient implements BackgroundResource {
           ListCloudLocationsPage> {
 
     private ListCloudLocationsPage(
-        PageContext<ListCloudLocationsRequest, ListCloudLocationsResponse, CloudLocation> context,
-        ListCloudLocationsResponse response) {
+        @Nullable PageContext<ListCloudLocationsRequest, ListCloudLocationsResponse, CloudLocation>
+            context,
+        @Nullable ListCloudLocationsResponse response) {
       super(context, response);
     }
 
@@ -889,14 +923,16 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
     @Override
     protected ListCloudLocationsPage createPage(
-        PageContext<ListCloudLocationsRequest, ListCloudLocationsResponse, CloudLocation> context,
-        ListCloudLocationsResponse response) {
+        @Nullable PageContext<ListCloudLocationsRequest, ListCloudLocationsResponse, CloudLocation>
+            context,
+        @Nullable ListCloudLocationsResponse response) {
       return new ListCloudLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCloudLocationsPage> createPageAsync(
-        PageContext<ListCloudLocationsRequest, ListCloudLocationsResponse, CloudLocation> context,
+        @Nullable PageContext<ListCloudLocationsRequest, ListCloudLocationsResponse, CloudLocation>
+            context,
         ApiFuture<ListCloudLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -911,7 +947,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
           ListCloudLocationsFixedSizeCollection> {
 
     private ListCloudLocationsFixedSizeCollection(
-        List<ListCloudLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListCloudLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -921,7 +957,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
     @Override
     protected ListCloudLocationsFixedSizeCollection createCollection(
-        List<ListCloudLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListCloudLocationsPage> pages, int collectionSize) {
       return new ListCloudLocationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -959,9 +995,10 @@ public class CloudLocationFinderClient implements BackgroundResource {
           SearchCloudLocationsPage> {
 
     private SearchCloudLocationsPage(
-        PageContext<SearchCloudLocationsRequest, SearchCloudLocationsResponse, CloudLocation>
+        @Nullable
+            PageContext<SearchCloudLocationsRequest, SearchCloudLocationsResponse, CloudLocation>
             context,
-        SearchCloudLocationsResponse response) {
+        @Nullable SearchCloudLocationsResponse response) {
       super(context, response);
     }
 
@@ -971,15 +1008,17 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
     @Override
     protected SearchCloudLocationsPage createPage(
-        PageContext<SearchCloudLocationsRequest, SearchCloudLocationsResponse, CloudLocation>
+        @Nullable
+            PageContext<SearchCloudLocationsRequest, SearchCloudLocationsResponse, CloudLocation>
             context,
-        SearchCloudLocationsResponse response) {
+        @Nullable SearchCloudLocationsResponse response) {
       return new SearchCloudLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchCloudLocationsPage> createPageAsync(
-        PageContext<SearchCloudLocationsRequest, SearchCloudLocationsResponse, CloudLocation>
+        @Nullable
+            PageContext<SearchCloudLocationsRequest, SearchCloudLocationsResponse, CloudLocation>
             context,
         ApiFuture<SearchCloudLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -995,7 +1034,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
           SearchCloudLocationsFixedSizeCollection> {
 
     private SearchCloudLocationsFixedSizeCollection(
-        List<SearchCloudLocationsPage> pages, int collectionSize) {
+        @Nullable List<SearchCloudLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1005,7 +1044,7 @@ public class CloudLocationFinderClient implements BackgroundResource {
 
     @Override
     protected SearchCloudLocationsFixedSizeCollection createCollection(
-        List<SearchCloudLocationsPage> pages, int collectionSize) {
+        @Nullable List<SearchCloudLocationsPage> pages, int collectionSize) {
       return new SearchCloudLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -16,7 +16,6 @@
 
 package com.google.cloud.firestore.pipeline.expressions;
 
-import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
 import com.google.cloud.Timestamp;
 import com.google.cloud.firestore.Blob;
@@ -54,7 +53,7 @@ public abstract class Expression {
   /** Constructor is package-private to prevent extension. */
   Expression() {}
 
-  private static Expression toExprOrConstant(Object o) {
+  static Expression toExprOrConstant(Object o) {
     return o instanceof Expression ? (Expression) o : new Constant(o);
   }
 
@@ -1641,35 +1640,45 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning and end of a string
-   * or blob.
+   * Creates an expression that removes a specified set of characters from the beginning and end of
+   * a string.
    *
-   * @param value The expression representing the string or blob to trim.
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param value The expression representing the string to trim.
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public static Expression trimValue(Expression value, String characters) {
     return new FunctionExpression("trim", ImmutableList.of(value, constant(characters)));
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning and end of a string
-   * or blob.
+   * Creates an expression that removes a specified set of characters from the beginning and end of
+   * a string field.
    *
-   * @param fieldName The name of the field containing the string or blob to trim.
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param fieldName The name of the field containing the string to trim.
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public static Expression trimValue(String fieldName, String characters) {
     return trimValue(field(fieldName), characters);
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning and end of a string
-   * or blob.
+   * Creates an expression that removes a specified set of characters or bytes from the beginning
+   * and end of a string or blob.
+   *
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
    *
    * @param value The expression representing the string or blob to trim.
-   * @param characters The expression representing the characters to remove.
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public static Expression trimValue(Expression value, Expression characters) {
@@ -1677,11 +1686,15 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning and end of a string
-   * or blob.
+   * Creates an expression that removes a specified set of characters or bytes from the beginning
+   * and end of a string or blob field.
+   *
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
    *
    * @param fieldName The name of the field containing the string or blob to trim.
-   * @param characters The expression representing the characters to remove.
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public static Expression trimValue(String fieldName, Expression characters) {
@@ -1709,32 +1722,45 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning of a string or blob.
+   * Creates an expression that removes a specified set of characters from the beginning of a
+   * string.
    *
-   * @param value The expression representing the string or blob to trim.
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param value The expression representing the string to trim.
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public static Expression ltrimValue(Expression value, String characters) {
     return new FunctionExpression("ltrim", ImmutableList.of(value, constant(characters)));
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning of a string or blob.
+   * Creates an expression that removes a specified set of characters from the beginning of a string
+   * field.
    *
-   * @param fieldName The name of the field containing the string or blob to trim.
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param fieldName The name of the field containing the string to trim.
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public static Expression ltrimValue(String fieldName, String characters) {
     return ltrimValue(field(fieldName), characters);
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning of a string or blob.
+   * Creates an expression that removes a specified set of characters or bytes from the beginning of
+   * a string or blob.
+   *
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
    *
    * @param value The expression representing the string or blob to trim.
-   * @param characters The expression representing the characters to remove.
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public static Expression ltrimValue(Expression value, Expression characters) {
@@ -1742,10 +1768,15 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning of a string or blob.
+   * Creates an expression that removes a specified set of characters or bytes from the beginning of
+   * a string or blob field.
+   *
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
    *
    * @param fieldName The name of the field containing the string or blob to trim.
-   * @param characters The expression representing the characters to remove.
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public static Expression ltrimValue(String fieldName, Expression characters) {
@@ -1773,32 +1804,44 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the end of a string or blob.
+   * Creates an expression that removes a specified set of characters from the end of a string.
    *
-   * @param value The expression representing the string or blob to trim.
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param value The expression representing the string to trim.
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public static Expression rtrimValue(Expression value, String characters) {
     return new FunctionExpression("rtrim", ImmutableList.of(value, constant(characters)));
   }
 
   /**
-   * Creates an expression that removes specified characters from the end of a string or blob.
+   * Creates an expression that removes a specified set of characters from the end of a string
+   * field.
    *
-   * @param fieldName The name of the field containing the string or blob to trim.
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param fieldName The name of the field containing the string to trim.
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public static Expression rtrimValue(String fieldName, String characters) {
     return rtrimValue(field(fieldName), characters);
   }
 
   /**
-   * Creates an expression that removes specified characters from the end of a string or blob.
+   * Creates an expression that removes a specified set of characters or bytes from the end of a
+   * string or blob.
+   *
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
    *
    * @param value The expression representing the string or blob to trim.
-   * @param characters The expression representing the characters to remove.
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public static Expression rtrimValue(Expression value, Expression characters) {
@@ -1806,10 +1849,15 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the end of a string or blob.
+   * Creates an expression that removes a specified set of characters or bytes from the end of a
+   * string or blob field.
+   *
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
    *
    * @param fieldName The name of the field containing the string or blob to trim.
-   * @param characters The expression representing the characters to remove.
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public static Expression rtrimValue(String fieldName, Expression characters) {
@@ -4283,7 +4331,6 @@ public abstract class Expression {
    * @param location Compute distance to this {@link GeoPoint}.
    * @return A new {@link Expression} representing the geoDistance operation.
    */
-  @BetaApi
   public static Expression geoDistance(Field field, GeoPoint location) {
     return new FunctionExpression(
         "geo_distance", java.util.Arrays.asList(field, constant(location)));
@@ -4303,7 +4350,6 @@ public abstract class Expression {
    * @param rquery Define the search query using the search domain-specific language (DSL).
    * @return A new {@link BooleanExpression} representing the documentMatches operation.
    */
-  @BetaApi
   public static BooleanExpression documentMatches(String rquery) {
     return new BooleanFunctionExpression("document_matches", constant(rquery));
   }
@@ -4356,7 +4402,6 @@ public abstract class Expression {
    *
    * @return A new {@link Expression} representing the score operation.
    */
-  @BetaApi
   public static Expression score() {
     return new FunctionExpression("score", com.google.common.collect.ImmutableList.of());
   }
@@ -4379,7 +4424,6 @@ public abstract class Expression {
    * @param rquery Define the search query using the search domain-specific language (DSL).
    * @return A new {@link Expression} representing the snippet operation.
    */
-  @BetaApi
   @InternalApi
   static Expression snippet(String fieldName, String rquery) {
     return new FunctionExpression(
@@ -4403,7 +4447,6 @@ public abstract class Expression {
    * @param rquery Define the search query using the search domain-specific language (DSL).
    * @return A new {@link Expression} representing the snippet operation.
    */
-  @BetaApi
   @InternalApi
   final Expression snippet(String rquery) {
     return new FunctionExpression(
@@ -5728,21 +5771,28 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning and end of this
-   * string or blob expression.
+   * Creates an expression that removes a specified set of characters from the beginning and end of
+   * this string expression.
    *
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public Expression trimValue(String characters) {
     return trimValue(this, characters);
   }
 
   /**
-   * Creates an expression that removes specified characters from the beginning and end of this
-   * string or blob expression.
+   * Creates an expression that removes a specified set of characters or bytes from the beginning
+   * and end of this string or blob expression.
    *
-   * @param characters The expression representing the characters to remove.
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
+   *
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public Expression trimValue(Expression characters) {
@@ -5760,21 +5810,28 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes the specified set of characters from the beginning of this
-   * string or blob expression.
+   * Creates an expression that removes a specified set of characters from the beginning of this
+   * string expression.
    *
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public Expression ltrimValue(String characters) {
     return ltrimValue(this, characters);
   }
 
   /**
-   * Creates an expression that removes the specified characters or bytes from the beginning of this
-   * string or blob expression.
+   * Creates an expression that removes a specified set of characters or bytes from the beginning of
+   * this string or blob expression.
    *
-   * @param characters The expression representing the characters or bytes to remove.
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
+   *
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public Expression ltrimValue(Expression characters) {
@@ -5791,21 +5848,28 @@ public abstract class Expression {
   }
 
   /**
-   * Creates an expression that removes the specified set of characters from the end of this string
-   * or blob expression.
+   * Creates an expression that removes a specified set of characters from the end of this string
+   * expression.
    *
-   * @param characters The characters to remove.
-   * @return A new {@link Expression} representing the trimmed string or blob.
+   * <p>The {@code characters} argument is treated as a set of characters to remove, not as a
+   * substring.
+   *
+   * @param characters A string containing the set of characters to remove (not a substring).
+   * @return A new {@link Expression} representing the trimmed string.
    */
   public Expression rtrimValue(String characters) {
     return rtrimValue(this, characters);
   }
 
   /**
-   * Creates an expression that removes the specified characters or bytes from the end of this
+   * Creates an expression that removes a specified set of characters or bytes from the end of this
    * string or blob expression.
    *
-   * @param characters The expression representing the characters or bytes to remove.
+   * <p>The {@code characters} expression is treated as a set of characters or bytes to remove, not
+   * as a substring or byte sequence.
+   *
+   * @param characters The expression representing the set of characters or bytes to remove (not a
+   *     substring or byte sequence).
    * @return A new {@link Expression} representing the trimmed string or blob.
    */
   public Expression rtrimValue(Expression characters) {

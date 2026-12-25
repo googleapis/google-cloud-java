@@ -34,6 +34,10 @@ import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.cloud.compute.v1.CalendarModeAdviceResponse;
 import com.google.cloud.compute.v1.CalendarModeAdviceRpcRequest;
+import com.google.cloud.compute.v1.CapacityAdviceResponse;
+import com.google.cloud.compute.v1.CapacityAdviceRpcRequest;
+import com.google.cloud.compute.v1.CapacityHistoryAdviceRequest;
+import com.google.cloud.compute.v1.CapacityHistoryResponse;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -43,6 +47,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -59,8 +64,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of calendarMode:
  *
  * <pre>{@code
@@ -68,7 +73,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AdviceStubSettings.Builder adviceSettingsBuilder = AdviceStubSettings.newBuilder();
  * adviceSettingsBuilder
  *     .calendarModeSettings()
@@ -89,9 +94,8 @@ import org.jspecify.annotations.NullMarked;
  * AdviceStubSettings adviceSettings = adviceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -106,11 +110,26 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
 
   private final UnaryCallSettings<CalendarModeAdviceRpcRequest, CalendarModeAdviceResponse>
       calendarModeSettings;
+  private final UnaryCallSettings<CapacityAdviceRpcRequest, CapacityAdviceResponse>
+      capacitySettings;
+  private final UnaryCallSettings<CapacityHistoryAdviceRequest, CapacityHistoryResponse>
+      capacityHistorySettings;
 
   /** Returns the object with the settings used for calls to calendarMode. */
   public UnaryCallSettings<CalendarModeAdviceRpcRequest, CalendarModeAdviceResponse>
       calendarModeSettings() {
     return calendarModeSettings;
+  }
+
+  /** Returns the object with the settings used for calls to capacity. */
+  public UnaryCallSettings<CapacityAdviceRpcRequest, CapacityAdviceResponse> capacitySettings() {
+    return capacitySettings;
+  }
+
+  /** Returns the object with the settings used for calls to capacityHistory. */
+  public UnaryCallSettings<CapacityHistoryAdviceRequest, CapacityHistoryResponse>
+      capacityHistorySettings() {
+    return capacityHistorySettings;
   }
 
   public AdviceStub createStub() throws IOException {
@@ -173,7 +192,8 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
         .setGeneratedLibToken("gapic", GaxProperties.getLibraryVersion(AdviceStubSettings.class))
         .setTransportToken(
             GaxHttpJsonProperties.getHttpJsonTokenName(),
-            GaxHttpJsonProperties.getHttpJsonVersion());
+            GaxHttpJsonProperties.getHttpJsonVersion())
+        .setApiVersionToken("2026-11-01");
   }
 
   /** Returns a new builder for this class. */
@@ -182,7 +202,7 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -195,6 +215,8 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
     super(settingsBuilder);
 
     calendarModeSettings = settingsBuilder.calendarModeSettings().build();
+    capacitySettings = settingsBuilder.capacitySettings().build();
+    capacityHistorySettings = settingsBuilder.capacityHistorySettings().build();
   }
 
   @Override
@@ -212,6 +234,10 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
     private final UnaryCallSettings.Builder<
             CalendarModeAdviceRpcRequest, CalendarModeAdviceResponse>
         calendarModeSettings;
+    private final UnaryCallSettings.Builder<CapacityAdviceRpcRequest, CapacityAdviceResponse>
+        capacitySettings;
+    private final UnaryCallSettings.Builder<CapacityHistoryAdviceRequest, CapacityHistoryResponse>
+        capacityHistorySettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -243,13 +269,16 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       calendarModeSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      capacitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      capacityHistorySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
-          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(calendarModeSettings);
+          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
+              calendarModeSettings, capacitySettings, capacityHistorySettings);
       initDefaults(this);
     }
 
@@ -257,9 +286,12 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
       super(settings);
 
       calendarModeSettings = settings.calendarModeSettings.toBuilder();
+      capacitySettings = settings.capacitySettings.toBuilder();
+      capacityHistorySettings = settings.capacityHistorySettings.toBuilder();
 
       unaryMethodSettingsBuilders =
-          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(calendarModeSettings);
+          ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
+              calendarModeSettings, capacitySettings, capacityHistorySettings);
     }
 
     private static Builder createDefault() {
@@ -277,6 +309,16 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
     private static Builder initDefaults(Builder builder) {
       builder
           .calendarModeSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
+          .capacitySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
+          .capacityHistorySettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
 
@@ -302,6 +344,18 @@ public class AdviceStubSettings extends StubSettings<AdviceStubSettings> {
     public UnaryCallSettings.Builder<CalendarModeAdviceRpcRequest, CalendarModeAdviceResponse>
         calendarModeSettings() {
       return calendarModeSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to capacity. */
+    public UnaryCallSettings.Builder<CapacityAdviceRpcRequest, CapacityAdviceResponse>
+        capacitySettings() {
+      return capacitySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to capacityHistory. */
+    public UnaryCallSettings.Builder<CapacityHistoryAdviceRequest, CapacityHistoryResponse>
+        capacityHistorySettings() {
+      return capacityHistorySettings;
     }
 
     @Override

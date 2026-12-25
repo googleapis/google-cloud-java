@@ -33,10 +33,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The StoragePoolTypes API.
+ *
+ * <p>This client uses StoragePoolTypes version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -46,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -128,8 +131,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of StoragePoolTypesSettings to
  * create(). For example:
@@ -141,13 +145,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * StoragePoolTypesSettings storagePoolTypesSettings =
  *     StoragePoolTypesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * StoragePoolTypesClient storagePoolTypesClient =
  *     StoragePoolTypesClient.create(storagePoolTypesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storagePoolTypesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -157,11 +164,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * StoragePoolTypesSettings storagePoolTypesSettings =
  *     StoragePoolTypesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * StoragePoolTypesClient storagePoolTypesClient =
  *     StoragePoolTypesClient.create(storagePoolTypesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storagePoolTypesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -169,7 +179,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class StoragePoolTypesClient implements BackgroundResource {
-  private final StoragePoolTypesSettings settings;
+  private final @Nullable StoragePoolTypesSettings settings;
   private final StoragePoolTypesStub stub;
 
   /** Constructs an instance of StoragePoolTypesClient with default settings. */
@@ -209,7 +219,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final StoragePoolTypesSettings getSettings() {
+  public final @Nullable StoragePoolTypesSettings getSettings() {
     return settings;
   }
 
@@ -231,7 +241,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, StoragePoolTypesScopedList> element :
@@ -264,7 +274,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   AggregatedListStoragePoolTypesRequest request =
    *       AggregatedListStoragePoolTypesRequest.newBuilder()
@@ -274,7 +284,6 @@ public class StoragePoolTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, StoragePoolTypesScopedList> element :
@@ -306,7 +315,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   AggregatedListStoragePoolTypesRequest request =
    *       AggregatedListStoragePoolTypesRequest.newBuilder()
@@ -316,7 +325,6 @@ public class StoragePoolTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, StoragePoolTypesScopedList>> future =
@@ -335,7 +343,14 @@ public class StoragePoolTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of storage pool types.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StoragePoolTypesSettings}.
+   *
+   * <p>Retrieves an aggregated list of storage pool types.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -347,7 +362,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   AggregatedListStoragePoolTypesRequest request =
    *       AggregatedListStoragePoolTypesRequest.newBuilder()
@@ -357,7 +372,6 @@ public class StoragePoolTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -392,7 +406,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -427,7 +441,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   GetStoragePoolTypeRequest request =
    *       GetStoragePoolTypeRequest.newBuilder()
@@ -448,7 +462,13 @@ public class StoragePoolTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified storage pool type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link StoragePoolTypesSettings}.
+   *
+   * <p>Returns the specified storage pool type.
    *
    * <p>Sample code:
    *
@@ -457,7 +477,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   GetStoragePoolTypeRequest request =
    *       GetStoragePoolTypeRequest.newBuilder()
@@ -486,7 +506,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -517,7 +537,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   ListStoragePoolTypesRequest request =
    *       ListStoragePoolTypesRequest.newBuilder()
@@ -526,7 +546,6 @@ public class StoragePoolTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   for (StoragePoolType element : storagePoolTypesClient.list(request).iterateAll()) {
@@ -553,7 +572,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   ListStoragePoolTypesRequest request =
    *       ListStoragePoolTypesRequest.newBuilder()
@@ -562,7 +581,6 @@ public class StoragePoolTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   ApiFuture<StoragePoolType> future =
@@ -580,7 +598,14 @@ public class StoragePoolTypesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of storage pool types available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StoragePoolTypesSettings}.
+   *
+   * <p>Retrieves a list of storage pool types available to the specified project.
    *
    * <p>Sample code:
    *
@@ -589,7 +614,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StoragePoolTypesClient storagePoolTypesClient = StoragePoolTypesClient.create()) {
    *   ListStoragePoolTypesRequest request =
    *       ListStoragePoolTypesRequest.newBuilder()
@@ -598,7 +623,6 @@ public class StoragePoolTypesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   while (true) {
@@ -686,12 +710,13 @@ public class StoragePoolTypesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListStoragePoolTypesRequest,
                 StoragePoolTypeAggregatedList,
                 Map.Entry<String, StoragePoolTypesScopedList>>
             context,
-        StoragePoolTypeAggregatedList response) {
+        @Nullable StoragePoolTypeAggregatedList response) {
       super(context, response);
     }
 
@@ -701,18 +726,20 @@ public class StoragePoolTypesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListStoragePoolTypesRequest,
                 StoragePoolTypeAggregatedList,
                 Map.Entry<String, StoragePoolTypesScopedList>>
             context,
-        StoragePoolTypeAggregatedList response) {
+        @Nullable StoragePoolTypeAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListStoragePoolTypesRequest,
                 StoragePoolTypeAggregatedList,
                 Map.Entry<String, StoragePoolTypesScopedList>>
@@ -730,7 +757,8 @@ public class StoragePoolTypesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -740,7 +768,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -772,8 +800,9 @@ public class StoragePoolTypesClient implements BackgroundResource {
           ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType, ListPage> {
 
     private ListPage(
-        PageContext<ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType> context,
-        StoragePoolTypeList response) {
+        @Nullable PageContext<ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType>
+            context,
+        @Nullable StoragePoolTypeList response) {
       super(context, response);
     }
 
@@ -783,14 +812,16 @@ public class StoragePoolTypesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType> context,
-        StoragePoolTypeList response) {
+        @Nullable PageContext<ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType>
+            context,
+        @Nullable StoragePoolTypeList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType> context,
+        @Nullable PageContext<ListStoragePoolTypesRequest, StoragePoolTypeList, StoragePoolType>
+            context,
         ApiFuture<StoragePoolTypeList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -804,7 +835,7 @@ public class StoragePoolTypesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -813,7 +844,8 @@ public class StoragePoolTypesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

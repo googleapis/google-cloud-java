@@ -50,6 +50,7 @@ import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.ThreadFactoryUtil;
 import com.google.cloud.spanner.TransactionContext;
 import com.google.cloud.spanner.TransactionManager;
+import com.google.cloud.spanner.TransactionManager.TransactionState;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
 import com.google.cloud.spanner.connection.AbstractStatementParser.StatementType;
 import com.google.cloud.spanner.connection.TransactionRetryListener.RetryResult;
@@ -65,15 +66,15 @@ import com.google.spanner.v1.TransactionOptions.ReadWrite.ReadLockMode;
 import io.grpc.Deadline;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.context.Scope;
+import java.lang.ref.WeakReference;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
@@ -97,11 +98,36 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
   private static final AttributeKey<Boolean> TRANSACTION_RETRIED =
       AttributeKey.booleanKey("transaction.retried");
   private static final Logger logger = Logger.getLogger(ReadWriteTransaction.class.getName());
+  private static final long KEEP_ALIVE_THREAD_TIMEOUT_SECONDS = 60L;
   private static final ThreadFactory KEEP_ALIVE_THREAD_FACTORY =
       ThreadFactoryUtil.createVirtualOrPlatformDaemonThreadFactory(
           "read-write-transaction-keep-alive", true);
-  private static final ScheduledExecutorService KEEP_ALIVE_SERVICE =
-      Executors.newSingleThreadScheduledExecutor(KEEP_ALIVE_THREAD_FACTORY);
+  private static final ScheduledThreadPoolExecutor KEEP_ALIVE_SERVICE =
+      createKeepAliveService(KEEP_ALIVE_THREAD_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+
+  /**
+   * Creates the single-threaded keep-alive executor with immediate task removal on cancel and idle
+   * core-thread expiration so finished transactions do not keep a worker thread alive.
+   */
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor createKeepAliveService(long keepAliveTime, TimeUnit timeUnit) {
+    Preconditions.checkArgument(keepAliveTime > 0, "keepAliveTime must be > 0");
+    Preconditions.checkNotNull(timeUnit, "timeUnit must not be null");
+    ScheduledThreadPoolExecutor executor =
+        new ScheduledThreadPoolExecutor(1, KEEP_ALIVE_THREAD_FACTORY);
+    executor.setRemoveOnCancelPolicy(true);
+    // Keep-alive time must be set before enabling core-thread timeout on Java 8, where the default
+    // keep-alive is 0 and allowCoreThreadTimeOut(true) otherwise throws IllegalArgumentException.
+    executor.setKeepAliveTime(keepAliveTime, timeUnit);
+    executor.allowCoreThreadTimeOut(true);
+    return executor;
+  }
+
+  @VisibleForTesting
+  static ScheduledThreadPoolExecutor getKeepAliveService() {
+    return KEEP_ALIVE_SERVICE;
+  }
+
   private static final ParsedStatement SELECT1_STATEMENT =
       AbstractStatementParser.getInstance(Dialect.GOOGLE_STANDARD_SQL)
           .parse(Statement.of("SELECT 1"));
@@ -146,12 +172,13 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
   private Savepoint autoSavepoint;
 
   private final int maxInternalRetries;
-  private final ReentrantLock abortedLock = new ReentrantLock();
+  @VisibleForTesting final ReentrantLock abortedLock = new ReentrantLock();
   private final long transactionId;
   private final DatabaseClient dbClient;
   private final TransactionOption[] transactionOptions;
   private TransactionManager txManager;
   private final boolean retryAbortsInternally;
+  private final boolean keepAbortedTransactionOpen;
   private final boolean delayTransactionStartUntilFirstWrite;
   private final boolean keepTransactionAlive;
   private final long keepAliveIntervalMillis;
@@ -206,6 +233,7 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
     private boolean useAutoSavepointsForEmulator;
     private DatabaseClient dbClient;
     private Boolean retryAbortsInternally;
+    private boolean keepAbortedTransactionOpen;
     private boolean delayTransactionStartUntilFirstWrite;
     private boolean keepTransactionAlive;
     private boolean returnCommitStats;
@@ -245,6 +273,17 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
 
     Builder setRetryAbortsInternally(boolean retryAbortsInternally) {
       this.retryAbortsInternally = retryAbortsInternally;
+      return this;
+    }
+
+    /**
+     * Configures whether {@link AbortedException}s when internal retries are disabled should leave
+     * the underlying {@link TransactionManager} and unit-of-work span open so {@link
+     * TransactionRunnerImpl} can invoke {@link #resetForRetry()} or {@link
+     * ConnectionImpl#rollbackAfterAbort(UnitOfWork)}.
+     */
+    Builder setKeepAbortedTransactionOpen(boolean keepAbortedTransactionOpen) {
+      this.keepAbortedTransactionOpen = keepAbortedTransactionOpen;
       return this;
     }
 
@@ -320,6 +359,7 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
             : 0L;
     this.keepAliveLock = this.keepTransactionAlive ? new ReentrantLock() : null;
     this.retryAbortsInternally = builder.retryAbortsInternally;
+    this.keepAbortedTransactionOpen = builder.keepAbortedTransactionOpen;
     this.savepointSupport = builder.savepointSupport;
     this.isolationLevel = Preconditions.checkNotNull(builder.isolationLevel);
     this.readLockMode = Preconditions.checkNotNull(builder.readLockMode);
@@ -461,21 +501,23 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
   }
 
   private boolean shouldPing() {
-    return isActive()
+    return getState().isActive()
+        && this.abortedException == null
         && keepAliveLock != null
         && keepTransactionAlive
         && !timedOutOrCancelled
         && rolledBackToSavepointException == null;
   }
 
-  private void maybeScheduleKeepAlivePing() {
+  @VisibleForTesting
+  void maybeScheduleKeepAlivePing() {
     if (shouldPing()) {
       keepAliveLock.lock();
       try {
-        if (keepAliveFuture == null || keepAliveFuture.isDone()) {
+        if (shouldPing() && (keepAliveFuture == null || keepAliveFuture.isDone())) {
           keepAliveFuture =
               KEEP_ALIVE_SERVICE.schedule(
-                  new KeepAliveRunnable(),
+                  new KeepAliveRunnable(this),
                   keepAliveIntervalMillis > 0
                       ? keepAliveIntervalMillis
                       : DEFAULT_KEEP_ALIVE_INTERVAL_MILLIS,
@@ -487,12 +529,26 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
     }
   }
 
+  @VisibleForTesting
+  ScheduledFuture<?> getKeepAliveFuture() {
+    if (keepAliveLock != null) {
+      keepAliveLock.lock();
+      try {
+        return keepAliveFuture;
+      } finally {
+        keepAliveLock.unlock();
+      }
+    }
+    return null;
+  }
+
   private void cancelScheduledKeepAlivePing() {
     if (keepAliveLock != null) {
       keepAliveLock.lock();
       try {
         if (keepAliveFuture != null) {
           keepAliveFuture.cancel(false);
+          keepAliveFuture = null;
         }
       } finally {
         keepAliveLock.unlock();
@@ -500,23 +556,49 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
     }
   }
 
-  private class KeepAliveRunnable implements Runnable {
+  @VisibleForTesting
+  static class KeepAliveRunnable implements Runnable {
+    final WeakReference<ReadWriteTransaction> transactionRef;
+
+    KeepAliveRunnable(ReadWriteTransaction transaction) {
+      this.transactionRef = new WeakReference<>(transaction);
+    }
+
     @Override
+    @SuppressWarnings("FutureReturnValueIgnored")
     public void run() {
-      if (shouldPing()) {
-        // Do a shoot-and-forget ping and schedule a new ping over 8 seconds after this ping has
-        // finished.
-        ApiFuture<ResultSet> future =
-            executeQueryAsync(
-                CallType.SYNC,
-                SELECT1_STATEMENT,
-                AnalyzeMode.NONE,
-                Options.tag(
-                    System.getProperty(
-                        "spanner.connection.keep_alive_query_tag",
-                        "connection.transaction-keep-alive")));
-        future.addListener(
-            ReadWriteTransaction.this::maybeScheduleKeepAlivePing, MoreExecutors.directExecutor());
+      ReadWriteTransaction transaction = transactionRef.get();
+      if (transaction != null && transaction.shouldPing()) {
+        transaction.keepAliveLock.lock();
+        transaction.keepAliveFuture = null;
+        transaction.keepAliveLock.unlock();
+        if (transaction.shouldPing()) {
+          boolean schedulePing = false;
+          if (transaction.abortedLock.tryLock()) {
+            try {
+              // Do a shoot-and-forget ping.
+              // Note: executeQueryAsync automatically adds StatementResultCallback,
+              // which calls maybeScheduleKeepAlivePing() upon completion.
+              transaction.executeQueryAsync(
+                  CallType.SYNC,
+                  SELECT1_STATEMENT,
+                  AnalyzeMode.NONE,
+                  Options.tag(
+                      System.getProperty(
+                          "spanner.connection.keep_alive_query_tag",
+                          "connection.transaction-keep-alive")));
+            } catch (Throwable t) {
+              schedulePing = true;
+            } finally {
+              transaction.abortedLock.unlock();
+            }
+          } else {
+            schedulePing = true;
+          }
+          if (schedulePing) {
+            transaction.maybeScheduleKeepAlivePing();
+          }
+        }
       }
     }
   }
@@ -547,8 +629,19 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
     return getState().isActive() || state == UnitOfWorkState.ABORTED;
   }
 
+  /**
+   * Returns the recorded {@link AbortedException} when this transaction is in {@code ABORTED}
+   * state.
+   */
+  @Nullable
+  AbortedException getAbortedException() {
+    return this.abortedException;
+  }
+
   void checkAborted() {
-    if (this.state == UnitOfWorkState.ABORTED && this.abortedException != null) {
+    // Only check abortedException and not the state, as the ABORTED state can be overwritten by a
+    // commit that is called while (or after) an asynchronous statement aborted the transaction.
+    if (this.abortedException != null) {
       if (this.abortedException instanceof AbortedDueToConcurrentModificationException) {
         throw SpannerExceptionFactory.newAbortedDueToConcurrentModificationException(
             (AbortedDueToConcurrentModificationException) this.abortedException);
@@ -704,8 +797,22 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
                 () -> {
                   checkTimedOut();
                   checkAborted();
-                  return DirectExecuteResultSet.ofResultSet(
-                      internalExecuteQuery(statement, analyzeMode, options));
+                  ResultSet queryResultSet = internalExecuteQuery(statement, analyzeMode, options);
+                  if (keepAbortedTransactionOpen) {
+                    queryResultSet =
+                        new ReplaceableForwardingResultSet(queryResultSet) {
+                          @Override
+                          public boolean next() throws SpannerException {
+                            try {
+                              return super.next();
+                            } catch (AbortedException aborted) {
+                              markAborted(aborted);
+                              throw aborted;
+                            }
+                          }
+                        };
+                  }
+                  return DirectExecuteResultSet.ofResultSet(queryResultSet);
                 },
                 SpannerGrpc.getExecuteStreamingSqlMethod());
       }
@@ -808,15 +915,23 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
               () -> {
                 checkTimedOut();
                 checkAborted();
-                if (analyzeMode == AnalyzeMode.NONE) {
-                  return Tuple.of(
-                      get(txContextFuture).executeUpdate(update.getStatement(), options), null);
+                try {
+                  if (analyzeMode == AnalyzeMode.NONE) {
+                    return Tuple.of(
+                        get(txContextFuture).executeUpdate(update.getStatement(), options), null);
+                  }
+                  ResultSet resultSet =
+                      get(txContextFuture)
+                          .analyzeUpdateStatement(
+                              update.getStatement(), analyzeMode.getQueryAnalyzeMode(), options);
+                  return Tuple.of(null, resultSet);
+                } catch (AbortedException aborted) {
+                  if (keepAbortedTransactionOpen) {
+                    this.state = UnitOfWorkState.ABORTED;
+                    this.abortedException = aborted;
+                  }
+                  throw aborted;
                 }
-                ResultSet resultSet =
-                    get(txContextFuture)
-                        .analyzeUpdateStatement(
-                            update.getStatement(), analyzeMode.getQueryAnalyzeMode(), options);
-                return Tuple.of(null, resultSet);
               },
               SpannerGrpc.getExecuteSqlMethod());
     }
@@ -876,7 +991,15 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
                 () -> {
                   checkTimedOut();
                   checkAborted();
-                  return get(txContextFuture).batchUpdate(updateStatements);
+                  try {
+                    return get(txContextFuture).batchUpdate(updateStatements);
+                  } catch (AbortedException aborted) {
+                    if (keepAbortedTransactionOpen) {
+                      this.state = UnitOfWorkState.ABORTED;
+                      this.abortedException = aborted;
+                    }
+                    throw aborted;
+                  }
                 },
                 SpannerGrpc.getExecuteBatchDmlMethod());
       }
@@ -934,6 +1057,7 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
         state = UnitOfWorkState.COMMITTED;
         res = SettableApiFuture.create();
         ((SettableApiFuture<Void>) res).set(null);
+        asyncEndUnitOfWorkSpan();
       } else if (retryAbortsInternally) {
         res =
             executeStatementAsync(
@@ -968,32 +1092,45 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
                 },
                 InterceptorsUsage.IGNORE_INTERCEPTORS,
                 ImmutableList.of(SpannerGrpc.getCommitMethod()));
+        asyncEndUnitOfWorkSpan();
       } else {
         res =
             executeStatementAsync(
                 callType,
                 COMMIT_STATEMENT,
                 () -> {
-                  checkTimedOut();
                   try {
+                    checkTimedOut();
                     Void result = commitCallable.call();
                     callback.onSuccess();
+                    if (span != null) {
+                      span.end();
+                    }
                     return result;
                   } catch (Throwable t) {
                     commitResponseFuture.setException(t);
                     callback.onFailure();
-                    state = UnitOfWorkState.COMMIT_FAILED;
-                    try {
-                      txManager.close();
-                    } catch (Throwable t2) {
-                      // Ignore.
+                    if (keepAbortedTransactionOpen && t instanceof AbortedException) {
+                      // Under TransactionRunnerImpl, leave txManager and unit-of-work span open so
+                      // resetForRetry() can reuse them or rollbackAfterAbort() can close them once.
+                      state = UnitOfWorkState.ABORTED;
+                      abortedException = (AbortedException) t;
+                    } else {
+                      state = UnitOfWorkState.COMMIT_FAILED;
+                      try {
+                        txManager.close();
+                      } catch (Throwable t2) {
+                        // Ignore.
+                      }
+                      if (span != null) {
+                        span.end();
+                      }
                     }
                     throw t;
                   }
                 },
                 SpannerGrpc.getCommitMethod());
       }
-      asyncEndUnitOfWorkSpan();
       return res;
     }
   }
@@ -1190,8 +1327,7 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
           } catch (Throwable t) {
             // ignore
           }
-          this.state = UnitOfWorkState.ABORTED;
-          this.abortedException = e;
+          markAborted(e);
           throw e;
         } catch (AbortedException abortedExceptionDuringRetry) {
           // Retry aborted, do another retry of the transaction.
@@ -1216,23 +1352,31 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
             // ignore
           }
           // Set transaction state to aborted as the retry failed.
-          this.state = UnitOfWorkState.ABORTED;
-          this.abortedException = aborted;
+          markAborted(aborted);
           // Re-throw underlying exception.
           throw e;
         }
       }
     } else {
-      try {
-        txManager.close();
-      } catch (Throwable t) {
-        // ignore
+      if (!keepAbortedTransactionOpen && txManager != null) {
+        try {
+          txManager.close();
+        } catch (Throwable t) {
+          // ignore
+        }
+        txManager = null;
       }
       // Internal retry is not enabled.
-      this.state = UnitOfWorkState.ABORTED;
-      this.abortedException = aborted;
+      markAborted(aborted);
       throw aborted;
     }
+  }
+
+  private void markAborted(AbortedException aborted) {
+    if (this.state == UnitOfWorkState.STARTED) {
+      this.state = UnitOfWorkState.ABORTED;
+    }
+    this.abortedException = aborted;
   }
 
   private void throwAbortWithRetryAttemptsExceeded() throws SpannerException {
@@ -1249,11 +1393,10 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
     } catch (Throwable t) {
       // ignore
     }
-    this.state = UnitOfWorkState.ABORTED;
-    this.abortedException =
+    markAborted(
         (AbortedException)
             SpannerExceptionFactory.newSpannerException(
-                ErrorCode.ABORTED, MAX_INTERNAL_RETRIES_EXCEEDED);
+                ErrorCode.ABORTED, MAX_INTERNAL_RETRIES_EXCEEDED));
     throw this.abortedException;
   }
 
@@ -1274,7 +1417,9 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
         @Override
         public Void call() {
           try {
-            if (state != UnitOfWorkState.ABORTED && rolledBackToSavepointException == null) {
+            if (state != UnitOfWorkState.ABORTED
+                && abortedException == null
+                && rolledBackToSavepointException == null) {
               // Make sure the transaction has actually started before we try to rollback.
               get(txContextFuture);
               txManager.rollback();
@@ -1303,21 +1448,49 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
         state == UnitOfWorkState.STARTED || state == UnitOfWorkState.ABORTED,
         "This transaction has status " + state.name());
     cancelScheduledKeepAlivePing();
+    boolean isAborted = (state == UnitOfWorkState.ABORTED) || (this.abortedException != null);
     if (updateStatusAndEndSpan) {
       state = UnitOfWorkState.ROLLED_BACK;
     }
-    if (txContextFuture != null && state != UnitOfWorkState.ABORTED) {
-      ApiFuture<Void> result =
-          executeStatementAsync(
-              callType, ROLLBACK_STATEMENT, rollbackCallable, SpannerGrpc.getRollbackMethod());
+    if (isAborted) {
       if (updateStatusAndEndSpan) {
-        // Note: We end the transaction span after executing the rollback to include the rollback in
-        // the transaction span. Even though both methods are executed asynchronously, they are both
-        // executed using the same single-threaded executor, meaning that the span will only be
-        // ended after the rollback has finished.
-        asyncEndUnitOfWorkSpan();
+        // TransactionManagerImpl.rollback() requires STARTED; close any kept-open aborted txManager
+        // to release its session and span, then end the unit-of-work span before completing.
+        return getStatementExecutor()
+            .submit(
+                () -> {
+                  if (txManager != null) {
+                    try {
+                      txManager.close();
+                    } catch (Throwable ignored) {
+                      // Ignore cleanup errors on an already-aborted transaction manager.
+                    }
+                    txManager = null;
+                  }
+                  if (span != null) {
+                    span.end();
+                  }
+                  return null;
+                });
       }
-      return result;
+      return ApiFutures.immediateFuture(null);
+    }
+    if (txContextFuture != null) {
+      return executeStatementAsync(
+          callType,
+          ROLLBACK_STATEMENT,
+          () -> {
+            try {
+              return rollbackCallable.call();
+            } finally {
+              if (updateStatusAndEndSpan && span != null) {
+                // End the unit-of-work span inside the rollback task so callers awaiting the
+                // returned future observe deterministic span completion.
+                span.end();
+              }
+            }
+          },
+          SpannerGrpc.getRollbackMethod());
     } else if (updateStatusAndEndSpan) {
       return asyncEndUnitOfWorkSpan();
     } else {
@@ -1325,9 +1498,51 @@ class ReadWriteTransaction extends AbstractMultiUseTransaction {
     }
   }
 
+  /**
+   * Resets this read/write transaction for a new attempt by {@link TransactionRunnerImpl}, reusing
+   * an aborted {@link TransactionManager} when available or closing an un-aborted manager, and
+   * clearing buffered per-attempt collections and state.
+   */
   @Override
   public void resetForRetry() {
-    txContextFuture = ApiFutures.immediateFuture(txManager.resetForRetry());
+    cancelScheduledKeepAlivePing();
+    if (txManager != null) {
+      boolean resetSucceeded = false;
+      if (state == UnitOfWorkState.ABORTED
+          || this.abortedException != null
+          || txManager.getState() == TransactionState.ABORTED) {
+        try {
+          txContextFuture = ApiFutures.immediateFuture(txManager.resetForRetry());
+          resetSucceeded = true;
+        } catch (IllegalStateException ignored) {
+          // Synthetic aborts may mark ReadWriteTransaction as ABORTED without aborting txManager.
+        }
+      }
+      if (!resetSucceeded) {
+        TransactionState managerState = txManager.getState();
+        if (managerState == TransactionState.STARTED || managerState == TransactionState.ABORTED) {
+          try {
+            txManager.close();
+          } catch (Throwable ignored) {
+            // Ignore cleanup errors when closing an un-aborted transaction manager.
+          }
+        }
+        txManager = null;
+        txContextFuture = null;
+      }
+    } else {
+      txContextFuture = null;
+    }
+    canUseSingleUseRead = false;
+    commitResponseFuture = null;
+    abortedException = null;
+    rolledBackToSavepointException = null;
+    autoSavepoint = null;
+    transactionStarted = null;
+    statements.clear();
+    mutations.clear();
+    clearSavepoints();
+    state = UnitOfWorkState.STARTED;
   }
 
   @Override

@@ -19,7 +19,6 @@ package com.google.cloud.firestore;
 import static com.google.cloud.firestore.BulkWriterOperation.DEFAULT_BACKOFF_MAX_DELAY_MS;
 import static com.google.cloud.firestore.telemetry.TraceUtil.ATTRIBUTE_KEY_DOC_COUNT;
 
-import com.google.api.core.ApiFunction;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
@@ -36,6 +35,9 @@ import com.google.cloud.firestore.v1.FirestoreSettings;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
+import com.google.firestore.v1.BatchWriteRequest;
+import com.google.firestore.v1.Write;
+import com.google.protobuf.CodedOutputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -45,6 +47,7 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 import javax.annotation.Nonnull;
@@ -89,6 +92,12 @@ public final class BulkWriter implements AutoCloseable {
 
   /** The maximum number of writes that can be in a batch containing retries. */
   public static final int RETRY_MAX_BATCH_SIZE = 10;
+
+  /**
+   * The maximum payload size in bytes for a single BatchWriteRequest (10 MiB). A single write
+   * larger than this limit is still sent in its own batch.
+   */
+  static final int MAX_BATCH_PAYLOAD_BYTES = 10 * 1024 * 1024;
 
   /**
    * The maximum number of retries that will be attempted with backoff before stopping all retry
@@ -166,14 +175,19 @@ public final class BulkWriter implements AutoCloseable {
    */
   boolean autoShutdownBulkWriterExecutor;
 
-  /** The maximum number of writes that can be in a single batch. */
-  private int maxBatchSize = MAX_BATCH_SIZE;
-
   /**
    * Lock object for all mutable state in bulk writer. BulkWriter state is accessed from the user
    * thread and via {@code bulkWriterExecutor}.
    */
   private final Object lock = new Object();
+
+  /** The maximum number of writes that can be in a single batch. */
+  @GuardedBy("lock")
+  private int maxBatchSize = MAX_BATCH_SIZE;
+
+  /** The maximum payload size in bytes for a single batch. */
+  @GuardedBy("lock")
+  private int maxBatchByteSize = MAX_BATCH_PAYLOAD_BYTES;
 
   /** Rate limiter used to throttle requests as per the 500/50/5 rule. */
   @GuardedBy("lock")
@@ -256,7 +270,6 @@ public final class BulkWriter implements AutoCloseable {
     }
     this.successExecutor = MoreExecutors.directExecutor();
     this.errorExecutor = MoreExecutors.directExecutor();
-    this.bulkCommitBatch = new BulkCommitBatch(firestore, bulkWriterExecutor, maxBatchSize);
     this.traceContext = firestore.getOptions().getTraceUtil().currentContext();
 
     if (!options.getThrottlingEnabled()) {
@@ -295,6 +308,8 @@ public final class BulkWriter implements AutoCloseable {
               RATE_LIMITER_MULTIPLIER_MILLIS,
               (int) maxRate);
     }
+
+    this.bulkCommitBatch = new BulkCommitBatch(firestore, bulkWriterExecutor, maxBatchSize);
   }
 
   /**
@@ -311,7 +326,9 @@ public final class BulkWriter implements AutoCloseable {
       @Nonnull final DocumentReference documentReference,
       @Nonnull final Map<String, Object> fields) {
     return executeWrite(
-        documentReference, OperationType.CREATE, batch -> batch.create(documentReference, fields));
+        documentReference,
+        OperationType.CREATE,
+        () -> UpdateBuilder.buildCreateWrite(firestore, documentReference, fields));
   }
 
   /**
@@ -327,7 +344,9 @@ public final class BulkWriter implements AutoCloseable {
   public ApiFuture<WriteResult> create(
       @Nonnull final DocumentReference documentReference, @Nonnull final Object pojo) {
     return executeWrite(
-        documentReference, OperationType.CREATE, batch -> batch.create(documentReference, pojo));
+        documentReference,
+        OperationType.CREATE,
+        () -> UpdateBuilder.buildCreateWrite(firestore, documentReference, pojo));
   }
 
   /**
@@ -340,7 +359,9 @@ public final class BulkWriter implements AutoCloseable {
   @Nonnull
   public ApiFuture<WriteResult> delete(@Nonnull final DocumentReference documentReference) {
     return executeWrite(
-        documentReference, OperationType.DELETE, batch -> batch.delete(documentReference));
+        documentReference,
+        OperationType.DELETE,
+        () -> UpdateBuilder.buildDeleteWrite(documentReference, Precondition.NONE));
   }
 
   /**
@@ -358,7 +379,7 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.DELETE,
-        batch -> batch.delete(documentReference, precondition));
+        () -> UpdateBuilder.buildDeleteWrite(documentReference, precondition));
   }
 
   /**
@@ -375,7 +396,11 @@ public final class BulkWriter implements AutoCloseable {
       @Nonnull final DocumentReference documentReference,
       @Nonnull final Map<String, Object> fields) {
     return executeWrite(
-        documentReference, OperationType.SET, batch -> batch.set(documentReference, fields));
+        documentReference,
+        OperationType.SET,
+        () ->
+            UpdateBuilder.buildSetWrite(
+                firestore, documentReference, fields, SetOptions.OVERWRITE));
   }
 
   /**
@@ -397,7 +422,7 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.SET,
-        batch -> batch.set(documentReference, fields, options));
+        () -> UpdateBuilder.buildSetWrite(firestore, documentReference, fields, options));
   }
 
   /**
@@ -417,7 +442,9 @@ public final class BulkWriter implements AutoCloseable {
       @Nonnull final Object pojo,
       @Nonnull final SetOptions options) {
     return executeWrite(
-        documentReference, OperationType.SET, batch -> batch.set(documentReference, pojo, options));
+        documentReference,
+        OperationType.SET,
+        () -> UpdateBuilder.buildSetWrite(firestore, documentReference, pojo, options));
   }
 
   /**
@@ -433,7 +460,10 @@ public final class BulkWriter implements AutoCloseable {
   public ApiFuture<WriteResult> set(
       @Nonnull final DocumentReference documentReference, @Nonnull final Object pojo) {
     return executeWrite(
-        documentReference, OperationType.SET, batch -> batch.set(documentReference, pojo));
+        documentReference,
+        OperationType.SET,
+        () ->
+            UpdateBuilder.buildSetWrite(firestore, documentReference, pojo, SetOptions.OVERWRITE));
   }
 
   /**
@@ -455,7 +485,11 @@ public final class BulkWriter implements AutoCloseable {
       @Nonnull final DocumentReference documentReference,
       @Nonnull final Map<String, Object> fields) {
     return executeWrite(
-        documentReference, OperationType.UPDATE, batch -> batch.update(documentReference, fields));
+        documentReference,
+        OperationType.UPDATE,
+        () ->
+            UpdateBuilder.buildUpdateWrite(
+                firestore, documentReference, fields, Precondition.exists(true)));
   }
 
   /**
@@ -481,7 +515,7 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.UPDATE,
-        batch -> batch.update(documentReference, fields, precondition));
+        () -> UpdateBuilder.buildUpdateWrite(firestore, documentReference, fields, precondition));
   }
 
   /**
@@ -509,7 +543,14 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.UPDATE,
-        batch -> batch.update(documentReference, field, value, moreFieldsAndValues));
+        () ->
+            UpdateBuilder.buildUpdateWrite(
+                firestore,
+                documentReference,
+                Precondition.exists(true),
+                field,
+                value,
+                moreFieldsAndValues));
   }
 
   /**
@@ -537,7 +578,14 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.UPDATE,
-        batch -> batch.update(documentReference, fieldPath, value, moreFieldsAndValues));
+        () ->
+            UpdateBuilder.buildUpdateWrite(
+                firestore,
+                documentReference,
+                Precondition.exists(true),
+                fieldPath,
+                value,
+                moreFieldsAndValues));
   }
 
   /**
@@ -550,6 +598,7 @@ public final class BulkWriter implements AutoCloseable {
    * by providing FieldPath objects.
    *
    * @param documentReference A reference to the document to be updated.
+   * @param precondition Precondition to enforce on this update.
    * @param field The first field to set.
    * @param value The first value to set.
    * @param moreFieldsAndValues String and Object pairs with more fields to be set.
@@ -566,7 +615,9 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.UPDATE,
-        batch -> batch.update(documentReference, precondition, field, value, moreFieldsAndValues));
+        () ->
+            UpdateBuilder.buildUpdateWrite(
+                firestore, documentReference, precondition, field, value, moreFieldsAndValues));
   }
 
   /**
@@ -596,8 +647,9 @@ public final class BulkWriter implements AutoCloseable {
     return executeWrite(
         documentReference,
         OperationType.UPDATE,
-        batch ->
-            batch.update(documentReference, precondition, fieldPath, value, moreFieldsAndValues));
+        () ->
+            UpdateBuilder.buildUpdateWrite(
+                firestore, documentReference, precondition, fieldPath, value, moreFieldsAndValues));
   }
 
   /**
@@ -607,14 +659,21 @@ public final class BulkWriter implements AutoCloseable {
   private ApiFuture<WriteResult> executeWrite(
       final DocumentReference documentReference,
       final OperationType operationType,
-      final ApiFunction<BulkCommitBatch, ApiFuture<WriteResult>> enqueueOperationOnBatchCallback) {
+      final Supplier<Write> writeBuilder) {
+    verifyNotClosed();
+    final Write write = writeBuilder.get();
+    final int wireByteSize =
+        CodedOutputStream.computeMessageSize(BatchWriteRequest.WRITES_FIELD_NUMBER, write);
+
     final BulkWriterOperation operation =
         new BulkWriterOperation(
             documentReference,
             operationType,
+            write,
+            wireByteSize,
             op -> {
               synchronized (lock) {
-                sendOperationLocked(enqueueOperationOnBatchCallback, op);
+                sendOperationLocked(op);
               }
               return null;
             },
@@ -628,6 +687,7 @@ public final class BulkWriter implements AutoCloseable {
                 return invokeUserErrorCallbackLocked(e);
               }
             });
+    final ApiFuture<WriteResult> operationFuture = operation.getFuture();
 
     synchronized (lock) {
       verifyNotClosedLocked();
@@ -638,20 +698,20 @@ public final class BulkWriter implements AutoCloseable {
       lastOperation =
           ApiFutures.transformAsync(
               lastOperation,
-              aVoid -> silenceFuture(operation.getFuture()),
+              aVoid -> silenceFuture(operationFuture),
               MoreExecutors.directExecutor());
 
       // Schedule the operation if the BulkWriter has fewer than the maximum number of allowed
       // pending operations, or add the operation to the buffer.
       if (pendingOpsCount < maxPendingOpCount) {
         pendingOpsCount++;
-        sendOperationLocked(enqueueOperationOnBatchCallback, operation);
+        sendOperationLocked(operation);
       } else {
         bufferedOperations.add(
             () -> {
               synchronized (lock) {
                 pendingOpsCount++;
-                sendOperationLocked(enqueueOperationOnBatchCallback, operation);
+                sendOperationLocked(operation);
               }
             });
       }
@@ -659,7 +719,7 @@ public final class BulkWriter implements AutoCloseable {
 
     ApiFuture<WriteResult> processedOperationFuture =
         ApiFutures.transformAsync(
-            operation.getFuture(),
+            operationFuture,
             result -> {
               synchronized (lock) {
                 pendingOpsCount--;
@@ -946,17 +1006,15 @@ public final class BulkWriter implements AutoCloseable {
 
       try (Scope ignored = span.makeCurrent()) {
         ApiFuture<Void> result = batch.bulkCommit();
-        if (!lastFlushOperation.isDone()) {
-          result.addListener(
-              () -> {
+        result.addListener(
+            () -> {
+              synchronized (lock) {
                 if (!lastFlushOperation.isDone()) {
-                  synchronized (lock) {
-                    scheduleCurrentBatchLocked();
-                  }
+                  scheduleCurrentBatchLocked();
                 }
-              },
-              MoreExecutors.directExecutor());
-        }
+              }
+            },
+            MoreExecutors.directExecutor());
         span.endAtFuture(result);
         metricsContext.recordLatencyAtFuture(MetricType.END_TO_END_LATENCY, result);
       } catch (Exception error) {
@@ -980,10 +1038,22 @@ public final class BulkWriter implements AutoCloseable {
 
   @VisibleForTesting
   void setMaxBatchSize(int size) {
-    Preconditions.checkState(
-        bulkCommitBatch.getMutationsSize() == 0, "BulkCommitBatch should be empty");
-    maxBatchSize = size;
-    bulkCommitBatch = new BulkCommitBatch(firestore, bulkWriterExecutor, size);
+    synchronized (lock) {
+      Preconditions.checkState(
+          bulkCommitBatch.getMutationsSize() == 0, "BulkCommitBatch should be empty");
+      maxBatchSize = size;
+      bulkCommitBatch = new BulkCommitBatch(firestore, bulkWriterExecutor, size);
+    }
+  }
+
+  @VisibleForTesting
+  void setMaxBatchByteSize(int size) {
+    synchronized (lock) {
+      Preconditions.checkState(
+          bulkCommitBatch.getMutationsSize() == 0, "BulkCommitBatch should be empty");
+      Preconditions.checkArgument(size > 0, "Max batch byte size must be positive");
+      maxBatchByteSize = size;
+    }
   }
 
   @VisibleForTesting
@@ -1002,35 +1072,38 @@ public final class BulkWriter implements AutoCloseable {
   }
 
   /**
-   * Schedules the provided operations on the current BulkCommitBatch. Sends the BulkCommitBatch if
+   * Schedules the provided operation on the current BulkCommitBatch. Sends the BulkCommitBatch if
    * it reaches maximum capacity.
    */
-  private void sendOperationLocked(
-      ApiFunction<BulkCommitBatch, ApiFuture<WriteResult>> enqueueOperationOnBatchCallback,
-      final BulkWriterOperation op) {
-    // A backoff duration greater than 0 implies that this batch is a retry.
-    // Retried writes are sent with a batch size of 10 in order to guarantee
-    // that the batch is under the 10MiB limit.
-    if (op.getBackoffDuration() > 0) {
-      if (bulkCommitBatch.getMutationsSize() >= RETRY_MAX_BATCH_SIZE) {
-        scheduleCurrentBatchLocked();
-      }
-      bulkCommitBatch.setMaxBatchSize(RETRY_MAX_BATCH_SIZE);
-    }
+  private void sendOperationLocked(final BulkWriterOperation op) {
+    // A backoff duration greater than 0 implies that this operation is a retry.
+    // Retried writes are capped at RETRY_MAX_BATCH_SIZE (without exceeding maxBatchSize).
+    int effectiveMaxBatchSize =
+        op.getBackoffDuration() > 0
+            ? Math.min(this.maxBatchSize, RETRY_MAX_BATCH_SIZE)
+            : this.maxBatchSize;
 
-    if (bulkCommitBatch.has(op.getDocumentReference())) {
-      // Create a new batch since the backend doesn't support batches with two writes to the same
-      // document.
+    // Flush the current batch before adding this operation if:
+    // 1. It already contains a write to the same document (the backend doesn't support batches
+    //    with two writes to the same document), OR
+    // 2. It has already reached the effective max batch size for this operation, OR
+    // 3. It is non-empty and adding this operation would exceed the payload byte budget.
+    //    An empty batch always accepts a single operation even if it exceeds maxBatchByteSize.
+    if (bulkCommitBatch.has(op.getDocumentReference())
+        || bulkCommitBatch.getMutationsSize() >= effectiveMaxBatchSize
+        || (bulkCommitBatch.getMutationsSize() > 0
+            && bulkCommitBatch.getCurrentByteSize() + op.getWireByteSize()
+                > this.maxBatchByteSize)) {
       scheduleCurrentBatchLocked();
     }
 
-    // Run the operation on the current batch and advance the `lastOperation` pointer. This
-    // ensures that `lastOperation` only resolves when both the previous and the current write
-    // resolves.
-    bulkCommitBatch.enqueueOperation(op);
-    enqueueOperationOnBatchCallback.apply(bulkCommitBatch);
+    bulkCommitBatch.setMaxBatchSize(
+        Math.min(bulkCommitBatch.getMaxBatchSize(), effectiveMaxBatchSize));
 
-    if (bulkCommitBatch.getMutationsSize() >= bulkCommitBatch.getMaxBatchSize()) {
+    bulkCommitBatch.enqueueOperation(op);
+
+    if (bulkCommitBatch.getMutationsSize() >= bulkCommitBatch.getMaxBatchSize()
+        || bulkCommitBatch.getCurrentByteSize() >= this.maxBatchByteSize) {
       scheduleCurrentBatchLocked();
     }
   }

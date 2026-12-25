@@ -21,7 +21,8 @@
  *
  * <p>======================= QuotaControllerClient =======================
  *
- * <p>Service Description: [Google Quota Control API](/service-control/overview)
+ * <p>Service Description: [Google Quota Control
+ * API](https://cloud.google.com/service-control/overview)
  *
  * <p>Allows clients to allocate and release quota against a [managed
  * service](https://cloud.google.com/service-management/reference/rpc/google.api/servicemanagement.v1#google.api.servicemanagement.v1.ManagedService).
@@ -33,7 +34,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (QuotaControllerClient quotaControllerClient = QuotaControllerClient.create()) {
  *   AllocateQuotaRequest request =
  *       AllocateQuotaRequest.newBuilder()
@@ -47,7 +48,8 @@
  *
  * <p>======================= ServiceControllerClient =======================
  *
- * <p>Service Description: [Google Service Control API](/service-control/overview)
+ * <p>Service Description: [Google Service Control
+ * API](https://cloud.google.com/service-control/overview)
  *
  * <p>Lets clients check and report operations against a [managed
  * service](https://cloud.google.com/service-management/reference/rpc/google.api/servicemanagement.v1#google.api.servicemanagement.v1.ManagedService).
@@ -59,7 +61,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ServiceControllerClient serviceControllerClient = ServiceControllerClient.create()) {
  *   CheckRequest request =
  *       CheckRequest.newBuilder()

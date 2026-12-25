@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
  *     CmsMetadataKeyServiceClient.create()) {
  *   CmsMetadataKeyName name = CmsMetadataKeyName.of("[NETWORK_CODE]", "[CMS_METADATA_KEY]");
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetCmsMetadataKey</td>
- *      <td><p> API to retrieve a `CmsMetadataKey` object.</td>
+ *      <td><p> Retrieves a `CmsMetadataKey` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListCmsMetadataKeys</td>
- *      <td><p> API to retrieve a list of `CmsMetadataKey` objects.</td>
+ *      <td><p> Lists `CmsMetadataKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -105,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchActivateCmsMetadataKeys</td>
- *      <td><p> API to activate a list of `CmsMetadataKey` objects.</td>
+ *      <td><p> Activates a list of `CmsMetadataKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -124,7 +125,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchDeactivateCmsMetadataKeys</td>
- *      <td><p> API to deactivate a list of `CmsMetadataKey` objects.</td>
+ *      <td><p> Deactivates a list of `CmsMetadataKey` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -146,8 +147,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CmsMetadataKeyServiceSettings
  * to create(). For example:
@@ -159,13 +161,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CmsMetadataKeyServiceSettings cmsMetadataKeyServiceSettings =
  *     CmsMetadataKeyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
  *     CmsMetadataKeyServiceClient.create(cmsMetadataKeyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmsMetadataKeyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -175,11 +180,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CmsMetadataKeyServiceSettings cmsMetadataKeyServiceSettings =
  *     CmsMetadataKeyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
  *     CmsMetadataKeyServiceClient.create(cmsMetadataKeyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmsMetadataKeyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -187,7 +195,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CmsMetadataKeyServiceClient implements BackgroundResource {
-  private final CmsMetadataKeyServiceSettings settings;
+  private final @Nullable CmsMetadataKeyServiceSettings settings;
   private final CmsMetadataKeyServiceStub stub;
 
   /** Constructs an instance of CmsMetadataKeyServiceClient with default settings. */
@@ -227,7 +235,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CmsMetadataKeyServiceSettings getSettings() {
+  public final @Nullable CmsMetadataKeyServiceSettings getSettings() {
     return settings;
   }
 
@@ -237,7 +245,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CmsMetadataKey` object.
+   * Retrieves a `CmsMetadataKey` object.
    *
    * <p>Sample code:
    *
@@ -246,7 +254,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   CmsMetadataKeyName name = CmsMetadataKeyName.of("[NETWORK_CODE]", "[CMS_METADATA_KEY]");
@@ -258,7 +266,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    *     `networks/{network_code}/cmsMetadataKeys/{cms_metadata_key_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CmsMetadataKey getCmsMetadataKey(CmsMetadataKeyName name) {
+  public final CmsMetadataKey getCmsMetadataKey(@Nullable CmsMetadataKeyName name) {
     GetCmsMetadataKeyRequest request =
         GetCmsMetadataKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -268,7 +276,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CmsMetadataKey` object.
+   * Retrieves a `CmsMetadataKey` object.
    *
    * <p>Sample code:
    *
@@ -277,7 +285,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   String name = CmsMetadataKeyName.of("[NETWORK_CODE]", "[CMS_METADATA_KEY]").toString();
@@ -296,7 +304,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CmsMetadataKey` object.
+   * Retrieves a `CmsMetadataKey` object.
    *
    * <p>Sample code:
    *
@@ -305,7 +313,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   GetCmsMetadataKeyRequest request =
@@ -325,7 +333,14 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `CmsMetadataKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCmsMetadataKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataKeyServiceSettings}.
+   *
+   * <p>Retrieves a `CmsMetadataKey` object.
    *
    * <p>Sample code:
    *
@@ -334,7 +349,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   GetCmsMetadataKeyRequest request =
@@ -354,7 +369,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CmsMetadataKey` objects.
+   * Lists `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -363,7 +378,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -378,7 +393,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCmsMetadataKeysPagedResponse listCmsMetadataKeys(NetworkName parent) {
+  public final ListCmsMetadataKeysPagedResponse listCmsMetadataKeys(@Nullable NetworkName parent) {
     ListCmsMetadataKeysRequest request =
         ListCmsMetadataKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -388,7 +403,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CmsMetadataKey` objects.
+   * Lists `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -397,7 +412,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -420,7 +435,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CmsMetadataKey` objects.
+   * Lists `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -429,7 +444,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   ListCmsMetadataKeysRequest request =
@@ -458,7 +473,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CmsMetadataKey` objects.
+   * Lists `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -467,7 +482,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   ListCmsMetadataKeysRequest request =
@@ -495,7 +510,14 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `CmsMetadataKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCmsMetadataKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataKeyServiceSettings}.
+   *
+   * <p>Lists `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -504,7 +526,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   ListCmsMetadataKeysRequest request =
@@ -539,7 +561,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate a list of `CmsMetadataKey` objects.
+   * Activates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -548,7 +570,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -565,7 +587,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateCmsMetadataKeysResponse batchActivateCmsMetadataKeys(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchActivateCmsMetadataKeysRequest request =
         BatchActivateCmsMetadataKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -576,7 +598,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate a list of `CmsMetadataKey` objects.
+   * Activates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -585,7 +607,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -613,7 +635,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate a list of `CmsMetadataKey` objects.
+   * Activates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -622,7 +644,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   BatchActivateCmsMetadataKeysRequest request =
@@ -645,7 +667,14 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate a list of `CmsMetadataKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateCmsMetadataKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataKeyServiceSettings}.
+   *
+   * <p>Activates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -654,7 +683,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   BatchActivateCmsMetadataKeysRequest request =
@@ -677,7 +706,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate a list of `CmsMetadataKey` objects.
+   * Deactivates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -686,7 +715,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -703,7 +732,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateCmsMetadataKeysResponse batchDeactivateCmsMetadataKeys(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchDeactivateCmsMetadataKeysRequest request =
         BatchDeactivateCmsMetadataKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -714,7 +743,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate a list of `CmsMetadataKey` objects.
+   * Deactivates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -723,7 +752,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -751,7 +780,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate a list of `CmsMetadataKey` objects.
+   * Deactivates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -760,7 +789,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   BatchDeactivateCmsMetadataKeysRequest request =
@@ -783,7 +812,14 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate a list of `CmsMetadataKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCmsMetadataKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataKeyServiceSettings}.
+   *
+   * <p>Deactivates a list of `CmsMetadataKey` objects.
    *
    * <p>Sample code:
    *
@@ -792,7 +828,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
    *     CmsMetadataKeyServiceClient.create()) {
    *   BatchDeactivateCmsMetadataKeysRequest request =
@@ -876,9 +912,10 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
           ListCmsMetadataKeysPage> {
 
     private ListCmsMetadataKeysPage(
-        PageContext<ListCmsMetadataKeysRequest, ListCmsMetadataKeysResponse, CmsMetadataKey>
+        @Nullable
+            PageContext<ListCmsMetadataKeysRequest, ListCmsMetadataKeysResponse, CmsMetadataKey>
             context,
-        ListCmsMetadataKeysResponse response) {
+        @Nullable ListCmsMetadataKeysResponse response) {
       super(context, response);
     }
 
@@ -888,15 +925,17 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
     @Override
     protected ListCmsMetadataKeysPage createPage(
-        PageContext<ListCmsMetadataKeysRequest, ListCmsMetadataKeysResponse, CmsMetadataKey>
+        @Nullable
+            PageContext<ListCmsMetadataKeysRequest, ListCmsMetadataKeysResponse, CmsMetadataKey>
             context,
-        ListCmsMetadataKeysResponse response) {
+        @Nullable ListCmsMetadataKeysResponse response) {
       return new ListCmsMetadataKeysPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCmsMetadataKeysPage> createPageAsync(
-        PageContext<ListCmsMetadataKeysRequest, ListCmsMetadataKeysResponse, CmsMetadataKey>
+        @Nullable
+            PageContext<ListCmsMetadataKeysRequest, ListCmsMetadataKeysResponse, CmsMetadataKey>
             context,
         ApiFuture<ListCmsMetadataKeysResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -912,7 +951,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
           ListCmsMetadataKeysFixedSizeCollection> {
 
     private ListCmsMetadataKeysFixedSizeCollection(
-        List<ListCmsMetadataKeysPage> pages, int collectionSize) {
+        @Nullable List<ListCmsMetadataKeysPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -922,7 +961,7 @@ public class CmsMetadataKeyServiceClient implements BackgroundResource {
 
     @Override
     protected ListCmsMetadataKeysFixedSizeCollection createCollection(
-        List<ListCmsMetadataKeysPage> pages, int collectionSize) {
+        @Nullable List<ListCmsMetadataKeysPage> pages, int collectionSize) {
       return new ListCmsMetadataKeysFixedSizeCollection(pages, collectionSize);
     }
   }

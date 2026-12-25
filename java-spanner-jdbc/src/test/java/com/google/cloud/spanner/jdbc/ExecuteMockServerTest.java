@@ -98,19 +98,22 @@ public class ExecuteMockServerTest extends AbstractMockServerTest {
               : "select * from my_table";
       dml =
           dialect == Dialect.POSTGRESQL
-              ? "/*@ lock_scanned_ranges = exclusive */ insert into my_table (id, value) values (1, 'One')"
+              ? "/*@ lock_scanned_ranges = exclusive */ insert into my_table (id, value) values (1,"
+                  + " 'One')"
               : "insert into my_table (id, value) values (1, 'One')";
       String DML_THEN_RETURN_ID =
           dml + (dialect == Dialect.POSTGRESQL ? "\nRETURNING \"id\"" : "\nTHEN RETURN `id`");
       largeDml =
           dialect == Dialect.POSTGRESQL
-              ? "/*@ lock_scanned_ranges = exclusive */ update my_table set value='new value' where true"
+              ? "/*@ lock_scanned_ranges = exclusive */ update my_table set value='new value' where"
+                  + " true"
               : "update my_table set value='new value' where true";
       String LARGE_DML_THEN_RETURN_ID =
           largeDml + (dialect == Dialect.POSTGRESQL ? "\nRETURNING \"id\"" : "\nTHEN RETURN `id`");
       dmlReturning =
           dialect == Dialect.POSTGRESQL
-              ? "/*@ lock_scanned_ranges = exclusive */ insert into my_table (id, value) values (1, 'One') RETURNING *"
+              ? "/*@ lock_scanned_ranges = exclusive */ insert into my_table (id, value) values (1,"
+                  + " 'One') RETURNING *"
               : "insert into my_table (id, value) values (1, 'One') THEN RETURN *";
       clientSideQuery =
           dialect == Dialect.POSTGRESQL ? "show spanner.readonly" : "show variable readonly";
@@ -1034,5 +1037,31 @@ public class ExecuteMockServerTest extends AbstractMockServerTest {
     assertEquals(1, mockSpanner.countRequestsOfType(ExecuteBatchDmlRequest.class));
     assertFalse(
         mockSpanner.getRequestsOfType(ExecuteBatchDmlRequest.class).get(0).getLastStatements());
+  }
+
+  @Test
+  public void testSetProtoDescriptorsFilePathUnsupported() throws SQLException {
+    if (dialect == Dialect.GOOGLE_STANDARD_SQL) {
+      try (Connection connection = createJdbcConnection();
+          Statement statement = connection.createStatement()) {
+        SQLException setException =
+            assertThrows(
+                SQLException.class,
+                () -> statement.execute("SET PROTO_DESCRIPTORS_FILE_PATH = 'descriptors.pb'"));
+        assertEquals(Code.INVALID_ARGUMENT.getNumber(), setException.getErrorCode());
+        assertTrue(
+            setException.getMessage().contains("SET PROTO_DESCRIPTORS_FILE_PATH is not supported"));
+
+        SQLException showException =
+            assertThrows(
+                SQLException.class,
+                () -> statement.execute("SHOW VARIABLE PROTO_DESCRIPTORS_FILE_PATH"));
+        assertEquals(Code.INVALID_ARGUMENT.getNumber(), showException.getErrorCode());
+        assertTrue(
+            showException
+                .getMessage()
+                .contains("SHOW VARIABLE PROTO_DESCRIPTORS_FILE_PATH is not supported"));
+      }
+    }
   }
 }

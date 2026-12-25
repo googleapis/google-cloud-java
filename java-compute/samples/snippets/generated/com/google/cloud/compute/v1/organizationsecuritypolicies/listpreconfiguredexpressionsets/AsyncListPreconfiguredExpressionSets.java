@@ -33,7 +33,7 @@ public class AsyncListPreconfiguredExpressionSets {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (OrganizationSecurityPoliciesClient organizationSecurityPoliciesClient =
         OrganizationSecurityPoliciesClient.create()) {
       ListPreconfiguredExpressionSetsOrganizationSecurityPoliciesRequest request =
@@ -43,7 +43,6 @@ public class AsyncListPreconfiguredExpressionSets {
               .setOrderBy("orderBy-1207110587")
               .setPageToken("pageToken873572522")
               .setParentId("parentId1175162725")
-              .setReturnPartialSuccess(true)
               .build();
       ApiFuture<SecurityPoliciesListPreconfiguredExpressionSetsResponse> future =
           organizationSecurityPoliciesClient

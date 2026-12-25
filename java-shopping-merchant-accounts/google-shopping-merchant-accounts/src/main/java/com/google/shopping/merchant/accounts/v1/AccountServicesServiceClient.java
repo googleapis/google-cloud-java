@@ -33,10 +33,16 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support AccountService API.
+ *
+ * <p>For more information, see [Account
+ * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships) and
+ * [Account service
+ * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -46,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create()) {
  *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -166,8 +172,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccountServicesServiceSettings
  * to create(). For example:
@@ -179,13 +186,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccountServicesServiceSettings accountServicesServiceSettings =
  *     AccountServicesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create(accountServicesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountServicesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -195,11 +205,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccountServicesServiceSettings accountServicesServiceSettings =
  *     AccountServicesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create(accountServicesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountServicesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -210,11 +223,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccountServicesServiceSettings accountServicesServiceSettings =
  *     AccountServicesServiceSettings.newHttpJsonBuilder().build();
  * AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create(accountServicesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountServicesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -222,7 +237,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccountServicesServiceClient implements BackgroundResource {
-  private final AccountServicesServiceSettings settings;
+  private final @Nullable AccountServicesServiceSettings settings;
   private final AccountServicesServiceStub stub;
 
   /** Constructs an instance of AccountServicesServiceClient with default settings. */
@@ -263,7 +278,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AccountServicesServiceSettings getSettings() {
+  public final @Nullable AccountServicesServiceSettings getSettings() {
     return settings;
   }
 
@@ -282,7 +297,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -294,7 +309,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    *     `accounts/{account}/services/{service}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccountService getAccountService(AccountServiceName name) {
+  public final AccountService getAccountService(@Nullable AccountServiceName name) {
     GetAccountServiceRequest request =
         GetAccountServiceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -313,7 +328,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]").toString();
@@ -341,7 +356,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   GetAccountServiceRequest request =
@@ -361,7 +376,14 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve an account service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccountService(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountServicesServiceSettings}.
+   *
+   * <p>Retrieve an account service.
    *
    * <p>Sample code:
    *
@@ -370,7 +392,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   GetAccountServiceRequest request =
@@ -399,7 +421,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -414,7 +436,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccountServicesPagedResponse listAccountServices(AccountName parent) {
+  public final ListAccountServicesPagedResponse listAccountServices(@Nullable AccountName parent) {
     ListAccountServicesRequest request =
         ListAccountServicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -433,7 +455,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -465,7 +487,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ListAccountServicesRequest request =
@@ -500,7 +522,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ListAccountServicesRequest request =
@@ -525,7 +547,14 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List account services for the specified accounts. Supports filtering.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountServicesServiceSettings}.
+   *
+   * <p>List account services for the specified accounts. Supports filtering.
    *
    * <p>Sample code:
    *
@@ -534,7 +563,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ListAccountServicesRequest request =
@@ -575,7 +604,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -595,7 +624,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AccountService proposeAccountService(
-      AccountName parent, String provider, AccountService accountService) {
+      @Nullable AccountName parent, String provider, AccountService accountService) {
     ProposeAccountServiceRequest request =
         ProposeAccountServiceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -616,7 +645,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -657,7 +686,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ProposeAccountServiceRequest request =
@@ -679,7 +708,14 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Propose an account service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code proposeAccountService(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountServicesServiceSettings}.
+   *
+   * <p>Propose an account service.
    *
    * <p>Sample code:
    *
@@ -688,7 +724,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ProposeAccountServiceRequest request =
@@ -720,7 +756,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -732,7 +768,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    *     `accounts/{account}/services/{service}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccountService approveAccountService(AccountServiceName name) {
+  public final AccountService approveAccountService(@Nullable AccountServiceName name) {
     ApproveAccountServiceRequest request =
         ApproveAccountServiceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -751,7 +787,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]").toString();
@@ -780,7 +816,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ApproveAccountServiceRequest request =
@@ -800,7 +836,14 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approve an account service proposal.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code approveAccountService(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountServicesServiceSettings}.
+   *
+   * <p>Approve an account service proposal.
    *
    * <p>Sample code:
    *
@@ -809,7 +852,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ApproveAccountServiceRequest request =
@@ -839,7 +882,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -851,7 +894,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    *     `accounts/{account}/services/{service}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void rejectAccountService(AccountServiceName name) {
+  public final void rejectAccountService(@Nullable AccountServiceName name) {
     RejectAccountServiceRequest request =
         RejectAccountServiceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -870,7 +913,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]").toString();
@@ -899,7 +942,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   RejectAccountServiceRequest request =
@@ -919,7 +962,14 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reject an account service (both proposed and approve services can be rejected).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rejectAccountService(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountServicesServiceSettings}.
+   *
+   * <p>Reject an account service (both proposed and approve services can be rejected).
    *
    * <p>Sample code:
    *
@@ -928,7 +978,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   RejectAccountServiceRequest request =
@@ -1009,9 +1059,10 @@ public class AccountServicesServiceClient implements BackgroundResource {
           ListAccountServicesPage> {
 
     private ListAccountServicesPage(
-        PageContext<ListAccountServicesRequest, ListAccountServicesResponse, AccountService>
+        @Nullable
+            PageContext<ListAccountServicesRequest, ListAccountServicesResponse, AccountService>
             context,
-        ListAccountServicesResponse response) {
+        @Nullable ListAccountServicesResponse response) {
       super(context, response);
     }
 
@@ -1021,15 +1072,17 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountServicesPage createPage(
-        PageContext<ListAccountServicesRequest, ListAccountServicesResponse, AccountService>
+        @Nullable
+            PageContext<ListAccountServicesRequest, ListAccountServicesResponse, AccountService>
             context,
-        ListAccountServicesResponse response) {
+        @Nullable ListAccountServicesResponse response) {
       return new ListAccountServicesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountServicesPage> createPageAsync(
-        PageContext<ListAccountServicesRequest, ListAccountServicesResponse, AccountService>
+        @Nullable
+            PageContext<ListAccountServicesRequest, ListAccountServicesResponse, AccountService>
             context,
         ApiFuture<ListAccountServicesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1045,7 +1098,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
           ListAccountServicesFixedSizeCollection> {
 
     private ListAccountServicesFixedSizeCollection(
-        List<ListAccountServicesPage> pages, int collectionSize) {
+        @Nullable List<ListAccountServicesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1055,7 +1108,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountServicesFixedSizeCollection createCollection(
-        List<ListAccountServicesPage> pages, int collectionSize) {
+        @Nullable List<ListAccountServicesPage> pages, int collectionSize) {
       return new ListAccountServicesFixedSizeCollection(pages, collectionSize);
     }
   }

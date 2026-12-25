@@ -33,13 +33,14 @@ public class AsyncGet {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (GlobalForwardingRulesClient globalForwardingRulesClient =
         GlobalForwardingRulesClient.create()) {
       GetGlobalForwardingRuleRequest request =
           GetGlobalForwardingRuleRequest.newBuilder()
               .setForwardingRule("forwardingRule-1429104743")
               .setProject("project-309310695")
+              .setView("view3619493")
               .build();
       ApiFuture<ForwardingRule> future =
           globalForwardingRulesClient.getCallable().futureCall(request);

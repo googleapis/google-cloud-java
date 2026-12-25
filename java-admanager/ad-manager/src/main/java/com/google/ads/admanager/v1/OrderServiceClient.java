@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
  *   OrderName name = OrderName.of("[NETWORK_CODE]", "[ORDER]");
  *   Order response = orderServiceClient.getOrder(name);
@@ -64,7 +65,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetOrder</td>
- *      <td><p> API to retrieve an Order object.</td>
+ *      <td><p> Retrieves an `Order` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -83,10 +84,9 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListOrders</td>
- *      <td><p> API to retrieve a list of `Order` objects.
+ *      <td><p> Lists `Order` objects.
  * <p>  Fields used for literal matching in filter string:
  * <ul>
- * <li>  `order_id`
  * <li>  `display_name`
  * <li>  `external_order_id`
  * </ul></td>
@@ -107,13 +107,293 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> BatchCreateOrders</td>
+ *      <td><p> Creates `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchCreateOrders(NetworkName parent, List&lt;CreateOrderRequest&gt; requests)
+ *           <li><p> batchCreateOrders(String parent, List&lt;CreateOrderRequest&gt; requests)
+ *           <li><p> batchCreateOrders(BatchCreateOrdersRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchCreateOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchUpdateOrders</td>
+ *      <td><p> Batch updates `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchUpdateOrders(NetworkName parent, List&lt;UpdateOrderRequest&gt; requests)
+ *           <li><p> batchUpdateOrders(String parent, List&lt;UpdateOrderRequest&gt; requests)
+ *           <li><p> batchUpdateOrders(BatchUpdateOrdersRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchUpdateOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchApproveOrders</td>
+ *      <td><p> Approves a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchApproveOrders(BatchApproveOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchApproveOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchApproveOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchApproveOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchSubmitOrdersForApproval</td>
+ *      <td><p> Submits a list of `Order` objects for approval.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchSubmitOrdersForApproval(BatchSubmitOrdersForApprovalRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchSubmitOrdersForApproval(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchSubmitOrdersForApproval(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchSubmitOrdersForApprovalCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchSubmitOrdersForApprovalWithoutReservationChanges</td>
+ *      <td><p> Submits a list of `Order` objects for approval without changing reservation status.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchSubmitOrdersForApprovalWithoutReservationChanges(BatchSubmitOrdersForApprovalWithoutReservationChangesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchSubmitOrdersForApprovalWithoutReservationChanges(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchSubmitOrdersForApprovalWithoutReservationChanges(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchSubmitOrdersForApprovalWithoutReservationChangesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchPauseOrders</td>
+ *      <td><p> Pauses a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchPauseOrders(BatchPauseOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchPauseOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchPauseOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchPauseOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchResumeOrders</td>
+ *      <td><p> Resumes a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchResumeOrders(BatchResumeOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchResumeOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchResumeOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchResumeOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchApproveOrdersWithoutReservation</td>
+ *      <td><p> Approves a list of `Order` objects without changing reservation status.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchApproveOrdersWithoutReservation(BatchApproveOrdersWithoutReservationRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchApproveOrdersWithoutReservation(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchApproveOrdersWithoutReservation(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchApproveOrdersWithoutReservationCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchArchiveOrders</td>
+ *      <td><p> Archives a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchArchiveOrders(BatchArchiveOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchArchiveOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchArchiveOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchArchiveOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchUnarchiveOrders</td>
+ *      <td><p> Unarchives a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchUnarchiveOrders(BatchUnarchiveOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchUnarchiveOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchUnarchiveOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchUnarchiveOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchDeleteOrders</td>
+ *      <td><p> Deletes a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchDeleteOrders(BatchDeleteOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchDeleteOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchDeleteOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchDeleteOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchDisapproveOrders</td>
+ *      <td><p> Disapproves a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchDisapproveOrders(BatchDisapproveOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchDisapproveOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchDisapproveOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchDisapproveOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchDisapproveOrdersWithoutReservationChanges</td>
+ *      <td><p> Disapproves a list of `Order` objects without changing reservation status.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchDisapproveOrdersWithoutReservationChanges(BatchDisapproveOrdersWithoutReservationChangesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchDisapproveOrdersWithoutReservationChanges(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchDisapproveOrdersWithoutReservationChanges(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchDisapproveOrdersWithoutReservationChangesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchRetractOrders</td>
+ *      <td><p> Retracts a list of `Order` objects.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchRetractOrders(BatchRetractOrdersRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchRetractOrders(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchRetractOrders(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchRetractOrdersCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchRetractOrdersWithoutReservationChanges</td>
+ *      <td><p> Retracts a list of `Order` objects without changing reservation status.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchRetractOrdersWithoutReservationChanges(BatchRetractOrdersWithoutReservationChangesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchRetractOrdersWithoutReservationChanges(NetworkName parent, List&lt;String&gt; names)
+ *           <li><p> batchRetractOrdersWithoutReservationChanges(String parent, List&lt;String&gt; names)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchRetractOrdersWithoutReservationChangesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OrderServiceSettings to
  * create(). For example:
@@ -125,12 +405,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrderServiceSettings orderServiceSettings =
  *     OrderServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrderServiceClient orderServiceClient = OrderServiceClient.create(orderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orderServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -140,10 +423,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrderServiceSettings orderServiceSettings =
  *     OrderServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrderServiceClient orderServiceClient = OrderServiceClient.create(orderServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * orderServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -151,7 +437,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OrderServiceClient implements BackgroundResource {
-  private final OrderServiceSettings settings;
+  private final @Nullable OrderServiceSettings settings;
   private final OrderServiceStub stub;
 
   /** Constructs an instance of OrderServiceClient with default settings. */
@@ -190,7 +476,7 @@ public class OrderServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OrderServiceSettings getSettings() {
+  public final @Nullable OrderServiceSettings getSettings() {
     return settings;
   }
 
@@ -200,7 +486,7 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an Order object.
+   * Retrieves an `Order` object.
    *
    * <p>Sample code:
    *
@@ -209,7 +495,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   OrderName name = OrderName.of("[NETWORK_CODE]", "[ORDER]");
    *   Order response = orderServiceClient.getOrder(name);
@@ -220,7 +506,7 @@ public class OrderServiceClient implements BackgroundResource {
    *     `networks/{network_code}/orders/{order_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Order getOrder(OrderName name) {
+  public final Order getOrder(@Nullable OrderName name) {
     GetOrderRequest request =
         GetOrderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getOrder(request);
@@ -228,7 +514,7 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an Order object.
+   * Retrieves an `Order` object.
    *
    * <p>Sample code:
    *
@@ -237,7 +523,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   String name = OrderName.of("[NETWORK_CODE]", "[ORDER]").toString();
    *   Order response = orderServiceClient.getOrder(name);
@@ -255,7 +541,7 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an Order object.
+   * Retrieves an `Order` object.
    *
    * <p>Sample code:
    *
@@ -264,7 +550,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   GetOrderRequest request =
    *       GetOrderRequest.newBuilder()
@@ -283,7 +569,13 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an Order object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrder(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link OrderServiceSettings}.
+   *
+   * <p>Retrieves an `Order` object.
    *
    * <p>Sample code:
    *
@@ -292,7 +584,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   GetOrderRequest request =
    *       GetOrderRequest.newBuilder()
@@ -310,12 +602,11 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Order` objects.
+   * Lists `Order` objects.
    *
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -327,7 +618,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Order element : orderServiceClient.listOrders(parent).iterateAll()) {
@@ -340,7 +631,7 @@ public class OrderServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOrdersPagedResponse listOrders(NetworkName parent) {
+  public final ListOrdersPagedResponse listOrders(@Nullable NetworkName parent) {
     ListOrdersRequest request =
         ListOrdersRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listOrders(request);
@@ -348,12 +639,11 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Order` objects.
+   * Lists `Order` objects.
    *
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -365,7 +655,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Order element : orderServiceClient.listOrders(parent).iterateAll()) {
@@ -385,12 +675,11 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Order` objects.
+   * Lists `Order` objects.
    *
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -402,7 +691,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   ListOrdersRequest request =
    *       ListOrdersRequest.newBuilder()
@@ -428,12 +717,11 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Order` objects.
+   * Lists `Order` objects.
    *
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -445,7 +733,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   ListOrdersRequest request =
    *       ListOrdersRequest.newBuilder()
@@ -470,12 +758,18 @@ public class OrderServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Order` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Lists `Order` objects.
    *
    * <p>Fields used for literal matching in filter string:
    *
    * <ul>
-   *   <li>`order_id`
    *   <li>`display_name`
    *   <li>`external_order_id`
    * </ul>
@@ -487,7 +781,7 @@ public class OrderServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
    *   ListOrdersRequest request =
    *       ListOrdersRequest.newBuilder()
@@ -515,6 +809,2068 @@ public class OrderServiceClient implements BackgroundResource {
    */
   public final UnaryCallable<ListOrdersRequest, ListOrdersResponse> listOrdersCallable() {
     return stub.listOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<CreateOrderRequest> requests = new ArrayList<>();
+   *   BatchCreateOrdersResponse response = orderServiceClient.batchCreateOrders(parent, requests);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `Orders` will be created. Format:
+   *     `networks/{network_code}` The parent field in the CreateOrderRequest must match this field.
+   * @param requests Required. The `Order` objects to create. A maximum of 100 objects can be
+   *     created in a batch.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchCreateOrdersResponse batchCreateOrders(
+      @Nullable NetworkName parent, List<CreateOrderRequest> requests) {
+    BatchCreateOrdersRequest request =
+        BatchCreateOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllRequests(requests)
+            .build();
+    return batchCreateOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<CreateOrderRequest> requests = new ArrayList<>();
+   *   BatchCreateOrdersResponse response = orderServiceClient.batchCreateOrders(parent, requests);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `Orders` will be created. Format:
+   *     `networks/{network_code}` The parent field in the CreateOrderRequest must match this field.
+   * @param requests Required. The `Order` objects to create. A maximum of 100 objects can be
+   *     created in a batch.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchCreateOrdersResponse batchCreateOrders(
+      String parent, List<CreateOrderRequest> requests) {
+    BatchCreateOrdersRequest request =
+        BatchCreateOrdersRequest.newBuilder().setParent(parent).addAllRequests(requests).build();
+    return batchCreateOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchCreateOrdersRequest request =
+   *       BatchCreateOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllRequests(new ArrayList<CreateOrderRequest>())
+   *           .build();
+   *   BatchCreateOrdersResponse response = orderServiceClient.batchCreateOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchCreateOrdersResponse batchCreateOrders(BatchCreateOrdersRequest request) {
+    return batchCreateOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Creates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchCreateOrdersRequest request =
+   *       BatchCreateOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllRequests(new ArrayList<CreateOrderRequest>())
+   *           .build();
+   *   ApiFuture<BatchCreateOrdersResponse> future =
+   *       orderServiceClient.batchCreateOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchCreateOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchCreateOrdersRequest, BatchCreateOrdersResponse>
+      batchCreateOrdersCallable() {
+    return stub.batchCreateOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch updates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<UpdateOrderRequest> requests = new ArrayList<>();
+   *   BatchUpdateOrdersResponse response = orderServiceClient.batchUpdateOrders(parent, requests);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `Orders` will be updated. Format:
+   *     `networks/{network_code}` The parent field in the UpdateOrderRequest must match this field.
+   * @param requests Required. The `Order` objects to update. A maximum of 100 objects can be
+   *     updated in a batch.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchUpdateOrdersResponse batchUpdateOrders(
+      @Nullable NetworkName parent, List<UpdateOrderRequest> requests) {
+    BatchUpdateOrdersRequest request =
+        BatchUpdateOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllRequests(requests)
+            .build();
+    return batchUpdateOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch updates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<UpdateOrderRequest> requests = new ArrayList<>();
+   *   BatchUpdateOrdersResponse response = orderServiceClient.batchUpdateOrders(parent, requests);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent resource where `Orders` will be updated. Format:
+   *     `networks/{network_code}` The parent field in the UpdateOrderRequest must match this field.
+   * @param requests Required. The `Order` objects to update. A maximum of 100 objects can be
+   *     updated in a batch.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchUpdateOrdersResponse batchUpdateOrders(
+      String parent, List<UpdateOrderRequest> requests) {
+    BatchUpdateOrdersRequest request =
+        BatchUpdateOrdersRequest.newBuilder().setParent(parent).addAllRequests(requests).build();
+    return batchUpdateOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch updates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchUpdateOrdersRequest request =
+   *       BatchUpdateOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllRequests(new ArrayList<UpdateOrderRequest>())
+   *           .build();
+   *   BatchUpdateOrdersResponse response = orderServiceClient.batchUpdateOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchUpdateOrdersResponse batchUpdateOrders(BatchUpdateOrdersRequest request) {
+    return batchUpdateOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Batch updates `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchUpdateOrdersRequest request =
+   *       BatchUpdateOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllRequests(new ArrayList<UpdateOrderRequest>())
+   *           .build();
+   *   ApiFuture<BatchUpdateOrdersResponse> future =
+   *       orderServiceClient.batchUpdateOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchUpdateOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchUpdateOrdersRequest, BatchUpdateOrdersResponse>
+      batchUpdateOrdersCallable() {
+    return stub.batchUpdateOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Approves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchApproveOrdersResponse response = orderServiceClient.batchApproveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to approve. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApproveOrdersResponse batchApproveOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchApproveOrdersRequest request =
+        BatchApproveOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchApproveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Approves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchApproveOrdersResponse response = orderServiceClient.batchApproveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to approve. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApproveOrdersResponse batchApproveOrders(String parent, List<String> names) {
+    BatchApproveOrdersRequest request =
+        BatchApproveOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchApproveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Approves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchApproveOrdersRequest request =
+   *       BatchApproveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
+   *           .build();
+   *   BatchApproveOrdersResponse response = orderServiceClient.batchApproveOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApproveOrdersResponse batchApproveOrders(BatchApproveOrdersRequest request) {
+    return batchApproveOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchApproveOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Approves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchApproveOrdersRequest request =
+   *       BatchApproveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
+   *           .build();
+   *   ApiFuture<BatchApproveOrdersResponse> future =
+   *       orderServiceClient.batchApproveOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchApproveOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
+      batchApproveOrdersCallable() {
+    return stub.batchApproveOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Submits a list of `Order` objects for approval.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchSubmitOrdersForApprovalResponse response =
+   *       orderServiceClient.batchSubmitOrdersForApproval(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to submit for approval. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchSubmitOrdersForApprovalResponse batchSubmitOrdersForApproval(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchSubmitOrdersForApprovalRequest request =
+        BatchSubmitOrdersForApprovalRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchSubmitOrdersForApproval(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Submits a list of `Order` objects for approval.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchSubmitOrdersForApprovalResponse response =
+   *       orderServiceClient.batchSubmitOrdersForApproval(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to submit for approval. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchSubmitOrdersForApprovalResponse batchSubmitOrdersForApproval(
+      String parent, List<String> names) {
+    BatchSubmitOrdersForApprovalRequest request =
+        BatchSubmitOrdersForApprovalRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchSubmitOrdersForApproval(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Submits a list of `Order` objects for approval.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchSubmitOrdersForApprovalRequest request =
+   *       BatchSubmitOrdersForApprovalRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
+   *           .build();
+   *   BatchSubmitOrdersForApprovalResponse response =
+   *       orderServiceClient.batchSubmitOrdersForApproval(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchSubmitOrdersForApprovalResponse batchSubmitOrdersForApproval(
+      BatchSubmitOrdersForApprovalRequest request) {
+    return batchSubmitOrdersForApprovalCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchSubmitOrdersForApproval(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Submits a list of `Order` objects for approval.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchSubmitOrdersForApprovalRequest request =
+   *       BatchSubmitOrdersForApprovalRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
+   *           .build();
+   *   ApiFuture<BatchSubmitOrdersForApprovalResponse> future =
+   *       orderServiceClient.batchSubmitOrdersForApprovalCallable().futureCall(request);
+   *   // Do something.
+   *   BatchSubmitOrdersForApprovalResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
+      batchSubmitOrdersForApprovalCallable() {
+    return stub.batchSubmitOrdersForApprovalCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Submits a list of `Order` objects for approval without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchSubmitOrdersForApprovalWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchSubmitOrdersForApprovalWithoutReservationChanges(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to submit for approval. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchSubmitOrdersForApprovalWithoutReservationChangesResponse
+      batchSubmitOrdersForApprovalWithoutReservationChanges(
+          @Nullable NetworkName parent, List<String> names) {
+    BatchSubmitOrdersForApprovalWithoutReservationChangesRequest request =
+        BatchSubmitOrdersForApprovalWithoutReservationChangesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchSubmitOrdersForApprovalWithoutReservationChanges(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Submits a list of `Order` objects for approval without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchSubmitOrdersForApprovalWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchSubmitOrdersForApprovalWithoutReservationChanges(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to submit for approval. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchSubmitOrdersForApprovalWithoutReservationChangesResponse
+      batchSubmitOrdersForApprovalWithoutReservationChanges(String parent, List<String> names) {
+    BatchSubmitOrdersForApprovalWithoutReservationChangesRequest request =
+        BatchSubmitOrdersForApprovalWithoutReservationChangesRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchSubmitOrdersForApprovalWithoutReservationChanges(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Submits a list of `Order` objects for approval without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchSubmitOrdersForApprovalWithoutReservationChangesRequest request =
+   *       BatchSubmitOrdersForApprovalWithoutReservationChangesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchSubmitOrdersForApprovalWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchSubmitOrdersForApprovalWithoutReservationChanges(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchSubmitOrdersForApprovalWithoutReservationChangesResponse
+      batchSubmitOrdersForApprovalWithoutReservationChanges(
+          BatchSubmitOrdersForApprovalWithoutReservationChangesRequest request) {
+    return batchSubmitOrdersForApprovalWithoutReservationChangesCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchSubmitOrdersForApprovalWithoutReservationChanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Submits a list of `Order` objects for approval without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchSubmitOrdersForApprovalWithoutReservationChangesRequest request =
+   *       BatchSubmitOrdersForApprovalWithoutReservationChangesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchSubmitOrdersForApprovalWithoutReservationChangesResponse> future =
+   *       orderServiceClient
+   *           .batchSubmitOrdersForApprovalWithoutReservationChangesCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   BatchSubmitOrdersForApprovalWithoutReservationChangesResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
+          BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
+      batchSubmitOrdersForApprovalWithoutReservationChangesCallable() {
+    return stub.batchSubmitOrdersForApprovalWithoutReservationChangesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Pauses a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchPauseOrdersResponse response = orderServiceClient.batchPauseOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to pause. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchPauseOrdersResponse batchPauseOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchPauseOrdersRequest request =
+        BatchPauseOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchPauseOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Pauses a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchPauseOrdersResponse response = orderServiceClient.batchPauseOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to pause. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchPauseOrdersResponse batchPauseOrders(String parent, List<String> names) {
+    BatchPauseOrdersRequest request =
+        BatchPauseOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchPauseOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Pauses a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchPauseOrdersRequest request =
+   *       BatchPauseOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchPauseOrdersResponse response = orderServiceClient.batchPauseOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchPauseOrdersResponse batchPauseOrders(BatchPauseOrdersRequest request) {
+    return batchPauseOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchPauseOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Pauses a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchPauseOrdersRequest request =
+   *       BatchPauseOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchPauseOrdersResponse> future =
+   *       orderServiceClient.batchPauseOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchPauseOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchPauseOrdersRequest, BatchPauseOrdersResponse>
+      batchPauseOrdersCallable() {
+    return stub.batchPauseOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Resumes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchResumeOrdersResponse response = orderServiceClient.batchResumeOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to resume. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchResumeOrdersResponse batchResumeOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchResumeOrdersRequest request =
+        BatchResumeOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchResumeOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Resumes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchResumeOrdersResponse response = orderServiceClient.batchResumeOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to resume. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchResumeOrdersResponse batchResumeOrders(String parent, List<String> names) {
+    BatchResumeOrdersRequest request =
+        BatchResumeOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchResumeOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Resumes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchResumeOrdersRequest request =
+   *       BatchResumeOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
+   *           .build();
+   *   BatchResumeOrdersResponse response = orderServiceClient.batchResumeOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchResumeOrdersResponse batchResumeOrders(BatchResumeOrdersRequest request) {
+    return batchResumeOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchResumeOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Resumes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchResumeOrdersRequest request =
+   *       BatchResumeOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .setSkipInventoryCheck(true)
+   *           .setAllowOverbook(true)
+   *           .build();
+   *   ApiFuture<BatchResumeOrdersResponse> future =
+   *       orderServiceClient.batchResumeOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchResumeOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
+      batchResumeOrdersCallable() {
+    return stub.batchResumeOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Approves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchApproveOrdersWithoutReservationResponse response =
+   *       orderServiceClient.batchApproveOrdersWithoutReservation(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to approve. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApproveOrdersWithoutReservationResponse batchApproveOrdersWithoutReservation(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchApproveOrdersWithoutReservationRequest request =
+        BatchApproveOrdersWithoutReservationRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchApproveOrdersWithoutReservation(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Approves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchApproveOrdersWithoutReservationResponse response =
+   *       orderServiceClient.batchApproveOrdersWithoutReservation(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to approve. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApproveOrdersWithoutReservationResponse batchApproveOrdersWithoutReservation(
+      String parent, List<String> names) {
+    BatchApproveOrdersWithoutReservationRequest request =
+        BatchApproveOrdersWithoutReservationRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchApproveOrdersWithoutReservation(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Approves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchApproveOrdersWithoutReservationRequest request =
+   *       BatchApproveOrdersWithoutReservationRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchApproveOrdersWithoutReservationResponse response =
+   *       orderServiceClient.batchApproveOrdersWithoutReservation(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApproveOrdersWithoutReservationResponse batchApproveOrdersWithoutReservation(
+      BatchApproveOrdersWithoutReservationRequest request) {
+    return batchApproveOrdersWithoutReservationCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchApproveOrdersWithoutReservation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Approves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchApproveOrdersWithoutReservationRequest request =
+   *       BatchApproveOrdersWithoutReservationRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchApproveOrdersWithoutReservationResponse> future =
+   *       orderServiceClient.batchApproveOrdersWithoutReservationCallable().futureCall(request);
+   *   // Do something.
+   *   BatchApproveOrdersWithoutReservationResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchApproveOrdersWithoutReservationRequest, BatchApproveOrdersWithoutReservationResponse>
+      batchApproveOrdersWithoutReservationCallable() {
+    return stub.batchApproveOrdersWithoutReservationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Archives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchArchiveOrdersResponse response = orderServiceClient.batchArchiveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to archive. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchArchiveOrdersResponse batchArchiveOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchArchiveOrdersRequest request =
+        BatchArchiveOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchArchiveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Archives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchArchiveOrdersResponse response = orderServiceClient.batchArchiveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to archive. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchArchiveOrdersResponse batchArchiveOrders(String parent, List<String> names) {
+    BatchArchiveOrdersRequest request =
+        BatchArchiveOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchArchiveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Archives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchArchiveOrdersRequest request =
+   *       BatchArchiveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchArchiveOrdersResponse response = orderServiceClient.batchArchiveOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchArchiveOrdersResponse batchArchiveOrders(BatchArchiveOrdersRequest request) {
+    return batchArchiveOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchArchiveOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Archives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchArchiveOrdersRequest request =
+   *       BatchArchiveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchArchiveOrdersResponse> future =
+   *       orderServiceClient.batchArchiveOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchArchiveOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchArchiveOrdersRequest, BatchArchiveOrdersResponse>
+      batchArchiveOrdersCallable() {
+    return stub.batchArchiveOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Unarchives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchUnarchiveOrdersResponse response =
+   *       orderServiceClient.batchUnarchiveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to extract. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchUnarchiveOrdersResponse batchUnarchiveOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchUnarchiveOrdersRequest request =
+        BatchUnarchiveOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchUnarchiveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Unarchives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchUnarchiveOrdersResponse response =
+   *       orderServiceClient.batchUnarchiveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to extract. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchUnarchiveOrdersResponse batchUnarchiveOrders(
+      String parent, List<String> names) {
+    BatchUnarchiveOrdersRequest request =
+        BatchUnarchiveOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchUnarchiveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Unarchives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchUnarchiveOrdersRequest request =
+   *       BatchUnarchiveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchUnarchiveOrdersResponse response = orderServiceClient.batchUnarchiveOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchUnarchiveOrdersResponse batchUnarchiveOrders(
+      BatchUnarchiveOrdersRequest request) {
+    return batchUnarchiveOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUnarchiveOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Unarchives a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchUnarchiveOrdersRequest request =
+   *       BatchUnarchiveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchUnarchiveOrdersResponse> future =
+   *       orderServiceClient.batchUnarchiveOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchUnarchiveOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchUnarchiveOrdersRequest, BatchUnarchiveOrdersResponse>
+      batchUnarchiveOrdersCallable() {
+    return stub.batchUnarchiveOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchDeleteOrdersResponse response = orderServiceClient.batchDeleteOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to delete. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDeleteOrdersResponse batchDeleteOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchDeleteOrdersRequest request =
+        BatchDeleteOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchDeleteOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchDeleteOrdersResponse response = orderServiceClient.batchDeleteOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to delete. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDeleteOrdersResponse batchDeleteOrders(String parent, List<String> names) {
+    BatchDeleteOrdersRequest request =
+        BatchDeleteOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchDeleteOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Deletes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchDeleteOrdersRequest request =
+   *       BatchDeleteOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchDeleteOrdersResponse response = orderServiceClient.batchDeleteOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDeleteOrdersResponse batchDeleteOrders(BatchDeleteOrdersRequest request) {
+    return batchDeleteOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Deletes a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchDeleteOrdersRequest request =
+   *       BatchDeleteOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchDeleteOrdersResponse> future =
+   *       orderServiceClient.batchDeleteOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchDeleteOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchDeleteOrdersRequest, BatchDeleteOrdersResponse>
+      batchDeleteOrdersCallable() {
+    return stub.batchDeleteOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Disapproves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchDisapproveOrdersResponse response =
+   *       orderServiceClient.batchDisapproveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to disapprove. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDisapproveOrdersResponse batchDisapproveOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchDisapproveOrdersRequest request =
+        BatchDisapproveOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchDisapproveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Disapproves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchDisapproveOrdersResponse response =
+   *       orderServiceClient.batchDisapproveOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to disapprove. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDisapproveOrdersResponse batchDisapproveOrders(
+      String parent, List<String> names) {
+    BatchDisapproveOrdersRequest request =
+        BatchDisapproveOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchDisapproveOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Disapproves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchDisapproveOrdersRequest request =
+   *       BatchDisapproveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchDisapproveOrdersResponse response = orderServiceClient.batchDisapproveOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDisapproveOrdersResponse batchDisapproveOrders(
+      BatchDisapproveOrdersRequest request) {
+    return batchDisapproveOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDisapproveOrders(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Disapproves a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchDisapproveOrdersRequest request =
+   *       BatchDisapproveOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchDisapproveOrdersResponse> future =
+   *       orderServiceClient.batchDisapproveOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchDisapproveOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchDisapproveOrdersRequest, BatchDisapproveOrdersResponse>
+      batchDisapproveOrdersCallable() {
+    return stub.batchDisapproveOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Disapproves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchDisapproveOrdersWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchDisapproveOrdersWithoutReservationChanges(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to disapprove without reservation
+   *     changes. Format: `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDisapproveOrdersWithoutReservationChangesResponse
+      batchDisapproveOrdersWithoutReservationChanges(
+          @Nullable NetworkName parent, List<String> names) {
+    BatchDisapproveOrdersWithoutReservationChangesRequest request =
+        BatchDisapproveOrdersWithoutReservationChangesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchDisapproveOrdersWithoutReservationChanges(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Disapproves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchDisapproveOrdersWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchDisapproveOrdersWithoutReservationChanges(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to disapprove without reservation
+   *     changes. Format: `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDisapproveOrdersWithoutReservationChangesResponse
+      batchDisapproveOrdersWithoutReservationChanges(String parent, List<String> names) {
+    BatchDisapproveOrdersWithoutReservationChangesRequest request =
+        BatchDisapproveOrdersWithoutReservationChangesRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchDisapproveOrdersWithoutReservationChanges(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Disapproves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchDisapproveOrdersWithoutReservationChangesRequest request =
+   *       BatchDisapproveOrdersWithoutReservationChangesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchDisapproveOrdersWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchDisapproveOrdersWithoutReservationChanges(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchDisapproveOrdersWithoutReservationChangesResponse
+      batchDisapproveOrdersWithoutReservationChanges(
+          BatchDisapproveOrdersWithoutReservationChangesRequest request) {
+    return batchDisapproveOrdersWithoutReservationChangesCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDisapproveOrdersWithoutReservationChanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Disapproves a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchDisapproveOrdersWithoutReservationChangesRequest request =
+   *       BatchDisapproveOrdersWithoutReservationChangesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchDisapproveOrdersWithoutReservationChangesResponse> future =
+   *       orderServiceClient
+   *           .batchDisapproveOrdersWithoutReservationChangesCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   BatchDisapproveOrdersWithoutReservationChangesResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchDisapproveOrdersWithoutReservationChangesRequest,
+          BatchDisapproveOrdersWithoutReservationChangesResponse>
+      batchDisapproveOrdersWithoutReservationChangesCallable() {
+    return stub.batchDisapproveOrdersWithoutReservationChangesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retracts a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchRetractOrdersResponse response = orderServiceClient.batchRetractOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to retract. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchRetractOrdersResponse batchRetractOrders(
+      @Nullable NetworkName parent, List<String> names) {
+    BatchRetractOrdersRequest request =
+        BatchRetractOrdersRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchRetractOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retracts a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchRetractOrdersResponse response = orderServiceClient.batchRetractOrders(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to retract. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchRetractOrdersResponse batchRetractOrders(String parent, List<String> names) {
+    BatchRetractOrdersRequest request =
+        BatchRetractOrdersRequest.newBuilder().setParent(parent).addAllNames(names).build();
+    return batchRetractOrders(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retracts a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchRetractOrdersRequest request =
+   *       BatchRetractOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchRetractOrdersResponse response = orderServiceClient.batchRetractOrders(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchRetractOrdersResponse batchRetractOrders(BatchRetractOrdersRequest request) {
+    return batchRetractOrdersCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchRetractOrders(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Retracts a list of `Order` objects.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchRetractOrdersRequest request =
+   *       BatchRetractOrdersRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchRetractOrdersResponse> future =
+   *       orderServiceClient.batchRetractOrdersCallable().futureCall(request);
+   *   // Do something.
+   *   BatchRetractOrdersResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchRetractOrdersRequest, BatchRetractOrdersResponse>
+      batchRetractOrdersCallable() {
+    return stub.batchRetractOrdersCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retracts a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
+   *   List<String> names = new ArrayList<>();
+   *   BatchRetractOrdersWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchRetractOrdersWithoutReservationChanges(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to retract. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchRetractOrdersWithoutReservationChangesResponse
+      batchRetractOrdersWithoutReservationChanges(
+          @Nullable NetworkName parent, List<String> names) {
+    BatchRetractOrdersWithoutReservationChangesRequest request =
+        BatchRetractOrdersWithoutReservationChangesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .addAllNames(names)
+            .build();
+    return batchRetractOrdersWithoutReservationChanges(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retracts a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
+   *   List<String> names = new ArrayList<>();
+   *   BatchRetractOrdersWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchRetractOrdersWithoutReservationChanges(parent, names);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of Orders. Format:
+   *     `networks/{network_code}`
+   * @param names Required. The resource names of the orders to retract. Format:
+   *     `networks/{network_code}/orders/{order_id}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchRetractOrdersWithoutReservationChangesResponse
+      batchRetractOrdersWithoutReservationChanges(String parent, List<String> names) {
+    BatchRetractOrdersWithoutReservationChangesRequest request =
+        BatchRetractOrdersWithoutReservationChangesRequest.newBuilder()
+            .setParent(parent)
+            .addAllNames(names)
+            .build();
+    return batchRetractOrdersWithoutReservationChanges(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retracts a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchRetractOrdersWithoutReservationChangesRequest request =
+   *       BatchRetractOrdersWithoutReservationChangesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   BatchRetractOrdersWithoutReservationChangesResponse response =
+   *       orderServiceClient.batchRetractOrdersWithoutReservationChanges(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchRetractOrdersWithoutReservationChangesResponse
+      batchRetractOrdersWithoutReservationChanges(
+          BatchRetractOrdersWithoutReservationChangesRequest request) {
+    return batchRetractOrdersWithoutReservationChangesCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchRetractOrdersWithoutReservationChanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrderServiceSettings}.
+   *
+   * <p>Retracts a list of `Order` objects without changing reservation status.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
+   *   BatchRetractOrdersWithoutReservationChangesRequest request =
+   *       BatchRetractOrdersWithoutReservationChangesRequest.newBuilder()
+   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
+   *           .addAllNames(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<BatchRetractOrdersWithoutReservationChangesResponse> future =
+   *       orderServiceClient
+   *           .batchRetractOrdersWithoutReservationChangesCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   BatchRetractOrdersWithoutReservationChangesResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchRetractOrdersWithoutReservationChangesRequest,
+          BatchRetractOrdersWithoutReservationChangesResponse>
+      batchRetractOrdersWithoutReservationChangesCallable() {
+    return stub.batchRetractOrdersWithoutReservationChangesCallable();
   }
 
   @Override
@@ -573,8 +2929,8 @@ public class OrderServiceClient implements BackgroundResource {
       extends AbstractPage<ListOrdersRequest, ListOrdersResponse, Order, ListOrdersPage> {
 
     private ListOrdersPage(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
-        ListOrdersResponse response) {
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable ListOrdersResponse response) {
       super(context, response);
     }
 
@@ -584,14 +2940,14 @@ public class OrderServiceClient implements BackgroundResource {
 
     @Override
     protected ListOrdersPage createPage(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
-        ListOrdersResponse response) {
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable ListOrdersResponse response) {
       return new ListOrdersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOrdersPage> createPageAsync(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
         ApiFuture<ListOrdersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -605,7 +2961,8 @@ public class OrderServiceClient implements BackgroundResource {
           ListOrdersPage,
           ListOrdersFixedSizeCollection> {
 
-    private ListOrdersFixedSizeCollection(List<ListOrdersPage> pages, int collectionSize) {
+    private ListOrdersFixedSizeCollection(
+        @Nullable List<ListOrdersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -615,7 +2972,7 @@ public class OrderServiceClient implements BackgroundResource {
 
     @Override
     protected ListOrdersFixedSizeCollection createCollection(
-        List<ListOrdersPage> pages, int collectionSize) {
+        @Nullable List<ListOrdersPage> pages, int collectionSize) {
       return new ListOrdersFixedSizeCollection(pages, collectionSize);
     }
   }

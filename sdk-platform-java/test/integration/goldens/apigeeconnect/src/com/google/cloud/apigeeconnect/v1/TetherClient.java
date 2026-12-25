@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,7 +40,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TetherClient tetherClient = TetherClient.create()) {
  *   BidiStream<EgressResponse, EgressRequest> bidiStream = tetherClient.egressCallable().call();
  *   EgressResponse request =
@@ -84,8 +85,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TetherSettings to create().
  * For example:
@@ -97,12 +99,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TetherSettings tetherSettings =
  *     TetherSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TetherClient tetherClient = TetherClient.create(tetherSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tetherClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -112,9 +117,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TetherSettings tetherSettings = TetherSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TetherClient tetherClient = TetherClient.create(tetherSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tetherClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -122,7 +130,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TetherClient implements BackgroundResource {
-  private final TetherSettings settings;
+  private final @Nullable TetherSettings settings;
   private final TetherStub stub;
 
   /** Constructs an instance of TetherClient with default settings. */
@@ -160,7 +168,7 @@ public class TetherClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TetherSettings getSettings() {
+  public final @Nullable TetherSettings getSettings() {
     return settings;
   }
 
@@ -183,7 +191,7 @@ public class TetherClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TetherClient tetherClient = TetherClient.create()) {
    *   BidiStream<EgressResponse, EgressRequest> bidiStream = tetherClient.egressCallable().call();
    *   EgressResponse request =

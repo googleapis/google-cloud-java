@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -64,7 +65,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccessContextManagerClient accessContextManagerClient =
  *     AccessContextManagerClient.create()) {
  *   AccessPolicyName name = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAccessPolicyAsync(UpdateAccessPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAccessPolicyAsync(AccessPolicy policy, FieldMask updateMask)
  *      </ul>
@@ -159,7 +160,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAccessPolicyAsync(DeleteAccessPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccessPolicyAsync(AccessPolicyName name)
  *           <li><p> deleteAccessPolicyAsync(String name)
@@ -218,7 +219,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAccessLevelAsync(CreateAccessLevelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAccessLevelAsync(AccessPolicyName parent, AccessLevel accessLevel)
  *           <li><p> createAccessLevelAsync(String parent, AccessLevel accessLevel)
@@ -238,7 +239,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAccessLevelAsync(UpdateAccessLevelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAccessLevelAsync(AccessLevel accessLevel, FieldMask updateMask)
  *      </ul>
@@ -257,7 +258,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAccessLevelAsync(DeleteAccessLevelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccessLevelAsync(AccessLevelName name)
  *           <li><p> deleteAccessLevelAsync(String name)
@@ -331,7 +332,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createServicePerimeterAsync(CreateServicePerimeterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServicePerimeterAsync(AccessPolicyName parent, ServicePerimeter servicePerimeter)
  *           <li><p> createServicePerimeterAsync(String parent, ServicePerimeter servicePerimeter)
@@ -351,7 +352,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateServicePerimeterAsync(UpdateServicePerimeterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServicePerimeterAsync(ServicePerimeter servicePerimeter, FieldMask updateMask)
  *      </ul>
@@ -370,7 +371,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteServicePerimeterAsync(DeleteServicePerimeterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServicePerimeterAsync(ServicePerimeterName name)
  *           <li><p> deleteServicePerimeterAsync(String name)
@@ -459,7 +460,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createGcpUserAccessBindingAsync(CreateGcpUserAccessBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGcpUserAccessBindingAsync(OrganizationName parent, GcpUserAccessBinding gcpUserAccessBinding)
  *           <li><p> createGcpUserAccessBindingAsync(String parent, GcpUserAccessBinding gcpUserAccessBinding)
@@ -479,7 +480,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateGcpUserAccessBindingAsync(UpdateGcpUserAccessBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGcpUserAccessBindingAsync(GcpUserAccessBinding gcpUserAccessBinding, FieldMask updateMask)
  *      </ul>
@@ -498,7 +499,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteGcpUserAccessBindingAsync(DeleteGcpUserAccessBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGcpUserAccessBindingAsync(GcpUserAccessBindingName name)
  *           <li><p> deleteGcpUserAccessBindingAsync(String name)
@@ -557,8 +558,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccessContextManagerSettings
  * to create(). For example:
@@ -570,13 +572,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccessContextManagerSettings accessContextManagerSettings =
  *     AccessContextManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccessContextManagerClient accessContextManagerClient =
  *     AccessContextManagerClient.create(accessContextManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessContextManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -586,11 +591,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccessContextManagerSettings accessContextManagerSettings =
  *     AccessContextManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccessContextManagerClient accessContextManagerClient =
  *     AccessContextManagerClient.create(accessContextManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessContextManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -601,11 +609,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccessContextManagerSettings accessContextManagerSettings =
  *     AccessContextManagerSettings.newHttpJsonBuilder().build();
  * AccessContextManagerClient accessContextManagerClient =
  *     AccessContextManagerClient.create(accessContextManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessContextManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -613,7 +623,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccessContextManagerClient implements BackgroundResource {
-  private final AccessContextManagerSettings settings;
+  private final @Nullable AccessContextManagerSettings settings;
   private final AccessContextManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -661,7 +671,7 @@ public class AccessContextManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AccessContextManagerSettings getSettings() {
+  public final @Nullable AccessContextManagerSettings getSettings() {
     return settings;
   }
 
@@ -698,7 +708,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListAccessPoliciesRequest request =
@@ -734,7 +744,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListAccessPoliciesRequest request =
@@ -759,7 +769,14 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [access policies] [google.identity.accesscontextmanager.v1.AccessPolicy] in an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Lists all [access policies] [google.identity.accesscontextmanager.v1.AccessPolicy] in an
    * organization.
    *
    * <p>Sample code:
@@ -769,7 +786,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListAccessPoliciesRequest request =
@@ -811,7 +828,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicyName name = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -823,7 +840,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     <p>Format `accessPolicies/{policy_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccessPolicy getAccessPolicy(AccessPolicyName name) {
+  public final AccessPolicy getAccessPolicy(@Nullable AccessPolicyName name) {
     GetAccessPolicyRequest request =
         GetAccessPolicyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAccessPolicy(request);
@@ -841,7 +858,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name = AccessPolicyName.of("[ACCESS_POLICY]").toString();
@@ -870,7 +887,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetAccessPolicyRequest request =
@@ -890,8 +907,14 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] based on the
-   * name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccessPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccessContextManagerSettings}.
+   *
+   * <p>Returns an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] based on
+   * the name.
    *
    * <p>Sample code:
    *
@@ -900,7 +923,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetAccessPolicyRequest request =
@@ -925,6 +948,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * long-lasting storage. Syntactic and basic semantic errors are returned in `metadata` as a
    * BadRequest proto.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -932,7 +965,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicy request =
@@ -950,7 +983,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, AccessContextManagerOperationMetadata>
       createAccessPolicyAsync(AccessPolicy request) {
@@ -959,9 +991,18 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an access policy. This method fails if the organization already has an access policy.
-   * The long-running operation has a successful status after the access policy propagates to
-   * long-lasting storage. Syntactic and basic semantic errors are returned in `metadata` as a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAccessPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an access policy. This method fails if the organization already has an access
+   * policy. The long-running operation has a successful status after the access policy propagates
+   * to long-lasting storage. Syntactic and basic semantic errors are returned in `metadata` as a
    * BadRequest proto.
    *
    * <p>Sample code:
@@ -971,7 +1012,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicy request =
@@ -998,9 +1039,17 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an access policy. This method fails if the organization already has an access policy.
-   * The long-running operation has a successful status after the access policy propagates to
-   * long-lasting storage. Syntactic and basic semantic errors are returned in `metadata` as a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAccessPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Creates an access policy. This method fails if the organization already has an access
+   * policy. The long-running operation has a successful status after the access policy propagates
+   * to long-lasting storage. Syntactic and basic semantic errors are returned in `metadata` as a
    * BadRequest proto.
    *
    * <p>Sample code:
@@ -1010,7 +1059,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicy request =
@@ -1041,6 +1090,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * policy] [google.identity.accesscontextmanager.v1.AccessPolicy] propagate to long-lasting
    * storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1048,7 +1107,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicy policy = AccessPolicy.newBuilder().build();
@@ -1060,7 +1119,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    *
    * @param policy Required. The updated AccessPolicy.
    * @param updateMask Required. Mask to control which fields get updated. Must be non-empty.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, AccessContextManagerOperationMetadata>
       updateAccessPolicyAsync(AccessPolicy policy, FieldMask updateMask) {
@@ -1076,6 +1134,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * policy] [google.identity.accesscontextmanager.v1.AccessPolicy] propagate to long-lasting
    * storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1083,7 +1151,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateAccessPolicyRequest request =
@@ -1096,7 +1164,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, AccessContextManagerOperationMetadata>
       updateAccessPolicyAsync(UpdateAccessPolicyRequest request) {
@@ -1105,7 +1172,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy]. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAccessPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy]. The
    * long-running operation from this RPC has a successful status after the changes to the [access
    * policy] [google.identity.accesscontextmanager.v1.AccessPolicy] propagate to long-lasting
    * storage.
@@ -1117,7 +1193,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateAccessPolicyRequest request =
@@ -1140,7 +1216,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy]. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAccessPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Updates an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy]. The
    * long-running operation from this RPC has a successful status after the changes to the [access
    * policy] [google.identity.accesscontextmanager.v1.AccessPolicy] propagate to long-lasting
    * storage.
@@ -1152,7 +1236,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateAccessPolicyRequest request =
@@ -1177,6 +1261,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * resource name. The long-running operation has a successful status after the [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] is removed from long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1184,7 +1278,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicyName name = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -1194,10 +1288,9 @@ public class AccessContextManagerClient implements BackgroundResource {
    *
    * @param name Required. Resource name for the access policy to delete.
    *     <p>Format `accessPolicies/{policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata>
-      deleteAccessPolicyAsync(AccessPolicyName name) {
+      deleteAccessPolicyAsync(@Nullable AccessPolicyName name) {
     DeleteAccessPolicyRequest request =
         DeleteAccessPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1211,6 +1304,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * resource name. The long-running operation has a successful status after the [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] is removed from long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1218,7 +1321,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name = AccessPolicyName.of("[ACCESS_POLICY]").toString();
@@ -1228,7 +1331,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    *
    * @param name Required. Resource name for the access policy to delete.
    *     <p>Format `accessPolicies/{policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata>
       deleteAccessPolicyAsync(String name) {
@@ -1243,6 +1345,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * resource name. The long-running operation has a successful status after the [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] is removed from long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1250,7 +1362,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteAccessPolicyRequest request =
@@ -1262,7 +1374,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata>
       deleteAccessPolicyAsync(DeleteAccessPolicyRequest request) {
@@ -1271,8 +1382,17 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] based on the
-   * resource name. The long-running operation has a successful status after the [access policy]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAccessPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] based on
+   * the resource name. The long-running operation has a successful status after the [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] is removed from long-lasting storage.
    *
    * <p>Sample code:
@@ -1282,7 +1402,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteAccessPolicyRequest request =
@@ -1304,8 +1424,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] based on the
-   * resource name. The long-running operation has a successful status after the [access policy]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAccessPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Deletes an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] based on
+   * the resource name. The long-running operation has a successful status after the [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] is removed from long-lasting storage.
    *
    * <p>Sample code:
@@ -1315,7 +1443,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteAccessPolicyRequest request =
@@ -1345,7 +1473,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicyName parent = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -1360,7 +1488,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     <p>Format: `accessPolicies/{policy_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccessLevelsPagedResponse listAccessLevels(AccessPolicyName parent) {
+  public final ListAccessLevelsPagedResponse listAccessLevels(@Nullable AccessPolicyName parent) {
     ListAccessLevelsRequest request =
         ListAccessLevelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1380,7 +1508,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String parent = AccessPolicyName.of("[ACCESS_POLICY]").toString();
@@ -1413,7 +1541,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListAccessLevelsRequest request =
@@ -1449,7 +1577,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListAccessLevelsRequest request =
@@ -1475,8 +1603,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] for an access
-   * policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessLevels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Lists all [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] for an
+   * access policy.
    *
    * <p>Sample code:
    *
@@ -1485,7 +1620,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListAccessLevelsRequest request =
@@ -1528,7 +1663,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessLevelName name = AccessLevelName.of("[ACCESS_POLICY]", "[ACCESS_LEVEL]");
@@ -1541,7 +1676,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     <p>Format: `accessPolicies/{policy_id}/accessLevels/{access_level_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccessLevel getAccessLevel(AccessLevelName name) {
+  public final AccessLevel getAccessLevel(@Nullable AccessLevelName name) {
     GetAccessLevelRequest request =
         GetAccessLevelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAccessLevel(request);
@@ -1559,7 +1694,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name = AccessLevelName.of("[ACCESS_POLICY]", "[ACCESS_LEVEL]").toString();
@@ -1589,7 +1724,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetAccessLevelRequest request =
@@ -1610,7 +1745,13 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [access level] [google.identity.accesscontextmanager.v1.AccessLevel] based on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccessLevel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccessContextManagerSettings}.
+   *
+   * <p>Gets an [access level] [google.identity.accesscontextmanager.v1.AccessLevel] based on the
    * resource name.
    *
    * <p>Sample code:
@@ -1620,7 +1761,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetAccessLevelRequest request =
@@ -1647,6 +1788,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an error
    * response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1654,7 +1805,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicyName parent = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -1671,10 +1822,9 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     [google.identity.accesscontextmanager.v1.AccessLevel] to create. Syntactic correctness of
    *     the [Access Level] [google.identity.accesscontextmanager.v1.AccessLevel] is a precondition
    *     for creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessLevel, AccessContextManagerOperationMetadata>
-      createAccessLevelAsync(AccessPolicyName parent, AccessLevel accessLevel) {
+      createAccessLevelAsync(@Nullable AccessPolicyName parent, AccessLevel accessLevel) {
     CreateAccessLevelRequest request =
         CreateAccessLevelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1691,6 +1841,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an error
    * response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1698,7 +1858,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String parent = AccessPolicyName.of("[ACCESS_POLICY]").toString();
@@ -1715,7 +1875,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     [google.identity.accesscontextmanager.v1.AccessLevel] to create. Syntactic correctness of
    *     the [Access Level] [google.identity.accesscontextmanager.v1.AccessLevel] is a precondition
    *     for creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessLevel, AccessContextManagerOperationMetadata>
       createAccessLevelAsync(String parent, AccessLevel accessLevel) {
@@ -1732,6 +1891,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an error
    * response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1739,7 +1908,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateAccessLevelRequest request =
@@ -1752,7 +1921,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessLevel, AccessContextManagerOperationMetadata>
       createAccessLevelAsync(CreateAccessLevelRequest request) {
@@ -1761,7 +1929,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAccessLevelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
    * long-running operation from this RPC has a successful status after the [access level]
    * [google.identity.accesscontextmanager.v1.AccessLevel] propagates to long-lasting storage. If
    * [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an error
@@ -1774,7 +1951,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateAccessLevelRequest request =
@@ -1797,7 +1974,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAccessLevelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Creates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
    * long-running operation from this RPC has a successful status after the [access level]
    * [google.identity.accesscontextmanager.v1.AccessLevel] propagates to long-lasting storage. If
    * [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an error
@@ -1810,7 +1995,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateAccessLevelRequest request =
@@ -1837,6 +2022,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an
    * error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1844,7 +2039,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessLevel accessLevel = AccessLevel.newBuilder().build();
@@ -1859,7 +2054,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     Level] [google.identity.accesscontextmanager.v1.AccessLevel] is a precondition for
    *     creation.
    * @param updateMask Required. Mask to control which fields get updated. Must be non-empty.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessLevel, AccessContextManagerOperationMetadata>
       updateAccessLevelAsync(AccessLevel accessLevel, FieldMask updateMask) {
@@ -1879,6 +2073,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an
    * error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1886,7 +2090,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateAccessLevelRequest request =
@@ -1899,7 +2103,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessLevel, AccessContextManagerOperationMetadata>
       updateAccessLevelAsync(UpdateAccessLevelRequest request) {
@@ -1908,7 +2111,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAccessLevelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
    * long-running operation from this RPC has a successful status after the changes to the [access
    * level] [google.identity.accesscontextmanager.v1.AccessLevel] propagate to long-lasting storage.
    * If [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an
@@ -1921,7 +2133,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateAccessLevelRequest request =
@@ -1944,7 +2156,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAccessLevelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Updates an [access level] [google.identity.accesscontextmanager.v1.AccessLevel]. The
    * long-running operation from this RPC has a successful status after the changes to the [access
    * level] [google.identity.accesscontextmanager.v1.AccessLevel] propagate to long-lasting storage.
    * If [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] contain errors, an
@@ -1957,7 +2177,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateAccessLevelRequest request =
@@ -1983,6 +2203,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * [access level] [google.identity.accesscontextmanager.v1.AccessLevel] has been removed from
    * long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1990,7 +2220,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessLevelName name = AccessLevelName.of("[ACCESS_POLICY]", "[ACCESS_LEVEL]");
@@ -2001,10 +2231,9 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param name Required. Resource name for the [Access Level]
    *     [google.identity.accesscontextmanager.v1.AccessLevel].
    *     <p>Format: `accessPolicies/{policy_id}/accessLevels/{access_level_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata> deleteAccessLevelAsync(
-      AccessLevelName name) {
+      @Nullable AccessLevelName name) {
     DeleteAccessLevelRequest request =
         DeleteAccessLevelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2019,6 +2248,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * [access level] [google.identity.accesscontextmanager.v1.AccessLevel] has been removed from
    * long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2026,7 +2265,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name = AccessLevelName.of("[ACCESS_POLICY]", "[ACCESS_LEVEL]").toString();
@@ -2037,7 +2276,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param name Required. Resource name for the [Access Level]
    *     [google.identity.accesscontextmanager.v1.AccessLevel].
    *     <p>Format: `accessPolicies/{policy_id}/accessLevels/{access_level_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata> deleteAccessLevelAsync(
       String name) {
@@ -2052,6 +2290,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * [access level] [google.identity.accesscontextmanager.v1.AccessLevel] has been removed from
    * long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2059,7 +2307,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteAccessLevelRequest request =
@@ -2071,7 +2319,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata> deleteAccessLevelAsync(
       DeleteAccessLevelRequest request) {
@@ -2080,7 +2327,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [access level] [google.identity.accesscontextmanager.v1.AccessLevel] based on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAccessLevelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an [access level] [google.identity.accesscontextmanager.v1.AccessLevel] based on the
    * resource name. The long-running operation from this RPC has a successful status after the
    * [access level] [google.identity.accesscontextmanager.v1.AccessLevel] has been removed from
    * long-lasting storage.
@@ -2092,7 +2348,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteAccessLevelRequest request =
@@ -2114,7 +2370,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [access level] [google.identity.accesscontextmanager.v1.AccessLevel] based on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAccessLevelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Deletes an [access level] [google.identity.accesscontextmanager.v1.AccessLevel] based on the
    * resource name. The long-running operation from this RPC has a successful status after the
    * [access level] [google.identity.accesscontextmanager.v1.AccessLevel] has been removed from
    * long-lasting storage.
@@ -2126,7 +2390,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteAccessLevelRequest request =
@@ -2157,6 +2421,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * levels] [google.identity.accesscontextmanager.v1.AccessLevel] contained in existing [service
    * perimeters] [google.identity.accesscontextmanager.v1.ServicePerimeter] result in an error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2164,7 +2438,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ReplaceAccessLevelsRequest request =
@@ -2179,7 +2453,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ReplaceAccessLevelsResponse, AccessContextManagerOperationMetadata>
       replaceAccessLevelsAsync(ReplaceAccessLevelsRequest request) {
@@ -2188,8 +2461,17 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replaces all existing [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] in
-   * an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] with the [access
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code replaceAccessLevelsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Replaces all existing [access levels] [google.identity.accesscontextmanager.v1.AccessLevel]
+   * in an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] with the [access
    * levels] [google.identity.accesscontextmanager.v1.AccessLevel] provided. This is done
    * atomically. The long-running operation from this RPC has a successful status after all
    * replacements propagate to long-lasting storage. If the replacement contains errors, an error
@@ -2206,7 +2488,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ReplaceAccessLevelsRequest request =
@@ -2232,8 +2514,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replaces all existing [access levels] [google.identity.accesscontextmanager.v1.AccessLevel] in
-   * an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] with the [access
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code replaceAccessLevelsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Replaces all existing [access levels] [google.identity.accesscontextmanager.v1.AccessLevel]
+   * in an [access policy] [google.identity.accesscontextmanager.v1.AccessPolicy] with the [access
    * levels] [google.identity.accesscontextmanager.v1.AccessLevel] provided. This is done
    * atomically. The long-running operation from this RPC has a successful status after all
    * replacements propagate to long-lasting storage. If the replacement contains errors, an error
@@ -2250,7 +2540,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ReplaceAccessLevelsRequest request =
@@ -2282,7 +2572,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicyName parent = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -2298,7 +2588,8 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     <p>Format: `accessPolicies/{policy_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListServicePerimetersPagedResponse listServicePerimeters(AccessPolicyName parent) {
+  public final ListServicePerimetersPagedResponse listServicePerimeters(
+      @Nullable AccessPolicyName parent) {
     ListServicePerimetersRequest request =
         ListServicePerimetersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2318,7 +2609,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String parent = AccessPolicyName.of("[ACCESS_POLICY]").toString();
@@ -2352,7 +2643,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListServicePerimetersRequest request =
@@ -2388,7 +2679,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListServicePerimetersRequest request =
@@ -2413,8 +2704,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [service perimeters] [google.identity.accesscontextmanager.v1.ServicePerimeter] for
-   * an access policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServicePerimeters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Lists all [service perimeters] [google.identity.accesscontextmanager.v1.ServicePerimeter]
+   * for an access policy.
    *
    * <p>Sample code:
    *
@@ -2423,7 +2721,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListServicePerimetersRequest request =
@@ -2465,7 +2763,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ServicePerimeterName name = ServicePerimeterName.of("[ACCESS_POLICY]", "[SERVICE_PERIMETER]");
@@ -2478,7 +2776,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     <p>Format: `accessPolicies/{policy_id}/servicePerimeters/{service_perimeters_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ServicePerimeter getServicePerimeter(ServicePerimeterName name) {
+  public final ServicePerimeter getServicePerimeter(@Nullable ServicePerimeterName name) {
     GetServicePerimeterRequest request =
         GetServicePerimeterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2498,7 +2796,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name = ServicePerimeterName.of("[ACCESS_POLICY]", "[SERVICE_PERIMETER]").toString();
@@ -2529,7 +2827,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetServicePerimeterRequest request =
@@ -2549,8 +2847,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] based on
-   * the resource name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServicePerimeter(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Gets a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] based
+   * on the resource name.
    *
    * <p>Sample code:
    *
@@ -2559,7 +2864,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetServicePerimeterRequest request =
@@ -2586,6 +2891,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2593,7 +2908,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   AccessPolicyName parent = AccessPolicyName.of("[ACCESS_POLICY]");
@@ -2610,10 +2925,10 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     [google.identity.accesscontextmanager.v1.ServicePerimeter] to create. Syntactic correctness
    *     of the [Service Perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is a
    *     precondition for creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServicePerimeter, AccessContextManagerOperationMetadata>
-      createServicePerimeterAsync(AccessPolicyName parent, ServicePerimeter servicePerimeter) {
+      createServicePerimeterAsync(
+          @Nullable AccessPolicyName parent, ServicePerimeter servicePerimeter) {
     CreateServicePerimeterRequest request =
         CreateServicePerimeterRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2630,6 +2945,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2637,7 +2962,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String parent = AccessPolicyName.of("[ACCESS_POLICY]").toString();
@@ -2654,7 +2979,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    *     [google.identity.accesscontextmanager.v1.ServicePerimeter] to create. Syntactic correctness
    *     of the [Service Perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is a
    *     precondition for creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServicePerimeter, AccessContextManagerOperationMetadata>
       createServicePerimeterAsync(String parent, ServicePerimeter servicePerimeter) {
@@ -2674,6 +2998,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2681,7 +3015,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateServicePerimeterRequest request =
@@ -2695,7 +3029,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServicePerimeter, AccessContextManagerOperationMetadata>
       createServicePerimeterAsync(CreateServicePerimeterRequest request) {
@@ -2704,8 +3037,17 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter]. The
-   * long-running operation from this RPC has a successful status after the [service perimeter]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createServicePerimeterAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter].
+   * The long-running operation from this RPC has a successful status after the [service perimeter]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] propagates to long-lasting storage.
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
@@ -2717,7 +3059,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateServicePerimeterRequest request =
@@ -2740,8 +3082,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter]. The
-   * long-running operation from this RPC has a successful status after the [service perimeter]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createServicePerimeterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Creates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter].
+   * The long-running operation from this RPC has a successful status after the [service perimeter]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] propagates to long-lasting storage.
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
@@ -2753,7 +3103,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateServicePerimeterRequest request =
@@ -2781,6 +3131,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2788,7 +3148,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ServicePerimeter servicePerimeter = ServicePerimeter.newBuilder().build();
@@ -2803,7 +3163,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param servicePerimeter Required. The updated `ServicePerimeter`. Syntactic correctness of the
    *     `ServicePerimeter` is a precondition for creation.
    * @param updateMask Required. Mask to control which fields get updated. Must be non-empty.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServicePerimeter, AccessContextManagerOperationMetadata>
       updateServicePerimeterAsync(ServicePerimeter servicePerimeter, FieldMask updateMask) {
@@ -2823,6 +3182,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2830,7 +3199,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateServicePerimeterRequest request =
@@ -2844,7 +3213,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServicePerimeter, AccessContextManagerOperationMetadata>
       updateServicePerimeterAsync(UpdateServicePerimeterRequest request) {
@@ -2853,8 +3221,17 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter]. The
-   * long-running operation from this RPC has a successful status after the [service perimeter]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateServicePerimeterAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter].
+   * The long-running operation from this RPC has a successful status after the [service perimeter]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] propagates to long-lasting storage.
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
@@ -2866,7 +3243,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateServicePerimeterRequest request =
@@ -2889,8 +3266,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter]. The
-   * long-running operation from this RPC has a successful status after the [service perimeter]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateServicePerimeterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Updates a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter].
+   * The long-running operation from this RPC has a successful status after the [service perimeter]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] propagates to long-lasting storage.
    * If a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] contains
    * errors, an error response is returned for the first error encountered.
@@ -2902,7 +3287,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateServicePerimeterRequest request =
@@ -2929,6 +3314,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is removed
    * from long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2936,7 +3331,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ServicePerimeterName name = ServicePerimeterName.of("[ACCESS_POLICY]", "[SERVICE_PERIMETER]");
@@ -2947,10 +3342,9 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param name Required. Resource name for the [Service Perimeter]
    *     [google.identity.accesscontextmanager.v1.ServicePerimeter].
    *     <p>Format: `accessPolicies/{policy_id}/servicePerimeters/{service_perimeter_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata>
-      deleteServicePerimeterAsync(ServicePerimeterName name) {
+      deleteServicePerimeterAsync(@Nullable ServicePerimeterName name) {
     DeleteServicePerimeterRequest request =
         DeleteServicePerimeterRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2965,6 +3359,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is removed
    * from long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2972,7 +3376,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name = ServicePerimeterName.of("[ACCESS_POLICY]", "[SERVICE_PERIMETER]").toString();
@@ -2983,7 +3387,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param name Required. Resource name for the [Service Perimeter]
    *     [google.identity.accesscontextmanager.v1.ServicePerimeter].
    *     <p>Format: `accessPolicies/{policy_id}/servicePerimeters/{service_perimeter_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata>
       deleteServicePerimeterAsync(String name) {
@@ -2999,6 +3402,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is removed
    * from long-lasting storage.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3006,7 +3419,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteServicePerimeterRequest request =
@@ -3018,7 +3431,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, AccessContextManagerOperationMetadata>
       deleteServicePerimeterAsync(DeleteServicePerimeterRequest request) {
@@ -3027,10 +3439,19 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] based
-   * on the resource name. The long-running operation from this RPC has a successful status after
-   * the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is removed
-   * from long-lasting storage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteServicePerimeterAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter]
+   * based on the resource name. The long-running operation from this RPC has a successful status
+   * after the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is
+   * removed from long-lasting storage.
    *
    * <p>Sample code:
    *
@@ -3039,7 +3460,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteServicePerimeterRequest request =
@@ -3061,10 +3482,18 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] based
-   * on the resource name. The long-running operation from this RPC has a successful status after
-   * the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is removed
-   * from long-lasting storage.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteServicePerimeterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Deletes a [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter]
+   * based on the resource name. The long-running operation from this RPC has a successful status
+   * after the [service perimeter] [google.identity.accesscontextmanager.v1.ServicePerimeter] is
+   * removed from long-lasting storage.
    *
    * <p>Sample code:
    *
@@ -3073,7 +3502,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteServicePerimeterRequest request =
@@ -3104,6 +3533,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * perimeters] [google.identity.accesscontextmanager.v1.ServicePerimeter] are not affected. The
    * Operation.response field contains ReplaceServicePerimetersResponse.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3111,7 +3550,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ReplaceServicePerimetersRequest request =
@@ -3126,7 +3565,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           ReplaceServicePerimetersResponse, AccessContextManagerOperationMetadata>
@@ -3136,7 +3574,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replace all existing [service perimeters]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code replaceServicePerimetersAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Replace all existing [service perimeters]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] in an [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] with the [service perimeters]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] provided. This is done atomically.
@@ -3153,7 +3600,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ReplaceServicePerimetersRequest request =
@@ -3182,7 +3629,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replace all existing [service perimeters]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code replaceServicePerimetersAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Replace all existing [service perimeters]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] in an [access policy]
    * [google.identity.accesscontextmanager.v1.AccessPolicy] with the [service perimeters]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] provided. This is done atomically.
@@ -3199,7 +3655,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ReplaceServicePerimetersRequest request =
@@ -3235,6 +3691,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * field contains CommitServicePerimetersResponse. The `dry_run` and the `spec` fields are cleared
    * after a successful commit operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3242,7 +3708,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CommitServicePerimetersRequest request =
@@ -3256,7 +3722,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           CommitServicePerimetersResponse, AccessContextManagerOperationMetadata>
@@ -3266,7 +3731,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Commits the dry-run specification for all the [service perimeters]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code commitServicePerimetersAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Commits the dry-run specification for all the [service perimeters]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] in an [access
    * policy][google.identity.accesscontextmanager.v1.AccessPolicy]. A commit operation on a service
    * perimeter involves copying its `spec` field to the `status` field of the service perimeter.
@@ -3286,7 +3760,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CommitServicePerimetersRequest request =
@@ -3314,7 +3788,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Commits the dry-run specification for all the [service perimeters]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code commitServicePerimetersAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Commits the dry-run specification for all the [service perimeters]
    * [google.identity.accesscontextmanager.v1.ServicePerimeter] in an [access
    * policy][google.identity.accesscontextmanager.v1.AccessPolicy]. A commit operation on a service
    * perimeter involves copying its `spec` field to the `status` field of the service perimeter.
@@ -3334,7 +3817,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CommitServicePerimetersRequest request =
@@ -3366,7 +3849,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -3381,7 +3864,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListGcpUserAccessBindingsPagedResponse listGcpUserAccessBindings(
-      OrganizationName parent) {
+      @Nullable OrganizationName parent) {
     ListGcpUserAccessBindingsRequest request =
         ListGcpUserAccessBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3401,7 +3884,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -3433,7 +3916,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListGcpUserAccessBindingsRequest request =
@@ -3469,7 +3952,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListGcpUserAccessBindingsRequest request =
@@ -3495,7 +3978,14 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [GcpUserAccessBindings]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGcpUserAccessBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Lists all [GcpUserAccessBindings]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding] for a Google Cloud organization.
    *
    * <p>Sample code:
@@ -3505,7 +3995,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   ListGcpUserAccessBindingsRequest request =
@@ -3547,7 +4037,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GcpUserAccessBindingName name =
@@ -3559,7 +4049,8 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param name Required. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GcpUserAccessBinding getGcpUserAccessBinding(GcpUserAccessBindingName name) {
+  public final GcpUserAccessBinding getGcpUserAccessBinding(
+      @Nullable GcpUserAccessBindingName name) {
     GetGcpUserAccessBindingRequest request =
         GetGcpUserAccessBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3579,7 +4070,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name =
@@ -3609,7 +4100,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetGcpUserAccessBindingRequest request =
@@ -3632,8 +4123,15 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [GcpUserAccessBinding] [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]
-   * with the given name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGcpUserAccessBinding(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Gets the [GcpUserAccessBinding]
+   * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding] with the given name.
    *
    * <p>Sample code:
    *
@@ -3642,7 +4140,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetGcpUserAccessBindingRequest request =
@@ -3673,6 +4171,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * long-running operation does not necessarily signify that the new binding is deployed onto all
    * affected users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3680,7 +4188,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
@@ -3695,11 +4203,10 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param parent Required. Example: "organizations/256"
    * @param gcpUserAccessBinding Required. [GcpUserAccessBinding]
    *     [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GcpUserAccessBinding, GcpUserAccessBindingOperationMetadata>
       createGcpUserAccessBindingAsync(
-          OrganizationName parent, GcpUserAccessBinding gcpUserAccessBinding) {
+          @Nullable OrganizationName parent, GcpUserAccessBinding gcpUserAccessBinding) {
     CreateGcpUserAccessBindingRequest request =
         CreateGcpUserAccessBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3718,6 +4225,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * long-running operation does not necessarily signify that the new binding is deployed onto all
    * affected users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3725,7 +4242,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]").toString();
@@ -3740,7 +4257,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param parent Required. Example: "organizations/256"
    * @param gcpUserAccessBinding Required. [GcpUserAccessBinding]
    *     [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GcpUserAccessBinding, GcpUserAccessBindingOperationMetadata>
       createGcpUserAccessBindingAsync(String parent, GcpUserAccessBinding gcpUserAccessBinding) {
@@ -3762,6 +4278,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * long-running operation does not necessarily signify that the new binding is deployed onto all
    * affected users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3769,7 +4295,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateGcpUserAccessBindingRequest request =
@@ -3783,7 +4309,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GcpUserAccessBinding, GcpUserAccessBindingOperationMetadata>
       createGcpUserAccessBindingAsync(CreateGcpUserAccessBindingRequest request) {
@@ -3792,7 +4317,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [GcpUserAccessBinding]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGcpUserAccessBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [GcpUserAccessBinding]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]. If the client specifies a
    * [name] [google.identity.accesscontextmanager.v1.GcpUserAccessBinding.name], the server ignores
    * it. Fails if a resource already exists with the same [group_key]
@@ -3807,7 +4341,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateGcpUserAccessBindingRequest request =
@@ -3834,7 +4368,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [GcpUserAccessBinding]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGcpUserAccessBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Creates a [GcpUserAccessBinding]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]. If the client specifies a
    * [name] [google.identity.accesscontextmanager.v1.GcpUserAccessBinding.name], the server ignores
    * it. Fails if a resource already exists with the same [group_key]
@@ -3849,7 +4392,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   CreateGcpUserAccessBindingRequest request =
@@ -3876,6 +4419,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * operation does not necessarily signify that the changed binding is deployed onto all affected
    * users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3883,7 +4436,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GcpUserAccessBinding gcpUserAccessBinding = GcpUserAccessBinding.newBuilder().build();
@@ -3900,7 +4453,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * @param updateMask Required. Only the fields specified in this mask are updated. Because name
    *     and group_key cannot be changed, update_mask is required and must always be:
    *     <p>update_mask { paths: "access_levels" }
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GcpUserAccessBinding, GcpUserAccessBindingOperationMetadata>
       updateGcpUserAccessBindingAsync(
@@ -3920,6 +4472,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * operation does not necessarily signify that the changed binding is deployed onto all affected
    * users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3927,7 +4489,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateGcpUserAccessBindingRequest request =
@@ -3941,7 +4503,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GcpUserAccessBinding, GcpUserAccessBindingOperationMetadata>
       updateGcpUserAccessBindingAsync(UpdateGcpUserAccessBindingRequest request) {
@@ -3950,7 +4511,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [GcpUserAccessBinding]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGcpUserAccessBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a [GcpUserAccessBinding]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]. Completion of this long-running
    * operation does not necessarily signify that the changed binding is deployed onto all affected
    * users, which may take more time.
@@ -3962,7 +4532,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateGcpUserAccessBindingRequest request =
@@ -3989,7 +4559,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [GcpUserAccessBinding]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGcpUserAccessBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Updates a [GcpUserAccessBinding]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]. Completion of this long-running
    * operation does not necessarily signify that the changed binding is deployed onto all affected
    * users, which may take more time.
@@ -4001,7 +4580,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   UpdateGcpUserAccessBindingRequest request =
@@ -4028,6 +4607,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * operation does not necessarily signify that the binding deletion is deployed onto all affected
    * users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4035,7 +4624,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GcpUserAccessBindingName name =
@@ -4045,10 +4634,9 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, GcpUserAccessBindingOperationMetadata>
-      deleteGcpUserAccessBindingAsync(GcpUserAccessBindingName name) {
+      deleteGcpUserAccessBindingAsync(@Nullable GcpUserAccessBindingName name) {
     DeleteGcpUserAccessBindingRequest request =
         DeleteGcpUserAccessBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4063,6 +4651,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * operation does not necessarily signify that the binding deletion is deployed onto all affected
    * users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4070,7 +4668,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   String name =
@@ -4080,7 +4678,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Example: "organizations/256/gcpUserAccessBindings/b3-BhcX_Ud5N"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, GcpUserAccessBindingOperationMetadata>
       deleteGcpUserAccessBindingAsync(String name) {
@@ -4096,6 +4693,16 @@ public class AccessContextManagerClient implements BackgroundResource {
    * operation does not necessarily signify that the binding deletion is deployed onto all affected
    * users, which may take more time.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4103,7 +4710,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteGcpUserAccessBindingRequest request =
@@ -4117,7 +4724,6 @@ public class AccessContextManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, GcpUserAccessBindingOperationMetadata>
       deleteGcpUserAccessBindingAsync(DeleteGcpUserAccessBindingRequest request) {
@@ -4126,7 +4732,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [GcpUserAccessBinding]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGcpUserAccessBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a [GcpUserAccessBinding]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]. Completion of this long-running
    * operation does not necessarily signify that the binding deletion is deployed onto all affected
    * users, which may take more time.
@@ -4138,7 +4753,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteGcpUserAccessBindingRequest request =
@@ -4164,7 +4779,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [GcpUserAccessBinding]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGcpUserAccessBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessContextManagerSettings}.
+   *
+   * <p>Deletes a [GcpUserAccessBinding]
    * [google.identity.accesscontextmanager.v1.GcpUserAccessBinding]. Completion of this long-running
    * operation does not necessarily signify that the binding deletion is deployed onto all affected
    * users, which may take more time.
@@ -4176,7 +4800,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   DeleteGcpUserAccessBindingRequest request =
@@ -4212,7 +4836,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4234,7 +4858,13 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy for the specified Access Context Manager [access
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccessContextManagerSettings}.
+   *
+   * <p>Sets the IAM policy for the specified Access Context Manager [access
    * policy][google.identity.accesscontextmanager.v1.AccessPolicy]. This method replaces the
    * existing IAM policy on the access policy. The IAM policy controls the set of users who can
    * perform specific operations on the Access Context Manager [access
@@ -4247,7 +4877,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4279,7 +4909,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4300,7 +4930,13 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy for the specified Access Context Manager [access
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccessContextManagerSettings}.
+   *
+   * <p>Gets the IAM policy for the specified Access Context Manager [access
    * policy][google.identity.accesscontextmanager.v1.AccessPolicy].
    *
    * <p>Sample code:
@@ -4310,7 +4946,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4345,7 +4981,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -4366,7 +5002,14 @@ public class AccessContextManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the IAM permissions that the caller has on the specified Access Context Manager
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessContextManagerSettings}.
+   *
+   * <p>Returns the IAM permissions that the caller has on the specified Access Context Manager
    * resource. The resource can be an
    * [AccessPolicy][google.identity.accesscontextmanager.v1.AccessPolicy],
    * [AccessLevel][google.identity.accesscontextmanager.v1.AccessLevel], or
@@ -4380,7 +5023,7 @@ public class AccessContextManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessContextManagerClient accessContextManagerClient =
    *     AccessContextManagerClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -4462,8 +5105,9 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListAccessPoliciesPage> {
 
     private ListAccessPoliciesPage(
-        PageContext<ListAccessPoliciesRequest, ListAccessPoliciesResponse, AccessPolicy> context,
-        ListAccessPoliciesResponse response) {
+        @Nullable PageContext<ListAccessPoliciesRequest, ListAccessPoliciesResponse, AccessPolicy>
+            context,
+        @Nullable ListAccessPoliciesResponse response) {
       super(context, response);
     }
 
@@ -4473,14 +5117,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListAccessPoliciesPage createPage(
-        PageContext<ListAccessPoliciesRequest, ListAccessPoliciesResponse, AccessPolicy> context,
-        ListAccessPoliciesResponse response) {
+        @Nullable PageContext<ListAccessPoliciesRequest, ListAccessPoliciesResponse, AccessPolicy>
+            context,
+        @Nullable ListAccessPoliciesResponse response) {
       return new ListAccessPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccessPoliciesPage> createPageAsync(
-        PageContext<ListAccessPoliciesRequest, ListAccessPoliciesResponse, AccessPolicy> context,
+        @Nullable PageContext<ListAccessPoliciesRequest, ListAccessPoliciesResponse, AccessPolicy>
+            context,
         ApiFuture<ListAccessPoliciesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4495,7 +5141,7 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListAccessPoliciesFixedSizeCollection> {
 
     private ListAccessPoliciesFixedSizeCollection(
-        List<ListAccessPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListAccessPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4505,7 +5151,7 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListAccessPoliciesFixedSizeCollection createCollection(
-        List<ListAccessPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListAccessPoliciesPage> pages, int collectionSize) {
       return new ListAccessPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4539,8 +5185,9 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel, ListAccessLevelsPage> {
 
     private ListAccessLevelsPage(
-        PageContext<ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel> context,
-        ListAccessLevelsResponse response) {
+        @Nullable PageContext<ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel>
+            context,
+        @Nullable ListAccessLevelsResponse response) {
       super(context, response);
     }
 
@@ -4550,14 +5197,16 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListAccessLevelsPage createPage(
-        PageContext<ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel> context,
-        ListAccessLevelsResponse response) {
+        @Nullable PageContext<ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel>
+            context,
+        @Nullable ListAccessLevelsResponse response) {
       return new ListAccessLevelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccessLevelsPage> createPageAsync(
-        PageContext<ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel> context,
+        @Nullable PageContext<ListAccessLevelsRequest, ListAccessLevelsResponse, AccessLevel>
+            context,
         ApiFuture<ListAccessLevelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4572,7 +5221,7 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListAccessLevelsFixedSizeCollection> {
 
     private ListAccessLevelsFixedSizeCollection(
-        List<ListAccessLevelsPage> pages, int collectionSize) {
+        @Nullable List<ListAccessLevelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4582,7 +5231,7 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListAccessLevelsFixedSizeCollection createCollection(
-        List<ListAccessLevelsPage> pages, int collectionSize) {
+        @Nullable List<ListAccessLevelsPage> pages, int collectionSize) {
       return new ListAccessLevelsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4620,9 +5269,11 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListServicePerimetersPage> {
 
     private ListServicePerimetersPage(
-        PageContext<ListServicePerimetersRequest, ListServicePerimetersResponse, ServicePerimeter>
+        @Nullable
+            PageContext<
+                ListServicePerimetersRequest, ListServicePerimetersResponse, ServicePerimeter>
             context,
-        ListServicePerimetersResponse response) {
+        @Nullable ListServicePerimetersResponse response) {
       super(context, response);
     }
 
@@ -4632,15 +5283,19 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListServicePerimetersPage createPage(
-        PageContext<ListServicePerimetersRequest, ListServicePerimetersResponse, ServicePerimeter>
+        @Nullable
+            PageContext<
+                ListServicePerimetersRequest, ListServicePerimetersResponse, ServicePerimeter>
             context,
-        ListServicePerimetersResponse response) {
+        @Nullable ListServicePerimetersResponse response) {
       return new ListServicePerimetersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServicePerimetersPage> createPageAsync(
-        PageContext<ListServicePerimetersRequest, ListServicePerimetersResponse, ServicePerimeter>
+        @Nullable
+            PageContext<
+                ListServicePerimetersRequest, ListServicePerimetersResponse, ServicePerimeter>
             context,
         ApiFuture<ListServicePerimetersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -4656,7 +5311,7 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListServicePerimetersFixedSizeCollection> {
 
     private ListServicePerimetersFixedSizeCollection(
-        List<ListServicePerimetersPage> pages, int collectionSize) {
+        @Nullable List<ListServicePerimetersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4666,7 +5321,7 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListServicePerimetersFixedSizeCollection createCollection(
-        List<ListServicePerimetersPage> pages, int collectionSize) {
+        @Nullable List<ListServicePerimetersPage> pages, int collectionSize) {
       return new ListServicePerimetersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4707,12 +5362,13 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListGcpUserAccessBindingsPage> {
 
     private ListGcpUserAccessBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGcpUserAccessBindingsRequest,
                 ListGcpUserAccessBindingsResponse,
                 GcpUserAccessBinding>
             context,
-        ListGcpUserAccessBindingsResponse response) {
+        @Nullable ListGcpUserAccessBindingsResponse response) {
       super(context, response);
     }
 
@@ -4722,18 +5378,20 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListGcpUserAccessBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGcpUserAccessBindingsRequest,
                 ListGcpUserAccessBindingsResponse,
                 GcpUserAccessBinding>
             context,
-        ListGcpUserAccessBindingsResponse response) {
+        @Nullable ListGcpUserAccessBindingsResponse response) {
       return new ListGcpUserAccessBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGcpUserAccessBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGcpUserAccessBindingsRequest,
                 ListGcpUserAccessBindingsResponse,
                 GcpUserAccessBinding>
@@ -4752,7 +5410,7 @@ public class AccessContextManagerClient implements BackgroundResource {
           ListGcpUserAccessBindingsFixedSizeCollection> {
 
     private ListGcpUserAccessBindingsFixedSizeCollection(
-        List<ListGcpUserAccessBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListGcpUserAccessBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4762,7 +5420,7 @@ public class AccessContextManagerClient implements BackgroundResource {
 
     @Override
     protected ListGcpUserAccessBindingsFixedSizeCollection createCollection(
-        List<ListGcpUserAccessBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListGcpUserAccessBindingsPage> pages, int collectionSize) {
       return new ListGcpUserAccessBindingsFixedSizeCollection(pages, collectionSize);
     }
   }

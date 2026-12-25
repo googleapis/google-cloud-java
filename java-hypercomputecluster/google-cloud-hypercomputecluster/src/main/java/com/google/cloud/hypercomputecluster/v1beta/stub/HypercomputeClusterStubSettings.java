@@ -18,6 +18,7 @@ package com.google.cloud.hypercomputecluster.v1beta.stub;
 
 import static com.google.cloud.hypercomputecluster.v1beta.HypercomputeClusterClient.ListClustersPagedResponse;
 import static com.google.cloud.hypercomputecluster.v1beta.HypercomputeClusterClient.ListLocationsPagedResponse;
+import static com.google.cloud.hypercomputecluster.v1beta.HypercomputeClusterClient.ListNodesPagedResponse;
 
 import com.google.api.core.ApiFunction;
 import com.google.api.core.ApiFuture;
@@ -56,6 +57,9 @@ import com.google.cloud.hypercomputecluster.v1beta.DeleteClusterRequest;
 import com.google.cloud.hypercomputecluster.v1beta.GetClusterRequest;
 import com.google.cloud.hypercomputecluster.v1beta.ListClustersRequest;
 import com.google.cloud.hypercomputecluster.v1beta.ListClustersResponse;
+import com.google.cloud.hypercomputecluster.v1beta.ListNodesRequest;
+import com.google.cloud.hypercomputecluster.v1beta.ListNodesResponse;
+import com.google.cloud.hypercomputecluster.v1beta.Node;
 import com.google.cloud.hypercomputecluster.v1beta.OperationMetadata;
 import com.google.cloud.hypercomputecluster.v1beta.UpdateClusterRequest;
 import com.google.cloud.location.GetLocationRequest;
@@ -73,6 +77,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -90,8 +95,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getCluster:
  *
  * <pre>{@code
@@ -99,7 +104,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HypercomputeClusterStubSettings.Builder hypercomputeClusterSettingsBuilder =
  *     HypercomputeClusterStubSettings.newBuilder();
  * hypercomputeClusterSettingsBuilder
@@ -122,20 +127,22 @@ import org.jspecify.annotations.NullMarked;
  *     hypercomputeClusterSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createCluster:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createCluster:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HypercomputeClusterStubSettings.Builder hypercomputeClusterSettingsBuilder =
  *     HypercomputeClusterStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -174,6 +181,8 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
   private final UnaryCallSettings<DeleteClusterRequest, Operation> deleteClusterSettings;
   private final OperationCallSettings<DeleteClusterRequest, Empty, OperationMetadata>
       deleteClusterOperationSettings;
+  private final PagedCallSettings<ListNodesRequest, ListNodesResponse, ListNodesPagedResponse>
+      listNodesSettings;
   private final PagedCallSettings<
           ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
       listLocationsSettings;
@@ -210,6 +219,40 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
             @Override
             public Iterable<Cluster> extractResources(ListClustersResponse payload) {
               return payload.getClustersList();
+            }
+          };
+
+  private static final PagedListDescriptor<ListNodesRequest, ListNodesResponse, Node>
+      LIST_NODES_PAGE_STR_DESC =
+          new PagedListDescriptor<ListNodesRequest, ListNodesResponse, Node>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public ListNodesRequest injectToken(ListNodesRequest payload, String token) {
+              return ListNodesRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public ListNodesRequest injectPageSize(ListNodesRequest payload, int pageSize) {
+              return ListNodesRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(ListNodesRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(ListNodesResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Node> extractResources(ListNodesResponse payload) {
+              return payload.getNodesList();
             }
           };
 
@@ -261,6 +304,23 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
               PageContext<ListClustersRequest, ListClustersResponse, Cluster> pageContext =
                   PageContext.create(callable, LIST_CLUSTERS_PAGE_STR_DESC, request, context);
               return ListClustersPagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          ListNodesRequest, ListNodesResponse, ListNodesPagedResponse>
+      LIST_NODES_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              ListNodesRequest, ListNodesResponse, ListNodesPagedResponse>() {
+            @Override
+            public ApiFuture<ListNodesPagedResponse> getFuturePagedResponse(
+                UnaryCallable<ListNodesRequest, ListNodesResponse> callable,
+                ListNodesRequest request,
+                ApiCallContext context,
+                ApiFuture<ListNodesResponse> futureResponse) {
+              PageContext<ListNodesRequest, ListNodesResponse, Node> pageContext =
+                  PageContext.create(callable, LIST_NODES_PAGE_STR_DESC, request, context);
+              return ListNodesPagedResponse.createAsync(pageContext, futureResponse);
             }
           };
 
@@ -323,6 +383,12 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
   public OperationCallSettings<DeleteClusterRequest, Empty, OperationMetadata>
       deleteClusterOperationSettings() {
     return deleteClusterOperationSettings;
+  }
+
+  /** Returns the object with the settings used for calls to listNodes. */
+  public PagedCallSettings<ListNodesRequest, ListNodesResponse, ListNodesPagedResponse>
+      listNodesSettings() {
+    return listNodesSettings;
   }
 
   /** Returns the object with the settings used for calls to listLocations. */
@@ -435,7 +501,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -455,6 +521,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
     updateClusterOperationSettings = settingsBuilder.updateClusterOperationSettings().build();
     deleteClusterSettings = settingsBuilder.deleteClusterSettings().build();
     deleteClusterOperationSettings = settingsBuilder.deleteClusterOperationSettings().build();
+    listNodesSettings = settingsBuilder.listNodesSettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
   }
@@ -485,6 +552,9 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
     private final UnaryCallSettings.Builder<DeleteClusterRequest, Operation> deleteClusterSettings;
     private final OperationCallSettings.Builder<DeleteClusterRequest, Empty, OperationMetadata>
         deleteClusterOperationSettings;
+    private final PagedCallSettings.Builder<
+            ListNodesRequest, ListNodesResponse, ListNodesPagedResponse>
+        listNodesSettings;
     private final PagedCallSettings.Builder<
             ListLocationsRequest, ListLocationsResponse, ListLocationsPagedResponse>
         listLocationsSettings;
@@ -537,7 +607,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listClustersSettings = PagedCallSettings.newBuilder(LIST_CLUSTERS_PAGE_STR_FACT);
@@ -548,6 +618,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
       updateClusterOperationSettings = OperationCallSettings.newBuilder();
       deleteClusterSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteClusterOperationSettings = OperationCallSettings.newBuilder();
+      listNodesSettings = PagedCallSettings.newBuilder(LIST_NODES_PAGE_STR_FACT);
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -558,6 +629,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
               createClusterSettings,
               updateClusterSettings,
               deleteClusterSettings,
+              listNodesSettings,
               listLocationsSettings,
               getLocationSettings);
       initDefaults(this);
@@ -574,6 +646,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
       updateClusterOperationSettings = settings.updateClusterOperationSettings.toBuilder();
       deleteClusterSettings = settings.deleteClusterSettings.toBuilder();
       deleteClusterOperationSettings = settings.deleteClusterOperationSettings.toBuilder();
+      listNodesSettings = settings.listNodesSettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
 
@@ -584,6 +657,7 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
               createClusterSettings,
               updateClusterSettings,
               deleteClusterSettings,
+              listNodesSettings,
               listLocationsSettings,
               getLocationSettings);
     }
@@ -637,6 +711,11 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
           .deleteClusterSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
+          .listNodesSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
           .listLocationsSettings()
@@ -781,6 +860,12 @@ public class HypercomputeClusterStubSettings extends StubSettings<HypercomputeCl
     public OperationCallSettings.Builder<DeleteClusterRequest, Empty, OperationMetadata>
         deleteClusterOperationSettings() {
       return deleteClusterOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to listNodes. */
+    public PagedCallSettings.Builder<ListNodesRequest, ListNodesResponse, ListNodesPagedResponse>
+        listNodesSettings() {
+      return listNodesSettings;
     }
 
     /** Returns the builder for the settings used for calls to listLocations. */

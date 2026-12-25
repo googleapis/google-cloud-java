@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -68,7 +69,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
  *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
  *   Membership response = gkeHubClient.getMembership(name);
@@ -192,7 +193,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMembershipAsync(CreateMembershipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembershipAsync(LocationName parent, Membership resource, String membershipId)
  *           <li><p> createMembershipAsync(String parent, Membership resource, String membershipId)
@@ -212,7 +213,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFeatureAsync(CreateFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFeatureAsync(LocationName parent, Feature resource, String featureId)
  *           <li><p> createFeatureAsync(String parent, Feature resource, String featureId)
@@ -233,7 +234,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMembershipAsync(DeleteMembershipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMembershipAsync(MembershipName name)
  *           <li><p> deleteMembershipAsync(String name)
@@ -253,7 +254,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFeatureAsync(DeleteFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFeatureAsync(FeatureName name)
  *           <li><p> deleteFeatureAsync(String name)
@@ -273,7 +274,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateMembershipAsync(UpdateMembershipRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMembershipAsync(MembershipName name, Membership resource, FieldMask updateMask)
  *           <li><p> updateMembershipAsync(String name, Membership resource, FieldMask updateMask)
@@ -293,7 +294,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFeatureAsync(UpdateFeatureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFeatureAsync(FeatureName name, Feature resource, FieldMask updateMask)
  *           <li><p> updateFeatureAsync(String name, Feature resource, FieldMask updateMask)
@@ -328,7 +329,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFleetAsync(CreateFleetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFleetAsync(LocationName parent, Fleet fleet)
  *           <li><p> createFleetAsync(String parent, Fleet fleet)
@@ -367,7 +368,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateFleetAsync(UpdateFleetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFleetAsync(Fleet fleet, FieldMask updateMask)
  *      </ul>
@@ -386,7 +387,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFleetAsync(DeleteFleetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFleetAsync(FleetName name)
  *           <li><p> deleteFleetAsync(String name)
@@ -445,7 +446,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createScopeNamespaceAsync(CreateScopeNamespaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createScopeNamespaceAsync(ScopeName parent, Namespace scopeNamespace, String scopeNamespaceId)
  *           <li><p> createScopeNamespaceAsync(String parent, Namespace scopeNamespace, String scopeNamespaceId)
@@ -465,7 +466,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateScopeNamespaceAsync(UpdateScopeNamespaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateScopeNamespaceAsync(Namespace scopeNamespace, FieldMask updateMask)
  *      </ul>
@@ -484,7 +485,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteScopeNamespaceAsync(DeleteScopeNamespaceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteScopeNamespaceAsync(NamespaceName name)
  *           <li><p> deleteScopeNamespaceAsync(String name)
@@ -543,7 +544,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createScopeRBACRoleBindingAsync(CreateScopeRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createScopeRBACRoleBindingAsync(MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
  *           <li><p> createScopeRBACRoleBindingAsync(ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
@@ -564,7 +565,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateScopeRBACRoleBindingAsync(UpdateScopeRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateScopeRBACRoleBindingAsync(RBACRoleBinding rbacrolebinding, FieldMask updateMask)
  *      </ul>
@@ -583,7 +584,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteScopeRBACRoleBindingAsync(DeleteScopeRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteScopeRBACRoleBindingAsync(RBACRoleBindingName name)
  *           <li><p> deleteScopeRBACRoleBindingAsync(String name)
@@ -643,7 +644,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createScopeAsync(CreateScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createScopeAsync(LocationName parent, Scope scope, String scopeId)
  *           <li><p> createScopeAsync(String parent, Scope scope, String scopeId)
@@ -663,7 +664,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateScopeAsync(UpdateScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateScopeAsync(Scope scope, FieldMask updateMask)
  *      </ul>
@@ -682,7 +683,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteScopeAsync(DeleteScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteScopeAsync(ScopeName name)
  *           <li><p> deleteScopeAsync(String name)
@@ -761,7 +762,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMembershipBindingAsync(CreateMembershipBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembershipBindingAsync(MembershipName parent, MembershipBinding membershipBinding, String membershipBindingId)
  *           <li><p> createMembershipBindingAsync(String parent, MembershipBinding membershipBinding, String membershipBindingId)
@@ -781,7 +782,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateMembershipBindingAsync(UpdateMembershipBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMembershipBindingAsync(MembershipBinding membershipBinding, FieldMask updateMask)
  *      </ul>
@@ -800,7 +801,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMembershipBindingAsync(DeleteMembershipBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMembershipBindingAsync(MembershipBindingName name)
  *           <li><p> deleteMembershipBindingAsync(String name)
@@ -859,7 +860,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMembershipRBACRoleBindingAsync(CreateMembershipRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMembershipRBACRoleBindingAsync(MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
  *           <li><p> createMembershipRBACRoleBindingAsync(ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId)
@@ -880,7 +881,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateMembershipRBACRoleBindingAsync(UpdateMembershipRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMembershipRBACRoleBindingAsync(RBACRoleBinding rbacrolebinding, FieldMask updateMask)
  *      </ul>
@@ -899,7 +900,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMembershipRBACRoleBindingAsync(DeleteMembershipRBACRoleBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMembershipRBACRoleBindingAsync(RBACRoleBindingName name)
  *           <li><p> deleteMembershipRBACRoleBindingAsync(String name)
@@ -951,8 +952,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GkeHubSettings to create().
  * For example:
@@ -964,12 +966,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GkeHubSettings gkeHubSettings =
  *     GkeHubSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeHubClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -979,9 +984,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GkeHubSettings gkeHubSettings = GkeHubSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeHubClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -992,9 +1000,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GkeHubSettings gkeHubSettings = GkeHubSettings.newHttpJsonBuilder().build();
  * GkeHubClient gkeHubClient = GkeHubClient.create(gkeHubSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeHubClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1002,7 +1012,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GkeHubClient implements BackgroundResource {
-  private final GkeHubSettings settings;
+  private final @Nullable GkeHubSettings settings;
   private final GkeHubStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1048,7 +1058,7 @@ public class GkeHubClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final GkeHubSettings getSettings() {
+  public final @Nullable GkeHubSettings getSettings() {
     return settings;
   }
 
@@ -1084,7 +1094,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Membership element : gkeHubClient.listMemberships(parent).iterateAll()) {
@@ -1098,7 +1108,7 @@ public class GkeHubClient implements BackgroundResource {
    *     memberships in all the regions.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMembershipsPagedResponse listMemberships(LocationName parent) {
+  public final ListMembershipsPagedResponse listMemberships(@Nullable LocationName parent) {
     ListMembershipsRequest request =
         ListMembershipsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1117,7 +1127,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Membership element : gkeHubClient.listMemberships(parent).iterateAll()) {
@@ -1147,7 +1157,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1181,7 +1191,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1207,7 +1217,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Memberships in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMemberships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists Memberships in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1216,7 +1233,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipsRequest request =
    *       ListMembershipsRequest.newBuilder()
@@ -1258,7 +1275,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName scopeName = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (Membership element : gkeHubClient.listBoundMemberships(scopeName).iterateAll()) {
@@ -1271,7 +1288,8 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/global/scopes/&#42;`, to which the Memberships are bound.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBoundMembershipsPagedResponse listBoundMemberships(ScopeName scopeName) {
+  public final ListBoundMembershipsPagedResponse listBoundMemberships(
+      @Nullable ScopeName scopeName) {
     ListBoundMembershipsRequest request =
         ListBoundMembershipsRequest.newBuilder()
             .setScopeName(scopeName == null ? null : scopeName.toString())
@@ -1291,7 +1309,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String scopeName = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (Membership element : gkeHubClient.listBoundMemberships(scopeName).iterateAll()) {
@@ -1322,7 +1340,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListBoundMembershipsRequest request =
    *       ListBoundMembershipsRequest.newBuilder()
@@ -1357,7 +1375,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListBoundMembershipsRequest request =
    *       ListBoundMembershipsRequest.newBuilder()
@@ -1382,7 +1400,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Memberships bound to a Scope. The response includes relevant Memberships from all
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBoundMemberships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists Memberships bound to a Scope. The response includes relevant Memberships from all
    * regions.
    *
    * <p>Sample code:
@@ -1392,7 +1417,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListBoundMembershipsRequest request =
    *       ListBoundMembershipsRequest.newBuilder()
@@ -1433,7 +1458,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Feature element : gkeHubClient.listFeatures(parent).iterateAll()) {
@@ -1446,7 +1471,7 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFeaturesPagedResponse listFeatures(LocationName parent) {
+  public final ListFeaturesPagedResponse listFeatures(@Nullable LocationName parent) {
     ListFeaturesRequest request =
         ListFeaturesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1465,7 +1490,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Feature element : gkeHubClient.listFeatures(parent).iterateAll()) {
@@ -1494,7 +1519,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFeaturesRequest request =
    *       ListFeaturesRequest.newBuilder()
@@ -1529,7 +1554,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFeaturesRequest request =
    *       ListFeaturesRequest.newBuilder()
@@ -1555,7 +1580,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Features in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeatures(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists Features in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1564,7 +1596,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFeaturesRequest request =
    *       ListFeaturesRequest.newBuilder()
@@ -1605,7 +1637,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   Membership response = gkeHubClient.getMembership(name);
@@ -1616,7 +1648,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/memberships/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Membership getMembership(MembershipName name) {
+  public final Membership getMembership(@Nullable MembershipName name) {
     GetMembershipRequest request =
         GetMembershipRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMembership(request);
@@ -1633,7 +1665,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   Membership response = gkeHubClient.getMembership(name);
@@ -1660,7 +1692,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -1679,7 +1711,13 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMembership(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GkeHubSettings}.
+   *
+   * <p>Gets the details of a Membership.
    *
    * <p>Sample code:
    *
@@ -1688,7 +1726,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRequest request =
    *       GetMembershipRequest.newBuilder()
@@ -1715,7 +1753,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FeatureName name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]");
    *   Feature response = gkeHubClient.getFeature(name);
@@ -1726,7 +1764,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/features/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Feature getFeature(FeatureName name) {
+  public final Feature getFeature(@Nullable FeatureName name) {
     GetFeatureRequest request =
         GetFeatureRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFeature(request);
@@ -1743,7 +1781,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]").toString();
    *   Feature response = gkeHubClient.getFeature(name);
@@ -1770,7 +1808,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFeatureRequest request =
    *       GetFeatureRequest.newBuilder()
@@ -1790,7 +1828,13 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeature(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GkeHubSettings}.
+   *
+   * <p>Gets details of a single Feature.
    *
    * <p>Sample code:
    *
@@ -1799,7 +1843,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFeatureRequest request =
    *       GetFeatureRequest.newBuilder()
@@ -1824,6 +1868,16 @@ public class GkeHubClient implements BackgroundResource {
    * register other clusters, follow the instructions at
    * https://cloud.google.com/anthos/multicluster-management/connect/registering-a-cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1831,7 +1885,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Membership resource = Membership.newBuilder().build();
@@ -1850,10 +1904,9 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Membership, OperationMetadata> createMembershipAsync(
-      LocationName parent, Membership resource, String membershipId) {
+      @Nullable LocationName parent, Membership resource, String membershipId) {
     CreateMembershipRequest request =
         CreateMembershipRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1871,6 +1924,16 @@ public class GkeHubClient implements BackgroundResource {
    * register other clusters, follow the instructions at
    * https://cloud.google.com/anthos/multicluster-management/connect/registering-a-cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1878,7 +1941,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Membership resource = Membership.newBuilder().build();
@@ -1897,7 +1960,6 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Membership, OperationMetadata> createMembershipAsync(
       String parent, Membership resource, String membershipId) {
@@ -1918,6 +1980,16 @@ public class GkeHubClient implements BackgroundResource {
    * register other clusters, follow the instructions at
    * https://cloud.google.com/anthos/multicluster-management/connect/registering-a-cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1925,7 +1997,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -1939,7 +2011,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Membership, OperationMetadata> createMembershipAsync(
       CreateMembershipRequest request) {
@@ -1948,7 +2019,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMembershipAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Membership.
    *
    * <p>&#42;&#42;This is currently only supported for GKE clusters on Google Cloud&#42;&#42;. To
    * register other clusters, follow the instructions at
@@ -1961,7 +2041,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -1984,7 +2064,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMembershipAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a new Membership.
    *
    * <p>&#42;&#42;This is currently only supported for GKE clusters on Google Cloud&#42;&#42;. To
    * register other clusters, follow the instructions at
@@ -1997,7 +2085,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRequest request =
    *       CreateMembershipRequest.newBuilder()
@@ -2020,6 +2108,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Adds a new Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2027,7 +2125,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Feature resource = Feature.newBuilder().build();
@@ -2040,10 +2138,9 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @param resource The Feature resource to create.
    * @param featureId The ID of the feature to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Feature, OperationMetadata> createFeatureAsync(
-      LocationName parent, Feature resource, String featureId) {
+      @Nullable LocationName parent, Feature resource, String featureId) {
     CreateFeatureRequest request =
         CreateFeatureRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2057,6 +2154,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Adds a new Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2064,7 +2171,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Feature resource = Feature.newBuilder().build();
@@ -2077,7 +2184,6 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @param resource The Feature resource to create.
    * @param featureId The ID of the feature to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Feature, OperationMetadata> createFeatureAsync(
       String parent, Feature resource, String featureId) {
@@ -2094,6 +2200,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Adds a new Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2101,7 +2217,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFeatureRequest request =
    *       CreateFeatureRequest.newBuilder()
@@ -2115,7 +2231,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Feature, OperationMetadata> createFeatureAsync(
       CreateFeatureRequest request) {
@@ -2124,7 +2239,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a new Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFeatureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds a new Feature.
    *
    * <p>Sample code:
    *
@@ -2133,7 +2257,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFeatureRequest request =
    *       CreateFeatureRequest.newBuilder()
@@ -2156,7 +2280,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a new Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFeatureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Adds a new Feature.
    *
    * <p>Sample code:
    *
@@ -2165,7 +2297,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFeatureRequest request =
    *       CreateFeatureRequest.newBuilder()
@@ -2192,6 +2324,16 @@ public class GkeHubClient implements BackgroundResource {
    * unregister other clusters, follow the instructions at
    * https://cloud.google.com/anthos/multicluster-management/connect/unregistering-a-cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2199,7 +2341,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   gkeHubClient.deleteMembershipAsync(name).get();
@@ -2208,10 +2350,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Membership resource name in the format
    *     `projects/&#42;/locations/&#42;/memberships/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipAsync(
-      MembershipName name) {
+      @Nullable MembershipName name) {
     DeleteMembershipRequest request =
         DeleteMembershipRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteMembershipAsync(request);
@@ -2225,6 +2366,16 @@ public class GkeHubClient implements BackgroundResource {
    * unregister other clusters, follow the instructions at
    * https://cloud.google.com/anthos/multicluster-management/connect/unregistering-a-cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2232,7 +2383,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   gkeHubClient.deleteMembershipAsync(name).get();
@@ -2241,7 +2392,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Membership resource name in the format
    *     `projects/&#42;/locations/&#42;/memberships/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipAsync(String name) {
     DeleteMembershipRequest request = DeleteMembershipRequest.newBuilder().setName(name).build();
@@ -2256,6 +2406,16 @@ public class GkeHubClient implements BackgroundResource {
    * unregister other clusters, follow the instructions at
    * https://cloud.google.com/anthos/multicluster-management/connect/unregistering-a-cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2263,7 +2423,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -2276,7 +2436,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipAsync(
       DeleteMembershipRequest request) {
@@ -2285,7 +2444,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMembershipAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes a Membership.
    *
    * <p>&#42;&#42;This is currently only supported for GKE clusters on Google Cloud&#42;&#42;. To
    * unregister other clusters, follow the instructions at
@@ -2298,7 +2466,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -2320,7 +2488,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMembershipAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Removes a Membership.
    *
    * <p>&#42;&#42;This is currently only supported for GKE clusters on Google Cloud&#42;&#42;. To
    * unregister other clusters, follow the instructions at
@@ -2333,7 +2509,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRequest request =
    *       DeleteMembershipRequest.newBuilder()
@@ -2355,6 +2531,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Removes a Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2362,7 +2548,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FeatureName name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]");
    *   gkeHubClient.deleteFeatureAsync(name).get();
@@ -2371,9 +2557,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Feature resource name in the format
    *     `projects/&#42;/locations/&#42;/features/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteFeatureAsync(FeatureName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteFeatureAsync(
+      @Nullable FeatureName name) {
     DeleteFeatureRequest request =
         DeleteFeatureRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteFeatureAsync(request);
@@ -2383,6 +2569,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Removes a Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2390,7 +2586,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]").toString();
    *   gkeHubClient.deleteFeatureAsync(name).get();
@@ -2399,7 +2595,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Feature resource name in the format
    *     `projects/&#42;/locations/&#42;/features/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFeatureAsync(String name) {
     DeleteFeatureRequest request = DeleteFeatureRequest.newBuilder().setName(name).build();
@@ -2410,6 +2605,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Removes a Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2417,7 +2622,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFeatureRequest request =
    *       DeleteFeatureRequest.newBuilder()
@@ -2430,7 +2635,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFeatureAsync(
       DeleteFeatureRequest request) {
@@ -2439,7 +2643,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFeatureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes a Feature.
    *
    * <p>Sample code:
    *
@@ -2448,7 +2661,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFeatureRequest request =
    *       DeleteFeatureRequest.newBuilder()
@@ -2470,7 +2683,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFeatureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Removes a Feature.
    *
    * <p>Sample code:
    *
@@ -2479,7 +2700,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFeatureRequest request =
    *       DeleteFeatureRequest.newBuilder()
@@ -2501,6 +2722,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates an existing Membership.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2508,7 +2739,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   Membership resource = Membership.newBuilder().build();
@@ -2526,10 +2757,9 @@ public class GkeHubClient implements BackgroundResource {
    *     specify the update_mask to be a special path "&#42;", fully replaces all user-modifiable
    *     fields to match `resource`.
    * @param updateMask Required. Mask of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Membership, OperationMetadata> updateMembershipAsync(
-      MembershipName name, Membership resource, FieldMask updateMask) {
+      @Nullable MembershipName name, Membership resource, FieldMask updateMask) {
     UpdateMembershipRequest request =
         UpdateMembershipRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2543,6 +2773,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates an existing Membership.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2550,7 +2790,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   Membership resource = Membership.newBuilder().build();
@@ -2568,7 +2808,6 @@ public class GkeHubClient implements BackgroundResource {
    *     specify the update_mask to be a special path "&#42;", fully replaces all user-modifiable
    *     fields to match `resource`.
    * @param updateMask Required. Mask of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Membership, OperationMetadata> updateMembershipAsync(
       String name, Membership resource, FieldMask updateMask) {
@@ -2585,6 +2824,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates an existing Membership.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2592,7 +2841,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -2606,7 +2855,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Membership, OperationMetadata> updateMembershipAsync(
       UpdateMembershipRequest request) {
@@ -2615,7 +2863,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateMembershipAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing Membership.
    *
    * <p>Sample code:
    *
@@ -2624,7 +2881,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -2647,7 +2904,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing Membership.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateMembershipAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates an existing Membership.
    *
    * <p>Sample code:
    *
@@ -2656,7 +2921,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRequest request =
    *       UpdateMembershipRequest.newBuilder()
@@ -2679,6 +2944,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates an existing Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2686,7 +2961,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FeatureName name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]");
    *   Feature resource = Feature.newBuilder().build();
@@ -2704,10 +2979,9 @@ public class GkeHubClient implements BackgroundResource {
    *     update_mask to be a special path "&#42;", fully replaces all user-modifiable fields to
    *     match `resource`.
    * @param updateMask Mask of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Feature, OperationMetadata> updateFeatureAsync(
-      FeatureName name, Feature resource, FieldMask updateMask) {
+      @Nullable FeatureName name, Feature resource, FieldMask updateMask) {
     UpdateFeatureRequest request =
         UpdateFeatureRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2721,6 +2995,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates an existing Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2728,7 +3012,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = FeatureName.of("[PROJECT]", "[LOCATION]", "[FEATURE]").toString();
    *   Feature resource = Feature.newBuilder().build();
@@ -2746,7 +3030,6 @@ public class GkeHubClient implements BackgroundResource {
    *     update_mask to be a special path "&#42;", fully replaces all user-modifiable fields to
    *     match `resource`.
    * @param updateMask Mask of fields to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Feature, OperationMetadata> updateFeatureAsync(
       String name, Feature resource, FieldMask updateMask) {
@@ -2763,6 +3046,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates an existing Feature.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2770,7 +3063,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFeatureRequest request =
    *       UpdateFeatureRequest.newBuilder()
@@ -2784,7 +3077,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Feature, OperationMetadata> updateFeatureAsync(
       UpdateFeatureRequest request) {
@@ -2793,7 +3085,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFeatureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing Feature.
    *
    * <p>Sample code:
    *
@@ -2802,7 +3103,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFeatureRequest request =
    *       UpdateFeatureRequest.newBuilder()
@@ -2825,7 +3126,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing Feature.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFeatureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates an existing Feature.
    *
    * <p>Sample code:
    *
@@ -2834,7 +3143,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFeatureRequest request =
    *       UpdateFeatureRequest.newBuilder()
@@ -2867,7 +3176,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateConnectManifestRequest request =
    *       GenerateConnectManifestRequest.newBuilder()
@@ -2893,7 +3202,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates the manifest for deployment of the GKE connect agent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateConnectManifest(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Generates the manifest for deployment of the GKE connect agent.
    *
    * <p>&#42;&#42;This method is used internally by Google-provided libraries.&#42;&#42; Most
    * clients should not need to call this method directly.
@@ -2905,7 +3221,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateConnectManifestRequest request =
    *       GenerateConnectManifestRequest.newBuilder()
@@ -2933,6 +3249,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2940,7 +3266,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Fleet fleet = Fleet.newBuilder().build();
@@ -2951,10 +3277,9 @@ public class GkeHubClient implements BackgroundResource {
    * @param parent Required. The parent (project and location) where the Fleet will be created.
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @param fleet Required. The fleet to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Fleet, OperationMetadata> createFleetAsync(
-      LocationName parent, Fleet fleet) {
+      @Nullable LocationName parent, Fleet fleet) {
     CreateFleetRequest request =
         CreateFleetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2967,6 +3292,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2974,7 +3309,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Fleet fleet = Fleet.newBuilder().build();
@@ -2985,7 +3320,6 @@ public class GkeHubClient implements BackgroundResource {
    * @param parent Required. The parent (project and location) where the Fleet will be created.
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @param fleet Required. The fleet to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Fleet, OperationMetadata> createFleetAsync(
       String parent, Fleet fleet) {
@@ -2998,6 +3332,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3005,7 +3349,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFleetRequest request =
    *       CreateFleetRequest.newBuilder()
@@ -3017,7 +3361,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Fleet, OperationMetadata> createFleetAsync(
       CreateFleetRequest request) {
@@ -3026,7 +3369,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFleetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a fleet.
    *
    * <p>Sample code:
    *
@@ -3035,7 +3387,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFleetRequest request =
    *       CreateFleetRequest.newBuilder()
@@ -3056,7 +3408,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFleetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a fleet.
    *
    * <p>Sample code:
    *
@@ -3065,7 +3425,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateFleetRequest request =
    *       CreateFleetRequest.newBuilder()
@@ -3093,7 +3453,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FleetName name = FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]");
    *   Fleet response = gkeHubClient.getFleet(name);
@@ -3104,7 +3464,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/fleets/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Fleet getFleet(FleetName name) {
+  public final Fleet getFleet(@Nullable FleetName name) {
     GetFleetRequest request =
         GetFleetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFleet(request);
@@ -3121,7 +3481,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]").toString();
@@ -3149,7 +3509,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFleetRequest request =
    *       GetFleetRequest.newBuilder()
@@ -3170,7 +3530,13 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details of a fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFleet(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GkeHubSettings}.
+   *
+   * <p>Returns the details of a fleet.
    *
    * <p>Sample code:
    *
@@ -3179,7 +3545,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetFleetRequest request =
    *       GetFleetRequest.newBuilder()
@@ -3201,6 +3567,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3208,7 +3584,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   Fleet fleet = Fleet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3219,7 +3595,6 @@ public class GkeHubClient implements BackgroundResource {
    * @param fleet Required. The Fleet to update.
    *     <p>The `name` field of the Fleet object identifies which fleet will be updated.
    * @param updateMask Required. The fields to be updated;
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Fleet, OperationMetadata> updateFleetAsync(
       Fleet fleet, FieldMask updateMask) {
@@ -3232,6 +3607,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3239,7 +3624,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFleetRequest request =
    *       UpdateFleetRequest.newBuilder()
@@ -3251,7 +3636,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Fleet, OperationMetadata> updateFleetAsync(
       UpdateFleetRequest request) {
@@ -3260,7 +3644,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFleetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a fleet.
    *
    * <p>Sample code:
    *
@@ -3269,7 +3662,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFleetRequest request =
    *       UpdateFleetRequest.newBuilder()
@@ -3290,7 +3683,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFleetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates a fleet.
    *
    * <p>Sample code:
    *
@@ -3299,7 +3700,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateFleetRequest request =
    *       UpdateFleetRequest.newBuilder()
@@ -3320,6 +3721,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Removes a Fleet. There must be no memberships remaining in the Fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3327,7 +3738,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   FleetName name = FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]");
    *   gkeHubClient.deleteFleetAsync(name).get();
@@ -3336,9 +3747,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Fleet resource name in the format
    *     `projects/&#42;/locations/&#42;/fleets/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteFleetAsync(FleetName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteFleetAsync(
+      @Nullable FleetName name) {
     DeleteFleetRequest request =
         DeleteFleetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteFleetAsync(request);
@@ -3348,6 +3759,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Removes a Fleet. There must be no memberships remaining in the Fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3355,7 +3776,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       FleetName.ofProjectLocationFleetName("[PROJECT]", "[LOCATION]", "[FLEET]").toString();
@@ -3365,7 +3786,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Fleet resource name in the format
    *     `projects/&#42;/locations/&#42;/fleets/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFleetAsync(String name) {
     DeleteFleetRequest request = DeleteFleetRequest.newBuilder().setName(name).build();
@@ -3376,6 +3796,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Removes a Fleet. There must be no memberships remaining in the Fleet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3383,7 +3813,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFleetRequest request =
    *       DeleteFleetRequest.newBuilder()
@@ -3396,7 +3826,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFleetAsync(
       DeleteFleetRequest request) {
@@ -3405,7 +3834,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a Fleet. There must be no memberships remaining in the Fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFleetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes a Fleet. There must be no memberships remaining in the Fleet.
    *
    * <p>Sample code:
    *
@@ -3414,7 +3852,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFleetRequest request =
    *       DeleteFleetRequest.newBuilder()
@@ -3436,7 +3874,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a Fleet. There must be no memberships remaining in the Fleet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFleetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Removes a Fleet. There must be no memberships remaining in the Fleet.
    *
    * <p>Sample code:
    *
@@ -3445,7 +3891,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteFleetRequest request =
    *       DeleteFleetRequest.newBuilder()
@@ -3474,7 +3920,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Fleet element : gkeHubClient.listFleets(parent).iterateAll()) {
@@ -3487,7 +3933,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `organizations/&#42;/locations/&#42;` or `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFleetsPagedResponse listFleets(LocationName parent) {
+  public final ListFleetsPagedResponse listFleets(@Nullable LocationName parent) {
     ListFleetsRequest request =
         ListFleetsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listFleets(request);
@@ -3504,7 +3950,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Fleet element : gkeHubClient.listFleets(parent).iterateAll()) {
@@ -3533,7 +3979,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFleetsRequest request =
    *       ListFleetsRequest.newBuilder()
@@ -3565,7 +4011,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFleetsRequest request =
    *       ListFleetsRequest.newBuilder()
@@ -3587,7 +4033,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all fleets within an organization or a project that the caller has access to.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFleets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Returns all fleets within an organization or a project that the caller has access to.
    *
    * <p>Sample code:
    *
@@ -3596,7 +4049,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListFleetsRequest request =
    *       ListFleetsRequest.newBuilder()
@@ -3634,7 +4087,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   NamespaceName name = NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]");
    *   Namespace response = gkeHubClient.getScopeNamespace(name);
@@ -3645,7 +4098,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/scopes/&#42;/namespaces/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Namespace getScopeNamespace(NamespaceName name) {
+  public final Namespace getScopeNamespace(@Nullable NamespaceName name) {
     GetScopeNamespaceRequest request =
         GetScopeNamespaceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3664,7 +4117,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]").toString();
@@ -3692,7 +4145,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeNamespaceRequest request =
    *       GetScopeNamespaceRequest.newBuilder()
@@ -3712,7 +4165,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details of a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScopeNamespace(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Returns the details of a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -3721,7 +4181,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeNamespaceRequest request =
    *       GetScopeNamespaceRequest.newBuilder()
@@ -3742,6 +4202,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3749,7 +4219,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   Namespace scopeNamespace = Namespace.newBuilder().build();
@@ -3768,10 +4238,9 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Namespace, OperationMetadata> createScopeNamespaceAsync(
-      ScopeName parent, Namespace scopeNamespace, String scopeNamespaceId) {
+      @Nullable ScopeName parent, Namespace scopeNamespace, String scopeNamespaceId) {
     CreateScopeNamespaceRequest request =
         CreateScopeNamespaceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3785,6 +4254,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3792,7 +4271,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   Namespace scopeNamespace = Namespace.newBuilder().build();
@@ -3811,7 +4290,6 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Namespace, OperationMetadata> createScopeNamespaceAsync(
       String parent, Namespace scopeNamespace, String scopeNamespaceId) {
@@ -3828,6 +4306,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3835,7 +4323,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeNamespaceRequest request =
    *       CreateScopeNamespaceRequest.newBuilder()
@@ -3848,7 +4336,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Namespace, OperationMetadata> createScopeNamespaceAsync(
       CreateScopeNamespaceRequest request) {
@@ -3857,7 +4344,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createScopeNamespaceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -3866,7 +4362,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeNamespaceRequest request =
    *       CreateScopeNamespaceRequest.newBuilder()
@@ -3888,7 +4384,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createScopeNamespaceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -3897,7 +4401,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeNamespaceRequest request =
    *       CreateScopeNamespaceRequest.newBuilder()
@@ -3920,6 +4424,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3927,7 +4441,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   Namespace scopeNamespace = Namespace.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3939,7 +4453,6 @@ public class GkeHubClient implements BackgroundResource {
    *     namespace is used to identify the resource to update. Given 'updated' prefix to follow
    *     go/proto-best-practices-checkers#keyword_conflict
    * @param updateMask Required. The fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Namespace, OperationMetadata> updateScopeNamespaceAsync(
       Namespace scopeNamespace, FieldMask updateMask) {
@@ -3955,6 +4468,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3962,7 +4485,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeNamespaceRequest request =
    *       UpdateScopeNamespaceRequest.newBuilder()
@@ -3974,7 +4497,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Namespace, OperationMetadata> updateScopeNamespaceAsync(
       UpdateScopeNamespaceRequest request) {
@@ -3983,7 +4505,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateScopeNamespaceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -3992,7 +4523,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeNamespaceRequest request =
    *       UpdateScopeNamespaceRequest.newBuilder()
@@ -4013,7 +4544,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateScopeNamespaceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -4022,7 +4561,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeNamespaceRequest request =
    *       UpdateScopeNamespaceRequest.newBuilder()
@@ -4044,6 +4583,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4051,7 +4600,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   NamespaceName name = NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]");
    *   gkeHubClient.deleteScopeNamespaceAsync(name).get();
@@ -4060,10 +4609,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Namespace resource name in the format
    *     `projects/&#42;/locations/&#42;/scopes/&#42;/namespaces/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeNamespaceAsync(
-      NamespaceName name) {
+      @Nullable NamespaceName name) {
     DeleteScopeNamespaceRequest request =
         DeleteScopeNamespaceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4075,6 +4623,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4082,7 +4640,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       NamespaceName.of("[PROJECT]", "[LOCATION]", "[SCOPE]", "[NAMESPACE]").toString();
@@ -4092,7 +4650,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Namespace resource name in the format
    *     `projects/&#42;/locations/&#42;/scopes/&#42;/namespaces/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeNamespaceAsync(String name) {
     DeleteScopeNamespaceRequest request =
@@ -4104,6 +4661,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a fleet namespace.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4111,7 +4678,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeNamespaceRequest request =
    *       DeleteScopeNamespaceRequest.newBuilder()
@@ -4123,7 +4690,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeNamespaceAsync(
       DeleteScopeNamespaceRequest request) {
@@ -4132,7 +4698,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteScopeNamespaceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -4141,7 +4716,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeNamespaceRequest request =
    *       DeleteScopeNamespaceRequest.newBuilder()
@@ -4162,7 +4737,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a fleet namespace.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteScopeNamespaceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Deletes a fleet namespace.
    *
    * <p>Sample code:
    *
@@ -4171,7 +4754,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeNamespaceRequest request =
    *       DeleteScopeNamespaceRequest.newBuilder()
@@ -4200,7 +4783,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (Namespace element : gkeHubClient.listScopeNamespaces(parent).iterateAll()) {
@@ -4213,7 +4796,7 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;/scopes/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListScopeNamespacesPagedResponse listScopeNamespaces(ScopeName parent) {
+  public final ListScopeNamespacesPagedResponse listScopeNamespaces(@Nullable ScopeName parent) {
     ListScopeNamespacesRequest request =
         ListScopeNamespacesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4232,7 +4815,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (Namespace element : gkeHubClient.listScopeNamespaces(parent).iterateAll()) {
@@ -4262,7 +4845,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeNamespacesRequest request =
    *       ListScopeNamespacesRequest.newBuilder()
@@ -4295,7 +4878,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeNamespacesRequest request =
    *       ListScopeNamespacesRequest.newBuilder()
@@ -4319,7 +4902,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists fleet namespaces.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScopeNamespaces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists fleet namespaces.
    *
    * <p>Sample code:
    *
@@ -4328,7 +4918,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeNamespacesRequest request =
    *       ListScopeNamespacesRequest.newBuilder()
@@ -4368,7 +4958,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4381,7 +4971,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/scopes/&#42;/rbacrolebindings/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RBACRoleBinding getScopeRBACRoleBinding(RBACRoleBindingName name) {
+  public final RBACRoleBinding getScopeRBACRoleBinding(@Nullable RBACRoleBindingName name) {
     GetScopeRBACRoleBindingRequest request =
         GetScopeRBACRoleBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4400,7 +4990,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4431,7 +5021,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRBACRoleBindingRequest request =
    *       GetScopeRBACRoleBindingRequest.newBuilder()
@@ -4453,7 +5043,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details of a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScopeRBACRoleBinding(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Returns the details of a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4462,7 +5059,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRBACRoleBindingRequest request =
    *       GetScopeRBACRoleBindingRequest.newBuilder()
@@ -4487,6 +5084,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4494,7 +5101,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -4515,10 +5122,9 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata> createScopeRBACRoleBindingAsync(
-      MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
+      @Nullable MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
     CreateScopeRBACRoleBindingRequest request =
         CreateScopeRBACRoleBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4532,6 +5138,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4539,7 +5155,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -4560,10 +5176,9 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata> createScopeRBACRoleBindingAsync(
-      ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
+      @Nullable ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
     CreateScopeRBACRoleBindingRequest request =
         CreateScopeRBACRoleBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4577,6 +5192,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4584,7 +5209,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -4605,7 +5230,6 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata> createScopeRBACRoleBindingAsync(
       String parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
@@ -4622,6 +5246,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4629,7 +5263,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRBACRoleBindingRequest request =
    *       CreateScopeRBACRoleBindingRequest.newBuilder()
@@ -4642,7 +5276,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata> createScopeRBACRoleBindingAsync(
       CreateScopeRBACRoleBindingRequest request) {
@@ -4651,7 +5284,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createScopeRBACRoleBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4660,7 +5302,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRBACRoleBindingRequest request =
    *       CreateScopeRBACRoleBindingRequest.newBuilder()
@@ -4683,7 +5325,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createScopeRBACRoleBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4692,7 +5343,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRBACRoleBindingRequest request =
    *       CreateScopeRBACRoleBindingRequest.newBuilder()
@@ -4716,6 +5367,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4723,7 +5384,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4735,7 +5396,6 @@ public class GkeHubClient implements BackgroundResource {
    * @param rbacrolebinding Required. A rbacrolebinding with fields updated. The 'name' field in
    *     this rbacrolebinding is used to identify the resource to update.
    * @param updateMask Required. The fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata> updateScopeRBACRoleBindingAsync(
       RBACRoleBinding rbacrolebinding, FieldMask updateMask) {
@@ -4751,6 +5411,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4758,7 +5428,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRBACRoleBindingRequest request =
    *       UpdateScopeRBACRoleBindingRequest.newBuilder()
@@ -4770,7 +5440,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata> updateScopeRBACRoleBindingAsync(
       UpdateScopeRBACRoleBindingRequest request) {
@@ -4779,7 +5448,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateScopeRBACRoleBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4788,7 +5466,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRBACRoleBindingRequest request =
    *       UpdateScopeRBACRoleBindingRequest.newBuilder()
@@ -4810,7 +5488,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateScopeRBACRoleBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4819,7 +5506,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRBACRoleBindingRequest request =
    *       UpdateScopeRBACRoleBindingRequest.newBuilder()
@@ -4842,6 +5529,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4849,7 +5546,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4860,10 +5557,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The RBACRoleBinding resource name in the format
    *     `projects/&#42;/locations/&#42;/scopes/&#42;/rbacrolebindings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeRBACRoleBindingAsync(
-      RBACRoleBindingName name) {
+      @Nullable RBACRoleBindingName name) {
     DeleteScopeRBACRoleBindingRequest request =
         DeleteScopeRBACRoleBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4875,6 +5571,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4882,7 +5588,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -4894,7 +5600,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The RBACRoleBinding resource name in the format
    *     `projects/&#42;/locations/&#42;/scopes/&#42;/rbacrolebindings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeRBACRoleBindingAsync(
       String name) {
@@ -4907,6 +5612,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Scope RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4914,7 +5629,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRBACRoleBindingRequest request =
    *       DeleteScopeRBACRoleBindingRequest.newBuilder()
@@ -4928,7 +5643,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeRBACRoleBindingAsync(
       DeleteScopeRBACRoleBindingRequest request) {
@@ -4937,7 +5651,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteScopeRBACRoleBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4946,7 +5669,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRBACRoleBindingRequest request =
    *       DeleteScopeRBACRoleBindingRequest.newBuilder()
@@ -4969,7 +5692,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Scope RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteScopeRBACRoleBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Deletes a Scope RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -4978,7 +5710,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRBACRoleBindingRequest request =
    *       DeleteScopeRBACRoleBindingRequest.newBuilder()
@@ -5010,7 +5742,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   for (RBACRoleBinding element : gkeHubClient.listScopeRBACRoleBindings(parent).iterateAll()) {
@@ -5024,7 +5756,7 @@ public class GkeHubClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListScopeRBACRoleBindingsPagedResponse listScopeRBACRoleBindings(
-      MembershipName parent) {
+      @Nullable MembershipName parent) {
     ListScopeRBACRoleBindingsRequest request =
         ListScopeRBACRoleBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5043,7 +5775,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (RBACRoleBinding element : gkeHubClient.listScopeRBACRoleBindings(parent).iterateAll()) {
@@ -5056,7 +5788,8 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;/scopes/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListScopeRBACRoleBindingsPagedResponse listScopeRBACRoleBindings(ScopeName parent) {
+  public final ListScopeRBACRoleBindingsPagedResponse listScopeRBACRoleBindings(
+      @Nullable ScopeName parent) {
     ListScopeRBACRoleBindingsRequest request =
         ListScopeRBACRoleBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5075,7 +5808,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (RBACRoleBinding element : gkeHubClient.listScopeRBACRoleBindings(parent).iterateAll()) {
@@ -5105,7 +5838,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeRBACRoleBindingsRequest request =
    *       ListScopeRBACRoleBindingsRequest.newBuilder()
@@ -5138,7 +5871,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeRBACRoleBindingsRequest request =
    *       ListScopeRBACRoleBindingsRequest.newBuilder()
@@ -5163,7 +5896,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Scope RBACRoleBindings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScopeRBACRoleBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists all Scope RBACRoleBindings.
    *
    * <p>Sample code:
    *
@@ -5172,7 +5912,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopeRBACRoleBindingsRequest request =
    *       ListScopeRBACRoleBindingsRequest.newBuilder()
@@ -5212,7 +5952,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   Scope response = gkeHubClient.getScope(name);
@@ -5223,7 +5963,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/scopes/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Scope getScope(ScopeName name) {
+  public final Scope getScope(@Nullable ScopeName name) {
     GetScopeRequest request =
         GetScopeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getScope(request);
@@ -5240,7 +5980,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   Scope response = gkeHubClient.getScope(name);
@@ -5267,7 +6007,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRequest request =
    *       GetScopeRequest.newBuilder()
@@ -5286,7 +6026,13 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details of a Scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScope(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GkeHubSettings}.
+   *
+   * <p>Returns the details of a Scope.
    *
    * <p>Sample code:
    *
@@ -5295,7 +6041,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetScopeRequest request =
    *       GetScopeRequest.newBuilder()
@@ -5315,6 +6061,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5322,7 +6078,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Scope scope = Scope.newBuilder().build();
@@ -5335,10 +6091,9 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @param scope Required. The Scope to create.
    * @param scopeId Required. Client chosen ID for the Scope. `scope_id` must be a ????
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Scope, OperationMetadata> createScopeAsync(
-      LocationName parent, Scope scope, String scopeId) {
+      @Nullable LocationName parent, Scope scope, String scopeId) {
     CreateScopeRequest request =
         CreateScopeRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5352,6 +6107,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5359,7 +6124,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Scope scope = Scope.newBuilder().build();
@@ -5372,7 +6137,6 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @param scope Required. The Scope to create.
    * @param scopeId Required. Client chosen ID for the Scope. `scope_id` must be a ????
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Scope, OperationMetadata> createScopeAsync(
       String parent, Scope scope, String scopeId) {
@@ -5389,6 +6153,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5396,7 +6170,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRequest request =
    *       CreateScopeRequest.newBuilder()
@@ -5409,7 +6183,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Scope, OperationMetadata> createScopeAsync(
       CreateScopeRequest request) {
@@ -5418,7 +6191,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createScopeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Scope.
    *
    * <p>Sample code:
    *
@@ -5427,7 +6209,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRequest request =
    *       CreateScopeRequest.newBuilder()
@@ -5449,7 +6231,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createScopeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a Scope.
    *
    * <p>Sample code:
    *
@@ -5458,7 +6248,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateScopeRequest request =
    *       CreateScopeRequest.newBuilder()
@@ -5480,6 +6270,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a scopes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5487,7 +6287,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   Scope scope = Scope.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5498,7 +6298,6 @@ public class GkeHubClient implements BackgroundResource {
    * @param scope Required. A Scope with fields updated. The 'name' field in this namespace is used
    *     to identify the resource to update.
    * @param updateMask Required. The fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Scope, OperationMetadata> updateScopeAsync(
       Scope scope, FieldMask updateMask) {
@@ -5511,6 +6310,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a scopes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5518,7 +6327,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRequest request =
    *       UpdateScopeRequest.newBuilder()
@@ -5530,7 +6339,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Scope, OperationMetadata> updateScopeAsync(
       UpdateScopeRequest request) {
@@ -5539,7 +6347,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a scopes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateScopeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a scopes.
    *
    * <p>Sample code:
    *
@@ -5548,7 +6365,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRequest request =
    *       UpdateScopeRequest.newBuilder()
@@ -5569,7 +6386,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a scopes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateScopeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates a scopes.
    *
    * <p>Sample code:
    *
@@ -5578,7 +6403,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateScopeRequest request =
    *       UpdateScopeRequest.newBuilder()
@@ -5599,6 +6424,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5606,7 +6441,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   gkeHubClient.deleteScopeAsync(name).get();
@@ -5615,9 +6450,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Scope resource name in the format
    *     `projects/&#42;/locations/&#42;/scopes/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteScopeAsync(ScopeName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteScopeAsync(
+      @Nullable ScopeName name) {
     DeleteScopeRequest request =
         DeleteScopeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteScopeAsync(request);
@@ -5627,6 +6462,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5634,7 +6479,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   gkeHubClient.deleteScopeAsync(name).get();
@@ -5643,7 +6488,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The Scope resource name in the format
    *     `projects/&#42;/locations/&#42;/scopes/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeAsync(String name) {
     DeleteScopeRequest request = DeleteScopeRequest.newBuilder().setName(name).build();
@@ -5654,6 +6498,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Scope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5661,7 +6515,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRequest request =
    *       DeleteScopeRequest.newBuilder()
@@ -5672,7 +6526,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteScopeAsync(
       DeleteScopeRequest request) {
@@ -5681,7 +6534,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteScopeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Scope.
    *
    * <p>Sample code:
    *
@@ -5690,7 +6552,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRequest request =
    *       DeleteScopeRequest.newBuilder()
@@ -5710,7 +6572,15 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteScopeAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Deletes a Scope.
    *
    * <p>Sample code:
    *
@@ -5719,7 +6589,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteScopeRequest request =
    *       DeleteScopeRequest.newBuilder()
@@ -5746,7 +6616,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Scope element : gkeHubClient.listScopes(parent).iterateAll()) {
@@ -5759,7 +6629,7 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListScopesPagedResponse listScopes(LocationName parent) {
+  public final ListScopesPagedResponse listScopes(@Nullable LocationName parent) {
     ListScopesRequest request =
         ListScopesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listScopes(request);
@@ -5776,7 +6646,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Scope element : gkeHubClient.listScopes(parent).iterateAll()) {
@@ -5805,7 +6675,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopesRequest request =
    *       ListScopesRequest.newBuilder()
@@ -5837,7 +6707,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopesRequest request =
    *       ListScopesRequest.newBuilder()
@@ -5859,7 +6729,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Scopes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScopes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists Scopes.
    *
    * <p>Sample code:
    *
@@ -5868,7 +6745,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListScopesRequest request =
    *       ListScopesRequest.newBuilder()
@@ -5906,7 +6783,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Scope element : gkeHubClient.listPermittedScopes(parent).iterateAll()) {
@@ -5919,7 +6796,7 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPermittedScopesPagedResponse listPermittedScopes(LocationName parent) {
+  public final ListPermittedScopesPagedResponse listPermittedScopes(@Nullable LocationName parent) {
     ListPermittedScopesRequest request =
         ListPermittedScopesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5938,7 +6815,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Scope element : gkeHubClient.listPermittedScopes(parent).iterateAll()) {
@@ -5968,7 +6845,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListPermittedScopesRequest request =
    *       ListPermittedScopesRequest.newBuilder()
@@ -6001,7 +6878,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListPermittedScopesRequest request =
    *       ListPermittedScopesRequest.newBuilder()
@@ -6024,7 +6901,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists permitted Scopes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPermittedScopes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists permitted Scopes.
    *
    * <p>Sample code:
    *
@@ -6033,7 +6917,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListPermittedScopesRequest request =
    *       ListPermittedScopesRequest.newBuilder()
@@ -6073,7 +6957,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipBindingName name =
    *       MembershipBindingName.of(
@@ -6086,7 +6970,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/memberships/&#42;/bindings/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MembershipBinding getMembershipBinding(MembershipBindingName name) {
+  public final MembershipBinding getMembershipBinding(@Nullable MembershipBindingName name) {
     GetMembershipBindingRequest request =
         GetMembershipBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6105,7 +6989,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       MembershipBindingName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]", "[MEMBERSHIPBINDING]")
@@ -6135,7 +7019,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipBindingRequest request =
    *       GetMembershipBindingRequest.newBuilder()
@@ -6157,7 +7041,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details of a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMembershipBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Returns the details of a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6166,7 +7057,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipBindingRequest request =
    *       GetMembershipBindingRequest.newBuilder()
@@ -6191,6 +7082,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6198,7 +7099,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   MembershipBinding membershipBinding = MembershipBinding.newBuilder().build();
@@ -6214,10 +7115,11 @@ public class GkeHubClient implements BackgroundResource {
    *     created. Specified in the format `projects/&#42;/locations/&#42;/memberships/&#42;`.
    * @param membershipBinding Required. The MembershipBinding to create.
    * @param membershipBindingId Required. The ID to use for the MembershipBinding.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MembershipBinding, OperationMetadata> createMembershipBindingAsync(
-      MembershipName parent, MembershipBinding membershipBinding, String membershipBindingId) {
+      @Nullable MembershipName parent,
+      MembershipBinding membershipBinding,
+      String membershipBindingId) {
     CreateMembershipBindingRequest request =
         CreateMembershipBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6231,6 +7133,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6238,7 +7150,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   MembershipBinding membershipBinding = MembershipBinding.newBuilder().build();
@@ -6254,7 +7166,6 @@ public class GkeHubClient implements BackgroundResource {
    *     created. Specified in the format `projects/&#42;/locations/&#42;/memberships/&#42;`.
    * @param membershipBinding Required. The MembershipBinding to create.
    * @param membershipBindingId Required. The ID to use for the MembershipBinding.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MembershipBinding, OperationMetadata> createMembershipBindingAsync(
       String parent, MembershipBinding membershipBinding, String membershipBindingId) {
@@ -6271,6 +7182,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6278,7 +7199,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipBindingRequest request =
    *       CreateMembershipBindingRequest.newBuilder()
@@ -6291,7 +7212,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MembershipBinding, OperationMetadata> createMembershipBindingAsync(
       CreateMembershipBindingRequest request) {
@@ -6300,7 +7220,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMembershipBindingAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6309,7 +7238,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipBindingRequest request =
    *       CreateMembershipBindingRequest.newBuilder()
@@ -6332,7 +7261,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMembershipBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6341,7 +7279,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipBindingRequest request =
    *       CreateMembershipBindingRequest.newBuilder()
@@ -6365,6 +7303,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6372,7 +7320,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipBinding membershipBinding = MembershipBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6383,7 +7331,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param membershipBinding Required. The MembershipBinding object with fields updated.
    * @param updateMask Required. The fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MembershipBinding, OperationMetadata> updateMembershipBindingAsync(
       MembershipBinding membershipBinding, FieldMask updateMask) {
@@ -6399,6 +7346,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6406,7 +7363,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipBindingRequest request =
    *       UpdateMembershipBindingRequest.newBuilder()
@@ -6418,7 +7375,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MembershipBinding, OperationMetadata> updateMembershipBindingAsync(
       UpdateMembershipBindingRequest request) {
@@ -6427,7 +7383,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateMembershipBindingAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6436,7 +7401,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipBindingRequest request =
    *       UpdateMembershipBindingRequest.newBuilder()
@@ -6458,7 +7423,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateMembershipBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6467,7 +7441,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipBindingRequest request =
    *       UpdateMembershipBindingRequest.newBuilder()
@@ -6490,6 +7464,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6497,7 +7481,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipBindingName name =
    *       MembershipBindingName.of(
@@ -6508,10 +7492,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The MembershipBinding resource name in the format
    *     `projects/&#42;/locations/&#42;/memberships/&#42;/bindings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipBindingAsync(
-      MembershipBindingName name) {
+      @Nullable MembershipBindingName name) {
     DeleteMembershipBindingRequest request =
         DeleteMembershipBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6523,6 +7506,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6530,7 +7523,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       MembershipBindingName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]", "[MEMBERSHIPBINDING]")
@@ -6541,7 +7534,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The MembershipBinding resource name in the format
    *     `projects/&#42;/locations/&#42;/memberships/&#42;/bindings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipBindingAsync(String name) {
     DeleteMembershipBindingRequest request =
@@ -6553,6 +7545,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a MembershipBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6560,7 +7562,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipBindingRequest request =
    *       DeleteMembershipBindingRequest.newBuilder()
@@ -6574,7 +7576,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipBindingAsync(
       DeleteMembershipBindingRequest request) {
@@ -6583,7 +7584,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMembershipBindingAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6592,7 +7602,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipBindingRequest request =
    *       DeleteMembershipBindingRequest.newBuilder()
@@ -6615,7 +7625,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a MembershipBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMembershipBindingAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Deletes a MembershipBinding.
    *
    * <p>Sample code:
    *
@@ -6624,7 +7643,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipBindingRequest request =
    *       DeleteMembershipBindingRequest.newBuilder()
@@ -6656,7 +7675,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   for (MembershipBinding element : gkeHubClient.listMembershipBindings(parent).iterateAll()) {
@@ -6669,7 +7688,8 @@ public class GkeHubClient implements BackgroundResource {
    *     Specified in the format `projects/&#42;/locations/&#42;/memberships/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMembershipBindingsPagedResponse listMembershipBindings(MembershipName parent) {
+  public final ListMembershipBindingsPagedResponse listMembershipBindings(
+      @Nullable MembershipName parent) {
     ListMembershipBindingsRequest request =
         ListMembershipBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6688,7 +7708,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]").toString();
    *   for (MembershipBinding element : gkeHubClient.listMembershipBindings(parent).iterateAll()) {
@@ -6718,7 +7738,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipBindingsRequest request =
    *       ListMembershipBindingsRequest.newBuilder()
@@ -6752,7 +7772,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipBindingsRequest request =
    *       ListMembershipBindingsRequest.newBuilder()
@@ -6777,7 +7797,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists MembershipBindings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMembershipBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists MembershipBindings.
    *
    * <p>Sample code:
    *
@@ -6786,7 +7813,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipBindingsRequest request =
    *       ListMembershipBindingsRequest.newBuilder()
@@ -6827,7 +7854,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationMembershipRbacrolebindingName(
@@ -6840,7 +7867,7 @@ public class GkeHubClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/memberships/&#42;/rbacrolebindings/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RBACRoleBinding getMembershipRBACRoleBinding(RBACRoleBindingName name) {
+  public final RBACRoleBinding getMembershipRBACRoleBinding(@Nullable RBACRoleBindingName name) {
     GetMembershipRBACRoleBindingRequest request =
         GetMembershipRBACRoleBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6859,7 +7886,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -6890,7 +7917,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRBACRoleBindingRequest request =
    *       GetMembershipRBACRoleBindingRequest.newBuilder()
@@ -6913,7 +7940,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details of a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getMembershipRBACRoleBinding(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Returns the details of a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -6922,7 +7956,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GetMembershipRBACRoleBindingRequest request =
    *       GetMembershipRBACRoleBindingRequest.newBuilder()
@@ -6947,6 +7981,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6954,7 +7998,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -6975,11 +8019,12 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata>
       createMembershipRBACRoleBindingAsync(
-          MembershipName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
+          @Nullable MembershipName parent,
+          RBACRoleBinding rbacrolebinding,
+          String rbacrolebindingId) {
     CreateMembershipRBACRoleBindingRequest request =
         CreateMembershipRBACRoleBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6993,6 +8038,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7000,7 +8055,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -7021,11 +8076,10 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata>
       createMembershipRBACRoleBindingAsync(
-          ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
+          @Nullable ScopeName parent, RBACRoleBinding rbacrolebinding, String rbacrolebindingId) {
     CreateMembershipRBACRoleBindingRequest request =
         CreateMembershipRBACRoleBindingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7039,6 +8093,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7046,7 +8110,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
@@ -7067,7 +8131,6 @@ public class GkeHubClient implements BackgroundResource {
    *     characters or `-` 3. It must start and end with an alphanumeric character
    *     <p>Which can be expressed as the regex: `[a-z0-9]([-a-z0-9]&#42;[a-z0-9])?`, with a maximum
    *     length of 63 characters.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata>
       createMembershipRBACRoleBindingAsync(
@@ -7085,6 +8148,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Creates a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7092,7 +8165,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRBACRoleBindingRequest request =
    *       CreateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7105,7 +8178,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata>
       createMembershipRBACRoleBindingAsync(CreateMembershipRBACRoleBindingRequest request) {
@@ -7114,7 +8186,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMembershipRBACRoleBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -7123,7 +8204,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRBACRoleBindingRequest request =
    *       CreateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7146,7 +8227,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMembershipRBACRoleBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Creates a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -7155,7 +8245,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   CreateMembershipRBACRoleBindingRequest request =
    *       CreateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7179,6 +8269,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7186,7 +8286,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBinding rbacrolebinding = RBACRoleBinding.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7198,7 +8298,6 @@ public class GkeHubClient implements BackgroundResource {
    * @param rbacrolebinding Required. A rbacrolebinding with fields updated. The 'name' field in
    *     this rbacrolebinding is used to identify the resource to update.
    * @param updateMask Required. The fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata>
       updateMembershipRBACRoleBindingAsync(RBACRoleBinding rbacrolebinding, FieldMask updateMask) {
@@ -7214,6 +8313,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Updates a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7221,7 +8330,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRBACRoleBindingRequest request =
    *       UpdateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7233,7 +8342,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RBACRoleBinding, OperationMetadata>
       updateMembershipRBACRoleBindingAsync(UpdateMembershipRBACRoleBindingRequest request) {
@@ -7242,7 +8350,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateMembershipRBACRoleBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -7251,7 +8368,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRBACRoleBindingRequest request =
    *       UpdateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7273,7 +8390,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateMembershipRBACRoleBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Updates a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -7282,7 +8408,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   UpdateMembershipRBACRoleBindingRequest request =
    *       UpdateMembershipRBACRoleBindingRequest.newBuilder()
@@ -7305,6 +8431,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7312,7 +8448,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   RBACRoleBindingName name =
    *       RBACRoleBindingName.ofProjectLocationMembershipRbacrolebindingName(
@@ -7323,10 +8459,9 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The RBACRoleBinding resource name in the format
    *     `projects/&#42;/locations/&#42;/memberships/&#42;/rbacrolebindings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipRBACRoleBindingAsync(
-      RBACRoleBindingName name) {
+      @Nullable RBACRoleBindingName name) {
     DeleteMembershipRBACRoleBindingRequest request =
         DeleteMembershipRBACRoleBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7338,6 +8473,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7345,7 +8490,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String name =
    *       RBACRoleBindingName.ofProjectLocationScopeRbacrolebindingName(
@@ -7357,7 +8502,6 @@ public class GkeHubClient implements BackgroundResource {
    *
    * @param name Required. The RBACRoleBinding resource name in the format
    *     `projects/&#42;/locations/&#42;/memberships/&#42;/rbacrolebindings/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipRBACRoleBindingAsync(
       String name) {
@@ -7370,6 +8514,16 @@ public class GkeHubClient implements BackgroundResource {
   /**
    * Deletes a Membership RBACRoleBinding.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7377,7 +8531,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRBACRoleBindingRequest request =
    *       DeleteMembershipRBACRoleBindingRequest.newBuilder()
@@ -7391,7 +8545,6 @@ public class GkeHubClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMembershipRBACRoleBindingAsync(
       DeleteMembershipRBACRoleBindingRequest request) {
@@ -7400,7 +8553,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMembershipRBACRoleBindingAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -7409,7 +8571,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRBACRoleBindingRequest request =
    *       DeleteMembershipRBACRoleBindingRequest.newBuilder()
@@ -7432,7 +8594,16 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Membership RBACRoleBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMembershipRBACRoleBindingAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GkeHubSettings}.
+   *
+   * <p>Deletes a Membership RBACRoleBinding.
    *
    * <p>Sample code:
    *
@@ -7441,7 +8612,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   DeleteMembershipRBACRoleBindingRequest request =
    *       DeleteMembershipRBACRoleBindingRequest.newBuilder()
@@ -7473,7 +8644,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   MembershipName parent = MembershipName.of("[PROJECT]", "[LOCATION]", "[MEMBERSHIP]");
    *   for (RBACRoleBinding element :
@@ -7488,7 +8659,7 @@ public class GkeHubClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMembershipRBACRoleBindingsPagedResponse listMembershipRBACRoleBindings(
-      MembershipName parent) {
+      @Nullable MembershipName parent) {
     ListMembershipRBACRoleBindingsRequest request =
         ListMembershipRBACRoleBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7507,7 +8678,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ScopeName parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]");
    *   for (RBACRoleBinding element :
@@ -7522,7 +8693,7 @@ public class GkeHubClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMembershipRBACRoleBindingsPagedResponse listMembershipRBACRoleBindings(
-      ScopeName parent) {
+      @Nullable ScopeName parent) {
     ListMembershipRBACRoleBindingsRequest request =
         ListMembershipRBACRoleBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7541,7 +8712,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   String parent = ScopeName.of("[PROJECT]", "[LOCATION]", "[SCOPE]").toString();
    *   for (RBACRoleBinding element :
@@ -7573,7 +8744,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipRBACRoleBindingsRequest request =
    *       ListMembershipRBACRoleBindingsRequest.newBuilder()
@@ -7607,7 +8778,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipRBACRoleBindingsRequest request =
    *       ListMembershipRBACRoleBindingsRequest.newBuilder()
@@ -7632,7 +8803,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Membership RBACRoleBindings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMembershipRBACRoleBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Lists all Membership RBACRoleBindings.
    *
    * <p>Sample code:
    *
@@ -7641,7 +8819,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   ListMembershipRBACRoleBindingsRequest request =
    *       ListMembershipRBACRoleBindingsRequest.newBuilder()
@@ -7683,7 +8861,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateMembershipRBACRoleBindingYAMLRequest request =
    *       GenerateMembershipRBACRoleBindingYAMLRequest.newBuilder()
@@ -7706,7 +8884,14 @@ public class GkeHubClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a YAML of the RBAC policies for the specified RoleBinding and its associated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateMembershipRBACRoleBindingYAML(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeHubSettings}.
+   *
+   * <p>Generates a YAML of the RBAC policies for the specified RoleBinding and its associated
    * impersonation resources.
    *
    * <p>Sample code:
@@ -7716,7 +8901,7 @@ public class GkeHubClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeHubClient gkeHubClient = GkeHubClient.create()) {
    *   GenerateMembershipRBACRoleBindingYAMLRequest request =
    *       GenerateMembershipRBACRoleBindingYAMLRequest.newBuilder()
@@ -7797,8 +8982,8 @@ public class GkeHubClient implements BackgroundResource {
           ListMembershipsRequest, ListMembershipsResponse, Membership, ListMembershipsPage> {
 
     private ListMembershipsPage(
-        PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
-        ListMembershipsResponse response) {
+        @Nullable PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
+        @Nullable ListMembershipsResponse response) {
       super(context, response);
     }
 
@@ -7808,14 +8993,14 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListMembershipsPage createPage(
-        PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
-        ListMembershipsResponse response) {
+        @Nullable PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
+        @Nullable ListMembershipsResponse response) {
       return new ListMembershipsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMembershipsPage> createPageAsync(
-        PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
+        @Nullable PageContext<ListMembershipsRequest, ListMembershipsResponse, Membership> context,
         ApiFuture<ListMembershipsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7830,7 +9015,7 @@ public class GkeHubClient implements BackgroundResource {
           ListMembershipsFixedSizeCollection> {
 
     private ListMembershipsFixedSizeCollection(
-        List<ListMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7840,7 +9025,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListMembershipsFixedSizeCollection createCollection(
-        List<ListMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipsPage> pages, int collectionSize) {
       return new ListMembershipsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7877,8 +9062,9 @@ public class GkeHubClient implements BackgroundResource {
           ListBoundMembershipsPage> {
 
     private ListBoundMembershipsPage(
-        PageContext<ListBoundMembershipsRequest, ListBoundMembershipsResponse, Membership> context,
-        ListBoundMembershipsResponse response) {
+        @Nullable PageContext<ListBoundMembershipsRequest, ListBoundMembershipsResponse, Membership>
+            context,
+        @Nullable ListBoundMembershipsResponse response) {
       super(context, response);
     }
 
@@ -7888,14 +9074,16 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListBoundMembershipsPage createPage(
-        PageContext<ListBoundMembershipsRequest, ListBoundMembershipsResponse, Membership> context,
-        ListBoundMembershipsResponse response) {
+        @Nullable PageContext<ListBoundMembershipsRequest, ListBoundMembershipsResponse, Membership>
+            context,
+        @Nullable ListBoundMembershipsResponse response) {
       return new ListBoundMembershipsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBoundMembershipsPage> createPageAsync(
-        PageContext<ListBoundMembershipsRequest, ListBoundMembershipsResponse, Membership> context,
+        @Nullable PageContext<ListBoundMembershipsRequest, ListBoundMembershipsResponse, Membership>
+            context,
         ApiFuture<ListBoundMembershipsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7910,7 +9098,7 @@ public class GkeHubClient implements BackgroundResource {
           ListBoundMembershipsFixedSizeCollection> {
 
     private ListBoundMembershipsFixedSizeCollection(
-        List<ListBoundMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListBoundMembershipsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7920,7 +9108,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListBoundMembershipsFixedSizeCollection createCollection(
-        List<ListBoundMembershipsPage> pages, int collectionSize) {
+        @Nullable List<ListBoundMembershipsPage> pages, int collectionSize) {
       return new ListBoundMembershipsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7953,8 +9141,8 @@ public class GkeHubClient implements BackgroundResource {
       extends AbstractPage<ListFeaturesRequest, ListFeaturesResponse, Feature, ListFeaturesPage> {
 
     private ListFeaturesPage(
-        PageContext<ListFeaturesRequest, ListFeaturesResponse, Feature> context,
-        ListFeaturesResponse response) {
+        @Nullable PageContext<ListFeaturesRequest, ListFeaturesResponse, Feature> context,
+        @Nullable ListFeaturesResponse response) {
       super(context, response);
     }
 
@@ -7964,14 +9152,14 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListFeaturesPage createPage(
-        PageContext<ListFeaturesRequest, ListFeaturesResponse, Feature> context,
-        ListFeaturesResponse response) {
+        @Nullable PageContext<ListFeaturesRequest, ListFeaturesResponse, Feature> context,
+        @Nullable ListFeaturesResponse response) {
       return new ListFeaturesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFeaturesPage> createPageAsync(
-        PageContext<ListFeaturesRequest, ListFeaturesResponse, Feature> context,
+        @Nullable PageContext<ListFeaturesRequest, ListFeaturesResponse, Feature> context,
         ApiFuture<ListFeaturesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7985,7 +9173,8 @@ public class GkeHubClient implements BackgroundResource {
           ListFeaturesPage,
           ListFeaturesFixedSizeCollection> {
 
-    private ListFeaturesFixedSizeCollection(List<ListFeaturesPage> pages, int collectionSize) {
+    private ListFeaturesFixedSizeCollection(
+        @Nullable List<ListFeaturesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7995,7 +9184,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListFeaturesFixedSizeCollection createCollection(
-        List<ListFeaturesPage> pages, int collectionSize) {
+        @Nullable List<ListFeaturesPage> pages, int collectionSize) {
       return new ListFeaturesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8026,8 +9215,8 @@ public class GkeHubClient implements BackgroundResource {
       extends AbstractPage<ListFleetsRequest, ListFleetsResponse, Fleet, ListFleetsPage> {
 
     private ListFleetsPage(
-        PageContext<ListFleetsRequest, ListFleetsResponse, Fleet> context,
-        ListFleetsResponse response) {
+        @Nullable PageContext<ListFleetsRequest, ListFleetsResponse, Fleet> context,
+        @Nullable ListFleetsResponse response) {
       super(context, response);
     }
 
@@ -8037,14 +9226,14 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListFleetsPage createPage(
-        PageContext<ListFleetsRequest, ListFleetsResponse, Fleet> context,
-        ListFleetsResponse response) {
+        @Nullable PageContext<ListFleetsRequest, ListFleetsResponse, Fleet> context,
+        @Nullable ListFleetsResponse response) {
       return new ListFleetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFleetsPage> createPageAsync(
-        PageContext<ListFleetsRequest, ListFleetsResponse, Fleet> context,
+        @Nullable PageContext<ListFleetsRequest, ListFleetsResponse, Fleet> context,
         ApiFuture<ListFleetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8058,7 +9247,8 @@ public class GkeHubClient implements BackgroundResource {
           ListFleetsPage,
           ListFleetsFixedSizeCollection> {
 
-    private ListFleetsFixedSizeCollection(List<ListFleetsPage> pages, int collectionSize) {
+    private ListFleetsFixedSizeCollection(
+        @Nullable List<ListFleetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8068,7 +9258,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListFleetsFixedSizeCollection createCollection(
-        List<ListFleetsPage> pages, int collectionSize) {
+        @Nullable List<ListFleetsPage> pages, int collectionSize) {
       return new ListFleetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8105,8 +9295,9 @@ public class GkeHubClient implements BackgroundResource {
           ListScopeNamespacesPage> {
 
     private ListScopeNamespacesPage(
-        PageContext<ListScopeNamespacesRequest, ListScopeNamespacesResponse, Namespace> context,
-        ListScopeNamespacesResponse response) {
+        @Nullable PageContext<ListScopeNamespacesRequest, ListScopeNamespacesResponse, Namespace>
+            context,
+        @Nullable ListScopeNamespacesResponse response) {
       super(context, response);
     }
 
@@ -8116,14 +9307,16 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListScopeNamespacesPage createPage(
-        PageContext<ListScopeNamespacesRequest, ListScopeNamespacesResponse, Namespace> context,
-        ListScopeNamespacesResponse response) {
+        @Nullable PageContext<ListScopeNamespacesRequest, ListScopeNamespacesResponse, Namespace>
+            context,
+        @Nullable ListScopeNamespacesResponse response) {
       return new ListScopeNamespacesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListScopeNamespacesPage> createPageAsync(
-        PageContext<ListScopeNamespacesRequest, ListScopeNamespacesResponse, Namespace> context,
+        @Nullable PageContext<ListScopeNamespacesRequest, ListScopeNamespacesResponse, Namespace>
+            context,
         ApiFuture<ListScopeNamespacesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8138,7 +9331,7 @@ public class GkeHubClient implements BackgroundResource {
           ListScopeNamespacesFixedSizeCollection> {
 
     private ListScopeNamespacesFixedSizeCollection(
-        List<ListScopeNamespacesPage> pages, int collectionSize) {
+        @Nullable List<ListScopeNamespacesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8148,7 +9341,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListScopeNamespacesFixedSizeCollection createCollection(
-        List<ListScopeNamespacesPage> pages, int collectionSize) {
+        @Nullable List<ListScopeNamespacesPage> pages, int collectionSize) {
       return new ListScopeNamespacesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8189,12 +9382,13 @@ public class GkeHubClient implements BackgroundResource {
           ListScopeRBACRoleBindingsPage> {
 
     private ListScopeRBACRoleBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListScopeRBACRoleBindingsRequest,
                 ListScopeRBACRoleBindingsResponse,
                 RBACRoleBinding>
             context,
-        ListScopeRBACRoleBindingsResponse response) {
+        @Nullable ListScopeRBACRoleBindingsResponse response) {
       super(context, response);
     }
 
@@ -8204,18 +9398,20 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListScopeRBACRoleBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListScopeRBACRoleBindingsRequest,
                 ListScopeRBACRoleBindingsResponse,
                 RBACRoleBinding>
             context,
-        ListScopeRBACRoleBindingsResponse response) {
+        @Nullable ListScopeRBACRoleBindingsResponse response) {
       return new ListScopeRBACRoleBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListScopeRBACRoleBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListScopeRBACRoleBindingsRequest,
                 ListScopeRBACRoleBindingsResponse,
                 RBACRoleBinding>
@@ -8234,7 +9430,7 @@ public class GkeHubClient implements BackgroundResource {
           ListScopeRBACRoleBindingsFixedSizeCollection> {
 
     private ListScopeRBACRoleBindingsFixedSizeCollection(
-        List<ListScopeRBACRoleBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListScopeRBACRoleBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8244,7 +9440,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListScopeRBACRoleBindingsFixedSizeCollection createCollection(
-        List<ListScopeRBACRoleBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListScopeRBACRoleBindingsPage> pages, int collectionSize) {
       return new ListScopeRBACRoleBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8275,8 +9471,8 @@ public class GkeHubClient implements BackgroundResource {
       extends AbstractPage<ListScopesRequest, ListScopesResponse, Scope, ListScopesPage> {
 
     private ListScopesPage(
-        PageContext<ListScopesRequest, ListScopesResponse, Scope> context,
-        ListScopesResponse response) {
+        @Nullable PageContext<ListScopesRequest, ListScopesResponse, Scope> context,
+        @Nullable ListScopesResponse response) {
       super(context, response);
     }
 
@@ -8286,14 +9482,14 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListScopesPage createPage(
-        PageContext<ListScopesRequest, ListScopesResponse, Scope> context,
-        ListScopesResponse response) {
+        @Nullable PageContext<ListScopesRequest, ListScopesResponse, Scope> context,
+        @Nullable ListScopesResponse response) {
       return new ListScopesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListScopesPage> createPageAsync(
-        PageContext<ListScopesRequest, ListScopesResponse, Scope> context,
+        @Nullable PageContext<ListScopesRequest, ListScopesResponse, Scope> context,
         ApiFuture<ListScopesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8307,7 +9503,8 @@ public class GkeHubClient implements BackgroundResource {
           ListScopesPage,
           ListScopesFixedSizeCollection> {
 
-    private ListScopesFixedSizeCollection(List<ListScopesPage> pages, int collectionSize) {
+    private ListScopesFixedSizeCollection(
+        @Nullable List<ListScopesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8317,7 +9514,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListScopesFixedSizeCollection createCollection(
-        List<ListScopesPage> pages, int collectionSize) {
+        @Nullable List<ListScopesPage> pages, int collectionSize) {
       return new ListScopesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8351,8 +9548,9 @@ public class GkeHubClient implements BackgroundResource {
           ListPermittedScopesRequest, ListPermittedScopesResponse, Scope, ListPermittedScopesPage> {
 
     private ListPermittedScopesPage(
-        PageContext<ListPermittedScopesRequest, ListPermittedScopesResponse, Scope> context,
-        ListPermittedScopesResponse response) {
+        @Nullable PageContext<ListPermittedScopesRequest, ListPermittedScopesResponse, Scope>
+            context,
+        @Nullable ListPermittedScopesResponse response) {
       super(context, response);
     }
 
@@ -8362,14 +9560,16 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListPermittedScopesPage createPage(
-        PageContext<ListPermittedScopesRequest, ListPermittedScopesResponse, Scope> context,
-        ListPermittedScopesResponse response) {
+        @Nullable PageContext<ListPermittedScopesRequest, ListPermittedScopesResponse, Scope>
+            context,
+        @Nullable ListPermittedScopesResponse response) {
       return new ListPermittedScopesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPermittedScopesPage> createPageAsync(
-        PageContext<ListPermittedScopesRequest, ListPermittedScopesResponse, Scope> context,
+        @Nullable PageContext<ListPermittedScopesRequest, ListPermittedScopesResponse, Scope>
+            context,
         ApiFuture<ListPermittedScopesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8384,7 +9584,7 @@ public class GkeHubClient implements BackgroundResource {
           ListPermittedScopesFixedSizeCollection> {
 
     private ListPermittedScopesFixedSizeCollection(
-        List<ListPermittedScopesPage> pages, int collectionSize) {
+        @Nullable List<ListPermittedScopesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8394,7 +9594,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListPermittedScopesFixedSizeCollection createCollection(
-        List<ListPermittedScopesPage> pages, int collectionSize) {
+        @Nullable List<ListPermittedScopesPage> pages, int collectionSize) {
       return new ListPermittedScopesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8433,10 +9633,11 @@ public class GkeHubClient implements BackgroundResource {
           ListMembershipBindingsPage> {
 
     private ListMembershipBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMembershipBindingsRequest, ListMembershipBindingsResponse, MembershipBinding>
             context,
-        ListMembershipBindingsResponse response) {
+        @Nullable ListMembershipBindingsResponse response) {
       super(context, response);
     }
 
@@ -8446,16 +9647,18 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListMembershipBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMembershipBindingsRequest, ListMembershipBindingsResponse, MembershipBinding>
             context,
-        ListMembershipBindingsResponse response) {
+        @Nullable ListMembershipBindingsResponse response) {
       return new ListMembershipBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMembershipBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMembershipBindingsRequest, ListMembershipBindingsResponse, MembershipBinding>
             context,
         ApiFuture<ListMembershipBindingsResponse> futureResponse) {
@@ -8472,7 +9675,7 @@ public class GkeHubClient implements BackgroundResource {
           ListMembershipBindingsFixedSizeCollection> {
 
     private ListMembershipBindingsFixedSizeCollection(
-        List<ListMembershipBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8482,7 +9685,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListMembershipBindingsFixedSizeCollection createCollection(
-        List<ListMembershipBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipBindingsPage> pages, int collectionSize) {
       return new ListMembershipBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8524,12 +9727,13 @@ public class GkeHubClient implements BackgroundResource {
           ListMembershipRBACRoleBindingsPage> {
 
     private ListMembershipRBACRoleBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMembershipRBACRoleBindingsRequest,
                 ListMembershipRBACRoleBindingsResponse,
                 RBACRoleBinding>
             context,
-        ListMembershipRBACRoleBindingsResponse response) {
+        @Nullable ListMembershipRBACRoleBindingsResponse response) {
       super(context, response);
     }
 
@@ -8539,18 +9743,20 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListMembershipRBACRoleBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMembershipRBACRoleBindingsRequest,
                 ListMembershipRBACRoleBindingsResponse,
                 RBACRoleBinding>
             context,
-        ListMembershipRBACRoleBindingsResponse response) {
+        @Nullable ListMembershipRBACRoleBindingsResponse response) {
       return new ListMembershipRBACRoleBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMembershipRBACRoleBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMembershipRBACRoleBindingsRequest,
                 ListMembershipRBACRoleBindingsResponse,
                 RBACRoleBinding>
@@ -8569,7 +9775,7 @@ public class GkeHubClient implements BackgroundResource {
           ListMembershipRBACRoleBindingsFixedSizeCollection> {
 
     private ListMembershipRBACRoleBindingsFixedSizeCollection(
-        List<ListMembershipRBACRoleBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipRBACRoleBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8579,7 +9785,7 @@ public class GkeHubClient implements BackgroundResource {
 
     @Override
     protected ListMembershipRBACRoleBindingsFixedSizeCollection createCollection(
-        List<ListMembershipRBACRoleBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListMembershipRBACRoleBindingsPage> pages, int collectionSize) {
       return new ListMembershipRBACRoleBindingsFixedSizeCollection(pages, collectionSize);
     }
   }

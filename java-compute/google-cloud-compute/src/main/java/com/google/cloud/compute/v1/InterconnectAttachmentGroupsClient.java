@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The InterconnectAttachmentGroups API.
+ *
+ * <p>This client uses InterconnectAttachmentGroups version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
  *     InterconnectAttachmentGroupsClient.create()) {
  *   String project = "project-309310695";
@@ -76,7 +79,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteInterconnectAttachmentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String interconnectAttachmentGroup)
  *      </ul>
@@ -149,7 +152,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertInterconnectAttachmentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, InterconnectAttachmentGroup interconnectAttachmentGroupResource)
  *      </ul>
@@ -187,7 +190,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchInterconnectAttachmentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String interconnectAttachmentGroup, InterconnectAttachmentGroup interconnectAttachmentGroupResource)
  *      </ul>
@@ -239,8 +242,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * InterconnectAttachmentGroupsSettings to create(). For example:
@@ -252,13 +256,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InterconnectAttachmentGroupsSettings interconnectAttachmentGroupsSettings =
  *     InterconnectAttachmentGroupsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
  *     InterconnectAttachmentGroupsClient.create(interconnectAttachmentGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interconnectAttachmentGroupsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -268,11 +275,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InterconnectAttachmentGroupsSettings interconnectAttachmentGroupsSettings =
  *     InterconnectAttachmentGroupsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
  *     InterconnectAttachmentGroupsClient.create(interconnectAttachmentGroupsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interconnectAttachmentGroupsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -280,7 +290,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class InterconnectAttachmentGroupsClient implements BackgroundResource {
-  private final InterconnectAttachmentGroupsSettings settings;
+  private final @Nullable InterconnectAttachmentGroupsSettings settings;
   private final InterconnectAttachmentGroupsStub stub;
 
   /** Constructs an instance of InterconnectAttachmentGroupsClient with default settings. */
@@ -324,7 +334,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final InterconnectAttachmentGroupsSettings getSettings() {
+  public final @Nullable InterconnectAttachmentGroupsSettings getSettings() {
     return settings;
   }
 
@@ -336,6 +346,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
   /**
    * Deletes the specified InterconnectAttachmentGroup in the given scope
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -343,7 +363,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -357,7 +377,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param interconnectAttachmentGroup Name of the InterconnectAttachmentGroup resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String interconnectAttachmentGroup) {
@@ -373,6 +392,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
   /**
    * Deletes the specified InterconnectAttachmentGroup in the given scope
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -380,7 +409,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   DeleteInterconnectAttachmentGroupRequest request =
@@ -394,7 +423,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteInterconnectAttachmentGroupRequest request) {
@@ -403,7 +431,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified InterconnectAttachmentGroup in the given scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterconnectAttachmentGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified InterconnectAttachmentGroup in the given scope
    *
    * <p>Sample code:
    *
@@ -412,7 +449,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   DeleteInterconnectAttachmentGroupRequest request =
@@ -435,7 +472,15 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified InterconnectAttachmentGroup in the given scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Deletes the specified InterconnectAttachmentGroup in the given scope
    *
    * <p>Sample code:
    *
@@ -444,7 +489,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   DeleteInterconnectAttachmentGroupRequest request =
@@ -475,7 +520,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -509,7 +554,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   GetInterconnectAttachmentGroupRequest request =
@@ -530,7 +575,13 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified InterconnectAttachmentGroup resource in the given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Returns the specified InterconnectAttachmentGroup resource in the given scope.
    *
    * <p>Sample code:
    *
@@ -539,7 +590,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   GetInterconnectAttachmentGroupRequest request =
@@ -571,7 +622,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -605,7 +656,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   GetIamPolicyInterconnectAttachmentGroupRequest request =
@@ -627,7 +678,13 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -637,7 +694,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   GetIamPolicyInterconnectAttachmentGroupRequest request =
@@ -670,7 +727,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -707,7 +764,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   GetOperationalStatusInterconnectAttachmentGroupRequest request =
@@ -730,7 +787,14 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the InterconnectAttachmentStatuses for the specified InterconnectAttachmentGroup
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOperationalStatus(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Returns the InterconnectAttachmentStatuses for the specified InterconnectAttachmentGroup
    * resource.
    *
    * <p>Sample code:
@@ -740,7 +804,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   GetOperationalStatusInterconnectAttachmentGroupRequest request =
@@ -767,6 +831,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * Creates a InterconnectAttachmentGroup in the specified project in the given scope using the
    * parameters that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -774,7 +848,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -789,7 +863,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param interconnectAttachmentGroupResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, InterconnectAttachmentGroup interconnectAttachmentGroupResource) {
@@ -806,6 +879,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * Creates a InterconnectAttachmentGroup in the specified project in the given scope using the
    * parameters that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -813,7 +896,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   InsertInterconnectAttachmentGroupRequest request =
@@ -828,7 +911,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertInterconnectAttachmentGroupRequest request) {
@@ -837,7 +919,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a InterconnectAttachmentGroup in the specified project in the given scope using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterconnectAttachmentGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a InterconnectAttachmentGroup in the specified project in the given scope using the
    * parameters that are included in the request.
    *
    * <p>Sample code:
@@ -847,7 +938,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   InsertInterconnectAttachmentGroupRequest request =
@@ -871,7 +962,15 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a InterconnectAttachmentGroup in the specified project in the given scope using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Creates a InterconnectAttachmentGroup in the specified project in the given scope using the
    * parameters that are included in the request.
    *
    * <p>Sample code:
@@ -881,7 +980,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   InsertInterconnectAttachmentGroupRequest request =
@@ -913,7 +1012,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -944,7 +1043,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   ListInterconnectAttachmentGroupsRequest request =
@@ -954,7 +1053,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (InterconnectAttachmentGroup element :
    *       interconnectAttachmentGroupsClient.list(request).iterateAll()) {
@@ -981,7 +1079,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   ListInterconnectAttachmentGroupsRequest request =
@@ -991,7 +1089,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<InterconnectAttachmentGroup> future =
    *       interconnectAttachmentGroupsClient.listPagedCallable().futureCall(request);
@@ -1009,7 +1106,14 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the InterconnectAttachmentGroups for a project in the given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Lists the InterconnectAttachmentGroups for a project in the given scope.
    *
    * <p>Sample code:
    *
@@ -1018,7 +1122,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   ListInterconnectAttachmentGroupsRequest request =
@@ -1028,7 +1132,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     InterconnectAttachmentGroupsListResponse response =
@@ -1058,6 +1161,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * request. This method supports PATCH semantics and usesJSON merge patch format and processing
    * rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1065,7 +1178,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1082,7 +1195,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param interconnectAttachmentGroup Name of the InterconnectAttachmentGroup resource to patch.
    * @param interconnectAttachmentGroupResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1103,6 +1215,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * request. This method supports PATCH semantics and usesJSON merge patch format and processing
    * rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1110,7 +1232,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   PatchInterconnectAttachmentGroupRequest request =
@@ -1127,7 +1249,6 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchInterconnectAttachmentGroupRequest request) {
@@ -1136,7 +1257,16 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified InterconnectAttachmentGroup resource with the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterconnectAttachmentGroupsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified InterconnectAttachmentGroup resource with the data included in the
    * request. This method supports PATCH semantics and usesJSON merge patch format and processing
    * rules.
    *
@@ -1147,7 +1277,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   PatchInterconnectAttachmentGroupRequest request =
@@ -1173,7 +1303,15 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified InterconnectAttachmentGroup resource with the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Patches the specified InterconnectAttachmentGroup resource with the data included in the
    * request. This method supports PATCH semantics and usesJSON merge patch format and processing
    * rules.
    *
@@ -1184,7 +1322,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   PatchInterconnectAttachmentGroupRequest request =
@@ -1218,7 +1356,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1258,7 +1396,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   SetIamPolicyInterconnectAttachmentGroupRequest request =
@@ -1280,7 +1418,13 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1289,7 +1433,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   SetIamPolicyInterconnectAttachmentGroupRequest request =
@@ -1321,7 +1465,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   String project = "project-309310695";
@@ -1361,7 +1505,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   TestIamPermissionsInterconnectAttachmentGroupRequest request =
@@ -1385,7 +1529,14 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterconnectAttachmentGroupsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1394,7 +1545,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterconnectAttachmentGroupsClient interconnectAttachmentGroupsClient =
    *     InterconnectAttachmentGroupsClient.create()) {
    *   TestIamPermissionsInterconnectAttachmentGroupRequest request =
@@ -1480,12 +1631,13 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterconnectAttachmentGroupsRequest,
                 InterconnectAttachmentGroupsListResponse,
                 InterconnectAttachmentGroup>
             context,
-        InterconnectAttachmentGroupsListResponse response) {
+        @Nullable InterconnectAttachmentGroupsListResponse response) {
       super(context, response);
     }
 
@@ -1495,18 +1647,20 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterconnectAttachmentGroupsRequest,
                 InterconnectAttachmentGroupsListResponse,
                 InterconnectAttachmentGroup>
             context,
-        InterconnectAttachmentGroupsListResponse response) {
+        @Nullable InterconnectAttachmentGroupsListResponse response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterconnectAttachmentGroupsRequest,
                 InterconnectAttachmentGroupsListResponse,
                 InterconnectAttachmentGroup>
@@ -1524,7 +1678,7 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1533,7 +1687,8 @@ public class InterconnectAttachmentGroupsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

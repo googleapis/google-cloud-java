@@ -62,6 +62,9 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.Policy;
+import com.google.iam.v1.SetIamPolicyRequest;
 import com.google.longrunning.Operation;
 import com.google.protobuf.Empty;
 import java.io.IOException;
@@ -69,6 +72,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -86,8 +90,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getDataStore:
  *
  * <pre>{@code
@@ -95,7 +99,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataStoreServiceStubSettings.Builder dataStoreServiceSettingsBuilder =
  *     DataStoreServiceStubSettings.newBuilder();
  * dataStoreServiceSettingsBuilder
@@ -117,20 +121,22 @@ import org.jspecify.annotations.NullMarked;
  * DataStoreServiceStubSettings dataStoreServiceSettings = dataStoreServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createDataStore:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createDataStore:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataStoreServiceStubSettings.Builder dataStoreServiceSettingsBuilder =
  *     DataStoreServiceStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -153,7 +159,11 @@ import org.jspecify.annotations.NullMarked;
 public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceStubSettings> {
   /** The default scopes of the service. */
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
-      ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
+      ImmutableList.<String>builder()
+          .add("https://www.googleapis.com/auth/cloud-platform")
+          .add("https://www.googleapis.com/auth/discoveryengine.readwrite")
+          .add("https://www.googleapis.com/auth/discoveryengine.serving.readwrite")
+          .build();
 
   private final UnaryCallSettings<CreateDataStoreRequest, Operation> createDataStoreSettings;
   private final OperationCallSettings<CreateDataStoreRequest, DataStore, CreateDataStoreMetadata>
@@ -166,6 +176,8 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
   private final OperationCallSettings<DeleteDataStoreRequest, Empty, DeleteDataStoreMetadata>
       deleteDataStoreOperationSettings;
   private final UnaryCallSettings<UpdateDataStoreRequest, DataStore> updateDataStoreSettings;
+  private final UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings;
+  private final UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings;
 
   private static final PagedListDescriptor<ListDataStoresRequest, ListDataStoresResponse, DataStore>
       LIST_DATA_STORES_PAGE_STR_DESC =
@@ -256,6 +268,16 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
   /** Returns the object with the settings used for calls to updateDataStore. */
   public UnaryCallSettings<UpdateDataStoreRequest, DataStore> updateDataStoreSettings() {
     return updateDataStoreSettings;
+  }
+
+  /** Returns the object with the settings used for calls to getIamPolicy. */
+  public UnaryCallSettings<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+    return getIamPolicySettings;
+  }
+
+  /** Returns the object with the settings used for calls to setIamPolicy. */
+  public UnaryCallSettings<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+    return setIamPolicySettings;
   }
 
   public DataStoreServiceStub createStub() throws IOException {
@@ -357,7 +379,7 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -376,6 +398,8 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
     deleteDataStoreSettings = settingsBuilder.deleteDataStoreSettings().build();
     deleteDataStoreOperationSettings = settingsBuilder.deleteDataStoreOperationSettings().build();
     updateDataStoreSettings = settingsBuilder.updateDataStoreSettings().build();
+    getIamPolicySettings = settingsBuilder.getIamPolicySettings().build();
+    setIamPolicySettings = settingsBuilder.setIamPolicySettings().build();
   }
 
   @Override
@@ -406,6 +430,8 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
         deleteDataStoreOperationSettings;
     private final UnaryCallSettings.Builder<UpdateDataStoreRequest, DataStore>
         updateDataStoreSettings;
+    private final UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings;
+    private final UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -430,7 +456,7 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       createDataStoreSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -440,6 +466,8 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
       deleteDataStoreSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteDataStoreOperationSettings = OperationCallSettings.newBuilder();
       updateDataStoreSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      getIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      setIamPolicySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -447,7 +475,9 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
               getDataStoreSettings,
               listDataStoresSettings,
               deleteDataStoreSettings,
-              updateDataStoreSettings);
+              updateDataStoreSettings,
+              getIamPolicySettings,
+              setIamPolicySettings);
       initDefaults(this);
     }
 
@@ -461,6 +491,8 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
       deleteDataStoreSettings = settings.deleteDataStoreSettings.toBuilder();
       deleteDataStoreOperationSettings = settings.deleteDataStoreOperationSettings.toBuilder();
       updateDataStoreSettings = settings.updateDataStoreSettings.toBuilder();
+      getIamPolicySettings = settings.getIamPolicySettings.toBuilder();
+      setIamPolicySettings = settings.setIamPolicySettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -468,7 +500,9 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
               getDataStoreSettings,
               listDataStoresSettings,
               deleteDataStoreSettings,
-              updateDataStoreSettings);
+              updateDataStoreSettings,
+              getIamPolicySettings,
+              setIamPolicySettings);
     }
 
     private static Builder createDefault() {
@@ -518,6 +552,16 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
 
       builder
           .updateDataStoreSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .getIamPolicySettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .setIamPolicySettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -624,6 +668,16 @@ public class DataStoreServiceStubSettings extends StubSettings<DataStoreServiceS
     /** Returns the builder for the settings used for calls to updateDataStore. */
     public UnaryCallSettings.Builder<UpdateDataStoreRequest, DataStore> updateDataStoreSettings() {
       return updateDataStoreSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to getIamPolicy. */
+    public UnaryCallSettings.Builder<GetIamPolicyRequest, Policy> getIamPolicySettings() {
+      return getIamPolicySettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setIamPolicy. */
+    public UnaryCallSettings.Builder<SetIamPolicyRequest, Policy> setIamPolicySettings() {
+      return setIamPolicySettings;
     }
 
     @Override

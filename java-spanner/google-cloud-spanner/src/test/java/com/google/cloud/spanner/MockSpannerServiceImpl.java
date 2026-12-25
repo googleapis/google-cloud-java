@@ -27,7 +27,7 @@ import com.google.common.base.Predicate;
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Throwables;
 import com.google.common.collect.Iterables;
-import com.google.common.util.concurrent.Uninterruptibles;
+import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.AbstractMessage;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Duration;
@@ -72,12 +72,15 @@ import com.google.spanner.v1.StructType;
 import com.google.spanner.v1.StructType.Field;
 import com.google.spanner.v1.Transaction;
 import com.google.spanner.v1.TransactionOptions;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import com.google.spanner.v1.TransactionOptions.ModeCase;
 import com.google.spanner.v1.TransactionOptions.ReadWrite;
 import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.Type;
 import com.google.spanner.v1.TypeAnnotationCode;
 import com.google.spanner.v1.TypeCode;
+import io.grpc.Context;
+import io.grpc.Contexts;
 import io.grpc.Metadata;
 import io.grpc.ServerServiceDefinition;
 import io.grpc.Status;
@@ -94,6 +97,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.Deque;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -319,8 +323,59 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
 
     /** Creates a result for the query that detects the dialect that is used for the database. */
     public static StatementResult detectDialectResult(Dialect resultDialect) {
-      return StatementResult.query(
-          MultiplexedSessionDatabaseClient.DETERMINE_DIALECT_STATEMENT,
+      return detectDialectResult(resultDialect, IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect and default transaction isolation
+     * level of the database. The isolation level is returned in the same format as Spanner. {@link
+     * IsolationLevel#ISOLATION_LEVEL_UNSPECIFIED} means that the database option has not been set.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect, IsolationLevel defaultIsolationLevel) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      switch (defaultIsolationLevel) {
+        case ISOLATION_LEVEL_UNSPECIFIED:
+          break;
+        case SERIALIZABLE:
+          options.put(
+              DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION,
+              DatabaseMetadata.SERIALIZABLE_VALUE);
+          break;
+        case REPEATABLE_READ:
+          options.put(
+              DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION,
+              DatabaseMetadata.REPEATABLE_READ_VALUE);
+          break;
+        default:
+          throw new IllegalArgumentException(
+              "Unsupported isolation level: " + defaultIsolationLevel);
+      }
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
+     * Creates a result for the query that detects the dialect and default transaction isolation
+     * level of the database, with the given value for the default transaction isolation level. Use
+     * this to return a value that is not known to the client.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect, String defaultIsolationLevelValue) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      options.put(
+          DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
+     * Creates a result for the query that reads the database options that are cached by the client.
+     * The result contains one row for each option in the given map. Options that are not in the map
+     * are treated as not set.
+     */
+    private static StatementResult detectDatabaseMetadataResult(Map<String, String> options) {
+      ResultSet.Builder builder =
           ResultSet.newBuilder()
               .setMetadata(
                   ResultSetMetadata.newBuilder()
@@ -328,19 +383,28 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
                           StructType.newBuilder()
                               .addFields(
                                   Field.newBuilder()
-                                      .setName("DIALECT")
+                                      .setName("option_name")
+                                      .setType(Type.newBuilder().setCode(TypeCode.STRING).build())
+                                      .build())
+                              .addFields(
+                                  Field.newBuilder()
+                                      .setName("option_value")
                                       .setType(Type.newBuilder().setCode(TypeCode.STRING).build())
                                       .build())
                               .build())
-                      .build())
-              .addRows(
-                  ListValue.newBuilder()
-                      .addValues(
-                          com.google.protobuf.Value.newBuilder()
-                              .setStringValue(resultDialect.toString())
-                              .build())
-                      .build())
-              .build());
+                      .build());
+      for (Entry<String, String> option : options.entrySet()) {
+        builder.addRows(
+            ListValue.newBuilder()
+                .addValues(
+                    com.google.protobuf.Value.newBuilder().setStringValue(option.getKey()).build())
+                .addValues(
+                    com.google.protobuf.Value.newBuilder()
+                        .setStringValue(option.getValue())
+                        .build())
+                .build());
+      }
+      return StatementResult.query(DatabaseMetadata.STATEMENT, builder.build());
     }
 
     private static class KeepLastElementDeque<E> extends LinkedList<E> {
@@ -517,6 +581,19 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
           0, 0, Collections.singletonList(exception), false, Collections.singleton(streamIndex));
     }
 
+    /**
+     * Creates a {@link SimulatedExecutionTime} that throws the given exceptions at the given
+     * indices in the returned stream. The exceptions and stream indices are matched by position:
+     * the first exception is thrown when the first call reaches the first stream index, the second
+     * exception when the next call reaches the second stream index, and so on. The stream index is
+     * reset for each (retried) call.
+     */
+    public static SimulatedExecutionTime ofStreamExceptions(
+        Collection<? extends Exception> exceptions, Collection<Long> streamIndices) {
+      Preconditions.checkArgument(exceptions.size() == streamIndices.size());
+      return new SimulatedExecutionTime(0, 0, exceptions, false, streamIndices);
+    }
+
     public static SimulatedExecutionTime stickyDatabaseNotFoundException(String name) {
       return ofStickyException(
           SpannerExceptionFactoryTest.newStatusDatabaseNotFoundException(name));
@@ -557,16 +634,62 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
         Queue<Exception> globalExceptions,
         boolean stickyGlobalExceptions,
         CountDownLatch freezeLock) {
-      Uninterruptibles.awaitUninterruptibly(freezeLock);
+      awaitFreezeLock(freezeLock);
+      checkContextCancelled();
       if (minimumExecutionTime > 0 || randomExecutionTime > 0) {
-        Uninterruptibles.sleepUninterruptibly(
-            (randomExecutionTime == 0 ? 0 : RANDOM.nextInt(randomExecutionTime))
-                + minimumExecutionTime,
-            TimeUnit.MILLISECONDS);
+        long sleepTimeMillis =
+            (randomExecutionTime == 0 ? 0L : RANDOM.nextInt(randomExecutionTime))
+                + (long) minimumExecutionTime;
+        if (sleepTimeMillis > 0) {
+          sleepCancelable(sleepTimeMillis);
+        }
       }
       checkException(globalExceptions, stickyGlobalExceptions);
       if (streamIndices.isEmpty()) {
         checkException(this.exceptions, stickyException);
+      }
+    }
+
+    int pendingExceptionCount() {
+      return exceptions.size();
+    }
+
+    private static void awaitFreezeLock(CountDownLatch freezeLock) {
+      if (freezeLock.getCount() == 0) {
+        return;
+      }
+      try {
+        freezeLock.await();
+      } catch (InterruptedException interruptedException) {
+        Thread.currentThread().interrupt();
+        throw Status.CANCELLED.withCause(interruptedException).asRuntimeException();
+      }
+    }
+
+    private static void checkContextCancelled() {
+      Context context = Context.current();
+      if (context.isCancelled()) {
+        throw Contexts.statusFromCancelled(context).asRuntimeException();
+      }
+    }
+
+    private static void sleepCancelable(long sleepTimeMillis) {
+      Context context = Context.current();
+      if (context.isCancelled()) {
+        throw Contexts.statusFromCancelled(context).asRuntimeException();
+      }
+      CountDownLatch cancelLatch = new CountDownLatch(1);
+      Context.CancellationListener listener = ignored -> cancelLatch.countDown();
+      context.addListener(listener, MoreExecutors.directExecutor());
+      try {
+        if (context.isCancelled() || cancelLatch.await(sleepTimeMillis, TimeUnit.MILLISECONDS)) {
+          throw Contexts.statusFromCancelled(context).asRuntimeException();
+        }
+      } catch (InterruptedException interruptedException) {
+        Thread.currentThread().interrupt();
+        throw Status.CANCELLED.withCause(interruptedException).asRuntimeException();
+      } finally {
+        context.removeListener(listener);
       }
     }
 
@@ -597,10 +720,9 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   private double abortProbability = 0.0010D;
 
   /**
-   * Flip this switch to true if you want the {@link
-   * MultiplexedSessionDatabaseClient#DETERMINE_DIALECT_STATEMENT} statement to be included in the
-   * recorded requests on the mock server. It is ignored by default to prevent tests that do not
-   * expect this request to suddenly start failing.
+   * Flip this switch to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be
+   * included in the recorded requests on the mock server. It is ignored by default to prevent tests
+   * that do not expect this request to suddenly start failing.
    */
   private boolean includeDetermineDialectStatementInRequests = false;
 
@@ -764,9 +886,8 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   }
 
   /**
-   * Set this to true if you want the {@link
-   * MultiplexedSessionDatabaseClient#DETERMINE_DIALECT_STATEMENT} statement to be included in the
-   * recorded requests on the mock server. It is ignored by default to prevent tests that do not
+   * Set this to true if you want the {@link DatabaseMetadata#STATEMENT} statement to be included in
+   * the recorded requests on the mock server. It is ignored by default to prevent tests that do not
    * expect this request to suddenly start failing.
    */
   public void setIncludeDetermineDialectStatementInRequests(boolean include) {
@@ -838,7 +959,16 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
     freezeAfterNumRequests.set(numRequests);
   }
 
+  private volatile boolean recordRequests = true;
+
+  public void setRecordRequests(boolean recordRequests) {
+    this.recordRequests = recordRequests;
+  }
+
   private void maybeFreezeAndRecordRequest(AbstractMessage request) {
+    if (!recordRequests) {
+      return;
+    }
     synchronized (lock) {
       if (freezeAfterNumRequests.get() >= 0) {
         if (freezeAfterNumRequests.decrementAndGet() == -1) {
@@ -1261,9 +1391,7 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
   public void executeStreamingSql(
       ExecuteSqlRequest request, StreamObserver<PartialResultSet> responseObserver) {
     if (includeDetermineDialectStatementInRequests
-        || !request
-            .getSql()
-            .equals(MultiplexedSessionDatabaseClient.DETERMINE_DIALECT_STATEMENT.getSql())) {
+        || !request.getSql().equals(DatabaseMetadata.STATEMENT.getSql())) {
       maybeFreezeAndRecordRequest(request);
     }
     Preconditions.checkNotNull(request.getSession());
@@ -1818,7 +1946,10 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
               .setTransaction(
                   ignoreInlineBeginRequest.get()
                       ? Transaction.getDefaultInstance()
-                      : Transaction.newBuilder().setId(transactionId).build())
+                      : (transactionSelector.hasBegin()
+                          ? transactions.getOrDefault(
+                              transactionId, Transaction.newBuilder().setId(transactionId).build())
+                          : Transaction.newBuilder().setId(transactionId).build()))
               .build();
     }
     resultSet = resultSet.toBuilder().setMetadata(metadata).build();

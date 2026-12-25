@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -62,7 +63,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
  *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
  *   BackupPlan response = backupForGKEClient.getBackupPlan(name);
@@ -87,7 +88,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupPlanAsync(CreateBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPlanAsync(LocationName parent, BackupPlan backupPlan, String backupPlanId)
  *           <li><p> createBackupPlanAsync(String parent, BackupPlan backupPlan, String backupPlanId)
@@ -146,7 +147,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupPlanAsync(UpdateBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPlanAsync(BackupPlan backupPlan, FieldMask updateMask)
  *      </ul>
@@ -165,7 +166,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupPlanAsync(DeleteBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPlanAsync(BackupPlanName name)
  *           <li><p> deleteBackupPlanAsync(String name)
@@ -185,7 +186,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupChannelAsync(CreateBackupChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupChannelAsync(LocationName parent, BackupChannel backupChannel, String backupChannelId)
  *           <li><p> createBackupChannelAsync(String parent, BackupChannel backupChannel, String backupChannelId)
@@ -244,7 +245,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupChannelAsync(UpdateBackupChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupChannelAsync(BackupChannel backupChannel, FieldMask updateMask)
  *      </ul>
@@ -263,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupChannelAsync(DeleteBackupChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupChannelAsync(BackupChannelName name)
  *           <li><p> deleteBackupChannelAsync(String name)
@@ -322,7 +323,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBackupAsync(CreateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupAsync(BackupPlanName parent, Backup backup, String backupId)
  *           <li><p> createBackupAsync(String parent, Backup backup, String backupId)
@@ -381,7 +382,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBackupAsync(UpdateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupAsync(Backup backup, FieldMask updateMask)
  *      </ul>
@@ -400,7 +401,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -459,7 +460,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRestorePlanAsync(CreateRestorePlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestorePlanAsync(LocationName parent, RestorePlan restorePlan, String restorePlanId)
  *           <li><p> createRestorePlanAsync(String parent, RestorePlan restorePlan, String restorePlanId)
@@ -518,7 +519,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRestorePlanAsync(UpdateRestorePlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRestorePlanAsync(RestorePlan restorePlan, FieldMask updateMask)
  *      </ul>
@@ -537,7 +538,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRestorePlanAsync(DeleteRestorePlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestorePlanAsync(RestorePlanName name)
  *           <li><p> deleteRestorePlanAsync(String name)
@@ -557,7 +558,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRestoreChannelAsync(CreateRestoreChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreChannelAsync(LocationName parent, RestoreChannel restoreChannel, String restoreChannelId)
  *           <li><p> createRestoreChannelAsync(String parent, RestoreChannel restoreChannel, String restoreChannelId)
@@ -616,7 +617,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRestoreChannelAsync(UpdateRestoreChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRestoreChannelAsync(RestoreChannel restoreChannel, FieldMask updateMask)
  *      </ul>
@@ -635,7 +636,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRestoreChannelAsync(DeleteRestoreChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreChannelAsync(RestoreChannelName name)
  *           <li><p> deleteRestoreChannelAsync(String name)
@@ -694,7 +695,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRestoreAsync(CreateRestoreRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreAsync(RestorePlanName parent, Restore restore, String restoreId)
  *           <li><p> createRestoreAsync(String parent, Restore restore, String restoreId)
@@ -753,7 +754,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRestoreAsync(UpdateRestoreRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRestoreAsync(Restore restore, FieldMask updateMask)
  *      </ul>
@@ -772,7 +773,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRestoreAsync(DeleteRestoreRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreAsync(RestoreName name)
  *           <li><p> deleteRestoreAsync(String name)
@@ -920,8 +921,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BackupForGKESettings to
  * create(). For example:
@@ -933,12 +935,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BackupForGKESettings backupForGKESettings =
  *     BackupForGKESettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BackupForGKEClient backupForGKEClient = BackupForGKEClient.create(backupForGKESettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupForGKEClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -948,10 +953,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BackupForGKESettings backupForGKESettings =
  *     BackupForGKESettings.newBuilder().setEndpoint(myEndpoint).build();
  * BackupForGKEClient backupForGKEClient = BackupForGKEClient.create(backupForGKESettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupForGKEClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -962,9 +970,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BackupForGKESettings backupForGKESettings = BackupForGKESettings.newHttpJsonBuilder().build();
  * BackupForGKEClient backupForGKEClient = BackupForGKEClient.create(backupForGKESettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupForGKEClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -972,7 +982,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BackupForGKEClient implements BackgroundResource {
-  private final BackupForGKESettings settings;
+  private final @Nullable BackupForGKESettings settings;
   private final BackupForGKEStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1019,7 +1029,7 @@ public class BackupForGKEClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final BackupForGKESettings getSettings() {
+  public final @Nullable BackupForGKESettings getSettings() {
     return settings;
   }
 
@@ -1048,6 +1058,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new BackupPlan in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1055,7 +1075,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
@@ -1073,10 +1093,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of BackupPlans in this location
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> createBackupPlanAsync(
-      LocationName parent, BackupPlan backupPlan, String backupPlanId) {
+      @Nullable LocationName parent, BackupPlan backupPlan, String backupPlanId) {
     CreateBackupPlanRequest request =
         CreateBackupPlanRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1090,6 +1109,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new BackupPlan in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1097,7 +1126,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
@@ -1115,7 +1144,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of BackupPlans in this location
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> createBackupPlanAsync(
       String parent, BackupPlan backupPlan, String backupPlanId) {
@@ -1132,6 +1160,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new BackupPlan in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1139,7 +1177,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -1152,7 +1190,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> createBackupPlanAsync(
       CreateBackupPlanRequest request) {
@@ -1161,7 +1198,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new BackupPlan in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupPlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new BackupPlan in a given location.
    *
    * <p>Sample code:
    *
@@ -1170,7 +1216,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -1192,7 +1238,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new BackupPlan in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupPlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Creates a new BackupPlan in a given location.
    *
    * <p>Sample code:
    *
@@ -1201,7 +1255,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -1231,7 +1285,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPlan element : backupForGKEClient.listBackupPlans(parent).iterateAll()) {
@@ -1244,7 +1298,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupPlansPagedResponse listBackupPlans(LocationName parent) {
+  public final ListBackupPlansPagedResponse listBackupPlans(@Nullable LocationName parent) {
     ListBackupPlansRequest request =
         ListBackupPlansRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1263,7 +1317,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPlan element : backupForGKEClient.listBackupPlans(parent).iterateAll()) {
@@ -1292,7 +1346,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -1326,7 +1380,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -1352,7 +1406,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupPlans in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupPlans(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists BackupPlans in a given location.
    *
    * <p>Sample code:
    *
@@ -1361,7 +1422,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -1403,7 +1464,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   BackupPlan response = backupForGKEClient.getBackupPlan(name);
@@ -1414,7 +1475,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BackupPlan getBackupPlan(BackupPlanName name) {
+  public final BackupPlan getBackupPlan(@Nullable BackupPlanName name) {
     GetBackupPlanRequest request =
         GetBackupPlanRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackupPlan(request);
@@ -1431,7 +1492,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   BackupPlan response = backupForGKEClient.getBackupPlan(name);
@@ -1458,7 +1519,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupPlanRequest request =
    *       GetBackupPlanRequest.newBuilder()
@@ -1477,7 +1538,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupPlan(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single BackupPlan.
    *
    * <p>Sample code:
    *
@@ -1486,7 +1553,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupPlanRequest request =
    *       GetBackupPlanRequest.newBuilder()
@@ -1506,6 +1573,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1513,7 +1590,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1530,7 +1607,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `update_mask` is provided, all fields in `backup_plan` will be written to the target
    *     BackupPlan resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `backup_plan` are
    *     ignored and are not used to update the target BackupPlan.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> updateBackupPlanAsync(
       BackupPlan backupPlan, FieldMask updateMask) {
@@ -1546,6 +1622,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1553,7 +1639,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -1565,7 +1651,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupPlan, OperationMetadata> updateBackupPlanAsync(
       UpdateBackupPlanRequest request) {
@@ -1574,7 +1659,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupPlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a BackupPlan.
    *
    * <p>Sample code:
    *
@@ -1583,7 +1677,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -1604,7 +1698,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupPlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Update a BackupPlan.
    *
    * <p>Sample code:
    *
@@ -1613,7 +1715,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -1635,6 +1737,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1642,7 +1754,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   backupForGKEClient.deleteBackupPlanAsync(name).get();
@@ -1651,10 +1763,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified BackupPlan name. Format:
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAsync(
-      BackupPlanName name) {
+      @Nullable BackupPlanName name) {
     DeleteBackupPlanRequest request =
         DeleteBackupPlanRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteBackupPlanAsync(request);
@@ -1664,6 +1775,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1671,7 +1792,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   backupForGKEClient.deleteBackupPlanAsync(name).get();
@@ -1680,7 +1801,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified BackupPlan name. Format:
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAsync(String name) {
     DeleteBackupPlanRequest request = DeleteBackupPlanRequest.newBuilder().setName(name).build();
@@ -1691,6 +1811,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1698,7 +1828,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -1710,7 +1840,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupPlanAsync(
       DeleteBackupPlanRequest request) {
@@ -1719,7 +1848,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupPlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an existing BackupPlan.
    *
    * <p>Sample code:
    *
@@ -1728,7 +1866,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -1749,7 +1887,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupPlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Deletes an existing BackupPlan.
    *
    * <p>Sample code:
    *
@@ -1758,7 +1904,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -1780,6 +1926,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new BackupChannel in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1787,7 +1943,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupChannel backupChannel = BackupChannel.newBuilder().build();
@@ -1806,10 +1962,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of BackupChannels in this location If the user
    *     does not provide a name, a uuid will be used as the name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupChannel, OperationMetadata> createBackupChannelAsync(
-      LocationName parent, BackupChannel backupChannel, String backupChannelId) {
+      @Nullable LocationName parent, BackupChannel backupChannel, String backupChannelId) {
     CreateBackupChannelRequest request =
         CreateBackupChannelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1823,6 +1978,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new BackupChannel in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1830,7 +1995,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupChannel backupChannel = BackupChannel.newBuilder().build();
@@ -1849,7 +2014,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of BackupChannels in this location If the user
    *     does not provide a name, a uuid will be used as the name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupChannel, OperationMetadata> createBackupChannelAsync(
       String parent, BackupChannel backupChannel, String backupChannelId) {
@@ -1866,6 +2030,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new BackupChannel in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1873,7 +2047,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupChannelRequest request =
    *       CreateBackupChannelRequest.newBuilder()
@@ -1886,7 +2060,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupChannel, OperationMetadata> createBackupChannelAsync(
       CreateBackupChannelRequest request) {
@@ -1895,7 +2068,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new BackupChannel in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new BackupChannel in a given location.
    *
    * <p>Sample code:
    *
@@ -1904,7 +2086,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupChannelRequest request =
    *       CreateBackupChannelRequest.newBuilder()
@@ -1926,7 +2108,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new BackupChannel in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Creates a new BackupChannel in a given location.
    *
    * <p>Sample code:
    *
@@ -1935,7 +2125,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupChannelRequest request =
    *       CreateBackupChannelRequest.newBuilder()
@@ -1965,7 +2155,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupChannel element : backupForGKEClient.listBackupChannels(parent).iterateAll()) {
@@ -1978,7 +2168,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupChannelsPagedResponse listBackupChannels(LocationName parent) {
+  public final ListBackupChannelsPagedResponse listBackupChannels(@Nullable LocationName parent) {
     ListBackupChannelsRequest request =
         ListBackupChannelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1997,7 +2187,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupChannel element : backupForGKEClient.listBackupChannels(parent).iterateAll()) {
@@ -2027,7 +2217,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupChannelsRequest request =
    *       ListBackupChannelsRequest.newBuilder()
@@ -2062,7 +2252,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupChannelsRequest request =
    *       ListBackupChannelsRequest.newBuilder()
@@ -2088,7 +2278,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupChannels in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupChannels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists BackupChannels in a given location.
    *
    * <p>Sample code:
    *
@@ -2097,7 +2294,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupChannelsRequest request =
    *       ListBackupChannelsRequest.newBuilder()
@@ -2139,7 +2336,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupChannelName name = BackupChannelName.of("[PROJECT]", "[LOCATION]", "[BACKUP_CHANNEL]");
    *   BackupChannel response = backupForGKEClient.getBackupChannel(name);
@@ -2150,7 +2347,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupChannels/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BackupChannel getBackupChannel(BackupChannelName name) {
+  public final BackupChannel getBackupChannel(@Nullable BackupChannelName name) {
     GetBackupChannelRequest request =
         GetBackupChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackupChannel(request);
@@ -2167,7 +2364,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name = BackupChannelName.of("[PROJECT]", "[LOCATION]", "[BACKUP_CHANNEL]").toString();
    *   BackupChannel response = backupForGKEClient.getBackupChannel(name);
@@ -2194,7 +2391,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupChannelRequest request =
    *       GetBackupChannelRequest.newBuilder()
@@ -2214,7 +2411,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single BackupChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupChannel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single BackupChannel.
    *
    * <p>Sample code:
    *
@@ -2223,7 +2427,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupChannelRequest request =
    *       GetBackupChannelRequest.newBuilder()
@@ -2245,6 +2449,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a BackupChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2252,7 +2466,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupChannel backupChannel = BackupChannel.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2270,7 +2484,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     all fields in `backup_channel` will be written to the target BackupChannel resource. Note
    *     that OUTPUT_ONLY and IMMUTABLE fields in `backup_channel` are ignored and are not used to
    *     update the target BackupChannel.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupChannel, OperationMetadata> updateBackupChannelAsync(
       BackupChannel backupChannel, FieldMask updateMask) {
@@ -2286,6 +2499,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a BackupChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2293,7 +2516,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupChannelRequest request =
    *       UpdateBackupChannelRequest.newBuilder()
@@ -2305,7 +2528,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BackupChannel, OperationMetadata> updateBackupChannelAsync(
       UpdateBackupChannelRequest request) {
@@ -2314,7 +2536,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a BackupChannel.
    *
    * <p>Sample code:
    *
@@ -2323,7 +2554,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupChannelRequest request =
    *       UpdateBackupChannelRequest.newBuilder()
@@ -2344,7 +2575,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a BackupChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Update a BackupChannel.
    *
    * <p>Sample code:
    *
@@ -2353,7 +2592,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupChannelRequest request =
    *       UpdateBackupChannelRequest.newBuilder()
@@ -2375,6 +2614,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing BackupChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2382,7 +2631,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupChannelName name = BackupChannelName.of("[PROJECT]", "[LOCATION]", "[BACKUP_CHANNEL]");
    *   backupForGKEClient.deleteBackupChannelAsync(name).get();
@@ -2391,10 +2640,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified BackupChannel name. Format:
    *     `projects/&#42;/locations/&#42;/backupChannels/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupChannelAsync(
-      BackupChannelName name) {
+      @Nullable BackupChannelName name) {
     DeleteBackupChannelRequest request =
         DeleteBackupChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2406,6 +2654,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing BackupChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2413,7 +2671,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name = BackupChannelName.of("[PROJECT]", "[LOCATION]", "[BACKUP_CHANNEL]").toString();
    *   backupForGKEClient.deleteBackupChannelAsync(name).get();
@@ -2422,7 +2680,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified BackupChannel name. Format:
    *     `projects/&#42;/locations/&#42;/backupChannels/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupChannelAsync(String name) {
     DeleteBackupChannelRequest request =
@@ -2434,6 +2691,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing BackupChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2441,7 +2708,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupChannelRequest request =
    *       DeleteBackupChannelRequest.newBuilder()
@@ -2455,7 +2722,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupChannelAsync(
       DeleteBackupChannelRequest request) {
@@ -2464,7 +2730,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing BackupChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an existing BackupChannel.
    *
    * <p>Sample code:
    *
@@ -2473,7 +2748,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupChannelRequest request =
    *       DeleteBackupChannelRequest.newBuilder()
@@ -2496,7 +2771,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing BackupChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Deletes an existing BackupChannel.
    *
    * <p>Sample code:
    *
@@ -2505,7 +2788,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupChannelRequest request =
    *       DeleteBackupChannelRequest.newBuilder()
@@ -2536,7 +2819,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupChannelName parent =
    *       BackupChannelName.of("[PROJECT]", "[LOCATION]", "[BACKUP_CHANNEL]");
@@ -2552,7 +2835,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListBackupPlanBindingsPagedResponse listBackupPlanBindings(
-      BackupChannelName parent) {
+      @Nullable BackupChannelName parent) {
     ListBackupPlanBindingsRequest request =
         ListBackupPlanBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2571,7 +2854,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent =
    *       BackupChannelName.of("[PROJECT]", "[LOCATION]", "[BACKUP_CHANNEL]").toString();
@@ -2603,7 +2886,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupPlanBindingsRequest request =
    *       ListBackupPlanBindingsRequest.newBuilder()
@@ -2640,7 +2923,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupPlanBindingsRequest request =
    *       ListBackupPlanBindingsRequest.newBuilder()
@@ -2667,7 +2950,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists BackupPlanBindings in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackupPlanBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists BackupPlanBindings in a given location.
    *
    * <p>Sample code:
    *
@@ -2676,7 +2966,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupPlanBindingsRequest request =
    *       ListBackupPlanBindingsRequest.newBuilder()
@@ -2719,7 +3009,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupPlanBindingName name =
    *       BackupPlanBindingName.of(
@@ -2732,7 +3022,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupChannels/&#42;/backupPlanBindings/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BackupPlanBinding getBackupPlanBinding(BackupPlanBindingName name) {
+  public final BackupPlanBinding getBackupPlanBinding(@Nullable BackupPlanBindingName name) {
     GetBackupPlanBindingRequest request =
         GetBackupPlanBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2751,7 +3041,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       BackupPlanBindingName.of(
@@ -2782,7 +3072,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupPlanBindingRequest request =
    *       GetBackupPlanBindingRequest.newBuilder()
@@ -2804,7 +3094,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single BackupPlanBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackupPlanBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single BackupPlanBinding.
    *
    * <p>Sample code:
    *
@@ -2813,7 +3110,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupPlanBindingRequest request =
    *       GetBackupPlanBindingRequest.newBuilder()
@@ -2838,6 +3135,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a Backup for the given BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2845,7 +3152,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupPlanName parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   Backup backup = Backup.newBuilder().build();
@@ -2862,10 +3169,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of Backups in this BackupPlan
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
-      BackupPlanName parent, Backup backup, String backupId) {
+      @Nullable BackupPlanName parent, Backup backup, String backupId) {
     CreateBackupRequest request =
         CreateBackupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2879,6 +3185,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a Backup for the given BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2886,7 +3202,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   Backup backup = Backup.newBuilder().build();
@@ -2903,7 +3219,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of Backups in this BackupPlan
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
       String parent, Backup backup, String backupId) {
@@ -2920,6 +3235,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a Backup for the given BackupPlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2927,7 +3252,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -2940,7 +3265,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> createBackupAsync(
       CreateBackupRequest request) {
@@ -2949,7 +3273,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Backup for the given BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Backup for the given BackupPlan.
    *
    * <p>Sample code:
    *
@@ -2958,7 +3291,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -2980,7 +3313,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Backup for the given BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Creates a Backup for the given BackupPlan.
    *
    * <p>Sample code:
    *
@@ -2989,7 +3330,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -3018,7 +3359,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupPlanName parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   for (Backup element : backupForGKEClient.listBackups(parent).iterateAll()) {
@@ -3031,7 +3372,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBackupsPagedResponse listBackups(BackupPlanName parent) {
+  public final ListBackupsPagedResponse listBackups(@Nullable BackupPlanName parent) {
     ListBackupsRequest request =
         ListBackupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3050,7 +3391,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   for (Backup element : backupForGKEClient.listBackups(parent).iterateAll()) {
@@ -3079,7 +3420,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3114,7 +3455,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3140,7 +3481,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Backups for a given BackupPlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists the Backups for a given BackupPlan.
    *
    * <p>Sample code:
    *
@@ -3149,7 +3497,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -3190,7 +3538,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]");
    *   Backup response = backupForGKEClient.getBackup(name);
@@ -3201,7 +3549,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;/backups/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Backup getBackup(BackupName name) {
+  public final Backup getBackup(@Nullable BackupName name) {
     GetBackupRequest request =
         GetBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBackup(request);
@@ -3218,7 +3566,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]").toString();
@@ -3246,7 +3594,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -3266,7 +3614,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single Backup.
    *
    * <p>Sample code:
    *
@@ -3275,7 +3629,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -3296,6 +3650,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3303,7 +3667,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   Backup backup = Backup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3319,7 +3683,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     resource. If no `update_mask` is provided, all fields in `backup` will be written to the
    *     target Backup resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `backup` are ignored
    *     and are not used to update the target Backup.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       Backup backup, FieldMask updateMask) {
@@ -3332,6 +3695,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3339,7 +3712,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -3351,7 +3724,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Backup, OperationMetadata> updateBackupAsync(
       UpdateBackupRequest request) {
@@ -3360,7 +3732,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a Backup.
    *
    * <p>Sample code:
    *
@@ -3369,7 +3750,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -3390,7 +3771,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Update a Backup.
    *
    * <p>Sample code:
    *
@@ -3399,7 +3788,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -3420,6 +3809,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3427,7 +3826,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]");
    *   backupForGKEClient.deleteBackupAsync(name).get();
@@ -3436,9 +3835,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Name of the Backup resource. Format:
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;/backups/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(BackupName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(
+      @Nullable BackupName name) {
     DeleteBackupRequest request =
         DeleteBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteBackupAsync(request);
@@ -3448,6 +3847,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3455,7 +3864,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]").toString();
@@ -3465,7 +3874,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Name of the Backup resource. Format:
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;/backups/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(String name) {
     DeleteBackupRequest request = DeleteBackupRequest.newBuilder().setName(name).build();
@@ -3476,6 +3884,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing Backup.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3483,7 +3901,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -3497,7 +3915,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBackupAsync(
       DeleteBackupRequest request) {
@@ -3506,7 +3923,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBackupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an existing Backup.
    *
    * <p>Sample code:
    *
@@ -3515,7 +3941,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -3538,7 +3964,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBackupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Deletes an existing Backup.
    *
    * <p>Sample code:
    *
@@ -3547,7 +3981,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -3577,7 +4011,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupName parent = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]");
    *   for (VolumeBackup element : backupForGKEClient.listVolumeBackups(parent).iterateAll()) {
@@ -3590,7 +4024,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;/backups/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVolumeBackupsPagedResponse listVolumeBackups(BackupName parent) {
+  public final ListVolumeBackupsPagedResponse listVolumeBackups(@Nullable BackupName parent) {
     ListVolumeBackupsRequest request =
         ListVolumeBackupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3609,7 +4043,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]").toString();
@@ -3640,7 +4074,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListVolumeBackupsRequest request =
    *       ListVolumeBackupsRequest.newBuilder()
@@ -3675,7 +4109,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListVolumeBackupsRequest request =
    *       ListVolumeBackupsRequest.newBuilder()
@@ -3702,7 +4136,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the VolumeBackups for a given Backup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVolumeBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists the VolumeBackups for a given Backup.
    *
    * <p>Sample code:
    *
@@ -3711,7 +4152,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListVolumeBackupsRequest request =
    *       ListVolumeBackupsRequest.newBuilder()
@@ -3754,7 +4195,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   VolumeBackupName name =
    *       VolumeBackupName.of(
@@ -3767,7 +4208,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/backupPlans/&#42;/backups/&#42;/volumeBackups/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VolumeBackup getVolumeBackup(VolumeBackupName name) {
+  public final VolumeBackup getVolumeBackup(@Nullable VolumeBackupName name) {
     GetVolumeBackupRequest request =
         GetVolumeBackupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getVolumeBackup(request);
@@ -3784,7 +4225,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       VolumeBackupName.of(
@@ -3814,7 +4255,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetVolumeBackupRequest request =
    *       GetVolumeBackupRequest.newBuilder()
@@ -3836,7 +4277,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single VolumeBackup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVolumeBackup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single VolumeBackup.
    *
    * <p>Sample code:
    *
@@ -3845,7 +4292,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetVolumeBackupRequest request =
    *       GetVolumeBackupRequest.newBuilder()
@@ -3869,6 +4316,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new RestorePlan in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3876,7 +4333,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RestorePlan restorePlan = RestorePlan.newBuilder().build();
@@ -3894,10 +4351,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of RestorePlans in this location
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestorePlan, OperationMetadata> createRestorePlanAsync(
-      LocationName parent, RestorePlan restorePlan, String restorePlanId) {
+      @Nullable LocationName parent, RestorePlan restorePlan, String restorePlanId) {
     CreateRestorePlanRequest request =
         CreateRestorePlanRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3911,6 +4367,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new RestorePlan in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3918,7 +4384,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RestorePlan restorePlan = RestorePlan.newBuilder().build();
@@ -3936,7 +4402,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of RestorePlans in this location
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestorePlan, OperationMetadata> createRestorePlanAsync(
       String parent, RestorePlan restorePlan, String restorePlanId) {
@@ -3953,6 +4418,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new RestorePlan in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3960,7 +4435,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestorePlanRequest request =
    *       CreateRestorePlanRequest.newBuilder()
@@ -3973,7 +4448,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestorePlan, OperationMetadata> createRestorePlanAsync(
       CreateRestorePlanRequest request) {
@@ -3982,7 +4456,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestorePlan in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRestorePlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new RestorePlan in a given location.
    *
    * <p>Sample code:
    *
@@ -3991,7 +4474,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestorePlanRequest request =
    *       CreateRestorePlanRequest.newBuilder()
@@ -4013,7 +4496,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestorePlan in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRestorePlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Creates a new RestorePlan in a given location.
    *
    * <p>Sample code:
    *
@@ -4022,7 +4513,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestorePlanRequest request =
    *       CreateRestorePlanRequest.newBuilder()
@@ -4052,7 +4543,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RestorePlan element : backupForGKEClient.listRestorePlans(parent).iterateAll()) {
@@ -4065,7 +4556,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRestorePlansPagedResponse listRestorePlans(LocationName parent) {
+  public final ListRestorePlansPagedResponse listRestorePlans(@Nullable LocationName parent) {
     ListRestorePlansRequest request =
         ListRestorePlansRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4084,7 +4575,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RestorePlan element : backupForGKEClient.listRestorePlans(parent).iterateAll()) {
@@ -4114,7 +4605,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestorePlansRequest request =
    *       ListRestorePlansRequest.newBuilder()
@@ -4148,7 +4639,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestorePlansRequest request =
    *       ListRestorePlansRequest.newBuilder()
@@ -4174,7 +4665,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestorePlans in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestorePlans(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists RestorePlans in a given location.
    *
    * <p>Sample code:
    *
@@ -4183,7 +4681,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestorePlansRequest request =
    *       ListRestorePlansRequest.newBuilder()
@@ -4225,7 +4723,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestorePlanName name = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]");
    *   RestorePlan response = backupForGKEClient.getRestorePlan(name);
@@ -4236,7 +4734,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RestorePlan getRestorePlan(RestorePlanName name) {
+  public final RestorePlan getRestorePlan(@Nullable RestorePlanName name) {
     GetRestorePlanRequest request =
         GetRestorePlanRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRestorePlan(request);
@@ -4253,7 +4751,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]").toString();
    *   RestorePlan response = backupForGKEClient.getRestorePlan(name);
@@ -4280,7 +4778,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestorePlanRequest request =
    *       GetRestorePlanRequest.newBuilder()
@@ -4299,7 +4797,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRestorePlan(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single RestorePlan.
    *
    * <p>Sample code:
    *
@@ -4308,7 +4812,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestorePlanRequest request =
    *       GetRestorePlanRequest.newBuilder()
@@ -4329,6 +4833,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4336,7 +4850,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestorePlan restorePlan = RestorePlan.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4353,7 +4867,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     the resource. If no `update_mask` is provided, all fields in `restore_plan` will be written
    *     to the target RestorePlan resource. Note that OUTPUT_ONLY and IMMUTABLE fields in
    *     `restore_plan` are ignored and are not used to update the target RestorePlan.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestorePlan, OperationMetadata> updateRestorePlanAsync(
       RestorePlan restorePlan, FieldMask updateMask) {
@@ -4369,6 +4882,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4376,7 +4899,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestorePlanRequest request =
    *       UpdateRestorePlanRequest.newBuilder()
@@ -4388,7 +4911,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestorePlan, OperationMetadata> updateRestorePlanAsync(
       UpdateRestorePlanRequest request) {
@@ -4397,7 +4919,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRestorePlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a RestorePlan.
    *
    * <p>Sample code:
    *
@@ -4406,7 +4937,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestorePlanRequest request =
    *       UpdateRestorePlanRequest.newBuilder()
@@ -4427,7 +4958,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRestorePlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Update a RestorePlan.
    *
    * <p>Sample code:
    *
@@ -4436,7 +4975,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestorePlanRequest request =
    *       UpdateRestorePlanRequest.newBuilder()
@@ -4458,6 +4997,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4465,7 +5014,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestorePlanName name = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]");
    *   backupForGKEClient.deleteRestorePlanAsync(name).get();
@@ -4474,10 +5023,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified RestorePlan name. Format:
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestorePlanAsync(
-      RestorePlanName name) {
+      @Nullable RestorePlanName name) {
     DeleteRestorePlanRequest request =
         DeleteRestorePlanRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4489,6 +5037,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4496,7 +5054,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]").toString();
    *   backupForGKEClient.deleteRestorePlanAsync(name).get();
@@ -4505,7 +5063,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified RestorePlan name. Format:
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestorePlanAsync(String name) {
     DeleteRestorePlanRequest request = DeleteRestorePlanRequest.newBuilder().setName(name).build();
@@ -4516,6 +5073,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4523,7 +5090,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestorePlanRequest request =
    *       DeleteRestorePlanRequest.newBuilder()
@@ -4536,7 +5103,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestorePlanAsync(
       DeleteRestorePlanRequest request) {
@@ -4545,7 +5111,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRestorePlanAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an existing RestorePlan.
    *
    * <p>Sample code:
    *
@@ -4554,7 +5129,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestorePlanRequest request =
    *       DeleteRestorePlanRequest.newBuilder()
@@ -4576,7 +5151,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRestorePlanAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Deletes an existing RestorePlan.
    *
    * <p>Sample code:
    *
@@ -4585,7 +5168,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestorePlanRequest request =
    *       DeleteRestorePlanRequest.newBuilder()
@@ -4608,6 +5191,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new RestoreChannel in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4615,7 +5208,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RestoreChannel restoreChannel = RestoreChannel.newBuilder().build();
@@ -4636,10 +5229,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of RestoreChannels in this location If the user
    *     does not provide a name, a uuid will be used as the name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreChannel, OperationMetadata> createRestoreChannelAsync(
-      LocationName parent, RestoreChannel restoreChannel, String restoreChannelId) {
+      @Nullable LocationName parent, RestoreChannel restoreChannel, String restoreChannelId) {
     CreateRestoreChannelRequest request =
         CreateRestoreChannelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4653,6 +5245,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new RestoreChannel in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4660,7 +5262,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RestoreChannel restoreChannel = RestoreChannel.newBuilder().build();
@@ -4681,7 +5283,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of RestoreChannels in this location If the user
    *     does not provide a name, a uuid will be used as the name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreChannel, OperationMetadata> createRestoreChannelAsync(
       String parent, RestoreChannel restoreChannel, String restoreChannelId) {
@@ -4698,6 +5299,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new RestoreChannel in a given location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4705,7 +5316,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestoreChannelRequest request =
    *       CreateRestoreChannelRequest.newBuilder()
@@ -4718,7 +5329,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreChannel, OperationMetadata> createRestoreChannelAsync(
       CreateRestoreChannelRequest request) {
@@ -4727,7 +5337,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreChannel in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRestoreChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new RestoreChannel in a given location.
    *
    * <p>Sample code:
    *
@@ -4736,7 +5355,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestoreChannelRequest request =
    *       CreateRestoreChannelRequest.newBuilder()
@@ -4758,7 +5377,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new RestoreChannel in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRestoreChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Creates a new RestoreChannel in a given location.
    *
    * <p>Sample code:
    *
@@ -4767,7 +5394,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestoreChannelRequest request =
    *       CreateRestoreChannelRequest.newBuilder()
@@ -4798,7 +5425,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RestoreChannel element : backupForGKEClient.listRestoreChannels(parent).iterateAll()) {
@@ -4811,7 +5438,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRestoreChannelsPagedResponse listRestoreChannels(LocationName parent) {
+  public final ListRestoreChannelsPagedResponse listRestoreChannels(@Nullable LocationName parent) {
     ListRestoreChannelsRequest request =
         ListRestoreChannelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4830,7 +5457,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RestoreChannel element : backupForGKEClient.listRestoreChannels(parent).iterateAll()) {
@@ -4860,7 +5487,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestoreChannelsRequest request =
    *       ListRestoreChannelsRequest.newBuilder()
@@ -4895,7 +5522,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestoreChannelsRequest request =
    *       ListRestoreChannelsRequest.newBuilder()
@@ -4921,7 +5548,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestoreChannels in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestoreChannels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists RestoreChannels in a given location.
    *
    * <p>Sample code:
    *
@@ -4930,7 +5564,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestoreChannelsRequest request =
    *       ListRestoreChannelsRequest.newBuilder()
@@ -4972,7 +5606,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreChannelName name =
    *       RestoreChannelName.of("[PROJECT]", "[LOCATION]", "[RESTORE_CHANNEL]");
@@ -4984,7 +5618,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restoreChannels/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RestoreChannel getRestoreChannel(RestoreChannelName name) {
+  public final RestoreChannel getRestoreChannel(@Nullable RestoreChannelName name) {
     GetRestoreChannelRequest request =
         GetRestoreChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5003,7 +5637,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       RestoreChannelName.of("[PROJECT]", "[LOCATION]", "[RESTORE_CHANNEL]").toString();
@@ -5031,7 +5665,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestoreChannelRequest request =
    *       GetRestoreChannelRequest.newBuilder()
@@ -5051,7 +5685,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single RestoreChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRestoreChannel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single RestoreChannel.
    *
    * <p>Sample code:
    *
@@ -5060,7 +5701,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestoreChannelRequest request =
    *       GetRestoreChannelRequest.newBuilder()
@@ -5082,6 +5723,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a RestoreChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5089,7 +5740,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreChannel restoreChannel = RestoreChannel.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5107,7 +5758,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `update_mask` is provided, all fields in `restore_channel` will be written to the target
    *     RestoreChannel resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore_channel`
    *     are ignored and are not used to update the target RestoreChannel.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreChannel, OperationMetadata> updateRestoreChannelAsync(
       RestoreChannel restoreChannel, FieldMask updateMask) {
@@ -5123,6 +5773,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a RestoreChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5130,7 +5790,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestoreChannelRequest request =
    *       UpdateRestoreChannelRequest.newBuilder()
@@ -5142,7 +5802,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RestoreChannel, OperationMetadata> updateRestoreChannelAsync(
       UpdateRestoreChannelRequest request) {
@@ -5151,7 +5810,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a RestoreChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRestoreChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a RestoreChannel.
    *
    * <p>Sample code:
    *
@@ -5160,7 +5828,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestoreChannelRequest request =
    *       UpdateRestoreChannelRequest.newBuilder()
@@ -5181,7 +5849,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a RestoreChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRestoreChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Update a RestoreChannel.
    *
    * <p>Sample code:
    *
@@ -5190,7 +5866,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestoreChannelRequest request =
    *       UpdateRestoreChannelRequest.newBuilder()
@@ -5213,6 +5889,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing RestoreChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5220,7 +5906,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreChannelName name =
    *       RestoreChannelName.of("[PROJECT]", "[LOCATION]", "[RESTORE_CHANNEL]");
@@ -5230,10 +5916,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified RestoreChannel name. Format:
    *     `projects/&#42;/locations/&#42;/restoreChannels/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreChannelAsync(
-      RestoreChannelName name) {
+      @Nullable RestoreChannelName name) {
     DeleteRestoreChannelRequest request =
         DeleteRestoreChannelRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5245,6 +5930,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing RestoreChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5252,7 +5947,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       RestoreChannelName.of("[PROJECT]", "[LOCATION]", "[RESTORE_CHANNEL]").toString();
@@ -5262,7 +5957,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Fully qualified RestoreChannel name. Format:
    *     `projects/&#42;/locations/&#42;/restoreChannels/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreChannelAsync(String name) {
     DeleteRestoreChannelRequest request =
@@ -5274,6 +5968,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing RestoreChannel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5281,7 +5985,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestoreChannelRequest request =
    *       DeleteRestoreChannelRequest.newBuilder()
@@ -5294,7 +5998,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreChannelAsync(
       DeleteRestoreChannelRequest request) {
@@ -5303,7 +6006,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing RestoreChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRestoreChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an existing RestoreChannel.
    *
    * <p>Sample code:
    *
@@ -5312,7 +6024,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestoreChannelRequest request =
    *       DeleteRestoreChannelRequest.newBuilder()
@@ -5334,7 +6046,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing RestoreChannel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRestoreChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Deletes an existing RestoreChannel.
    *
    * <p>Sample code:
    *
@@ -5343,7 +6063,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestoreChannelRequest request =
    *       DeleteRestoreChannelRequest.newBuilder()
@@ -5374,7 +6094,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreChannelName parent =
    *       RestoreChannelName.of("[PROJECT]", "[LOCATION]", "[RESTORE_CHANNEL]");
@@ -5390,7 +6110,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListRestorePlanBindingsPagedResponse listRestorePlanBindings(
-      RestoreChannelName parent) {
+      @Nullable RestoreChannelName parent) {
     ListRestorePlanBindingsRequest request =
         ListRestorePlanBindingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5409,7 +6129,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent =
    *       RestoreChannelName.of("[PROJECT]", "[LOCATION]", "[RESTORE_CHANNEL]").toString();
@@ -5441,7 +6161,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestorePlanBindingsRequest request =
    *       ListRestorePlanBindingsRequest.newBuilder()
@@ -5478,7 +6198,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestorePlanBindingsRequest request =
    *       ListRestorePlanBindingsRequest.newBuilder()
@@ -5505,7 +6225,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RestorePlanBindings in a given location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestorePlanBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists RestorePlanBindings in a given location.
    *
    * <p>Sample code:
    *
@@ -5514,7 +6241,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestorePlanBindingsRequest request =
    *       ListRestorePlanBindingsRequest.newBuilder()
@@ -5557,7 +6284,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestorePlanBindingName name =
    *       RestorePlanBindingName.of(
@@ -5570,7 +6297,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restoreChannels/&#42;/restorePlanBindings/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RestorePlanBinding getRestorePlanBinding(RestorePlanBindingName name) {
+  public final RestorePlanBinding getRestorePlanBinding(@Nullable RestorePlanBindingName name) {
     GetRestorePlanBindingRequest request =
         GetRestorePlanBindingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5589,7 +6316,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       RestorePlanBindingName.of(
@@ -5620,7 +6347,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestorePlanBindingRequest request =
    *       GetRestorePlanBindingRequest.newBuilder()
@@ -5642,7 +6369,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single RestorePlanBinding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRestorePlanBinding(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single RestorePlanBinding.
    *
    * <p>Sample code:
    *
@@ -5651,7 +6385,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestorePlanBindingRequest request =
    *       GetRestorePlanBindingRequest.newBuilder()
@@ -5676,6 +6410,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new Restore for the given RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5683,7 +6427,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestorePlanName parent = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]");
    *   Restore restore = Restore.newBuilder().build();
@@ -5700,10 +6444,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of Restores in this RestorePlan.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Restore, OperationMetadata> createRestoreAsync(
-      RestorePlanName parent, Restore restore, String restoreId) {
+      @Nullable RestorePlanName parent, Restore restore, String restoreId) {
     CreateRestoreRequest request =
         CreateRestoreRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5717,6 +6460,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new Restore for the given RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5724,7 +6477,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]").toString();
    *   Restore restore = Restore.newBuilder().build();
@@ -5741,7 +6494,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     <p>- be between 1 and 63 characters long (inclusive) - consist of only lower-case ASCII
    *     letters, numbers, and dashes - start with a lower-case letter - end with a lower-case
    *     letter or number - be unique within the set of Restores in this RestorePlan.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Restore, OperationMetadata> createRestoreAsync(
       String parent, Restore restore, String restoreId) {
@@ -5758,6 +6510,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Creates a new Restore for the given RestorePlan.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5765,7 +6527,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestoreRequest request =
    *       CreateRestoreRequest.newBuilder()
@@ -5778,7 +6540,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Restore, OperationMetadata> createRestoreAsync(
       CreateRestoreRequest request) {
@@ -5787,7 +6548,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Restore for the given RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRestoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Restore for the given RestorePlan.
    *
    * <p>Sample code:
    *
@@ -5796,7 +6566,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestoreRequest request =
    *       CreateRestoreRequest.newBuilder()
@@ -5818,7 +6588,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Restore for the given RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRestoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Creates a new Restore for the given RestorePlan.
    *
    * <p>Sample code:
    *
@@ -5827,7 +6605,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   CreateRestoreRequest request =
    *       CreateRestoreRequest.newBuilder()
@@ -5856,7 +6634,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestorePlanName parent = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]");
    *   for (Restore element : backupForGKEClient.listRestores(parent).iterateAll()) {
@@ -5869,7 +6647,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRestoresPagedResponse listRestores(RestorePlanName parent) {
+  public final ListRestoresPagedResponse listRestores(@Nullable RestorePlanName parent) {
     ListRestoresRequest request =
         ListRestoresRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5888,7 +6666,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent = RestorePlanName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]").toString();
    *   for (Restore element : backupForGKEClient.listRestores(parent).iterateAll()) {
@@ -5917,7 +6695,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestoresRequest request =
    *       ListRestoresRequest.newBuilder()
@@ -5951,7 +6729,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestoresRequest request =
    *       ListRestoresRequest.newBuilder()
@@ -5977,7 +6755,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Restores for a given RestorePlan.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRestores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists the Restores for a given RestorePlan.
    *
    * <p>Sample code:
    *
@@ -5986,7 +6771,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListRestoresRequest request =
    *       ListRestoresRequest.newBuilder()
@@ -6026,7 +6811,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreName name = RestoreName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]", "[RESTORE]");
    *   Restore response = backupForGKEClient.getRestore(name);
@@ -6037,7 +6822,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;/restores/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Restore getRestore(RestoreName name) {
+  public final Restore getRestore(@Nullable RestoreName name) {
     GetRestoreRequest request =
         GetRestoreRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRestore(request);
@@ -6054,7 +6839,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       RestoreName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]", "[RESTORE]").toString();
@@ -6082,7 +6867,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestoreRequest request =
    *       GetRestoreRequest.newBuilder()
@@ -6103,7 +6888,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the details of a single Restore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRestore(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Retrieves the details of a single Restore.
    *
    * <p>Sample code:
    *
@@ -6112,7 +6903,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetRestoreRequest request =
    *       GetRestoreRequest.newBuilder()
@@ -6134,6 +6925,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a Restore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6141,7 +6942,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   Restore restore = Restore.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6157,7 +6958,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *     If no `update_mask` is provided, all fields in `restore` will be written to the target
    *     Restore resource. Note that OUTPUT_ONLY and IMMUTABLE fields in `restore` are ignored and
    *     are not used to update the target Restore.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Restore, OperationMetadata> updateRestoreAsync(
       Restore restore, FieldMask updateMask) {
@@ -6170,6 +6970,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Update a Restore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6177,7 +6987,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestoreRequest request =
    *       UpdateRestoreRequest.newBuilder()
@@ -6189,7 +6999,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Restore, OperationMetadata> updateRestoreAsync(
       UpdateRestoreRequest request) {
@@ -6198,7 +7007,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a Restore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRestoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a Restore.
    *
    * <p>Sample code:
    *
@@ -6207,7 +7025,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestoreRequest request =
    *       UpdateRestoreRequest.newBuilder()
@@ -6228,7 +7046,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a Restore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRestoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Update a Restore.
    *
    * <p>Sample code:
    *
@@ -6237,7 +7063,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   UpdateRestoreRequest request =
    *       UpdateRestoreRequest.newBuilder()
@@ -6258,6 +7084,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing Restore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6265,7 +7101,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreName name = RestoreName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]", "[RESTORE]");
    *   backupForGKEClient.deleteRestoreAsync(name).get();
@@ -6274,9 +7110,9 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Full name of the Restore Format:
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;/restores/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteRestoreAsync(RestoreName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteRestoreAsync(
+      @Nullable RestoreName name) {
     DeleteRestoreRequest request =
         DeleteRestoreRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRestoreAsync(request);
@@ -6286,6 +7122,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing Restore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6293,7 +7139,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       RestoreName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]", "[RESTORE]").toString();
@@ -6303,7 +7149,6 @@ public class BackupForGKEClient implements BackgroundResource {
    *
    * @param name Required. Full name of the Restore Format:
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;/restores/&#42;`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreAsync(String name) {
     DeleteRestoreRequest request = DeleteRestoreRequest.newBuilder().setName(name).build();
@@ -6314,6 +7159,16 @@ public class BackupForGKEClient implements BackgroundResource {
   /**
    * Deletes an existing Restore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6321,7 +7176,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestoreRequest request =
    *       DeleteRestoreRequest.newBuilder()
@@ -6336,7 +7191,6 @@ public class BackupForGKEClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRestoreAsync(
       DeleteRestoreRequest request) {
@@ -6345,7 +7199,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing Restore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRestoreAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an existing Restore.
    *
    * <p>Sample code:
    *
@@ -6354,7 +7217,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestoreRequest request =
    *       DeleteRestoreRequest.newBuilder()
@@ -6378,7 +7241,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing Restore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRestoreAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * BackupForGKESettings}.
+   *
+   * <p>Deletes an existing Restore.
    *
    * <p>Sample code:
    *
@@ -6387,7 +7258,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   DeleteRestoreRequest request =
    *       DeleteRestoreRequest.newBuilder()
@@ -6418,7 +7289,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   RestoreName parent = RestoreName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]", "[RESTORE]");
    *   for (VolumeRestore element : backupForGKEClient.listVolumeRestores(parent).iterateAll()) {
@@ -6431,7 +7302,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;/restores/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVolumeRestoresPagedResponse listVolumeRestores(RestoreName parent) {
+  public final ListVolumeRestoresPagedResponse listVolumeRestores(@Nullable RestoreName parent) {
     ListVolumeRestoresRequest request =
         ListVolumeRestoresRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6450,7 +7321,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String parent =
    *       RestoreName.of("[PROJECT]", "[LOCATION]", "[RESTORE_PLAN]", "[RESTORE]").toString();
@@ -6481,7 +7352,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListVolumeRestoresRequest request =
    *       ListVolumeRestoresRequest.newBuilder()
@@ -6518,7 +7389,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListVolumeRestoresRequest request =
    *       ListVolumeRestoresRequest.newBuilder()
@@ -6546,7 +7417,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the VolumeRestores for a given Restore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVolumeRestores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists the VolumeRestores for a given Restore.
    *
    * <p>Sample code:
    *
@@ -6555,7 +7433,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListVolumeRestoresRequest request =
    *       ListVolumeRestoresRequest.newBuilder()
@@ -6599,7 +7477,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   VolumeRestoreName name =
    *       VolumeRestoreName.of(
@@ -6612,7 +7490,7 @@ public class BackupForGKEClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/restorePlans/&#42;/restores/&#42;/volumeRestores/&#42;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VolumeRestore getVolumeRestore(VolumeRestoreName name) {
+  public final VolumeRestore getVolumeRestore(@Nullable VolumeRestoreName name) {
     GetVolumeRestoreRequest request =
         GetVolumeRestoreRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getVolumeRestore(request);
@@ -6629,7 +7507,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String name =
    *       VolumeRestoreName.of(
@@ -6659,7 +7537,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetVolumeRestoreRequest request =
    *       GetVolumeRestoreRequest.newBuilder()
@@ -6685,7 +7563,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the details of a single VolumeRestore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVolumeRestore(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the details of a single VolumeRestore.
    *
    * <p>Sample code:
    *
@@ -6694,7 +7579,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetVolumeRestoreRequest request =
    *       GetVolumeRestoreRequest.newBuilder()
@@ -6729,7 +7614,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   BackupName backup = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]");
    *   GetBackupIndexDownloadUrlResponse response =
@@ -6741,7 +7626,8 @@ public class BackupForGKEClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/backupPlans/{backup_plan}/backups/{backup}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GetBackupIndexDownloadUrlResponse getBackupIndexDownloadUrl(BackupName backup) {
+  public final GetBackupIndexDownloadUrlResponse getBackupIndexDownloadUrl(
+      @Nullable BackupName backup) {
     GetBackupIndexDownloadUrlRequest request =
         GetBackupIndexDownloadUrlRequest.newBuilder()
             .setBackup(backup == null ? null : backup.toString())
@@ -6760,7 +7646,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   String backup =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[BACKUP]").toString();
@@ -6790,7 +7676,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupIndexDownloadUrlRequest request =
    *       GetBackupIndexDownloadUrlRequest.newBuilder()
@@ -6812,7 +7698,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve the link to the backupIndex.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getBackupIndexDownloadUrl(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Retrieve the link to the backupIndex.
    *
    * <p>Sample code:
    *
@@ -6821,7 +7714,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetBackupIndexDownloadUrlRequest request =
    *       GetBackupIndexDownloadUrlRequest.newBuilder()
@@ -6851,7 +7744,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6884,7 +7777,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6909,7 +7802,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -6918,7 +7818,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6957,7 +7857,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = backupForGKEClient.getLocation(request);
@@ -6973,7 +7873,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -6982,7 +7888,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = backupForGKEClient.getLocationCallable().futureCall(request);
@@ -7008,7 +7914,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -7030,7 +7936,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -7041,7 +7953,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -7072,7 +7984,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7093,7 +8005,13 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BackupForGKESettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -7103,7 +8021,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7137,7 +8055,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7158,8 +8076,15 @@ public class BackupForGKEClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BackupForGKESettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -7172,7 +8097,7 @@ public class BackupForGKEClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupForGKEClient backupForGKEClient = BackupForGKEClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7251,8 +8176,8 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan, ListBackupPlansPage> {
 
     private ListBackupPlansPage(
-        PageContext<ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan> context,
-        ListBackupPlansResponse response) {
+        @Nullable PageContext<ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan> context,
+        @Nullable ListBackupPlansResponse response) {
       super(context, response);
     }
 
@@ -7262,14 +8187,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupPlansPage createPage(
-        PageContext<ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan> context,
-        ListBackupPlansResponse response) {
+        @Nullable PageContext<ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan> context,
+        @Nullable ListBackupPlansResponse response) {
       return new ListBackupPlansPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupPlansPage> createPageAsync(
-        PageContext<ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan> context,
+        @Nullable PageContext<ListBackupPlansRequest, ListBackupPlansResponse, BackupPlan> context,
         ApiFuture<ListBackupPlansResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7284,7 +8209,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupPlansFixedSizeCollection> {
 
     private ListBackupPlansFixedSizeCollection(
-        List<ListBackupPlansPage> pages, int collectionSize) {
+        @Nullable List<ListBackupPlansPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7294,7 +8219,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupPlansFixedSizeCollection createCollection(
-        List<ListBackupPlansPage> pages, int collectionSize) {
+        @Nullable List<ListBackupPlansPage> pages, int collectionSize) {
       return new ListBackupPlansFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7331,8 +8256,9 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupChannelsPage> {
 
     private ListBackupChannelsPage(
-        PageContext<ListBackupChannelsRequest, ListBackupChannelsResponse, BackupChannel> context,
-        ListBackupChannelsResponse response) {
+        @Nullable PageContext<ListBackupChannelsRequest, ListBackupChannelsResponse, BackupChannel>
+            context,
+        @Nullable ListBackupChannelsResponse response) {
       super(context, response);
     }
 
@@ -7342,14 +8268,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupChannelsPage createPage(
-        PageContext<ListBackupChannelsRequest, ListBackupChannelsResponse, BackupChannel> context,
-        ListBackupChannelsResponse response) {
+        @Nullable PageContext<ListBackupChannelsRequest, ListBackupChannelsResponse, BackupChannel>
+            context,
+        @Nullable ListBackupChannelsResponse response) {
       return new ListBackupChannelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupChannelsPage> createPageAsync(
-        PageContext<ListBackupChannelsRequest, ListBackupChannelsResponse, BackupChannel> context,
+        @Nullable PageContext<ListBackupChannelsRequest, ListBackupChannelsResponse, BackupChannel>
+            context,
         ApiFuture<ListBackupChannelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7364,7 +8292,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupChannelsFixedSizeCollection> {
 
     private ListBackupChannelsFixedSizeCollection(
-        List<ListBackupChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupChannelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7374,7 +8302,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupChannelsFixedSizeCollection createCollection(
-        List<ListBackupChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupChannelsPage> pages, int collectionSize) {
       return new ListBackupChannelsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7413,10 +8341,11 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupPlanBindingsPage> {
 
     private ListBackupPlanBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListBackupPlanBindingsRequest, ListBackupPlanBindingsResponse, BackupPlanBinding>
             context,
-        ListBackupPlanBindingsResponse response) {
+        @Nullable ListBackupPlanBindingsResponse response) {
       super(context, response);
     }
 
@@ -7426,16 +8355,18 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupPlanBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListBackupPlanBindingsRequest, ListBackupPlanBindingsResponse, BackupPlanBinding>
             context,
-        ListBackupPlanBindingsResponse response) {
+        @Nullable ListBackupPlanBindingsResponse response) {
       return new ListBackupPlanBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupPlanBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListBackupPlanBindingsRequest, ListBackupPlanBindingsResponse, BackupPlanBinding>
             context,
         ApiFuture<ListBackupPlanBindingsResponse> futureResponse) {
@@ -7452,7 +8383,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupPlanBindingsFixedSizeCollection> {
 
     private ListBackupPlanBindingsFixedSizeCollection(
-        List<ListBackupPlanBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupPlanBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7462,7 +8393,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupPlanBindingsFixedSizeCollection createCollection(
-        List<ListBackupPlanBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupPlanBindingsPage> pages, int collectionSize) {
       return new ListBackupPlanBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7493,8 +8424,8 @@ public class BackupForGKEClient implements BackgroundResource {
       extends AbstractPage<ListBackupsRequest, ListBackupsResponse, Backup, ListBackupsPage> {
 
     private ListBackupsPage(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
-        ListBackupsResponse response) {
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable ListBackupsResponse response) {
       super(context, response);
     }
 
@@ -7504,14 +8435,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupsPage createPage(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
-        ListBackupsResponse response) {
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable ListBackupsResponse response) {
       return new ListBackupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBackupsPage> createPageAsync(
-        PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
+        @Nullable PageContext<ListBackupsRequest, ListBackupsResponse, Backup> context,
         ApiFuture<ListBackupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7525,7 +8456,8 @@ public class BackupForGKEClient implements BackgroundResource {
           ListBackupsPage,
           ListBackupsFixedSizeCollection> {
 
-    private ListBackupsFixedSizeCollection(List<ListBackupsPage> pages, int collectionSize) {
+    private ListBackupsFixedSizeCollection(
+        @Nullable List<ListBackupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7535,7 +8467,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListBackupsFixedSizeCollection createCollection(
-        List<ListBackupsPage> pages, int collectionSize) {
+        @Nullable List<ListBackupsPage> pages, int collectionSize) {
       return new ListBackupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7572,8 +8504,9 @@ public class BackupForGKEClient implements BackgroundResource {
           ListVolumeBackupsPage> {
 
     private ListVolumeBackupsPage(
-        PageContext<ListVolumeBackupsRequest, ListVolumeBackupsResponse, VolumeBackup> context,
-        ListVolumeBackupsResponse response) {
+        @Nullable PageContext<ListVolumeBackupsRequest, ListVolumeBackupsResponse, VolumeBackup>
+            context,
+        @Nullable ListVolumeBackupsResponse response) {
       super(context, response);
     }
 
@@ -7583,14 +8516,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListVolumeBackupsPage createPage(
-        PageContext<ListVolumeBackupsRequest, ListVolumeBackupsResponse, VolumeBackup> context,
-        ListVolumeBackupsResponse response) {
+        @Nullable PageContext<ListVolumeBackupsRequest, ListVolumeBackupsResponse, VolumeBackup>
+            context,
+        @Nullable ListVolumeBackupsResponse response) {
       return new ListVolumeBackupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVolumeBackupsPage> createPageAsync(
-        PageContext<ListVolumeBackupsRequest, ListVolumeBackupsResponse, VolumeBackup> context,
+        @Nullable PageContext<ListVolumeBackupsRequest, ListVolumeBackupsResponse, VolumeBackup>
+            context,
         ApiFuture<ListVolumeBackupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7605,7 +8540,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListVolumeBackupsFixedSizeCollection> {
 
     private ListVolumeBackupsFixedSizeCollection(
-        List<ListVolumeBackupsPage> pages, int collectionSize) {
+        @Nullable List<ListVolumeBackupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7615,7 +8550,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListVolumeBackupsFixedSizeCollection createCollection(
-        List<ListVolumeBackupsPage> pages, int collectionSize) {
+        @Nullable List<ListVolumeBackupsPage> pages, int collectionSize) {
       return new ListVolumeBackupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7649,8 +8584,9 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan, ListRestorePlansPage> {
 
     private ListRestorePlansPage(
-        PageContext<ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan> context,
-        ListRestorePlansResponse response) {
+        @Nullable PageContext<ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan>
+            context,
+        @Nullable ListRestorePlansResponse response) {
       super(context, response);
     }
 
@@ -7660,14 +8596,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestorePlansPage createPage(
-        PageContext<ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan> context,
-        ListRestorePlansResponse response) {
+        @Nullable PageContext<ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan>
+            context,
+        @Nullable ListRestorePlansResponse response) {
       return new ListRestorePlansPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRestorePlansPage> createPageAsync(
-        PageContext<ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan> context,
+        @Nullable PageContext<ListRestorePlansRequest, ListRestorePlansResponse, RestorePlan>
+            context,
         ApiFuture<ListRestorePlansResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7682,7 +8620,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestorePlansFixedSizeCollection> {
 
     private ListRestorePlansFixedSizeCollection(
-        List<ListRestorePlansPage> pages, int collectionSize) {
+        @Nullable List<ListRestorePlansPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7692,7 +8630,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestorePlansFixedSizeCollection createCollection(
-        List<ListRestorePlansPage> pages, int collectionSize) {
+        @Nullable List<ListRestorePlansPage> pages, int collectionSize) {
       return new ListRestorePlansFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7730,9 +8668,10 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestoreChannelsPage> {
 
     private ListRestoreChannelsPage(
-        PageContext<ListRestoreChannelsRequest, ListRestoreChannelsResponse, RestoreChannel>
+        @Nullable
+            PageContext<ListRestoreChannelsRequest, ListRestoreChannelsResponse, RestoreChannel>
             context,
-        ListRestoreChannelsResponse response) {
+        @Nullable ListRestoreChannelsResponse response) {
       super(context, response);
     }
 
@@ -7742,15 +8681,17 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestoreChannelsPage createPage(
-        PageContext<ListRestoreChannelsRequest, ListRestoreChannelsResponse, RestoreChannel>
+        @Nullable
+            PageContext<ListRestoreChannelsRequest, ListRestoreChannelsResponse, RestoreChannel>
             context,
-        ListRestoreChannelsResponse response) {
+        @Nullable ListRestoreChannelsResponse response) {
       return new ListRestoreChannelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRestoreChannelsPage> createPageAsync(
-        PageContext<ListRestoreChannelsRequest, ListRestoreChannelsResponse, RestoreChannel>
+        @Nullable
+            PageContext<ListRestoreChannelsRequest, ListRestoreChannelsResponse, RestoreChannel>
             context,
         ApiFuture<ListRestoreChannelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7766,7 +8707,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestoreChannelsFixedSizeCollection> {
 
     private ListRestoreChannelsFixedSizeCollection(
-        List<ListRestoreChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListRestoreChannelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7776,7 +8717,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestoreChannelsFixedSizeCollection createCollection(
-        List<ListRestoreChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListRestoreChannelsPage> pages, int collectionSize) {
       return new ListRestoreChannelsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7815,10 +8756,11 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestorePlanBindingsPage> {
 
     private ListRestorePlanBindingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRestorePlanBindingsRequest, ListRestorePlanBindingsResponse, RestorePlanBinding>
             context,
-        ListRestorePlanBindingsResponse response) {
+        @Nullable ListRestorePlanBindingsResponse response) {
       super(context, response);
     }
 
@@ -7828,16 +8770,18 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestorePlanBindingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRestorePlanBindingsRequest, ListRestorePlanBindingsResponse, RestorePlanBinding>
             context,
-        ListRestorePlanBindingsResponse response) {
+        @Nullable ListRestorePlanBindingsResponse response) {
       return new ListRestorePlanBindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRestorePlanBindingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRestorePlanBindingsRequest, ListRestorePlanBindingsResponse, RestorePlanBinding>
             context,
         ApiFuture<ListRestorePlanBindingsResponse> futureResponse) {
@@ -7854,7 +8798,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestorePlanBindingsFixedSizeCollection> {
 
     private ListRestorePlanBindingsFixedSizeCollection(
-        List<ListRestorePlanBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListRestorePlanBindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7864,7 +8808,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestorePlanBindingsFixedSizeCollection createCollection(
-        List<ListRestorePlanBindingsPage> pages, int collectionSize) {
+        @Nullable List<ListRestorePlanBindingsPage> pages, int collectionSize) {
       return new ListRestorePlanBindingsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7897,8 +8841,8 @@ public class BackupForGKEClient implements BackgroundResource {
       extends AbstractPage<ListRestoresRequest, ListRestoresResponse, Restore, ListRestoresPage> {
 
     private ListRestoresPage(
-        PageContext<ListRestoresRequest, ListRestoresResponse, Restore> context,
-        ListRestoresResponse response) {
+        @Nullable PageContext<ListRestoresRequest, ListRestoresResponse, Restore> context,
+        @Nullable ListRestoresResponse response) {
       super(context, response);
     }
 
@@ -7908,14 +8852,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestoresPage createPage(
-        PageContext<ListRestoresRequest, ListRestoresResponse, Restore> context,
-        ListRestoresResponse response) {
+        @Nullable PageContext<ListRestoresRequest, ListRestoresResponse, Restore> context,
+        @Nullable ListRestoresResponse response) {
       return new ListRestoresPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRestoresPage> createPageAsync(
-        PageContext<ListRestoresRequest, ListRestoresResponse, Restore> context,
+        @Nullable PageContext<ListRestoresRequest, ListRestoresResponse, Restore> context,
         ApiFuture<ListRestoresResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7929,7 +8873,8 @@ public class BackupForGKEClient implements BackgroundResource {
           ListRestoresPage,
           ListRestoresFixedSizeCollection> {
 
-    private ListRestoresFixedSizeCollection(List<ListRestoresPage> pages, int collectionSize) {
+    private ListRestoresFixedSizeCollection(
+        @Nullable List<ListRestoresPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7939,7 +8884,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListRestoresFixedSizeCollection createCollection(
-        List<ListRestoresPage> pages, int collectionSize) {
+        @Nullable List<ListRestoresPage> pages, int collectionSize) {
       return new ListRestoresFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7976,8 +8921,9 @@ public class BackupForGKEClient implements BackgroundResource {
           ListVolumeRestoresPage> {
 
     private ListVolumeRestoresPage(
-        PageContext<ListVolumeRestoresRequest, ListVolumeRestoresResponse, VolumeRestore> context,
-        ListVolumeRestoresResponse response) {
+        @Nullable PageContext<ListVolumeRestoresRequest, ListVolumeRestoresResponse, VolumeRestore>
+            context,
+        @Nullable ListVolumeRestoresResponse response) {
       super(context, response);
     }
 
@@ -7987,14 +8933,16 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListVolumeRestoresPage createPage(
-        PageContext<ListVolumeRestoresRequest, ListVolumeRestoresResponse, VolumeRestore> context,
-        ListVolumeRestoresResponse response) {
+        @Nullable PageContext<ListVolumeRestoresRequest, ListVolumeRestoresResponse, VolumeRestore>
+            context,
+        @Nullable ListVolumeRestoresResponse response) {
       return new ListVolumeRestoresPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVolumeRestoresPage> createPageAsync(
-        PageContext<ListVolumeRestoresRequest, ListVolumeRestoresResponse, VolumeRestore> context,
+        @Nullable PageContext<ListVolumeRestoresRequest, ListVolumeRestoresResponse, VolumeRestore>
+            context,
         ApiFuture<ListVolumeRestoresResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8009,7 +8957,7 @@ public class BackupForGKEClient implements BackgroundResource {
           ListVolumeRestoresFixedSizeCollection> {
 
     private ListVolumeRestoresFixedSizeCollection(
-        List<ListVolumeRestoresPage> pages, int collectionSize) {
+        @Nullable List<ListVolumeRestoresPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8019,7 +8967,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListVolumeRestoresFixedSizeCollection createCollection(
-        List<ListVolumeRestoresPage> pages, int collectionSize) {
+        @Nullable List<ListVolumeRestoresPage> pages, int collectionSize) {
       return new ListVolumeRestoresFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8053,8 +9001,8 @@ public class BackupForGKEClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -8064,14 +9012,14 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8085,7 +9033,8 @@ public class BackupForGKEClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8095,7 +9044,7 @@ public class BackupForGKEClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

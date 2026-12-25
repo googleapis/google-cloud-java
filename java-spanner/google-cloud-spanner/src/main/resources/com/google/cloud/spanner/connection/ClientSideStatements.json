@@ -171,7 +171,7 @@
 		"name": "SHOW VARIABLE RPC_PRIORITY",
 		"executorName": "ClientSideStatementNoParamExecutor",
 		"resultType": "RESULT_SET",
-	  "statementType": "SHOW_TRANSACTION_TAG",
+		"statementType": "SHOW_RPC_PRIORITY",
 		"regex": "(?is)\\A\\s*show\\s+variable\\s+rpc_priority\\s*\\z",
 		"method": "statementShowRPCPriority",
 		"exampleStatements": ["show variable rpc_priority"]
@@ -924,7 +924,7 @@
 			"propertyName": "PROTO_DESCRIPTORS_FILE_PATH",
 			"separator": "=",
 			"allowedValues": "'((\\S+)|())'",
-			"converterName": "ClientSideStatementValueConverters$ProtoDescriptorsFileConverter"
+			"converterName": "ClientSideStatementValueConverters$StringValueConverter"
 		}
 	},
 	{

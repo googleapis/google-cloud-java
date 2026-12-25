@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
  *   LinkedDeviceName name = LinkedDeviceName.of("[NETWORK_CODE]", "[LINKED_DEVICE]");
  *   LinkedDevice response = linkedDeviceServiceClient.getLinkedDevice(name);
@@ -107,8 +108,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LinkedDeviceServiceSettings to
  * create(). For example:
@@ -120,13 +122,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LinkedDeviceServiceSettings linkedDeviceServiceSettings =
  *     LinkedDeviceServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LinkedDeviceServiceClient linkedDeviceServiceClient =
  *     LinkedDeviceServiceClient.create(linkedDeviceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * linkedDeviceServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -136,11 +141,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LinkedDeviceServiceSettings linkedDeviceServiceSettings =
  *     LinkedDeviceServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LinkedDeviceServiceClient linkedDeviceServiceClient =
  *     LinkedDeviceServiceClient.create(linkedDeviceServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * linkedDeviceServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -148,7 +156,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LinkedDeviceServiceClient implements BackgroundResource {
-  private final LinkedDeviceServiceSettings settings;
+  private final @Nullable LinkedDeviceServiceSettings settings;
   private final LinkedDeviceServiceStub stub;
 
   /** Constructs an instance of LinkedDeviceServiceClient with default settings. */
@@ -188,7 +196,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final LinkedDeviceServiceSettings getSettings() {
+  public final @Nullable LinkedDeviceServiceSettings getSettings() {
     return settings;
   }
 
@@ -207,7 +215,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   LinkedDeviceName name = LinkedDeviceName.of("[NETWORK_CODE]", "[LINKED_DEVICE]");
    *   LinkedDevice response = linkedDeviceServiceClient.getLinkedDevice(name);
@@ -218,7 +226,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    *     `networks/{network_code}/linkedDevices/{linked_device_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LinkedDevice getLinkedDevice(LinkedDeviceName name) {
+  public final LinkedDevice getLinkedDevice(@Nullable LinkedDeviceName name) {
     GetLinkedDeviceRequest request =
         GetLinkedDeviceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getLinkedDevice(request);
@@ -235,7 +243,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   String name = LinkedDeviceName.of("[NETWORK_CODE]", "[LINKED_DEVICE]").toString();
    *   LinkedDevice response = linkedDeviceServiceClient.getLinkedDevice(name);
@@ -262,7 +270,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   GetLinkedDeviceRequest request =
    *       GetLinkedDeviceRequest.newBuilder()
@@ -281,7 +289,13 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a `LinkedDevice`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLinkedDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LinkedDeviceServiceSettings}.
+   *
+   * <p>Gets a `LinkedDevice`.
    *
    * <p>Sample code:
    *
@@ -290,7 +304,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   GetLinkedDeviceRequest request =
    *       GetLinkedDeviceRequest.newBuilder()
@@ -318,7 +332,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (LinkedDevice element :
@@ -332,7 +346,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLinkedDevicesPagedResponse listLinkedDevices(NetworkName parent) {
+  public final ListLinkedDevicesPagedResponse listLinkedDevices(@Nullable NetworkName parent) {
     ListLinkedDevicesRequest request =
         ListLinkedDevicesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -351,7 +365,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (LinkedDevice element :
@@ -382,7 +396,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   ListLinkedDevicesRequest request =
    *       ListLinkedDevicesRequest.newBuilder()
@@ -418,7 +432,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   ListLinkedDevicesRequest request =
    *       ListLinkedDevicesRequest.newBuilder()
@@ -445,7 +459,14 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `LinkedDevice` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLinkedDevices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LinkedDeviceServiceSettings}.
+   *
+   * <p>Lists `LinkedDevice` objects.
    *
    * <p>Sample code:
    *
@@ -454,7 +475,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
    *   ListLinkedDevicesRequest request =
    *       ListLinkedDevicesRequest.newBuilder()
@@ -548,8 +569,9 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
           ListLinkedDevicesPage> {
 
     private ListLinkedDevicesPage(
-        PageContext<ListLinkedDevicesRequest, ListLinkedDevicesResponse, LinkedDevice> context,
-        ListLinkedDevicesResponse response) {
+        @Nullable PageContext<ListLinkedDevicesRequest, ListLinkedDevicesResponse, LinkedDevice>
+            context,
+        @Nullable ListLinkedDevicesResponse response) {
       super(context, response);
     }
 
@@ -559,14 +581,16 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
 
     @Override
     protected ListLinkedDevicesPage createPage(
-        PageContext<ListLinkedDevicesRequest, ListLinkedDevicesResponse, LinkedDevice> context,
-        ListLinkedDevicesResponse response) {
+        @Nullable PageContext<ListLinkedDevicesRequest, ListLinkedDevicesResponse, LinkedDevice>
+            context,
+        @Nullable ListLinkedDevicesResponse response) {
       return new ListLinkedDevicesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLinkedDevicesPage> createPageAsync(
-        PageContext<ListLinkedDevicesRequest, ListLinkedDevicesResponse, LinkedDevice> context,
+        @Nullable PageContext<ListLinkedDevicesRequest, ListLinkedDevicesResponse, LinkedDevice>
+            context,
         ApiFuture<ListLinkedDevicesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -581,7 +605,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
           ListLinkedDevicesFixedSizeCollection> {
 
     private ListLinkedDevicesFixedSizeCollection(
-        List<ListLinkedDevicesPage> pages, int collectionSize) {
+        @Nullable List<ListLinkedDevicesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -591,7 +615,7 @@ public class LinkedDeviceServiceClient implements BackgroundResource {
 
     @Override
     protected ListLinkedDevicesFixedSizeCollection createCollection(
-        List<ListLinkedDevicesPage> pages, int collectionSize) {
+        @Nullable List<ListLinkedDevicesPage> pages, int collectionSize) {
       return new ListLinkedDevicesFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -49,6 +49,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -64,7 +65,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
  *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Instance response = secureSourceManagerClient.getInstance(name);
@@ -129,7 +130,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInstanceAsync(CreateInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInstanceAsync(LocationName parent, Instance instance, String instanceId)
  *           <li><p> createInstanceAsync(String parent, Instance instance, String instanceId)
@@ -149,7 +150,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInstanceAsync(DeleteInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInstanceAsync(InstanceName name)
  *           <li><p> deleteInstanceAsync(String name)
@@ -210,7 +211,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRepositoryAsync(CreateRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRepositoryAsync(LocationName parent, Repository repository, String repositoryId)
  *           <li><p> createRepositoryAsync(String parent, Repository repository, String repositoryId)
@@ -230,7 +231,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateRepositoryAsync(UpdateRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRepositoryAsync(Repository repository, FieldMask updateMask)
  *      </ul>
@@ -249,7 +250,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRepositoryAsync(DeleteRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRepositoryAsync(RepositoryName name)
  *           <li><p> deleteRepositoryAsync(String name)
@@ -308,7 +309,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createHookAsync(CreateHookRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHookAsync(RepositoryName parent, Hook hook, String hookId)
  *           <li><p> createHookAsync(String parent, Hook hook, String hookId)
@@ -328,7 +329,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateHookAsync(UpdateHookRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHookAsync(Hook hook, FieldMask updateMask)
  *      </ul>
@@ -347,7 +348,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteHookAsync(DeleteHookRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHookAsync(HookName name)
  *           <li><p> deleteHookAsync(String name)
@@ -424,7 +425,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createBranchRuleAsync(CreateBranchRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBranchRuleAsync(RepositoryName parent, BranchRule branchRule, String branchRuleId)
  *           <li><p> createBranchRuleAsync(String parent, BranchRule branchRule, String branchRuleId)
@@ -483,7 +484,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateBranchRuleAsync(UpdateBranchRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBranchRuleAsync(BranchRule branchRule, FieldMask updateMask)
  *      </ul>
@@ -502,7 +503,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteBranchRuleAsync(DeleteBranchRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBranchRuleAsync(BranchRuleName name)
  *           <li><p> deleteBranchRuleAsync(String name)
@@ -522,7 +523,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPullRequestAsync(CreatePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPullRequestAsync(RepositoryName parent, PullRequest pullRequest)
  *           <li><p> createPullRequestAsync(String parent, PullRequest pullRequest)
@@ -581,7 +582,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePullRequestAsync(UpdatePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePullRequestAsync(PullRequest pullRequest, FieldMask updateMask)
  *      </ul>
@@ -600,7 +601,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> mergePullRequestAsync(MergePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> mergePullRequestAsync(PullRequestName name)
  *           <li><p> mergePullRequestAsync(String name)
@@ -620,7 +621,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> openPullRequestAsync(OpenPullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> openPullRequestAsync(PullRequestName name)
  *           <li><p> openPullRequestAsync(String name)
@@ -640,7 +641,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> closePullRequestAsync(ClosePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> closePullRequestAsync(PullRequestName name)
  *           <li><p> closePullRequestAsync(String name)
@@ -702,6 +703,21 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> FetchRefs</td>
+ *      <td><p> Fetches git references from a repository.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchRefs(FetchRefsRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchRefsPagedCallable()
+ *           <li><p> fetchRefsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateIssue</td>
  *      <td><p> Creates an issue.</td>
  *      <td>
@@ -709,7 +725,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createIssueAsync(CreateIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIssueAsync(RepositoryName parent, Issue issue)
  *           <li><p> createIssueAsync(String parent, Issue issue)
@@ -768,7 +784,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateIssueAsync(UpdateIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIssueAsync(Issue issue, FieldMask updateMask)
  *      </ul>
@@ -787,7 +803,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteIssueAsync(DeleteIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIssueAsync(IssueName name)
  *           <li><p> deleteIssueAsync(String name)
@@ -807,7 +823,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> openIssueAsync(OpenIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> openIssueAsync(IssueName name)
  *           <li><p> openIssueAsync(String name)
@@ -827,7 +843,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> closeIssueAsync(CloseIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> closeIssueAsync(IssueName name)
  *           <li><p> closeIssueAsync(String name)
@@ -886,7 +902,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPullRequestCommentAsync(CreatePullRequestCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPullRequestCommentAsync(PullRequestName parent, PullRequestComment pullRequestComment)
  *           <li><p> createPullRequestCommentAsync(String parent, PullRequestComment pullRequestComment)
@@ -906,7 +922,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePullRequestCommentAsync(UpdatePullRequestCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePullRequestCommentAsync(PullRequestComment pullRequestComment, FieldMask updateMask)
  *      </ul>
@@ -925,7 +941,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePullRequestCommentAsync(DeletePullRequestCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePullRequestCommentAsync(PullRequestCommentName name)
  *           <li><p> deletePullRequestCommentAsync(String name)
@@ -962,7 +978,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> resolvePullRequestCommentsAsync(ResolvePullRequestCommentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resolvePullRequestCommentsAsync(PullRequestName parent, List&lt;String&gt; names)
  *           <li><p> resolvePullRequestCommentsAsync(String parent, List&lt;String&gt; names)
@@ -982,7 +998,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> unresolvePullRequestCommentsAsync(UnresolvePullRequestCommentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> unresolvePullRequestCommentsAsync(PullRequestName parent, List&lt;String&gt; names)
  *           <li><p> unresolvePullRequestCommentsAsync(String parent, List&lt;String&gt; names)
@@ -1002,7 +1018,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createIssueCommentAsync(CreateIssueCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIssueCommentAsync(IssueName parent, IssueComment issueComment)
  *           <li><p> createIssueCommentAsync(String parent, IssueComment issueComment)
@@ -1061,7 +1077,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateIssueCommentAsync(UpdateIssueCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIssueCommentAsync(IssueComment issueComment, FieldMask updateMask)
  *      </ul>
@@ -1080,7 +1096,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteIssueCommentAsync(DeleteIssueCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIssueCommentAsync(IssueCommentName name)
  *           <li><p> deleteIssueCommentAsync(String name)
@@ -1095,8 +1111,7 @@ import org.jspecify.annotations.NullMarked;
  *    <tr>
  *      <td><p> ListLocations</td>
  *      <td><p> Lists information about the supported locations for this service.
- * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name] field:
- * <p> &#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
  * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
@@ -1173,8 +1188,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SecureSourceManagerSettings to
  * create(). For example:
@@ -1186,13 +1202,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecureSourceManagerSettings secureSourceManagerSettings =
  *     SecureSourceManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecureSourceManagerClient secureSourceManagerClient =
  *     SecureSourceManagerClient.create(secureSourceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * secureSourceManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1202,11 +1221,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecureSourceManagerSettings secureSourceManagerSettings =
  *     SecureSourceManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecureSourceManagerClient secureSourceManagerClient =
  *     SecureSourceManagerClient.create(secureSourceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * secureSourceManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1217,11 +1239,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecureSourceManagerSettings secureSourceManagerSettings =
  *     SecureSourceManagerSettings.newHttpJsonBuilder().build();
  * SecureSourceManagerClient secureSourceManagerClient =
  *     SecureSourceManagerClient.create(secureSourceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * secureSourceManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1229,7 +1253,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SecureSourceManagerClient implements BackgroundResource {
-  private final SecureSourceManagerSettings settings;
+  private final @Nullable SecureSourceManagerSettings settings;
   private final SecureSourceManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1277,7 +1301,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final SecureSourceManagerSettings getSettings() {
+  public final @Nullable SecureSourceManagerSettings getSettings() {
     return settings;
   }
 
@@ -1313,7 +1337,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Instance element : secureSourceManagerClient.listInstances(parent).iterateAll()) {
@@ -1325,7 +1349,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. Parent value for ListInstancesRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListInstancesPagedResponse listInstances(LocationName parent) {
+  public final ListInstancesPagedResponse listInstances(@Nullable LocationName parent) {
     ListInstancesRequest request =
         ListInstancesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1344,7 +1368,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Instance element : secureSourceManagerClient.listInstances(parent).iterateAll()) {
@@ -1372,7 +1396,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1406,7 +1430,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1432,7 +1456,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Instances in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists Instances in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1441,7 +1472,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1482,7 +1513,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Instance response = secureSourceManagerClient.getInstance(name);
@@ -1492,7 +1523,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Instance getInstance(InstanceName name) {
+  public final Instance getInstance(@Nullable InstanceName name) {
     GetInstanceRequest request =
         GetInstanceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getInstance(request);
@@ -1509,7 +1540,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Instance response = secureSourceManagerClient.getInstance(name);
@@ -1535,7 +1566,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -1554,7 +1585,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstance(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets details of a single instance.
    *
    * <p>Sample code:
    *
@@ -1563,7 +1600,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -1584,6 +1621,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a new instance in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1591,7 +1638,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Instance instance = Instance.newBuilder().build();
@@ -1604,10 +1651,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param instance Required. The resource being created.
    * @param instanceId Required. ID of the instance to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> createInstanceAsync(
-      LocationName parent, Instance instance, String instanceId) {
+      @Nullable LocationName parent, Instance instance, String instanceId) {
     CreateInstanceRequest request =
         CreateInstanceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1621,6 +1667,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a new instance in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1628,7 +1684,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Instance instance = Instance.newBuilder().build();
@@ -1641,7 +1697,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param instance Required. The resource being created.
    * @param instanceId Required. ID of the instance to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> createInstanceAsync(
       String parent, Instance instance, String instanceId) {
@@ -1658,6 +1713,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a new instance in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1665,7 +1730,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateInstanceRequest request =
    *       CreateInstanceRequest.newBuilder()
@@ -1679,7 +1744,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, OperationMetadata> createInstanceAsync(
       CreateInstanceRequest request) {
@@ -1688,7 +1752,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new instance in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new instance in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1697,7 +1770,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateInstanceRequest request =
    *       CreateInstanceRequest.newBuilder()
@@ -1720,7 +1793,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new instance in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates a new instance in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1729,7 +1810,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateInstanceRequest request =
    *       CreateInstanceRequest.newBuilder()
@@ -1753,6 +1834,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a single instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1760,7 +1851,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   secureSourceManagerClient.deleteInstanceAsync(name).get();
@@ -1768,9 +1859,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(InstanceName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(
+      @Nullable InstanceName name) {
     DeleteInstanceRequest request =
         DeleteInstanceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteInstanceAsync(request);
@@ -1780,6 +1871,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a single instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1787,7 +1888,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   secureSourceManagerClient.deleteInstanceAsync(name).get();
@@ -1795,7 +1896,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(String name) {
     DeleteInstanceRequest request = DeleteInstanceRequest.newBuilder().setName(name).build();
@@ -1806,6 +1906,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a single instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1813,7 +1923,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -1826,7 +1936,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInstanceAsync(
       DeleteInstanceRequest request) {
@@ -1835,7 +1944,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single instance.
    *
    * <p>Sample code:
    *
@@ -1844,7 +1962,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -1866,7 +1984,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Deletes a single instance.
    *
    * <p>Sample code:
    *
@@ -1875,7 +2001,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -1908,7 +2034,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Repository element : secureSourceManagerClient.listRepositories(parent).iterateAll()) {
@@ -1920,7 +2046,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. Parent value for ListRepositoriesRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRepositoriesPagedResponse listRepositories(LocationName parent) {
+  public final ListRepositoriesPagedResponse listRepositories(@Nullable LocationName parent) {
     ListRepositoriesRequest request =
         ListRepositoriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1942,7 +2068,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Repository element : secureSourceManagerClient.listRepositories(parent).iterateAll()) {
@@ -1974,7 +2100,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2011,7 +2137,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2037,7 +2163,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Repositories in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRepositories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists Repositories in a given project and location.
    *
    * <p>The instance field is required in the query parameter for requests using the
    * securesourcemanager.googleapis.com endpoint.
@@ -2049,7 +2182,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2091,7 +2224,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Repository response = secureSourceManagerClient.getRepository(name);
@@ -2102,7 +2235,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Repository getRepository(RepositoryName name) {
+  public final Repository getRepository(@Nullable RepositoryName name) {
     GetRepositoryRequest request =
         GetRepositoryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRepository(request);
@@ -2119,7 +2252,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Repository response = secureSourceManagerClient.getRepository(name);
@@ -2146,7 +2279,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -2165,7 +2298,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metadata of a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRepository(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets metadata of a repository.
    *
    * <p>Sample code:
    *
@@ -2174,7 +2313,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -2198,6 +2337,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * <p>The Repository.Instance field is required in the request body for requests using the
    * securesourcemanager.googleapis.com endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2205,7 +2354,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Repository repository = Repository.newBuilder().build();
@@ -2221,10 +2370,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param repositoryId Required. The ID to use for the repository, which will become the final
    *     component of the repository's resource name. This value should be 4-63 characters, and
    *     valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> createRepositoryAsync(
-      LocationName parent, Repository repository, String repositoryId) {
+      @Nullable LocationName parent, Repository repository, String repositoryId) {
     CreateRepositoryRequest request =
         CreateRepositoryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2241,6 +2389,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * <p>The Repository.Instance field is required in the request body for requests using the
    * securesourcemanager.googleapis.com endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2248,7 +2406,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Repository repository = Repository.newBuilder().build();
@@ -2264,7 +2422,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param repositoryId Required. The ID to use for the repository, which will become the final
    *     component of the repository's resource name. This value should be 4-63 characters, and
    *     valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> createRepositoryAsync(
       String parent, Repository repository, String repositoryId) {
@@ -2284,6 +2441,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * <p>The Repository.Instance field is required in the request body for requests using the
    * securesourcemanager.googleapis.com endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2291,7 +2458,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2304,7 +2471,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> createRepositoryAsync(
       CreateRepositoryRequest request) {
@@ -2313,7 +2479,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new repository in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRepositoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new repository in a given project and location.
    *
    * <p>The Repository.Instance field is required in the request body for requests using the
    * securesourcemanager.googleapis.com endpoint.
@@ -2325,7 +2500,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2347,7 +2522,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new repository in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRepositoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates a new repository in a given project and location.
    *
    * <p>The Repository.Instance field is required in the request body for requests using the
    * securesourcemanager.googleapis.com endpoint.
@@ -2359,7 +2542,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2382,6 +2565,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates the metadata of a repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2389,7 +2582,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   Repository repository = Repository.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2403,7 +2596,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     repository resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> updateRepositoryAsync(
       Repository repository, FieldMask updateMask) {
@@ -2419,6 +2611,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates the metadata of a repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2426,7 +2628,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2439,7 +2641,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> updateRepositoryAsync(
       UpdateRepositoryRequest request) {
@@ -2448,7 +2649,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata of a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRepositoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the metadata of a repository.
    *
    * <p>Sample code:
    *
@@ -2457,7 +2667,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2479,7 +2689,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata of a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRepositoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Updates the metadata of a repository.
    *
    * <p>Sample code:
    *
@@ -2488,7 +2706,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2511,6 +2729,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a Repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2518,7 +2746,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   secureSourceManagerClient.deleteRepositoryAsync(name).get();
@@ -2527,10 +2755,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the repository to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRepositoryAsync(
-      RepositoryName name) {
+      @Nullable RepositoryName name) {
     DeleteRepositoryRequest request =
         DeleteRepositoryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRepositoryAsync(request);
@@ -2540,6 +2767,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a Repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2547,7 +2784,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   secureSourceManagerClient.deleteRepositoryAsync(name).get();
@@ -2556,7 +2793,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the repository to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRepositoryAsync(String name) {
     DeleteRepositoryRequest request = DeleteRepositoryRequest.newBuilder().setName(name).build();
@@ -2567,6 +2803,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a Repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2574,7 +2820,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -2586,7 +2832,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRepositoryAsync(
       DeleteRepositoryRequest request) {
@@ -2595,7 +2840,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRepositoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Repository.
    *
    * <p>Sample code:
    *
@@ -2604,7 +2858,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -2625,7 +2879,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRepositoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Deletes a Repository.
    *
    * <p>Sample code:
    *
@@ -2634,7 +2896,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -2663,7 +2925,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Hook element : secureSourceManagerClient.listHooks(parent).iterateAll()) {
@@ -2675,7 +2937,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. Parent value for ListHooksRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListHooksPagedResponse listHooks(RepositoryName parent) {
+  public final ListHooksPagedResponse listHooks(@Nullable RepositoryName parent) {
     ListHooksRequest request =
         ListHooksRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listHooks(request);
@@ -2692,7 +2954,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Hook element : secureSourceManagerClient.listHooks(parent).iterateAll()) {
@@ -2720,7 +2982,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListHooksRequest request =
    *       ListHooksRequest.newBuilder()
@@ -2752,7 +3014,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListHooksRequest request =
    *       ListHooksRequest.newBuilder()
@@ -2775,7 +3037,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists hooks in a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHooks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists hooks in a given repository.
    *
    * <p>Sample code:
    *
@@ -2784,7 +3053,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListHooksRequest request =
    *       ListHooksRequest.newBuilder()
@@ -2822,7 +3091,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   HookName name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]");
    *   Hook response = secureSourceManagerClient.getHook(name);
@@ -2833,7 +3102,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/hooks/{hook_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Hook getHook(HookName name) {
+  public final Hook getHook(@Nullable HookName name) {
     GetHookRequest request =
         GetHookRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getHook(request);
@@ -2850,7 +3119,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]").toString();
    *   Hook response = secureSourceManagerClient.getHook(name);
@@ -2877,7 +3146,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetHookRequest request =
    *       GetHookRequest.newBuilder()
@@ -2896,7 +3165,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets metadata of a hook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHook(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets metadata of a hook.
    *
    * <p>Sample code:
    *
@@ -2905,7 +3180,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetHookRequest request =
    *       GetHookRequest.newBuilder()
@@ -2925,6 +3200,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a new hook in a given repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2932,7 +3217,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Hook hook = Hook.newBuilder().build();
@@ -2948,10 +3233,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     the hook's resource name. This value restricts to lower-case letters, numbers, and hyphen,
    *     with the first character a letter, the last a letter or a number, and a 63 character
    *     maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hook, OperationMetadata> createHookAsync(
-      RepositoryName parent, Hook hook, String hookId) {
+      @Nullable RepositoryName parent, Hook hook, String hookId) {
     CreateHookRequest request =
         CreateHookRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2965,6 +3249,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a new hook in a given repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2972,7 +3266,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Hook hook = Hook.newBuilder().build();
@@ -2988,7 +3282,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     the hook's resource name. This value restricts to lower-case letters, numbers, and hyphen,
    *     with the first character a letter, the last a letter or a number, and a 63 character
    *     maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hook, OperationMetadata> createHookAsync(
       String parent, Hook hook, String hookId) {
@@ -3001,6 +3294,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a new hook in a given repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3008,7 +3311,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateHookRequest request =
    *       CreateHookRequest.newBuilder()
@@ -3021,7 +3324,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hook, OperationMetadata> createHookAsync(CreateHookRequest request) {
     return createHookOperationCallable().futureCall(request);
@@ -3029,7 +3331,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new hook in a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createHookAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new hook in a given repository.
    *
    * <p>Sample code:
    *
@@ -3038,7 +3349,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateHookRequest request =
    *       CreateHookRequest.newBuilder()
@@ -3060,7 +3371,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new hook in a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createHookAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates a new hook in a given repository.
    *
    * <p>Sample code:
    *
@@ -3069,7 +3388,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateHookRequest request =
    *       CreateHookRequest.newBuilder()
@@ -3092,6 +3411,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates the metadata of a hook.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3099,7 +3428,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   Hook hook = Hook.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3112,7 +3441,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     hook resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. The
    *     special value "&#42;" means full replacement.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hook, OperationMetadata> updateHookAsync(
       Hook hook, FieldMask updateMask) {
@@ -3125,6 +3453,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates the metadata of a hook.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3132,7 +3470,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateHookRequest request =
    *       UpdateHookRequest.newBuilder()
@@ -3144,7 +3482,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hook, OperationMetadata> updateHookAsync(UpdateHookRequest request) {
     return updateHookOperationCallable().futureCall(request);
@@ -3152,7 +3489,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata of a hook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateHookAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the metadata of a hook.
    *
    * <p>Sample code:
    *
@@ -3161,7 +3507,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateHookRequest request =
    *       UpdateHookRequest.newBuilder()
@@ -3182,7 +3528,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the metadata of a hook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateHookAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Updates the metadata of a hook.
    *
    * <p>Sample code:
    *
@@ -3191,7 +3545,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateHookRequest request =
    *       UpdateHookRequest.newBuilder()
@@ -3213,6 +3567,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a Hook.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3220,7 +3584,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   HookName name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]");
    *   secureSourceManagerClient.deleteHookAsync(name).get();
@@ -3229,9 +3593,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the hook to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/hooks/{hook_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteHookAsync(HookName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteHookAsync(@Nullable HookName name) {
     DeleteHookRequest request =
         DeleteHookRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteHookAsync(request);
@@ -3241,6 +3604,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a Hook.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3248,7 +3621,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]").toString();
    *   secureSourceManagerClient.deleteHookAsync(name).get();
@@ -3257,7 +3630,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the hook to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/hooks/{hook_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHookAsync(String name) {
     DeleteHookRequest request = DeleteHookRequest.newBuilder().setName(name).build();
@@ -3268,6 +3640,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a Hook.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3275,7 +3657,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteHookRequest request =
    *       DeleteHookRequest.newBuilder()
@@ -3286,7 +3668,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHookAsync(
       DeleteHookRequest request) {
@@ -3295,7 +3676,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Hook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteHookAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a Hook.
    *
    * <p>Sample code:
    *
@@ -3304,7 +3694,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteHookRequest request =
    *       DeleteHookRequest.newBuilder()
@@ -3324,7 +3714,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Hook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteHookAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Deletes a Hook.
    *
    * <p>Sample code:
    *
@@ -3333,7 +3731,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteHookRequest request =
    *       DeleteHookRequest.newBuilder()
@@ -3361,7 +3759,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResourceName resource = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Policy response = secureSourceManagerClient.getIamPolicyRepo(resource);
@@ -3372,7 +3770,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicyRepo(ResourceName resource) {
+  public final Policy getIamPolicyRepo(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -3391,7 +3789,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = secureSourceManagerClient.getIamPolicyRepo(resource);
@@ -3418,7 +3816,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3438,7 +3836,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get IAM policy for a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicyRepo(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Get IAM policy for a repository.
    *
    * <p>Sample code:
    *
@@ -3447,7 +3852,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3476,7 +3881,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResourceName resource = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Policy response = secureSourceManagerClient.setIamPolicyRepo(resource);
@@ -3487,7 +3892,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicyRepo(ResourceName resource) {
+  public final Policy setIamPolicyRepo(@Nullable ResourceName resource) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -3506,7 +3911,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = secureSourceManagerClient.setIamPolicyRepo(resource);
@@ -3533,7 +3938,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3554,7 +3959,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Set IAM policy on a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicyRepo(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Set IAM policy on a repository.
    *
    * <p>Sample code:
    *
@@ -3563,7 +3975,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3593,7 +4005,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResourceName resource = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   TestIamPermissionsResponse response =
@@ -3605,7 +4017,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final TestIamPermissionsResponse testIamPermissionsRepo(ResourceName resource) {
+  public final TestIamPermissionsResponse testIamPermissionsRepo(@Nullable ResourceName resource) {
     TestIamPermissionsRequest request =
         TestIamPermissionsRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -3624,7 +4036,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TestIamPermissionsResponse response =
@@ -3653,7 +4065,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3675,7 +4087,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Test IAM permissions on a repository. IAM permission checks are not required on this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissionsRepo(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Test IAM permissions on a repository. IAM permission checks are not required on this method.
    *
    * <p>Sample code:
    *
@@ -3684,7 +4103,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3707,6 +4126,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * CreateBranchRule creates a branch rule in a given repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3714,7 +4143,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   BranchRule branchRule = BranchRule.newBuilder().build();
@@ -3727,10 +4156,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent
    * @param branchRule
    * @param branchRuleId
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BranchRule, OperationMetadata> createBranchRuleAsync(
-      RepositoryName parent, BranchRule branchRule, String branchRuleId) {
+      @Nullable RepositoryName parent, BranchRule branchRule, String branchRuleId) {
     CreateBranchRuleRequest request =
         CreateBranchRuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3744,6 +4172,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * CreateBranchRule creates a branch rule in a given repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3751,7 +4189,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   BranchRule branchRule = BranchRule.newBuilder().build();
@@ -3764,7 +4202,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent
    * @param branchRule
    * @param branchRuleId
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BranchRule, OperationMetadata> createBranchRuleAsync(
       String parent, BranchRule branchRule, String branchRuleId) {
@@ -3781,6 +4218,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * CreateBranchRule creates a branch rule in a given repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3788,7 +4235,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateBranchRuleRequest request =
    *       CreateBranchRuleRequest.newBuilder()
@@ -3801,7 +4248,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BranchRule, OperationMetadata> createBranchRuleAsync(
       CreateBranchRuleRequest request) {
@@ -3810,7 +4256,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateBranchRule creates a branch rule in a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBranchRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>CreateBranchRule creates a branch rule in a given repository.
    *
    * <p>Sample code:
    *
@@ -3819,7 +4274,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateBranchRuleRequest request =
    *       CreateBranchRuleRequest.newBuilder()
@@ -3841,7 +4296,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * CreateBranchRule creates a branch rule in a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBranchRuleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>CreateBranchRule creates a branch rule in a given repository.
    *
    * <p>Sample code:
    *
@@ -3850,7 +4313,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateBranchRuleRequest request =
    *       CreateBranchRuleRequest.newBuilder()
@@ -3880,7 +4343,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (BranchRule element : secureSourceManagerClient.listBranchRules(parent).iterateAll()) {
@@ -3892,7 +4355,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListBranchRulesPagedResponse listBranchRules(RepositoryName parent) {
+  public final ListBranchRulesPagedResponse listBranchRules(@Nullable RepositoryName parent) {
     ListBranchRulesRequest request =
         ListBranchRulesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3911,7 +4374,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (BranchRule element : secureSourceManagerClient.listBranchRules(parent).iterateAll()) {
@@ -3939,7 +4402,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListBranchRulesRequest request =
    *       ListBranchRulesRequest.newBuilder()
@@ -3971,7 +4434,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListBranchRulesRequest request =
    *       ListBranchRulesRequest.newBuilder()
@@ -3995,7 +4458,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ListBranchRules lists branch rules in a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBranchRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>ListBranchRules lists branch rules in a given repository.
    *
    * <p>Sample code:
    *
@@ -4004,7 +4474,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListBranchRulesRequest request =
    *       ListBranchRulesRequest.newBuilder()
@@ -4044,7 +4514,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BranchRuleName name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]");
@@ -4056,7 +4526,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/repositories/{repository}/branchRules/{branch_rule}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BranchRule getBranchRule(BranchRuleName name) {
+  public final BranchRule getBranchRule(@Nullable BranchRuleName name) {
     GetBranchRuleRequest request =
         GetBranchRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBranchRule(request);
@@ -4073,7 +4543,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]").toString();
@@ -4101,7 +4571,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetBranchRuleRequest request =
    *       GetBranchRuleRequest.newBuilder()
@@ -4122,7 +4592,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GetBranchRule gets a branch rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBranchRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>GetBranchRule gets a branch rule.
    *
    * <p>Sample code:
    *
@@ -4131,7 +4607,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetBranchRuleRequest request =
    *       GetBranchRuleRequest.newBuilder()
@@ -4154,6 +4630,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * UpdateBranchRule updates a branch rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4161,7 +4647,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BranchRule branchRule = BranchRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4175,7 +4661,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     branchRule resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. The
    *     special value "&#42;" means full replacement.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BranchRule, OperationMetadata> updateBranchRuleAsync(
       BranchRule branchRule, FieldMask updateMask) {
@@ -4191,6 +4676,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * UpdateBranchRule updates a branch rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4198,7 +4693,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateBranchRuleRequest request =
    *       UpdateBranchRuleRequest.newBuilder()
@@ -4211,7 +4706,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BranchRule, OperationMetadata> updateBranchRuleAsync(
       UpdateBranchRuleRequest request) {
@@ -4220,7 +4714,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * UpdateBranchRule updates a branch rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBranchRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>UpdateBranchRule updates a branch rule.
    *
    * <p>Sample code:
    *
@@ -4229,7 +4732,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateBranchRuleRequest request =
    *       UpdateBranchRuleRequest.newBuilder()
@@ -4251,7 +4754,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * UpdateBranchRule updates a branch rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBranchRuleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>UpdateBranchRule updates a branch rule.
    *
    * <p>Sample code:
    *
@@ -4260,7 +4771,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateBranchRuleRequest request =
    *       UpdateBranchRuleRequest.newBuilder()
@@ -4283,6 +4794,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * DeleteBranchRule deletes a branch rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4290,7 +4811,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BranchRuleName name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]");
@@ -4299,10 +4820,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBranchRuleAsync(
-      BranchRuleName name) {
+      @Nullable BranchRuleName name) {
     DeleteBranchRuleRequest request =
         DeleteBranchRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteBranchRuleAsync(request);
@@ -4312,6 +4832,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * DeleteBranchRule deletes a branch rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4319,7 +4849,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]").toString();
@@ -4328,7 +4858,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param name
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBranchRuleAsync(String name) {
     DeleteBranchRuleRequest request = DeleteBranchRuleRequest.newBuilder().setName(name).build();
@@ -4339,6 +4868,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * DeleteBranchRule deletes a branch rule.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4346,7 +4885,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteBranchRuleRequest request =
    *       DeleteBranchRuleRequest.newBuilder()
@@ -4360,7 +4899,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteBranchRuleAsync(
       DeleteBranchRuleRequest request) {
@@ -4369,7 +4907,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * DeleteBranchRule deletes a branch rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBranchRuleAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>DeleteBranchRule deletes a branch rule.
    *
    * <p>Sample code:
    *
@@ -4378,7 +4925,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteBranchRuleRequest request =
    *       DeleteBranchRuleRequest.newBuilder()
@@ -4401,7 +4948,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * DeleteBranchRule deletes a branch rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBranchRuleAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>DeleteBranchRule deletes a branch rule.
    *
    * <p>Sample code:
    *
@@ -4410,7 +4965,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteBranchRuleRequest request =
    *       DeleteBranchRuleRequest.newBuilder()
@@ -4434,6 +4989,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4441,7 +5006,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   PullRequest pullRequest = PullRequest.newBuilder().build();
@@ -4453,10 +5018,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The repository that the pull request is created from. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`
    * @param pullRequest Required. The pull request to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> createPullRequestAsync(
-      RepositoryName parent, PullRequest pullRequest) {
+      @Nullable RepositoryName parent, PullRequest pullRequest) {
     CreatePullRequestRequest request =
         CreatePullRequestRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4469,6 +5033,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4476,7 +5050,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   PullRequest pullRequest = PullRequest.newBuilder().build();
@@ -4488,7 +5062,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The repository that the pull request is created from. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`
    * @param pullRequest Required. The pull request to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> createPullRequestAsync(
       String parent, PullRequest pullRequest) {
@@ -4501,6 +5074,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4508,7 +5091,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestRequest request =
    *       CreatePullRequestRequest.newBuilder()
@@ -4520,7 +5103,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> createPullRequestAsync(
       CreatePullRequestRequest request) {
@@ -4529,7 +5111,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPullRequestAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a pull request.
    *
    * <p>Sample code:
    *
@@ -4538,7 +5129,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestRequest request =
    *       CreatePullRequestRequest.newBuilder()
@@ -4559,7 +5150,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPullRequestAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates a pull request.
    *
    * <p>Sample code:
    *
@@ -4568,7 +5167,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestRequest request =
    *       CreatePullRequestRequest.newBuilder()
@@ -4597,7 +5196,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -4609,7 +5208,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/repositories/{repository}/pullRequests/{pull_request}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PullRequest getPullRequest(PullRequestName name) {
+  public final PullRequest getPullRequest(@Nullable PullRequestName name) {
     GetPullRequestRequest request =
         GetPullRequestRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPullRequest(request);
@@ -4626,7 +5225,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -4655,7 +5254,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestRequest request =
    *       GetPullRequestRequest.newBuilder()
@@ -4676,7 +5275,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPullRequest(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets a pull request.
    *
    * <p>Sample code:
    *
@@ -4685,7 +5290,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestRequest request =
    *       GetPullRequestRequest.newBuilder()
@@ -4715,7 +5320,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (PullRequest element : secureSourceManagerClient.listPullRequests(parent).iterateAll()) {
@@ -4728,7 +5333,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPullRequestsPagedResponse listPullRequests(RepositoryName parent) {
+  public final ListPullRequestsPagedResponse listPullRequests(@Nullable RepositoryName parent) {
     ListPullRequestsRequest request =
         ListPullRequestsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4747,7 +5352,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (PullRequest element : secureSourceManagerClient.listPullRequests(parent).iterateAll()) {
@@ -4777,7 +5382,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestsRequest request =
    *       ListPullRequestsRequest.newBuilder()
@@ -4809,7 +5414,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestsRequest request =
    *       ListPullRequestsRequest.newBuilder()
@@ -4833,7 +5438,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists pull requests in a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPullRequests(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists pull requests in a repository.
    *
    * <p>Sample code:
    *
@@ -4842,7 +5454,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestsRequest request =
    *       ListPullRequestsRequest.newBuilder()
@@ -4875,6 +5487,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4882,7 +5504,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequest pullRequest = PullRequest.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4896,7 +5518,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     pull request resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask.
    *     The special value "&#42;" means full replacement.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> updatePullRequestAsync(
       PullRequest pullRequest, FieldMask updateMask) {
@@ -4912,6 +5533,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4919,7 +5550,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestRequest request =
    *       UpdatePullRequestRequest.newBuilder()
@@ -4931,7 +5562,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> updatePullRequestAsync(
       UpdatePullRequestRequest request) {
@@ -4940,7 +5570,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePullRequestAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a pull request.
    *
    * <p>Sample code:
    *
@@ -4949,7 +5588,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestRequest request =
    *       UpdatePullRequestRequest.newBuilder()
@@ -4970,7 +5609,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePullRequestAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Updates a pull request.
    *
    * <p>Sample code:
    *
@@ -4979,7 +5626,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestRequest request =
    *       UpdatePullRequestRequest.newBuilder()
@@ -5001,6 +5648,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Merges a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5008,7 +5665,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5018,10 +5675,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. The pull request to merge. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> mergePullRequestAsync(
-      PullRequestName name) {
+      @Nullable PullRequestName name) {
     MergePullRequestRequest request =
         MergePullRequestRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return mergePullRequestAsync(request);
@@ -5031,6 +5687,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Merges a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5038,7 +5704,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5049,7 +5715,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. The pull request to merge. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> mergePullRequestAsync(String name) {
     MergePullRequestRequest request = MergePullRequestRequest.newBuilder().setName(name).build();
@@ -5060,6 +5725,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Merges a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5067,7 +5742,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   MergePullRequestRequest request =
    *       MergePullRequestRequest.newBuilder()
@@ -5080,7 +5755,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> mergePullRequestAsync(
       MergePullRequestRequest request) {
@@ -5089,7 +5763,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Merges a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code mergePullRequestAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Merges a pull request.
    *
    * <p>Sample code:
    *
@@ -5098,7 +5781,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   MergePullRequestRequest request =
    *       MergePullRequestRequest.newBuilder()
@@ -5120,7 +5803,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Merges a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code mergePullRequestAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Merges a pull request.
    *
    * <p>Sample code:
    *
@@ -5129,7 +5820,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   MergePullRequestRequest request =
    *       MergePullRequestRequest.newBuilder()
@@ -5152,6 +5843,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Opens a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5159,7 +5860,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5169,10 +5870,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. The pull request to open. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> openPullRequestAsync(
-      PullRequestName name) {
+      @Nullable PullRequestName name) {
     OpenPullRequestRequest request =
         OpenPullRequestRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return openPullRequestAsync(request);
@@ -5182,6 +5882,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Opens a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5189,7 +5899,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5200,7 +5910,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. The pull request to open. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> openPullRequestAsync(String name) {
     OpenPullRequestRequest request = OpenPullRequestRequest.newBuilder().setName(name).build();
@@ -5211,6 +5920,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Opens a pull request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5218,7 +5937,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenPullRequestRequest request =
    *       OpenPullRequestRequest.newBuilder()
@@ -5231,7 +5950,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> openPullRequestAsync(
       OpenPullRequestRequest request) {
@@ -5240,7 +5958,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Opens a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code openPullRequestAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Opens a pull request.
    *
    * <p>Sample code:
    *
@@ -5249,7 +5976,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenPullRequestRequest request =
    *       OpenPullRequestRequest.newBuilder()
@@ -5271,7 +5998,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Opens a pull request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code openPullRequestAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Opens a pull request.
    *
    * <p>Sample code:
    *
@@ -5280,7 +6015,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenPullRequestRequest request =
    *       OpenPullRequestRequest.newBuilder()
@@ -5303,6 +6038,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Closes a pull request without merging.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5310,7 +6055,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5320,10 +6065,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. The pull request to close. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> closePullRequestAsync(
-      PullRequestName name) {
+      @Nullable PullRequestName name) {
     ClosePullRequestRequest request =
         ClosePullRequestRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return closePullRequestAsync(request);
@@ -5333,6 +6077,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Closes a pull request without merging.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5340,7 +6094,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5351,7 +6105,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. The pull request to close. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> closePullRequestAsync(String name) {
     ClosePullRequestRequest request = ClosePullRequestRequest.newBuilder().setName(name).build();
@@ -5362,6 +6115,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Closes a pull request without merging.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5369,7 +6132,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ClosePullRequestRequest request =
    *       ClosePullRequestRequest.newBuilder()
@@ -5382,7 +6145,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequest, OperationMetadata> closePullRequestAsync(
       ClosePullRequestRequest request) {
@@ -5391,7 +6153,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Closes a pull request without merging.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code closePullRequestAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Closes a pull request without merging.
    *
    * <p>Sample code:
    *
@@ -5400,7 +6171,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ClosePullRequestRequest request =
    *       ClosePullRequestRequest.newBuilder()
@@ -5422,7 +6193,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Closes a pull request without merging.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code closePullRequestAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Closes a pull request without merging.
    *
    * <p>Sample code:
    *
@@ -5431,7 +6210,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ClosePullRequestRequest request =
    *       ClosePullRequestRequest.newBuilder()
@@ -5461,7 +6240,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5477,7 +6256,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListPullRequestFileDiffsPagedResponse listPullRequestFileDiffs(
-      PullRequestName name) {
+      @Nullable PullRequestName name) {
     ListPullRequestFileDiffsRequest request =
         ListPullRequestFileDiffsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5496,7 +6275,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5529,7 +6308,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestFileDiffsRequest request =
    *       ListPullRequestFileDiffsRequest.newBuilder()
@@ -5565,7 +6344,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestFileDiffsRequest request =
    *       ListPullRequestFileDiffsRequest.newBuilder()
@@ -5591,7 +6370,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists a pull request's file diffs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPullRequestFileDiffs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists a pull request's file diffs.
    *
    * <p>Sample code:
    *
@@ -5600,7 +6386,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestFileDiffsRequest request =
    *       ListPullRequestFileDiffsRequest.newBuilder()
@@ -5642,7 +6428,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchTreeRequest request =
    *       FetchTreeRequest.newBuilder()
@@ -5677,7 +6463,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchTreeRequest request =
    *       FetchTreeRequest.newBuilder()
@@ -5703,7 +6489,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches a tree from a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchTree(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Fetches a tree from a repository.
    *
    * <p>Sample code:
    *
@@ -5712,7 +6505,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchTreeRequest request =
    *       FetchTreeRequest.newBuilder()
@@ -5753,7 +6546,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchBlobRequest request =
    *       FetchBlobRequest.newBuilder()
@@ -5774,7 +6567,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches a blob from a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchBlob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Fetches a blob from a repository.
    *
    * <p>Sample code:
    *
@@ -5783,7 +6582,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchBlobRequest request =
    *       FetchBlobRequest.newBuilder()
@@ -5804,7 +6603,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue.
+   * Fetches git references from a repository.
    *
    * <p>Sample code:
    *
@@ -5813,7 +6612,129 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
+   *   FetchRefsRequest request =
+   *       FetchRefsRequest.newBuilder()
+   *           .setRepository(
+   *               RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (Ref element : secureSourceManagerClient.fetchRefs(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchRefsPagedResponse fetchRefs(FetchRefsRequest request) {
+    return fetchRefsPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches git references from a repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
+   *   FetchRefsRequest request =
+   *       FetchRefsRequest.newBuilder()
+   *           .setRepository(
+   *               RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<Ref> future =
+   *       secureSourceManagerClient.fetchRefsPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (Ref element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<FetchRefsRequest, FetchRefsPagedResponse> fetchRefsPagedCallable() {
+    return stub.fetchRefsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchRefs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Fetches git references from a repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
+   *   FetchRefsRequest request =
+   *       FetchRefsRequest.newBuilder()
+   *           .setRepository(
+   *               RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     FetchRefsResponse response = secureSourceManagerClient.fetchRefsCallable().call(request);
+   *     for (Ref element : response.getRefsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<FetchRefsRequest, FetchRefsResponse> fetchRefsCallable() {
+    return stub.fetchRefsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates an issue.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Issue issue = Issue.newBuilder().build();
@@ -5824,10 +6745,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The repository in which to create the issue. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`
    * @param issue Required. The issue to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> createIssueAsync(
-      RepositoryName parent, Issue issue) {
+      @Nullable RepositoryName parent, Issue issue) {
     CreateIssueRequest request =
         CreateIssueRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5840,6 +6760,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5847,7 +6777,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Issue issue = Issue.newBuilder().build();
@@ -5858,7 +6788,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The repository in which to create the issue. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`
    * @param issue Required. The issue to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> createIssueAsync(
       String parent, Issue issue) {
@@ -5871,6 +6800,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5878,7 +6817,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueRequest request =
    *       CreateIssueRequest.newBuilder()
@@ -5890,7 +6829,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> createIssueAsync(
       CreateIssueRequest request) {
@@ -5899,7 +6837,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createIssueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an issue.
    *
    * <p>Sample code:
    *
@@ -5908,7 +6855,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueRequest request =
    *       CreateIssueRequest.newBuilder()
@@ -5929,7 +6876,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createIssueAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates an issue.
    *
    * <p>Sample code:
    *
@@ -5938,7 +6893,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueRequest request =
    *       CreateIssueRequest.newBuilder()
@@ -5967,7 +6922,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   Issue response = secureSourceManagerClient.getIssue(name);
@@ -5978,7 +6933,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/repositories/{repository}/issues/{issue_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Issue getIssue(IssueName name) {
+  public final Issue getIssue(@Nullable IssueName name) {
     GetIssueRequest request =
         GetIssueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getIssue(request);
@@ -5995,7 +6950,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   Issue response = secureSourceManagerClient.getIssue(name);
@@ -6022,7 +6977,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueRequest request =
    *       GetIssueRequest.newBuilder()
@@ -6042,7 +6997,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIssue(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets an issue.
    *
    * <p>Sample code:
    *
@@ -6051,7 +7012,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueRequest request =
    *       GetIssueRequest.newBuilder()
@@ -6079,7 +7040,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Issue element : secureSourceManagerClient.listIssues(parent).iterateAll()) {
@@ -6092,7 +7053,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListIssuesPagedResponse listIssues(RepositoryName parent) {
+  public final ListIssuesPagedResponse listIssues(@Nullable RepositoryName parent) {
     ListIssuesRequest request =
         ListIssuesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listIssues(request);
@@ -6109,7 +7070,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Issue element : secureSourceManagerClient.listIssues(parent).iterateAll()) {
@@ -6138,7 +7099,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssuesRequest request =
    *       ListIssuesRequest.newBuilder()
@@ -6171,7 +7132,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssuesRequest request =
    *       ListIssuesRequest.newBuilder()
@@ -6195,7 +7156,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists issues in a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIssues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists issues in a repository.
    *
    * <p>Sample code:
    *
@@ -6204,7 +7172,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssuesRequest request =
    *       ListIssuesRequest.newBuilder()
@@ -6236,6 +7204,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates a issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6243,7 +7221,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   Issue issue = Issue.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6256,7 +7234,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     issue resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. The
    *     special value "&#42;" means full replacement.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> updateIssueAsync(
       Issue issue, FieldMask updateMask) {
@@ -6269,6 +7246,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates a issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6276,7 +7263,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueRequest request =
    *       UpdateIssueRequest.newBuilder()
@@ -6288,7 +7275,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> updateIssueAsync(
       UpdateIssueRequest request) {
@@ -6297,7 +7283,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateIssueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a issue.
    *
    * <p>Sample code:
    *
@@ -6306,7 +7301,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueRequest request =
    *       UpdateIssueRequest.newBuilder()
@@ -6327,7 +7322,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateIssueAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Updates a issue.
    *
    * <p>Sample code:
    *
@@ -6336,7 +7339,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueRequest request =
    *       UpdateIssueRequest.newBuilder()
@@ -6358,6 +7361,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6365,7 +7378,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   secureSourceManagerClient.deleteIssueAsync(name).get();
@@ -6374,9 +7387,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteIssueAsync(IssueName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteIssueAsync(
+      @Nullable IssueName name) {
     DeleteIssueRequest request =
         DeleteIssueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteIssueAsync(request);
@@ -6386,6 +7399,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6393,7 +7416,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   secureSourceManagerClient.deleteIssueAsync(name).get();
@@ -6402,7 +7425,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteIssueAsync(String name) {
     DeleteIssueRequest request = DeleteIssueRequest.newBuilder().setName(name).build();
@@ -6413,6 +7435,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6420,7 +7452,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueRequest request =
    *       DeleteIssueRequest.newBuilder()
@@ -6433,7 +7465,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteIssueAsync(
       DeleteIssueRequest request) {
@@ -6442,7 +7473,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteIssueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an issue.
    *
    * <p>Sample code:
    *
@@ -6451,7 +7491,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueRequest request =
    *       DeleteIssueRequest.newBuilder()
@@ -6473,7 +7513,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteIssueAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Deletes an issue.
    *
    * <p>Sample code:
    *
@@ -6482,7 +7530,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueRequest request =
    *       DeleteIssueRequest.newBuilder()
@@ -6505,6 +7553,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Opens an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6512,7 +7570,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   Issue response = secureSourceManagerClient.openIssueAsync(name).get();
@@ -6521,9 +7579,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue to open. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Issue, OperationMetadata> openIssueAsync(IssueName name) {
+  public final OperationFuture<Issue, OperationMetadata> openIssueAsync(@Nullable IssueName name) {
     OpenIssueRequest request =
         OpenIssueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return openIssueAsync(request);
@@ -6533,6 +7590,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Opens an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6540,7 +7607,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   Issue response = secureSourceManagerClient.openIssueAsync(name).get();
@@ -6549,7 +7616,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue to open. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> openIssueAsync(String name) {
     OpenIssueRequest request = OpenIssueRequest.newBuilder().setName(name).build();
@@ -6560,6 +7626,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Opens an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6567,7 +7643,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenIssueRequest request =
    *       OpenIssueRequest.newBuilder()
@@ -6580,7 +7656,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> openIssueAsync(OpenIssueRequest request) {
     return openIssueOperationCallable().futureCall(request);
@@ -6588,7 +7663,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Opens an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code openIssueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Opens an issue.
    *
    * <p>Sample code:
    *
@@ -6597,7 +7681,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenIssueRequest request =
    *       OpenIssueRequest.newBuilder()
@@ -6619,7 +7703,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Opens an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code openIssueAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Opens an issue.
    *
    * <p>Sample code:
    *
@@ -6628,7 +7720,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenIssueRequest request =
    *       OpenIssueRequest.newBuilder()
@@ -6651,6 +7743,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Closes an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6658,7 +7760,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   Issue response = secureSourceManagerClient.closeIssueAsync(name).get();
@@ -6667,9 +7769,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue to close. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Issue, OperationMetadata> closeIssueAsync(IssueName name) {
+  public final OperationFuture<Issue, OperationMetadata> closeIssueAsync(@Nullable IssueName name) {
     CloseIssueRequest request =
         CloseIssueRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return closeIssueAsync(request);
@@ -6679,6 +7780,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Closes an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6686,7 +7797,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   Issue response = secureSourceManagerClient.closeIssueAsync(name).get();
@@ -6695,7 +7806,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue to close. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> closeIssueAsync(String name) {
     CloseIssueRequest request = CloseIssueRequest.newBuilder().setName(name).build();
@@ -6706,6 +7816,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Closes an issue.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6713,7 +7833,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CloseIssueRequest request =
    *       CloseIssueRequest.newBuilder()
@@ -6726,7 +7846,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Issue, OperationMetadata> closeIssueAsync(
       CloseIssueRequest request) {
@@ -6735,7 +7854,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Closes an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code closeIssueAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Closes an issue.
    *
    * <p>Sample code:
    *
@@ -6744,7 +7872,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CloseIssueRequest request =
    *       CloseIssueRequest.newBuilder()
@@ -6766,7 +7894,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Closes an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code closeIssueAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Closes an issue.
    *
    * <p>Sample code:
    *
@@ -6775,7 +7911,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CloseIssueRequest request =
    *       CloseIssueRequest.newBuilder()
@@ -6805,7 +7941,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestCommentName name =
    *       PullRequestCommentName.of(
@@ -6818,7 +7954,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PullRequestComment getPullRequestComment(PullRequestCommentName name) {
+  public final PullRequestComment getPullRequestComment(@Nullable PullRequestCommentName name) {
     GetPullRequestCommentRequest request =
         GetPullRequestCommentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6837,7 +7973,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestCommentName.of(
@@ -6868,7 +8004,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestCommentRequest request =
    *       GetPullRequestCommentRequest.newBuilder()
@@ -6890,7 +8026,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a pull request comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPullRequestComment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets a pull request comment.
    *
    * <p>Sample code:
    *
@@ -6899,7 +8042,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestCommentRequest request =
    *       GetPullRequestCommentRequest.newBuilder()
@@ -6931,7 +8074,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -6947,7 +8090,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListPullRequestCommentsPagedResponse listPullRequestComments(
-      PullRequestName parent) {
+      @Nullable PullRequestName parent) {
     ListPullRequestCommentsRequest request =
         ListPullRequestCommentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6966,7 +8109,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -6999,7 +8142,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestCommentsRequest request =
    *       ListPullRequestCommentsRequest.newBuilder()
@@ -7035,7 +8178,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestCommentsRequest request =
    *       ListPullRequestCommentsRequest.newBuilder()
@@ -7061,7 +8204,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists pull request comments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPullRequestComments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists pull request comments.
    *
    * <p>Sample code:
    *
@@ -7070,7 +8220,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestCommentsRequest request =
    *       ListPullRequestCommentsRequest.newBuilder()
@@ -7108,6 +8258,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple
    * PullRequestComments for code reviews.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7115,7 +8275,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7128,10 +8288,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The pull request in which to create the pull request comment. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
    * @param pullRequestComment Required. The pull request comment to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequestComment, OperationMetadata> createPullRequestCommentAsync(
-      PullRequestName parent, PullRequestComment pullRequestComment) {
+      @Nullable PullRequestName parent, PullRequestComment pullRequestComment) {
     CreatePullRequestCommentRequest request =
         CreatePullRequestCommentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7147,6 +8306,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple
    * PullRequestComments for code reviews.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7154,7 +8323,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7168,7 +8337,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The pull request in which to create the pull request comment. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}`
    * @param pullRequestComment Required. The pull request comment to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequestComment, OperationMetadata> createPullRequestCommentAsync(
       String parent, PullRequestComment pullRequestComment) {
@@ -7187,6 +8355,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple
    * PullRequestComments for code reviews.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7194,7 +8372,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestCommentRequest request =
    *       CreatePullRequestCommentRequest.newBuilder()
@@ -7209,7 +8387,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequestComment, OperationMetadata> createPullRequestCommentAsync(
       CreatePullRequestCommentRequest request) {
@@ -7218,8 +8395,17 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a pull request comment. This function is used to create a single PullRequestComment of
-   * type Comment, or a single PullRequestComment of type Code that's replying to another
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPullRequestCommentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a pull request comment. This function is used to create a single PullRequestComment
+   * of type Comment, or a single PullRequestComment of type Code that's replying to another
    * PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple
    * PullRequestComments for code reviews.
    *
@@ -7230,7 +8416,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestCommentRequest request =
    *       CreatePullRequestCommentRequest.newBuilder()
@@ -7254,8 +8440,17 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a pull request comment. This function is used to create a single PullRequestComment of
-   * type Comment, or a single PullRequestComment of type Code that's replying to another
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPullRequestCommentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates a pull request comment. This function is used to create a single PullRequestComment
+   * of type Comment, or a single PullRequestComment of type Code that's replying to another
    * PullRequestComment of type Code. Use BatchCreatePullRequestComments to create multiple
    * PullRequestComments for code reviews.
    *
@@ -7266,7 +8461,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestCommentRequest request =
    *       CreatePullRequestCommentRequest.newBuilder()
@@ -7291,6 +8486,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates a pull request comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7298,7 +8503,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestComment pullRequestComment = PullRequestComment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7312,7 +8517,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param pullRequestComment Required. The pull request comment to update.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
    *     pull request comment resource by the update. Updatable fields are `body`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequestComment, OperationMetadata> updatePullRequestCommentAsync(
       PullRequestComment pullRequestComment, FieldMask updateMask) {
@@ -7328,6 +8532,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates a pull request comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7335,7 +8549,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestCommentRequest request =
    *       UpdatePullRequestCommentRequest.newBuilder()
@@ -7348,7 +8562,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PullRequestComment, OperationMetadata> updatePullRequestCommentAsync(
       UpdatePullRequestCommentRequest request) {
@@ -7357,7 +8570,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a pull request comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePullRequestCommentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a pull request comment.
    *
    * <p>Sample code:
    *
@@ -7366,7 +8588,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestCommentRequest request =
    *       UpdatePullRequestCommentRequest.newBuilder()
@@ -7388,7 +8610,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a pull request comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePullRequestCommentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Updates a pull request comment.
    *
    * <p>Sample code:
    *
@@ -7397,7 +8628,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestCommentRequest request =
    *       UpdatePullRequestCommentRequest.newBuilder()
@@ -7420,6 +8651,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a pull request comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7427,7 +8668,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestCommentName name =
    *       PullRequestCommentName.of(
@@ -7438,10 +8679,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the pull request comment to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePullRequestCommentAsync(
-      PullRequestCommentName name) {
+      @Nullable PullRequestCommentName name) {
     DeletePullRequestCommentRequest request =
         DeletePullRequestCommentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7453,6 +8693,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a pull request comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7460,7 +8710,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestCommentName.of(
@@ -7472,7 +8722,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the pull request comment to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePullRequestCommentAsync(
       String name) {
@@ -7485,6 +8734,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes a pull request comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7492,7 +8751,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeletePullRequestCommentRequest request =
    *       DeletePullRequestCommentRequest.newBuilder()
@@ -7506,7 +8765,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePullRequestCommentAsync(
       DeletePullRequestCommentRequest request) {
@@ -7515,7 +8773,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a pull request comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePullRequestCommentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a pull request comment.
    *
    * <p>Sample code:
    *
@@ -7524,7 +8791,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeletePullRequestCommentRequest request =
    *       DeletePullRequestCommentRequest.newBuilder()
@@ -7547,7 +8814,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a pull request comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePullRequestCommentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Deletes a pull request comment.
    *
    * <p>Sample code:
    *
@@ -7556,7 +8832,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeletePullRequestCommentRequest request =
    *       DeletePullRequestCommentRequest.newBuilder()
@@ -7584,6 +8860,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * Review, and at most 100 PullRequestComments of type Code per request. The Position of the code
    * comments must be unique within the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7591,7 +8877,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7607,11 +8893,10 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     be exactly one CreatePullRequestCommentRequest with CommentDetail being REVIEW in the list,
    *     and no more than 100 CreatePullRequestCommentRequests with CommentDetail being CODE in the
    *     list
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreatePullRequestCommentsResponse, OperationMetadata>
       batchCreatePullRequestCommentsAsync(
-          PullRequestName parent, List<CreatePullRequestCommentRequest> requests) {
+          @Nullable PullRequestName parent, List<CreatePullRequestCommentRequest> requests) {
     BatchCreatePullRequestCommentsRequest request =
         BatchCreatePullRequestCommentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7627,6 +8912,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * Review, and at most 100 PullRequestComments of type Code per request. The Position of the code
    * comments must be unique within the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7634,7 +8929,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7651,7 +8946,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     be exactly one CreatePullRequestCommentRequest with CommentDetail being REVIEW in the list,
    *     and no more than 100 CreatePullRequestCommentRequests with CommentDetail being CODE in the
    *     list
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreatePullRequestCommentsResponse, OperationMetadata>
       batchCreatePullRequestCommentsAsync(
@@ -7671,6 +8965,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * Review, and at most 100 PullRequestComments of type Code per request. The Position of the code
    * comments must be unique within the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7678,7 +8982,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BatchCreatePullRequestCommentsRequest request =
    *       BatchCreatePullRequestCommentsRequest.newBuilder()
@@ -7693,7 +8997,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchCreatePullRequestCommentsResponse, OperationMetadata>
       batchCreatePullRequestCommentsAsync(BatchCreatePullRequestCommentsRequest request) {
@@ -7702,7 +9005,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates pull request comments. This function is used to create multiple
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchCreatePullRequestCommentsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch creates pull request comments. This function is used to create multiple
    * PullRequestComments for code review. There needs to be exactly one PullRequestComment of type
    * Review, and at most 100 PullRequestComments of type Code per request. The Position of the code
    * comments must be unique within the request.
@@ -7714,7 +9026,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BatchCreatePullRequestCommentsRequest request =
    *       BatchCreatePullRequestCommentsRequest.newBuilder()
@@ -7742,7 +9054,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates pull request comments. This function is used to create multiple
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchCreatePullRequestCommentsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Batch creates pull request comments. This function is used to create multiple
    * PullRequestComments for code review. There needs to be exactly one PullRequestComment of type
    * Review, and at most 100 PullRequestComments of type Code per request. The Position of the code
    * comments must be unique within the request.
@@ -7754,7 +9075,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BatchCreatePullRequestCommentsRequest request =
    *       BatchCreatePullRequestCommentsRequest.newBuilder()
@@ -7781,6 +9102,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be resolved.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7788,7 +9119,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7803,10 +9134,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param names Required. The names of the pull request comments to resolve. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`
    *     Only comments from the same threads are allowed in the same request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ResolvePullRequestCommentsResponse, OperationMetadata>
-      resolvePullRequestCommentsAsync(PullRequestName parent, List<String> names) {
+      resolvePullRequestCommentsAsync(@Nullable PullRequestName parent, List<String> names) {
     ResolvePullRequestCommentsRequest request =
         ResolvePullRequestCommentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7821,6 +9151,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be resolved.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7828,7 +9168,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7844,7 +9184,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param names Required. The names of the pull request comments to resolve. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`
    *     Only comments from the same threads are allowed in the same request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ResolvePullRequestCommentsResponse, OperationMetadata>
       resolvePullRequestCommentsAsync(String parent, List<String> names) {
@@ -7859,6 +9198,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be resolved.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7866,7 +9215,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResolvePullRequestCommentsRequest request =
    *       ResolvePullRequestCommentsRequest.newBuilder()
@@ -7882,7 +9231,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ResolvePullRequestCommentsResponse, OperationMetadata>
       resolvePullRequestCommentsAsync(ResolvePullRequestCommentsRequest request) {
@@ -7891,7 +9239,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resolves pull request comments. A list of PullRequestComment names must be provided. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code resolvePullRequestCommentsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Resolves pull request comments. A list of PullRequestComment names must be provided. The
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be resolved.
    *
@@ -7902,7 +9259,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResolvePullRequestCommentsRequest request =
    *       ResolvePullRequestCommentsRequest.newBuilder()
@@ -7929,7 +9286,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resolves pull request comments. A list of PullRequestComment names must be provided. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code resolvePullRequestCommentsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Resolves pull request comments. A list of PullRequestComment names must be provided. The
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be resolved.
    *
@@ -7940,7 +9306,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResolvePullRequestCommentsRequest request =
    *       ResolvePullRequestCommentsRequest.newBuilder()
@@ -7968,6 +9334,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be unresolved.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7975,7 +9351,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7990,10 +9366,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param names Required. The names of the pull request comments to unresolve. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`
    *     Only comments from the same threads are allowed in the same request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UnresolvePullRequestCommentsResponse, OperationMetadata>
-      unresolvePullRequestCommentsAsync(PullRequestName parent, List<String> names) {
+      unresolvePullRequestCommentsAsync(@Nullable PullRequestName parent, List<String> names) {
     UnresolvePullRequestCommentsRequest request =
         UnresolvePullRequestCommentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8008,6 +9383,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be unresolved.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8015,7 +9400,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -8031,7 +9416,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param names Required. The names of the pull request comments to unresolve. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/pullRequests/{pull_request_id}/pullRequestComments/{comment_id}`
    *     Only comments from the same threads are allowed in the same request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UnresolvePullRequestCommentsResponse, OperationMetadata>
       unresolvePullRequestCommentsAsync(String parent, List<String> names) {
@@ -8049,6 +9433,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be unresolved.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8056,7 +9450,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UnresolvePullRequestCommentsRequest request =
    *       UnresolvePullRequestCommentsRequest.newBuilder()
@@ -8072,7 +9466,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UnresolvePullRequestCommentsResponse, OperationMetadata>
       unresolvePullRequestCommentsAsync(UnresolvePullRequestCommentsRequest request) {
@@ -8081,7 +9474,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unresolves pull request comments. A list of PullRequestComment names must be provided. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code unresolvePullRequestCommentsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Unresolves pull request comments. A list of PullRequestComment names must be provided. The
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be unresolved.
    *
@@ -8092,7 +9494,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UnresolvePullRequestCommentsRequest request =
    *       UnresolvePullRequestCommentsRequest.newBuilder()
@@ -8121,7 +9523,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unresolves pull request comments. A list of PullRequestComment names must be provided. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code unresolvePullRequestCommentsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Unresolves pull request comments. A list of PullRequestComment names must be provided. The
    * PullRequestComment names must be in the same conversation thread. If auto_fill is set, all
    * comments in the conversation thread will be unresolved.
    *
@@ -8132,7 +9543,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UnresolvePullRequestCommentsRequest request =
    *       UnresolvePullRequestCommentsRequest.newBuilder()
@@ -8158,6 +9569,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8165,7 +9586,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   IssueComment issueComment = IssueComment.newBuilder().build();
@@ -8177,10 +9598,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The issue in which to create the issue comment. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`
    * @param issueComment Required. The issue comment to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueComment, OperationMetadata> createIssueCommentAsync(
-      IssueName parent, IssueComment issueComment) {
+      @Nullable IssueName parent, IssueComment issueComment) {
     CreateIssueCommentRequest request =
         CreateIssueCommentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8193,6 +9613,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8200,7 +9630,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   IssueComment issueComment = IssueComment.newBuilder().build();
@@ -8212,7 +9642,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * @param parent Required. The issue in which to create the issue comment. Format:
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`
    * @param issueComment Required. The issue comment to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueComment, OperationMetadata> createIssueCommentAsync(
       String parent, IssueComment issueComment) {
@@ -8228,6 +9657,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Creates an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8235,7 +9674,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueCommentRequest request =
    *       CreateIssueCommentRequest.newBuilder()
@@ -8248,7 +9687,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueComment, OperationMetadata> createIssueCommentAsync(
       CreateIssueCommentRequest request) {
@@ -8257,7 +9695,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createIssueCommentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an issue comment.
    *
    * <p>Sample code:
    *
@@ -8266,7 +9713,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueCommentRequest request =
    *       CreateIssueCommentRequest.newBuilder()
@@ -8288,7 +9735,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createIssueCommentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Creates an issue comment.
    *
    * <p>Sample code:
    *
@@ -8297,7 +9752,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueCommentRequest request =
    *       CreateIssueCommentRequest.newBuilder()
@@ -8327,7 +9782,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueCommentName name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]");
@@ -8339,7 +9794,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/repositories/{repository}/issues/{issue_id}/issueComments/{comment_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final IssueComment getIssueComment(IssueCommentName name) {
+  public final IssueComment getIssueComment(@Nullable IssueCommentName name) {
     GetIssueCommentRequest request =
         GetIssueCommentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getIssueComment(request);
@@ -8356,7 +9811,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]")
@@ -8385,7 +9840,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueCommentRequest request =
    *       GetIssueCommentRequest.newBuilder()
@@ -8407,7 +9862,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIssueComment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets an issue comment.
    *
    * <p>Sample code:
    *
@@ -8416,7 +9877,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueCommentRequest request =
    *       GetIssueCommentRequest.newBuilder()
@@ -8447,7 +9908,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   for (IssueComment element :
@@ -8461,7 +9922,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListIssueCommentsPagedResponse listIssueComments(IssueName parent) {
+  public final ListIssueCommentsPagedResponse listIssueComments(@Nullable IssueName parent) {
     ListIssueCommentsRequest request =
         ListIssueCommentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8480,7 +9941,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   for (IssueComment element :
@@ -8511,7 +9972,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssueCommentsRequest request =
    *       ListIssueCommentsRequest.newBuilder()
@@ -8545,7 +10006,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssueCommentsRequest request =
    *       ListIssueCommentsRequest.newBuilder()
@@ -8570,7 +10031,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists comments in an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIssueComments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists comments in an issue.
    *
    * <p>Sample code:
    *
@@ -8579,7 +10047,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssueCommentsRequest request =
    *       ListIssueCommentsRequest.newBuilder()
@@ -8613,6 +10081,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8620,7 +10098,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueComment issueComment = IssueComment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8634,7 +10112,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *     issue comment resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask.
    *     The special value "&#42;" means full replacement.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueComment, OperationMetadata> updateIssueCommentAsync(
       IssueComment issueComment, FieldMask updateMask) {
@@ -8650,6 +10127,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Updates an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8657,7 +10144,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueCommentRequest request =
    *       UpdateIssueCommentRequest.newBuilder()
@@ -8669,7 +10156,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueComment, OperationMetadata> updateIssueCommentAsync(
       UpdateIssueCommentRequest request) {
@@ -8678,7 +10164,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateIssueCommentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an issue comment.
    *
    * <p>Sample code:
    *
@@ -8687,7 +10182,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueCommentRequest request =
    *       UpdateIssueCommentRequest.newBuilder()
@@ -8708,7 +10203,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateIssueCommentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Updates an issue comment.
    *
    * <p>Sample code:
    *
@@ -8717,7 +10220,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueCommentRequest request =
    *       UpdateIssueCommentRequest.newBuilder()
@@ -8739,6 +10242,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8746,7 +10259,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueCommentName name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]");
@@ -8756,10 +10269,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue comment to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}/issueComments/{comment_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteIssueCommentAsync(
-      IssueCommentName name) {
+      @Nullable IssueCommentName name) {
     DeleteIssueCommentRequest request =
         DeleteIssueCommentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8771,6 +10283,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8778,7 +10300,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]")
@@ -8789,7 +10311,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    *
    * @param name Required. Name of the issue comment to delete. The format is
    *     `projects/{project_number}/locations/{location_id}/repositories/{repository_id}/issues/{issue_id}/issueComments/{comment_id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteIssueCommentAsync(String name) {
     DeleteIssueCommentRequest request =
@@ -8801,6 +10322,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
   /**
    * Deletes an issue comment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8808,7 +10339,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueCommentRequest request =
    *       DeleteIssueCommentRequest.newBuilder()
@@ -8822,7 +10353,6 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteIssueCommentAsync(
       DeleteIssueCommentRequest request) {
@@ -8831,7 +10361,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteIssueCommentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an issue comment.
    *
    * <p>Sample code:
    *
@@ -8840,7 +10379,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueCommentRequest request =
    *       DeleteIssueCommentRequest.newBuilder()
@@ -8863,7 +10402,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteIssueCommentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecureSourceManagerSettings}.
+   *
+   * <p>Deletes an issue comment.
    *
    * <p>Sample code:
    *
@@ -8872,7 +10419,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueCommentRequest request =
    *       DeleteIssueCommentRequest.newBuilder()
@@ -8897,9 +10444,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
-   * [ListLocationsRequest.name] field:
-   *
-   * <p>&#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
    * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
    * `name` follows the format`projects/{project}`, the method lists locations visible to
    * thatspecific project. This includes public, private, or otherproject-specific locations enabled
@@ -8916,7 +10462,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -8943,9 +10489,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
-   * [ListLocationsRequest.name] field:
-   *
-   * <p>&#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
    * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
    * `name` follows the format`projects/{project}`, the method lists locations visible to
    * thatspecific project. This includes public, private, or otherproject-specific locations enabled
@@ -8962,7 +10507,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -8987,12 +10532,18 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
-   * [ListLocationsRequest.name] field:
-   *
-   * <p>&#42; &#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
    * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
    * `name` follows the format`projects/{project}`, the method lists locations visible to
    * thatspecific project. This includes public, private, or otherproject-specific locations enabled
@@ -9009,7 +10560,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9049,7 +10600,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = secureSourceManagerClient.getLocation(request);
@@ -9065,7 +10616,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -9074,7 +10631,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -9101,7 +10658,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -9122,7 +10679,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -9133,7 +10696,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -9164,7 +10727,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -9184,7 +10747,13 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecureSourceManagerSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -9194,7 +10763,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -9228,7 +10797,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -9248,8 +10817,15 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecureSourceManagerSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -9262,7 +10838,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -9340,8 +10916,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListInstancesRequest, ListInstancesResponse, Instance, ListInstancesPage> {
 
     private ListInstancesPage(
-        PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
-        ListInstancesResponse response) {
+        @Nullable PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
+        @Nullable ListInstancesResponse response) {
       super(context, response);
     }
 
@@ -9351,14 +10927,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListInstancesPage createPage(
-        PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
-        ListInstancesResponse response) {
+        @Nullable PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
+        @Nullable ListInstancesResponse response) {
       return new ListInstancesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInstancesPage> createPageAsync(
-        PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
+        @Nullable PageContext<ListInstancesRequest, ListInstancesResponse, Instance> context,
         ApiFuture<ListInstancesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9372,7 +10948,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListInstancesPage,
           ListInstancesFixedSizeCollection> {
 
-    private ListInstancesFixedSizeCollection(List<ListInstancesPage> pages, int collectionSize) {
+    private ListInstancesFixedSizeCollection(
+        @Nullable List<ListInstancesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9382,7 +10959,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListInstancesFixedSizeCollection createCollection(
-        List<ListInstancesPage> pages, int collectionSize) {
+        @Nullable List<ListInstancesPage> pages, int collectionSize) {
       return new ListInstancesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9416,8 +10993,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListRepositoriesRequest, ListRepositoriesResponse, Repository, ListRepositoriesPage> {
 
     private ListRepositoriesPage(
-        PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository> context,
-        ListRepositoriesResponse response) {
+        @Nullable PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository>
+            context,
+        @Nullable ListRepositoriesResponse response) {
       super(context, response);
     }
 
@@ -9427,14 +11005,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListRepositoriesPage createPage(
-        PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository> context,
-        ListRepositoriesResponse response) {
+        @Nullable PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository>
+            context,
+        @Nullable ListRepositoriesResponse response) {
       return new ListRepositoriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRepositoriesPage> createPageAsync(
-        PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository> context,
+        @Nullable PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository>
+            context,
         ApiFuture<ListRepositoriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9449,7 +11029,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListRepositoriesFixedSizeCollection> {
 
     private ListRepositoriesFixedSizeCollection(
-        List<ListRepositoriesPage> pages, int collectionSize) {
+        @Nullable List<ListRepositoriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9459,7 +11039,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListRepositoriesFixedSizeCollection createCollection(
-        List<ListRepositoriesPage> pages, int collectionSize) {
+        @Nullable List<ListRepositoriesPage> pages, int collectionSize) {
       return new ListRepositoriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9486,8 +11066,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
       extends AbstractPage<ListHooksRequest, ListHooksResponse, Hook, ListHooksPage> {
 
     private ListHooksPage(
-        PageContext<ListHooksRequest, ListHooksResponse, Hook> context,
-        ListHooksResponse response) {
+        @Nullable PageContext<ListHooksRequest, ListHooksResponse, Hook> context,
+        @Nullable ListHooksResponse response) {
       super(context, response);
     }
 
@@ -9497,14 +11077,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListHooksPage createPage(
-        PageContext<ListHooksRequest, ListHooksResponse, Hook> context,
-        ListHooksResponse response) {
+        @Nullable PageContext<ListHooksRequest, ListHooksResponse, Hook> context,
+        @Nullable ListHooksResponse response) {
       return new ListHooksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListHooksPage> createPageAsync(
-        PageContext<ListHooksRequest, ListHooksResponse, Hook> context,
+        @Nullable PageContext<ListHooksRequest, ListHooksResponse, Hook> context,
         ApiFuture<ListHooksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9514,7 +11094,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListHooksRequest, ListHooksResponse, Hook, ListHooksPage, ListHooksFixedSizeCollection> {
 
-    private ListHooksFixedSizeCollection(List<ListHooksPage> pages, int collectionSize) {
+    private ListHooksFixedSizeCollection(@Nullable List<ListHooksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9524,7 +11104,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListHooksFixedSizeCollection createCollection(
-        List<ListHooksPage> pages, int collectionSize) {
+        @Nullable List<ListHooksPage> pages, int collectionSize) {
       return new ListHooksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9558,8 +11138,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListBranchRulesRequest, ListBranchRulesResponse, BranchRule, ListBranchRulesPage> {
 
     private ListBranchRulesPage(
-        PageContext<ListBranchRulesRequest, ListBranchRulesResponse, BranchRule> context,
-        ListBranchRulesResponse response) {
+        @Nullable PageContext<ListBranchRulesRequest, ListBranchRulesResponse, BranchRule> context,
+        @Nullable ListBranchRulesResponse response) {
       super(context, response);
     }
 
@@ -9569,14 +11149,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListBranchRulesPage createPage(
-        PageContext<ListBranchRulesRequest, ListBranchRulesResponse, BranchRule> context,
-        ListBranchRulesResponse response) {
+        @Nullable PageContext<ListBranchRulesRequest, ListBranchRulesResponse, BranchRule> context,
+        @Nullable ListBranchRulesResponse response) {
       return new ListBranchRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListBranchRulesPage> createPageAsync(
-        PageContext<ListBranchRulesRequest, ListBranchRulesResponse, BranchRule> context,
+        @Nullable PageContext<ListBranchRulesRequest, ListBranchRulesResponse, BranchRule> context,
         ApiFuture<ListBranchRulesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9591,7 +11171,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListBranchRulesFixedSizeCollection> {
 
     private ListBranchRulesFixedSizeCollection(
-        List<ListBranchRulesPage> pages, int collectionSize) {
+        @Nullable List<ListBranchRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9601,7 +11181,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListBranchRulesFixedSizeCollection createCollection(
-        List<ListBranchRulesPage> pages, int collectionSize) {
+        @Nullable List<ListBranchRulesPage> pages, int collectionSize) {
       return new ListBranchRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9635,8 +11215,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListPullRequestsRequest, ListPullRequestsResponse, PullRequest, ListPullRequestsPage> {
 
     private ListPullRequestsPage(
-        PageContext<ListPullRequestsRequest, ListPullRequestsResponse, PullRequest> context,
-        ListPullRequestsResponse response) {
+        @Nullable PageContext<ListPullRequestsRequest, ListPullRequestsResponse, PullRequest>
+            context,
+        @Nullable ListPullRequestsResponse response) {
       super(context, response);
     }
 
@@ -9646,14 +11227,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListPullRequestsPage createPage(
-        PageContext<ListPullRequestsRequest, ListPullRequestsResponse, PullRequest> context,
-        ListPullRequestsResponse response) {
+        @Nullable PageContext<ListPullRequestsRequest, ListPullRequestsResponse, PullRequest>
+            context,
+        @Nullable ListPullRequestsResponse response) {
       return new ListPullRequestsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPullRequestsPage> createPageAsync(
-        PageContext<ListPullRequestsRequest, ListPullRequestsResponse, PullRequest> context,
+        @Nullable PageContext<ListPullRequestsRequest, ListPullRequestsResponse, PullRequest>
+            context,
         ApiFuture<ListPullRequestsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9668,7 +11251,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListPullRequestsFixedSizeCollection> {
 
     private ListPullRequestsFixedSizeCollection(
-        List<ListPullRequestsPage> pages, int collectionSize) {
+        @Nullable List<ListPullRequestsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9678,7 +11261,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListPullRequestsFixedSizeCollection createCollection(
-        List<ListPullRequestsPage> pages, int collectionSize) {
+        @Nullable List<ListPullRequestsPage> pages, int collectionSize) {
       return new ListPullRequestsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9716,9 +11299,10 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListPullRequestFileDiffsPage> {
 
     private ListPullRequestFileDiffsPage(
-        PageContext<ListPullRequestFileDiffsRequest, ListPullRequestFileDiffsResponse, FileDiff>
+        @Nullable
+            PageContext<ListPullRequestFileDiffsRequest, ListPullRequestFileDiffsResponse, FileDiff>
             context,
-        ListPullRequestFileDiffsResponse response) {
+        @Nullable ListPullRequestFileDiffsResponse response) {
       super(context, response);
     }
 
@@ -9728,15 +11312,17 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListPullRequestFileDiffsPage createPage(
-        PageContext<ListPullRequestFileDiffsRequest, ListPullRequestFileDiffsResponse, FileDiff>
+        @Nullable
+            PageContext<ListPullRequestFileDiffsRequest, ListPullRequestFileDiffsResponse, FileDiff>
             context,
-        ListPullRequestFileDiffsResponse response) {
+        @Nullable ListPullRequestFileDiffsResponse response) {
       return new ListPullRequestFileDiffsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPullRequestFileDiffsPage> createPageAsync(
-        PageContext<ListPullRequestFileDiffsRequest, ListPullRequestFileDiffsResponse, FileDiff>
+        @Nullable
+            PageContext<ListPullRequestFileDiffsRequest, ListPullRequestFileDiffsResponse, FileDiff>
             context,
         ApiFuture<ListPullRequestFileDiffsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -9752,7 +11338,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListPullRequestFileDiffsFixedSizeCollection> {
 
     private ListPullRequestFileDiffsFixedSizeCollection(
-        List<ListPullRequestFileDiffsPage> pages, int collectionSize) {
+        @Nullable List<ListPullRequestFileDiffsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9762,7 +11348,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListPullRequestFileDiffsFixedSizeCollection createCollection(
-        List<ListPullRequestFileDiffsPage> pages, int collectionSize) {
+        @Nullable List<ListPullRequestFileDiffsPage> pages, int collectionSize) {
       return new ListPullRequestFileDiffsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9793,8 +11379,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
       extends AbstractPage<FetchTreeRequest, FetchTreeResponse, TreeEntry, FetchTreePage> {
 
     private FetchTreePage(
-        PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> context,
-        FetchTreeResponse response) {
+        @Nullable PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> context,
+        @Nullable FetchTreeResponse response) {
       super(context, response);
     }
 
@@ -9804,14 +11390,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected FetchTreePage createPage(
-        PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> context,
-        FetchTreeResponse response) {
+        @Nullable PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> context,
+        @Nullable FetchTreeResponse response) {
       return new FetchTreePage(context, response);
     }
 
     @Override
     public ApiFuture<FetchTreePage> createPageAsync(
-        PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> context,
+        @Nullable PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> context,
         ApiFuture<FetchTreeResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9825,7 +11411,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           FetchTreePage,
           FetchTreeFixedSizeCollection> {
 
-    private FetchTreeFixedSizeCollection(List<FetchTreePage> pages, int collectionSize) {
+    private FetchTreeFixedSizeCollection(@Nullable List<FetchTreePage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9835,8 +11421,73 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected FetchTreeFixedSizeCollection createCollection(
-        List<FetchTreePage> pages, int collectionSize) {
+        @Nullable List<FetchTreePage> pages, int collectionSize) {
       return new FetchTreeFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class FetchRefsPagedResponse
+      extends AbstractPagedListResponse<
+          FetchRefsRequest, FetchRefsResponse, Ref, FetchRefsPage, FetchRefsFixedSizeCollection> {
+
+    public static ApiFuture<FetchRefsPagedResponse> createAsync(
+        PageContext<FetchRefsRequest, FetchRefsResponse, Ref> context,
+        ApiFuture<FetchRefsResponse> futureResponse) {
+      ApiFuture<FetchRefsPage> futurePage =
+          FetchRefsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage, input -> new FetchRefsPagedResponse(input), MoreExecutors.directExecutor());
+    }
+
+    private FetchRefsPagedResponse(FetchRefsPage page) {
+      super(page, FetchRefsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class FetchRefsPage
+      extends AbstractPage<FetchRefsRequest, FetchRefsResponse, Ref, FetchRefsPage> {
+
+    private FetchRefsPage(
+        @Nullable PageContext<FetchRefsRequest, FetchRefsResponse, Ref> context,
+        @Nullable FetchRefsResponse response) {
+      super(context, response);
+    }
+
+    private static FetchRefsPage createEmptyPage() {
+      return new FetchRefsPage(null, null);
+    }
+
+    @Override
+    protected FetchRefsPage createPage(
+        @Nullable PageContext<FetchRefsRequest, FetchRefsResponse, Ref> context,
+        @Nullable FetchRefsResponse response) {
+      return new FetchRefsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<FetchRefsPage> createPageAsync(
+        @Nullable PageContext<FetchRefsRequest, FetchRefsResponse, Ref> context,
+        ApiFuture<FetchRefsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class FetchRefsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          FetchRefsRequest, FetchRefsResponse, Ref, FetchRefsPage, FetchRefsFixedSizeCollection> {
+
+    private FetchRefsFixedSizeCollection(@Nullable List<FetchRefsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static FetchRefsFixedSizeCollection createEmptyCollection() {
+      return new FetchRefsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected FetchRefsFixedSizeCollection createCollection(
+        @Nullable List<FetchRefsPage> pages, int collectionSize) {
+      return new FetchRefsFixedSizeCollection(pages, collectionSize);
     }
   }
 
@@ -9866,8 +11517,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
       extends AbstractPage<ListIssuesRequest, ListIssuesResponse, Issue, ListIssuesPage> {
 
     private ListIssuesPage(
-        PageContext<ListIssuesRequest, ListIssuesResponse, Issue> context,
-        ListIssuesResponse response) {
+        @Nullable PageContext<ListIssuesRequest, ListIssuesResponse, Issue> context,
+        @Nullable ListIssuesResponse response) {
       super(context, response);
     }
 
@@ -9877,14 +11528,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListIssuesPage createPage(
-        PageContext<ListIssuesRequest, ListIssuesResponse, Issue> context,
-        ListIssuesResponse response) {
+        @Nullable PageContext<ListIssuesRequest, ListIssuesResponse, Issue> context,
+        @Nullable ListIssuesResponse response) {
       return new ListIssuesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIssuesPage> createPageAsync(
-        PageContext<ListIssuesRequest, ListIssuesResponse, Issue> context,
+        @Nullable PageContext<ListIssuesRequest, ListIssuesResponse, Issue> context,
         ApiFuture<ListIssuesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9898,7 +11549,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListIssuesPage,
           ListIssuesFixedSizeCollection> {
 
-    private ListIssuesFixedSizeCollection(List<ListIssuesPage> pages, int collectionSize) {
+    private ListIssuesFixedSizeCollection(
+        @Nullable List<ListIssuesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9908,7 +11560,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListIssuesFixedSizeCollection createCollection(
-        List<ListIssuesPage> pages, int collectionSize) {
+        @Nullable List<ListIssuesPage> pages, int collectionSize) {
       return new ListIssuesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9947,10 +11599,11 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListPullRequestCommentsPage> {
 
     private ListPullRequestCommentsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPullRequestCommentsRequest, ListPullRequestCommentsResponse, PullRequestComment>
             context,
-        ListPullRequestCommentsResponse response) {
+        @Nullable ListPullRequestCommentsResponse response) {
       super(context, response);
     }
 
@@ -9960,16 +11613,18 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListPullRequestCommentsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPullRequestCommentsRequest, ListPullRequestCommentsResponse, PullRequestComment>
             context,
-        ListPullRequestCommentsResponse response) {
+        @Nullable ListPullRequestCommentsResponse response) {
       return new ListPullRequestCommentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPullRequestCommentsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPullRequestCommentsRequest, ListPullRequestCommentsResponse, PullRequestComment>
             context,
         ApiFuture<ListPullRequestCommentsResponse> futureResponse) {
@@ -9986,7 +11641,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListPullRequestCommentsFixedSizeCollection> {
 
     private ListPullRequestCommentsFixedSizeCollection(
-        List<ListPullRequestCommentsPage> pages, int collectionSize) {
+        @Nullable List<ListPullRequestCommentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9996,7 +11651,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListPullRequestCommentsFixedSizeCollection createCollection(
-        List<ListPullRequestCommentsPage> pages, int collectionSize) {
+        @Nullable List<ListPullRequestCommentsPage> pages, int collectionSize) {
       return new ListPullRequestCommentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10033,8 +11688,9 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListIssueCommentsPage> {
 
     private ListIssueCommentsPage(
-        PageContext<ListIssueCommentsRequest, ListIssueCommentsResponse, IssueComment> context,
-        ListIssueCommentsResponse response) {
+        @Nullable PageContext<ListIssueCommentsRequest, ListIssueCommentsResponse, IssueComment>
+            context,
+        @Nullable ListIssueCommentsResponse response) {
       super(context, response);
     }
 
@@ -10044,14 +11700,16 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListIssueCommentsPage createPage(
-        PageContext<ListIssueCommentsRequest, ListIssueCommentsResponse, IssueComment> context,
-        ListIssueCommentsResponse response) {
+        @Nullable PageContext<ListIssueCommentsRequest, ListIssueCommentsResponse, IssueComment>
+            context,
+        @Nullable ListIssueCommentsResponse response) {
       return new ListIssueCommentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListIssueCommentsPage> createPageAsync(
-        PageContext<ListIssueCommentsRequest, ListIssueCommentsResponse, IssueComment> context,
+        @Nullable PageContext<ListIssueCommentsRequest, ListIssueCommentsResponse, IssueComment>
+            context,
         ApiFuture<ListIssueCommentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10066,7 +11724,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListIssueCommentsFixedSizeCollection> {
 
     private ListIssueCommentsFixedSizeCollection(
-        List<ListIssueCommentsPage> pages, int collectionSize) {
+        @Nullable List<ListIssueCommentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10076,7 +11734,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListIssueCommentsFixedSizeCollection createCollection(
-        List<ListIssueCommentsPage> pages, int collectionSize) {
+        @Nullable List<ListIssueCommentsPage> pages, int collectionSize) {
       return new ListIssueCommentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10110,8 +11768,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -10121,14 +11779,14 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10142,7 +11800,8 @@ public class SecureSourceManagerClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10152,7 +11811,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

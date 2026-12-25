@@ -9,6 +9,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -20,7 +21,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NestedMessageServiceClient nestedMessageServiceClient =
  *     NestedMessageServiceClient.create()) {
  *   Outer.Middle request = Outer.Middle.newBuilder().setX(120).build();
@@ -58,8 +59,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NestedMessageServiceSettings
  * to create(). For example:
@@ -71,13 +73,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NestedMessageServiceSettings nestedMessageServiceSettings =
  *     NestedMessageServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NestedMessageServiceClient nestedMessageServiceClient =
  *     NestedMessageServiceClient.create(nestedMessageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nestedMessageServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -87,11 +92,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NestedMessageServiceSettings nestedMessageServiceSettings =
  *     NestedMessageServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NestedMessageServiceClient nestedMessageServiceClient =
  *     NestedMessageServiceClient.create(nestedMessageServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nestedMessageServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -99,7 +107,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NestedMessageServiceClient implements BackgroundResource {
-  private final NestedMessageServiceSettings settings;
+  private final @Nullable NestedMessageServiceSettings settings;
   private final NestedMessageServiceStub stub;
 
   /** Constructs an instance of NestedMessageServiceClient with default settings. */
@@ -139,7 +147,7 @@ public class NestedMessageServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final NestedMessageServiceSettings getSettings() {
+  public final @Nullable NestedMessageServiceSettings getSettings() {
     return settings;
   }
 
@@ -156,7 +164,7 @@ public class NestedMessageServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NestedMessageServiceClient nestedMessageServiceClient =
    *     NestedMessageServiceClient.create()) {
    *   Outer.Middle request = Outer.Middle.newBuilder().setX(120).build();
@@ -173,14 +181,21 @@ public class NestedMessageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sample code:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code nestedMessageMethod(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NestedMessageServiceSettings}.
+   *
+   * <p>Sample code:
    *
    * <pre>{@code
    * // This snippet has been automatically generated and should be regarded as a code template only.
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NestedMessageServiceClient nestedMessageServiceClient =
    *     NestedMessageServiceClient.create()) {
    *   Outer.Middle request = Outer.Middle.newBuilder().setX(120).build();

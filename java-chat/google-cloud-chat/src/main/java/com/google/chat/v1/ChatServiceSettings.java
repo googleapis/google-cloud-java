@@ -19,12 +19,15 @@ package com.google.chat.v1;
 import static com.google.chat.v1.ChatServiceClient.FindGroupChatsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListCustomEmojisPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMembershipsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListMessagePinsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListReactionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
 import com.google.api.core.ApiFunction;
@@ -45,6 +48,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,8 +65,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createMessage:
  *
  * <pre>{@code
@@ -70,7 +74,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ChatServiceSettings.Builder chatServiceSettingsBuilder = ChatServiceSettings.newBuilder();
  * chatServiceSettingsBuilder
  *     .createMessageSettings()
@@ -91,9 +95,8 @@ import org.jspecify.annotations.NullMarked;
  * ChatServiceSettings chatServiceSettings = chatServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -135,6 +138,42 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
   /** Returns the object with the settings used for calls to deleteMessage. */
   public UnaryCallSettings<DeleteMessageRequest, Empty> deleteMessageSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).deleteMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to searchMessages. */
+  public PagedCallSettings<
+          SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
+      searchMessagesSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).searchMessagesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createStreamMessage. */
+  public UnaryCallSettings<CreateStreamMessageRequest, StreamMessage>
+      createStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).createStreamMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to appendStreamMessageContent. */
+  public UnaryCallSettings<AppendStreamMessageContentRequest, StreamMessage>
+      appendStreamMessageContentSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).appendStreamMessageContentSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateStreamMessage. */
+  public UnaryCallSettings<UpdateStreamMessageRequest, StreamMessage>
+      updateStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).updateStreamMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to commitStreamMessage. */
+  public UnaryCallSettings<CommitStreamMessageRequest, CommitStreamMessageResponse>
+      commitStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).commitStreamMessageSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteStreamMessage. */
+  public UnaryCallSettings<DeleteStreamMessageRequest, Empty> deleteStreamMessageSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).deleteStreamMessageSettings();
   }
 
   /** Returns the object with the settings used for calls to getAttachment. */
@@ -234,6 +273,23 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     return ((ChatServiceStubSettings) getStubSettings()).deleteReactionSettings();
   }
 
+  /** Returns the object with the settings used for calls to listMessagePins. */
+  public PagedCallSettings<
+          ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+      listMessagePinsSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).listMessagePinsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to createMessagePin. */
+  public UnaryCallSettings<CreateMessagePinRequest, MessagePin> createMessagePinSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).createMessagePinSettings();
+  }
+
+  /** Returns the object with the settings used for calls to deleteMessagePin. */
+  public UnaryCallSettings<DeleteMessagePinRequest, Empty> deleteMessagePinSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).deleteMessagePinSettings();
+  }
+
   /** Returns the object with the settings used for calls to createCustomEmoji. */
   public UnaryCallSettings<CreateCustomEmojiRequest, CustomEmoji> createCustomEmojiSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).createCustomEmojiSettings();
@@ -267,10 +323,57 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     return ((ChatServiceStubSettings) getStubSettings()).updateSpaceReadStateSettings();
   }
 
+  /** Returns the object with the settings used for calls to updateThreadReadState. */
+  public UnaryCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).updateThreadReadStateSettings();
+  }
+
   /** Returns the object with the settings used for calls to getThreadReadState. */
   public UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings() {
     return ((ChatServiceStubSettings) getStubSettings()).getThreadReadStateSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getThread. */
+  public UnaryCallSettings<GetThreadRequest, Thread> getThreadSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).getThreadSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateThread. */
+  public UnaryCallSettings<UpdateThreadRequest, Thread> updateThreadSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).updateThreadSettings();
+  }
+
+  /** Returns the object with the settings used for calls to listThreads. */
+  public PagedCallSettings<ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+      listThreadsSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).listThreadsSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getAvailability. */
+  public UnaryCallSettings<GetAvailabilityRequest, Availability> getAvailabilitySettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).getAvailabilitySettings();
+  }
+
+  /** Returns the object with the settings used for calls to markAsActive. */
+  public UnaryCallSettings<MarkAsActiveRequest, Availability> markAsActiveSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).markAsActiveSettings();
+  }
+
+  /** Returns the object with the settings used for calls to markAsAway. */
+  public UnaryCallSettings<MarkAsAwayRequest, Availability> markAsAwaySettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).markAsAwaySettings();
+  }
+
+  /** Returns the object with the settings used for calls to markAsDoNotDisturb. */
+  public UnaryCallSettings<MarkAsDoNotDisturbRequest, Availability> markAsDoNotDisturbSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).markAsDoNotDisturbSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateAvailability. */
+  public UnaryCallSettings<UpdateAvailabilityRequest, Availability> updateAvailabilitySettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).updateAvailabilitySettings();
   }
 
   /** Returns the object with the settings used for calls to getSpaceEvent. */
@@ -337,6 +440,12 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     return ((ChatServiceStubSettings) getStubSettings()).moveSectionItemSettings();
   }
 
+  /** Returns the object with the settings used for calls to replaceMessageCards. */
+  public UnaryCallSettings<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+      replaceMessageCardsSettings() {
+    return ((ChatServiceStubSettings) getStubSettings()).replaceMessageCardsSettings();
+  }
+
   public static final ChatServiceSettings create(ChatServiceStubSettings stub) throws IOException {
     return new ChatServiceSettings.Builder(stub.toBuilder()).build();
   }
@@ -392,7 +501,7 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -412,7 +521,7 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(ChatServiceStubSettings.newBuilder(clientContext));
     }
 
@@ -485,6 +594,43 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     /** Returns the builder for the settings used for calls to deleteMessage. */
     public UnaryCallSettings.Builder<DeleteMessageRequest, Empty> deleteMessageSettings() {
       return getStubSettingsBuilder().deleteMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to searchMessages. */
+    public PagedCallSettings.Builder<
+            SearchMessagesRequest, SearchMessagesResponse, SearchMessagesPagedResponse>
+        searchMessagesSettings() {
+      return getStubSettingsBuilder().searchMessagesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createStreamMessage. */
+    public UnaryCallSettings.Builder<CreateStreamMessageRequest, StreamMessage>
+        createStreamMessageSettings() {
+      return getStubSettingsBuilder().createStreamMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to appendStreamMessageContent. */
+    public UnaryCallSettings.Builder<AppendStreamMessageContentRequest, StreamMessage>
+        appendStreamMessageContentSettings() {
+      return getStubSettingsBuilder().appendStreamMessageContentSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateStreamMessage. */
+    public UnaryCallSettings.Builder<UpdateStreamMessageRequest, StreamMessage>
+        updateStreamMessageSettings() {
+      return getStubSettingsBuilder().updateStreamMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to commitStreamMessage. */
+    public UnaryCallSettings.Builder<CommitStreamMessageRequest, CommitStreamMessageResponse>
+        commitStreamMessageSettings() {
+      return getStubSettingsBuilder().commitStreamMessageSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteStreamMessage. */
+    public UnaryCallSettings.Builder<DeleteStreamMessageRequest, Empty>
+        deleteStreamMessageSettings() {
+      return getStubSettingsBuilder().deleteStreamMessageSettings();
     }
 
     /** Returns the builder for the settings used for calls to getAttachment. */
@@ -589,6 +735,24 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
       return getStubSettingsBuilder().deleteReactionSettings();
     }
 
+    /** Returns the builder for the settings used for calls to listMessagePins. */
+    public PagedCallSettings.Builder<
+            ListMessagePinsRequest, ListMessagePinsResponse, ListMessagePinsPagedResponse>
+        listMessagePinsSettings() {
+      return getStubSettingsBuilder().listMessagePinsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to createMessagePin. */
+    public UnaryCallSettings.Builder<CreateMessagePinRequest, MessagePin>
+        createMessagePinSettings() {
+      return getStubSettingsBuilder().createMessagePinSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to deleteMessagePin. */
+    public UnaryCallSettings.Builder<DeleteMessagePinRequest, Empty> deleteMessagePinSettings() {
+      return getStubSettingsBuilder().deleteMessagePinSettings();
+    }
+
     /** Returns the builder for the settings used for calls to createCustomEmoji. */
     public UnaryCallSettings.Builder<CreateCustomEmojiRequest, CustomEmoji>
         createCustomEmojiSettings() {
@@ -624,10 +788,61 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
       return getStubSettingsBuilder().updateSpaceReadStateSettings();
     }
 
+    /** Returns the builder for the settings used for calls to updateThreadReadState. */
+    public UnaryCallSettings.Builder<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateSettings() {
+      return getStubSettingsBuilder().updateThreadReadStateSettings();
+    }
+
     /** Returns the builder for the settings used for calls to getThreadReadState. */
     public UnaryCallSettings.Builder<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateSettings() {
       return getStubSettingsBuilder().getThreadReadStateSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getThread. */
+    public UnaryCallSettings.Builder<GetThreadRequest, Thread> getThreadSettings() {
+      return getStubSettingsBuilder().getThreadSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateThread. */
+    public UnaryCallSettings.Builder<UpdateThreadRequest, Thread> updateThreadSettings() {
+      return getStubSettingsBuilder().updateThreadSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to listThreads. */
+    public PagedCallSettings.Builder<
+            ListThreadsRequest, ListThreadsResponse, ListThreadsPagedResponse>
+        listThreadsSettings() {
+      return getStubSettingsBuilder().listThreadsSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getAvailability. */
+    public UnaryCallSettings.Builder<GetAvailabilityRequest, Availability>
+        getAvailabilitySettings() {
+      return getStubSettingsBuilder().getAvailabilitySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to markAsActive. */
+    public UnaryCallSettings.Builder<MarkAsActiveRequest, Availability> markAsActiveSettings() {
+      return getStubSettingsBuilder().markAsActiveSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to markAsAway. */
+    public UnaryCallSettings.Builder<MarkAsAwayRequest, Availability> markAsAwaySettings() {
+      return getStubSettingsBuilder().markAsAwaySettings();
+    }
+
+    /** Returns the builder for the settings used for calls to markAsDoNotDisturb. */
+    public UnaryCallSettings.Builder<MarkAsDoNotDisturbRequest, Availability>
+        markAsDoNotDisturbSettings() {
+      return getStubSettingsBuilder().markAsDoNotDisturbSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateAvailability. */
+    public UnaryCallSettings.Builder<UpdateAvailabilityRequest, Availability>
+        updateAvailabilitySettings() {
+      return getStubSettingsBuilder().updateAvailabilitySettings();
     }
 
     /** Returns the builder for the settings used for calls to getSpaceEvent. */
@@ -694,6 +909,12 @@ public class ChatServiceSettings extends ClientSettings<ChatServiceSettings> {
     public UnaryCallSettings.Builder<MoveSectionItemRequest, MoveSectionItemResponse>
         moveSectionItemSettings() {
       return getStubSettingsBuilder().moveSectionItemSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to replaceMessageCards. */
+    public UnaryCallSettings.Builder<ReplaceMessageCardsRequest, ReplaceMessageCardsResponse>
+        replaceMessageCardsSettings() {
+      return getStubSettingsBuilder().replaceMessageCardsSettings();
     }
 
     @Override

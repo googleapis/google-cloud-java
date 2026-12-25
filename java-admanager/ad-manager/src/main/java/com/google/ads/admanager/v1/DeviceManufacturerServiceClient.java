@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
  *     DeviceManufacturerServiceClient.create()) {
  *   DeviceManufacturerName name =
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetDeviceManufacturer</td>
- *      <td><p> API to retrieve a `DeviceManufacturer` object.</td>
+ *      <td><p> Retrieves a `DeviceManufacturer` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -86,7 +87,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListDeviceManufacturers</td>
- *      <td><p> API to retrieve a list of `DeviceManufacturer` objects.</td>
+ *      <td><p> Lists `DeviceManufacturer` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -109,8 +110,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DeviceManufacturerServiceSettings to create(). For example:
@@ -122,13 +124,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeviceManufacturerServiceSettings deviceManufacturerServiceSettings =
  *     DeviceManufacturerServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeviceManufacturerServiceClient deviceManufacturerServiceClient =
  *     DeviceManufacturerServiceClient.create(deviceManufacturerServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceManufacturerServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -138,11 +143,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeviceManufacturerServiceSettings deviceManufacturerServiceSettings =
  *     DeviceManufacturerServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeviceManufacturerServiceClient deviceManufacturerServiceClient =
  *     DeviceManufacturerServiceClient.create(deviceManufacturerServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deviceManufacturerServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -150,7 +158,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DeviceManufacturerServiceClient implements BackgroundResource {
-  private final DeviceManufacturerServiceSettings settings;
+  private final @Nullable DeviceManufacturerServiceSettings settings;
   private final DeviceManufacturerServiceStub stub;
 
   /** Constructs an instance of DeviceManufacturerServiceClient with default settings. */
@@ -192,7 +200,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DeviceManufacturerServiceSettings getSettings() {
+  public final @Nullable DeviceManufacturerServiceSettings getSettings() {
     return settings;
   }
 
@@ -202,7 +210,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceManufacturer` object.
+   * Retrieves a `DeviceManufacturer` object.
    *
    * <p>Sample code:
    *
@@ -211,7 +219,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   DeviceManufacturerName name =
@@ -224,7 +232,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    *     `networks/{network_code}/deviceManufacturers/{device_manufacturer_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DeviceManufacturer getDeviceManufacturer(DeviceManufacturerName name) {
+  public final DeviceManufacturer getDeviceManufacturer(@Nullable DeviceManufacturerName name) {
     GetDeviceManufacturerRequest request =
         GetDeviceManufacturerRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -234,7 +242,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceManufacturer` object.
+   * Retrieves a `DeviceManufacturer` object.
    *
    * <p>Sample code:
    *
@@ -243,7 +251,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   String name = DeviceManufacturerName.of("[NETWORK_CODE]", "[DEVICE_MANUFACTURER]").toString();
@@ -263,7 +271,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceManufacturer` object.
+   * Retrieves a `DeviceManufacturer` object.
    *
    * <p>Sample code:
    *
@@ -272,7 +280,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   GetDeviceManufacturerRequest request =
@@ -293,7 +301,14 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `DeviceManufacturer` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeviceManufacturer(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManufacturerServiceSettings}.
+   *
+   * <p>Retrieves a `DeviceManufacturer` object.
    *
    * <p>Sample code:
    *
@@ -302,7 +317,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   GetDeviceManufacturerRequest request =
@@ -324,7 +339,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceManufacturer` objects.
+   * Lists `DeviceManufacturer` objects.
    *
    * <p>Sample code:
    *
@@ -333,7 +348,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -348,7 +363,8 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDeviceManufacturersPagedResponse listDeviceManufacturers(NetworkName parent) {
+  public final ListDeviceManufacturersPagedResponse listDeviceManufacturers(
+      @Nullable NetworkName parent) {
     ListDeviceManufacturersRequest request =
         ListDeviceManufacturersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -358,7 +374,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceManufacturer` objects.
+   * Lists `DeviceManufacturer` objects.
    *
    * <p>Sample code:
    *
@@ -367,7 +383,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -390,7 +406,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceManufacturer` objects.
+   * Lists `DeviceManufacturer` objects.
    *
    * <p>Sample code:
    *
@@ -399,7 +415,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   ListDeviceManufacturersRequest request =
@@ -428,7 +444,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceManufacturer` objects.
+   * Lists `DeviceManufacturer` objects.
    *
    * <p>Sample code:
    *
@@ -437,7 +453,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   ListDeviceManufacturersRequest request =
@@ -467,7 +483,14 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `DeviceManufacturer` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeviceManufacturers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeviceManufacturerServiceSettings}.
+   *
+   * <p>Lists `DeviceManufacturer` objects.
    *
    * <p>Sample code:
    *
@@ -476,7 +499,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
    *     DeviceManufacturerServiceClient.create()) {
    *   ListDeviceManufacturersRequest request =
@@ -573,10 +596,11 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
           ListDeviceManufacturersPage> {
 
     private ListDeviceManufacturersPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeviceManufacturersRequest, ListDeviceManufacturersResponse, DeviceManufacturer>
             context,
-        ListDeviceManufacturersResponse response) {
+        @Nullable ListDeviceManufacturersResponse response) {
       super(context, response);
     }
 
@@ -586,16 +610,18 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeviceManufacturersPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeviceManufacturersRequest, ListDeviceManufacturersResponse, DeviceManufacturer>
             context,
-        ListDeviceManufacturersResponse response) {
+        @Nullable ListDeviceManufacturersResponse response) {
       return new ListDeviceManufacturersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDeviceManufacturersPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDeviceManufacturersRequest, ListDeviceManufacturersResponse, DeviceManufacturer>
             context,
         ApiFuture<ListDeviceManufacturersResponse> futureResponse) {
@@ -612,7 +638,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
           ListDeviceManufacturersFixedSizeCollection> {
 
     private ListDeviceManufacturersFixedSizeCollection(
-        List<ListDeviceManufacturersPage> pages, int collectionSize) {
+        @Nullable List<ListDeviceManufacturersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -622,7 +648,7 @@ public class DeviceManufacturerServiceClient implements BackgroundResource {
 
     @Override
     protected ListDeviceManufacturersFixedSizeCollection createCollection(
-        List<ListDeviceManufacturersPage> pages, int collectionSize) {
+        @Nullable List<ListDeviceManufacturersPage> pages, int collectionSize) {
       return new ListDeviceManufacturersFixedSizeCollection(pages, collectionSize);
     }
   }

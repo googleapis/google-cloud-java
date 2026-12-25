@@ -69,6 +69,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -88,12 +89,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
  *   GetDocumentRequest request =
  *       GetDocumentRequest.newBuilder()
  *           .setName("name3373707")
  *           .setMask(DocumentMask.newBuilder().build())
+ *           .setRequestOptions(RequestOptions.newBuilder().build())
  *           .build();
  *   Document response = firestoreClient.getDocument(request);
  * }
@@ -361,8 +363,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FirestoreSettings to create().
  * For example:
@@ -374,12 +377,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FirestoreSettings firestoreSettings =
  *     FirestoreSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FirestoreClient firestoreClient = FirestoreClient.create(firestoreSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -389,10 +395,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FirestoreSettings firestoreSettings =
  *     FirestoreSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FirestoreClient firestoreClient = FirestoreClient.create(firestoreSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -403,9 +412,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FirestoreSettings firestoreSettings = FirestoreSettings.newHttpJsonBuilder().build();
  * FirestoreClient firestoreClient = FirestoreClient.create(firestoreSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -413,7 +424,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class FirestoreClient implements BackgroundResource {
-  private final FirestoreSettings settings;
+  private final @Nullable FirestoreSettings settings;
   private final FirestoreStub stub;
 
   /** Constructs an instance of FirestoreClient with default settings. */
@@ -451,7 +462,7 @@ public class FirestoreClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final FirestoreSettings getSettings() {
+  public final @Nullable FirestoreSettings getSettings() {
     return settings;
   }
 
@@ -470,12 +481,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   GetDocumentRequest request =
    *       GetDocumentRequest.newBuilder()
    *           .setName("name3373707")
    *           .setMask(DocumentMask.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   Document response = firestoreClient.getDocument(request);
    * }
@@ -490,7 +502,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single document.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Gets a single document.
    *
    * <p>Sample code:
    *
@@ -499,12 +517,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   GetDocumentRequest request =
    *       GetDocumentRequest.newBuilder()
    *           .setName("name3373707")
    *           .setMask(DocumentMask.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Document> future = firestoreClient.getDocumentCallable().futureCall(request);
    *   // Do something.
@@ -527,7 +546,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ListDocumentsRequest request =
    *       ListDocumentsRequest.newBuilder()
@@ -538,6 +557,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setMask(DocumentMask.newBuilder().build())
    *           .setShowMissing(true)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   for (Document element : firestoreClient.listDocuments(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -563,7 +583,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ListDocumentsRequest request =
    *       ListDocumentsRequest.newBuilder()
@@ -574,6 +594,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setMask(DocumentMask.newBuilder().build())
    *           .setShowMissing(true)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Document> future = firestoreClient.listDocumentsPagedCallable().futureCall(request);
    *   // Do something.
@@ -590,7 +611,14 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists documents.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDocuments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreSettings}.
+   *
+   * <p>Lists documents.
    *
    * <p>Sample code:
    *
@@ -599,7 +627,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ListDocumentsRequest request =
    *       ListDocumentsRequest.newBuilder()
@@ -610,6 +638,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setMask(DocumentMask.newBuilder().build())
    *           .setShowMissing(true)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   while (true) {
    *     ListDocumentsResponse response = firestoreClient.listDocumentsCallable().call(request);
@@ -641,7 +670,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   Document document = Document.newBuilder().build();
    *   DocumentMask updateMask = DocumentMask.newBuilder().build();
@@ -675,7 +704,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   UpdateDocumentRequest request =
    *       UpdateDocumentRequest.newBuilder()
@@ -683,6 +712,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setUpdateMask(DocumentMask.newBuilder().build())
    *           .setMask(DocumentMask.newBuilder().build())
    *           .setCurrentDocument(Precondition.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   Document response = firestoreClient.updateDocument(request);
    * }
@@ -697,7 +727,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates or inserts a document.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Updates or inserts a document.
    *
    * <p>Sample code:
    *
@@ -706,7 +742,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   UpdateDocumentRequest request =
    *       UpdateDocumentRequest.newBuilder()
@@ -714,6 +750,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setUpdateMask(DocumentMask.newBuilder().build())
    *           .setMask(DocumentMask.newBuilder().build())
    *           .setCurrentDocument(Precondition.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Document> future = firestoreClient.updateDocumentCallable().futureCall(request);
    *   // Do something.
@@ -736,7 +773,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   String name = "name3373707";
    *   firestoreClient.deleteDocument(name);
@@ -763,12 +800,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   DeleteDocumentRequest request =
    *       DeleteDocumentRequest.newBuilder()
    *           .setName("name3373707")
    *           .setCurrentDocument(Precondition.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   firestoreClient.deleteDocument(request);
    * }
@@ -783,7 +821,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a document.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Deletes a document.
    *
    * <p>Sample code:
    *
@@ -792,12 +836,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   DeleteDocumentRequest request =
    *       DeleteDocumentRequest.newBuilder()
    *           .setName("name3373707")
    *           .setCurrentDocument(Precondition.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Empty> future = firestoreClient.deleteDocumentCallable().futureCall(request);
    *   // Do something.
@@ -823,13 +868,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BatchGetDocumentsRequest request =
    *       BatchGetDocumentsRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .addAllDocuments(new ArrayList<String>())
    *           .setMask(DocumentMask.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ServerStream<BatchGetDocumentsResponse> stream =
    *       firestoreClient.batchGetDocumentsCallable().call(request);
@@ -855,7 +901,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   String database = "database1789464955";
    *   BeginTransactionResponse response = firestoreClient.beginTransaction(database);
@@ -883,12 +929,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BeginTransactionRequest request =
    *       BeginTransactionRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .setOptions(TransactionOptions.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   BeginTransactionResponse response = firestoreClient.beginTransaction(request);
    * }
@@ -903,7 +950,14 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a new transaction.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code beginTransaction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreSettings}.
+   *
+   * <p>Starts a new transaction.
    *
    * <p>Sample code:
    *
@@ -912,12 +966,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BeginTransactionRequest request =
    *       BeginTransactionRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .setOptions(TransactionOptions.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<BeginTransactionResponse> future =
    *       firestoreClient.beginTransactionCallable().futureCall(request);
@@ -942,7 +997,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   String database = "database1789464955";
    *   List<Write> writes = new ArrayList<>();
@@ -973,13 +1028,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   CommitRequest request =
    *       CommitRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .addAllWrites(new ArrayList<Write>())
    *           .setTransaction(ByteString.EMPTY)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   CommitResponse response = firestoreClient.commit(request);
    * }
@@ -994,7 +1050,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Commits a transaction, while optionally updating documents.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code commit(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Commits a transaction, while optionally updating documents.
    *
    * <p>Sample code:
    *
@@ -1003,13 +1065,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   CommitRequest request =
    *       CommitRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .addAllWrites(new ArrayList<Write>())
    *           .setTransaction(ByteString.EMPTY)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<CommitResponse> future = firestoreClient.commitCallable().futureCall(request);
    *   // Do something.
@@ -1032,7 +1095,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   String database = "database1789464955";
    *   ByteString transaction = ByteString.EMPTY;
@@ -1062,12 +1125,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   RollbackRequest request =
    *       RollbackRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .setTransaction(ByteString.EMPTY)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   firestoreClient.rollback(request);
    * }
@@ -1082,7 +1146,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a transaction.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rollback(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Rolls back a transaction.
    *
    * <p>Sample code:
    *
@@ -1091,12 +1161,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   RollbackRequest request =
    *       RollbackRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .setTransaction(ByteString.EMPTY)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Empty> future = firestoreClient.rollbackCallable().futureCall(request);
    *   // Do something.
@@ -1119,12 +1190,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   RunQueryRequest request =
    *       RunQueryRequest.newBuilder()
    *           .setParent("parent-995424086")
    *           .setExplainOptions(ExplainOptions.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ServerStream<RunQueryResponse> stream = firestoreClient.runQueryCallable().call(request);
    *   for (RunQueryResponse response : stream) {
@@ -1148,12 +1220,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ExecutePipelineRequest request =
    *       ExecutePipelineRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .setAutoCommitTransaction(true)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ServerStream<ExecutePipelineResponse> stream =
    *       firestoreClient.executePipelineCallable().call(request);
@@ -1189,12 +1262,13 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   RunAggregationQueryRequest request =
    *       RunAggregationQueryRequest.newBuilder()
    *           .setParent("parent-995424086")
    *           .setExplainOptions(ExplainOptions.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ServerStream<RunAggregationQueryResponse> stream =
    *       firestoreClient.runAggregationQueryCallable().call(request);
@@ -1222,7 +1296,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   PartitionQueryRequest request =
    *       PartitionQueryRequest.newBuilder()
@@ -1230,6 +1304,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setPartitionCount(-1738969222)
    *           .setPageToken("pageToken873572522")
    *           .setPageSize(883849137)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   for (Cursor element : firestoreClient.partitionQuery(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1257,7 +1332,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   PartitionQueryRequest request =
    *       PartitionQueryRequest.newBuilder()
@@ -1265,6 +1340,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setPartitionCount(-1738969222)
    *           .setPageToken("pageToken873572522")
    *           .setPageSize(883849137)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Cursor> future = firestoreClient.partitionQueryPagedCallable().futureCall(request);
    *   // Do something.
@@ -1281,7 +1357,14 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Partitions a query by returning partition cursors that can be used to run the query in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code partitionQuery(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreSettings}.
+   *
+   * <p>Partitions a query by returning partition cursors that can be used to run the query in
    * parallel. The returned partition cursors are split points that can be used by RunQuery as
    * starting/end points for the query results.
    *
@@ -1292,7 +1375,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   PartitionQueryRequest request =
    *       PartitionQueryRequest.newBuilder()
@@ -1300,6 +1383,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setPartitionCount(-1738969222)
    *           .setPageToken("pageToken873572522")
    *           .setPageSize(883849137)
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   while (true) {
    *     PartitionQueryResponse response = firestoreClient.partitionQueryCallable().call(request);
@@ -1333,7 +1417,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BidiStream<WriteRequest, WriteResponse> bidiStream = firestoreClient.writeCallable().call();
    *   WriteRequest request =
@@ -1343,6 +1427,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .addAllWrites(new ArrayList<Write>())
    *           .setStreamToken(ByteString.EMPTY)
    *           .putAllLabels(new HashMap<String, String>())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   bidiStream.send(request);
    *   for (WriteResponse response : bidiStream) {
@@ -1366,7 +1451,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BidiStream<ListenRequest, ListenResponse> bidiStream =
    *       firestoreClient.listenCallable().call();
@@ -1374,6 +1459,7 @@ public class FirestoreClient implements BackgroundResource {
    *       ListenRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .putAllLabels(new HashMap<String, String>())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   bidiStream.send(request);
    *   for (ListenResponse response : bidiStream) {
@@ -1397,7 +1483,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   String parent = "parent-995424086";
    *   for (String element : firestoreClient.listCollectionIds(parent).iterateAll()) {
@@ -1430,13 +1516,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ListCollectionIdsRequest request =
    *       ListCollectionIdsRequest.newBuilder()
    *           .setParent("parent-995424086")
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   for (String element : firestoreClient.listCollectionIds(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1462,13 +1549,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ListCollectionIdsRequest request =
    *       ListCollectionIdsRequest.newBuilder()
    *           .setParent("parent-995424086")
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<String> future =
    *       firestoreClient.listCollectionIdsPagedCallable().futureCall(request);
@@ -1486,7 +1574,14 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the collection IDs underneath a document.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCollectionIds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FirestoreSettings}.
+   *
+   * <p>Lists all the collection IDs underneath a document.
    *
    * <p>Sample code:
    *
@@ -1495,13 +1590,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   ListCollectionIdsRequest request =
    *       ListCollectionIdsRequest.newBuilder()
    *           .setParent("parent-995424086")
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   while (true) {
    *     ListCollectionIdsResponse response =
@@ -1543,13 +1639,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BatchWriteRequest request =
    *       BatchWriteRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .addAllWrites(new ArrayList<Write>())
    *           .putAllLabels(new HashMap<String, String>())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   BatchWriteResponse response = firestoreClient.batchWrite(request);
    * }
@@ -1564,7 +1661,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Applies a batch of write operations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchWrite(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Applies a batch of write operations.
    *
    * <p>The BatchWrite method does not apply the write operations atomically and can apply them out
    * of order. Method does not allow more than one write per document. Each write succeeds or fails
@@ -1581,13 +1684,14 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   BatchWriteRequest request =
    *       BatchWriteRequest.newBuilder()
    *           .setDatabase("database1789464955")
    *           .addAllWrites(new ArrayList<Write>())
    *           .putAllLabels(new HashMap<String, String>())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<BatchWriteResponse> future =
    *       firestoreClient.batchWriteCallable().futureCall(request);
@@ -1611,7 +1715,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   CreateDocumentRequest request =
    *       CreateDocumentRequest.newBuilder()
@@ -1620,6 +1724,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setDocumentId("documentId-814940266")
    *           .setDocument(Document.newBuilder().build())
    *           .setMask(DocumentMask.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   Document response = firestoreClient.createDocument(request);
    * }
@@ -1634,7 +1739,13 @@ public class FirestoreClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new document.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FirestoreSettings}.
+   *
+   * <p>Creates a new document.
    *
    * <p>Sample code:
    *
@@ -1643,7 +1754,7 @@ public class FirestoreClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreClient firestoreClient = FirestoreClient.create()) {
    *   CreateDocumentRequest request =
    *       CreateDocumentRequest.newBuilder()
@@ -1652,6 +1763,7 @@ public class FirestoreClient implements BackgroundResource {
    *           .setDocumentId("documentId-814940266")
    *           .setDocument(Document.newBuilder().build())
    *           .setMask(DocumentMask.newBuilder().build())
+   *           .setRequestOptions(RequestOptions.newBuilder().build())
    *           .build();
    *   ApiFuture<Document> future = firestoreClient.createDocumentCallable().futureCall(request);
    *   // Do something.
@@ -1722,8 +1834,8 @@ public class FirestoreClient implements BackgroundResource {
           ListDocumentsRequest, ListDocumentsResponse, Document, ListDocumentsPage> {
 
     private ListDocumentsPage(
-        PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
-        ListDocumentsResponse response) {
+        @Nullable PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
+        @Nullable ListDocumentsResponse response) {
       super(context, response);
     }
 
@@ -1733,14 +1845,14 @@ public class FirestoreClient implements BackgroundResource {
 
     @Override
     protected ListDocumentsPage createPage(
-        PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
-        ListDocumentsResponse response) {
+        @Nullable PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
+        @Nullable ListDocumentsResponse response) {
       return new ListDocumentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDocumentsPage> createPageAsync(
-        PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
+        @Nullable PageContext<ListDocumentsRequest, ListDocumentsResponse, Document> context,
         ApiFuture<ListDocumentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1754,7 +1866,8 @@ public class FirestoreClient implements BackgroundResource {
           ListDocumentsPage,
           ListDocumentsFixedSizeCollection> {
 
-    private ListDocumentsFixedSizeCollection(List<ListDocumentsPage> pages, int collectionSize) {
+    private ListDocumentsFixedSizeCollection(
+        @Nullable List<ListDocumentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1764,7 +1877,7 @@ public class FirestoreClient implements BackgroundResource {
 
     @Override
     protected ListDocumentsFixedSizeCollection createCollection(
-        List<ListDocumentsPage> pages, int collectionSize) {
+        @Nullable List<ListDocumentsPage> pages, int collectionSize) {
       return new ListDocumentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1798,8 +1911,8 @@ public class FirestoreClient implements BackgroundResource {
           PartitionQueryRequest, PartitionQueryResponse, Cursor, PartitionQueryPage> {
 
     private PartitionQueryPage(
-        PageContext<PartitionQueryRequest, PartitionQueryResponse, Cursor> context,
-        PartitionQueryResponse response) {
+        @Nullable PageContext<PartitionQueryRequest, PartitionQueryResponse, Cursor> context,
+        @Nullable PartitionQueryResponse response) {
       super(context, response);
     }
 
@@ -1809,14 +1922,14 @@ public class FirestoreClient implements BackgroundResource {
 
     @Override
     protected PartitionQueryPage createPage(
-        PageContext<PartitionQueryRequest, PartitionQueryResponse, Cursor> context,
-        PartitionQueryResponse response) {
+        @Nullable PageContext<PartitionQueryRequest, PartitionQueryResponse, Cursor> context,
+        @Nullable PartitionQueryResponse response) {
       return new PartitionQueryPage(context, response);
     }
 
     @Override
     public ApiFuture<PartitionQueryPage> createPageAsync(
-        PageContext<PartitionQueryRequest, PartitionQueryResponse, Cursor> context,
+        @Nullable PageContext<PartitionQueryRequest, PartitionQueryResponse, Cursor> context,
         ApiFuture<PartitionQueryResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1830,7 +1943,8 @@ public class FirestoreClient implements BackgroundResource {
           PartitionQueryPage,
           PartitionQueryFixedSizeCollection> {
 
-    private PartitionQueryFixedSizeCollection(List<PartitionQueryPage> pages, int collectionSize) {
+    private PartitionQueryFixedSizeCollection(
+        @Nullable List<PartitionQueryPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1840,7 +1954,7 @@ public class FirestoreClient implements BackgroundResource {
 
     @Override
     protected PartitionQueryFixedSizeCollection createCollection(
-        List<PartitionQueryPage> pages, int collectionSize) {
+        @Nullable List<PartitionQueryPage> pages, int collectionSize) {
       return new PartitionQueryFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1874,8 +1988,8 @@ public class FirestoreClient implements BackgroundResource {
           ListCollectionIdsRequest, ListCollectionIdsResponse, String, ListCollectionIdsPage> {
 
     private ListCollectionIdsPage(
-        PageContext<ListCollectionIdsRequest, ListCollectionIdsResponse, String> context,
-        ListCollectionIdsResponse response) {
+        @Nullable PageContext<ListCollectionIdsRequest, ListCollectionIdsResponse, String> context,
+        @Nullable ListCollectionIdsResponse response) {
       super(context, response);
     }
 
@@ -1885,14 +1999,14 @@ public class FirestoreClient implements BackgroundResource {
 
     @Override
     protected ListCollectionIdsPage createPage(
-        PageContext<ListCollectionIdsRequest, ListCollectionIdsResponse, String> context,
-        ListCollectionIdsResponse response) {
+        @Nullable PageContext<ListCollectionIdsRequest, ListCollectionIdsResponse, String> context,
+        @Nullable ListCollectionIdsResponse response) {
       return new ListCollectionIdsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCollectionIdsPage> createPageAsync(
-        PageContext<ListCollectionIdsRequest, ListCollectionIdsResponse, String> context,
+        @Nullable PageContext<ListCollectionIdsRequest, ListCollectionIdsResponse, String> context,
         ApiFuture<ListCollectionIdsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1907,7 +2021,7 @@ public class FirestoreClient implements BackgroundResource {
           ListCollectionIdsFixedSizeCollection> {
 
     private ListCollectionIdsFixedSizeCollection(
-        List<ListCollectionIdsPage> pages, int collectionSize) {
+        @Nullable List<ListCollectionIdsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1917,7 +2031,7 @@ public class FirestoreClient implements BackgroundResource {
 
     @Override
     protected ListCollectionIdsFixedSizeCollection createCollection(
-        List<ListCollectionIdsPage> pages, int collectionSize) {
+        @Nullable List<ListCollectionIdsPage> pages, int collectionSize) {
       return new ListCollectionIdsFixedSizeCollection(pages, collectionSize);
     }
   }

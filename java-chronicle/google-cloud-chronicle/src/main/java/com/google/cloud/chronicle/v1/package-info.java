@@ -31,7 +31,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BigQueryExportServiceClient bigQueryExportServiceClient =
  *     BigQueryExportServiceClient.create()) {
  *   BigQueryExportName name = BigQueryExportName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -50,7 +50,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DashboardChartServiceClient dashboardChartServiceClient =
  *     DashboardChartServiceClient.create()) {
  *   DashboardChartName name =
@@ -70,7 +70,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DashboardQueryServiceClient dashboardQueryServiceClient =
  *     DashboardQueryServiceClient.create()) {
  *   DashboardQueryName name =
@@ -91,7 +91,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataAccessControlServiceClient dataAccessControlServiceClient =
  *     DataAccessControlServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -114,7 +114,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataTableServiceClient dataTableServiceClient = DataTableServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   DataTable dataTable = DataTable.newBuilder().build();
@@ -134,7 +134,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EntityServiceClient entityServiceClient = EntityServiceClient.create()) {
  *   WatchlistName name = WatchlistName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[WATCHLIST]");
  *   Watchlist response = entityServiceClient.getWatchlist(name);
@@ -153,7 +153,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
  *     FeaturedContentNativeDashboardServiceClient.create()) {
  *   FeaturedContentNativeDashboardName name =
@@ -161,6 +161,70 @@
  *           "[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FEATURED_CONTENT_NATIVE_DASHBOARD]");
  *   FeaturedContentNativeDashboard response =
  *       featuredContentNativeDashboardServiceClient.getFeaturedContentNativeDashboard(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= FeaturedContentRuleServiceClient =======================
+ *
+ * <p>Service Description: This service provides functionality for managing FeaturedContentRule.
+ *
+ * <p>Sample for FeaturedContentRuleServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (FeaturedContentRuleServiceClient featuredContentRuleServiceClient =
+ *     FeaturedContentRuleServiceClient.create()) {
+ *   ContentHubName parent = ContentHubName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
+ *   for (FeaturedContentRule element :
+ *       featuredContentRuleServiceClient.listFeaturedContentRules(parent).iterateAll()) {
+ *     // doThingsWith(element);
+ *   }
+ * }
+ * }</pre>
+ *
+ * <p>======================= FeedsServiceClient =======================
+ *
+ * <p>Service Description: FeedsService contains procedures for managing Chronicle third-party
+ * feeds.
+ *
+ * <p>Sample for FeedsServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (FeedsServiceClient feedsServiceClient = FeedsServiceClient.create()) {
+ *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
+ *   FeedServiceAccount response = feedsServiceClient.fetchServiceAccountForCustomer(parent);
+ * }
+ * }</pre>
+ *
+ * <p>======================= FindingsRefinementServiceClient =======================
+ *
+ * <p>Service Description: FindingsRefinementService provides an interface for filtering out
+ * findings that are unlikely to be real threats to prevent them from triggering alerts or
+ * notifications.
+ *
+ * <p>Sample for FindingsRefinementServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (FindingsRefinementServiceClient findingsRefinementServiceClient =
+ *     FindingsRefinementServiceClient.create()) {
+ *   FindingsRefinementName name =
+ *       FindingsRefinementName.of(
+ *           "[PROJECT]", "[LOCATION]", "[INSTANCE]", "[FINDINGS_REFINEMENT]");
+ *   FindingsRefinement response = findingsRefinementServiceClient.getFindingsRefinement(name);
  * }
  * }</pre>
  *
@@ -175,7 +239,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InstanceServiceClient instanceServiceClient = InstanceServiceClient.create()) {
  *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Instance response = instanceServiceClient.getInstance(name);
@@ -193,7 +257,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NativeDashboardServiceClient nativeDashboardServiceClient =
  *     NativeDashboardServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -214,7 +278,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReferenceListServiceClient referenceListServiceClient =
  *     ReferenceListServiceClient.create()) {
  *   ReferenceListName name =
@@ -234,7 +298,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Rule rule = Rule.newBuilder().build();
@@ -254,7 +318,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RuleExecutionErrorServiceClient ruleExecutionErrorServiceClient =
  *     RuleExecutionErrorServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -262,6 +326,26 @@
  *       ruleExecutionErrorServiceClient.listRuleExecutionErrors(parent).iterateAll()) {
  *     // doThingsWith(element);
  *   }
+ * }
+ * }</pre>
+ *
+ * <p>======================= SearchServiceClient =======================
+ *
+ * <p>Service Description: SearchService provides methods for searching data in Chronicle.
+ *
+ * <p>Sample for SearchServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (SearchServiceClient searchServiceClient = SearchServiceClient.create()) {
+ *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
+ *   String query = "query107944136";
+ *   Interval timeRange = Interval.newBuilder().build();
+ *   SearchSession response = searchServiceClient.searchAsync(parent, query, timeRange).get();
  * }
  * }</pre>
  */

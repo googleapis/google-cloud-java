@@ -31,6 +31,14 @@
 
 package com.google.auth.oauth2;
 
+import org.jspecify.annotations.NullMarked;
+
+/**
+ * Provider of Proof Key for Code Exchange (PKCE) parameters ({@code code_verifier}, {@code
+ * code_challenge}, and {@code code_challenge_method}) for OAuth 2.0 authorization flows as defined
+ * in <a href="https://datatracker.ietf.org/doc/html/rfc7636">RFC 7636</a>.
+ */
+@NullMarked
 public interface PKCEProvider {
   /**
    * Get the code_challenge parameter used in PKCE.

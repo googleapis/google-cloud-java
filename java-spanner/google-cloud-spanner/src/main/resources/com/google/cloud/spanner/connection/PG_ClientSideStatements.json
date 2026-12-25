@@ -249,6 +249,15 @@
       "exampleStatements": ["show transaction isolation level","show variable transaction isolation level"]
     },
     {
+      "name": "SHOW [VARIABLE] TRANSACTION_ISOLATION",
+      "executorName": "ClientSideStatementNoParamExecutor",
+      "resultType": "RESULT_SET",
+      "statementType": "SHOW_TRANSACTION_ISOLATION_LEVEL",
+      "regex": "(?is)\\A\\s*show\\s+(?:variable\\s+)?transaction_isolation\\s*\\z",
+      "method": "statementShowTransactionIsolationLevel",
+      "exampleStatements": ["show transaction_isolation","show variable transaction_isolation"]
+    },
+    {
       "name": "SHOW [VARIABLE] DEFAULT_TRANSACTION_ISOLATION",
       "executorName": "ClientSideStatementNoParamExecutor",
       "resultType": "RESULT_SET",
@@ -569,7 +578,7 @@
       "name": "SET SESSION CHARACTERISTICS AS TRANSACTION { (READ ONLY|READ WRITE) [[,] (ISOLATION LEVEL (DEFAULT|SERIALIZABLE|REPEATABLE READ))] }",
       "executorName": "ClientSideStatementSetExecutor",
       "resultType": "NO_RESULT",
-      "statementType": "SET_READONLY",
+      "statementType": "SET_TRANSACTION_MODE",
       "regex": "(?is)\\A\\s*set\\s+session\\s+characteristics\\s+as\\s+transaction\\s*(?:\\s+)\\s*(.*)\\z",
       "method": "statementSetPgSessionCharacteristicsTransactionMode",
       "exampleStatements": ["set session characteristics as transaction read only", "set session characteristics as transaction read write", "set session characteristics as transaction isolation level default", "set session characteristics as transaction isolation level serializable", "set session characteristics as transaction isolation level repeatable read"],
@@ -584,7 +593,7 @@
       "name": "SET DEFAULT_TRANSACTION_ISOLATION =|TO 'SERIALIZABLE'|SERIALIZABLE|'REPEATABLE READ'|REPEATABLE READ|DEFAULT",
       "executorName": "ClientSideStatementSetExecutor",
       "resultType": "NO_RESULT",
-      "statementType": "SET_READONLY",
+      "statementType": "SET_DEFAULT_TRANSACTION_ISOLATION",
       "regex": "(?is)\\A\\s*set\\s+default_transaction_isolation(?:\\s*=\\s*|\\s+to\\s+)(.*)\\z",
       "method": "statementSetPgDefaultTransactionIsolation",
       "exampleStatements": [
@@ -838,7 +847,7 @@
       "resultType": "NO_RESULT",
       "statementType": "SET_EXCLUDE_TXN_FROM_CHANGE_STREAMS",
       "regex": "(?is)\\A\\s*set\\s+spanner\\.exclude_txn_from_change_streams(?:\\s*=\\s*|\\s+to\\s+)(.*)\\z",
-      "method": "statementSetReturnCommitStats",
+      "method": "statementSetExcludeTxnFromChangeStreams",
       "exampleStatements": ["set spanner.exclude_txn_from_change_streams = true", "set spanner.exclude_txn_from_change_streams = false", "set spanner.exclude_txn_from_change_streams to true", "set spanner.exclude_txn_from_change_streams to false"],
       "setStatement": {
         "propertyName": "SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS",

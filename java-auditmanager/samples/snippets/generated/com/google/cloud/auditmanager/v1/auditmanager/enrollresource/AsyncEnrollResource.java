@@ -34,12 +34,13 @@ public class AsyncEnrollResource {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
       EnrollResourceRequest request =
           EnrollResourceRequest.newBuilder()
               .setScope("scope109264468")
               .addAllDestinations(new ArrayList<EnrollResourceRequest.EligibleDestination>())
+              .setValidateOnly(true)
               .build();
       ApiFuture<Enrollment> future =
           auditManagerClient.enrollResourceCallable().futureCall(request);

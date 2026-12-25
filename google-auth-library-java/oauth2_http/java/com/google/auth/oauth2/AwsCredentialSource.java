@@ -34,8 +34,11 @@ package com.google.auth.oauth2;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /** The AWS credential source. Stores data required to retrieve the AWS credential. */
+@NullMarked
 public class AwsCredentialSource extends ExternalAccountCredentials.CredentialSource {
 
   static final String IMDSV2_SESSION_TOKEN_URL_FIELD_NAME = "imdsv2_session_token_url";
@@ -44,21 +47,22 @@ public class AwsCredentialSource extends ExternalAccountCredentials.CredentialSo
   final String regionUrl;
   final String url;
   final String regionalCredentialVerificationUrl;
-  final String imdsv2SessionTokenUrl;
+  final @Nullable String imdsv2SessionTokenUrl;
 
   /**
-   * The source of the AWS credential. The credential source map must contain the
-   * `regional_cred_verification_url` field.
+   * The source of the AWS credential. The credential source map must contain the {@code
+   * regional_cred_verification_url} and {@code environment_id} fields.
    *
-   * <p>The `regional_cred_verification_url` is the regional GetCallerIdentity action URL, used to
-   * determine the account ID and its roles.
+   * <p>The {@code regional_cred_verification_url} is the regional GetCallerIdentity action URL,
+   * used to determine the account ID and its roles.
    *
-   * <p>The `environment_id` is the environment identifier, in the format “aws${version}”. This
-   * indicates whether breaking changes were introduced to the underlying AWS implementation.
+   * <p>The {@code environment_id} is the environment identifier, in the format {@code
+   * aws${version}}. This indicates whether breaking changes were introduced to the underlying AWS
+   * implementation.
    *
-   * <p>The `region_url` identifies the targeted region. Optional.
+   * <p>The {@code region_url} identifies the targeted region. Optional.
    *
-   * <p>The `url` locates the metadata server used to retrieve the AWS credentials. Optional.
+   * <p>The {@code url} locates the metadata server used to retrieve the AWS credentials. Optional.
    */
   public AwsCredentialSource(Map<String, Object> credentialSourceMap) {
     super(credentialSourceMap);

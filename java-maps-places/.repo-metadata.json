@@ -12,5 +12,5 @@
   "distribution_name": "com.google.maps:google-maps-places",
   "api_id": "places.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=188872\u0026template=1815671"
 }

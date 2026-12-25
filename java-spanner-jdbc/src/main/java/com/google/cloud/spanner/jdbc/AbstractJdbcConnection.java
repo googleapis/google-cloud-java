@@ -26,6 +26,7 @@ import com.google.cloud.spanner.connection.ConnectionOptions;
 import com.google.cloud.spanner.connection.ConnectionOptionsHelper;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.rpc.Code;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import java.sql.CallableStatement;
 import java.sql.ResultSet;
 import java.sql.SQLClientInfoException;
@@ -42,7 +43,8 @@ abstract class AbstractJdbcConnection extends AbstractJdbcWrapper
   private static final String CALLABLE_STATEMENTS_UNSUPPORTED =
       "Callable statements are not supported";
   private static final String ONLY_SERIALIZABLE_OR_REPEATABLE_READ =
-      "Only isolation levels TRANSACTION_SERIALIZABLE and TRANSACTION_REPEATABLE_READ are supported";
+      "Only isolation levels TRANSACTION_SERIALIZABLE and TRANSACTION_REPEATABLE_READ are"
+          + " supported";
   private static final String ONLY_CLOSE_ALLOWED =
       "Only holdability CLOSE_CURSORS_AT_COMMIT is supported";
   private static final String SQLXML_UNSUPPORTED = "SQLXML is not supported";
@@ -154,8 +156,19 @@ abstract class AbstractJdbcConnection extends AbstractJdbcWrapper
   @Override
   public int getTransactionIsolation() throws SQLException {
     checkClosed();
-    //noinspection MagicConstant
-    return IsolationLevelConverter.convertToJdbc(spanner.getDefaultIsolationLevel());
+    IsolationLevel isolationLevel =
+        spanner.isInTransaction()
+            ? spanner.getTransactionIsolationLevel()
+            : spanner.getDefaultIsolationLevel();
+    if (isolationLevel == IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED) {
+      return JdbcDatabaseMetaData.getDatabaseDefaultTransactionIsolation(getDatabaseClient());
+    }
+    try {
+      //noinspection MagicConstant
+      return IsolationLevelConverter.convertToJdbc(isolationLevel);
+    } catch (IllegalArgumentException e) {
+      throw JdbcSqlExceptionFactory.of(e.getMessage(), Code.INVALID_ARGUMENT, e);
+    }
   }
 
   @Override

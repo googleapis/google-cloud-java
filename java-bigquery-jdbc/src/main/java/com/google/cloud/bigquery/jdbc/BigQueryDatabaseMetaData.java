@@ -17,14 +17,11 @@
 package com.google.cloud.bigquery.jdbc;
 
 import com.google.api.gax.paging.Page;
-import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQuery.DatasetListOption;
 import com.google.cloud.bigquery.BigQuery.RoutineField;
-import com.google.cloud.bigquery.BigQuery.RoutineListOption;
 import com.google.cloud.bigquery.BigQuery.RoutineOption;
 import com.google.cloud.bigquery.BigQuery.TableField;
-import com.google.cloud.bigquery.BigQuery.TableListOption;
 import com.google.cloud.bigquery.BigQuery.TableOption;
 import com.google.cloud.bigquery.BigQueryException;
 import com.google.cloud.bigquery.ColumnReference;
@@ -50,13 +47,21 @@ import com.google.cloud.bigquery.TableConstraints;
 import com.google.cloud.bigquery.TableDefinition;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
-import com.google.cloud.bigquery.jdbc.BigQueryJdbcTypeMappings.ColumnTypeInfo;
+import com.google.cloud.bigquery.jdbc.BigQueryTypeRegistry.ColumnTypeInfo;
 import com.google.cloud.bigquery.jdbc.utils.BigQueryJdbcVersionUtility;
+import com.google.common.base.Splitter;
+import io.opentelemetry.context.Context;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.RowIdLifetime;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -64,6 +69,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.Callable;
@@ -85,7 +91,8 @@ import javax.annotation.Nullable;
  * @see BigQueryStatement
  */
 class BigQueryDatabaseMetaData implements DatabaseMetaData {
-  final BigQueryJdbcCustomLogger LOG = new BigQueryJdbcCustomLogger(this.toString());
+  static final BigQueryJdbcCustomLogger LOG =
+      new BigQueryJdbcCustomLogger(BigQueryDatabaseMetaData.class.getName());
   private static final String DATABASE_PRODUCT_NAME = "Google BigQuery";
   private static final String DATABASE_PRODUCT_VERSION = "2.0";
   private static final String DRIVER_NAME = "GoogleJDBCDriverForGoogleBigQuery";
@@ -94,6 +101,17 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   private static final String PROCEDURE_TERM = "Procedure";
   private static final int DEFAULT_PAGE_SIZE = 500;
   private static final int DEFAULT_QUEUE_CAPACITY = 5000;
+  private static final String GET_EXPORTED_KEYS_SQL = "DatabaseMetaData_GetExportedKeys.sql";
+  private static String exportedKeysSqlContent;
+  private static final String GET_GRAPH_TABLES_SQL = "DatabaseMetaData_GetGraphTables.sql";
+  private static String graphTablesSqlContent;
+  private static final String GET_GRAPH_COLUMNS_SQL = "DatabaseMetaData_GetGraphColumns.sql";
+  private static String graphColumnsSqlContent;
+  private static final String GET_GRAPH_PRIMARY_KEYS_SQL =
+      "DatabaseMetaData_GetGraphPrimaryKeys.sql";
+  private static String graphPrimaryKeysSqlContent;
+  static final String MEASURE_EXPRESSION_KIND = "MEASURE";
+  static final String MEASURE_REMARKS_PREFIX = "MEASURE: ";
   // Declared package-private for testing.
   static final String GOOGLE_SQL_QUOTED_IDENTIFIER = "`";
   // Does not include SQL:2003 Keywords as per JDBC spec.
@@ -129,6 +147,23 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   static final String GOOGLE_SQL_CATALOG_SEPARATOR = ".";
   static final int GOOGLE_SQL_MAX_COL_NAME_LEN = 300;
   static final int GOOGLE_SQL_MAX_COLS_PER_TABLE = 10000;
+  private static final String[] DEFAULT_TABLE_TYPES = {
+    "EXTERNAL", "MATERIALIZED VIEW", "SNAPSHOT", "TABLE", "VIEW"
+  };
+  private static final String[] TABLE_TYPES_WITH_GRAPH = {
+    "EXTERNAL", "GRAPH TABLE", "MATERIALIZED VIEW", "SNAPSHOT", "TABLE", "VIEW"
+  };
+  static final String GRAPH_TABLE_TYPE = "GRAPH TABLE";
+  private static final String DEFAULT_GRAPH_REGION = "us";
+  // Google Cloud project IDs: letters, digits, hyphens, and optional domain prefix (e.g.
+  // domain.com:proj-1)
+  private static final Pattern VALID_CATALOG_PATTERN =
+      Pattern.compile("^[A-Za-z0-9][A-Za-z0-9:._-]*$");
+  // BigQuery dataset IDs: letters, digits, and underscores only
+  private static final Pattern VALID_SCHEMA_PATTERN = Pattern.compile("^[A-Za-z0-9_]+$");
+  // BigQuery region qualifier for regional INFORMATION_SCHEMA queries (e.g. region-us,
+  // region-us-central1)
+  private static final Pattern VALID_REGION_SCOPE_PATTERN = Pattern.compile("^region-[a-z0-9-]+$");
 
   String URL;
   BigQueryConnection connection;
@@ -154,8 +189,19 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return true;
   }
 
+  /**
+   * Returns only the sanitized {@code jdbc:bigquery:} connection endpoint, with all connection
+   * properties stripped. Prefixes containing {@code =}, {@code ?}, or {@code @} collapse to {@code
+   * jdbc:bigquery:}.
+   *
+   * <p>To inspect non-secret connection attributes, use {@link Connection#getCatalog()} for {@code
+   * ProjectId} and {@link java.sql.Connection#unwrap(java.lang.Class)
+   * unwrap(BigQueryConnection.class)} for {@link BigQueryConnection#getDefaultDataset()} and {@link
+   * BigQueryConnection#getLocation()}.
+   */
   @Override
   public String getURL() {
+    // Returns only the sanitized jdbc:bigquery: connection endpoint (no connection properties).
     return this.URL;
   }
 
@@ -229,9 +275,12 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return false;
   }
 
+  // JDBC's four flags per group are mutually exclusive: supportsMixedCase* is case-sensitive and
+  // mixed-case; stores*Case* is case-insensitive. BigQuery treats unquoted and backtick-quoted
+  // names identically (case-sensitive by default; columns and CI datasets cannot be flagged alone).
   @Override
   public boolean supportsMixedCaseIdentifiers() {
-    return false;
+    return true;
   }
 
   @Override
@@ -251,7 +300,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public boolean supportsMixedCaseQuotedIdentifiers() {
-    return false;
+    return true;
   }
 
   @Override
@@ -765,123 +814,59 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   @Override
-  public ResultSet getProcedures(
-      String catalog, String schemaPattern, String procedureNamePattern) {
-    if ((catalog != null && catalog.isEmpty())
-        || (schemaPattern != null && schemaPattern.isEmpty())
-        || (procedureNamePattern != null && procedureNamePattern.isEmpty())) {
-      LOG.warning("Returning empty ResultSet as catalog is empty or a pattern is empty.");
-      return new BigQueryJsonResultSet();
-    }
-
+  public ResultSet getProcedures(String catalog, String schemaPattern, String procedureNamePattern)
+      throws SQLException {
     LOG.info(
         "getProcedures called for catalog: %s, schemaPattern: %s, procedureNamePattern: %s",
         catalog, schemaPattern, procedureNamePattern);
 
-    final Pattern schemaRegex = compileSqlLikePattern(schemaPattern);
-    final Pattern procedureNameRegex = compileSqlLikePattern(procedureNamePattern);
     final Schema resultSchema = defineGetProceduresSchema();
+    if ((catalog != null && catalog.isEmpty())
+        || (schemaPattern != null && schemaPattern.isEmpty())
+        || (procedureNamePattern != null && procedureNamePattern.isEmpty())) {
+      LOG.warning(
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
+    }
+
     final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    final String catalogParam = catalog;
+    String literalProcedureName = SqlLikePattern.literalOrNull(procedureNamePattern);
+    SqlLikePattern procedureMatcher =
+        (literalProcedureName == null)
+            ? SqlLikePattern.compileCaseSensitive(procedureNamePattern)
+            : null;
+    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schemaPattern);
 
-    Runnable procedureFetcher =
-        () -> {
-          ExecutorService apiExecutor = null;
-          final FieldList localResultSchemaFields = resultSchemaFields;
-          final List<Future<List<Routine>>> apiFutures = new ArrayList<>();
-
-          try {
-            List<Dataset> datasetsToScan =
-                fetchMatchingDatasets(catalogParam, schemaPattern, schemaRegex);
-
-            if (datasetsToScan.isEmpty()) {
-              LOG.info("Fetcher thread found no matching datasets. Finishing.");
-              return;
-            }
-
-            apiExecutor = connection.getMetadataExecutor();
-
-            LOG.fine("Submitting parallel findMatchingRoutines tasks...");
-            for (Dataset dataset : datasetsToScan) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Fetcher interrupted during dataset iteration submission.");
-                break;
-              }
-
-              final DatasetId currentDatasetId = dataset.getDatasetId();
-              Callable<List<Routine>> apiCallable =
-                  () ->
-                      findMatchingBigQueryObjects(
-                          "Routine",
-                          () ->
-                              bigquery.listRoutines(
-                                  currentDatasetId, RoutineListOption.pageSize(DEFAULT_PAGE_SIZE)),
-                          (name) ->
-                              bigquery.getRoutine(
-                                  RoutineId.of(
-                                      currentDatasetId.getProject(),
-                                      currentDatasetId.getDataset(),
-                                      name)),
-                          (rt) -> rt.getRoutineId().getRoutine(),
-                          procedureNamePattern,
-                          procedureNameRegex,
-                          LOG);
-              Future<List<Routine>> apiFuture = apiExecutor.submit(apiCallable);
-              apiFutures.add(apiFuture);
-            }
-            LOG.fine("Finished submitting " + apiFutures.size() + " findMatchingRoutines tasks.");
-
-            LOG.fine("Processing results from findMatchingRoutines tasks...");
-            for (Future<List<Routine>> apiFuture : apiFutures) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Fetcher interrupted while processing API futures.");
-                break;
-              }
-              try {
-                List<Routine> routinesResult = apiFuture.get();
-                if (routinesResult != null) {
-                  for (Routine routine : routinesResult) {
-                    if (Thread.currentThread().isInterrupted()) break;
-
-                    if ("PROCEDURE".equalsIgnoreCase(routine.getRoutineType())) {
-                      LOG.fine("Processing procedure sequentially: " + routine.getRoutineId());
-                      processProcedureInfo(routine, collectedResults, localResultSchemaFields);
-                    } else {
-                      LOG.finer("Skipping non-procedure routine: " + routine.getRoutineId());
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              processTargetRoutinesConcurrently(
+                  targetDatasets,
+                  literalProcedureName,
+                  procedureMatcher,
+                  true,
+                  collectedResults,
+                  resultSchemaFields,
+                  (routine, results, fields) -> {
+                    if (!"PROCEDURE".equalsIgnoreCase(routine.getRoutineType())) {
+                      return;
                     }
-                  }
-                }
-              } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                LOG.warning("Fetcher thread interrupted while waiting for API future result.");
-                break;
-              } catch (CancellationException e) {
-                LOG.warning("A findMatchingRoutines task was cancelled.");
-              }
-            }
+                    processProcedureInfo(routine, results, fields);
+                  },
+                  RoutineOption.fields(
+                      RoutineField.ROUTINE_REFERENCE,
+                      RoutineField.ARGUMENTS,
+                      RoutineField.ROUTINE_TYPE));
 
-            Comparator<FieldValueList> comparator =
-                defineGetProceduresComparator(localResultSchemaFields);
-            sortResults(collectedResults, comparator, "getProcedures", LOG);
-            populateQueue(collectedResults, queue, localResultSchemaFields);
-
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getProcedures");
-          } finally {
-            apiFutures.forEach(f -> f.cancel(true));
-            finalizeFetcher(queue, localResultSchemaFields, "Procedure fetcher");
-          }
-        };
-
-    Future<?> fetcherFuture = connection.getExecutorService().submit(procedureFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Submitted background task for getProcedures to metadata executor");
-    return resultSet;
+              Comparator<FieldValueList> comparator =
+                  defineGetProceduresComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getProcedures", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   Schema defineGetProceduresSchema() {
@@ -993,276 +978,62 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getProcedureColumns(
-      String catalog, String schemaPattern, String procedureNamePattern, String columnNamePattern) {
-
-    if (catalog != null && catalog.isEmpty()) {
-      LOG.warning("Returning empty ResultSet because catalog (project) is empty.");
-      return new BigQueryJsonResultSet();
-    }
-    if ((schemaPattern != null && schemaPattern.isEmpty())
-        || (procedureNamePattern != null && procedureNamePattern.isEmpty())
-        || (columnNamePattern != null && columnNamePattern.isEmpty())) {
-      LOG.warning("Returning empty ResultSet because an explicit empty pattern was provided.");
-      return new BigQueryJsonResultSet();
-    }
-
+      String catalog, String schemaPattern, String procedureNamePattern, String columnNamePattern)
+      throws SQLException {
     LOG.info(
-        "getProcedureColumns called for catalog: %s, schemaPattern: %s, procedureNamePattern:"
-            + " %s, columnNamePattern: %s",
+        "getProcedureColumns called for catalog: %s, schemaPattern: %s, procedureNamePattern: %s,"
+            + " columnNamePattern: %s",
         catalog, schemaPattern, procedureNamePattern, columnNamePattern);
 
-    final Pattern schemaRegex = compileSqlLikePattern(schemaPattern);
-    final Pattern procedureNameRegex = compileSqlLikePattern(procedureNamePattern);
-    final Pattern columnNameRegex = compileSqlLikePattern(columnNamePattern);
-
     final Schema resultSchema = defineGetProcedureColumnsSchema();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    final String catalogParam = catalog;
-
-    Runnable procedureColumnFetcher =
-        () -> {
-          ExecutorService listRoutinesExecutor = null;
-          ExecutorService getRoutineDetailsExecutor = null;
-
-          try {
-            List<Dataset> datasetsToScan =
-                fetchMatchingDatasets(catalogParam, schemaPattern, schemaRegex);
-            if (datasetsToScan.isEmpty() || Thread.currentThread().isInterrupted()) {
-              LOG.info(
-                  "Fetcher: No matching datasets or interrupted early. Catalog: " + catalogParam);
-              return;
-            }
-
-            listRoutinesExecutor = connection.getMetadataExecutor();
-            List<RoutineId> procedureIdsToGet =
-                listMatchingProcedureIdsFromDatasets(
-                    datasetsToScan,
-                    procedureNamePattern,
-                    procedureNameRegex,
-                    listRoutinesExecutor,
-                    catalogParam,
-                    LOG);
-            listRoutinesExecutor = null;
-
-            if (procedureIdsToGet.isEmpty() || Thread.currentThread().isInterrupted()) {
-              LOG.info("Fetcher: No procedure IDs found or interrupted. Catalog: " + catalogParam);
-              return;
-            }
-
-            getRoutineDetailsExecutor = connection.getMetadataExecutor();
-            List<Routine> fullRoutines =
-                fetchFullRoutineDetailsForIds(
-                    procedureIdsToGet,
-                    getRoutineDetailsExecutor,
-                    LOG,
-                    RoutineOption.fields(
-                        RoutineField.ROUTINE_REFERENCE,
-                        RoutineField.ARGUMENTS,
-                        RoutineField.ROUTINE_TYPE));
-            getRoutineDetailsExecutor = null;
-
-            if (fullRoutines.isEmpty() || Thread.currentThread().isInterrupted()) {
-              LOG.info(
-                  "Fetcher: No full routines fetched or interrupted. Catalog: " + catalogParam);
-              return;
-            }
-
-            processProcedureArgumentsSequentially(
-                fullRoutines, columnNameRegex, collectedResults, resultSchema.getFields(), LOG);
-
-            Comparator<FieldValueList> comparator =
-                defineGetProcedureColumnsComparator(resultSchema.getFields());
-            sortResults(collectedResults, comparator, "getProcedureColumns", LOG);
-            populateQueue(collectedResults, queue, resultSchema.getFields());
-
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getProcedureColumns");
-          } finally {
-            finalizeFetcher(queue, resultSchema.getFields(), "Procedure column fetcher");
-          }
-        };
-
-    Future<?> fetcherFuture = connection.getExecutorService().submit(procedureColumnFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Started background task for getProcedureColumns for catalog: " + catalog);
-    return resultSet;
-  }
-
-  List<RoutineId> listMatchingProcedureIdsFromDatasets(
-      List<Dataset> datasetsToScan,
-      String procedureNamePattern,
-      Pattern procedureNameRegex,
-      ExecutorService listRoutinesExecutor,
-      String catalogParam,
-      BigQueryJdbcCustomLogger logger)
-      throws InterruptedException, ExecutionException {
-
-    logger.fine(
-        "Listing matching procedure IDs from %d datasets for catalog '%s'.",
-        datasetsToScan.size(), catalogParam);
-    final List<Future<List<Routine>>> listRoutineFutures = new ArrayList<>();
-    final List<RoutineId> procedureIdsToGet = Collections.synchronizedList(new ArrayList<>());
-
-    for (Dataset dataset : datasetsToScan) {
-      if (Thread.currentThread().isInterrupted()) {
-        InterruptedException ex =
-            new InterruptedException(
-                "Interrupted while listing routines for catalog: " + catalogParam);
-        logger.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      final DatasetId currentDatasetId = dataset.getDatasetId();
-      Callable<List<Routine>> listCallable =
-          () ->
-              findMatchingBigQueryObjects(
-                  "Routine",
-                  () ->
-                      bigquery.listRoutines(
-                          currentDatasetId, RoutineListOption.pageSize(DEFAULT_PAGE_SIZE)),
-                  (name) ->
-                      bigquery.getRoutine(
-                          RoutineId.of(
-                              currentDatasetId.getProject(), currentDatasetId.getDataset(), name)),
-                  (rt) -> rt.getRoutineId().getRoutine(),
-                  procedureNamePattern,
-                  procedureNameRegex,
-                  logger);
-      listRoutineFutures.add(listRoutinesExecutor.submit(listCallable));
+    if ((catalog != null && catalog.isEmpty())
+        || (schemaPattern != null && schemaPattern.isEmpty())
+        || (procedureNamePattern != null && procedureNamePattern.isEmpty())
+        || (columnNamePattern != null && columnNamePattern.isEmpty())) {
+      LOG.warning(
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
     }
-    logger.fine(
-        "Submitted "
-            + listRoutineFutures.size()
-            + " routine list tasks for catalog: "
-            + catalogParam);
+    final FieldList resultSchemaFields = resultSchema.getFields();
+    String literalProcedureName = SqlLikePattern.literalOrNull(procedureNamePattern);
+    SqlLikePattern procedureMatcher =
+        (literalProcedureName == null)
+            ? SqlLikePattern.compileCaseSensitive(procedureNamePattern)
+            : null;
+    SqlLikePattern columnNameMatcher =
+        SqlLikePattern.compileAsciiCaseInsensitive(columnNamePattern);
+    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schemaPattern);
 
-    for (Future<List<Routine>> listFuture : listRoutineFutures) {
-      if (Thread.currentThread().isInterrupted()) {
-        listRoutineFutures.forEach(f -> f.cancel(true));
-        InterruptedException ex =
-            new InterruptedException(
-                "Interrupted while collecting routine lists for catalog: " + catalogParam);
-        logger.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      try {
-        List<Routine> listedRoutines = listFuture.get();
-        if (listedRoutines != null) {
-          for (Routine listedRoutine : listedRoutines) {
-            if (listedRoutine != null
-                && "PROCEDURE".equalsIgnoreCase(listedRoutine.getRoutineType())) {
-              if (listedRoutine.getRoutineId() != null) {
-                procedureIdsToGet.add(listedRoutine.getRoutineId());
-              } else {
-                logger.warning(
-                    "Found a procedure type routine with a null ID during listing phase for"
-                        + " catalog: "
-                        + catalogParam);
-              }
-            }
-          }
-        }
-      } catch (CancellationException e) {
-        logger.warning("Routine list task cancelled for catalog: " + catalogParam);
-      }
-    }
-    logger.info(
-        "Found %d procedure IDs to fetch details for in catalog '%s'.",
-        procedureIdsToGet.size(), catalogParam);
-    return procedureIdsToGet;
-  }
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              processTargetRoutinesConcurrently(
+                  targetDatasets,
+                  literalProcedureName,
+                  procedureMatcher,
+                  true,
+                  collectedResults,
+                  resultSchemaFields,
+                  (routine, results, fields) -> {
+                    if (!"PROCEDURE".equalsIgnoreCase(routine.getRoutineType())) {
+                      return;
+                    }
+                    processProcedureArguments(routine, columnNameMatcher, results, fields);
+                  },
+                  RoutineOption.fields(
+                      RoutineField.ROUTINE_REFERENCE,
+                      RoutineField.ARGUMENTS,
+                      RoutineField.ROUTINE_TYPE));
 
-  List<Routine> fetchFullRoutineDetailsForIds(
-      List<RoutineId> procedureIdsToGet,
-      ExecutorService getRoutineDetailsExecutor,
-      BigQueryJdbcCustomLogger logger,
-      RoutineOption... options)
-      throws InterruptedException, ExecutionException {
-    logger.fine("Fetching full details for %d procedure IDs.", procedureIdsToGet.size());
-    final List<Future<Routine>> getRoutineFutures = new ArrayList<>();
-    final List<Routine> fullRoutines = Collections.synchronizedList(new ArrayList<>());
-
-    for (RoutineId procId : procedureIdsToGet) {
-      if (Thread.currentThread().isInterrupted()) {
-        InterruptedException ex =
-            new InterruptedException("Interrupted while submitting getRoutine tasks");
-        logger.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      final RoutineId currentProcId = procId;
-      Callable<Routine> getCallable =
-          () -> {
-            try {
-              return bigquery.getRoutine(currentProcId, options);
-            } catch (Exception e) {
-              logger.warning(
-                  "Failed to get full details for routine "
-                      + currentProcId
-                      + ": "
-                      + e.getMessage());
-              return null;
-            }
-          };
-      getRoutineFutures.add(getRoutineDetailsExecutor.submit(getCallable));
-    }
-    logger.fine("Submitted " + getRoutineFutures.size() + " getRoutine detail tasks.");
-
-    for (Future<Routine> getFuture : getRoutineFutures) {
-      if (Thread.currentThread().isInterrupted()) {
-        getRoutineFutures.forEach(f -> f.cancel(true)); // Cancel remaining
-        InterruptedException ex =
-            new InterruptedException("Interrupted while collecting Routine details");
-        logger.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      try {
-        Routine fullRoutine = getFuture.get();
-        if (fullRoutine != null) {
-          fullRoutines.add(fullRoutine);
-        }
-      } catch (CancellationException e) {
-        logger.warning("getRoutine detail task cancelled.");
-      }
-    }
-    logger.info("Successfully fetched full details for %d routines.", fullRoutines.size());
-    return fullRoutines;
-  }
-
-  void processProcedureArgumentsSequentially(
-      List<Routine> fullRoutines,
-      Pattern columnNameRegex,
-      List<FieldValueList> collectedResults,
-      FieldList resultSchemaFields,
-      BigQueryJdbcCustomLogger logger)
-      throws InterruptedException {
-    logger.fine("Processing argument jobs sequentially for %d routines.", fullRoutines.size());
-
-    for (Routine fullRoutine : fullRoutines) {
-      if (Thread.currentThread().isInterrupted()) {
-        InterruptedException ex =
-            new InterruptedException("Interrupted while processing argument jobs sequentially");
-        logger.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      if (fullRoutine != null) {
-        if ("PROCEDURE".equalsIgnoreCase(fullRoutine.getRoutineType())) {
-          processProcedureArguments(
-              fullRoutine, columnNameRegex, collectedResults, resultSchemaFields);
-        } else {
-          logger.warning(
-              "Routine "
-                  + (fullRoutine.getRoutineId() != null
-                      ? fullRoutine.getRoutineId().toString()
-                      : "UNKNOWN_ID")
-                  + " fetched via getRoutine was not of type PROCEDURE (Type: "
-                  + fullRoutine.getRoutineType()
-                  + "). Skipping argument processing.");
-        }
-      }
-    }
+              Comparator<FieldValueList> comparator =
+                  defineGetProcedureColumnsComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getProcedureColumns", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   Schema defineGetProcedureColumnsSchema() {
@@ -1326,7 +1097,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   void processProcedureArguments(
       Routine routine,
-      Pattern columnNameRegex,
+      SqlLikePattern columnNameMatcher,
       List<FieldValueList> collectedResults,
       FieldList resultSchemaFields) {
 
@@ -1375,10 +1146,10 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       }
 
       // Filter by columnNamePattern, but not by generated fallback name
-      if (columnNameRegex != null) {
+      if (columnNameMatcher != null) {
         assert argName != null;
         if (!argName.startsWith("arg_")) {
-          if (!columnNameRegex.matcher(argName).matches()) {
+          if (!columnNameMatcher.matches(argName)) {
             continue;
           }
         }
@@ -1493,25 +1264,16 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       String procedureName,
       String columnName,
       int ordinalPosition) {
-
-    ColumnTypeInfo defaultStringTypeInfo =
-        new ColumnTypeInfo(Types.NVARCHAR, "STRING", null, null, null);
     try {
-      String typeKind = argumentDataType.getTypeKind();
-      if (typeKind != null && !typeKind.isEmpty()) {
-        if ("ARRAY".equalsIgnoreCase(typeKind)) {
-          return new ColumnTypeInfo(Types.ARRAY, "ARRAY", null, null, null);
-        }
-        StandardSQLTypeName determinedType = StandardSQLTypeName.valueOf(typeKind.toUpperCase());
-        return getColumnTypeInfoForSqlType(determinedType);
-      }
+      return getColumnTypeInfoForTypeKind(
+          argumentDataType != null ? argumentDataType.getTypeKind() : null);
     } catch (Exception e) {
       LOG.warning(
           "Proc: %s, Arg: %s (Pos %d) - Caught an unexpected Exception during type"
               + " determination. Defaulting type to STRING. Error: %s",
           procedureName, columnName, ordinalPosition, e.getMessage());
+      return getColumnTypeInfoForSqlType(null);
     }
-    return defaultStringTypeInfo;
   }
 
   Comparator<FieldValueList> defineGetProcedureColumnsComparator(FieldList resultSchemaFields) {
@@ -1551,135 +1313,86 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getTables(
-      String catalog, String schemaPattern, String tableNamePattern, String[] types) {
+      String catalog, String schemaPattern, String tableNamePattern, String[] types)
+      throws SQLException {
+    return withTracing(
+        "BigQueryDatabaseMetaData.getTables",
+        () -> getTablesImpl(catalog, schemaPattern, tableNamePattern, types));
+  }
 
+  private ResultSet getTablesImpl(
+      String catalog, String schemaPattern, String tableNamePattern, String[] types)
+      throws SQLException {
+    LOG.info(
+        "getTables called for catalog: %s, schemaPattern: %s, tableNamePattern: %s, types: %s",
+        catalog, schemaPattern, tableNamePattern, Arrays.toString(types));
+
+    final Schema resultSchema = defineGetTablesSchema();
     if ((catalog != null && catalog.isEmpty())
         || (schemaPattern != null && schemaPattern.isEmpty())
         || (tableNamePattern != null && tableNamePattern.isEmpty())) {
       LOG.warning(
           "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
-      return new BigQueryJsonResultSet();
+      return new BigQueryJsonResultSet(resultSchema);
     }
+    final FieldList resultSchemaFields = resultSchema.getFields();
+    EffectiveScope effectiveScope = determineEffectiveCatalogAndSchema(catalog, schemaPattern);
+    String effectiveCatalog = effectiveScope.catalog;
+    String effectiveSchemaPattern = effectiveScope.schema;
 
-    Tuple<String, String> effectiveIdentifiers =
-        determineEffectiveCatalogAndSchema(catalog, schemaPattern);
-    String effectiveCatalog = effectiveIdentifiers.x();
-    String effectiveSchemaPattern = effectiveIdentifiers.y();
+    String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
+    SqlLikePattern tableMatcher =
+        (literalTableName == null) ? SqlLikePattern.compileCaseSensitive(tableNamePattern) : null;
+    List<DatasetId> targetDatasets =
+        getTargetDatasets(effectiveCatalog, effectiveSchemaPattern, effectiveScope.schemaIsPattern);
 
-    LOG.info(
-        "getTables called for catalog: %s, schemaPattern: %s, tableNamePattern: %s, types: %s",
-        effectiveCatalog, effectiveSchemaPattern, tableNamePattern, Arrays.toString(types));
-
-    final Pattern schemaRegex = compileSqlLikePattern(effectiveSchemaPattern);
-    final Pattern tableNameRegex = compileSqlLikePattern(tableNamePattern);
     final Set<String> requestedTypes =
         (types == null || types.length == 0) ? null : new HashSet<>(Arrays.asList(types));
 
-    final Schema resultSchema = defineGetTablesSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    final String catalogParam = effectiveCatalog;
-    final String schemaParam = effectiveSchemaPattern;
-
-    Runnable tableFetcher =
-        () -> {
-          ExecutorService apiExecutor = null;
-          final FieldList localResultSchemaFields = resultSchemaFields;
-          final List<Future<List<Table>>> apiFutures = new ArrayList<>();
-
-          try {
-            List<Dataset> datasetsToScan =
-                fetchMatchingDatasets(catalogParam, schemaParam, schemaRegex);
-
-            if (datasetsToScan.isEmpty()) {
-              LOG.info("Fetcher thread found no matching datasets. Returning empty resultset.");
-              return;
-            }
-
-            apiExecutor = connection.getMetadataExecutor();
-
-            LOG.fine("Submitting parallel findMatchingTables tasks...");
-            for (Dataset dataset : datasetsToScan) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Table fetcher interrupted during dataset iteration.");
-                break;
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              boolean onlyGraphTablesRequested =
+                  requestedTypes != null
+                      && requestedTypes.size() == 1
+                      && requestedTypes.contains(GRAPH_TABLE_TYPE);
+              boolean isExactGraphTableName =
+                  tableNamePattern != null
+                      && !tableNamePattern.contains("%")
+                      && tableNamePattern.contains(".");
+              if (!isExactGraphTableName && !onlyGraphTablesRequested) {
+                processTargetTablesConcurrently(
+                    targetDatasets,
+                    literalTableName,
+                    tableMatcher,
+                    false,
+                    false,
+                    collectedResults,
+                    resultSchemaFields,
+                    (bqTable, results, fields) -> {
+                      processTableInfo(bqTable, requestedTypes, results, fields);
+                    },
+                    TableOption.fields(
+                        TableField.TABLE_REFERENCE, TableField.TYPE, TableField.DESCRIPTION));
               }
 
-              final DatasetId currentDatasetId = dataset.getDatasetId();
-              Callable<List<Table>> apiCallable =
-                  () ->
-                      findMatchingBigQueryObjects(
-                          "Table",
-                          () ->
-                              bigquery.listTables(
-                                  currentDatasetId, TableListOption.pageSize(DEFAULT_PAGE_SIZE)),
-                          (name) ->
-                              bigquery.getTable(
-                                  TableId.of(
-                                      currentDatasetId.getProject(),
-                                      currentDatasetId.getDataset(),
-                                      name),
-                                  TableOption.fields(
-                                      TableField.TABLE_REFERENCE,
-                                      TableField.TYPE,
-                                      TableField.DESCRIPTION)),
-                          (tbl) -> tbl.getTableId().getTable(),
-                          tableNamePattern,
-                          tableNameRegex,
-                          LOG);
-              Future<List<Table>> apiFuture = apiExecutor.submit(apiCallable);
-              apiFutures.add(apiFuture);
-            }
-            LOG.fine("Finished submitting " + apiFutures.size() + " findMatchingTables tasks.");
+              appendGraphTableRows(
+                  effectiveCatalog,
+                  effectiveSchemaPattern,
+                  tableNamePattern,
+                  requestedTypes,
+                  collectedResults,
+                  resultSchemaFields);
 
-            LOG.fine("Processing results from findMatchingTables tasks...");
-            for (Future<List<Table>> apiFuture : apiFutures) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Table fetcher interrupted while processing API futures.");
-                break;
-              }
-              try {
-                List<Table> tablesResult = apiFuture.get();
-                if (tablesResult != null) {
-                  for (Table table : tablesResult) {
-                    if (Thread.currentThread().isInterrupted()) break;
+              Comparator<FieldValueList> comparator = defineGetTablesComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getTables", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
 
-                    LOG.fine("Processing table sequentially: " + table.getTableId());
-                    processTableInfo(
-                        table, requestedTypes, collectedResults, localResultSchemaFields);
-                  }
-                }
-              } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                LOG.warning("Fetcher thread interrupted while waiting for API future result.");
-                break;
-              } catch (CancellationException e) {
-                LOG.warning("A findMatchingTables task was cancelled.");
-              }
-            }
-
-            Comparator<FieldValueList> comparator =
-                defineGetTablesComparator(localResultSchemaFields);
-            sortResults(collectedResults, comparator, "getTables", LOG);
-            populateQueue(collectedResults, queue, localResultSchemaFields);
-
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getTables");
-          } finally {
-            apiFutures.forEach(f -> f.cancel(true));
-            finalizeFetcher(queue, localResultSchemaFields, "Table fetcher");
-          }
-        };
-
-    Future<?> fetcherFuture = connection.getExecutorService().submit(tableFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Started background thread for getTables");
-    return resultSet;
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   Schema defineGetTablesSchema() {
@@ -1792,6 +1505,128 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             Comparator.nullsFirst(String::compareTo));
   }
 
+  static void validateCatalogIdentifier(String catalog) throws SQLException {
+    if (catalog == null || !VALID_CATALOG_PATTERN.matcher(catalog).matches()) {
+      throw new BigQueryJdbcException(
+          String.format("Invalid catalog (project ID) identifier: '%s'", catalog));
+    }
+  }
+
+  static void validateSchemaIdentifier(String schema) throws SQLException {
+    if (schema == null || !VALID_SCHEMA_PATTERN.matcher(schema).matches()) {
+      throw new BigQueryJdbcException(
+          String.format("Invalid schema (dataset ID) identifier: '%s'", schema));
+    }
+  }
+
+  static void validateRegionScopeIdentifier(String regionScope) throws SQLException {
+    if (regionScope == null || !VALID_REGION_SCOPE_PATTERN.matcher(regionScope).matches()) {
+      throw new BigQueryJdbcException(
+          String.format("Invalid region scope identifier: '%s'", regionScope));
+    }
+  }
+
+  boolean shouldSkipGraphTables(String tableNamePattern, Set<String> requestedTypes) {
+    if (requestedTypes != null && !requestedTypes.contains(GRAPH_TABLE_TYPE)) {
+      return true;
+    }
+    return shouldSkipGraphColumns(tableNamePattern);
+  }
+
+  boolean shouldSkipGraphColumns(String tableNamePattern) {
+    if (this.connection == null || !this.connection.isEnableGraphMetadata()) {
+      return true;
+    }
+    if (tableNamePattern != null
+        && !tableNamePattern.contains("%")
+        // If table name has a dot it is expected to be a graph table name.
+        && !tableNamePattern.contains(".")) {
+      return true;
+    }
+    return false;
+  }
+
+  String resolveGraphRegion() throws SQLException {
+    String location = this.connection != null ? this.connection.getLocation() : null;
+    if (location == null || location.trim().isEmpty()) {
+      location = DEFAULT_GRAPH_REGION;
+      LOG.info(String.format("Defaulting to Graph Location %s", DEFAULT_GRAPH_REGION));
+    }
+    String normalized = location.trim().toLowerCase(Locale.US);
+    return normalized.startsWith("region-") ? normalized : "region-" + normalized;
+  }
+
+  void appendGraphTableRows(
+      String effectiveCatalog,
+      String effectiveSchemaPattern,
+      String tableNamePattern,
+      Set<String> requestedTypes,
+      List<FieldValueList> collectedResults,
+      FieldList resultSchemaResults)
+      throws SQLException {
+    if (shouldSkipGraphTables(tableNamePattern, requestedTypes)) {
+      return;
+    }
+
+    LOG.info("Appending Graph table rows");
+
+    List<String> targetCatalogs =
+        effectiveCatalog != null
+            ? Collections.singletonList(effectiveCatalog)
+            : getAccessibleCatalogNames();
+    boolean isExactDataset =
+        effectiveSchemaPattern != null && !effectiveSchemaPattern.contains("%");
+    String effectiveTablePattern = (tableNamePattern == null) ? "%" : tableNamePattern;
+    String scope = isExactDataset ? effectiveSchemaPattern : resolveGraphRegion();
+    if (isExactDataset) {
+      validateSchemaIdentifier(scope);
+    } else {
+      validateRegionScopeIdentifier(scope);
+    }
+    for (String project : targetCatalogs) {
+      validateCatalogIdentifier(project);
+      String formattedSql = replaceSqlParameters(getGraphTablesSqlContent(), project, scope);
+
+      try (PreparedStatement statement =
+          this.connection.prepareStatementInternal(formattedSql, true)) {
+        statement.setString(1, effectiveSchemaPattern == null ? "%" : effectiveSchemaPattern);
+        statement.setString(2, effectiveTablePattern);
+
+        try (ResultSet rs = statement.executeQuery()) {
+          while (rs.next()) {
+            String tableCat = rs.getString("TABLE_CAT");
+            String tableSchem = rs.getString("TABLE_SCHEM");
+            String tableName = rs.getString("TABLE_NAME");
+            String sourceTable = rs.getString("SOURCE_TABLE");
+            String remarks = sourceTable != null ? "Source: " + sourceTable : null;
+
+            List<FieldValue> values = new ArrayList<>(resultSchemaResults.size());
+            values.add(createStringFieldValue(tableCat)); // 1. TABLE_CAT
+            values.add(createStringFieldValue(tableSchem)); // 2. TABLE_SCHEM
+            values.add(createStringFieldValue(tableName)); // 3. TABLE_NAME
+            values.add(createStringFieldValue(GRAPH_TABLE_TYPE)); // 4. TABLE_TYPE
+            values.add(createStringFieldValue(remarks)); // 5. REMARKS
+            values.add(createNullFieldValue()); // 6. TYPE_CAT (always null)
+            values.add(createNullFieldValue()); // 7. TYPE_SCHEM (always null)
+            values.add(createNullFieldValue()); // 8. TYPE_NAME (always null)
+            values.add(createNullFieldValue()); // 9. SELF_REFERENCING_COL_NAME (always null)
+            values.add(createNullFieldValue()); // 10. REF_GENERATION (always null)
+            collectedResults.add(FieldValueList.of(values, resultSchemaResults));
+          }
+        }
+      } catch (SQLException e) {
+        if (e.getMessage() != null && e.getMessage().contains("Not found")) {
+          LOG.info(
+              "Dataset or project not found while querying PROPERTY_GRAPHS in project '%s'."
+                  + " Skipping.",
+              project);
+        } else {
+          throw e;
+        }
+      }
+    }
+  }
+
   @Override
   public ResultSet getSchemas() throws SQLException {
     LOG.info("getSchemas() called");
@@ -1801,6 +1636,10 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getCatalogs() throws SQLException {
+    return withTracing("BigQueryDatabaseMetaData.getCatalogs", () -> getCatalogsImpl());
+  }
+
+  private ResultSet getCatalogsImpl() throws SQLException {
     LOG.info("getCatalogs() called");
 
     final List<String> accessibleCatalogs = getAccessibleCatalogNames();
@@ -1809,12 +1648,10 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     final List<FieldValueList> catalogRows =
         prepareGetCatalogsRows(schemaFields, accessibleCatalogs);
 
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(catalogRows.isEmpty() ? 1 : catalogRows.size() + 1);
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(() -> catalogRows, schemaFields);
 
-    Future<?> fetcherFuture = populateQueueAsync(catalogRows, queue, schemaFields);
-
-    return BigQueryJsonResultSet.of(catalogsSchema, catalogRows.size(), queue, null, fetcherFuture);
+    return BigQueryJsonResultSet.of(catalogsSchema, catalogRows.size(), queue, null);
   }
 
   Schema defineGetCatalogsSchema() {
@@ -1833,20 +1670,17 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   @Override
-  public ResultSet getTableTypes() {
+  public ResultSet getTableTypes() throws SQLException {
     LOG.info("getTableTypes() called");
 
     final Schema tableTypesSchema = defineGetTableTypesSchema();
-    final List<FieldValueList> tableTypeRows = prepareGetTableTypesRows(tableTypesSchema);
+    final List<FieldValueList> tableTypeRows =
+        prepareGetTableTypesRows(tableTypesSchema, this.connection.isEnableGraphMetadata());
 
     BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(tableTypeRows.size() + 1);
+        fetchAndPopulateQueue(() -> tableTypeRows, tableTypesSchema.getFields());
 
-    Future<?> fetcherFuture =
-        populateQueueAsync(tableTypeRows, queue, tableTypesSchema.getFields());
-
-    return BigQueryJsonResultSet.of(
-        tableTypesSchema, tableTypeRows.size(), queue, null, fetcherFuture);
+    return BigQueryJsonResultSet.of(tableTypesSchema, tableTypeRows.size(), queue, null);
   }
 
   static Schema defineGetTableTypesSchema() {
@@ -1857,9 +1691,13 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   static List<FieldValueList> prepareGetTableTypesRows(Schema schema) {
-    final String[] tableTypes = {"EXTERNAL", "MATERIALIZED VIEW", "SNAPSHOT", "TABLE", "VIEW"};
-    List<FieldValueList> rows = new ArrayList<>(tableTypes.length);
+    return prepareGetTableTypesRows(schema, false);
+  }
+
+  static List<FieldValueList> prepareGetTableTypesRows(Schema schema, boolean includeGraphTables) {
+    final String[] tableTypes = includeGraphTables ? TABLE_TYPES_WITH_GRAPH : DEFAULT_TABLE_TYPES;
     FieldList schemaFields = schema.getFields();
+    List<FieldValueList> rows = new ArrayList<>(tableTypes.length);
 
     for (String typeName : tableTypes) {
       FieldValue fieldValue = FieldValue.of(FieldValue.Attribute.PRIMITIVE, typeName);
@@ -1870,131 +1708,89 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getColumns(
-      String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern) {
+      String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern)
+      throws SQLException {
+    return withTracing(
+        "BigQueryDatabaseMetaData.getColumns",
+        () -> getColumnsImpl(catalog, schemaPattern, tableNamePattern, columnNamePattern));
+  }
 
+  private ResultSet getColumnsImpl(
+      String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern)
+      throws SQLException {
+    LOG.info(
+        "getColumns called for catalog: %s, schemaPattern: %s, tableNamePattern: %s,"
+            + " columnNamePattern: %s",
+        catalog, schemaPattern, tableNamePattern, columnNamePattern);
+
+    final Schema resultSchema = defineGetColumnsSchema();
     if ((catalog != null && catalog.isEmpty())
         || (schemaPattern != null && schemaPattern.isEmpty())
         || (tableNamePattern != null && tableNamePattern.isEmpty())
         || (columnNamePattern != null && columnNamePattern.isEmpty())) {
       LOG.warning(
           "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
-      return new BigQueryJsonResultSet();
+      return new BigQueryJsonResultSet(resultSchema);
     }
-
-    Tuple<String, String> effectiveIdentifiers =
-        determineEffectiveCatalogAndSchema(catalog, schemaPattern);
-    String effectiveCatalog = effectiveIdentifiers.x();
-    String effectiveSchemaPattern = effectiveIdentifiers.y();
-
-    LOG.info(
-        "getColumns called for catalog: %s, schemaPattern: %s, tableNamePattern: %s,"
-            + " columnNamePattern: %s",
-        effectiveCatalog, effectiveSchemaPattern, tableNamePattern, columnNamePattern);
-
-    Pattern schemaRegex = compileSqlLikePattern(effectiveSchemaPattern);
-    Pattern tableNameRegex = compileSqlLikePattern(tableNamePattern);
-    Pattern columnNameRegex = compileSqlLikePattern(columnNamePattern);
-
-    final Schema resultSchema = defineGetColumnsSchema();
     final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    final String catalogParam = effectiveCatalog;
-    final String schemaParam = effectiveSchemaPattern;
+    EffectiveScope effectiveScope = determineEffectiveCatalogAndSchema(catalog, schemaPattern);
+    String effectiveCatalog = effectiveScope.catalog;
+    String effectiveSchemaPattern = effectiveScope.schema;
 
-    Runnable columnFetcher =
-        () -> {
-          ExecutorService columnExecutor = null;
-          final List<Future<?>> taskFutures = new ArrayList<>();
-          final FieldList localResultSchemaFields = resultSchemaFields;
+    String literalTableName = SqlLikePattern.literalOrNull(tableNamePattern);
+    SqlLikePattern tableMatcher =
+        (literalTableName == null) ? SqlLikePattern.compileCaseSensitive(tableNamePattern) : null;
+    SqlLikePattern columnNameMatcher =
+        SqlLikePattern.compileAsciiCaseInsensitive(columnNamePattern);
 
-          try {
-            List<Dataset> datasetsToScan =
-                fetchMatchingDatasets(catalogParam, schemaParam, schemaRegex);
+    List<DatasetId> targetDatasets =
+        getTargetDatasets(effectiveCatalog, effectiveSchemaPattern, effectiveScope.schemaIsPattern);
 
-            if (datasetsToScan.isEmpty()) {
-              LOG.info("Fetcher thread found no matching datasets. Returning empty resultset.");
-              return;
-            }
-
-            columnExecutor = connection.getMetadataExecutor();
-
-            for (Dataset dataset : datasetsToScan) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Fetcher interrupted during dataset iteration.");
-                break;
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              boolean isExactGraphTableName =
+                  tableNamePattern != null
+                      && !tableNamePattern.contains("%")
+                      && tableNamePattern.contains(".");
+              if (!isExactGraphTableName) {
+                processTargetTablesConcurrently(
+                    targetDatasets,
+                    literalTableName,
+                    tableMatcher,
+                    false,
+                    true,
+                    collectedResults,
+                    resultSchemaFields,
+                    (bqTable, results, fields) -> {
+                      processTableColumns(bqTable, columnNameMatcher, results, fields);
+                    },
+                    TableOption.fields(
+                        TableField.TABLE_REFERENCE, TableField.TYPE, TableField.SCHEMA));
               }
+              appendGraphColumnRows(
+                  effectiveCatalog,
+                  effectiveSchemaPattern,
+                  tableNamePattern,
+                  columnNamePattern,
+                  collectedResults,
+                  resultSchemaFields);
 
-              DatasetId datasetId = dataset.getDatasetId();
-              LOG.info("Processing dataset: " + datasetId.getDataset());
+              Comparator<FieldValueList> comparator =
+                  defineGetColumnsComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getColumns", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
 
-              List<Table> tablesToScan =
-                  findMatchingBigQueryObjects(
-                      "Table",
-                      () ->
-                          bigquery.listTables(
-                              datasetId, TableListOption.pageSize(DEFAULT_PAGE_SIZE)),
-                      (name) ->
-                          bigquery.getTable(
-                              TableId.of(datasetId.getProject(), datasetId.getDataset(), name),
-                              TableOption.fields(
-                                  TableField.TABLE_REFERENCE, TableField.TYPE, TableField.SCHEMA)),
-                      (tbl) -> tbl.getTableId().getTable(),
-                      tableNamePattern,
-                      tableNameRegex,
-                      LOG);
-
-              for (Table table : tablesToScan) {
-                if (Thread.currentThread().isInterrupted()) {
-                  LOG.warning(
-                      "Fetcher interrupted during table iteration for dataset "
-                          + datasetId.getDataset());
-                  break;
-                }
-
-                TableId tableId = table.getTableId();
-                LOG.fine("Submitting task for table: " + tableId);
-                final Table finalTable = table;
-                Future<?> future =
-                    columnExecutor.submit(
-                        () ->
-                            processTableColumns(
-                                finalTable,
-                                columnNameRegex,
-                                collectedResults,
-                                localResultSchemaFields));
-                taskFutures.add(future);
-              }
-              if (Thread.currentThread().isInterrupted()) break;
-            }
-
-            waitForTasksCompletion(taskFutures);
-
-            Comparator<FieldValueList> comparator =
-                defineGetColumnsComparator(localResultSchemaFields);
-            sortResults(collectedResults, comparator, "getColumns", LOG);
-            populateQueue(collectedResults, queue, localResultSchemaFields);
-
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getColumns");
-          } finally {
-            taskFutures.forEach(f -> f.cancel(true));
-            finalizeFetcher(queue, localResultSchemaFields, "Column fetcher");
-          }
-        };
-
-    Future<?> fetcherFuture = connection.getExecutorService().submit(columnFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Started background thread for getColumns");
-    return resultSet;
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   private void processTableColumns(
       Table table,
-      Pattern columnNameRegex,
+      SqlLikePattern columnNameMatcher,
       List<FieldValueList> collectedResults,
       FieldList resultSchemaFields) {
     TableId tableId = table.getTableId();
@@ -2043,8 +1839,9 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
         }
         Field field = fields.get(i);
         String currentColumnName = field.getName();
-        if (columnNameRegex != null && !columnNameRegex.matcher(currentColumnName).matches())
+        if (columnNameMatcher != null && !columnNameMatcher.matches(currentColumnName)) {
           continue;
+        }
         List<FieldValue> values = createColumnRow(catalogName, schemaName, tableName, field, i + 1);
         FieldValueList rowFvl = FieldValueList.of(values, resultSchemaFields);
         collectedResults.add(rowFvl);
@@ -2059,7 +1856,142 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     }
   }
 
-  private Schema defineGetColumnsSchema() {
+  void appendGraphColumnRows(
+      String effectiveCatalog,
+      String effectiveSchemaPattern,
+      String tableNamePattern,
+      String columnNamePattern,
+      List<FieldValueList> collectedResults,
+      FieldList resultSchemaFields)
+      throws SQLException {
+    if (shouldSkipGraphColumns(tableNamePattern)) {
+      return;
+    }
+
+    LOG.info("Appending Graph column rows");
+
+    List<String> targetCatalogs =
+        effectiveCatalog != null
+            ? Collections.singletonList(effectiveCatalog)
+            : getAccessibleCatalogNames();
+    boolean isExactDataset =
+        effectiveSchemaPattern != null && !effectiveSchemaPattern.contains("%");
+    String effectiveSchemaLike = (effectiveSchemaPattern == null) ? "%" : effectiveSchemaPattern;
+    String effectiveTableLike = (tableNamePattern == null) ? "%" : tableNamePattern;
+    String effectiveColumnLike = (columnNamePattern == null) ? "%" : columnNamePattern;
+    for (String project : targetCatalogs) {
+      validateCatalogIdentifier(project);
+      String scope = isExactDataset ? effectiveSchemaPattern : resolveGraphRegion();
+
+      if (isExactDataset) {
+        validateSchemaIdentifier(scope);
+      } else {
+        validateRegionScopeIdentifier(scope);
+      }
+
+      String formattedSql = replaceSqlParameters(getGraphColumnsSqlContent(), project, scope);
+      try (PreparedStatement statement =
+          this.connection.prepareStatementInternal(formattedSql, true)) {
+        statement.setString(1, effectiveSchemaLike);
+        statement.setString(2, effectiveTableLike);
+        statement.setString(3, effectiveColumnLike);
+        try (ResultSet rs = statement.executeQuery()) {
+          while (rs.next()) {
+            String tableCat = rs.getString("TABLE_CAT");
+            String tableSchem = rs.getString("TABLE_SCHEM");
+            String tableName = rs.getString("TABLE_NAME");
+            String columnName = rs.getString("COLUMN_NAME");
+            String typeKind =
+                rs.getString("TYPE_KIND"); // DATA_TYPE, TYPE_NAME, COLUMN_SIZE, DECIMAL_DIGITS,
+            // NUM_PREC_RADIX
+            String expression =
+                rs.getString("EXPRESSION"); // REMARKS (for measures) & IS_GENERATEDCOLUMN
+            String expressionKind =
+                rs.getString(
+                    "EXPRESSION_KIND"); // REMARKS ("MEASURE: " prefix) & IS_GENERATEDCOLUMN
+            String description = rs.getString("DESCRIPTION"); // REMARKS (property description)
+            int ordinalPosition = rs.getInt("ORDINAL_POSITION");
+            List<FieldValue> values =
+                createGraphColumnRow(
+                    tableCat,
+                    tableSchem,
+                    tableName,
+                    columnName,
+                    typeKind,
+                    expression,
+                    expressionKind,
+                    description,
+                    ordinalPosition);
+            collectedResults.add(FieldValueList.of(values, resultSchemaFields));
+          }
+        }
+      } catch (SQLException e) {
+        if (e.getMessage() != null && e.getMessage().contains("Not found")) {
+          LOG.info(
+              "Dataset or project not found while querying PROPERTY_GRAPHS for columns in project"
+                  + " '%s'. Skipping.",
+              project);
+        } else {
+          throw e;
+        }
+      }
+    }
+  }
+
+  List<FieldValue> createGraphColumnRow(
+      String catalog,
+      String schemaName,
+      String tableName,
+      String columnName,
+      String typeKind,
+      @Nullable String expression,
+      @Nullable String expressionKind,
+      @Nullable String description,
+      int ordinalPosition) {
+    ColumnTypeInfo typeInfo = getColumnTypeInfoForTypeKind(typeKind);
+
+    boolean isMeasure = MEASURE_EXPRESSION_KIND.equals(expressionKind);
+    boolean isComputedExpression =
+        expression != null && !expression.isEmpty() && !expression.equalsIgnoreCase(columnName);
+    String isGeneratedColumn = (isMeasure || isComputedExpression) ? "YES" : "NO";
+
+    String remarks;
+    if (isMeasure) {
+      String measurePrefix = MEASURE_REMARKS_PREFIX + (expression != null ? expression : "");
+      remarks =
+          (description == null || description.isEmpty())
+              ? measurePrefix
+              : measurePrefix + " - " + description;
+    } else {
+      remarks = description;
+    }
+
+    return buildColumnRowValues(
+        catalog,
+        schemaName,
+        tableName,
+        columnName,
+        typeInfo,
+        DatabaseMetaData.columnNullableUnknown,
+        remarks,
+        ordinalPosition,
+        "",
+        isGeneratedColumn);
+  }
+
+  ColumnTypeInfo getColumnTypeInfoForTypeKind(@Nullable String typeKind) {
+    if (typeKind == null || typeKind.isEmpty()) {
+      return getColumnTypeInfoForSqlType(null);
+    }
+    try {
+      return getColumnTypeInfoForSqlType(StandardSQLTypeName.valueOf(typeKind));
+    } catch (IllegalArgumentException e) {
+      LOG.warning("Unknown BigQuery typeKind '%s' in graph metadata. Mapping to STRING.", typeKind);
+      return getColumnTypeInfoForSqlType(null);
+    }
+  }
+
+  Schema defineGetColumnsSchema() {
     List<Field> fields = new ArrayList<>(24);
     fields.add(
         Field.newBuilder("TABLE_CAT", StandardSQLTypeName.STRING)
@@ -2162,14 +2094,51 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   List<FieldValue> createColumnRow(
       String catalog, String schemaName, String tableName, Field field, int ordinalPosition) {
-    List<FieldValue> values = new ArrayList<>(24);
     Field.Mode mode = (field.getMode() == null) ? Field.Mode.NULLABLE : field.getMode();
     ColumnTypeInfo typeInfo = mapBigQueryTypeToJdbc(field);
+    int nullable =
+        (mode == Field.Mode.REQUIRED)
+            ? DatabaseMetaData.columnNoNulls
+            : DatabaseMetaData.columnNullable;
+    String isNullable = "";
+    switch (mode) {
+      case REQUIRED:
+        isNullable = "NO";
+        break;
+      case NULLABLE:
+      case REPEATED:
+        isNullable = "YES";
+        break;
+    }
+    return buildColumnRowValues(
+        catalog,
+        schemaName,
+        tableName,
+        field.getName(),
+        typeInfo,
+        nullable,
+        field.getDescription(),
+        ordinalPosition,
+        isNullable,
+        "NO");
+  }
 
+  private List<FieldValue> buildColumnRowValues(
+      String catalog,
+      String schemaName,
+      String tableName,
+      String columnName,
+      ColumnTypeInfo typeInfo,
+      int nullable,
+      @Nullable String remarks,
+      int ordinalPosition,
+      String isNullable,
+      String isGeneratedColumn) {
+    List<FieldValue> values = new ArrayList<>(24);
     values.add(createStringFieldValue(catalog)); // 1. TABLE_CAT
     values.add(createStringFieldValue(schemaName)); // 2. TABLE_SCHEM
     values.add(createStringFieldValue(tableName)); // 3. TABLE_NAME
-    values.add(createStringFieldValue(field.getName())); // 4. COLUMN_NAME
+    values.add(createStringFieldValue(columnName)); // 4. COLUMN_NAME
     values.add(createLongFieldValue((long) typeInfo.jdbcType)); // 5. DATA_TYPE
     values.add(createStringFieldValue(typeInfo.typeName)); // 6. TYPE_NAME
     values.add(
@@ -2188,35 +2157,20 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             typeInfo.numPrecRadix == null
                 ? null
                 : typeInfo.numPrecRadix.longValue())); // 10. NUM_PREC_RADIX
-    int nullable =
-        (mode == Field.Mode.REQUIRED)
-            ? DatabaseMetaData.columnNoNulls
-            : DatabaseMetaData.columnNullable;
     values.add(createLongFieldValue((long) nullable)); // 11. NULLABLE
-    values.add(createStringFieldValue(field.getDescription())); // 12. REMARKS
+    values.add(createStringFieldValue(remarks)); // 12. REMARKS
     values.add(createNullFieldValue()); // 13. COLUMN_DEF
     values.add(createNullFieldValue()); // 14. SQL_DATA_TYPE
     values.add(createNullFieldValue()); // 15. SQL_DATETIME_SUB
     values.add(createNullFieldValue()); // 16. CHAR_OCTET_LENGTH
     values.add(createLongFieldValue((long) ordinalPosition)); // 17. ORDINAL_POSITION
-    String isNullable = "";
-    switch (mode) {
-      case REQUIRED:
-        isNullable = "NO";
-        break;
-      case NULLABLE:
-      case REPEATED:
-        isNullable = "YES";
-        break;
-    }
     values.add(createStringFieldValue(isNullable)); // 18. IS_NULLABLE
     values.add(createNullFieldValue()); // 19. SCOPE_CATALOG
     values.add(createNullFieldValue()); // 20. SCOPE_SCHEMA
     values.add(createNullFieldValue()); // 21. SCOPE_TABLE
     values.add(createNullFieldValue()); // 22. SOURCE_DATA_TYPE
     values.add(createStringFieldValue("NO")); // 23. IS_AUTOINCREMENT
-    values.add(createStringFieldValue("NO")); // 24. IS_GENERATEDCOLUMN
-
+    values.add(createStringFieldValue(isGeneratedColumn)); // 24. IS_GENERATEDCOLUMN
     return values;
   }
 
@@ -2224,6 +2178,12 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     Mode mode = (field.getMode() == null) ? Mode.NULLABLE : field.getMode();
     if (mode == Mode.REPEATED) {
       return new ColumnTypeInfo(Types.ARRAY, "ARRAY", null, null, null);
+    }
+
+    if (this.connection.isEnableTimestampPicos()
+        && BigQueryTemporalUtility.isPicosecondTimestamp(field)) {
+      return new ColumnTypeInfo(
+          Types.VARCHAR, BigQueryTemporalUtility.TIMESTAMP_PICOSECONDS_TYPE_NAME, 32, 12, null);
     }
 
     StandardSQLTypeName bqType = null;
@@ -2260,12 +2220,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + " %s. BigQuery IAM model differs from SQL privileges; returning empty ResultSet.",
         catalog, schema, table, columnNamePattern);
 
-    final Schema resultSchema = defineGetColumnPrivilegesSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetColumnPrivilegesSchema());
   }
 
   Schema defineGetColumnPrivilegesSchema() {
@@ -2288,12 +2243,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + "BigQuery IAM model differs from SQL privileges; returning empty ResultSet.",
         catalog, schemaPattern, tableNamePattern);
 
-    final Schema resultSchema = defineGetTablePrivilegesSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetTablePrivilegesSchema());
   }
 
   Schema defineGetTablePrivilegesSchema() {
@@ -2310,12 +2260,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + " ResultSet.",
         catalog, schema, table, scope, nullable);
 
-    final Schema resultSchema = defineGetBestRowIdentifierSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetBestRowIdentifierSchema());
   }
 
   Schema defineGetBestRowIdentifierSchema() {
@@ -2360,12 +2305,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + "Automatic version columns not supported by BigQuery; returning empty ResultSet.",
         catalog, schema, table);
 
-    final Schema resultSchema = defineGetVersionColumnsSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetVersionColumnsSchema());
   }
 
   Schema defineGetVersionColumnsSchema() {
@@ -2405,40 +2345,59 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getPrimaryKeys(String catalog, String schema, String table) throws SQLException {
+    LOG.info(
+        "getPrimaryKeys called for catalog: %s, schema: %s, table: %s", catalog, schema, table);
+    final Schema resultSchema = defineGetPrimaryKeysSchema();
     if ((catalog != null && catalog.isEmpty())
         || (schema != null && schema.isEmpty())
         || table == null
         || table.isEmpty()) {
       LOG.warning(
           "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
-      return new BigQueryJsonResultSet();
+      return new BigQueryJsonResultSet(resultSchema);
     }
 
-    final Schema resultSchema = defineGetPrimaryKeysSchema();
     final FieldList resultSchemaFields = resultSchema.getFields();
 
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schema);
+    // A dot can only appear in a graph element name ("<graph>.<element>");
+    // Route accordingly — no pattern checks,
+    // because getPrimaryKeys takes exact names.
+    boolean isGraphTableName = table.contains(".");
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
 
-    boolean ignoreAccessErrors = (catalog == null);
-    processTargetTablesConcurrently(
-        targetDatasets,
-        table,
-        collectedResults,
-        resultSchemaFields,
-        ignoreAccessErrors,
-        (bqTable, results, fields) -> {
-          TableConstraints constraints = bqTable.getTableConstraints();
-          processPrimaryKey(constraints, bqTable.getTableId(), results, fields);
-        });
+              if (!isGraphTableName) {
 
-    Comparator<FieldValueList> comparator = defineGetPrimaryKeysComparator(resultSchemaFields);
-    sortResults(collectedResults, comparator, "getPrimaryKeys", LOG);
+                // Only the REST path needs the dataset list (datasets.list when schema is null).
+                List<DatasetId> targetDatasets = getTargetDatasets(catalog, schema, false);
+                processTargetTablesConcurrently(
+                    targetDatasets,
+                    table,
+                    null,
+                    true,
+                    true,
+                    collectedResults,
+                    resultSchemaFields,
+                    (bqTable, results, fields) -> {
+                      TableConstraints constraints = bqTable.getTableConstraints();
+                      processPrimaryKey(constraints, bqTable.getTableId(), results, fields);
+                    });
+              } else if (this.connection.isEnableGraphMetadata()) {
+                appendGraphPrimaryKeys(
+                    catalog, schema, table, collectedResults, resultSchemaFields);
+              }
 
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    Future<?> fetcherFuture = populateQueueAsync(collectedResults, queue, resultSchemaFields);
-    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
+              Comparator<FieldValueList> comparator =
+                  defineGetPrimaryKeysComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getPrimaryKeys", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   private Schema defineGetPrimaryKeysSchema() {
@@ -2492,6 +2451,75 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     }
   }
 
+  private void appendGraphPrimaryKeys(
+      String catalog,
+      String schema,
+      String table,
+      List<FieldValueList> collectedResults,
+      FieldList resultSchemaFields)
+      throws SQLException {
+    // getPrimaryKeys takes exact identifiers, never LIKE patterns. The only "wide"
+    // input JDBC permits is null, which means "all".
+    List<String> targetCatalogs =
+        catalog != null ? Collections.singletonList(catalog) : getAccessibleCatalogNames();
+
+    // Scope of the INFORMATION_SCHEMA path:
+    //   schema given -> `<project>.<schema>.INFORMATION_SCHEMA.PROPERTY_GRAPHS`
+    //   schema null  -> `<project>.region-<loc>.INFORMATION_SCHEMA.PROPERTY_GRAPHS`
+    //
+    //  Unlike the REST path (datasets.list, region-agnostic), the null-schema case covers a
+    // single region: the connection Location, else DEFAULT_GRAPH_REGION. Graphs elsewhere
+    // are not returned unless Location is set or the dataset is passed as schema.
+    String scope;
+    if (schema != null) {
+      validateSchemaIdentifier(schema);
+      scope = schema;
+    } else {
+      scope = resolveGraphRegion();
+      validateRegionScopeIdentifier(scope);
+    }
+
+    for (String project : targetCatalogs) {
+      validateCatalogIdentifier(project);
+      String formattedSql = replaceSqlParameters(getGraphPrimaryKeysSqlContent(), project, scope);
+
+      try (PreparedStatement statement =
+          this.connection.prepareStatementInternal(formattedSql, true)) {
+        statement.setString(1, table); // exact "<graph>.<element>"
+        try (ResultSet rs = statement.executeQuery()) {
+          while (rs.next()) {
+            List<FieldValue> row = new ArrayList<>(6);
+            row.add(
+                createStringFieldValue(
+                    rs.getString("TABLE_CAT"))); // 1. TABLE_CAT   <- property_graph_catalog
+            row.add(
+                createStringFieldValue(
+                    rs.getString("TABLE_SCHEM"))); // 2. TABLE_SCHEM <- property_graph_schema
+            row.add(
+                createStringFieldValue(
+                    rs.getString("TABLE_NAME"))); // 3. TABLE_NAME  <- "<graph>.<element>"
+            row.add(
+                createStringFieldValue(
+                    rs.getString("COLUMN_NAME"))); // 4. COLUMN_NAME <- keyColumns[i]
+            row.add(createLongFieldValue(rs.getLong("KEY_SEQ"))); // 5. KEY_SEQ     <- kc_off + 1
+            row.add(createNullFieldValue()); // 6. PK_NAME     (always null)
+            collectedResults.add(FieldValueList.of(row, resultSchemaFields));
+          }
+        }
+      } catch (SQLException e) {
+        // Same "Not found" tolerance as appendGraphTableRows / appendGraphColumnRows.
+        if (e.getMessage() != null && e.getMessage().contains("Not found")) {
+          LOG.info(
+              "Dataset or project not found while querying PROPERTY_GRAPHS for primary keys in"
+                  + " project '%s'. Skipping.",
+              project);
+        } else {
+          throw e;
+        }
+      }
+    }
+  }
+
   private Comparator<FieldValueList> defineGetPrimaryKeysComparator(FieldList resultSchemaFields) {
     final int COLUMN_NAME_IDX = resultSchemaFields.getIndex("COLUMN_NAME");
     return Comparator.comparing(
@@ -2502,97 +2530,141 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   @Override
   public ResultSet getImportedKeys(String catalog, String schema, String table)
       throws SQLException {
+    LOG.info(
+        "getImportedKeys called for catalog: %s, schema: %s, table: %s", catalog, schema, table);
+    final Schema resultSchema = defineForeignKeyResultSetSchema();
     if ((catalog != null && catalog.isEmpty())
         || (schema != null && schema.isEmpty())
         || table == null
         || table.isEmpty()) {
       LOG.warning(
-          "Returning empty ResultSet as required parameters are null/empty, or catalog/schema parameters are empty.");
-      return new BigQueryJsonResultSet();
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
     }
 
-    final Schema resultSchema = defineForeignKeyResultSetSchema();
     final FieldList resultSchemaFields = resultSchema.getFields();
+    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schema, false);
 
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schema);
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              processTargetTablesConcurrently(
+                  targetDatasets,
+                  table,
+                  null,
+                  true,
+                  true,
+                  collectedResults,
+                  resultSchemaFields,
+                  (bqTable, results, fields) -> {
+                    TableConstraints constraints = bqTable.getTableConstraints();
+                    if (constraints == null || constraints.getForeignKeys() == null) {
+                      return;
+                    }
+                    for (ForeignKey fk : constraints.getForeignKeys()) {
+                      TableId pkTableId = fk.getReferencedTable();
+                      processForeignKey(fk, pkTableId, bqTable.getTableId(), results, fields);
+                    }
+                  });
 
-    boolean ignoreAccessErrors = (catalog == null);
-    processTargetTablesConcurrently(
-        targetDatasets,
-        table,
-        collectedResults,
-        resultSchemaFields,
-        ignoreAccessErrors,
-        (bqTable, results, fields) -> {
-          TableConstraints constraints = bqTable.getTableConstraints();
-          if (constraints == null || constraints.getForeignKeys() == null) {
-            return;
-          }
-          for (ForeignKey fk : constraints.getForeignKeys()) {
-            TableId pkTableId = fk.getReferencedTable();
-            processForeignKey(fk, pkTableId, bqTable.getTableId(), results, fields);
-          }
-        });
-
-    Comparator<FieldValueList> comparator = definePkTableSortComparator(resultSchemaFields);
-    sortResults(collectedResults, comparator, "getImportedKeys", LOG);
-
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    Future<?> fetcherFuture = populateQueueAsync(collectedResults, queue, resultSchemaFields);
-    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
+              Comparator<FieldValueList> comparator =
+                  definePkTableSortComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getImportedKeys", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   @Override
   public ResultSet getExportedKeys(String catalog, String schema, String table)
       throws SQLException {
+    LOG.info(
+        "getExportedKeys called for catalog: %s, schema: %s, table: %s", catalog, schema, table);
+    final Schema resultSchema = defineForeignKeyResultSetSchema();
     if ((catalog != null && catalog.isEmpty())
         || (schema != null && schema.isEmpty())
         || table == null
         || table.isEmpty()) {
       LOG.warning(
-          "Returning empty ResultSet as required parameters are null/empty, or catalog/schema parameters are empty.");
-      return new BigQueryJsonResultSet();
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
     }
 
-    final Schema resultSchema = defineForeignKeyResultSetSchema();
     final FieldList resultSchemaFields = resultSchema.getFields();
 
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    List<DatasetId> targetDatasets = getTargetDatasets(catalog, null);
+    // Early return for PCNT catalog schemas (containing '.') as they do not support table
+    // constraints.
+    if (schema != null && schema.contains(".")) {
+      return new BigQueryJsonResultSet(resultSchema);
+    }
 
-    boolean ignoreAccessErrors = (catalog == null);
-    processTargetTablesConcurrently(
-        targetDatasets,
-        null,
-        collectedResults,
-        resultSchemaFields,
-        ignoreAccessErrors,
-        (bqTable, results, fields) -> {
-          TableConstraints constraints = bqTable.getTableConstraints();
-          if (constraints == null || constraints.getForeignKeys() == null) {
-            return;
-          }
-          for (ForeignKey fk : constraints.getForeignKeys()) {
-            TableId pkTableId = fk.getReferencedTable();
-            if (pkTableId == null
-                || !equalsOrNullMatchesAll(catalog, pkTableId.getProject())
-                || !equalsOrNullMatchesAll(schema, pkTableId.getDataset())
-                || !table.equals(pkTableId.getTable())) {
-              continue;
-            }
-            processForeignKey(fk, pkTableId, bqTable.getTableId(), results, fields);
-          }
-        });
+    // Fallback Path: If catalog or schema is null, fall back to REST API metadata scan.
+    if (catalog == null || schema == null) {
+      List<DatasetId> targetDatasets = getTargetDatasets(catalog, schema, false);
+      BlockingQueue<BigQueryFieldValueListWrapper> queue =
+          fetchAndPopulateQueue(
+              () -> {
+                final List<FieldValueList> collectedResults =
+                    Collections.synchronizedList(new ArrayList<>());
+                processTargetTablesConcurrently(
+                    targetDatasets,
+                    null,
+                    null,
+                    true,
+                    true,
+                    collectedResults,
+                    resultSchemaFields,
+                    (bqTable, results, fields) -> {
+                      TableConstraints constraints = bqTable.getTableConstraints();
+                      if (constraints == null || constraints.getForeignKeys() == null) {
+                        return;
+                      }
+                      for (ForeignKey fk : constraints.getForeignKeys()) {
+                        TableId pkTableId = fk.getReferencedTable();
+                        if (pkTableId == null
+                            || !equalsOrNullMatchesAll(catalog, pkTableId.getProject())
+                            || !equalsOrNullMatchesAll(schema, pkTableId.getDataset())
+                            || !table.equals(pkTableId.getTable())) {
+                          continue;
+                        }
+                        processForeignKey(fk, pkTableId, bqTable.getTableId(), results, fields);
+                      }
+                    });
 
-    Comparator<FieldValueList> comparator = defineFkTableSortComparator(resultSchemaFields);
-    sortResults(collectedResults, comparator, "getExportedKeys", LOG);
+                Comparator<FieldValueList> comparator =
+                    defineFkTableSortComparator(resultSchemaFields);
+                sortResults(collectedResults, comparator, "getExportedKeys", LOG);
+                return collectedResults;
+              },
+              resultSchemaFields);
+      return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
+    }
 
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    Future<?> fetcherFuture = populateQueueAsync(collectedResults, queue, resultSchemaFields);
-    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
+    validateCatalogIdentifier(catalog);
+    validateSchemaIdentifier(schema);
+    String sql = getExportedKeysSqlContent();
+    String formattedSql = replaceSqlParameters(sql, catalog, schema);
+    PreparedStatement stmt = this.connection.prepareStatementInternal(formattedSql, true);
+    if (stmt == null) {
+      throw new BigQueryJdbcException("Failed to prepare statement for getExportedKeys");
+    }
+    boolean succeeded = false;
+    try {
+      stmt.closeOnCompletion();
+      stmt.setString(1, table);
+      ResultSet rs = stmt.executeQuery();
+      succeeded = true;
+      return rs;
+    } catch (SQLException e) {
+      throw new BigQueryJdbcException("Error executing getExportedKeys", e);
+    } finally {
+      if (!succeeded) {
+        closeStatementIgnoreException(stmt);
+      }
+    }
   }
 
   @Override
@@ -2604,6 +2676,11 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       String foreignSchema,
       String foreignTable)
       throws SQLException {
+    LOG.info(
+        "getCrossReference called for parentCatalog: %s, parentSchema: %s, parentTable: %s,"
+            + " foreignCatalog: %s, foreignSchema: %s, foreignTable: %s",
+        parentCatalog, parentSchema, parentTable, foreignCatalog, foreignSchema, foreignTable);
+    final Schema resultSchema = defineForeignKeyResultSetSchema();
     if ((parentCatalog != null && parentCatalog.isEmpty())
         || (parentSchema != null && parentSchema.isEmpty())
         || parentTable == null
@@ -2613,50 +2690,53 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
         || foreignTable == null
         || foreignTable.isEmpty()) {
       LOG.warning(
-          "Returning empty ResultSet as required parameters are null/empty, or catalog/schema parameters are empty.");
-      return new BigQueryJsonResultSet();
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
     }
 
-    final Schema resultSchema = defineForeignKeyResultSetSchema();
     final FieldList resultSchemaFields = resultSchema.getFields();
+    List<DatasetId> targetDatasets = getTargetDatasets(foreignCatalog, foreignSchema, false);
 
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    List<DatasetId> targetDatasets = getTargetDatasets(foreignCatalog, foreignSchema);
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              processTargetTablesConcurrently(
+                  targetDatasets,
+                  foreignTable,
+                  null,
+                  true,
+                  true,
+                  collectedResults,
+                  resultSchemaFields,
+                  (bqTable, results, fields) -> {
+                    TableConstraints constraints = bqTable.getTableConstraints();
+                    if (constraints == null || constraints.getForeignKeys() == null) {
+                      return;
+                    }
+                    for (ForeignKey fk : constraints.getForeignKeys()) {
+                      TableId pkTableId = fk.getReferencedTable();
+                      if (!equalsOrNullMatchesAll(parentCatalog, pkTableId.getProject())
+                          || !equalsOrNullMatchesAll(parentSchema, pkTableId.getDataset())
+                          || !parentTable.equals(pkTableId.getTable())) {
+                        continue;
+                      }
+                      processForeignKey(fk, pkTableId, bqTable.getTableId(), results, fields);
+                    }
+                  });
 
-    boolean ignoreAccessErrors = (foreignCatalog == null);
-    processTargetTablesConcurrently(
-        targetDatasets,
-        foreignTable,
-        collectedResults,
-        resultSchemaFields,
-        ignoreAccessErrors,
-        (bqTable, results, fields) -> {
-          TableConstraints constraints = bqTable.getTableConstraints();
-          if (constraints == null || constraints.getForeignKeys() == null) {
-            return;
-          }
-          for (ForeignKey fk : constraints.getForeignKeys()) {
-            TableId pkTableId = fk.getReferencedTable();
-            if (!equalsOrNullMatchesAll(parentCatalog, pkTableId.getProject())
-                || !equalsOrNullMatchesAll(parentSchema, pkTableId.getDataset())
-                || !parentTable.equals(pkTableId.getTable())) {
-              continue;
-            }
-            processForeignKey(fk, pkTableId, bqTable.getTableId(), results, fields);
-          }
-        });
-
-    Comparator<FieldValueList> comparator = defineFkTableSortComparator(resultSchemaFields);
-    sortResults(collectedResults, comparator, "getCrossReference", LOG);
-
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    Future<?> fetcherFuture = populateQueueAsync(collectedResults, queue, resultSchemaFields);
-    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
+              Comparator<FieldValueList> comparator =
+                  defineFkTableSortComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getCrossReference", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   @Override
-  public ResultSet getTypeInfo() {
+  public ResultSet getTypeInfo() throws SQLException {
     LOG.info("getTypeInfo() called");
 
     final Schema typeInfoSchema = defineGetTypeInfoSchema();
@@ -2665,12 +2745,9 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
     final Comparator<FieldValueList> comparator = defineGetTypeInfoComparator(schemaFields);
     sortResults(typeInfoRows, comparator, "getTypeInfo", LOG);
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(typeInfoRows.size() + 1);
-
-    Future<?> fetcherFuture = populateQueueAsync(typeInfoRows, queue, schemaFields);
-    return BigQueryJsonResultSet.of(
-        typeInfoSchema, typeInfoRows.size(), queue, null, fetcherFuture);
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(() -> typeInfoRows, schemaFields);
+    return BigQueryJsonResultSet.of(typeInfoSchema, typeInfoRows.size(), queue, null);
   }
 
   Schema defineGetTypeInfoSchema() {
@@ -3127,12 +3204,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + " %s. Traditional indexes not supported by BigQuery; returning empty ResultSet.",
         catalog, schema, table, unique, approximate);
 
-    final Schema resultSchema = defineGetIndexInfoSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetIndexInfoSchema());
   }
 
   Schema defineGetIndexInfoSchema() {
@@ -3258,12 +3330,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + "Feature not supported by BigQuery; returning empty ResultSet.",
         catalog, schemaPattern, typeNamePattern, (types == null ? "null" : Arrays.toString(types)));
 
-    final Schema resultSchema = defineGetUDTsSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetUDTsSchema());
   }
 
   Schema defineGetUDTsSchema() {
@@ -3331,13 +3398,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + "BigQuery does not support super tables; returning empty ResultSet.",
         catalog, schemaPattern, tableNamePattern);
 
-    final Schema resultSchema = defineGetSuperTablesSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetSuperTablesSchema());
   }
 
   Schema defineGetSuperTablesSchema() {
@@ -3368,13 +3429,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + " does not support user-defined type hierarchies; returning empty ResultSet.",
         catalog, schemaPattern, typeNamePattern);
 
-    final Schema resultSchema = defineGetSuperTypesSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetSuperTypesSchema());
   }
 
   Schema defineGetSuperTypesSchema() {
@@ -3415,12 +3470,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + " ResultSet.",
         catalog, schemaPattern, typeNamePattern, attributeNamePattern);
 
-    final Schema resultSchema = defineGetAttributesSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetAttributesSchema());
   }
 
   Schema defineGetAttributesSchema() {
@@ -3569,67 +3619,36 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getSchemas(String catalog, String schemaPattern) throws SQLException {
+    return withTracing(
+        "BigQueryDatabaseMetaData.getSchemas", () -> getSchemasImpl(catalog, schemaPattern));
+  }
+
+  private ResultSet getSchemasImpl(String catalog, String schemaPattern) throws SQLException {
+    LOG.info("getSchemas called for catalog: %s, schemaPattern: %s", catalog, schemaPattern);
+    final Schema resultSchema = defineGetSchemasSchema();
     if ((catalog != null && catalog.isEmpty())
         || (schemaPattern != null && schemaPattern.isEmpty())) {
-      LOG.warning("Returning empty ResultSet as catalog or schemaPattern is an empty string.");
-      return new BigQueryJsonResultSet();
+      LOG.warning(
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
     }
 
-    LOG.info("getSchemas called for catalog: %s, schemaPattern: %s", catalog, schemaPattern);
-
-    final Pattern schemaRegex = compileSqlLikePattern(schemaPattern);
-    final Schema resultSchema = defineGetSchemasSchema();
     final FieldList resultSchemaFields = resultSchema.getFields();
-
-    if (catalog != null) {
-      // Single-Catalog Path: completely synchronous on caller thread
-      final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>();
-      List<Dataset> datasets = fetchMatchingDatasets(catalog, schemaPattern, schemaRegex);
-      List<FieldValueList> collectedResults = new ArrayList<>();
-      for (Dataset dataset : datasets) {
-        processSchemaInfo(dataset, collectedResults, resultSchemaFields);
-      }
-      Comparator<FieldValueList> comparator = defineGetSchemasComparator(resultSchemaFields);
-      sortResults(collectedResults, comparator, "getSchemas", LOG);
-      Future<?> fetcherFuture = populateQueueAsync(collectedResults, queue, resultSchemaFields);
-      return BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-    }
-
-    // Multi-Catalog Path: fan out using connection-scoped metadataExecutor
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    Runnable multiSchemaFetcher =
-        () -> {
-          final FieldList localResultSchemaFields = resultSchemaFields;
-          final List<FieldValueList> collectedResults = new ArrayList<>();
-
-          try {
-            List<Dataset> datasets = fetchMatchingDatasets(catalog, schemaPattern, schemaRegex);
-            for (Dataset dataset : datasets) {
-              if (Thread.currentThread().isInterrupted()) {
-                break;
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              List<Dataset> datasets = fetchMatchingDatasets(catalog, schemaPattern);
+              List<FieldValueList> collectedResults = new ArrayList<>(datasets.size());
+              for (Dataset dataset : datasets) {
+                processSchemaInfo(dataset.getDatasetId(), collectedResults, resultSchemaFields);
               }
-              processSchemaInfo(dataset, collectedResults, localResultSchemaFields);
-            }
-
-            Comparator<FieldValueList> comparator =
-                defineGetSchemasComparator(localResultSchemaFields);
-            sortResults(collectedResults, comparator, "getSchemas", LOG);
-            populateQueue(collectedResults, queue, localResultSchemaFields);
-
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getSchemas");
-          } finally {
-            finalizeFetcher(queue, localResultSchemaFields, "Multi-schema fetcher");
-          }
-        };
-
-    Future<?> fetcherFuture = connection.getExecutorService().submit(multiSchemaFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Submitted background task for multi-catalog getSchemas to query executor");
-    return resultSet;
+              Comparator<FieldValueList> comparator =
+                  defineGetSchemasComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getSchemas", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   Schema defineGetSchemasSchema() {
@@ -3646,8 +3665,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   void processSchemaInfo(
-      Dataset dataset, List<FieldValueList> collectedResults, FieldList resultSchemaFields) {
-    DatasetId datasetId = dataset.getDatasetId();
+      DatasetId datasetId, List<FieldValueList> collectedResults, FieldList resultSchemaFields) {
     LOG.finer("Processing schema info for dataset: " + datasetId);
     try {
       String schemaName = datasetId.getDataset();
@@ -3769,135 +3787,60 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   }
 
   @Override
-  public ResultSet getFunctions(String catalog, String schemaPattern, String functionNamePattern) {
-    if ((catalog != null && catalog.isEmpty())
-        || (schemaPattern != null && schemaPattern.isEmpty())
-        || (functionNamePattern != null && functionNamePattern.isEmpty())) {
-      LOG.warning(
-          "Returning empty ResultSet as catalog is empty or a pattern is empty for"
-              + " getFunctions.");
-      return new BigQueryJsonResultSet();
-    }
-
+  public ResultSet getFunctions(String catalog, String schemaPattern, String functionNamePattern)
+      throws SQLException {
     LOG.info(
         "getFunctions called for catalog: %s, schemaPattern: %s, functionNamePattern: %s",
         catalog, schemaPattern, functionNamePattern);
 
-    final Pattern schemaRegex = compileSqlLikePattern(schemaPattern);
-    final Pattern functionNameRegex = compileSqlLikePattern(functionNamePattern);
     final Schema resultSchema = defineGetFunctionsSchema();
+    if ((catalog != null && catalog.isEmpty())
+        || (schemaPattern != null && schemaPattern.isEmpty())
+        || (functionNamePattern != null && functionNamePattern.isEmpty())) {
+      LOG.warning(
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
+    }
+
     final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    final String catalogParam = catalog;
+    String literalFunctionName = SqlLikePattern.literalOrNull(functionNamePattern);
+    SqlLikePattern functionMatcher =
+        (literalFunctionName == null)
+            ? SqlLikePattern.compileCaseSensitive(functionNamePattern)
+            : null;
+    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schemaPattern);
 
-    Runnable functionFetcher =
-        () -> {
-          ExecutorService apiExecutor = null;
-          final FieldList localResultSchemaFields = resultSchemaFields;
-          final List<Future<List<Routine>>> apiFutures = new ArrayList<>();
-
-          try {
-            List<Dataset> datasetsToScan =
-                fetchMatchingDatasets(catalogParam, schemaPattern, schemaRegex);
-
-            if (datasetsToScan.isEmpty()) {
-              LOG.info("Fetcher thread found no matching datasets. Returning empty resultset.");
-              return;
-            }
-
-            apiExecutor = connection.getMetadataExecutor();
-
-            for (Dataset dataset : datasetsToScan) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Function fetcher interrupted during dataset iteration submission.");
-                break;
-              }
-
-              final DatasetId currentDatasetId = dataset.getDatasetId();
-
-              Callable<List<Routine>> apiCallable =
-                  () -> {
-                    LOG.fine(
-                        "Fetching all routines for dataset: %s, pattern: %s",
-                        currentDatasetId.getDataset(), functionNamePattern);
-                    return findMatchingBigQueryObjects(
-                        "Routine",
-                        () ->
-                            bigquery.listRoutines(
-                                currentDatasetId, RoutineListOption.pageSize(DEFAULT_PAGE_SIZE)),
-                        (name) ->
-                            bigquery.getRoutine(
-                                RoutineId.of(
-                                    currentDatasetId.getProject(),
-                                    currentDatasetId.getDataset(),
-                                    name)),
-                        (rt) -> rt.getRoutineId().getRoutine(),
-                        functionNamePattern,
-                        functionNameRegex,
-                        LOG);
-                  };
-              Future<List<Routine>> apiFuture = apiExecutor.submit(apiCallable);
-              apiFutures.add(apiFuture);
-            }
-            LOG.fine(
-                "Finished submitting "
-                    + apiFutures.size()
-                    + " findMatchingRoutines (for functions) tasks.");
-
-            for (Future<List<Routine>> apiFuture : apiFutures) {
-              if (Thread.currentThread().isInterrupted()) {
-                LOG.warning("Function fetcher interrupted while processing API futures.");
-                break;
-              }
-              try {
-                List<Routine> routinesResult = apiFuture.get();
-                if (routinesResult != null) {
-                  for (Routine routine : routinesResult) {
-                    if (Thread.currentThread().isInterrupted()) {
-                      break;
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              processTargetRoutinesConcurrently(
+                  targetDatasets,
+                  literalFunctionName,
+                  functionMatcher,
+                  true,
+                  collectedResults,
+                  resultSchemaFields,
+                  (routine, results, fields) -> {
+                    if (!"SCALAR_FUNCTION".equalsIgnoreCase(routine.getRoutineType())
+                        && !"TABLE_FUNCTION".equalsIgnoreCase(routine.getRoutineType())) {
+                      return;
                     }
-                    String routineType = routine.getRoutineType();
-                    if ("SCALAR_FUNCTION".equalsIgnoreCase(routineType)
-                        || "TABLE_FUNCTION".equalsIgnoreCase(routineType)) {
-                      LOG.fine(
-                          "Processing function sequentially: "
-                              + routine.getRoutineId()
-                              + " of type "
-                              + routineType);
-                      processFunctionInfo(routine, collectedResults, localResultSchemaFields);
-                    }
-                  }
-                }
-              } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                LOG.warning(
-                    "Function fetcher thread interrupted while waiting for API future result.");
-                break;
-              } catch (CancellationException e) {
-                LOG.warning(
-                    "Cancellation in findMatchingRoutines (for functions) task: " + e.getMessage());
-              }
-            }
-            Comparator<FieldValueList> comparator =
-                defineGetFunctionsComparator(localResultSchemaFields);
-            sortResults(collectedResults, comparator, "getFunctions", LOG);
-            populateQueue(collectedResults, queue, localResultSchemaFields);
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getFunctions");
-          } finally {
-            apiFutures.forEach(f -> f.cancel(true));
-            finalizeFetcher(queue, localResultSchemaFields, "Function fetcher");
-          }
-        };
+                    processFunctionInfo(routine, results, fields);
+                  },
+                  RoutineOption.fields(
+                      RoutineField.ROUTINE_REFERENCE,
+                      RoutineField.ARGUMENTS,
+                      RoutineField.ROUTINE_TYPE));
 
-    Future<?> fetcherFuture = connection.getExecutorService().submit(functionFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Started background thread for getFunctions");
-    return resultSet;
+              Comparator<FieldValueList> comparator =
+                  defineGetFunctionsComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getFunctions", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   Schema defineGetFunctionsSchema() {
@@ -3990,97 +3933,65 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public ResultSet getFunctionColumns(
-      String catalog, String schemaPattern, String functionNamePattern, String columnNamePattern) {
-    if (catalog != null && catalog.isEmpty()) {
-      LOG.warning("Returning empty ResultSet catalog (project) is empty.");
-      return new BigQueryJsonResultSet();
-    }
-    if ((schemaPattern != null && schemaPattern.isEmpty())
-        || (functionNamePattern != null && functionNamePattern.isEmpty())
-        || (columnNamePattern != null && columnNamePattern.isEmpty())) {
-      LOG.warning("Returning empty ResultSet because an explicit empty pattern was provided.");
-      return new BigQueryJsonResultSet();
-    }
-
+      String catalog, String schemaPattern, String functionNamePattern, String columnNamePattern)
+      throws SQLException {
     LOG.info(
         "getFunctionColumns called for catalog: %s, schemaPattern: %s, functionNamePattern: %s,"
             + " columnNamePattern: %s",
         catalog, schemaPattern, functionNamePattern, columnNamePattern);
 
-    final Pattern schemaRegex = compileSqlLikePattern(schemaPattern);
-    final Pattern functionNameRegex = compileSqlLikePattern(functionNamePattern);
-    final Pattern columnNameRegex = compileSqlLikePattern(columnNamePattern);
-
     final Schema resultSchema = defineGetFunctionColumnsSchema();
+    if ((catalog != null && catalog.isEmpty())
+        || (schemaPattern != null && schemaPattern.isEmpty())
+        || (functionNamePattern != null && functionNamePattern.isEmpty())
+        || (columnNamePattern != null && columnNamePattern.isEmpty())) {
+      LOG.warning(
+          "Returning empty ResultSet as one or more patterns are empty or catalog is empty.");
+      return new BigQueryJsonResultSet(resultSchema);
+    }
+
     final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue =
-        new LinkedBlockingQueue<>(DEFAULT_QUEUE_CAPACITY);
-    final List<FieldValueList> collectedResults = Collections.synchronizedList(new ArrayList<>());
-    final String catalogParam = catalog;
+    String literalFunctionName = SqlLikePattern.literalOrNull(functionNamePattern);
+    SqlLikePattern functionMatcher =
+        (literalFunctionName == null)
+            ? SqlLikePattern.compileCaseSensitive(functionNamePattern)
+            : null;
+    SqlLikePattern columnNameMatcher =
+        SqlLikePattern.compileAsciiCaseInsensitive(columnNamePattern);
+    List<DatasetId> targetDatasets = getTargetDatasets(catalog, schemaPattern);
 
-    Runnable functionColumnFetcher =
-        () -> {
-          ExecutorService listRoutinesExecutor = null;
-          ExecutorService getRoutineDetailsExecutor = null;
+    BlockingQueue<BigQueryFieldValueListWrapper> queue =
+        fetchAndPopulateQueue(
+            () -> {
+              final List<FieldValueList> collectedResults =
+                  Collections.synchronizedList(new ArrayList<>());
+              processTargetRoutinesConcurrently(
+                  targetDatasets,
+                  literalFunctionName,
+                  functionMatcher,
+                  true,
+                  collectedResults,
+                  resultSchemaFields,
+                  (routine, results, fields) -> {
+                    if (!"SCALAR_FUNCTION".equalsIgnoreCase(routine.getRoutineType())
+                        && !"TABLE_FUNCTION".equalsIgnoreCase(routine.getRoutineType())) {
+                      return;
+                    }
+                    processFunctionParametersAndReturnValue(
+                        routine, columnNameMatcher, results, fields);
+                  },
+                  RoutineOption.fields(
+                      RoutineField.ROUTINE_REFERENCE,
+                      RoutineField.ARGUMENTS,
+                      RoutineField.ROUTINE_TYPE));
 
-          try {
-            List<Dataset> datasetsToScan =
-                fetchMatchingDatasets(catalogParam, schemaPattern, schemaRegex);
-
-            if (datasetsToScan.isEmpty() || Thread.currentThread().isInterrupted()) {
-              LOG.info(
-                  "Fetcher: No matching datasets or interrupted early. Catalog: " + catalogParam);
-              return;
-            }
-
-            listRoutinesExecutor = connection.getMetadataExecutor();
-            List<RoutineId> functionIdsToGet =
-                listMatchingFunctionIdsFromDatasets(
-                    datasetsToScan,
-                    functionNamePattern,
-                    functionNameRegex,
-                    listRoutinesExecutor,
-                    catalogParam,
-                    LOG);
-            listRoutinesExecutor = null;
-
-            if (functionIdsToGet.isEmpty() || Thread.currentThread().isInterrupted()) {
-              LOG.info("Fetcher: No function IDs found or interrupted. Catalog: " + catalogParam);
-              return;
-            }
-
-            getRoutineDetailsExecutor = connection.getMetadataExecutor();
-            List<Routine> fullFunctions =
-                fetchFullRoutineDetailsForIds(functionIdsToGet, getRoutineDetailsExecutor, LOG);
-            getRoutineDetailsExecutor = null;
-
-            if (fullFunctions.isEmpty() || Thread.currentThread().isInterrupted()) {
-              LOG.info(
-                  "Fetcher: No full functions fetched or interrupted. Catalog: " + catalogParam);
-              return;
-            }
-
-            processFunctionParametersSequentially(
-                fullFunctions, columnNameRegex, collectedResults, resultSchemaFields, LOG);
-
-            Comparator<FieldValueList> comparator =
-                defineGetFunctionColumnsComparator(resultSchemaFields);
-            sortResults(collectedResults, comparator, "getFunctionColumns", LOG);
-            populateQueue(collectedResults, queue, resultSchemaFields);
-
-          } catch (Throwable t) {
-            handleFetcherException(t, queue, "getFunctionColumns");
-          } finally {
-            finalizeFetcher(queue, resultSchemaFields, "Function column fetcher");
-          }
-        };
-
-    Future<?> fetcherFuture = connection.getExecutorService().submit(functionColumnFetcher);
-    BigQueryJsonResultSet resultSet =
-        BigQueryJsonResultSet.of(resultSchema, -1, queue, null, fetcherFuture);
-
-    LOG.info("Started background thread for getFunctionColumns for catalog: " + catalog);
-    return resultSet;
+              Comparator<FieldValueList> comparator =
+                  defineGetFunctionColumnsComparator(resultSchemaFields);
+              sortResults(collectedResults, comparator, "getFunctionColumns", LOG);
+              return collectedResults;
+            },
+            resultSchemaFields);
+    return BigQueryJsonResultSet.of(resultSchema, -1, queue, null);
   }
 
   Schema defineGetFunctionColumnsSchema() {
@@ -4150,126 +4061,9 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return Schema.of(fields);
   }
 
-  List<RoutineId> listMatchingFunctionIdsFromDatasets(
-      List<Dataset> datasetsToScan,
-      String functionNamePattern,
-      Pattern functionNameRegex,
-      ExecutorService listRoutinesExecutor,
-      String catalogParam,
-      BigQueryJdbcCustomLogger logger)
-      throws InterruptedException, ExecutionException {
-
-    logger.fine(
-        "Listing matching function IDs from %d datasets for catalog '%s'.",
-        datasetsToScan.size(), catalogParam);
-    final List<Future<List<Routine>>> listRoutineFutures = new ArrayList<>();
-    final List<RoutineId> functionIdsToGet = Collections.synchronizedList(new ArrayList<>());
-
-    for (Dataset dataset : datasetsToScan) {
-      if (Thread.currentThread().isInterrupted()) {
-        logger.warning(
-            "Interrupted during submission of routine (function) listing tasks for catalog: "
-                + catalogParam);
-        throw new InterruptedException("Interrupted while listing functions");
-      }
-      final DatasetId currentDatasetId = dataset.getDatasetId();
-      Callable<List<Routine>> listCallable =
-          () ->
-              findMatchingBigQueryObjects(
-                  "Routine",
-                  () ->
-                      bigquery.listRoutines(
-                          currentDatasetId, RoutineListOption.pageSize(DEFAULT_PAGE_SIZE)),
-                  (name) ->
-                      bigquery.getRoutine(
-                          RoutineId.of(
-                              currentDatasetId.getProject(), currentDatasetId.getDataset(), name)),
-                  (rt) -> rt.getRoutineId().getRoutine(),
-                  functionNamePattern,
-                  functionNameRegex,
-                  logger);
-      listRoutineFutures.add(listRoutinesExecutor.submit(listCallable));
-    }
-    logger.fine(
-        "Submitted "
-            + listRoutineFutures.size()
-            + " routine (function) list tasks for catalog: "
-            + catalogParam);
-
-    for (Future<List<Routine>> listFuture : listRoutineFutures) {
-      if (Thread.currentThread().isInterrupted()) {
-        logger.warning(
-            "Interrupted while collecting routine (function) list results for catalog: "
-                + catalogParam);
-        listRoutineFutures.forEach(f -> f.cancel(true));
-        throw new InterruptedException("Interrupted while collecting function lists");
-      }
-      try {
-        List<Routine> listedRoutines = listFuture.get();
-        if (listedRoutines != null) {
-          for (Routine listedRoutine : listedRoutines) {
-            if (listedRoutine != null
-                && ("SCALAR_FUNCTION".equalsIgnoreCase(listedRoutine.getRoutineType())
-                    || "TABLE_FUNCTION".equalsIgnoreCase(listedRoutine.getRoutineType()))) {
-              if (listedRoutine.getRoutineId() != null) {
-                functionIdsToGet.add(listedRoutine.getRoutineId());
-              } else {
-                logger.warning(
-                    "Found a function type routine with a null ID during listing phase for catalog:"
-                        + " "
-                        + catalogParam);
-              }
-            }
-          }
-        }
-      } catch (CancellationException e) {
-        logger.warning("Routine (function) list task cancelled for catalog: " + catalogParam);
-      }
-    }
-    logger.info(
-        "Found %d function IDs to fetch details for in catalog '%s'.",
-        functionIdsToGet.size(), catalogParam);
-    return functionIdsToGet;
-  }
-
-  void processFunctionParametersSequentially(
-      List<Routine> fullFunctions,
-      Pattern columnNameRegex,
-      List<FieldValueList> collectedResults,
-      FieldList resultSchemaFields,
-      BigQueryJdbcCustomLogger logger)
-      throws InterruptedException {
-    logger.fine("Processing parameter jobs sequentially for %d functions.", fullFunctions.size());
-
-    for (Routine fullFunction : fullFunctions) {
-      if (Thread.currentThread().isInterrupted()) {
-        logger.warning("Interrupted during function parameter processing.");
-        throw new InterruptedException(
-            "Interrupted while processing function parameters sequentially");
-      }
-      if (fullFunction != null) {
-        String routineType = fullFunction.getRoutineType();
-        if ("SCALAR_FUNCTION".equalsIgnoreCase(routineType)
-            || "TABLE_FUNCTION".equalsIgnoreCase(routineType)) {
-          processFunctionParametersAndReturnValue(
-              fullFunction, columnNameRegex, collectedResults, resultSchemaFields);
-        } else {
-          logger.warning(
-              "Routine "
-                  + (fullFunction.getRoutineId() != null
-                      ? fullFunction.getRoutineId().toString()
-                      : "UNKNOWN_ID")
-                  + " fetched for getFunctionColumns was not of a function type (Type: "
-                  + routineType
-                  + "). Skipping parameter processing.");
-        }
-      }
-    }
-  }
-
   void processFunctionParametersAndReturnValue(
       Routine routine,
-      Pattern columnNameRegex,
+      SqlLikePattern columnNameMatcher,
       List<FieldValueList> collectedResults,
       FieldList resultSchemaFields) {
     RoutineId routineId = routine.getRoutineId();
@@ -4291,8 +4085,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
         for (int i = 0; i < tableColumns.size(); i++) {
           StandardSQLField tableColumn = tableColumns.get(i);
           String columnName = tableColumn.getName();
-          if (columnNameRegex != null
-              && (columnName == null || !columnNameRegex.matcher(columnName).matches())) {
+          if (columnNameMatcher != null && !columnNameMatcher.matches(columnName)) {
             continue;
           }
           List<FieldValue> rowValues =
@@ -4316,8 +4109,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
         RoutineArgument arg = arguments.get(i);
         String argName = arg.getName();
 
-        if (columnNameRegex != null
-            && (argName == null || !columnNameRegex.matcher(argName).matches())) {
+        if (columnNameMatcher != null && !columnNameMatcher.matches(argName)) {
           continue;
         }
 
@@ -4458,12 +4250,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             + " empty ResultSet.",
         catalog, schemaPattern, tableNamePattern, columnNamePattern);
 
-    final Schema resultSchema = defineGetPseudoColumnsSchema();
-    final FieldList resultSchemaFields = resultSchema.getFields();
-    final BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>(1);
-    signalEndOfData(queue, resultSchemaFields);
-
-    return BigQueryJsonResultSet.of(resultSchema, 0, queue, null);
+    return new BigQueryJsonResultSet(defineGetPseudoColumnsSchema());
   }
 
   Schema defineGetPseudoColumnsSchema() {
@@ -4540,31 +4327,51 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   // --- Helper Methods ---
 
   /**
-   * Determines the effective catalog and schema pattern to use for metadata retrieval.
+   * Effective catalog and schema scope, and whether {@code schema} is a SQL {@code LIKE} pattern.
+   */
+  static final class EffectiveScope {
+    @Nullable final String catalog;
+    @Nullable final String schema;
+    final boolean schemaIsPattern;
+
+    EffectiveScope(@Nullable String catalog, @Nullable String schema, boolean schemaIsPattern) {
+      this.catalog = catalog;
+      this.schema = schema;
+      this.schemaIsPattern = schemaIsPattern;
+    }
+  }
+
+  /**
+   * Determines the effective catalog and schema to use for metadata retrieval.
    *
    * <p>This method applies the logic for the {@code FilterTablesOnDefaultDataset} connection
    * property. If this property is enabled and the provided {@code catalog} or {@code schemaPattern}
-   * are null, empty, or wildcard ('%'), they may be overridden by the default catalog (project) and
-   * default dataset (schema) configured in the {@link BigQueryConnection}.
+   * are null or wildcard ('%'), they may be overridden by the default catalog (project) and default
+   * dataset (schema) configured in the {@link BigQueryConnection}. When the default dataset is
+   * substituted, {@link EffectiveScope#schemaIsPattern} is {@code false} so characters such as
+   * {@code _} are treated as literals rather than SQL {@code LIKE} wildcards.
    *
    * @param catalog The catalog name provided by the user; may be {@code null}.
    * @param schemaPattern The schema name pattern provided by the user; may be {@code null}.
-   * @return A {@link Tuple} where {@code Tuple.x()} is the effective catalog string and {@code
-   *     Tuple.y()} is the effective schema pattern string. These are the values that should be used
-   *     for querying BigQuery's metadata.
+   * @return The effective catalog, schema, and whether {@code schema} should be interpreted as a
+   *     SQL {@code LIKE} pattern.
    * @see BigQueryConnection#isFilterTablesOnDefaultDataset()
    */
-  private Tuple<String, String> determineEffectiveCatalogAndSchema(
-      String catalog, String schemaPattern) {
+  EffectiveScope determineEffectiveCatalogAndSchema(String catalog, String schemaPattern)
+      throws BigQueryJdbcException {
     String effectiveCatalog = catalog;
     String effectiveSchemaPattern = schemaPattern;
+    boolean schemaIsPattern = true;
 
     if (this.connection.isFilterTablesOnDefaultDataset()
         && this.connection.getDefaultDataset() != null
         && this.connection.getDefaultDataset().getDataset() != null
         && !this.connection.getDefaultDataset().getDataset().isEmpty()) {
 
-      String defaultProjectFromConnection = this.connection.getCatalog();
+      String defaultProjectFromConnection =
+          (this.connection.getDefaultDataset().getProject() != null)
+              ? this.connection.getDefaultDataset().getProject()
+              : this.connection.getCatalog();
       // We only use the dataset part of the DefaultDataset for schema filtering
       String defaultSchemaFromConnection = this.connection.getDefaultDataset().getDataset();
 
@@ -4576,6 +4383,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       if (catalogIsUnspecified && schemaIsUnspecified) {
         effectiveCatalog = defaultProjectFromConnection;
         effectiveSchemaPattern = defaultSchemaFromConnection;
+        schemaIsPattern = false;
         LOG.info(
             logPrefix + "Using default catalog '%s' and default dataset '%s'.",
             effectiveCatalog,
@@ -4588,6 +4396,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             defaultSchemaFromConnection);
       } else if (schemaIsUnspecified) {
         effectiveSchemaPattern = defaultSchemaFromConnection;
+        schemaIsPattern = false;
         LOG.info(
             logPrefix + "Using user catalog '%s' and default dataset '%s'.",
             effectiveCatalog,
@@ -4600,7 +4409,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
             defaultSchemaFromConnection);
       }
     }
-    return Tuple.of(effectiveCatalog, effectiveSchemaPattern);
+    return new EffectiveScope(effectiveCatalog, effectiveSchemaPattern, schemaIsPattern);
   }
 
   private ColumnTypeInfo getColumnTypeInfoForSqlType(StandardSQLTypeName bqType) {
@@ -4608,7 +4417,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       LOG.warning("Null BigQuery type encountered. Mapping to STRING.");
       return new ColumnTypeInfo(Types.NVARCHAR, "STRING", null, null, null);
     }
-    ColumnTypeInfo info = BigQueryJdbcTypeMappings.STANDARD_TYPE_INFO.get(bqType);
+    ColumnTypeInfo info = BigQueryTypeRegistry.getColumnTypeInfo(bqType);
     if (info == null) {
       LOG.warning("Unknown BigQuery type encountered: " + bqType.name() + ". Mapping to STRING.");
       return new ColumnTypeInfo(Types.NVARCHAR, "STRING", null, null, null);
@@ -4622,47 +4431,47 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       Function<String, T> getSpecificOperation,
       Function<T, String> nameExtractor,
       String pattern,
-      Pattern regex,
-      BigQueryJdbcCustomLogger logger)
+      String literalName,
+      SqlLikePattern matcher,
+      boolean throwOn404)
       throws InterruptedException {
 
-    boolean needsList = needsListing(pattern);
+    boolean needsList = (literalName == null);
     List<T> resultList = new ArrayList<>();
 
     try {
       Iterable<T> objects;
       if (needsList) {
-        logger.info(
+        LOG.info(
             "Listing all %ss (pattern: %s)...",
             objectTypeName, pattern == null ? "<all>" : pattern);
         Page<T> firstPage = listAllOperation.get();
         objects = firstPage.iterateAll();
-        logger.fine(
-            "Retrieved initial %s list, iterating & filtering if needed...", objectTypeName);
+        LOG.fine("Retrieved initial %s list, iterating & filtering if needed...", objectTypeName);
 
       } else {
-        logger.info("Getting specific %s: '%s'", objectTypeName, pattern);
-        T specificObject = getSpecificOperation.apply(pattern);
+        LOG.info("Getting specific %s: '%s'", objectTypeName, literalName);
+        T specificObject = getSpecificOperation.apply(literalName);
         objects =
             (specificObject == null)
                 ? Collections.<T>emptyList()
                 : Collections.singletonList(specificObject);
         if (specificObject == null) {
-          logger.info("Specific %s not found: '%s'", objectTypeName, pattern);
+          LOG.info("Specific %s not found: '%s'", objectTypeName, literalName);
         }
       }
 
       boolean wasListing = needsList;
       for (T obj : objects) {
         if (Thread.currentThread().isInterrupted()) {
-          logger.warning("Thread interrupted during " + objectTypeName + " processing loop.");
+          LOG.warning("Thread interrupted during " + objectTypeName + " processing loop.");
           throw new InterruptedException(
               "Interrupted during " + objectTypeName + " processing loop");
         }
         if (obj != null) {
-          if (wasListing && regex != null) {
+          if (wasListing && matcher != null) {
             String name = nameExtractor.apply(obj);
-            if (name != null && regex.matcher(name).matches()) {
+            if (matcher.matches(name)) {
               resultList.add(obj);
             }
           } else {
@@ -4672,20 +4481,21 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       }
 
     } catch (BigQueryException e) {
-      if (!needsList && e.getCode() == 404) {
-        logger.info("%s '%s' not found (API error 404).", objectTypeName, pattern);
+      if (e.getCode() == 404 && !throwOn404) {
+        LOG.info("%s '%s' not found (API error 404).", objectTypeName, pattern);
+        return Collections.emptyList();
       } else {
-        logger.warning(
+        LOG.warning(
             "BigQueryException finding %ss for pattern '%s': %s (Code: %d)",
             objectTypeName, pattern, e.getMessage(), e.getCode());
         throw e;
       }
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      logger.warning("Interrupted while finding " + objectTypeName + "s.");
+      LOG.warning("Interrupted while finding " + objectTypeName + "s.");
       throw e;
     } catch (Exception e) {
-      logger.severe(
+      LOG.severe(
           "Unexpected exception finding %ss for pattern '%s': %s",
           objectTypeName, pattern, e.getMessage());
       throw new RuntimeException(e);
@@ -4804,48 +4614,6 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return fields;
   }
 
-  Pattern compileSqlLikePattern(String sqlLikePattern) {
-    if (sqlLikePattern == null) {
-      return null;
-    }
-    if (sqlLikePattern.isEmpty()) {
-      return Pattern.compile("(?!)");
-    }
-    StringBuilder regex = new StringBuilder(sqlLikePattern.length() * 2);
-    regex.append('^');
-    boolean escaped = false;
-    for (int i = 0; i < sqlLikePattern.length(); i++) {
-      char c = sqlLikePattern.charAt(i);
-      if (!escaped && c == '\\') {
-        escaped = true;
-        continue;
-      } else if (!escaped && c == '%') {
-        regex.append(".*");
-      } else if (!escaped && c == '_') {
-        regex.append('.');
-      } else {
-        if (isRegexMetacharacter(c)) {
-          regex.append('\\');
-        }
-        regex.append(c);
-        escaped = false;
-      }
-    }
-    if (escaped) {
-      regex.append('\\').append('\\');
-    }
-    regex.append('$');
-    return Pattern.compile(regex.toString(), Pattern.CASE_INSENSITIVE);
-  }
-
-  private static boolean isRegexMetacharacter(char c) {
-    return "\\.[]{}()*+?^$|".indexOf(c) != -1;
-  }
-
-  boolean needsListing(String pattern) {
-    return pattern == null || pattern.contains("%") || pattern.contains("_");
-  }
-
   FieldValue createStringFieldValue(String value) {
     return FieldValue.of(FieldValue.Attribute.PRIMITIVE, value);
   }
@@ -4883,38 +4651,50 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     }
   }
 
-  private void waitForTasksCompletion(List<Future<?>> taskFutures) throws ExecutionException {
+  private void waitForTasksCompletion(List<Future<?>> taskFutures)
+      throws ExecutionException, SQLException {
     LOG.info("Waiting for %d submitted tasks to complete...", taskFutures.size());
-    for (Future<?> future : taskFutures) {
-      try {
+    try {
+      for (Future<?> future : taskFutures) {
         if (!future.isCancelled()) {
           future.get();
         }
-      } catch (CancellationException e) {
-        LOG.warning("A table processing task was cancelled.");
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        LOG.warning(
-            "Fetcher thread interrupted while waiting for tasks. Attempting to cancel remaining"
-                + " tasks.");
-        taskFutures.forEach(f -> f.cancel(true));
-        break;
+      }
+    } catch (CancellationException e) {
+      LOG.warning("A table processing task was cancelled.");
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      LOG.warning(
+          "Fetcher thread interrupted while waiting for tasks. Attempting to cancel remaining"
+              + " tasks.");
+      throw new BigQueryJdbcException("Metadata fetch interrupted.", e);
+    } finally {
+      for (Future<?> future : taskFutures) {
+        if (!future.isDone()) {
+          future.cancel(true);
+        }
       }
     }
     LOG.info("Finished waiting for tasks.");
   }
 
-  private Future<?> populateQueueAsync(
-      List<FieldValueList> collectedResults,
-      BlockingQueue<BigQueryFieldValueListWrapper> queue,
-      FieldList resultSchemaFields) {
-    return connection
-        .getMetadataExecutor()
-        .submit(
-            () -> {
-              populateQueue(collectedResults, queue, resultSchemaFields);
-              signalEndOfData(queue, resultSchemaFields);
-            });
+  private BlockingQueue<BigQueryFieldValueListWrapper> fetchAndPopulateQueue(
+      Callable<List<FieldValueList>> task, FieldList resultSchemaFields) throws SQLException {
+    BlockingQueue<BigQueryFieldValueListWrapper> queue = new LinkedBlockingQueue<>();
+    try {
+      List<FieldValueList> collectedResults = task.call();
+      populateQueue(collectedResults, queue, resultSchemaFields);
+      signalEndOfData(queue, resultSchemaFields);
+      return queue;
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new BigQueryJdbcException("Error during metadata fetch", e);
+    } catch (Exception e) {
+      if (e instanceof SQLException) {
+        throw (SQLException) e;
+      }
+      throw new SQLException("Error during metadata fetch", e);
+    }
   }
 
   private void populateQueue(
@@ -4923,12 +4703,14 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       FieldList resultSchemaFields) {
     LOG.info("Populating queue with %d results...", collectedResults.size());
     try {
+      boolean[] isComplexColumn =
+          BigQueryFieldValueListWrapper.createComplexColumnFlags(resultSchemaFields);
       for (FieldValueList sortedRow : collectedResults) {
         if (Thread.currentThread().isInterrupted()) {
           LOG.warning("Interrupted during queue population.");
           break;
         }
-        queue.put(BigQueryFieldValueListWrapper.of(resultSchemaFields, sortedRow));
+        queue.put(BigQueryFieldValueListWrapper.of(resultSchemaFields, sortedRow, isComplexColumn));
       }
       LOG.info("Finished populating queue.");
     } catch (InterruptedException e) {
@@ -4939,55 +4721,25 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     }
   }
 
-  private void handleFetcherException(
-      Throwable t, BlockingQueue<BigQueryFieldValueListWrapper> queue, String fetcherName) {
-    if (t instanceof ExecutionException && t.getCause() != null) {
-      t = t.getCause();
-    }
-    if (t instanceof InterruptedException) {
-      Thread.currentThread().interrupt();
-      LOG.warning("Fetcher interrupted in " + fetcherName + ": " + t.getMessage());
-    } else {
-      LOG.severe("Unexpected error in " + fetcherName + ": " + t.getMessage());
-    }
-    writeErrorToQueue(queue, t);
-  }
-
-  private void finalizeFetcher(
-      BlockingQueue<BigQueryFieldValueListWrapper> queue, FieldList schema, String fetcherName) {
-    if (Thread.currentThread().isInterrupted()) {
-      writeErrorToQueue(queue, new SQLException("Metadata fetch interrupted."));
-    }
-    signalEndOfData(queue, schema);
-    LOG.info(fetcherName + " finished.");
-  }
-
   private void signalEndOfData(
       BlockingQueue<BigQueryFieldValueListWrapper> queue, FieldList resultSchemaFields) {
     try {
       LOG.info("Adding end signal to queue.");
       BigQueryFieldValueListWrapper element =
-          BigQueryFieldValueListWrapper.of(resultSchemaFields, null, true);
-      if (!queue.offer(element)) {
-        boolean wasInterrupted = Thread.interrupted();
-        try {
-          queue.put(element);
-        } catch (InterruptedException e) {
-          LOG.warning("Interrupted while sending end signal to queue.");
-          wasInterrupted = true;
-        } finally {
-          if (wasInterrupted) {
-            Thread.currentThread().interrupt();
-          }
-        }
-      }
+          BigQueryFieldValueListWrapper.ofEndOfStream(resultSchemaFields);
+      queue.add(element);
     } catch (Exception e) {
       LOG.severe("Exception while sending end signal to queue: " + e.getMessage());
     }
   }
 
   private List<Dataset> fetchDatasetsForProject(
-      String project, String schemaPattern, Pattern schemaRegex) throws SQLException {
+      String project,
+      String schemaPattern,
+      String literalSchema,
+      SqlLikePattern schemaMatcher,
+      boolean throwOn404)
+      throws SQLException {
     try {
       List<Dataset> datasets =
           findMatchingBigQueryObjects(
@@ -4996,20 +4748,25 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
               (name) -> bigquery.getDataset(DatasetId.of(project, name)),
               (ds) -> ds.getDatasetId().getDataset(),
               schemaPattern,
-              schemaRegex,
-              LOG);
+              literalSchema,
+              schemaMatcher,
+              throwOn404);
       return datasets != null ? datasets : Collections.emptyList();
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
-      throw new SQLException(
+      throw new BigQueryJdbcException(
           "Interrupted while fetching matching datasets for project " + project, e);
     } catch (Exception e) {
       throw new SQLException("Failed to fetch matching datasets for project " + project, e);
     }
   }
 
-  private List<Dataset> fetchMatchingDatasets(
-      String catalog, String schemaPattern, Pattern schemaRegex) throws SQLException {
+  private List<Dataset> fetchMatchingDatasets(String catalog, String schemaPattern)
+      throws SQLException {
+    String literalSchema = SqlLikePattern.literalOrNull(schemaPattern);
+    SqlLikePattern schemaMatcher =
+        (literalSchema == null) ? SqlLikePattern.compileCaseSensitive(schemaPattern) : null;
+
     List<String> projects =
         (catalog != null) ? Collections.singletonList(catalog) : getAccessibleCatalogNames();
 
@@ -5017,9 +4774,12 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       return Collections.emptyList();
     }
 
+    boolean isBroadScan = (catalog == null);
+
     // Single project path
     if (projects.size() == 1) {
-      return fetchDatasetsForProject(projects.get(0), schemaPattern, schemaRegex);
+      return fetchDatasetsForProject(
+          projects.get(0), schemaPattern, literalSchema, schemaMatcher, isBroadScan);
     }
 
     // Multi-project path
@@ -5031,7 +4791,9 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       for (String project : projects) {
         Callable<Void> task =
             () -> {
-              List<Dataset> datasets = fetchDatasetsForProject(project, schemaPattern, schemaRegex);
+              List<Dataset> datasets =
+                  fetchDatasetsForProject(
+                      project, schemaPattern, literalSchema, schemaMatcher, isBroadScan);
               allDatasets.addAll(datasets);
               return null;
             };
@@ -5039,9 +4801,6 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       }
 
       waitForTasksCompletion(taskFutures);
-      if (Thread.currentThread().isInterrupted()) {
-        throw new SQLException("Interrupted while parallel-fetching matching datasets");
-      }
     } catch (ExecutionException e) {
       Throwable cause = e.getCause();
       if (cause instanceof SQLException) {
@@ -5055,20 +4814,23 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return allDatasets;
   }
 
-  private List<String> getAccessibleCatalogNames() throws SQLException {
+  List<String> getAccessibleCatalogNames() throws SQLException {
     Set<String> accessibleCatalogs = new HashSet<>();
     String primaryCatalog = this.connection.getCatalog();
     if (primaryCatalog != null && !primaryCatalog.isEmpty()) {
       accessibleCatalogs.add(primaryCatalog);
     }
 
+    if (this.connection.getDefaultDataset() != null
+        && this.connection.getDefaultDataset().getProject() != null
+        && !this.connection.getDefaultDataset().getProject().isEmpty()) {
+      accessibleCatalogs.add(this.connection.getDefaultDataset().getProject());
+    }
+
     String additionalProjectsStr = this.connection.getAdditionalProjects();
     if (additionalProjectsStr != null && !additionalProjectsStr.trim().isEmpty()) {
       List<String> additionalProjects =
-          com.google.common.base.Splitter.on(',')
-              .trimResults()
-              .omitEmptyStrings()
-              .splitToList(additionalProjectsStr);
+          Splitter.on(',').trimResults().omitEmptyStrings().splitToList(additionalProjectsStr);
       for (String project : additionalProjects) {
         if (project != null && !project.isEmpty()) {
           accessibleCatalogs.add(project);
@@ -5089,44 +4851,29 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     return expected == null || expected.equals(actual);
   }
 
-  private void writeErrorToQueue(BlockingQueue<BigQueryFieldValueListWrapper> queue, Throwable t) {
-    Exception ex = (t instanceof Exception) ? (Exception) t : new Exception(t);
-    BigQueryFieldValueListWrapper element = BigQueryFieldValueListWrapper.ofError(ex);
-    if (!queue.offer(element)) {
-      boolean wasInterrupted = Thread.interrupted();
-      try {
-        queue.put(element);
-      } catch (InterruptedException ie) {
-        LOG.warning("Failed to put exception to queue due to interruption.");
-        wasInterrupted = true;
-      } finally {
-        if (wasInterrupted) {
-          Thread.currentThread().interrupt();
-        }
-      }
-    }
-  }
-
-  private List<DatasetId> getTargetDatasets(String catalog, String schema) throws SQLException {
-    if (schema == null) {
-      List<Dataset> datasets = fetchMatchingDatasets(catalog, null, null);
-      List<DatasetId> datasetIds = new ArrayList<>(datasets.size());
-      for (Dataset dataset : datasets) {
-        datasetIds.add(dataset.getDatasetId());
+  private List<DatasetId> getTargetDatasets(String catalog, String schemaPattern, boolean isPattern)
+      throws SQLException {
+    String literalDataset = isPattern ? SqlLikePattern.literalOrNull(schemaPattern) : schemaPattern;
+    if (literalDataset != null) {
+      List<String> projects = resolveTargetProjects(catalog);
+      List<DatasetId> datasetIds = new ArrayList<>(projects.size());
+      for (String project : projects) {
+        datasetIds.add(DatasetId.of(project, literalDataset));
       }
       return datasetIds;
     }
 
-    if (schema.isEmpty()) {
-      return Collections.emptyList();
-    }
-
-    List<String> projects = resolveTargetProjects(catalog);
-    List<DatasetId> datasetIds = new ArrayList<>(projects.size());
-    for (String project : projects) {
-      datasetIds.add(DatasetId.of(project, schema));
+    List<Dataset> datasets = fetchMatchingDatasets(catalog, schemaPattern);
+    List<DatasetId> datasetIds = new ArrayList<>(datasets.size());
+    for (Dataset dataset : datasets) {
+      datasetIds.add(dataset.getDatasetId());
     }
     return datasetIds;
+  }
+
+  private List<DatasetId> getTargetDatasets(String catalog, String schemaPattern)
+      throws SQLException {
+    return getTargetDatasets(catalog, schemaPattern, true);
   }
 
   private List<String> resolveTargetProjects(String catalog) throws SQLException {
@@ -5142,121 +4889,309 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
   private void processSingleTable(
       DatasetId datasetId,
       String tableName,
+      Table preFetchedTable,
+      boolean requireBaseTable,
       List<FieldValueList> collectedResults,
       FieldList resultSchemaFields,
-      boolean ignoreAccessErrors,
-      TableProcessor processor)
+      TableProcessor processor,
+      TableOption... options)
       throws SQLException {
-    Table bqTable;
-    try {
-      bqTable =
-          bigquery.getTable(TableId.of(datasetId.getProject(), datasetId.getDataset(), tableName));
-    } catch (BigQueryException e) {
-      if (ignoreAccessErrors && (e.getCode() == 404 || e.getCode() == 403)) {
-        LOG.info(
-            "Table '%s' or dataset '%s' not found/accessible in project '%s' (API error %d). Skipping.",
-            tableName, datasetId.getDataset(), datasetId.getProject(), e.getCode());
-        bqTable = null;
-      } else {
+    Table bqTable = preFetchedTable;
+    if (bqTable == null) {
+      try {
+        bqTable =
+            bigquery.getTable(
+                TableId.of(datasetId.getProject(), datasetId.getDataset(), tableName), options);
+      } catch (BigQueryException e) {
+        if (e.getCode() == 404) {
+          LOG.info(
+              "Table '%s' or dataset '%s' not found in project '%s' (API error 404). Skipping.",
+              tableName, datasetId.getDataset(), datasetId.getProject());
+          return;
+        }
+        throw new SQLException("Error while fetching table metadata: " + e.getMessage(), e);
+      } catch (Exception e) {
         throw new SQLException("Error while fetching table metadata: " + e.getMessage(), e);
       }
-    } catch (Exception e) {
-      throw new SQLException("Error while fetching table metadata: " + e.getMessage(), e);
     }
-    if (bqTable != null && bqTable.getDefinition() != null) {
-      processor.process(bqTable, collectedResults, resultSchemaFields);
-    }
-  }
 
-  private void processTargetTablesConcurrently(
-      List<DatasetId> targetDatasets,
-      String tableName,
-      List<FieldValueList> collectedResults,
-      FieldList resultSchemaFields,
-      boolean ignoreAccessErrors,
-      TableProcessor processor)
-      throws SQLException {
-    if (targetDatasets.size() == 1 && tableName != null) {
-      processSingleTable(
-          targetDatasets.get(0),
-          tableName,
-          collectedResults,
-          resultSchemaFields,
-          ignoreAccessErrors,
-          processor);
+    if (bqTable == null || bqTable.getDefinition() == null) {
       return;
     }
+    if (requireBaseTable && bqTable.getDefinition().getType() != TableDefinition.Type.TABLE) {
+      return;
+    }
+    processor.process(bqTable, collectedResults, resultSchemaFields);
+  }
 
-    ExecutorService executor = connection.getMetadataExecutor();
-    List<Future<?>> taskFutures = new ArrayList<>();
+  private interface RoutineProcessor {
+    void process(
+        Routine routine, List<FieldValueList> collectedResults, FieldList resultSchemaFields)
+        throws SQLException;
+  }
+
+  private void processSingleRoutine(
+      DatasetId datasetId,
+      String routineName,
+      Routine preFetchedRoutine,
+      List<FieldValueList> collectedResults,
+      FieldList resultSchemaFields,
+      RoutineProcessor processor,
+      RoutineOption... options)
+      throws SQLException {
+    Routine routine = preFetchedRoutine;
+    if (routine == null) {
+      try {
+        routine =
+            bigquery.getRoutine(
+                RoutineId.of(datasetId.getProject(), datasetId.getDataset(), routineName), options);
+      } catch (BigQueryException e) {
+        if (e.getCode() == 404) {
+          LOG.info("Routine '%s' not found. Skipping.", routineName);
+          return;
+        }
+        throw new SQLException("Error while fetching routine metadata: " + e.getMessage(), e);
+      } catch (Exception e) {
+        throw new SQLException("Error while fetching routine metadata: " + e.getMessage(), e);
+      }
+    }
+
+    if (routine == null) {
+      return;
+    }
+    processor.process(routine, collectedResults, resultSchemaFields);
+  }
+
+  private void processTargetRoutinesConcurrently(
+      List<DatasetId> targetDatasets,
+      String literalRoutineName,
+      SqlLikePattern routineMatcher,
+      boolean requiresFullRoutine,
+      List<FieldValueList> collectedResults,
+      FieldList resultSchemaFields,
+      RoutineProcessor processor,
+      RoutineOption... options)
+      throws SQLException {
+
+    ExecutorService apiExecutor = connection.getMetadataExecutor();
+    List<Future<?>> activeFutures = new ArrayList<>();
 
     try {
-      List<Callable<Void>> tasks = new ArrayList<>();
-      for (DatasetId datasetId : targetDatasets) {
-        if (tableName != null) {
-          tasks.add(
+      List<Callable<Void>> detailTasks = new ArrayList<>();
+
+      if (literalRoutineName != null) {
+        for (DatasetId datasetId : targetDatasets) {
+          detailTasks.add(
               () -> {
-                processSingleTable(
+                processSingleRoutine(
                     datasetId,
-                    tableName,
+                    literalRoutineName,
+                    null,
                     collectedResults,
                     resultSchemaFields,
-                    ignoreAccessErrors,
-                    processor);
+                    processor,
+                    options);
                 return null;
               });
-          continue;
+        }
+      } else {
+        List<Future<List<Callable<Void>>>> listFutures = new ArrayList<>();
+        for (DatasetId datasetId : targetDatasets) {
+          Future<List<Callable<Void>>> future =
+              apiExecutor.submit(
+                  Context.current()
+                      .wrap(
+                          () -> {
+                            List<Callable<Void>> tasks = new ArrayList<>();
+                            try {
+                              Page<Routine> routinesPage =
+                                  bigquery.listRoutines(
+                                      datasetId,
+                                      BigQuery.RoutineListOption.pageSize(DEFAULT_PAGE_SIZE));
+                              for (Routine routine : routinesPage.iterateAll()) {
+                                if (Thread.currentThread().isInterrupted()) {
+                                  throw new InterruptedException(
+                                      "Interrupted while listing routines.");
+                                }
+                                String routineName = routine.getRoutineId().getRoutine();
+                                if (routineMatcher != null
+                                    && !routineMatcher.matches(routineName)) {
+                                  continue;
+                                }
+                                tasks.add(
+                                    () -> {
+                                      processSingleRoutine(
+                                          datasetId,
+                                          requiresFullRoutine ? routineName : null,
+                                          requiresFullRoutine ? null : routine,
+                                          collectedResults,
+                                          resultSchemaFields,
+                                          processor,
+                                          options);
+                                      return null;
+                                    });
+                              }
+                            } catch (BigQueryException e) {
+                              if (e.getCode() == 404) {
+                                LOG.info(
+                                    "Dataset '%s' not found while listing routines. Skipping.",
+                                    datasetId);
+                              } else {
+                                throw new SQLException(
+                                    "Error while listing routines: " + e.getMessage(), e);
+                              }
+                            }
+                            return tasks;
+                          }));
+          listFutures.add(future);
+          activeFutures.add(future);
         }
 
-        try {
-          Page<Table> tablesPage =
-              bigquery.listTables(datasetId, TableListOption.pageSize(DEFAULT_PAGE_SIZE));
-          if (tablesPage == null) {
-            continue;
-          }
-          for (Table table : tablesPage.iterateAll()) {
-            if (table.getDefinition() == null
-                || table.getDefinition().getType() != TableDefinition.Type.TABLE) {
-              continue;
-            }
-            tasks.add(
-                () -> {
-                  processSingleTable(
-                      datasetId,
-                      table.getTableId().getTable(),
-                      collectedResults,
-                      resultSchemaFields,
-                      ignoreAccessErrors,
-                      processor);
-                  return null;
-                });
-          }
-        } catch (BigQueryException e) {
-          if (ignoreAccessErrors && (e.getCode() == 404 || e.getCode() == 403)) {
-            LOG.info(
-                "Dataset '%s' not found/accessible in project '%s' (API error %d). Skipping.",
-                datasetId.getDataset(), datasetId.getProject(), e.getCode());
-            continue;
-          }
-          throw new SQLException("Error while listing tables: " + e.getMessage(), e);
+        for (Future<List<Callable<Void>>> future : listFutures) {
+          detailTasks.addAll(future.get());
         }
+        activeFutures.clear(); // Clear so we don't hold references unnecessarily
       }
 
-      for (Callable<Void> task : tasks) {
-        taskFutures.add(executor.submit(task));
+      for (Callable<Void> task : detailTasks) {
+        activeFutures.add(apiExecutor.submit(Context.current().wrap(task)));
       }
-      waitForTasksCompletion(taskFutures);
-      if (Thread.currentThread().isInterrupted()) {
-        throw new SQLException("Interrupted while parallel-fetching metadata");
-      }
+      waitForTasksCompletion(activeFutures);
     } catch (ExecutionException e) {
       Throwable cause = e.getCause();
       if (cause instanceof SQLException) {
         throw (SQLException) cause;
       }
       throw new SQLException("Error while fetching metadata", e);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new BigQueryJdbcException("Interrupted while processing routines.", e);
     } finally {
-      taskFutures.forEach(future -> future.cancel(true));
+      activeFutures.forEach(future -> future.cancel(true));
+    }
+  }
+
+  private void processTargetTablesConcurrently(
+      List<DatasetId> targetDatasets,
+      String literalTableName,
+      SqlLikePattern tableMatcher,
+      boolean requireBaseTable,
+      boolean requiresFullTable,
+      List<FieldValueList> collectedResults,
+      FieldList resultSchemaFields,
+      TableProcessor processor,
+      TableOption... options)
+      throws SQLException {
+
+    ExecutorService apiExecutor = connection.getMetadataExecutor();
+    List<Future<?>> activeFutures = new ArrayList<>();
+
+    try {
+      // Stage 1: Discover target tables across datasets.
+      List<Callable<Void>> detailTasks = new ArrayList<>();
+
+      // For literal names, bypass listTables to avoid unnecessary API calls
+      if (literalTableName != null) {
+        for (DatasetId datasetId : targetDatasets) {
+          detailTasks.add(
+              () -> {
+                processSingleTable(
+                    datasetId,
+                    literalTableName,
+                    null,
+                    requireBaseTable,
+                    collectedResults,
+                    resultSchemaFields,
+                    processor,
+                    options);
+                return null;
+              });
+        }
+        // For wildcards/nulls, list matching tables across target datasets.
+      } else {
+        List<Future<List<Callable<Void>>>> listFutures = new ArrayList<>();
+        for (DatasetId datasetId : targetDatasets) {
+          Future<List<Callable<Void>>> future =
+              apiExecutor.submit(
+                  Context.current()
+                      .wrap(
+                          () -> {
+                            List<Callable<Void>> tasks = new ArrayList<>();
+                            try {
+                              Page<Table> tablesPage =
+                                  bigquery.listTables(
+                                      datasetId,
+                                      BigQuery.TableListOption.pageSize(DEFAULT_PAGE_SIZE));
+                              for (Table table : tablesPage.iterateAll()) {
+                                if (Thread.currentThread().isInterrupted()) {
+                                  throw new InterruptedException(
+                                      "Interrupted while listing tables.");
+                                }
+                                if (requireBaseTable
+                                    && table.getDefinition() != null
+                                    && table.getDefinition().getType()
+                                        != TableDefinition.Type.TABLE) {
+                                  continue;
+                                }
+                                String tableName = table.getTableId().getTable();
+                                if (tableMatcher != null && !tableMatcher.matches(tableName)) {
+                                  continue;
+                                }
+                                // Collect task in memory to be executed in Stage 2 after listing
+                                // completes.
+                                tasks.add(
+                                    () -> {
+                                      processSingleTable(
+                                          datasetId,
+                                          requiresFullTable ? tableName : null,
+                                          requiresFullTable ? null : table,
+                                          requireBaseTable,
+                                          collectedResults,
+                                          resultSchemaFields,
+                                          processor,
+                                          options);
+                                      return null;
+                                    });
+                              }
+                            } catch (BigQueryException e) {
+                              if (e.getCode() == 404) {
+                                LOG.info(
+                                    "Dataset '%s' not found while listing tables. Skipping.",
+                                    datasetId);
+                              } else {
+                                throw new SQLException(
+                                    "Error while listing tables: " + e.getMessage(), e);
+                              }
+                            }
+                            return tasks;
+                          }));
+          listFutures.add(future);
+          activeFutures.add(future);
+        }
+
+        // Wait for listing tasks to finish before submitting detail tasks to the pool.
+        for (Future<List<Callable<Void>>> future : listFutures) {
+          detailTasks.addAll(future.get());
+        }
+        activeFutures.clear(); // Clear so we don't hold references unnecessarily
+      }
+
+      // Stage 2: Execute table metadata processing concurrently.
+      for (Callable<Void> task : detailTasks) {
+        activeFutures.add(apiExecutor.submit(Context.current().wrap(task)));
+      }
+      waitForTasksCompletion(activeFutures);
+    } catch (ExecutionException e) {
+      Throwable cause = e.getCause();
+      if (cause instanceof SQLException) {
+        throw (SQLException) cause;
+      }
+      throw new SQLException("Error while fetching metadata", e);
+    } catch (InterruptedException e) {
+      Thread.currentThread().interrupt();
+      throw new BigQueryJdbcException("Interrupted while processing tables.", e);
+    } finally {
+      activeFutures.forEach(future -> future.cancel(true));
     }
   }
 
@@ -5352,5 +5287,75 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
         .thenComparing(
             (FieldValueList fvl) -> getLongValueOrNull(fvl, KEY_SEQ_IDX),
             Comparator.nullsFirst(Long::compareTo));
+  }
+
+  private static synchronized String getExportedKeysSqlContent() {
+    if (exportedKeysSqlContent == null) {
+      exportedKeysSqlContent = readSqlFromFile(GET_EXPORTED_KEYS_SQL);
+    }
+    return exportedKeysSqlContent;
+  }
+
+  static synchronized String getGraphTablesSqlContent() {
+    if (graphTablesSqlContent == null) {
+      graphTablesSqlContent = readSqlFromFile(GET_GRAPH_TABLES_SQL);
+    }
+    return graphTablesSqlContent;
+  }
+
+  static synchronized String getGraphColumnsSqlContent() {
+    if (graphColumnsSqlContent == null) {
+      graphColumnsSqlContent = readSqlFromFile(GET_GRAPH_COLUMNS_SQL);
+    }
+    return graphColumnsSqlContent;
+  }
+
+  static synchronized String getGraphPrimaryKeysSqlContent() {
+    if (graphPrimaryKeysSqlContent == null) {
+      graphPrimaryKeysSqlContent = readSqlFromFile(GET_GRAPH_PRIMARY_KEYS_SQL);
+    }
+    return graphPrimaryKeysSqlContent;
+  }
+
+  static String readSqlFromFile(String filename) {
+    try (InputStream in = BigQueryDatabaseMetaData.class.getResourceAsStream(filename)) {
+      if (in == null) {
+        throw new IllegalArgumentException("SQL file not found: " + filename);
+      }
+      ByteArrayOutputStream result = new ByteArrayOutputStream();
+      byte[] buffer = new byte[1024];
+      int length;
+      while ((length = in.read(buffer)) != -1) {
+        result.write(buffer, 0, length);
+      }
+      return result.toString(StandardCharsets.UTF_8.name());
+    } catch (IOException e) {
+      throw new RuntimeException("Failed to read SQL file: " + filename, e);
+    }
+  }
+
+  static String replaceSqlParameters(String sql, String catalog, String scope) {
+    return String.format(sql, catalog, scope);
+  }
+
+  private void closeStatementIgnoreException(Statement stmt) {
+    if (stmt == null) {
+      return;
+    }
+    try {
+      stmt.close();
+    } catch (SQLException e) {
+      // ignore
+    }
+  }
+
+  private interface TracedMetadataOperation<T> {
+    T run() throws SQLException;
+  }
+
+  private <T> T withTracing(String spanName, TracedMetadataOperation<T> operation)
+      throws SQLException {
+    return BigQueryJdbcOpenTelemetry.withTracing(
+        spanName, this.connection, null, () -> operation.run());
   }
 }

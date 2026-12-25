@@ -19,6 +19,7 @@ package com.google.ads.admanager.v1.samples;
 // [START admanager_v1_generated_AdReviewCenterAdService_SearchAdReviewCenterAds_async]
 import com.google.ads.admanager.v1.AdReviewCenterAd;
 import com.google.ads.admanager.v1.AdReviewCenterAdServiceClient;
+import com.google.ads.admanager.v1.ArcCreativeFormatEnum;
 import com.google.ads.admanager.v1.SearchAdReviewCenterAdsRequest;
 import com.google.ads.admanager.v1.WebPropertyName;
 import com.google.api.core.ApiFuture;
@@ -36,7 +37,7 @@ public class AsyncSearchAdReviewCenterAds {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
         AdReviewCenterAdServiceClient.create()) {
       SearchAdReviewCenterAdsRequest request =
@@ -45,9 +46,20 @@ public class AsyncSearchAdReviewCenterAds {
               .setPageSize(883849137)
               .setPageToken("pageToken873572522")
               .addAllAdReviewCenterAdId(new ArrayList<String>())
+              .addAllAdReviewCenterAds(new ArrayList<String>())
               .setDateTimeRange(Interval.newBuilder().build())
               .addAllSearchText(new ArrayList<String>())
               .addAllBuyerAccountId(new ArrayList<Long>())
+              .addAllProgrammaticBuyers(new ArrayList<String>())
+              .addAllAdResponseId(new ArrayList<String>())
+              .addAllAdvertiserDisplayNames(new ArrayList<String>())
+              .addAllLanguageCodes(new ArrayList<String>())
+              .addAllRegionCodes(new ArrayList<String>())
+              .addAllAdTypes(new ArrayList<ArcCreativeFormatEnum.ArcCreativeFormat>())
+              .addAllAdvertiserApps(new ArrayList<String>())
+              .addAllPublisherDomains(new ArrayList<String>())
+              .setNewInLastDays(575817221)
+              .addAllLabelIds(new ArrayList<String>())
               .build();
       ApiFuture<AdReviewCenterAd> future =
           adReviewCenterAdServiceClient.searchAdReviewCenterAdsPagedCallable().futureCall(request);

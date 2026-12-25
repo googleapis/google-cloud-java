@@ -21,7 +21,9 @@
     <module>java-accesscontextmanager</module>
     <module>java-admanager</module>
     <module>java-advisorynotifications</module>
+    <module>java-agentidentity</module>
     <module>java-agentregistry</module>
+    <module>java-agentregistryendpoint</module>
     <module>java-aiplatform</module>
     <module>java-alloydb</module>
     <module>java-alloydb-connectors</module>
@@ -30,28 +32,22 @@
     <module>java-analyticshub</module>
     <module>java-api-gateway</module>
     <module>java-apigee-connect</module>
-    <module>java-apigee-registry</module>
     <module>java-apihub</module>
     <module>java-apikeys</module>
     <module>java-appengine-admin</module>
     <module>java-apphub</module>
     <module>java-appoptimize</module>
-    <module>java-area120-tables</module>
+    <module>java-apptopology</module>
     <module>java-artifact-registry</module>
     <module>java-asset</module>
     <module>java-assured-workloads</module>
     <module>java-auditmanager</module>
-    <module>java-automl</module>
     <module>java-backstory</module>
     <module>java-backupdr</module>
     <module>java-bare-metal-solution</module>
     <module>java-batch</module>
-    <module>java-beyondcorp-appconnections</module>
-    <module>java-beyondcorp-appconnectors</module>
-    <module>java-beyondcorp-appgateways</module>
-    <module>java-beyondcorp-clientconnectorservices</module>
-    <module>java-beyondcorp-clientgateways</module>
     <module>java-biglake</module>
+    <module>java-biglake-hive</module>
     <module>java-bigquery</module>
     <module>java-bigquery-data-exchange</module>
     <module>java-bigquery-jdbc</module>
@@ -79,6 +75,7 @@
     <module>java-cloudquotas</module>
     <module>java-cloudsecuritycompliance</module>
     <module>java-cloudsupport</module>
+    <module>java-commerceproducer</module>
     <module>java-common-protos</module>
     <module>java-compute</module>
     <module>java-confidentialcomputing</module>
@@ -90,10 +87,8 @@
     <module>java-contentwarehouse</module>
     <module>java-data-fusion</module>
     <module>java-databasecenter</module>
-    <module>java-datacatalog</module>
     <module>java-dataflow</module>
     <module>java-dataform</module>
-    <module>java-datalabeling</module>
     <module>java-datalineage</module>
     <module>java-datamanager</module>
     <module>java-dataplex</module>
@@ -102,6 +97,7 @@
     <module>java-datastore</module>
     <module>java-datastream</module>
     <module>java-deploy</module>
+    <module>java-designcenter</module>
     <module>java-developerconnect</module>
     <module>java-developerknowledge</module>
     <module>java-devicestreaming</module>
@@ -123,6 +119,7 @@
     <module>java-filestore</module>
     <module>java-financialservices</module>
     <module>java-firestore</module>
+    <module>java-ftp</module>
     <module>java-functions</module>
     <module>java-gdchardwaremanagement</module>
     <module>java-geminidataanalytics</module>
@@ -143,8 +140,6 @@
     <module>java-ids</module>
     <module>java-infra-manager</module>
     <module>java-iot</module>
-    <module>java-java-shopping-merchant-issue-resolution</module>
-    <module>java-java-shopping-merchant-order-tracking</module>
     <module>java-kms</module>
     <module>java-kmsinventory</module>
     <module>java-language</module>
@@ -162,8 +157,10 @@
     <module>java-maps-fleetengine</module>
     <module>java-maps-fleetengine-delivery</module>
     <module>java-maps-geocode</module>
+    <module>java-maps-isochrones</module>
     <module>java-maps-mapmanagement</module>
     <module>java-maps-mapsplatformdatasets</module>
+    <module>java-maps-navconnect</module>
     <module>java-maps-places</module>
     <module>java-maps-routeoptimization</module>
     <module>java-maps-routing</module>
@@ -184,19 +181,20 @@
     <module>java-networkservices</module>
     <module>java-notebooks</module>
     <module>java-notification</module>
+    <module>java-observability</module>
     <module>java-optimization</module>
     <module>java-oracledatabase</module>
     <module>java-orchestration-airflow</module>
     <module>java-orgpolicy</module>
     <module>java-os-config</module>
     <module>java-os-login</module>
-    <module>java-parallelstore</module>
     <module>java-parametermanager</module>
     <module>java-phishingprotection</module>
     <module>java-policy-troubleshooter</module>
     <module>java-policysimulator</module>
     <module>java-private-catalog</module>
     <module>java-privilegedaccessmanager</module>
+    <module>java-productregistry</module>
     <module>java-profiler</module>
     <module>java-publicca</module>
     <module>java-pubsub</module>
@@ -231,8 +229,11 @@
     <module>java-shopping-merchant-conversions</module>
     <module>java-shopping-merchant-datasources</module>
     <module>java-shopping-merchant-inventories</module>
+    <module>java-shopping-merchant-issue-resolution</module>
     <module>java-shopping-merchant-lfp</module>
+    <module>java-shopping-merchant-loyaltycustomers</module>
     <module>java-shopping-merchant-notifications</module>
+    <module>java-shopping-merchant-order-tracking</module>
     <module>java-shopping-merchant-product-studio</module>
     <module>java-shopping-merchant-products</module>
     <module>java-shopping-merchant-promotions</module>
@@ -244,6 +245,7 @@
     <module>java-spanner-jdbc</module>
     <module>java-spanneradapter</module>
     <module>java-speech</module>
+    <module>java-sql</module>
     <module>java-storage</module>
     <module>java-storage-nio</module>
     <module>java-storage-transfer</module>
@@ -256,6 +258,7 @@
     <module>java-tpu</module>
     <module>java-trace</module>
     <module>java-translate</module>
+    <module>java-universalledger</module>
     <module>java-valkey</module>
     <module>java-vectorsearch</module>
     <module>java-vertexai</module>
@@ -272,6 +275,7 @@
     <module>java-websecurityscanner</module>
     <module>java-workflow-executions</module>
     <module>java-workflows</module>
+    <module>java-workloadidentity</module>
     <module>java-workloadmanager</module>
     <module>java-workspaceevents</module>
     <module>java-workstations</module>

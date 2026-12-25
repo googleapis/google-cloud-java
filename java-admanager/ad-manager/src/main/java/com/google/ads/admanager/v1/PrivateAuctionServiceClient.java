@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrivateAuctionServiceClient privateAuctionServiceClient =
  *     PrivateAuctionServiceClient.create()) {
  *   PrivateAuctionName name = PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]");
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetPrivateAuction</td>
- *      <td><p> API to retrieve a `PrivateAuction` object.</td>
+ *      <td><p> Retrieves a `PrivateAuction` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -86,7 +87,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListPrivateAuctions</td>
- *      <td><p> API to retrieve a list of `PrivateAuction` objects.</td>
+ *      <td><p> Lists `PrivateAuction` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -106,7 +107,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreatePrivateAuction</td>
- *      <td><p> API to create a `PrivateAuction` object.</td>
+ *      <td><p> Creates a `PrivateAuction` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -125,7 +126,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdatePrivateAuction</td>
- *      <td><p> API to update a `PrivateAuction` object.</td>
+ *      <td><p> Updates a `PrivateAuction` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -146,8 +147,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PrivateAuctionServiceSettings
  * to create(). For example:
@@ -159,13 +161,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PrivateAuctionServiceSettings privateAuctionServiceSettings =
  *     PrivateAuctionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PrivateAuctionServiceClient privateAuctionServiceClient =
  *     PrivateAuctionServiceClient.create(privateAuctionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privateAuctionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -175,11 +180,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PrivateAuctionServiceSettings privateAuctionServiceSettings =
  *     PrivateAuctionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PrivateAuctionServiceClient privateAuctionServiceClient =
  *     PrivateAuctionServiceClient.create(privateAuctionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privateAuctionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -187,7 +195,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PrivateAuctionServiceClient implements BackgroundResource {
-  private final PrivateAuctionServiceSettings settings;
+  private final @Nullable PrivateAuctionServiceSettings settings;
   private final PrivateAuctionServiceStub stub;
 
   /** Constructs an instance of PrivateAuctionServiceClient with default settings. */
@@ -227,7 +235,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PrivateAuctionServiceSettings getSettings() {
+  public final @Nullable PrivateAuctionServiceSettings getSettings() {
     return settings;
   }
 
@@ -237,7 +245,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `PrivateAuction` object.
+   * Retrieves a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -246,7 +254,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   PrivateAuctionName name = PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]");
@@ -258,7 +266,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    *     `networks/{network_code}/privateAuctions/{private_auction_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PrivateAuction getPrivateAuction(PrivateAuctionName name) {
+  public final PrivateAuction getPrivateAuction(@Nullable PrivateAuctionName name) {
     GetPrivateAuctionRequest request =
         GetPrivateAuctionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -268,7 +276,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `PrivateAuction` object.
+   * Retrieves a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -277,7 +285,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   String name = PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString();
@@ -296,7 +304,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `PrivateAuction` object.
+   * Retrieves a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -305,7 +313,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   GetPrivateAuctionRequest request =
@@ -325,7 +333,14 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `PrivateAuction` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPrivateAuction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionServiceSettings}.
+   *
+   * <p>Retrieves a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -334,7 +349,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   GetPrivateAuctionRequest request =
@@ -354,7 +369,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `PrivateAuction` objects.
+   * Lists `PrivateAuction` objects.
    *
    * <p>Sample code:
    *
@@ -363,7 +378,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -378,7 +393,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPrivateAuctionsPagedResponse listPrivateAuctions(NetworkName parent) {
+  public final ListPrivateAuctionsPagedResponse listPrivateAuctions(@Nullable NetworkName parent) {
     ListPrivateAuctionsRequest request =
         ListPrivateAuctionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -388,7 +403,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `PrivateAuction` objects.
+   * Lists `PrivateAuction` objects.
    *
    * <p>Sample code:
    *
@@ -397,7 +412,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -420,7 +435,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `PrivateAuction` objects.
+   * Lists `PrivateAuction` objects.
    *
    * <p>Sample code:
    *
@@ -429,7 +444,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   ListPrivateAuctionsRequest request =
@@ -458,7 +473,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `PrivateAuction` objects.
+   * Lists `PrivateAuction` objects.
    *
    * <p>Sample code:
    *
@@ -467,7 +482,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   ListPrivateAuctionsRequest request =
@@ -495,7 +510,14 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `PrivateAuction` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateAuctions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionServiceSettings}.
+   *
+   * <p>Lists `PrivateAuction` objects.
    *
    * <p>Sample code:
    *
@@ -504,7 +526,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   ListPrivateAuctionsRequest request =
@@ -539,7 +561,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `PrivateAuction` object.
+   * Creates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -548,7 +570,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -564,7 +586,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final PrivateAuction createPrivateAuction(
-      NetworkName parent, PrivateAuction privateAuction) {
+      @Nullable NetworkName parent, PrivateAuction privateAuction) {
     CreatePrivateAuctionRequest request =
         CreatePrivateAuctionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -575,7 +597,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `PrivateAuction` object.
+   * Creates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -584,7 +606,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -610,7 +632,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `PrivateAuction` object.
+   * Creates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -619,7 +641,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   CreatePrivateAuctionRequest request =
@@ -640,7 +662,14 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `PrivateAuction` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPrivateAuction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionServiceSettings}.
+   *
+   * <p>Creates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -649,7 +678,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   CreatePrivateAuctionRequest request =
@@ -671,7 +700,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `PrivateAuction` object.
+   * Updates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -680,7 +709,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   PrivateAuction privateAuction = PrivateAuction.newBuilder().build();
@@ -707,7 +736,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `PrivateAuction` object.
+   * Updates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -716,7 +745,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   UpdatePrivateAuctionRequest request =
@@ -737,7 +766,14 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `PrivateAuction` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePrivateAuction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateAuctionServiceSettings}.
+   *
+   * <p>Updates a `PrivateAuction` object.
    *
    * <p>Sample code:
    *
@@ -746,7 +782,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateAuctionServiceClient privateAuctionServiceClient =
    *     PrivateAuctionServiceClient.create()) {
    *   UpdatePrivateAuctionRequest request =
@@ -829,9 +865,10 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
           ListPrivateAuctionsPage> {
 
     private ListPrivateAuctionsPage(
-        PageContext<ListPrivateAuctionsRequest, ListPrivateAuctionsResponse, PrivateAuction>
+        @Nullable
+            PageContext<ListPrivateAuctionsRequest, ListPrivateAuctionsResponse, PrivateAuction>
             context,
-        ListPrivateAuctionsResponse response) {
+        @Nullable ListPrivateAuctionsResponse response) {
       super(context, response);
     }
 
@@ -841,15 +878,17 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
     @Override
     protected ListPrivateAuctionsPage createPage(
-        PageContext<ListPrivateAuctionsRequest, ListPrivateAuctionsResponse, PrivateAuction>
+        @Nullable
+            PageContext<ListPrivateAuctionsRequest, ListPrivateAuctionsResponse, PrivateAuction>
             context,
-        ListPrivateAuctionsResponse response) {
+        @Nullable ListPrivateAuctionsResponse response) {
       return new ListPrivateAuctionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPrivateAuctionsPage> createPageAsync(
-        PageContext<ListPrivateAuctionsRequest, ListPrivateAuctionsResponse, PrivateAuction>
+        @Nullable
+            PageContext<ListPrivateAuctionsRequest, ListPrivateAuctionsResponse, PrivateAuction>
             context,
         ApiFuture<ListPrivateAuctionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -865,7 +904,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
           ListPrivateAuctionsFixedSizeCollection> {
 
     private ListPrivateAuctionsFixedSizeCollection(
-        List<ListPrivateAuctionsPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateAuctionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -875,7 +914,7 @@ public class PrivateAuctionServiceClient implements BackgroundResource {
 
     @Override
     protected ListPrivateAuctionsFixedSizeCollection createCollection(
-        List<ListPrivateAuctionsPage> pages, int collectionSize) {
+        @Nullable List<ListPrivateAuctionsPage> pages, int collectionSize) {
       return new ListPrivateAuctionsFixedSizeCollection(pages, collectionSize);
     }
   }

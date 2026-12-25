@@ -34,7 +34,7 @@ public class AsyncRecreateInstances {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (InstanceGroupManagersClient instanceGroupManagersClient =
         InstanceGroupManagersClient.create()) {
       RecreateInstancesInstanceGroupManagerRequest request =
@@ -42,6 +42,7 @@ public class AsyncRecreateInstances {
               .setInstanceGroupManager("instanceGroupManager-388242077")
               .setInstanceGroupManagersRecreateInstancesRequestResource(
                   InstanceGroupManagersRecreateInstancesRequest.newBuilder().build())
+              .setNoGracefulShutdown(true)
               .setProject("project-309310695")
               .setRequestId("requestId693933066")
               .setZone("zone3744684")

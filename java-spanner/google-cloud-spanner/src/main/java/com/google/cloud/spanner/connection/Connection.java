@@ -940,6 +940,12 @@ public interface Connection extends AutoCloseable {
   /**
    * Sets the default sequence kind that will be set for this database if a DDL statement is
    * executed that uses auto_increment or serial.
+   *
+   * <p>The value must match {@code [a-zA-Z_][a-zA-Z0-9_]*}, or be {@code null} or empty ({@code
+   * ""}) to clear the setting.
+   *
+   * @throws SpannerException with {@link ErrorCode#INVALID_ARGUMENT} if {@code defaultSequenceKind}
+   *     is not a valid sequence kind identifier.
    */
   void setDefaultSequenceKind(String defaultSequenceKind);
 
@@ -1581,6 +1587,15 @@ public interface Connection extends AutoCloseable {
   /** The {@link DatabaseClient} that is used by this {@link Connection}. */
   @InternalApi
   default DatabaseClient getDatabaseClient() {
+    throw new UnsupportedOperationException("Not implemented");
+  }
+
+  /**
+   * @return the isolation level of the current transaction. This method may only be called when the
+   *     connection is in a transaction.
+   */
+  @InternalApi
+  default IsolationLevel getTransactionIsolationLevel() {
     throw new UnsupportedOperationException("Not implemented");
   }
 

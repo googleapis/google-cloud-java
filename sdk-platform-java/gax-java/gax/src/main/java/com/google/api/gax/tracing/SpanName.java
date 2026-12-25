@@ -35,8 +35,10 @@ import com.google.auto.value.AutoValue;
 import com.google.common.base.Preconditions;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.NullMarked;
 
 /** A value class to represent the name of the operation in an {@link ApiTracer}. */
+@NullMarked
 @BetaApi("Surface for tracing is not yet stable")
 @InternalApi("For google-cloud-java client use only")
 @AutoValue
@@ -58,8 +60,9 @@ public abstract class SpanName {
   /**
    * Returns a new {@link SpanName} parsed from the given {@link ApiTracerContext}
    *
-   * <p>This is extracted from {@link ApiTracerContext#fullMethodName()} using the {@link
-   * #FULL_METHOD_NAME_REGEX}
+   * <p>This is extracted from {@link ApiTracerContext#fullMethodName()
+   * ApiTracerContext.fullMethodName()} using the {@link #FULL_METHOD_NAME_REGEX
+   * FULL_METHOD_NAME_REGEX}
    *
    * <ul>
    *   <li>If {@code fullMethodName()} is "google.pubsub.v1.Publisher/Publish", the client name is

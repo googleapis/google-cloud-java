@@ -36,8 +36,10 @@ import com.google.auto.value.AutoValue;
 import io.grpc.Channel;
 import io.grpc.ManagedChannel;
 import java.util.concurrent.TimeUnit;
+import org.jspecify.annotations.NullMarked;
 
 /** Implementation of TransportChannel based on gRPC. */
+@NullMarked
 @AutoValue
 @InternalExtensionOnly
 public abstract class GrpcTransportChannel implements TransportChannel {
@@ -64,6 +66,32 @@ public abstract class GrpcTransportChannel implements TransportChannel {
 
   public Channel getChannel() {
     return getManagedChannel();
+  }
+
+  @Override
+  public void refresh() {
+    Channel channel = getChannel();
+    if (channel instanceof ChannelPool) {
+      ((ChannelPool) channel).refresh();
+    }
+  }
+
+  @Override
+  public boolean shouldRefresh() {
+    Channel channel = getChannel();
+    if (channel instanceof ChannelPool) {
+      return ((ChannelPool) channel).shouldRefresh();
+    }
+    return false;
+  }
+
+  @Override
+  public long getGeneration() {
+    Channel channel = getChannel();
+    if (channel instanceof ChannelPool) {
+      return ((ChannelPool) channel).getGeneration();
+    }
+    return 0;
   }
 
   @Override

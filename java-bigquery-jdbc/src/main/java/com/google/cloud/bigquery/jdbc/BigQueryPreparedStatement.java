@@ -17,6 +17,8 @@
 package com.google.cloud.bigquery.jdbc;
 
 import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.services.bigquery.model.QueryParameter;
+import com.google.cloud.Tuple;
 import com.google.cloud.bigquery.FieldList;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics.StatementType;
@@ -26,13 +28,18 @@ import com.google.cloud.bigquery.Schema;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.TableId;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
-import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
+import com.google.cloud.bigquery.exception.BigQueryJdbcSqlFeatureNotSupportedException;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.DriverFeature;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.StatementExecution;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.Status;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsRequest;
 import com.google.cloud.bigquery.storage.v1.BatchCommitWriteStreamsResponse;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.TableName;
 import com.google.gson.Gson;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
 import com.google.protobuf.Descriptors.DescriptorValidationException;
 import java.io.IOException;
@@ -55,46 +62,158 @@ import java.sql.SQLException;
 import java.sql.SQLXML;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.sql.Types;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Calendar;
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Queue;
 
 class BigQueryPreparedStatement extends BigQueryStatement implements PreparedStatement {
-  private final BigQueryJdbcCustomLogger LOG = new BigQueryJdbcCustomLogger(this.toString());
+  private static final BigQueryJdbcCustomLogger LOG =
+      new BigQueryJdbcCustomLogger(BigQueryPreparedStatement.class.getName());
   private static final char POSITIONAL_PARAMETER_CHAR = '?';
   // parameterHandler is inherited from BigQueryStatement
-  protected int parameterCount = 0;
+  protected final int parameterCount;
   protected String currentQuery;
   private Queue<ArrayList<BigQueryJdbcParameter>> batchParameters = new LinkedList<>();
-  private Schema insertSchema = null;
+  // Both hold statistics.getSchema(), which reports different things per statement type: the rows
+  // a SELECT returns, versus the columns an INSERT writes.
+  Schema resultSchema = null; // Feeds getMetaData().
+  Schema insertSchema = null; // Feeds the Storage Write API.
   private TableName insertTableName = null;
+  // Per-object adoption signal for getMetaData(); see BigQueryParameterHandler#bindingRecorded.
+  private boolean resultSetMetadataRecorded;
 
-  BigQueryPreparedStatement(BigQueryConnection connection, String query) {
-    super(connection);
-    setCurrentQuery(query);
-    this.parameterHandler = new BigQueryParameterHandler(this.parameterCount);
+  BigQueryPreparedStatement(BigQueryConnection connection, String query) throws SQLException {
+    this(connection, query, false, true);
   }
 
-  void setCurrentQuery(String currentQuery) {
-    this.parameterCount = getParameterCount(currentQuery);
-    this.currentQuery = currentQuery;
+  BigQueryPreparedStatement(BigQueryConnection connection, String query, boolean skipDryRun)
+      throws SQLException {
+    this(connection, query, skipDryRun, true);
   }
 
-  private int getParameterCount(String query) {
-    LOG.finer("++enter++");
+  BigQueryPreparedStatement(
+      BigQueryConnection connection, String query, boolean skipDryRun, boolean recordTelemetry)
+      throws SQLException {
+    super(connection, recordTelemetry);
+    this.currentQuery = query;
+    QueryStatistics queryStatistics = skipDryRun ? null : describeQueryQuietly();
+    this.parameterCount = resolveParameterCount(query, queryStatistics);
+    this.parameterHandler =
+        new BigQueryParameterHandler(
+            this.parameterCount, this.isEnableTimestampPicos(), recordTelemetry);
+    if (queryStatistics != null) {
+      applyInferredParameterTypes(queryStatistics);
+      captureInsertMetadata(queryStatistics);
+      captureResultSchema(queryStatistics);
+    }
+  }
+
+  private int resolveParameterCount(String query, QueryStatistics queryStatistics) {
+    if (queryStatistics != null) {
+      return queryStatistics.getQueryParameters() == null
+          ? 0
+          : queryStatistics.getQueryParameters().size();
+    }
     return (int) query.chars().filter(ch -> ch == POSITIONAL_PARAMETER_CHAR).count();
+  }
+
+  /**
+   * Failures are logged and swallowed. Nothing a dry run supplies is required for correctness: the
+   * types are defaults the caller's {@code setXxx} calls refine, and the count falls back to a scan
+   * of the query text, so a statement stays usable against a service that refuses the dry run.
+   */
+  private QueryStatistics describeQueryQuietly() {
+    if (this.currentQuery.indexOf(POSITIONAL_PARAMETER_CHAR) == -1) {
+      return null;
+    }
+    try {
+      return describePositionalParameterQuery(this.currentQuery);
+    } catch (SQLException | RuntimeException ex) {
+      LOG.warning(
+          ex,
+          "Could not describe query via dry run; parameter types will be derived from the values"
+              + " supplied by the caller, and the parameter count from the query text.");
+      return null;
+    }
+  }
+
+  private void applyInferredParameterTypes(QueryStatistics statistics) {
+    List<QueryParameter> undeclaredParameters = statistics.getQueryParameters();
+    if (undeclaredParameters == null) {
+      return;
+    }
+    int index = 1;
+    for (QueryParameter parameter : undeclaredParameters) {
+      if (parameter.getParameterType() != null) {
+        StandardSQLTypeName sqlType = toStandardSqlType(parameter.getParameterType().getType());
+        if (sqlType != null) {
+          this.parameterHandler.setInferredParameterType(index, sqlType);
+        }
+      }
+      index++;
+    }
+  }
+
+  // Returning null costs one parameter its inferred type; letting the exception propagate would
+  // abandon inference for every parameter after it.
+  private static StandardSQLTypeName toStandardSqlType(String typeName) {
+    if (typeName == null) {
+      return null;
+    }
+    try {
+      return StandardSQLTypeName.valueOf(typeName);
+    } catch (IllegalArgumentException ex) {
+      return null;
+    }
+  }
+
+  // Remembers the table and schema of single-table INSERT targets, for the Storage Write API.
+  // Failure is delegated to executeBatch instead of the constructor.
+  private void captureInsertMetadata(QueryStatistics statistics) {
+    if (!StatementType.INSERT.equals(statistics.getStatementType())
+        || statistics.getSchema() == null
+        || statistics.getReferencedTables() == null
+        || statistics.getReferencedTables().stream().distinct().count() != 1) {
+      return;
+    }
+    this.insertSchema = statistics.getSchema();
+    TableId tableId = statistics.getReferencedTables().get(0);
+    this.insertTableName =
+        TableName.of(tableId.getProject(), tableId.getDataset(), tableId.getTable());
+    LOG.finer("insertTableName: %s, insertSchema: %s", this.insertTableName, this.insertSchema);
+  }
+
+  // This populates the schema of the ResultSet that is being returned by the query.
+  // The column names are as they are returned from the query dryRun and may not match the actual
+  // table column names.
+  private void captureResultSchema(QueryStatistics statistics) {
+    if (StatementType.SELECT.equals(statistics.getStatementType())) {
+      this.resultSchema = statistics.getSchema();
+    }
   }
 
   @Override
   public ResultSet executeQuery() throws SQLException {
-    return super.executeQuery(this.currentQuery);
+    validateExecution();
+    return BigQueryJdbcOpenTelemetry.withTracing(
+        "BigQueryPreparedStatement.executeQuery",
+        this.connection,
+        this.currentQuery,
+        () -> super.executeQuery(this.currentQuery));
   }
 
   @Override
   public long executeLargeUpdate() throws SQLException {
-    return super.executeLargeUpdate(this.currentQuery);
+    validateExecution();
+    return BigQueryJdbcOpenTelemetry.withTracing(
+        "BigQueryPreparedStatement.executeLargeUpdate",
+        this.connection,
+        this.currentQuery,
+        () -> super.executeLargeUpdate(this.currentQuery));
   }
 
   @Override
@@ -104,125 +223,167 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
   @Override
   public boolean execute() throws SQLException {
-    return super.execute(this.currentQuery);
+    validateExecution();
+    return BigQueryJdbcOpenTelemetry.withTracing(
+        "BigQueryPreparedStatement.execute",
+        this.connection,
+        this.currentQuery,
+        () -> super.execute(this.currentQuery));
   }
 
   @Override
   public void clearParameters() {
     this.parameterHandler.clearParameters();
-    this.parameterCount = 0;
   }
 
   @Override
-  public void setNull(int parameterIndex, int sqlType) {
-    // TODO(neenu): implement null case
-  }
-
-  @Override
-  public void setBoolean(int parameterIndex, boolean x) throws SQLException {
+  public void setNull(int parameterIndex, int sqlType) throws SQLException {
     checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, Boolean.class);
+    this.parameterHandler.setNullParameter(parameterIndex, declaredJavaType(sqlType));
   }
 
-  @Override
-  public void setByte(int parameterIndex, byte x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, Byte.class);
-  }
-
-  @Override
-  public void setShort(int parameterIndex, short x) {
-    // TODO(neenu): implement Bytes conversion.
-  }
-
-  @Override
-  public void setInt(int parameterIndex, int x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, Integer.class);
-  }
-
-  @Override
-  public void setLong(int parameterIndex, long x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, Long.class);
-  }
-
-  @Override
-  public void setFloat(int parameterIndex, float x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, Float.class);
-  }
-
-  @Override
-  public void setDouble(int parameterIndex, double x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, Double.class);
-  }
-
-  @Override
-  public void setBigDecimal(int parameterIndex, BigDecimal x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, BigDecimal.class);
-  }
-
-  @Override
-  public void setString(int parameterIndex, String x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x, String.class);
-  }
-
-  @Override
-  public void setBytes(int parameterIndex, byte[] x) {
-    // TODO(neenu): implement Bytes conversion.
-  }
-
-  @Override
-  public void setDate(int parameterIndex, Date x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x.toString(), String.class);
-  }
-
-  @Override
-  public void setTime(int parameterIndex, Time x) throws SQLException {
-    checkClosed();
-    this.parameterHandler.setParameter(parameterIndex, x.toString(), String.class);
-  }
-
-  @Override
-  public void setTimestamp(int parameterIndex, Timestamp x) throws SQLException {
-    checkClosed();
-    if (x == null) {
-      this.parameterHandler.setParameter(parameterIndex, null, String.class);
-      return;
+  // Types.NULL is what setObject(index, null) synthesizes when the caller named no type, and
+  // Types.OTHER names none either. Both defer to whatever the slot already knows.
+  private static Class<?> declaredJavaType(int jdbcType)
+      throws BigQueryJdbcSqlFeatureNotSupportedException {
+    if (jdbcType == Types.NULL || jdbcType == Types.OTHER) {
+      return null;
     }
-    Timestamp copy = new Timestamp(x.getTime());
-    copy.setNanos((x.getNanos() / 1000) * 1000);
-    this.parameterHandler.setParameter(parameterIndex, copy.toString(), String.class);
+    return BigQueryTypeRegistry.toJavaClass(jdbcType);
   }
 
   @Override
-  public void setAsciiStream(int parameterIndex, InputStream x, int length) {
-    // TODO :NOT IMPLEMENTED
+  public void setBoolean(int parameterIndex, boolean value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Boolean.class);
+  }
+
+  @Override
+  public void setByte(int parameterIndex, byte value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Byte.class);
+  }
+
+  @Override
+  public void setShort(int parameterIndex, short value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Short.class);
+  }
+
+  @Override
+  public void setInt(int parameterIndex, int value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Integer.class);
+  }
+
+  @Override
+  public void setLong(int parameterIndex, long value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Long.class);
+  }
+
+  @Override
+  public void setFloat(int parameterIndex, float value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Float.class);
+  }
+
+  @Override
+  public void setDouble(int parameterIndex, double value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Double.class);
+  }
+
+  @Override
+  public void setBigDecimal(int parameterIndex, BigDecimal value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, BigDecimal.class);
+  }
+
+  @Override
+  public void setString(int parameterIndex, String value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, String.class);
+  }
+
+  @Override
+  public void setBytes(int parameterIndex, byte[] value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, byte[].class);
+  }
+
+  @Override
+  public void setDate(int parameterIndex, Date value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Date.class);
+  }
+
+  @Override
+  public void setTime(int parameterIndex, Time value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Time.class);
+  }
+
+  @Override
+  public void setTimestamp(int parameterIndex, Timestamp value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Timestamp.class);
+  }
+
+  @Override
+  public void setAsciiStream(int parameterIndex, InputStream value, int length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setAsciiStream is not supported.");
   }
 
   @Override
   @Deprecated
   @SuppressWarnings("deprecation")
-  public void setUnicodeStream(int parameterIndex, InputStream x, int length) {
-    // TODO :NOT IMPLEMENTED
+  public void setUnicodeStream(int parameterIndex, InputStream value, int length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setUnicodeStream is not supported.");
   }
 
   @Override
-  public void setBinaryStream(int parameterIndex, InputStream x, int length) {
-    // TODO :NOT IMPLEMENTED
+  public void setBinaryStream(int parameterIndex, InputStream value, int length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setBinaryStream is not supported.");
   }
 
   @Override
-  public void setObject(int parameterIndex, Object x, int targetSqlType) {}
+  public void setObject(int parameterIndex, Object value, int targetSqlType) throws SQLException {
+    checkClosed();
+    if (value == null) {
+      setNull(parameterIndex, targetSqlType);
+      return;
+    }
+    if (setTemporalObject(parameterIndex, value)) {
+      return;
+    }
+    Class<?> javaType = BigQueryTypeRegistry.toJavaClass(targetSqlType);
+    this.parameterHandler.setParameter(parameterIndex, value, javaType);
+  }
 
   @Override
-  public void setObject(int parameterIndex, Object x) {
-    // TODO :NOT IMPLEMENTED
+  public void setObject(int parameterIndex, Object value) throws SQLException {
+    checkClosed();
+    if (value == null) {
+      setNull(parameterIndex, Types.NULL);
+      return;
+    }
+    if (setTemporalObject(parameterIndex, value)) {
+      return;
+    }
+    this.parameterHandler.setParameter(parameterIndex, value, value.getClass());
+  }
+
+  private boolean setTemporalObject(int parameterIndex, Object value) {
+    Tuple<Object, Class<?>> binding = BigQueryParameterHandler.bindingForJavaTime(value);
+    if (binding == null) {
+      return false;
+    }
+    this.parameterHandler.setParameter(parameterIndex, binding.x(), binding.y());
+    return true;
   }
 
   @Override
@@ -244,27 +405,74 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
   @Override
   public int[] executeBatch() throws SQLException {
+    validateExecution();
     int[] result = new int[this.batchParameters.size()];
     if (this.batchParameters.isEmpty()) {
       return result;
     }
+
+    // The constructor's dry run may have happened before the target table existed.
+    if (this.insertSchema == null
+        && this.querySettings.isUseWriteAPI()
+        && this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
+      try {
+        captureInsertMetadata(
+            getQueryStatistics(getWriteBatchJobConfiguration(this.batchParameters.peek())));
+      } catch (SQLException | RuntimeException ex) {
+        LOG.warning(ex, "Could not describe INSERT target; using the standard batch path.");
+      }
+    }
+
     if (useWriteAPI()) {
-      try (BigQueryWriteClient writeClient = this.connection.getBigQueryWriteClient()) {
-        LOG.info("Using Write API for bulk INSERT operation.");
-        ArrayList<BigQueryJdbcParameter> currentParameterList = this.batchParameters.peek();
-        if (this.insertSchema == null && this.insertTableName == null) {
-          QueryStatistics insertJobQueryStatistics =
-              getQueryStatistics(getWriteBatchJobConfiguration(currentParameterList));
-          setInsertMetadata(insertJobQueryStatistics);
+      long startTime = System.currentTimeMillis();
+      StatementExecution.Builder writeApiExecutionBuilder =
+          StatementExecution.newBuilder()
+              .setStatementType(
+                  com.google.cloud.bigquery.jdbc.telemetry.v1.StatementType.STATEMENT_TYPE_INSERT)
+              .setQueryApiType(
+                  com.google.cloud.bigquery.jdbc.telemetry.v1.QueryApiType
+                      .QUERY_API_TYPE_WRITE_API);
+      try {
+        int[] insertArray;
+        try (BigQueryWriteClient writeClient = this.connection.getBigQueryWriteClient()) {
+          LOG.info("Using Write API for bulk INSERT operation.");
+
+          long rowCount = bulkInsertWithWriteAPI(writeClient);
+          insertArray = new int[Math.toIntExact(rowCount)];
+          Arrays.fill(insertArray, 1);
         }
-
-        long rowCount = bulkInsertWithWriteAPI(writeClient);
-        int[] insertArray = new int[Math.toIntExact(rowCount)];
-        Arrays.fill(insertArray, 1);
+        writeApiExecutionBuilder.setStatus(Status.STATUS_SUCCESS);
+        // Success-only, matching BigQueryStatement.executeBatch; failures are already captured
+        // by the StatementExecution status recorded in the finally block.
+        recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
         return insertArray;
-
-      } catch (DescriptorValidationException | IOException | InterruptedException e) {
-        throw new BigQueryJdbcRuntimeException("Failed to execute batch with Write API", e);
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        writeApiExecutionBuilder
+            .setStatus(Status.STATUS_ERROR)
+            .setErrorCode(TelemetryManager.extractErrorCode(e));
+        throw new BigQueryJdbcException("Interrupted during Write API batch", e);
+      } catch (DescriptorValidationException | IOException e) {
+        writeApiExecutionBuilder
+            .setStatus(Status.STATUS_ERROR)
+            .setErrorCode(TelemetryManager.extractErrorCode(e));
+        throw new BigQueryJdbcException("Failed to execute batch with Write API", e);
+      } catch (SQLException e) {
+        writeApiExecutionBuilder
+            .setStatus(Status.STATUS_ERROR)
+            .setErrorCode(TelemetryManager.extractErrorCode(e));
+        throw e;
+      } catch (RuntimeException e) {
+        writeApiExecutionBuilder
+            .setStatus(Status.STATUS_ERROR)
+            .setErrorCode(TelemetryManager.extractErrorCode(e));
+        throw new BigQueryJdbcException("Failed to execute batch with Write API", e);
+      } finally {
+        if (writeApiExecutionBuilder.getStatus() == Status.STATUS_UNSPECIFIED) {
+          writeApiExecutionBuilder.setStatus(Status.STATUS_ERROR).setErrorCode(1000);
+        }
+        long durationMs = System.currentTimeMillis() - startTime;
+        recordExecution(writeApiExecutionBuilder, durationMs);
       }
 
     } else {
@@ -290,9 +498,8 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
           getMoreResults();
           i++;
         }
+        recordFeature(DriverFeature.DRIVER_FEATURE_BATCH_OPERATIONS);
         return result;
-      } catch (InterruptedException ex) {
-        throw new BigQueryJdbcRuntimeException("Interrupted during individual INSERT batch", ex);
       } catch (SQLException e) {
         throw new BigQueryJdbcException("SQL error during individual INSERT batch", e);
       }
@@ -321,15 +528,7 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
         FieldList fieldLists = this.insertSchema.getFields();
         if (fieldLists.size() == parameterList.size()) {
 
-          JsonObject rowObject = new JsonObject();
-          for (int j = 0; j < parameterList.size(); j++) {
-            BigQueryJdbcParameter parameter = parameterList.get(j);
-            if (parameter.getSqlType() == StandardSQLTypeName.STRING) {
-              rowObject.addProperty(fieldLists.get(j).getName(), parameter.getValue().toString());
-            } else {
-              rowObject.addProperty(fieldLists.get(j).getName(), gson.toJson(parameter.getValue()));
-            }
-          }
+          JsonObject rowObject = createJsonRow(fieldLists, parameterList, gson);
           jsonArray.add(rowObject);
 
           if (jsonArray.size() == this.querySettings.getWriteAPIAppendRowCount()
@@ -363,29 +562,28 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
     return rowCount;
   }
 
-  private void setInsertMetadata(QueryStatistics statistics) throws SQLException {
-    LOG.finer("++enter++");
-    if (!statistics.getStatementType().equals(StatementType.INSERT)
-        || statistics.getSchema() == null
-        || statistics.getReferencedTables().stream().distinct().count() > 1) {
-      throw new BigQueryJdbcException(
-          "Use java.sql.Statement.executeBatch() for heterogeneous DML batches");
+  static JsonObject createJsonRow(
+      FieldList fieldLists, List<BigQueryJdbcParameter> parameterList, Gson gson) {
+    JsonObject rowObject = new JsonObject();
+    for (int j = 0; j < parameterList.size(); j++) {
+      BigQueryJdbcParameter parameter = parameterList.get(j);
+      if (parameter.getValue() == null) {
+        rowObject.add(fieldLists.get(j).getName(), JsonNull.INSTANCE);
+      } else if (parameter.getSqlType() == StandardSQLTypeName.STRING) {
+        rowObject.addProperty(fieldLists.get(j).getName(), parameter.getValue().toString());
+      } else {
+        rowObject.addProperty(fieldLists.get(j).getName(), gson.toJson(parameter.getValue()));
+      }
     }
-
-    this.insertSchema = statistics.getSchema();
-    TableId tableID = statistics.getReferencedTables().get(0);
-    this.insertTableName =
-        TableName.of(tableID.getProject(), tableID.getDataset(), tableID.getTable());
-    LOG.finer(
-        "this.insertTableName : %s, this.insertSchema : %s",
-        this.insertTableName, this.insertSchema.toString());
+    return rowObject;
   }
 
   QueryJobConfiguration getWriteBatchJobConfiguration(
       ArrayList<BigQueryJdbcParameter> currentParameterList) throws SQLException {
     LOG.finer("++enter++");
     BigQueryParameterHandler batchHandler =
-        new BigQueryParameterHandler(this.parameterCount, currentParameterList);
+        new BigQueryParameterHandler(
+            this.parameterCount, currentParameterList, this.isEnableTimestampPicos());
     QueryJobConfiguration.Builder jobConfiguration = getJobConfig(this.currentQuery);
     jobConfiguration.setParameterMode("POSITIONAL");
     jobConfiguration = batchHandler.configureParameters(jobConfiguration);
@@ -402,7 +600,9 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
       ArrayList<BigQueryJdbcParameter> parameterList = this.batchParameters.poll();
 
       for (BigQueryJdbcParameter parameter : parameterList) {
-        Object parameterValue = parameter.getValue();
+        Object parameterValue =
+            BigQueryParameterHandler.formatValueForQueryParameter(
+                parameter.getValue(), parameter.getSqlType(), this.isEnableTimestampPicos());
         StandardSQLTypeName sqlType = parameter.getSqlType();
         LOG.finer(
             "Parameter %s of type %s at index %s added to QueryJobConfiguration",
@@ -415,168 +615,194 @@ class BigQueryPreparedStatement extends BigQueryStatement implements PreparedSta
 
   Boolean useWriteAPI() {
     LOG.finer("++enter++");
-    if (this.querySettings.isUseWriteAPI()) {
-      if (this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount()) {
-        return true;
-      }
+    return this.querySettings.isUseWriteAPI()
+        // the constructor dry run already confirmed a single-table INSERT
+        && this.insertSchema != null
+        && this.batchParameters.size() >= this.querySettings.getWriteAPIActivationRowCount();
+  }
+
+  @Override
+  public void setCharacterStream(int parameterIndex, Reader reader, int length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setCharacterStream is not supported.");
+  }
+
+  @Override
+  public void setRef(int parameterIndex, Ref x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setRef is not supported.");
+  }
+
+  @Override
+  public void setBlob(int parameterIndex, Blob x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setBlob is not supported.");
+  }
+
+  @Override
+  public void setClob(int parameterIndex, Clob x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setClob is not supported.");
+  }
+
+  @Override
+  public void setArray(int parameterIndex, Array value) throws SQLException {
+    checkClosed();
+    this.parameterHandler.setParameter(parameterIndex, value, Array.class);
+  }
+
+  @Override
+  public ResultSetMetaData getMetaData() throws SQLException {
+    checkClosed();
+    // Null is the spec's answer for a statement that returns no rows.
+    if (this.resultSchema == null) {
+      return null;
     }
-    return false;
+
+    if (!this.resultSetMetadataRecorded && isRecordingTelemetry()) {
+      this.resultSetMetadataRecorded = true;
+      TelemetryManager.recordFeatureUsage(
+          DriverFeature.DRIVER_FEATURE_METADATA_RETRIEVAL,
+          "DRIVER_FEATURE_RESULTSET_METADATA_RETRIEVAL");
+    }
+
+    return BigQueryResultSetMetadata.of(this.resultSchema.getFields(), this);
   }
 
   @Override
-  public void setCharacterStream(int parameterIndex, Reader reader, int length) {
-    // TODO :NOT IMPLEMENTED
+  public void setDate(int parameterIndex, Date value, Calendar calendar) throws SQLException {
+    checkClosed();
+    setDate(parameterIndex, BigQueryTemporalUtility.convertDateToCalendar(value, calendar));
   }
 
   @Override
-  public void setRef(int parameterIndex, Ref x) {
-    // TODO :NOT IMPLEMENTED
+  public void setTime(int parameterIndex, Time value, Calendar calendar) throws SQLException {
+    checkClosed();
+    setTime(parameterIndex, BigQueryTemporalUtility.convertTimeToCalendar(value, calendar));
   }
 
   @Override
-  public void setBlob(int parameterIndex, Blob x) {
-    // TODO :NOT IMPLEMENTED
+  public void setTimestamp(int parameterIndex, Timestamp value, Calendar calendar)
+      throws SQLException {
+    checkClosed();
+    setTimestamp(parameterIndex, value);
   }
 
   @Override
-  public void setClob(int parameterIndex, Clob x) {
-    // TODO :NOT IMPLEMENTED
+  public void setNull(int parameterIndex, int sqlType, String typeName) throws SQLException {
+    setNull(parameterIndex, sqlType);
   }
 
   @Override
-  public void setArray(int parameterIndex, Array x) {
-    // TODO(neenu) :IMPLEMENT ARRAY
+  public void setURL(int parameterIndex, URL x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setURL is not supported.");
   }
 
   @Override
-  public ResultSetMetaData getMetaData() {
-    // TODO(neenu) :IMPLEMENT metadata
-    return null;
+  public ParameterMetaData getParameterMetaData() throws SQLException {
+    checkClosed();
+    return new BigQueryParameterMetaData(this.parameterCount, this.parameterHandler);
   }
 
   @Override
-  public void setDate(int parameterIndex, Date x, Calendar cal) {
-    // TODO :NOT IMPLEMENTED
+  public void setRowId(int parameterIndex, RowId x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setRowId is not supported.");
   }
 
   @Override
-  public void setTime(int parameterIndex, Time x, Calendar cal) {
-    // TODO :NOT IMPLEMENTED
+  public void setNString(int parameterIndex, String value) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setNString is not supported.");
   }
 
   @Override
-  public void setTimestamp(int parameterIndex, Timestamp x, Calendar cal) {
-    // TODO :NOT IMPLEMENTED
+  public void setNCharacterStream(int parameterIndex, Reader value, long length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setNCharacterStream is not supported.");
   }
 
   @Override
-  public void setNull(int parameterIndex, int sqlType, String typeName) {
-    // TODO :NOT IMPLEMENTED
+  public void setNClob(int parameterIndex, NClob value) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setNClob is not supported.");
   }
 
   @Override
-  public void setURL(int parameterIndex, URL x) {
-    // TODO :NOT IMPLEMENTED
+  public void setClob(int parameterIndex, Reader reader, long length) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setClob is not supported.");
   }
 
   @Override
-  public ParameterMetaData getParameterMetaData() {
-    // TODO(neenu) :IMPLEMENT
-    return null;
+  public void setBlob(int parameterIndex, InputStream inputStream, long length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setBlob is not supported.");
   }
 
   @Override
-  public void setRowId(int parameterIndex, RowId x) {
-    // TODO :NOT IMPLEMENTED
+  public void setNClob(int parameterIndex, Reader reader, long length) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setNClob is not supported.");
   }
 
   @Override
-  public void setNString(int parameterIndex, String value) {
-    // TODO :NOT IMPLEMENTED
+  public void setSQLXML(int parameterIndex, SQLXML xmlObject) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setSQLXML is not supported.");
+  }
+
+  /**
+   * Note: BigQuery handles numeric scale and precision dynamically for NUMERIC (DECIMAL) and
+   * BIGNUMERIC data types. The scaleOrLength parameter is ignored and delegates directly to {@link
+   * #setObject(int, Object, int)}.
+   */
+  @Override
+  public void setObject(int parameterIndex, Object value, int targetSqlType, int scaleOrLength)
+      throws SQLException {
+    checkClosed();
+    setObject(parameterIndex, value, targetSqlType);
   }
 
   @Override
-  public void setNCharacterStream(int parameterIndex, Reader value, long length) {
-    // TODO :NOT IMPLEMENTED
+  public void setAsciiStream(int parameterIndex, InputStream x, long length) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setAsciiStream is not supported.");
   }
 
   @Override
-  public void setNClob(int parameterIndex, NClob value) {
-    // TODO :NOT IMPLEMENTED
+  public void setBinaryStream(int parameterIndex, InputStream x, long length) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setBinaryStream is not supported.");
   }
 
   @Override
-  public void setClob(int parameterIndex, Reader reader, long length) {
-    // TODO :NOT IMPLEMENTED
+  public void setCharacterStream(int parameterIndex, Reader reader, long length)
+      throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setCharacterStream is not supported.");
   }
 
   @Override
-  public void setBlob(int parameterIndex, InputStream inputStream, long length) {
-    // TODO :NOT IMPLEMENTED
+  public void setAsciiStream(int parameterIndex, InputStream x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setAsciiStream is not supported.");
   }
 
   @Override
-  public void setNClob(int parameterIndex, Reader reader, long length) {
-    // TODO :NOT IMPLEMENTED
+  public void setBinaryStream(int parameterIndex, InputStream x) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setBinaryStream is not supported.");
   }
 
   @Override
-  public void setSQLXML(int parameterIndex, SQLXML xmlObject) {
-    // TODO :NOT IMPLEMENTED
+  public void setCharacterStream(int parameterIndex, Reader reader) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setCharacterStream is not supported.");
   }
 
   @Override
-  public void setObject(int parameterIndex, Object x, int targetSqlType, int scaleOrLength) {
-    // TODO(neenu) : IMPLEMENT?
+  public void setNCharacterStream(int parameterIndex, Reader value) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setNCharacterStream is not supported.");
   }
 
   @Override
-  public void setAsciiStream(int parameterIndex, InputStream x, long length) {
-    // TODO :NOT IMPLEMENTED
+  public void setClob(int parameterIndex, Reader reader) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setClob is not supported.");
   }
 
   @Override
-  public void setBinaryStream(int parameterIndex, InputStream x, long length) {
-    // TODO :NOT IMPLEMENTED
+  public void setBlob(int parameterIndex, InputStream inputStream) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setBlob is not supported.");
   }
 
   @Override
-  public void setCharacterStream(int parameterIndex, Reader reader, long length) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setAsciiStream(int parameterIndex, InputStream x) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setBinaryStream(int parameterIndex, InputStream x) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setCharacterStream(int parameterIndex, Reader reader) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setNCharacterStream(int parameterIndex, Reader value) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setClob(int parameterIndex, Reader reader) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setBlob(int parameterIndex, InputStream inputStream) {
-    // TODO :NOT IMPLEMENTED
-  }
-
-  @Override
-  public void setNClob(int parameterIndex, Reader reader) {
-    // TODO :NOT IMPLEMENTED
+  public void setNClob(int parameterIndex, Reader reader) throws SQLException {
+    throw new BigQueryJdbcSqlFeatureNotSupportedException("setNClob is not supported.");
   }
 }

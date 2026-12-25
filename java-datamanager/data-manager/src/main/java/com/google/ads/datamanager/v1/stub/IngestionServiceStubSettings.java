@@ -22,8 +22,14 @@ import com.google.ads.datamanager.v1.IngestAudienceMembersRequest;
 import com.google.ads.datamanager.v1.IngestAudienceMembersResponse;
 import com.google.ads.datamanager.v1.IngestEventsRequest;
 import com.google.ads.datamanager.v1.IngestEventsResponse;
+import com.google.ads.datamanager.v1.IngestUsersRequest;
+import com.google.ads.datamanager.v1.IngestUsersResponse;
+import com.google.ads.datamanager.v1.RemoveAllAudienceMembersRequest;
+import com.google.ads.datamanager.v1.RemoveAllAudienceMembersResponse;
 import com.google.ads.datamanager.v1.RemoveAudienceMembersRequest;
 import com.google.ads.datamanager.v1.RemoveAudienceMembersResponse;
+import com.google.ads.datamanager.v1.RemoveUsersRequest;
+import com.google.ads.datamanager.v1.RemoveUsersResponse;
 import com.google.ads.datamanager.v1.RetrieveRequestStatusRequest;
 import com.google.ads.datamanager.v1.RetrieveRequestStatusResponse;
 import com.google.api.core.ApiFunction;
@@ -51,9 +57,11 @@ import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Lists;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -70,8 +78,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of ingestAudienceMembers:
  *
  * <pre>{@code
@@ -79,7 +87,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * IngestionServiceStubSettings.Builder ingestionServiceSettingsBuilder =
  *     IngestionServiceStubSettings.newBuilder();
  * ingestionServiceSettingsBuilder
@@ -101,9 +109,8 @@ import org.jspecify.annotations.NullMarked;
  * IngestionServiceStubSettings ingestionServiceSettings = ingestionServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -117,7 +124,11 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
       ingestAudienceMembersSettings;
   private final UnaryCallSettings<RemoveAudienceMembersRequest, RemoveAudienceMembersResponse>
       removeAudienceMembersSettings;
+  private final UnaryCallSettings<RemoveAllAudienceMembersRequest, RemoveAllAudienceMembersResponse>
+      removeAllAudienceMembersSettings;
   private final UnaryCallSettings<IngestEventsRequest, IngestEventsResponse> ingestEventsSettings;
+  private final UnaryCallSettings<IngestUsersRequest, IngestUsersResponse> ingestUsersSettings;
+  private final UnaryCallSettings<RemoveUsersRequest, RemoveUsersResponse> removeUsersSettings;
   private final UnaryCallSettings<IngestAdEventsRequest, IngestAdEventsResponse>
       ingestAdEventsSettings;
   private final UnaryCallSettings<RetrieveRequestStatusRequest, RetrieveRequestStatusResponse>
@@ -135,9 +146,25 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
     return removeAudienceMembersSettings;
   }
 
+  /** Returns the object with the settings used for calls to removeAllAudienceMembers. */
+  public UnaryCallSettings<RemoveAllAudienceMembersRequest, RemoveAllAudienceMembersResponse>
+      removeAllAudienceMembersSettings() {
+    return removeAllAudienceMembersSettings;
+  }
+
   /** Returns the object with the settings used for calls to ingestEvents. */
   public UnaryCallSettings<IngestEventsRequest, IngestEventsResponse> ingestEventsSettings() {
     return ingestEventsSettings;
+  }
+
+  /** Returns the object with the settings used for calls to ingestUsers. */
+  public UnaryCallSettings<IngestUsersRequest, IngestUsersResponse> ingestUsersSettings() {
+    return ingestUsersSettings;
+  }
+
+  /** Returns the object with the settings used for calls to removeUsers. */
+  public UnaryCallSettings<RemoveUsersRequest, RemoveUsersResponse> removeUsersSettings() {
+    return removeUsersSettings;
   }
 
   /** Returns the object with the settings used for calls to ingestAdEvents. */
@@ -250,7 +277,7 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -264,7 +291,10 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
 
     ingestAudienceMembersSettings = settingsBuilder.ingestAudienceMembersSettings().build();
     removeAudienceMembersSettings = settingsBuilder.removeAudienceMembersSettings().build();
+    removeAllAudienceMembersSettings = settingsBuilder.removeAllAudienceMembersSettings().build();
     ingestEventsSettings = settingsBuilder.ingestEventsSettings().build();
+    ingestUsersSettings = settingsBuilder.ingestUsersSettings().build();
+    removeUsersSettings = settingsBuilder.removeUsersSettings().build();
     ingestAdEventsSettings = settingsBuilder.ingestAdEventsSettings().build();
     retrieveRequestStatusSettings = settingsBuilder.retrieveRequestStatusSettings().build();
   }
@@ -287,8 +317,15 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
     private final UnaryCallSettings.Builder<
             RemoveAudienceMembersRequest, RemoveAudienceMembersResponse>
         removeAudienceMembersSettings;
+    private final UnaryCallSettings.Builder<
+            RemoveAllAudienceMembersRequest, RemoveAllAudienceMembersResponse>
+        removeAllAudienceMembersSettings;
     private final UnaryCallSettings.Builder<IngestEventsRequest, IngestEventsResponse>
         ingestEventsSettings;
+    private final UnaryCallSettings.Builder<IngestUsersRequest, IngestUsersResponse>
+        ingestUsersSettings;
+    private final UnaryCallSettings.Builder<RemoveUsersRequest, RemoveUsersResponse>
+        removeUsersSettings;
     private final UnaryCallSettings.Builder<IngestAdEventsRequest, IngestAdEventsResponse>
         ingestAdEventsSettings;
     private final UnaryCallSettings.Builder<
@@ -300,7 +337,17 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
     static {
       ImmutableMap.Builder<String, ImmutableSet<StatusCode.Code>> definitions =
           ImmutableMap.builder();
+      definitions.put(
+          "retry_policy_0_codes",
+          ImmutableSet.copyOf(
+              Lists.<StatusCode.Code>newArrayList(
+                  StatusCode.Code.UNAVAILABLE, StatusCode.Code.DEADLINE_EXCEEDED)));
       definitions.put("no_retry_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
+      definitions.put(
+          "retry_policy_1_codes",
+          ImmutableSet.copyOf(
+              Lists.<StatusCode.Code>newArrayList(
+                  StatusCode.Code.UNAVAILABLE, StatusCode.Code.DEADLINE_EXCEEDED)));
       RETRYABLE_CODE_DEFINITIONS = definitions.build();
     }
 
@@ -309,8 +356,30 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
     static {
       ImmutableMap.Builder<String, RetrySettings> definitions = ImmutableMap.builder();
       RetrySettings settings = null;
+      settings =
+          RetrySettings.newBuilder()
+              .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+              .setRetryDelayMultiplier(1.3)
+              .setMaxRetryDelayDuration(Duration.ofMillis(60000L))
+              .setInitialRpcTimeoutDuration(Duration.ofMillis(120000L))
+              .setRpcTimeoutMultiplier(1.0)
+              .setMaxRpcTimeoutDuration(Duration.ofMillis(120000L))
+              .setTotalTimeoutDuration(Duration.ofMillis(120000L))
+              .build();
+      definitions.put("retry_policy_0_params", settings);
       settings = RetrySettings.newBuilder().setRpcTimeoutMultiplier(1.0).build();
       definitions.put("no_retry_params", settings);
+      settings =
+          RetrySettings.newBuilder()
+              .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+              .setRetryDelayMultiplier(1.3)
+              .setMaxRetryDelayDuration(Duration.ofMillis(60000L))
+              .setInitialRpcTimeoutDuration(Duration.ofMillis(60000L))
+              .setRpcTimeoutMultiplier(1.0)
+              .setMaxRpcTimeoutDuration(Duration.ofMillis(60000L))
+              .setTotalTimeoutDuration(Duration.ofMillis(60000L))
+              .build();
+      definitions.put("retry_policy_1_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
     }
 
@@ -318,12 +387,15 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       ingestAudienceMembersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       removeAudienceMembersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      removeAllAudienceMembersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       ingestEventsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      ingestUsersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      removeUsersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       ingestAdEventsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       retrieveRequestStatusSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
@@ -331,7 +403,10 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               ingestAudienceMembersSettings,
               removeAudienceMembersSettings,
+              removeAllAudienceMembersSettings,
               ingestEventsSettings,
+              ingestUsersSettings,
+              removeUsersSettings,
               ingestAdEventsSettings,
               retrieveRequestStatusSettings);
       initDefaults(this);
@@ -342,7 +417,10 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
 
       ingestAudienceMembersSettings = settings.ingestAudienceMembersSettings.toBuilder();
       removeAudienceMembersSettings = settings.removeAudienceMembersSettings.toBuilder();
+      removeAllAudienceMembersSettings = settings.removeAllAudienceMembersSettings.toBuilder();
       ingestEventsSettings = settings.ingestEventsSettings.toBuilder();
+      ingestUsersSettings = settings.ingestUsersSettings.toBuilder();
+      removeUsersSettings = settings.removeUsersSettings.toBuilder();
       ingestAdEventsSettings = settings.ingestAdEventsSettings.toBuilder();
       retrieveRequestStatusSettings = settings.retrieveRequestStatusSettings.toBuilder();
 
@@ -350,7 +428,10 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               ingestAudienceMembersSettings,
               removeAudienceMembersSettings,
+              removeAllAudienceMembersSettings,
               ingestEventsSettings,
+              ingestUsersSettings,
+              removeUsersSettings,
               ingestAdEventsSettings,
               retrieveRequestStatusSettings);
     }
@@ -382,18 +463,33 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
     private static Builder initDefaults(Builder builder) {
       builder
           .ingestAudienceMembersSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
           .removeAudienceMembersSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .removeAllAudienceMembersSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
           .ingestEventsSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .ingestUsersSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .removeUsersSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
       builder
           .ingestAdEventsSettings()
@@ -402,8 +498,8 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
 
       builder
           .retrieveRequestStatusSettings()
-          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
-          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_1_params"));
 
       return builder;
     }
@@ -435,10 +531,29 @@ public class IngestionServiceStubSettings extends StubSettings<IngestionServiceS
       return removeAudienceMembersSettings;
     }
 
+    /** Returns the builder for the settings used for calls to removeAllAudienceMembers. */
+    public UnaryCallSettings.Builder<
+            RemoveAllAudienceMembersRequest, RemoveAllAudienceMembersResponse>
+        removeAllAudienceMembersSettings() {
+      return removeAllAudienceMembersSettings;
+    }
+
     /** Returns the builder for the settings used for calls to ingestEvents. */
     public UnaryCallSettings.Builder<IngestEventsRequest, IngestEventsResponse>
         ingestEventsSettings() {
       return ingestEventsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to ingestUsers. */
+    public UnaryCallSettings.Builder<IngestUsersRequest, IngestUsersResponse>
+        ingestUsersSettings() {
+      return ingestUsersSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to removeUsers. */
+    public UnaryCallSettings.Builder<RemoveUsersRequest, RemoveUsersResponse>
+        removeUsersSettings() {
+      return removeUsersSettings;
     }
 
     /** Returns the builder for the settings used for calls to ingestAdEvents. */

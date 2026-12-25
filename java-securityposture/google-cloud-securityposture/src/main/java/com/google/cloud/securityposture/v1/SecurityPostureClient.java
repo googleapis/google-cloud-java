@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
  *   PostureName name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]");
  *   Posture response = securityPostureClient.getPosture(name);
@@ -136,7 +137,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPostureAsync(CreatePostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPostureAsync(OrganizationName parent, Posture posture, String postureId)
  *           <li><p> createPostureAsync(String parent, Posture posture, String postureId)
@@ -156,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePostureAsync(UpdatePostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePostureAsync(Posture posture, FieldMask updateMask)
  *      </ul>
@@ -175,7 +176,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePostureAsync(DeletePostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePostureAsync(PostureName name)
  *           <li><p> deletePostureAsync(String name)
@@ -195,7 +196,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> extractPostureAsync(ExtractPostureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> extractPostureAsync(OrganizationName parent, String postureId, String workload)
  *           <li><p> extractPostureAsync(String parent, String postureId, String workload)
@@ -254,7 +255,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPostureDeploymentAsync(CreatePostureDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPostureDeploymentAsync(OrganizationName parent, PostureDeployment postureDeployment, String postureDeploymentId)
  *           <li><p> createPostureDeploymentAsync(String parent, PostureDeployment postureDeployment, String postureDeploymentId)
@@ -274,7 +275,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePostureDeploymentAsync(UpdatePostureDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePostureDeploymentAsync(PostureDeployment postureDeployment, FieldMask updateMask)
  *      </ul>
@@ -293,7 +294,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePostureDeploymentAsync(DeletePostureDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePostureDeploymentAsync(PostureDeploymentName name)
  *           <li><p> deletePostureDeploymentAsync(String name)
@@ -378,8 +379,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SecurityPostureSettings to
  * create(). For example:
@@ -391,13 +393,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecurityPostureSettings securityPostureSettings =
  *     SecurityPostureSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecurityPostureClient securityPostureClient =
  *     SecurityPostureClient.create(securityPostureSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityPostureClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -407,11 +412,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecurityPostureSettings securityPostureSettings =
  *     SecurityPostureSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecurityPostureClient securityPostureClient =
  *     SecurityPostureClient.create(securityPostureSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityPostureClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -422,11 +430,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecurityPostureSettings securityPostureSettings =
  *     SecurityPostureSettings.newHttpJsonBuilder().build();
  * SecurityPostureClient securityPostureClient =
  *     SecurityPostureClient.create(securityPostureSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * securityPostureClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -434,7 +444,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SecurityPostureClient implements BackgroundResource {
-  private final SecurityPostureSettings settings;
+  private final @Nullable SecurityPostureSettings settings;
   private final SecurityPostureStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -482,7 +492,7 @@ public class SecurityPostureClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final SecurityPostureSettings getSettings() {
+  public final @Nullable SecurityPostureSettings getSettings() {
     return settings;
   }
 
@@ -522,7 +532,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (Posture element : securityPostureClient.listPostures(parent).iterateAll()) {
@@ -534,7 +544,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param parent Required. Parent value for ListPosturesRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPosturesPagedResponse listPostures(OrganizationName parent) {
+  public final ListPosturesPagedResponse listPostures(@Nullable OrganizationName parent) {
     ListPosturesRequest request =
         ListPosturesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -557,7 +567,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (Posture element : securityPostureClient.listPostures(parent).iterateAll()) {
@@ -589,7 +599,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPosturesRequest request =
    *       ListPosturesRequest.newBuilder()
@@ -625,7 +635,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPosturesRequest request =
    *       ListPosturesRequest.newBuilder()
@@ -649,8 +659,15 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * (-- This option restricts the visibility of the API to only projects that will (-- be labeled
-   * as `PREVIEW` or `GOOGLE_INTERNAL` by the service. (-- option
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPostures(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>(-- This option restricts the visibility of the API to only projects that will (-- be
+   * labeled as `PREVIEW` or `GOOGLE_INTERNAL` by the service. (-- option
    * (google.api.api_visibility).restriction = "PREVIEW,GOOGLE_INTERNAL"; Postures Lists Postures in
    * a given organization and location. In case a posture has multiple revisions, the latest
    * revision as per UpdateTime will be returned.
@@ -662,7 +679,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPosturesRequest request =
    *       ListPosturesRequest.newBuilder()
@@ -700,7 +717,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureRevisionsRequest request =
    *       ListPostureRevisionsRequest.newBuilder()
@@ -733,7 +750,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureRevisionsRequest request =
    *       ListPostureRevisionsRequest.newBuilder()
@@ -757,7 +774,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists revisions of a Posture in a given organization and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPostureRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>Lists revisions of a Posture in a given organization and location.
    *
    * <p>Sample code:
    *
@@ -766,7 +790,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureRevisionsRequest request =
    *       ListPostureRevisionsRequest.newBuilder()
@@ -809,7 +833,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureName name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]");
    *   Posture response = securityPostureClient.getPosture(name);
@@ -819,7 +843,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Posture getPosture(PostureName name) {
+  public final Posture getPosture(@Nullable PostureName name) {
     GetPostureRequest request =
         GetPostureRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPosture(request);
@@ -839,7 +863,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]").toString();
    *   Posture response = securityPostureClient.getPosture(name);
@@ -868,7 +892,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureRequest request =
    *       GetPostureRequest.newBuilder()
@@ -888,9 +912,15 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a posture in a given organization and location. User must provide revision_id to retrieve
-   * a specific revision of the resource. NOT_FOUND error is returned if the revision_id or the
-   * Posture name does not exist. In case revision_id is not provided then the latest Posture
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPosture(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityPostureSettings}.
+   *
+   * <p>Gets a posture in a given organization and location. User must provide revision_id to
+   * retrieve a specific revision of the resource. NOT_FOUND error is returned if the revision_id or
+   * the Posture name does not exist. In case revision_id is not provided then the latest Posture
    * revision by UpdateTime is returned.
    *
    * <p>Sample code:
@@ -900,7 +930,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureRequest request =
    *       GetPostureRequest.newBuilder()
@@ -923,6 +953,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * specified organization and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -930,7 +970,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   Posture posture = Posture.newBuilder().build();
@@ -943,10 +983,9 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param posture Required. The resource being created.
    * @param postureId Required. User provided identifier. It should be unique in scope of an
    *     Organization and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> createPostureAsync(
-      OrganizationName parent, Posture posture, String postureId) {
+      @Nullable OrganizationName parent, Posture posture, String postureId) {
     CreatePostureRequest request =
         CreatePostureRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -962,6 +1001,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * specified organization and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -969,7 +1018,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   Posture posture = Posture.newBuilder().build();
@@ -982,7 +1031,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param posture Required. The resource being created.
    * @param postureId Required. User provided identifier. It should be unique in scope of an
    *     Organization and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> createPostureAsync(
       String parent, Posture posture, String postureId) {
@@ -1001,6 +1049,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * specified organization and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1008,7 +1066,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureRequest request =
    *       CreatePostureRequest.newBuilder()
@@ -1021,7 +1079,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> createPostureAsync(
       CreatePostureRequest request) {
@@ -1030,7 +1087,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Posture resource. If a Posture with the specified name already exists in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPostureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Posture resource. If a Posture with the specified name already exists in the
    * specified organization and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
@@ -1041,7 +1107,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureRequest request =
    *       CreatePostureRequest.newBuilder()
@@ -1063,7 +1129,15 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Posture resource. If a Posture with the specified name already exists in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPostureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Creates a new Posture resource. If a Posture with the specified name already exists in the
    * specified organization and location, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
@@ -1074,7 +1148,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureRequest request =
    *       CreatePostureRequest.newBuilder()
@@ -1104,6 +1178,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * to both DRAFT or DEPRECATED states. Postures in DRAFT or DEPRECATED states can only be updated
    * to ACTIVE state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1111,7 +1195,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   Posture posture = Posture.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1124,7 +1208,6 @@ public class SecurityPostureClient implements BackgroundResource {
    *     Posture resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> updatePostureAsync(
       Posture posture, FieldMask updateMask) {
@@ -1144,6 +1227,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * to both DRAFT or DEPRECATED states. Postures in DRAFT or DEPRECATED states can only be updated
    * to ACTIVE state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1151,7 +1244,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureRequest request =
    *       UpdatePostureRequest.newBuilder()
@@ -1164,7 +1257,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> updatePostureAsync(
       UpdatePostureRequest request) {
@@ -1173,8 +1265,17 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing Posture. A new revision of the posture will be created if the revision to
-   * be updated is currently deployed on a workload. Returns a `google.rpc.Status` with
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePostureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing Posture. A new revision of the posture will be created if the revision
+   * to be updated is currently deployed on a workload. Returns a `google.rpc.Status` with
    * `google.rpc.Code.NOT_FOUND` if the Posture does not exist. Returns a `google.rpc.Status` with
    * `google.rpc.Code.ABORTED` if the etag supplied in the request does not match the persisted etag
    * of the Posture. Updatable fields are state, description and policy_sets. State update operation
@@ -1189,7 +1290,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureRequest request =
    *       UpdatePostureRequest.newBuilder()
@@ -1211,8 +1312,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing Posture. A new revision of the posture will be created if the revision to
-   * be updated is currently deployed on a workload. Returns a `google.rpc.Status` with
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePostureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Updates an existing Posture. A new revision of the posture will be created if the revision
+   * to be updated is currently deployed on a workload. Returns a `google.rpc.Status` with
    * `google.rpc.Code.NOT_FOUND` if the Posture does not exist. Returns a `google.rpc.Status` with
    * `google.rpc.Code.ABORTED` if the etag supplied in the request does not match the persisted etag
    * of the Posture. Updatable fields are state, description and policy_sets. State update operation
@@ -1227,7 +1336,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureRequest request =
    *       UpdatePostureRequest.newBuilder()
@@ -1251,6 +1360,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * Deletes all the revisions of a resource. A posture can only be deleted when none of the
    * revisions are deployed to any workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1258,7 +1377,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureName name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]");
    *   securityPostureClient.deletePostureAsync(name).get();
@@ -1266,9 +1385,9 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deletePostureAsync(PostureName name) {
+  public final OperationFuture<Empty, OperationMetadata> deletePostureAsync(
+      @Nullable PostureName name) {
     DeletePostureRequest request =
         DeletePostureRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deletePostureAsync(request);
@@ -1279,6 +1398,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * Deletes all the revisions of a resource. A posture can only be deleted when none of the
    * revisions are deployed to any workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1286,7 +1415,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name = PostureName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE]").toString();
    *   securityPostureClient.deletePostureAsync(name).get();
@@ -1294,7 +1423,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePostureAsync(String name) {
     DeletePostureRequest request = DeletePostureRequest.newBuilder().setName(name).build();
@@ -1306,6 +1434,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * Deletes all the revisions of a resource. A posture can only be deleted when none of the
    * revisions are deployed to any workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1313,7 +1451,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureRequest request =
    *       DeletePostureRequest.newBuilder()
@@ -1325,7 +1463,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePostureAsync(
       DeletePostureRequest request) {
@@ -1334,7 +1471,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes all the revisions of a resource. A posture can only be deleted when none of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePostureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes all the revisions of a resource. A posture can only be deleted when none of the
    * revisions are deployed to any workload.
    *
    * <p>Sample code:
@@ -1344,7 +1490,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureRequest request =
    *       DeletePostureRequest.newBuilder()
@@ -1365,7 +1511,15 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes all the revisions of a resource. A posture can only be deleted when none of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePostureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Deletes all the revisions of a resource. A posture can only be deleted when none of the
    * revisions are deployed to any workload.
    *
    * <p>Sample code:
@@ -1375,7 +1529,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureRequest request =
    *       DeletePostureRequest.newBuilder()
@@ -1399,6 +1553,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * already exists, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1406,7 +1570,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   String postureId = "postureId2023219203";
@@ -1424,10 +1588,9 @@ public class SecurityPostureClient implements BackgroundResource {
    *     belong to the same organization defined in parent. The format of this value varies
    *     depending on the scope of the request: - `folder/folderNumber` - `project/projectNumber` -
    *     `organization/organizationNumber`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> extractPostureAsync(
-      OrganizationName parent, String postureId, String workload) {
+      @Nullable OrganizationName parent, String postureId, String workload) {
     ExtractPostureRequest request =
         ExtractPostureRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1443,6 +1606,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * already exists, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1450,7 +1623,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   String postureId = "postureId2023219203";
@@ -1468,7 +1641,6 @@ public class SecurityPostureClient implements BackgroundResource {
    *     belong to the same organization defined in parent. The format of this value varies
    *     depending on the scope of the request: - `folder/folderNumber` - `project/projectNumber` -
    *     `organization/organizationNumber`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> extractPostureAsync(
       String parent, String postureId, String workload) {
@@ -1487,6 +1659,16 @@ public class SecurityPostureClient implements BackgroundResource {
    * already exists, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1494,7 +1676,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ExtractPostureRequest request =
    *       ExtractPostureRequest.newBuilder()
@@ -1507,7 +1689,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Posture, OperationMetadata> extractPostureAsync(
       ExtractPostureRequest request) {
@@ -1516,7 +1697,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Extracts existing policies on a workload as a posture. If a Posture on the given workload
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code extractPostureAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Extracts existing policies on a workload as a posture. If a Posture on the given workload
    * already exists, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
@@ -1527,7 +1717,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ExtractPostureRequest request =
    *       ExtractPostureRequest.newBuilder()
@@ -1549,7 +1739,15 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Extracts existing policies on a workload as a posture. If a Posture on the given workload
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code extractPostureAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Extracts existing policies on a workload as a posture. If a Posture on the given workload
    * already exists, the long running operation returns a
    * [ALREADY_EXISTS][google.rpc.Code.ALREADY_EXISTS] error.
    *
@@ -1560,7 +1758,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ExtractPostureRequest request =
    *       ExtractPostureRequest.newBuilder()
@@ -1590,7 +1788,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (PostureDeployment element :
@@ -1603,7 +1801,8 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param parent Required. Parent value for ListPostureDeploymentsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPostureDeploymentsPagedResponse listPostureDeployments(OrganizationName parent) {
+  public final ListPostureDeploymentsPagedResponse listPostureDeployments(
+      @Nullable OrganizationName parent) {
     ListPostureDeploymentsRequest request =
         ListPostureDeploymentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1622,7 +1821,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (PostureDeployment element :
@@ -1652,7 +1851,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureDeploymentsRequest request =
    *       ListPostureDeploymentsRequest.newBuilder()
@@ -1687,7 +1886,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureDeploymentsRequest request =
    *       ListPostureDeploymentsRequest.newBuilder()
@@ -1712,7 +1911,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * PostureDeployments Lists PostureDeployments in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPostureDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>PostureDeployments Lists PostureDeployments in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1721,7 +1927,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureDeploymentsRequest request =
    *       ListPostureDeploymentsRequest.newBuilder()
@@ -1762,7 +1968,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureDeploymentName name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]");
@@ -1773,7 +1979,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PostureDeployment getPostureDeployment(PostureDeploymentName name) {
+  public final PostureDeployment getPostureDeployment(@Nullable PostureDeploymentName name) {
     GetPostureDeploymentRequest request =
         GetPostureDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1792,7 +1998,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]")
@@ -1821,7 +2027,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureDeploymentRequest request =
    *       GetPostureDeploymentRequest.newBuilder()
@@ -1842,7 +2048,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single PostureDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPostureDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>Gets details of a single PostureDeployment.
    *
    * <p>Sample code:
    *
@@ -1851,7 +2064,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureDeploymentRequest request =
    *       GetPostureDeploymentRequest.newBuilder()
@@ -1875,6 +2088,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Creates a new PostureDeployment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1882,7 +2105,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   PostureDeployment postureDeployment = PostureDeployment.newBuilder().build();
@@ -1898,10 +2121,11 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param postureDeployment Required. The resource being created.
    * @param postureDeploymentId Required. User provided identifier. It should be unique in scope of
    *     an Organization and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PostureDeployment, OperationMetadata> createPostureDeploymentAsync(
-      OrganizationName parent, PostureDeployment postureDeployment, String postureDeploymentId) {
+      @Nullable OrganizationName parent,
+      PostureDeployment postureDeployment,
+      String postureDeploymentId) {
     CreatePostureDeploymentRequest request =
         CreatePostureDeploymentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1915,6 +2139,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Creates a new PostureDeployment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1922,7 +2156,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   PostureDeployment postureDeployment = PostureDeployment.newBuilder().build();
@@ -1938,7 +2172,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param postureDeployment Required. The resource being created.
    * @param postureDeploymentId Required. User provided identifier. It should be unique in scope of
    *     an Organization and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PostureDeployment, OperationMetadata> createPostureDeploymentAsync(
       String parent, PostureDeployment postureDeployment, String postureDeploymentId) {
@@ -1955,6 +2188,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Creates a new PostureDeployment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1962,7 +2205,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureDeploymentRequest request =
    *       CreatePostureDeploymentRequest.newBuilder()
@@ -1976,7 +2219,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PostureDeployment, OperationMetadata> createPostureDeploymentAsync(
       CreatePostureDeploymentRequest request) {
@@ -1985,7 +2227,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new PostureDeployment in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPostureDeploymentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new PostureDeployment in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1994,7 +2245,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureDeploymentRequest request =
    *       CreatePostureDeploymentRequest.newBuilder()
@@ -2017,7 +2268,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new PostureDeployment in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPostureDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Creates a new PostureDeployment in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2026,7 +2286,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   CreatePostureDeploymentRequest request =
    *       CreatePostureDeploymentRequest.newBuilder()
@@ -2050,6 +2310,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Updates the parameters of a single PostureDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2057,7 +2327,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureDeployment postureDeployment = PostureDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2071,7 +2341,6 @@ public class SecurityPostureClient implements BackgroundResource {
    *     PostureDeployment resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PostureDeployment, OperationMetadata> updatePostureDeploymentAsync(
       PostureDeployment postureDeployment, FieldMask updateMask) {
@@ -2087,6 +2356,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Updates the parameters of a single PostureDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2094,7 +2373,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureDeploymentRequest request =
    *       UpdatePostureDeploymentRequest.newBuilder()
@@ -2107,7 +2386,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PostureDeployment, OperationMetadata> updatePostureDeploymentAsync(
       UpdatePostureDeploymentRequest request) {
@@ -2116,7 +2394,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single PostureDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePostureDeploymentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single PostureDeployment.
    *
    * <p>Sample code:
    *
@@ -2125,7 +2412,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureDeploymentRequest request =
    *       UpdatePostureDeploymentRequest.newBuilder()
@@ -2147,7 +2434,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single PostureDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePostureDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Updates the parameters of a single PostureDeployment.
    *
    * <p>Sample code:
    *
@@ -2156,7 +2452,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   UpdatePostureDeploymentRequest request =
    *       UpdatePostureDeploymentRequest.newBuilder()
@@ -2179,6 +2475,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Deletes a single PostureDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2186,7 +2492,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureDeploymentName name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]");
@@ -2195,10 +2501,9 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePostureDeploymentAsync(
-      PostureDeploymentName name) {
+      @Nullable PostureDeploymentName name) {
     DeletePostureDeploymentRequest request =
         DeletePostureDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2210,6 +2515,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Deletes a single PostureDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2217,7 +2532,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name =
    *       PostureDeploymentName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_DEPLOYMENT]")
@@ -2227,7 +2542,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePostureDeploymentAsync(String name) {
     DeletePostureDeploymentRequest request =
@@ -2239,6 +2553,16 @@ public class SecurityPostureClient implements BackgroundResource {
   /**
    * Deletes a single PostureDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2246,7 +2570,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureDeploymentRequest request =
    *       DeletePostureDeploymentRequest.newBuilder()
@@ -2260,7 +2584,6 @@ public class SecurityPostureClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePostureDeploymentAsync(
       DeletePostureDeploymentRequest request) {
@@ -2269,7 +2592,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single PostureDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePostureDeploymentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single PostureDeployment.
    *
    * <p>Sample code:
    *
@@ -2278,7 +2610,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureDeploymentRequest request =
    *       DeletePostureDeploymentRequest.newBuilder()
@@ -2301,7 +2633,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single PostureDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePostureDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SecurityPostureSettings}.
+   *
+   * <p>Deletes a single PostureDeployment.
    *
    * <p>Sample code:
    *
@@ -2310,7 +2651,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   DeletePostureDeploymentRequest request =
    *       DeletePostureDeploymentRequest.newBuilder()
@@ -2342,7 +2683,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (PostureTemplate element :
@@ -2355,7 +2696,8 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param parent Required. Parent value for ListPostureTemplatesRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPostureTemplatesPagedResponse listPostureTemplates(OrganizationName parent) {
+  public final ListPostureTemplatesPagedResponse listPostureTemplates(
+      @Nullable OrganizationName parent) {
     ListPostureTemplatesRequest request =
         ListPostureTemplatesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2374,7 +2716,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String parent = OrganizationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (PostureTemplate element :
@@ -2404,7 +2746,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureTemplatesRequest request =
    *       ListPostureTemplatesRequest.newBuilder()
@@ -2439,7 +2781,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureTemplatesRequest request =
    *       ListPostureTemplatesRequest.newBuilder()
@@ -2464,7 +2806,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * PostureTemplates Lists all the PostureTemplates available to the user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPostureTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>PostureTemplates Lists all the PostureTemplates available to the user.
    *
    * <p>Sample code:
    *
@@ -2473,7 +2822,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListPostureTemplatesRequest request =
    *       ListPostureTemplatesRequest.newBuilder()
@@ -2517,7 +2866,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   PostureTemplateName name =
    *       PostureTemplateName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_TEMPLATE]");
@@ -2528,7 +2877,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PostureTemplate getPostureTemplate(PostureTemplateName name) {
+  public final PostureTemplate getPostureTemplate(@Nullable PostureTemplateName name) {
     GetPostureTemplateRequest request =
         GetPostureTemplateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2550,7 +2899,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   String name =
    *       PostureTemplateName.of("[ORGANIZATION]", "[LOCATION]", "[POSTURE_TEMPLATE]").toString();
@@ -2581,7 +2930,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureTemplateRequest request =
    *       GetPostureTemplateRequest.newBuilder()
@@ -2603,7 +2952,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a PostureTemplate. User must provide revision_id to retrieve a specific revision of the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPostureTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>Gets a PostureTemplate. User must provide revision_id to retrieve a specific revision of the
    * resource. NOT_FOUND error is returned if the revision_id or the PostureTemplate name does not
    * exist. In case revision_id is not provided then the PostureTemplate with latest revision_id is
    * returned.
@@ -2615,7 +2971,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetPostureTemplateRequest request =
    *       GetPostureTemplateRequest.newBuilder()
@@ -2647,7 +3003,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2680,7 +3036,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2705,7 +3061,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SecurityPostureSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2714,7 +3077,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2754,7 +3117,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = securityPostureClient.getLocation(request);
@@ -2770,7 +3133,13 @@ public class SecurityPostureClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SecurityPostureSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2779,7 +3148,7 @@ public class SecurityPostureClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecurityPostureClient securityPostureClient = SecurityPostureClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = securityPostureClient.getLocationCallable().futureCall(request);
@@ -2850,8 +3219,8 @@ public class SecurityPostureClient implements BackgroundResource {
       extends AbstractPage<ListPosturesRequest, ListPosturesResponse, Posture, ListPosturesPage> {
 
     private ListPosturesPage(
-        PageContext<ListPosturesRequest, ListPosturesResponse, Posture> context,
-        ListPosturesResponse response) {
+        @Nullable PageContext<ListPosturesRequest, ListPosturesResponse, Posture> context,
+        @Nullable ListPosturesResponse response) {
       super(context, response);
     }
 
@@ -2861,14 +3230,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPosturesPage createPage(
-        PageContext<ListPosturesRequest, ListPosturesResponse, Posture> context,
-        ListPosturesResponse response) {
+        @Nullable PageContext<ListPosturesRequest, ListPosturesResponse, Posture> context,
+        @Nullable ListPosturesResponse response) {
       return new ListPosturesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPosturesPage> createPageAsync(
-        PageContext<ListPosturesRequest, ListPosturesResponse, Posture> context,
+        @Nullable PageContext<ListPosturesRequest, ListPosturesResponse, Posture> context,
         ApiFuture<ListPosturesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2882,7 +3251,8 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPosturesPage,
           ListPosturesFixedSizeCollection> {
 
-    private ListPosturesFixedSizeCollection(List<ListPosturesPage> pages, int collectionSize) {
+    private ListPosturesFixedSizeCollection(
+        @Nullable List<ListPosturesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2892,7 +3262,7 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPosturesFixedSizeCollection createCollection(
-        List<ListPosturesPage> pages, int collectionSize) {
+        @Nullable List<ListPosturesPage> pages, int collectionSize) {
       return new ListPosturesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2929,8 +3299,9 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPostureRevisionsPage> {
 
     private ListPostureRevisionsPage(
-        PageContext<ListPostureRevisionsRequest, ListPostureRevisionsResponse, Posture> context,
-        ListPostureRevisionsResponse response) {
+        @Nullable PageContext<ListPostureRevisionsRequest, ListPostureRevisionsResponse, Posture>
+            context,
+        @Nullable ListPostureRevisionsResponse response) {
       super(context, response);
     }
 
@@ -2940,14 +3311,16 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPostureRevisionsPage createPage(
-        PageContext<ListPostureRevisionsRequest, ListPostureRevisionsResponse, Posture> context,
-        ListPostureRevisionsResponse response) {
+        @Nullable PageContext<ListPostureRevisionsRequest, ListPostureRevisionsResponse, Posture>
+            context,
+        @Nullable ListPostureRevisionsResponse response) {
       return new ListPostureRevisionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPostureRevisionsPage> createPageAsync(
-        PageContext<ListPostureRevisionsRequest, ListPostureRevisionsResponse, Posture> context,
+        @Nullable PageContext<ListPostureRevisionsRequest, ListPostureRevisionsResponse, Posture>
+            context,
         ApiFuture<ListPostureRevisionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2962,7 +3335,7 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPostureRevisionsFixedSizeCollection> {
 
     private ListPostureRevisionsFixedSizeCollection(
-        List<ListPostureRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListPostureRevisionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2972,7 +3345,7 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPostureRevisionsFixedSizeCollection createCollection(
-        List<ListPostureRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListPostureRevisionsPage> pages, int collectionSize) {
       return new ListPostureRevisionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3011,10 +3384,11 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPostureDeploymentsPage> {
 
     private ListPostureDeploymentsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPostureDeploymentsRequest, ListPostureDeploymentsResponse, PostureDeployment>
             context,
-        ListPostureDeploymentsResponse response) {
+        @Nullable ListPostureDeploymentsResponse response) {
       super(context, response);
     }
 
@@ -3024,16 +3398,18 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPostureDeploymentsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPostureDeploymentsRequest, ListPostureDeploymentsResponse, PostureDeployment>
             context,
-        ListPostureDeploymentsResponse response) {
+        @Nullable ListPostureDeploymentsResponse response) {
       return new ListPostureDeploymentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPostureDeploymentsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPostureDeploymentsRequest, ListPostureDeploymentsResponse, PostureDeployment>
             context,
         ApiFuture<ListPostureDeploymentsResponse> futureResponse) {
@@ -3050,7 +3426,7 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPostureDeploymentsFixedSizeCollection> {
 
     private ListPostureDeploymentsFixedSizeCollection(
-        List<ListPostureDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListPostureDeploymentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3060,7 +3436,7 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPostureDeploymentsFixedSizeCollection createCollection(
-        List<ListPostureDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListPostureDeploymentsPage> pages, int collectionSize) {
       return new ListPostureDeploymentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3098,9 +3474,10 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPostureTemplatesPage> {
 
     private ListPostureTemplatesPage(
-        PageContext<ListPostureTemplatesRequest, ListPostureTemplatesResponse, PostureTemplate>
+        @Nullable
+            PageContext<ListPostureTemplatesRequest, ListPostureTemplatesResponse, PostureTemplate>
             context,
-        ListPostureTemplatesResponse response) {
+        @Nullable ListPostureTemplatesResponse response) {
       super(context, response);
     }
 
@@ -3110,15 +3487,17 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPostureTemplatesPage createPage(
-        PageContext<ListPostureTemplatesRequest, ListPostureTemplatesResponse, PostureTemplate>
+        @Nullable
+            PageContext<ListPostureTemplatesRequest, ListPostureTemplatesResponse, PostureTemplate>
             context,
-        ListPostureTemplatesResponse response) {
+        @Nullable ListPostureTemplatesResponse response) {
       return new ListPostureTemplatesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPostureTemplatesPage> createPageAsync(
-        PageContext<ListPostureTemplatesRequest, ListPostureTemplatesResponse, PostureTemplate>
+        @Nullable
+            PageContext<ListPostureTemplatesRequest, ListPostureTemplatesResponse, PostureTemplate>
             context,
         ApiFuture<ListPostureTemplatesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -3134,7 +3513,7 @@ public class SecurityPostureClient implements BackgroundResource {
           ListPostureTemplatesFixedSizeCollection> {
 
     private ListPostureTemplatesFixedSizeCollection(
-        List<ListPostureTemplatesPage> pages, int collectionSize) {
+        @Nullable List<ListPostureTemplatesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3144,7 +3523,7 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListPostureTemplatesFixedSizeCollection createCollection(
-        List<ListPostureTemplatesPage> pages, int collectionSize) {
+        @Nullable List<ListPostureTemplatesPage> pages, int collectionSize) {
       return new ListPostureTemplatesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3178,8 +3557,8 @@ public class SecurityPostureClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3189,14 +3568,14 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3210,7 +3589,8 @@ public class SecurityPostureClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3220,7 +3600,7 @@ public class SecurityPostureClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

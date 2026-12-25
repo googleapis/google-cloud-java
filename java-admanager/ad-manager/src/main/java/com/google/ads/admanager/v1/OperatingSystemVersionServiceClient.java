@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
  *     OperatingSystemVersionServiceClient.create()) {
  *   OperatingSystemVersionName name =
@@ -68,7 +69,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetOperatingSystemVersion</td>
- *      <td><p> API to retrieve a `OperatingSystemVersion` object.</td>
+ *      <td><p> Retrieves a `OperatingSystemVersion` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -87,7 +88,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListOperatingSystemVersions</td>
- *      <td><p> API to retrieve a list of `OperatingSystemVersion` objects.</td>
+ *      <td><p> Lists `OperatingSystemVersion` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -110,8 +111,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OperatingSystemVersionServiceSettings to create(). For example:
@@ -123,13 +125,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OperatingSystemVersionServiceSettings operatingSystemVersionServiceSettings =
  *     OperatingSystemVersionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
  *     OperatingSystemVersionServiceClient.create(operatingSystemVersionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * operatingSystemVersionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -139,11 +144,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OperatingSystemVersionServiceSettings operatingSystemVersionServiceSettings =
  *     OperatingSystemVersionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
  *     OperatingSystemVersionServiceClient.create(operatingSystemVersionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * operatingSystemVersionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -151,7 +159,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OperatingSystemVersionServiceClient implements BackgroundResource {
-  private final OperatingSystemVersionServiceSettings settings;
+  private final @Nullable OperatingSystemVersionServiceSettings settings;
   private final OperatingSystemVersionServiceStub stub;
 
   /** Constructs an instance of OperatingSystemVersionServiceClient with default settings. */
@@ -195,7 +203,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OperatingSystemVersionServiceSettings getSettings() {
+  public final @Nullable OperatingSystemVersionServiceSettings getSettings() {
     return settings;
   }
 
@@ -205,7 +213,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `OperatingSystemVersion` object.
+   * Retrieves a `OperatingSystemVersion` object.
    *
    * <p>Sample code:
    *
@@ -214,7 +222,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   OperatingSystemVersionName name =
@@ -228,7 +236,8 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    *     `networks/{network_code}/operatingSystemVersions/{operating_system_version_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperatingSystemVersion getOperatingSystemVersion(OperatingSystemVersionName name) {
+  public final OperatingSystemVersion getOperatingSystemVersion(
+      @Nullable OperatingSystemVersionName name) {
     GetOperatingSystemVersionRequest request =
         GetOperatingSystemVersionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -238,7 +247,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `OperatingSystemVersion` object.
+   * Retrieves a `OperatingSystemVersion` object.
    *
    * <p>Sample code:
    *
@@ -247,7 +256,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   String name =
@@ -269,7 +278,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `OperatingSystemVersion` object.
+   * Retrieves a `OperatingSystemVersion` object.
    *
    * <p>Sample code:
    *
@@ -278,7 +287,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   GetOperatingSystemVersionRequest request =
@@ -302,7 +311,14 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `OperatingSystemVersion` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getOperatingSystemVersion(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OperatingSystemVersionServiceSettings}.
+   *
+   * <p>Retrieves a `OperatingSystemVersion` object.
    *
    * <p>Sample code:
    *
@@ -311,7 +327,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   GetOperatingSystemVersionRequest request =
@@ -336,7 +352,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `OperatingSystemVersion` objects.
+   * Lists `OperatingSystemVersion` objects.
    *
    * <p>Sample code:
    *
@@ -345,7 +361,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -361,7 +377,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListOperatingSystemVersionsPagedResponse listOperatingSystemVersions(
-      NetworkName parent) {
+      @Nullable NetworkName parent) {
     ListOperatingSystemVersionsRequest request =
         ListOperatingSystemVersionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -371,7 +387,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `OperatingSystemVersion` objects.
+   * Lists `OperatingSystemVersion` objects.
    *
    * <p>Sample code:
    *
@@ -380,7 +396,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -403,7 +419,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `OperatingSystemVersion` objects.
+   * Lists `OperatingSystemVersion` objects.
    *
    * <p>Sample code:
    *
@@ -412,7 +428,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   ListOperatingSystemVersionsRequest request =
@@ -441,7 +457,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `OperatingSystemVersion` objects.
+   * Lists `OperatingSystemVersion` objects.
    *
    * <p>Sample code:
    *
@@ -450,7 +466,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   ListOperatingSystemVersionsRequest request =
@@ -481,7 +497,14 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `OperatingSystemVersion` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOperatingSystemVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OperatingSystemVersionServiceSettings}.
+   *
+   * <p>Lists `OperatingSystemVersion` objects.
    *
    * <p>Sample code:
    *
@@ -490,7 +513,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
    *     OperatingSystemVersionServiceClient.create()) {
    *   ListOperatingSystemVersionsRequest request =
@@ -591,12 +614,13 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
           ListOperatingSystemVersionsPage> {
 
     private ListOperatingSystemVersionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOperatingSystemVersionsRequest,
                 ListOperatingSystemVersionsResponse,
                 OperatingSystemVersion>
             context,
-        ListOperatingSystemVersionsResponse response) {
+        @Nullable ListOperatingSystemVersionsResponse response) {
       super(context, response);
     }
 
@@ -606,18 +630,20 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
     @Override
     protected ListOperatingSystemVersionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOperatingSystemVersionsRequest,
                 ListOperatingSystemVersionsResponse,
                 OperatingSystemVersion>
             context,
-        ListOperatingSystemVersionsResponse response) {
+        @Nullable ListOperatingSystemVersionsResponse response) {
       return new ListOperatingSystemVersionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOperatingSystemVersionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOperatingSystemVersionsRequest,
                 ListOperatingSystemVersionsResponse,
                 OperatingSystemVersion>
@@ -636,7 +662,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
           ListOperatingSystemVersionsFixedSizeCollection> {
 
     private ListOperatingSystemVersionsFixedSizeCollection(
-        List<ListOperatingSystemVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListOperatingSystemVersionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -646,7 +672,7 @@ public class OperatingSystemVersionServiceClient implements BackgroundResource {
 
     @Override
     protected ListOperatingSystemVersionsFixedSizeCollection createCollection(
-        List<ListOperatingSystemVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListOperatingSystemVersionsPage> pages, int collectionSize) {
       return new ListOperatingSystemVersionsFixedSizeCollection(pages, collectionSize);
     }
   }

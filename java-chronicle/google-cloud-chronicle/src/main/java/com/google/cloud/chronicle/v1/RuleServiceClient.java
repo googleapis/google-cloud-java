@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Rule rule = Rule.newBuilder().build();
@@ -212,7 +213,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRetrohuntAsync(CreateRetrohuntRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRetrohuntAsync(RuleName parent, Retrohunt retrohunt)
  *           <li><p> createRetrohuntAsync(String parent, Retrohunt retrohunt)
@@ -325,8 +326,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RuleServiceSettings to
  * create(). For example:
@@ -338,12 +340,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RuleServiceSettings ruleServiceSettings =
  *     RuleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RuleServiceClient ruleServiceClient = RuleServiceClient.create(ruleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ruleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -353,10 +358,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RuleServiceSettings ruleServiceSettings =
  *     RuleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RuleServiceClient ruleServiceClient = RuleServiceClient.create(ruleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ruleServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -367,9 +375,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RuleServiceSettings ruleServiceSettings = RuleServiceSettings.newHttpJsonBuilder().build();
  * RuleServiceClient ruleServiceClient = RuleServiceClient.create(ruleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ruleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -377,7 +387,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RuleServiceClient implements BackgroundResource {
-  private final RuleServiceSettings settings;
+  private final @Nullable RuleServiceSettings settings;
   private final RuleServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -424,7 +434,7 @@ public class RuleServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final RuleServiceSettings getSettings() {
+  public final @Nullable RuleServiceSettings getSettings() {
     return settings;
   }
 
@@ -460,7 +470,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Rule rule = Rule.newBuilder().build();
@@ -473,7 +483,7 @@ public class RuleServiceClient implements BackgroundResource {
    * @param rule Required. The rule to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Rule createRule(InstanceName parent, Rule rule) {
+  public final Rule createRule(@Nullable InstanceName parent, Rule rule) {
     CreateRuleRequest request =
         CreateRuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -493,7 +503,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Rule rule = Rule.newBuilder().build();
@@ -523,7 +533,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRuleRequest request =
    *       CreateRuleRequest.newBuilder()
@@ -543,7 +553,13 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleServiceSettings}.
+   *
+   * <p>Creates a new Rule.
    *
    * <p>Sample code:
    *
@@ -552,7 +568,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRuleRequest request =
    *       CreateRuleRequest.newBuilder()
@@ -580,7 +596,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   Rule response = ruleServiceClient.getRule(name);
@@ -591,7 +607,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Rule getRule(RuleName name) {
+  public final Rule getRule(@Nullable RuleName name) {
     GetRuleRequest request =
         GetRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRule(request);
@@ -608,7 +624,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   Rule response = ruleServiceClient.getRule(name);
@@ -635,7 +651,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleRequest request =
    *       GetRuleRequest.newBuilder()
@@ -655,7 +671,13 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRule(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RuleServiceSettings}.
+   *
+   * <p>Gets a Rule.
    *
    * <p>Sample code:
    *
@@ -664,7 +686,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleRequest request =
    *       GetRuleRequest.newBuilder()
@@ -692,7 +714,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   for (Rule element : ruleServiceClient.listRules(parent).iterateAll()) {
@@ -705,7 +727,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRulesPagedResponse listRules(InstanceName parent) {
+  public final ListRulesPagedResponse listRules(@Nullable InstanceName parent) {
     ListRulesRequest request =
         ListRulesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listRules(request);
@@ -722,7 +744,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   for (Rule element : ruleServiceClient.listRules(parent).iterateAll()) {
@@ -751,7 +773,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -785,7 +807,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -809,7 +831,14 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleServiceSettings}.
+   *
+   * <p>Lists Rules.
    *
    * <p>Sample code:
    *
@@ -818,7 +847,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -858,7 +887,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   Rule rule = Rule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -890,7 +919,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleRequest request =
    *       UpdateRuleRequest.newBuilder()
@@ -910,7 +939,13 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleServiceSettings}.
+   *
+   * <p>Updates a Rule.
    *
    * <p>Sample code:
    *
@@ -919,7 +954,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleRequest request =
    *       UpdateRuleRequest.newBuilder()
@@ -947,7 +982,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   ruleServiceClient.deleteRule(name);
@@ -959,7 +994,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRule(RuleName name) {
+  public final void deleteRule(@Nullable RuleName name) {
     DeleteRuleRequest request =
         DeleteRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteRule(request);
@@ -976,7 +1011,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   ruleServiceClient.deleteRule(name);
@@ -1004,7 +1039,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   DeleteRuleRequest request =
    *       DeleteRuleRequest.newBuilder()
@@ -1024,7 +1059,13 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a Rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleServiceSettings}.
+   *
+   * <p>Deletes a Rule.
    *
    * <p>Sample code:
    *
@@ -1033,7 +1074,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   DeleteRuleRequest request =
    *       DeleteRuleRequest.newBuilder()
@@ -1061,7 +1102,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   InstanceName instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   String ruleText = "ruleText763458121";
@@ -1075,7 +1116,8 @@ public class RuleServiceClient implements BackgroundResource {
    * @param ruleText Required. The rule text to verify as a UTF-8 string.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VerifyRuleTextResponse verifyRuleText(InstanceName instance, String ruleText) {
+  public final VerifyRuleTextResponse verifyRuleText(
+      @Nullable InstanceName instance, String ruleText) {
     VerifyRuleTextRequest request =
         VerifyRuleTextRequest.newBuilder()
             .setInstance(instance == null ? null : instance.toString())
@@ -1095,7 +1137,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   String ruleText = "ruleText763458121";
@@ -1126,7 +1168,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   VerifyRuleTextRequest request =
    *       VerifyRuleTextRequest.newBuilder()
@@ -1146,7 +1188,13 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Verifies the given rule text.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code verifyRuleText(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleServiceSettings}.
+   *
+   * <p>Verifies the given rule text.
    *
    * <p>Sample code:
    *
@@ -1155,7 +1203,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   VerifyRuleTextRequest request =
    *       VerifyRuleTextRequest.newBuilder()
@@ -1185,7 +1233,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   for (Rule element : ruleServiceClient.listRuleRevisions(name).iterateAll()) {
@@ -1198,7 +1246,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRuleRevisionsPagedResponse listRuleRevisions(RuleName name) {
+  public final ListRuleRevisionsPagedResponse listRuleRevisions(@Nullable RuleName name) {
     ListRuleRevisionsRequest request =
         ListRuleRevisionsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1217,7 +1265,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   for (Rule element : ruleServiceClient.listRuleRevisions(name).iterateAll()) {
@@ -1246,7 +1294,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleRevisionsRequest request =
    *       ListRuleRevisionsRequest.newBuilder()
@@ -1279,7 +1327,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleRevisionsRequest request =
    *       ListRuleRevisionsRequest.newBuilder()
@@ -1304,7 +1352,14 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all revisions of the rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRuleRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleServiceSettings}.
+   *
+   * <p>Lists all revisions of the rule.
    *
    * <p>Sample code:
    *
@@ -1313,7 +1368,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleRevisionsRequest request =
    *       ListRuleRevisionsRequest.newBuilder()
@@ -1347,6 +1402,16 @@ public class RuleServiceClient implements BackgroundResource {
   /**
    * Create a Retrohunt.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1354,7 +1419,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   Retrohunt retrohunt = Retrohunt.newBuilder().build();
@@ -1365,10 +1430,9 @@ public class RuleServiceClient implements BackgroundResource {
    * @param parent Required. The parent of retrohunt, which is a rule. Format:
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}`
    * @param retrohunt Required. The retrohunt to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Retrohunt, RetrohuntMetadata> createRetrohuntAsync(
-      RuleName parent, Retrohunt retrohunt) {
+      @Nullable RuleName parent, Retrohunt retrohunt) {
     CreateRetrohuntRequest request =
         CreateRetrohuntRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1381,6 +1445,16 @@ public class RuleServiceClient implements BackgroundResource {
   /**
    * Create a Retrohunt.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1388,7 +1462,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   Retrohunt retrohunt = Retrohunt.newBuilder().build();
@@ -1399,7 +1473,6 @@ public class RuleServiceClient implements BackgroundResource {
    * @param parent Required. The parent of retrohunt, which is a rule. Format:
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}`
    * @param retrohunt Required. The retrohunt to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Retrohunt, RetrohuntMetadata> createRetrohuntAsync(
       String parent, Retrohunt retrohunt) {
@@ -1412,6 +1485,16 @@ public class RuleServiceClient implements BackgroundResource {
   /**
    * Create a Retrohunt.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1419,7 +1502,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRetrohuntRequest request =
    *       CreateRetrohuntRequest.newBuilder()
@@ -1431,7 +1514,6 @@ public class RuleServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Retrohunt, RetrohuntMetadata> createRetrohuntAsync(
       CreateRetrohuntRequest request) {
@@ -1440,7 +1522,16 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a Retrohunt.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRetrohuntAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RuleServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a Retrohunt.
    *
    * <p>Sample code:
    *
@@ -1449,7 +1540,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRetrohuntRequest request =
    *       CreateRetrohuntRequest.newBuilder()
@@ -1470,7 +1561,15 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a Retrohunt.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRetrohuntAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RuleServiceSettings}.
+   *
+   * <p>Create a Retrohunt.
    *
    * <p>Sample code:
    *
@@ -1479,7 +1578,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   CreateRetrohuntRequest request =
    *       CreateRetrohuntRequest.newBuilder()
@@ -1507,7 +1606,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RetrohuntName name =
    *       RetrohuntName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]", "[RETROHUNT]");
@@ -1519,7 +1618,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}/retrohunts/{retrohunt}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Retrohunt getRetrohunt(RetrohuntName name) {
+  public final Retrohunt getRetrohunt(@Nullable RetrohuntName name) {
     GetRetrohuntRequest request =
         GetRetrohuntRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRetrohunt(request);
@@ -1536,7 +1635,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name =
    *       RetrohuntName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]", "[RETROHUNT]")
@@ -1565,7 +1664,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRetrohuntRequest request =
    *       GetRetrohuntRequest.newBuilder()
@@ -1586,7 +1685,13 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a Retrohunt.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRetrohunt(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleServiceSettings}.
+   *
+   * <p>Get a Retrohunt.
    *
    * <p>Sample code:
    *
@@ -1595,7 +1700,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRetrohuntRequest request =
    *       GetRetrohuntRequest.newBuilder()
@@ -1624,7 +1729,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   for (Retrohunt element : ruleServiceClient.listRetrohunts(parent).iterateAll()) {
@@ -1637,7 +1742,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRetrohuntsPagedResponse listRetrohunts(RuleName parent) {
+  public final ListRetrohuntsPagedResponse listRetrohunts(@Nullable RuleName parent) {
     ListRetrohuntsRequest request =
         ListRetrohuntsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1656,7 +1761,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   for (Retrohunt element : ruleServiceClient.listRetrohunts(parent).iterateAll()) {
@@ -1685,7 +1790,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRetrohuntsRequest request =
    *       ListRetrohuntsRequest.newBuilder()
@@ -1718,7 +1823,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRetrohuntsRequest request =
    *       ListRetrohuntsRequest.newBuilder()
@@ -1743,7 +1848,14 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List Retrohunts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRetrohunts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleServiceSettings}.
+   *
+   * <p>List Retrohunts.
    *
    * <p>Sample code:
    *
@@ -1752,7 +1864,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRetrohuntsRequest request =
    *       ListRetrohuntsRequest.newBuilder()
@@ -1792,7 +1904,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleDeploymentName name =
    *       RuleDeploymentName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
@@ -1804,7 +1916,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/{rule}/deployment`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RuleDeployment getRuleDeployment(RuleDeploymentName name) {
+  public final RuleDeployment getRuleDeployment(@Nullable RuleDeploymentName name) {
     GetRuleDeploymentRequest request =
         GetRuleDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1823,7 +1935,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String name =
    *       RuleDeploymentName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
@@ -1851,7 +1963,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleDeploymentRequest request =
    *       GetRuleDeploymentRequest.newBuilder()
@@ -1872,7 +1984,14 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a RuleDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRuleDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleServiceSettings}.
+   *
+   * <p>Gets a RuleDeployment.
    *
    * <p>Sample code:
    *
@@ -1881,7 +2000,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   GetRuleDeploymentRequest request =
    *       GetRuleDeploymentRequest.newBuilder()
@@ -1911,7 +2030,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleName parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]");
    *   for (RuleDeployment element : ruleServiceClient.listRuleDeployments(parent).iterateAll()) {
@@ -1925,7 +2044,7 @@ public class RuleServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/instances/{instance}/rules/-`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRuleDeploymentsPagedResponse listRuleDeployments(RuleName parent) {
+  public final ListRuleDeploymentsPagedResponse listRuleDeployments(@Nullable RuleName parent) {
     ListRuleDeploymentsRequest request =
         ListRuleDeploymentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1944,7 +2063,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   String parent = RuleName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]", "[RULE]").toString();
    *   for (RuleDeployment element : ruleServiceClient.listRuleDeployments(parent).iterateAll()) {
@@ -1975,7 +2094,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleDeploymentsRequest request =
    *       ListRuleDeploymentsRequest.newBuilder()
@@ -2009,7 +2128,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleDeploymentsRequest request =
    *       ListRuleDeploymentsRequest.newBuilder()
@@ -2034,7 +2153,14 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists RuleDeployments across all Rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRuleDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleServiceSettings}.
+   *
+   * <p>Lists RuleDeployments across all Rules.
    *
    * <p>Sample code:
    *
@@ -2043,7 +2169,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   ListRuleDeploymentsRequest request =
    *       ListRuleDeploymentsRequest.newBuilder()
@@ -2086,7 +2212,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   RuleDeployment ruleDeployment = RuleDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2124,7 +2250,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleDeploymentRequest request =
    *       UpdateRuleDeploymentRequest.newBuilder()
@@ -2144,9 +2270,16 @@ public class RuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a RuleDeployment. Failures are not necessarily atomic. If there is a request to update
-   * multiple fields, and any update to a single field fails, an error will be returned, but other
-   * fields may remain successfully updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRuleDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleServiceSettings}.
+   *
+   * <p>Updates a RuleDeployment. Failures are not necessarily atomic. If there is a request to
+   * update multiple fields, and any update to a single field fails, an error will be returned, but
+   * other fields may remain successfully updated.
    *
    * <p>Sample code:
    *
@@ -2155,7 +2288,7 @@ public class RuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RuleServiceClient ruleServiceClient = RuleServiceClient.create()) {
    *   UpdateRuleDeploymentRequest request =
    *       UpdateRuleDeploymentRequest.newBuilder()
@@ -2226,8 +2359,8 @@ public class RuleServiceClient implements BackgroundResource {
       extends AbstractPage<ListRulesRequest, ListRulesResponse, Rule, ListRulesPage> {
 
     private ListRulesPage(
-        PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
-        ListRulesResponse response) {
+        @Nullable PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
+        @Nullable ListRulesResponse response) {
       super(context, response);
     }
 
@@ -2237,14 +2370,14 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRulesPage createPage(
-        PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
-        ListRulesResponse response) {
+        @Nullable PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
+        @Nullable ListRulesResponse response) {
       return new ListRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRulesPage> createPageAsync(
-        PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
+        @Nullable PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
         ApiFuture<ListRulesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2254,7 +2387,7 @@ public class RuleServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListRulesRequest, ListRulesResponse, Rule, ListRulesPage, ListRulesFixedSizeCollection> {
 
-    private ListRulesFixedSizeCollection(List<ListRulesPage> pages, int collectionSize) {
+    private ListRulesFixedSizeCollection(@Nullable List<ListRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2264,7 +2397,7 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRulesFixedSizeCollection createCollection(
-        List<ListRulesPage> pages, int collectionSize) {
+        @Nullable List<ListRulesPage> pages, int collectionSize) {
       return new ListRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2298,8 +2431,8 @@ public class RuleServiceClient implements BackgroundResource {
           ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule, ListRuleRevisionsPage> {
 
     private ListRuleRevisionsPage(
-        PageContext<ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule> context,
-        ListRuleRevisionsResponse response) {
+        @Nullable PageContext<ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule> context,
+        @Nullable ListRuleRevisionsResponse response) {
       super(context, response);
     }
 
@@ -2309,14 +2442,14 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRuleRevisionsPage createPage(
-        PageContext<ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule> context,
-        ListRuleRevisionsResponse response) {
+        @Nullable PageContext<ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule> context,
+        @Nullable ListRuleRevisionsResponse response) {
       return new ListRuleRevisionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRuleRevisionsPage> createPageAsync(
-        PageContext<ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule> context,
+        @Nullable PageContext<ListRuleRevisionsRequest, ListRuleRevisionsResponse, Rule> context,
         ApiFuture<ListRuleRevisionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2331,7 +2464,7 @@ public class RuleServiceClient implements BackgroundResource {
           ListRuleRevisionsFixedSizeCollection> {
 
     private ListRuleRevisionsFixedSizeCollection(
-        List<ListRuleRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListRuleRevisionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2341,7 +2474,7 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRuleRevisionsFixedSizeCollection createCollection(
-        List<ListRuleRevisionsPage> pages, int collectionSize) {
+        @Nullable List<ListRuleRevisionsPage> pages, int collectionSize) {
       return new ListRuleRevisionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2375,8 +2508,8 @@ public class RuleServiceClient implements BackgroundResource {
           ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt, ListRetrohuntsPage> {
 
     private ListRetrohuntsPage(
-        PageContext<ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt> context,
-        ListRetrohuntsResponse response) {
+        @Nullable PageContext<ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt> context,
+        @Nullable ListRetrohuntsResponse response) {
       super(context, response);
     }
 
@@ -2386,14 +2519,14 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRetrohuntsPage createPage(
-        PageContext<ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt> context,
-        ListRetrohuntsResponse response) {
+        @Nullable PageContext<ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt> context,
+        @Nullable ListRetrohuntsResponse response) {
       return new ListRetrohuntsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRetrohuntsPage> createPageAsync(
-        PageContext<ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt> context,
+        @Nullable PageContext<ListRetrohuntsRequest, ListRetrohuntsResponse, Retrohunt> context,
         ApiFuture<ListRetrohuntsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2407,7 +2540,8 @@ public class RuleServiceClient implements BackgroundResource {
           ListRetrohuntsPage,
           ListRetrohuntsFixedSizeCollection> {
 
-    private ListRetrohuntsFixedSizeCollection(List<ListRetrohuntsPage> pages, int collectionSize) {
+    private ListRetrohuntsFixedSizeCollection(
+        @Nullable List<ListRetrohuntsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2417,7 +2551,7 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRetrohuntsFixedSizeCollection createCollection(
-        List<ListRetrohuntsPage> pages, int collectionSize) {
+        @Nullable List<ListRetrohuntsPage> pages, int collectionSize) {
       return new ListRetrohuntsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2455,9 +2589,10 @@ public class RuleServiceClient implements BackgroundResource {
           ListRuleDeploymentsPage> {
 
     private ListRuleDeploymentsPage(
-        PageContext<ListRuleDeploymentsRequest, ListRuleDeploymentsResponse, RuleDeployment>
+        @Nullable
+            PageContext<ListRuleDeploymentsRequest, ListRuleDeploymentsResponse, RuleDeployment>
             context,
-        ListRuleDeploymentsResponse response) {
+        @Nullable ListRuleDeploymentsResponse response) {
       super(context, response);
     }
 
@@ -2467,15 +2602,17 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRuleDeploymentsPage createPage(
-        PageContext<ListRuleDeploymentsRequest, ListRuleDeploymentsResponse, RuleDeployment>
+        @Nullable
+            PageContext<ListRuleDeploymentsRequest, ListRuleDeploymentsResponse, RuleDeployment>
             context,
-        ListRuleDeploymentsResponse response) {
+        @Nullable ListRuleDeploymentsResponse response) {
       return new ListRuleDeploymentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRuleDeploymentsPage> createPageAsync(
-        PageContext<ListRuleDeploymentsRequest, ListRuleDeploymentsResponse, RuleDeployment>
+        @Nullable
+            PageContext<ListRuleDeploymentsRequest, ListRuleDeploymentsResponse, RuleDeployment>
             context,
         ApiFuture<ListRuleDeploymentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2491,7 +2628,7 @@ public class RuleServiceClient implements BackgroundResource {
           ListRuleDeploymentsFixedSizeCollection> {
 
     private ListRuleDeploymentsFixedSizeCollection(
-        List<ListRuleDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListRuleDeploymentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2501,7 +2638,7 @@ public class RuleServiceClient implements BackgroundResource {
 
     @Override
     protected ListRuleDeploymentsFixedSizeCollection createCollection(
-        List<ListRuleDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListRuleDeploymentsPage> pages, int collectionSize) {
       return new ListRuleDeploymentsFixedSizeCollection(pages, collectionSize);
     }
   }

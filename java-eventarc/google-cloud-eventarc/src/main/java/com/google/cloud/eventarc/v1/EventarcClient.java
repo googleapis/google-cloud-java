@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EventarcClient eventarcClient = EventarcClient.create()) {
  *   TriggerName name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]");
  *   Trigger response = eventarcClient.getTrigger(name);
@@ -125,7 +126,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createTriggerAsync(CreateTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTriggerAsync(LocationName parent, Trigger trigger, String triggerId)
  *           <li><p> createTriggerAsync(String parent, Trigger trigger, String triggerId)
@@ -145,7 +146,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateTriggerAsync(UpdateTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTriggerAsync(Trigger trigger, FieldMask updateMask, boolean allowMissing)
  *      </ul>
@@ -164,7 +165,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteTriggerAsync(DeleteTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTriggerAsync(TriggerName name, boolean allowMissing)
  *           <li><p> deleteTriggerAsync(String name, boolean allowMissing)
@@ -223,7 +224,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createChannelAsync(CreateChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createChannelAsync(LocationName parent, Channel channel, String channelId)
  *           <li><p> createChannelAsync(String parent, Channel channel, String channelId)
@@ -243,7 +244,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateChannelAsync(UpdateChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateChannelAsync(Channel channel, FieldMask updateMask)
  *      </ul>
@@ -262,7 +263,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteChannelAsync(DeleteChannelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteChannelAsync(ChannelName name)
  *           <li><p> deleteChannelAsync(String name)
@@ -360,7 +361,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createChannelConnectionAsync(CreateChannelConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createChannelConnectionAsync(LocationName parent, ChannelConnection channelConnection, String channelConnectionId)
  *           <li><p> createChannelConnectionAsync(String parent, ChannelConnection channelConnection, String channelConnectionId)
@@ -380,7 +381,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteChannelConnectionAsync(DeleteChannelConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteChannelConnectionAsync(ChannelConnectionName name)
  *           <li><p> deleteChannelConnectionAsync(String name)
@@ -496,7 +497,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMessageBusAsync(CreateMessageBusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMessageBusAsync(LocationName parent, MessageBus messageBus, String messageBusId)
  *           <li><p> createMessageBusAsync(String parent, MessageBus messageBus, String messageBusId)
@@ -516,7 +517,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateMessageBusAsync(UpdateMessageBusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMessageBusAsync(MessageBus messageBus, FieldMask updateMask)
  *      </ul>
@@ -535,7 +536,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMessageBusAsync(DeleteMessageBusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMessageBusAsync(MessageBusName name, String etag)
  *           <li><p> deleteMessageBusAsync(String name, String etag)
@@ -594,7 +595,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createEnrollmentAsync(CreateEnrollmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEnrollmentAsync(LocationName parent, Enrollment enrollment, String enrollmentId)
  *           <li><p> createEnrollmentAsync(String parent, Enrollment enrollment, String enrollmentId)
@@ -614,7 +615,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateEnrollmentAsync(UpdateEnrollmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateEnrollmentAsync(Enrollment enrollment, FieldMask updateMask)
  *      </ul>
@@ -633,7 +634,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteEnrollmentAsync(DeleteEnrollmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEnrollmentAsync(EnrollmentName name, String etag)
  *           <li><p> deleteEnrollmentAsync(String name, String etag)
@@ -692,7 +693,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPipelineAsync(CreatePipelineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPipelineAsync(LocationName parent, Pipeline pipeline, String pipelineId)
  *           <li><p> createPipelineAsync(String parent, Pipeline pipeline, String pipelineId)
@@ -712,7 +713,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updatePipelineAsync(UpdatePipelineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePipelineAsync(Pipeline pipeline, FieldMask updateMask)
  *      </ul>
@@ -731,7 +732,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePipelineAsync(DeletePipelineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePipelineAsync(PipelineName name, String etag)
  *           <li><p> deletePipelineAsync(String name, String etag)
@@ -790,7 +791,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createGoogleApiSourceAsync(CreateGoogleApiSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoogleApiSourceAsync(LocationName parent, GoogleApiSource googleApiSource, String googleApiSourceId)
  *           <li><p> createGoogleApiSourceAsync(String parent, GoogleApiSource googleApiSource, String googleApiSourceId)
@@ -810,7 +811,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateGoogleApiSourceAsync(UpdateGoogleApiSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoogleApiSourceAsync(GoogleApiSource googleApiSource, FieldMask updateMask)
  *      </ul>
@@ -829,7 +830,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteGoogleApiSourceAsync(DeleteGoogleApiSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoogleApiSourceAsync(GoogleApiSourceName name, String etag)
  *           <li><p> deleteGoogleApiSourceAsync(String name, String etag)
@@ -919,8 +920,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EventarcSettings to create().
  * For example:
@@ -932,12 +934,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EventarcSettings eventarcSettings =
  *     EventarcSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EventarcClient eventarcClient = EventarcClient.create(eventarcSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * eventarcClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -947,10 +952,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EventarcSettings eventarcSettings =
  *     EventarcSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EventarcClient eventarcClient = EventarcClient.create(eventarcSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * eventarcClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -961,9 +969,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EventarcSettings eventarcSettings = EventarcSettings.newHttpJsonBuilder().build();
  * EventarcClient eventarcClient = EventarcClient.create(eventarcSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * eventarcClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -971,7 +981,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class EventarcClient implements BackgroundResource {
-  private final EventarcSettings settings;
+  private final @Nullable EventarcSettings settings;
   private final EventarcStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1017,7 +1027,7 @@ public class EventarcClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final EventarcSettings getSettings() {
+  public final @Nullable EventarcSettings getSettings() {
     return settings;
   }
 
@@ -1053,7 +1063,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TriggerName name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]");
    *   Trigger response = eventarcClient.getTrigger(name);
@@ -1063,7 +1073,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the trigger to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Trigger getTrigger(TriggerName name) {
+  public final Trigger getTrigger(@Nullable TriggerName name) {
     GetTriggerRequest request =
         GetTriggerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTrigger(request);
@@ -1080,7 +1090,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]").toString();
    *   Trigger response = eventarcClient.getTrigger(name);
@@ -1106,7 +1116,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetTriggerRequest request =
    *       GetTriggerRequest.newBuilder()
@@ -1125,7 +1135,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single trigger.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTrigger(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Get a single trigger.
    *
    * <p>Sample code:
    *
@@ -1134,7 +1150,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetTriggerRequest request =
    *       GetTriggerRequest.newBuilder()
@@ -1161,7 +1177,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Trigger element : eventarcClient.listTriggers(parent).iterateAll()) {
@@ -1173,7 +1189,7 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection to list triggers on.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTriggersPagedResponse listTriggers(LocationName parent) {
+  public final ListTriggersPagedResponse listTriggers(@Nullable LocationName parent) {
     ListTriggersRequest request =
         ListTriggersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1192,7 +1208,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Trigger element : eventarcClient.listTriggers(parent).iterateAll()) {
@@ -1220,7 +1236,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListTriggersRequest request =
    *       ListTriggersRequest.newBuilder()
@@ -1254,7 +1270,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListTriggersRequest request =
    *       ListTriggersRequest.newBuilder()
@@ -1279,7 +1295,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List triggers.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTriggers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List triggers.
    *
    * <p>Sample code:
    *
@@ -1288,7 +1311,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListTriggersRequest request =
    *       ListTriggersRequest.newBuilder()
@@ -1321,6 +1344,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new trigger in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1328,7 +1361,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Trigger trigger = Trigger.newBuilder().build();
@@ -1340,10 +1373,9 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection in which to add this trigger.
    * @param trigger Required. The trigger to create.
    * @param triggerId Required. The user-provided ID to be assigned to the trigger.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> createTriggerAsync(
-      LocationName parent, Trigger trigger, String triggerId) {
+      @Nullable LocationName parent, Trigger trigger, String triggerId) {
     CreateTriggerRequest request =
         CreateTriggerRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1357,6 +1389,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new trigger in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1364,7 +1406,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Trigger trigger = Trigger.newBuilder().build();
@@ -1376,7 +1418,6 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection in which to add this trigger.
    * @param trigger Required. The trigger to create.
    * @param triggerId Required. The user-provided ID to be assigned to the trigger.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> createTriggerAsync(
       String parent, Trigger trigger, String triggerId) {
@@ -1393,6 +1434,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new trigger in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1400,7 +1451,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateTriggerRequest request =
    *       CreateTriggerRequest.newBuilder()
@@ -1414,7 +1465,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> createTriggerAsync(
       CreateTriggerRequest request) {
@@ -1423,7 +1473,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new trigger in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTriggerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new trigger in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -1432,7 +1491,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateTriggerRequest request =
    *       CreateTriggerRequest.newBuilder()
@@ -1455,7 +1514,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new trigger in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTriggerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new trigger in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -1464,7 +1531,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateTriggerRequest request =
    *       CreateTriggerRequest.newBuilder()
@@ -1487,6 +1554,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single trigger.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1494,7 +1571,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Trigger trigger = Trigger.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1509,7 +1586,6 @@ public class EventarcClient implements BackgroundResource {
    *     fields, provide a field mask of "&#42;".
    * @param allowMissing If set to true, and the trigger is not found, a new trigger will be
    *     created. In this situation, `update_mask` is ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> updateTriggerAsync(
       Trigger trigger, FieldMask updateMask, boolean allowMissing) {
@@ -1526,6 +1602,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single trigger.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1533,7 +1619,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateTriggerRequest request =
    *       UpdateTriggerRequest.newBuilder()
@@ -1547,7 +1633,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> updateTriggerAsync(
       UpdateTriggerRequest request) {
@@ -1556,7 +1641,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single trigger.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTriggerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single trigger.
    *
    * <p>Sample code:
    *
@@ -1565,7 +1659,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateTriggerRequest request =
    *       UpdateTriggerRequest.newBuilder()
@@ -1588,7 +1682,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single trigger.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTriggerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Update a single trigger.
    *
    * <p>Sample code:
    *
@@ -1597,7 +1699,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateTriggerRequest request =
    *       UpdateTriggerRequest.newBuilder()
@@ -1620,6 +1722,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single trigger.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1627,7 +1739,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TriggerName name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]");
    *   boolean allowMissing = true;
@@ -1638,10 +1750,9 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the trigger to be deleted.
    * @param allowMissing If set to true, and the trigger is not found, the request will succeed but
    *     no action will be taken on the server.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> deleteTriggerAsync(
-      TriggerName name, boolean allowMissing) {
+      @Nullable TriggerName name, boolean allowMissing) {
     DeleteTriggerRequest request =
         DeleteTriggerRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1654,6 +1765,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single trigger.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1661,7 +1782,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = TriggerName.of("[PROJECT]", "[LOCATION]", "[TRIGGER]").toString();
    *   boolean allowMissing = true;
@@ -1672,7 +1793,6 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the trigger to be deleted.
    * @param allowMissing If set to true, and the trigger is not found, the request will succeed but
    *     no action will be taken on the server.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> deleteTriggerAsync(
       String name, boolean allowMissing) {
@@ -1685,6 +1805,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single trigger.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1692,7 +1822,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteTriggerRequest request =
    *       DeleteTriggerRequest.newBuilder()
@@ -1706,7 +1836,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Trigger, OperationMetadata> deleteTriggerAsync(
       DeleteTriggerRequest request) {
@@ -1715,7 +1844,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single trigger.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTriggerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single trigger.
    *
    * <p>Sample code:
    *
@@ -1724,7 +1862,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteTriggerRequest request =
    *       DeleteTriggerRequest.newBuilder()
@@ -1747,7 +1885,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single trigger.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTriggerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single trigger.
    *
    * <p>Sample code:
    *
@@ -1756,7 +1902,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteTriggerRequest request =
    *       DeleteTriggerRequest.newBuilder()
@@ -1786,7 +1932,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Channel response = eventarcClient.getChannel(name);
@@ -1796,7 +1942,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the channel to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Channel getChannel(ChannelName name) {
+  public final Channel getChannel(@Nullable ChannelName name) {
     GetChannelRequest request =
         GetChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getChannel(request);
@@ -1813,7 +1959,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Channel response = eventarcClient.getChannel(name);
@@ -1839,7 +1985,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelRequest request =
    *       GetChannelRequest.newBuilder()
@@ -1858,7 +2004,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single Channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChannel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Get a single Channel.
    *
    * <p>Sample code:
    *
@@ -1867,7 +2019,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelRequest request =
    *       GetChannelRequest.newBuilder()
@@ -1894,7 +2046,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Channel element : eventarcClient.listChannels(parent).iterateAll()) {
@@ -1906,7 +2058,7 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection to list channels on.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListChannelsPagedResponse listChannels(LocationName parent) {
+  public final ListChannelsPagedResponse listChannels(@Nullable LocationName parent) {
     ListChannelsRequest request =
         ListChannelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1925,7 +2077,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Channel element : eventarcClient.listChannels(parent).iterateAll()) {
@@ -1953,7 +2105,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -1986,7 +2138,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -2010,7 +2162,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List channels.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChannels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List channels.
    *
    * <p>Sample code:
    *
@@ -2019,7 +2178,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelsRequest request =
    *       ListChannelsRequest.newBuilder()
@@ -2051,6 +2210,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new channel in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2058,7 +2227,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Channel channel = Channel.newBuilder().build();
@@ -2070,10 +2239,9 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection in which to add this channel.
    * @param channel Required. The channel to create.
    * @param channelId Required. The user-provided ID to be assigned to the channel.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> createChannelAsync(
-      LocationName parent, Channel channel, String channelId) {
+      @Nullable LocationName parent, Channel channel, String channelId) {
     CreateChannelRequest request =
         CreateChannelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2087,6 +2255,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new channel in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2094,7 +2272,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Channel channel = Channel.newBuilder().build();
@@ -2106,7 +2284,6 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection in which to add this channel.
    * @param channel Required. The channel to create.
    * @param channelId Required. The user-provided ID to be assigned to the channel.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> createChannelAsync(
       String parent, Channel channel, String channelId) {
@@ -2123,6 +2300,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new channel in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2130,7 +2317,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -2144,7 +2331,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> createChannelAsync(
       CreateChannelRequest request) {
@@ -2153,7 +2339,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new channel in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new channel in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -2162,7 +2357,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -2185,7 +2380,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new channel in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new channel in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -2194,7 +2397,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelRequest request =
    *       CreateChannelRequest.newBuilder()
@@ -2217,6 +2420,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2224,7 +2437,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Channel channel = Channel.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2236,7 +2449,6 @@ public class EventarcClient implements BackgroundResource {
    * @param updateMask The fields to be updated; only fields explicitly provided are updated. If no
    *     field mask is provided, all provided fields in the request are updated. To update all
    *     fields, provide a field mask of "&#42;".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> updateChannelAsync(
       Channel channel, FieldMask updateMask) {
@@ -2249,6 +2461,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2256,7 +2478,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -2269,7 +2491,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> updateChannelAsync(
       UpdateChannelRequest request) {
@@ -2278,7 +2499,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single channel.
    *
    * <p>Sample code:
    *
@@ -2287,7 +2517,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -2309,7 +2539,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Update a single channel.
    *
    * <p>Sample code:
    *
@@ -2318,7 +2556,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateChannelRequest request =
    *       UpdateChannelRequest.newBuilder()
@@ -2340,6 +2578,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2347,7 +2595,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelName name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]");
    *   Channel response = eventarcClient.deleteChannelAsync(name).get();
@@ -2355,9 +2603,9 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the channel to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Channel, OperationMetadata> deleteChannelAsync(ChannelName name) {
+  public final OperationFuture<Channel, OperationMetadata> deleteChannelAsync(
+      @Nullable ChannelName name) {
     DeleteChannelRequest request =
         DeleteChannelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteChannelAsync(request);
@@ -2367,6 +2615,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2374,7 +2632,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = ChannelName.of("[PROJECT]", "[LOCATION]", "[CHANNEL]").toString();
    *   Channel response = eventarcClient.deleteChannelAsync(name).get();
@@ -2382,7 +2640,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the channel to be deleted.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> deleteChannelAsync(String name) {
     DeleteChannelRequest request = DeleteChannelRequest.newBuilder().setName(name).build();
@@ -2393,6 +2650,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single channel.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2400,7 +2667,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -2412,7 +2679,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Channel, OperationMetadata> deleteChannelAsync(
       DeleteChannelRequest request) {
@@ -2421,7 +2687,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteChannelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single channel.
    *
    * <p>Sample code:
    *
@@ -2430,7 +2705,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -2451,7 +2726,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single channel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteChannelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single channel.
    *
    * <p>Sample code:
    *
@@ -2460,7 +2743,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelRequest request =
    *       DeleteChannelRequest.newBuilder()
@@ -2488,7 +2771,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ProviderName name = ProviderName.of("[PROJECT]", "[LOCATION]", "[PROVIDER]");
    *   Provider response = eventarcClient.getProvider(name);
@@ -2498,7 +2781,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the provider to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Provider getProvider(ProviderName name) {
+  public final Provider getProvider(@Nullable ProviderName name) {
     GetProviderRequest request =
         GetProviderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProvider(request);
@@ -2515,7 +2798,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = ProviderName.of("[PROJECT]", "[LOCATION]", "[PROVIDER]").toString();
    *   Provider response = eventarcClient.getProvider(name);
@@ -2541,7 +2824,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetProviderRequest request =
    *       GetProviderRequest.newBuilder()
@@ -2560,7 +2843,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single Provider.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProvider(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Get a single Provider.
    *
    * <p>Sample code:
    *
@@ -2569,7 +2858,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetProviderRequest request =
    *       GetProviderRequest.newBuilder()
@@ -2596,7 +2885,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Provider element : eventarcClient.listProviders(parent).iterateAll()) {
@@ -2608,7 +2897,7 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent of the provider to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProvidersPagedResponse listProviders(LocationName parent) {
+  public final ListProvidersPagedResponse listProviders(@Nullable LocationName parent) {
     ListProvidersRequest request =
         ListProvidersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2627,7 +2916,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Provider element : eventarcClient.listProviders(parent).iterateAll()) {
@@ -2655,7 +2944,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListProvidersRequest request =
    *       ListProvidersRequest.newBuilder()
@@ -2689,7 +2978,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListProvidersRequest request =
    *       ListProvidersRequest.newBuilder()
@@ -2714,7 +3003,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List providers.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProviders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List providers.
    *
    * <p>Sample code:
    *
@@ -2723,7 +3019,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListProvidersRequest request =
    *       ListProvidersRequest.newBuilder()
@@ -2763,7 +3059,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelConnectionName name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]");
@@ -2774,7 +3070,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the channel connection to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ChannelConnection getChannelConnection(ChannelConnectionName name) {
+  public final ChannelConnection getChannelConnection(@Nullable ChannelConnectionName name) {
     GetChannelConnectionRequest request =
         GetChannelConnectionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2793,7 +3089,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]").toString();
@@ -2821,7 +3117,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelConnectionRequest request =
    *       GetChannelConnectionRequest.newBuilder()
@@ -2842,7 +3138,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single ChannelConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChannelConnection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>Get a single ChannelConnection.
    *
    * <p>Sample code:
    *
@@ -2851,7 +3154,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetChannelConnectionRequest request =
    *       GetChannelConnectionRequest.newBuilder()
@@ -2882,7 +3185,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ChannelConnection element : eventarcClient.listChannelConnections(parent).iterateAll()) {
@@ -2894,7 +3197,8 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection from which to list channel connections.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListChannelConnectionsPagedResponse listChannelConnections(LocationName parent) {
+  public final ListChannelConnectionsPagedResponse listChannelConnections(
+      @Nullable LocationName parent) {
     ListChannelConnectionsRequest request =
         ListChannelConnectionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2913,7 +3217,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ChannelConnection element : eventarcClient.listChannelConnections(parent).iterateAll()) {
@@ -2942,7 +3246,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelConnectionsRequest request =
    *       ListChannelConnectionsRequest.newBuilder()
@@ -2976,7 +3280,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelConnectionsRequest request =
    *       ListChannelConnectionsRequest.newBuilder()
@@ -3000,7 +3304,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List channel connections.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChannelConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List channel connections.
    *
    * <p>Sample code:
    *
@@ -3009,7 +3320,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListChannelConnectionsRequest request =
    *       ListChannelConnectionsRequest.newBuilder()
@@ -3042,6 +3353,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new ChannelConnection in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3049,7 +3370,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ChannelConnection channelConnection = ChannelConnection.newBuilder().build();
@@ -3065,10 +3386,11 @@ public class EventarcClient implements BackgroundResource {
    * @param channelConnection Required. Channel connection to create.
    * @param channelConnectionId Required. The user-provided ID to be assigned to the channel
    *     connection.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelConnection, OperationMetadata> createChannelConnectionAsync(
-      LocationName parent, ChannelConnection channelConnection, String channelConnectionId) {
+      @Nullable LocationName parent,
+      ChannelConnection channelConnection,
+      String channelConnectionId) {
     CreateChannelConnectionRequest request =
         CreateChannelConnectionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3082,6 +3404,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new ChannelConnection in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3089,7 +3421,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ChannelConnection channelConnection = ChannelConnection.newBuilder().build();
@@ -3105,7 +3437,6 @@ public class EventarcClient implements BackgroundResource {
    * @param channelConnection Required. Channel connection to create.
    * @param channelConnectionId Required. The user-provided ID to be assigned to the channel
    *     connection.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelConnection, OperationMetadata> createChannelConnectionAsync(
       String parent, ChannelConnection channelConnection, String channelConnectionId) {
@@ -3122,6 +3453,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new ChannelConnection in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3129,7 +3470,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelConnectionRequest request =
    *       CreateChannelConnectionRequest.newBuilder()
@@ -3142,7 +3483,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelConnection, OperationMetadata> createChannelConnectionAsync(
       CreateChannelConnectionRequest request) {
@@ -3151,7 +3491,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new ChannelConnection in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createChannelConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new ChannelConnection in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -3160,7 +3509,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelConnectionRequest request =
    *       CreateChannelConnectionRequest.newBuilder()
@@ -3183,7 +3532,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new ChannelConnection in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createChannelConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new ChannelConnection in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -3192,7 +3550,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateChannelConnectionRequest request =
    *       CreateChannelConnectionRequest.newBuilder()
@@ -3216,6 +3574,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single ChannelConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3223,7 +3591,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ChannelConnectionName name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]");
@@ -3232,10 +3600,9 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the channel connection to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelConnection, OperationMetadata> deleteChannelConnectionAsync(
-      ChannelConnectionName name) {
+      @Nullable ChannelConnectionName name) {
     DeleteChannelConnectionRequest request =
         DeleteChannelConnectionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3247,6 +3614,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single ChannelConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3254,7 +3631,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       ChannelConnectionName.of("[PROJECT]", "[LOCATION]", "[CHANNEL_CONNECTION]").toString();
@@ -3263,7 +3640,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the channel connection to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelConnection, OperationMetadata> deleteChannelConnectionAsync(
       String name) {
@@ -3276,6 +3652,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single ChannelConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3283,7 +3669,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelConnectionRequest request =
    *       DeleteChannelConnectionRequest.newBuilder()
@@ -3296,7 +3682,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ChannelConnection, OperationMetadata> deleteChannelConnectionAsync(
       DeleteChannelConnectionRequest request) {
@@ -3305,7 +3690,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single ChannelConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteChannelConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single ChannelConnection.
    *
    * <p>Sample code:
    *
@@ -3314,7 +3708,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelConnectionRequest request =
    *       DeleteChannelConnectionRequest.newBuilder()
@@ -3337,7 +3731,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single ChannelConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteChannelConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single ChannelConnection.
    *
    * <p>Sample code:
    *
@@ -3346,7 +3749,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteChannelConnectionRequest request =
    *       DeleteChannelConnectionRequest.newBuilder()
@@ -3378,7 +3781,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleChannelConfigName name = GoogleChannelConfigName.of("[PROJECT]", "[LOCATION]");
    *   GoogleChannelConfig response = eventarcClient.getGoogleChannelConfig(name);
@@ -3388,7 +3791,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the config to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GoogleChannelConfig getGoogleChannelConfig(GoogleChannelConfigName name) {
+  public final GoogleChannelConfig getGoogleChannelConfig(@Nullable GoogleChannelConfigName name) {
     GetGoogleChannelConfigRequest request =
         GetGoogleChannelConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3408,7 +3811,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = GoogleChannelConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoogleChannelConfig response = eventarcClient.getGoogleChannelConfig(name);
@@ -3436,7 +3839,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleChannelConfigRequest request =
    *       GetGoogleChannelConfigRequest.newBuilder()
@@ -3455,8 +3858,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a GoogleChannelConfig. The name of the GoogleChannelConfig in the response is ALWAYS coded
-   * with projectID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGoogleChannelConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>Get a GoogleChannelConfig. The name of the GoogleChannelConfig in the response is ALWAYS
+   * coded with projectID.
    *
    * <p>Sample code:
    *
@@ -3465,7 +3875,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleChannelConfigRequest request =
    *       GetGoogleChannelConfigRequest.newBuilder()
@@ -3494,7 +3904,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleChannelConfig googleChannelConfig = GoogleChannelConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3530,7 +3940,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleChannelConfigRequest request =
    *       UpdateGoogleChannelConfigRequest.newBuilder()
@@ -3551,7 +3961,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single GoogleChannelConfig
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateGoogleChannelConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>Update a single GoogleChannelConfig
    *
    * <p>Sample code:
    *
@@ -3560,7 +3977,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleChannelConfigRequest request =
    *       UpdateGoogleChannelConfigRequest.newBuilder()
@@ -3590,7 +4007,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBusName name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]");
    *   MessageBus response = eventarcClient.getMessageBus(name);
@@ -3600,7 +4017,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the message bus to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MessageBus getMessageBus(MessageBusName name) {
+  public final MessageBus getMessageBus(@Nullable MessageBusName name) {
     GetMessageBusRequest request =
         GetMessageBusRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMessageBus(request);
@@ -3617,7 +4034,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]").toString();
    *   MessageBus response = eventarcClient.getMessageBus(name);
@@ -3643,7 +4060,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetMessageBusRequest request =
    *       GetMessageBusRequest.newBuilder()
@@ -3662,7 +4079,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single MessageBus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMessageBus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Get a single MessageBus.
    *
    * <p>Sample code:
    *
@@ -3671,7 +4094,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetMessageBusRequest request =
    *       GetMessageBusRequest.newBuilder()
@@ -3698,7 +4121,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (MessageBus element : eventarcClient.listMessageBuses(parent).iterateAll()) {
@@ -3710,7 +4133,7 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection to list message buses on.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMessageBusesPagedResponse listMessageBuses(LocationName parent) {
+  public final ListMessageBusesPagedResponse listMessageBuses(@Nullable LocationName parent) {
     ListMessageBusesRequest request =
         ListMessageBusesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3729,7 +4152,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (MessageBus element : eventarcClient.listMessageBuses(parent).iterateAll()) {
@@ -3758,7 +4181,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusesRequest request =
    *       ListMessageBusesRequest.newBuilder()
@@ -3792,7 +4215,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusesRequest request =
    *       ListMessageBusesRequest.newBuilder()
@@ -3818,7 +4241,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List message buses.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMessageBuses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List message buses.
    *
    * <p>Sample code:
    *
@@ -3827,7 +4257,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusesRequest request =
    *       ListMessageBusesRequest.newBuilder()
@@ -3868,7 +4298,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBusName parent = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]");
    *   for (String element : eventarcClient.listMessageBusEnrollments(parent).iterateAll()) {
@@ -3881,7 +4311,7 @@ public class EventarcClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMessageBusEnrollmentsPagedResponse listMessageBusEnrollments(
-      MessageBusName parent) {
+      @Nullable MessageBusName parent) {
     ListMessageBusEnrollmentsRequest request =
         ListMessageBusEnrollmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3900,7 +4330,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]").toString();
    *   for (String element : eventarcClient.listMessageBusEnrollments(parent).iterateAll()) {
@@ -3929,7 +4359,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusEnrollmentsRequest request =
    *       ListMessageBusEnrollmentsRequest.newBuilder()
@@ -3962,7 +4392,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusEnrollmentsRequest request =
    *       ListMessageBusEnrollmentsRequest.newBuilder()
@@ -3987,7 +4417,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List message bus enrollments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMessageBusEnrollments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List message bus enrollments.
    *
    * <p>Sample code:
    *
@@ -3996,7 +4433,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListMessageBusEnrollmentsRequest request =
    *       ListMessageBusEnrollmentsRequest.newBuilder()
@@ -4029,6 +4466,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new MessageBus in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4036,7 +4483,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   MessageBus messageBus = MessageBus.newBuilder().build();
@@ -4050,10 +4497,9 @@ public class EventarcClient implements BackgroundResource {
    * @param messageBus Required. The message bus to create.
    * @param messageBusId Required. The user-provided ID to be assigned to the MessageBus. It should
    *     match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> createMessageBusAsync(
-      LocationName parent, MessageBus messageBus, String messageBusId) {
+      @Nullable LocationName parent, MessageBus messageBus, String messageBusId) {
     CreateMessageBusRequest request =
         CreateMessageBusRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4067,6 +4513,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new MessageBus in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4074,7 +4530,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   MessageBus messageBus = MessageBus.newBuilder().build();
@@ -4088,7 +4544,6 @@ public class EventarcClient implements BackgroundResource {
    * @param messageBus Required. The message bus to create.
    * @param messageBusId Required. The user-provided ID to be assigned to the MessageBus. It should
    *     match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> createMessageBusAsync(
       String parent, MessageBus messageBus, String messageBusId) {
@@ -4105,6 +4560,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new MessageBus in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4112,7 +4577,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateMessageBusRequest request =
    *       CreateMessageBusRequest.newBuilder()
@@ -4126,7 +4591,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> createMessageBusAsync(
       CreateMessageBusRequest request) {
@@ -4135,7 +4599,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new MessageBus in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMessageBusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new MessageBus in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -4144,7 +4617,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateMessageBusRequest request =
    *       CreateMessageBusRequest.newBuilder()
@@ -4167,7 +4640,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new MessageBus in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMessageBusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new MessageBus in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -4176,7 +4657,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateMessageBusRequest request =
    *       CreateMessageBusRequest.newBuilder()
@@ -4199,6 +4680,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single message bus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4206,7 +4697,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBus messageBus = MessageBus.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4218,7 +4709,6 @@ public class EventarcClient implements BackgroundResource {
    * @param updateMask Optional. The fields to be updated; only fields explicitly provided are
    *     updated. If no field mask is provided, all provided fields in the request are updated. To
    *     update all fields, provide a field mask of "&#42;".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> updateMessageBusAsync(
       MessageBus messageBus, FieldMask updateMask) {
@@ -4234,6 +4724,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single message bus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4241,7 +4741,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateMessageBusRequest request =
    *       UpdateMessageBusRequest.newBuilder()
@@ -4255,7 +4755,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> updateMessageBusAsync(
       UpdateMessageBusRequest request) {
@@ -4264,7 +4763,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single message bus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateMessageBusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single message bus.
    *
    * <p>Sample code:
    *
@@ -4273,7 +4781,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateMessageBusRequest request =
    *       UpdateMessageBusRequest.newBuilder()
@@ -4296,7 +4804,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single message bus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateMessageBusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Update a single message bus.
    *
    * <p>Sample code:
    *
@@ -4305,7 +4821,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateMessageBusRequest request =
    *       UpdateMessageBusRequest.newBuilder()
@@ -4328,6 +4844,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single message bus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4335,7 +4861,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   MessageBusName name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]");
    *   String etag = "etag3123477";
@@ -4346,10 +4872,9 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the MessageBus to be deleted.
    * @param etag Optional. If provided, the MessageBus will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> deleteMessageBusAsync(
-      MessageBusName name, String etag) {
+      @Nullable MessageBusName name, String etag) {
     DeleteMessageBusRequest request =
         DeleteMessageBusRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4362,6 +4887,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single message bus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4369,7 +4904,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = MessageBusName.of("[PROJECT]", "[LOCATION]", "[MESSAGE_BUS]").toString();
    *   String etag = "etag3123477";
@@ -4380,7 +4915,6 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the MessageBus to be deleted.
    * @param etag Optional. If provided, the MessageBus will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> deleteMessageBusAsync(
       String name, String etag) {
@@ -4393,6 +4927,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single message bus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4400,7 +4944,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteMessageBusRequest request =
    *       DeleteMessageBusRequest.newBuilder()
@@ -4414,7 +4958,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MessageBus, OperationMetadata> deleteMessageBusAsync(
       DeleteMessageBusRequest request) {
@@ -4423,7 +4966,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single message bus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMessageBusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single message bus.
    *
    * <p>Sample code:
    *
@@ -4432,7 +4984,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteMessageBusRequest request =
    *       DeleteMessageBusRequest.newBuilder()
@@ -4455,7 +5007,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single message bus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMessageBusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single message bus.
    *
    * <p>Sample code:
    *
@@ -4464,7 +5024,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteMessageBusRequest request =
    *       DeleteMessageBusRequest.newBuilder()
@@ -4494,7 +5054,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   EnrollmentName name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]");
    *   Enrollment response = eventarcClient.getEnrollment(name);
@@ -4504,7 +5064,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the Enrollment to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Enrollment getEnrollment(EnrollmentName name) {
+  public final Enrollment getEnrollment(@Nullable EnrollmentName name) {
     GetEnrollmentRequest request =
         GetEnrollmentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEnrollment(request);
@@ -4521,7 +5081,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]").toString();
    *   Enrollment response = eventarcClient.getEnrollment(name);
@@ -4547,7 +5107,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetEnrollmentRequest request =
    *       GetEnrollmentRequest.newBuilder()
@@ -4566,7 +5126,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single Enrollment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEnrollment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Get a single Enrollment.
    *
    * <p>Sample code:
    *
@@ -4575,7 +5141,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetEnrollmentRequest request =
    *       GetEnrollmentRequest.newBuilder()
@@ -4602,7 +5168,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Enrollment element : eventarcClient.listEnrollments(parent).iterateAll()) {
@@ -4614,7 +5180,7 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection to list triggers on.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEnrollmentsPagedResponse listEnrollments(LocationName parent) {
+  public final ListEnrollmentsPagedResponse listEnrollments(@Nullable LocationName parent) {
     ListEnrollmentsRequest request =
         ListEnrollmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4633,7 +5199,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Enrollment element : eventarcClient.listEnrollments(parent).iterateAll()) {
@@ -4661,7 +5227,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListEnrollmentsRequest request =
    *       ListEnrollmentsRequest.newBuilder()
@@ -4695,7 +5261,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListEnrollmentsRequest request =
    *       ListEnrollmentsRequest.newBuilder()
@@ -4721,7 +5287,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List Enrollments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEnrollments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List Enrollments.
    *
    * <p>Sample code:
    *
@@ -4730,7 +5303,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListEnrollmentsRequest request =
    *       ListEnrollmentsRequest.newBuilder()
@@ -4764,6 +5337,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new Enrollment in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4771,7 +5354,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Enrollment enrollment = Enrollment.newBuilder().build();
@@ -4785,10 +5368,9 @@ public class EventarcClient implements BackgroundResource {
    * @param enrollment Required. The enrollment to create.
    * @param enrollmentId Required. The user-provided ID to be assigned to the Enrollment. It should
    *     match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> createEnrollmentAsync(
-      LocationName parent, Enrollment enrollment, String enrollmentId) {
+      @Nullable LocationName parent, Enrollment enrollment, String enrollmentId) {
     CreateEnrollmentRequest request =
         CreateEnrollmentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4802,6 +5384,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new Enrollment in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4809,7 +5401,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Enrollment enrollment = Enrollment.newBuilder().build();
@@ -4823,7 +5415,6 @@ public class EventarcClient implements BackgroundResource {
    * @param enrollment Required. The enrollment to create.
    * @param enrollmentId Required. The user-provided ID to be assigned to the Enrollment. It should
    *     match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> createEnrollmentAsync(
       String parent, Enrollment enrollment, String enrollmentId) {
@@ -4840,6 +5431,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new Enrollment in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4847,7 +5448,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateEnrollmentRequest request =
    *       CreateEnrollmentRequest.newBuilder()
@@ -4861,7 +5462,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> createEnrollmentAsync(
       CreateEnrollmentRequest request) {
@@ -4870,7 +5470,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new Enrollment in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEnrollmentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new Enrollment in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -4879,7 +5488,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateEnrollmentRequest request =
    *       CreateEnrollmentRequest.newBuilder()
@@ -4902,7 +5511,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new Enrollment in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEnrollmentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new Enrollment in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -4911,7 +5528,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateEnrollmentRequest request =
    *       CreateEnrollmentRequest.newBuilder()
@@ -4934,6 +5551,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single Enrollment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4941,7 +5568,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Enrollment enrollment = Enrollment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4953,7 +5580,6 @@ public class EventarcClient implements BackgroundResource {
    * @param updateMask Optional. The fields to be updated; only fields explicitly provided are
    *     updated. If no field mask is provided, all provided fields in the request are updated. To
    *     update all fields, provide a field mask of "&#42;".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> updateEnrollmentAsync(
       Enrollment enrollment, FieldMask updateMask) {
@@ -4969,6 +5595,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single Enrollment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4976,7 +5612,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateEnrollmentRequest request =
    *       UpdateEnrollmentRequest.newBuilder()
@@ -4990,7 +5626,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> updateEnrollmentAsync(
       UpdateEnrollmentRequest request) {
@@ -4999,7 +5634,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single Enrollment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateEnrollmentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single Enrollment.
    *
    * <p>Sample code:
    *
@@ -5008,7 +5652,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateEnrollmentRequest request =
    *       UpdateEnrollmentRequest.newBuilder()
@@ -5031,7 +5675,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single Enrollment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateEnrollmentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Update a single Enrollment.
    *
    * <p>Sample code:
    *
@@ -5040,7 +5692,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateEnrollmentRequest request =
    *       UpdateEnrollmentRequest.newBuilder()
@@ -5063,6 +5715,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single Enrollment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5070,7 +5732,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   EnrollmentName name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]");
    *   String etag = "etag3123477";
@@ -5081,10 +5743,9 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the Enrollment to be deleted.
    * @param etag Optional. If provided, the Enrollment will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> deleteEnrollmentAsync(
-      EnrollmentName name, String etag) {
+      @Nullable EnrollmentName name, String etag) {
     DeleteEnrollmentRequest request =
         DeleteEnrollmentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5097,6 +5758,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single Enrollment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5104,7 +5775,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = EnrollmentName.of("[PROJECT]", "[LOCATION]", "[ENROLLMENT]").toString();
    *   String etag = "etag3123477";
@@ -5115,7 +5786,6 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the Enrollment to be deleted.
    * @param etag Optional. If provided, the Enrollment will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> deleteEnrollmentAsync(
       String name, String etag) {
@@ -5128,6 +5798,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single Enrollment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5135,7 +5815,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteEnrollmentRequest request =
    *       DeleteEnrollmentRequest.newBuilder()
@@ -5149,7 +5829,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Enrollment, OperationMetadata> deleteEnrollmentAsync(
       DeleteEnrollmentRequest request) {
@@ -5158,7 +5837,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single Enrollment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteEnrollmentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single Enrollment.
    *
    * <p>Sample code:
    *
@@ -5167,7 +5855,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteEnrollmentRequest request =
    *       DeleteEnrollmentRequest.newBuilder()
@@ -5190,7 +5878,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single Enrollment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteEnrollmentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single Enrollment.
    *
    * <p>Sample code:
    *
@@ -5199,7 +5895,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteEnrollmentRequest request =
    *       DeleteEnrollmentRequest.newBuilder()
@@ -5229,7 +5925,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   PipelineName name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]");
    *   Pipeline response = eventarcClient.getPipeline(name);
@@ -5239,7 +5935,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the pipeline to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Pipeline getPipeline(PipelineName name) {
+  public final Pipeline getPipeline(@Nullable PipelineName name) {
     GetPipelineRequest request =
         GetPipelineRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPipeline(request);
@@ -5256,7 +5952,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]").toString();
    *   Pipeline response = eventarcClient.getPipeline(name);
@@ -5282,7 +5978,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetPipelineRequest request =
    *       GetPipelineRequest.newBuilder()
@@ -5301,7 +5997,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single Pipeline.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPipeline(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Get a single Pipeline.
    *
    * <p>Sample code:
    *
@@ -5310,7 +6012,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetPipelineRequest request =
    *       GetPipelineRequest.newBuilder()
@@ -5337,7 +6039,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Pipeline element : eventarcClient.listPipelines(parent).iterateAll()) {
@@ -5349,7 +6051,7 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection to list pipelines on.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPipelinesPagedResponse listPipelines(LocationName parent) {
+  public final ListPipelinesPagedResponse listPipelines(@Nullable LocationName parent) {
     ListPipelinesRequest request =
         ListPipelinesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5368,7 +6070,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Pipeline element : eventarcClient.listPipelines(parent).iterateAll()) {
@@ -5396,7 +6098,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListPipelinesRequest request =
    *       ListPipelinesRequest.newBuilder()
@@ -5430,7 +6132,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListPipelinesRequest request =
    *       ListPipelinesRequest.newBuilder()
@@ -5455,7 +6157,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List pipelines.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPipelines(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List pipelines.
    *
    * <p>Sample code:
    *
@@ -5464,7 +6173,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListPipelinesRequest request =
    *       ListPipelinesRequest.newBuilder()
@@ -5497,6 +6206,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new Pipeline in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5504,7 +6223,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Pipeline pipeline = Pipeline.newBuilder().build();
@@ -5517,10 +6236,9 @@ public class EventarcClient implements BackgroundResource {
    * @param pipeline Required. The pipeline to create.
    * @param pipelineId Required. The user-provided ID to be assigned to the Pipeline. It should
    *     match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> createPipelineAsync(
-      LocationName parent, Pipeline pipeline, String pipelineId) {
+      @Nullable LocationName parent, Pipeline pipeline, String pipelineId) {
     CreatePipelineRequest request =
         CreatePipelineRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5534,6 +6252,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new Pipeline in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5541,7 +6269,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Pipeline pipeline = Pipeline.newBuilder().build();
@@ -5554,7 +6282,6 @@ public class EventarcClient implements BackgroundResource {
    * @param pipeline Required. The pipeline to create.
    * @param pipelineId Required. The user-provided ID to be assigned to the Pipeline. It should
    *     match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> createPipelineAsync(
       String parent, Pipeline pipeline, String pipelineId) {
@@ -5571,6 +6298,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new Pipeline in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5578,7 +6315,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreatePipelineRequest request =
    *       CreatePipelineRequest.newBuilder()
@@ -5592,7 +6329,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> createPipelineAsync(
       CreatePipelineRequest request) {
@@ -5601,7 +6337,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new Pipeline in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPipelineAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new Pipeline in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -5610,7 +6355,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreatePipelineRequest request =
    *       CreatePipelineRequest.newBuilder()
@@ -5633,7 +6378,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new Pipeline in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPipelineAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new Pipeline in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -5642,7 +6395,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreatePipelineRequest request =
    *       CreatePipelineRequest.newBuilder()
@@ -5665,6 +6418,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single pipeline.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5672,7 +6435,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   Pipeline pipeline = Pipeline.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5684,7 +6447,6 @@ public class EventarcClient implements BackgroundResource {
    * @param updateMask Optional. The fields to be updated; only fields explicitly provided are
    *     updated. If no field mask is provided, all provided fields in the request are updated. To
    *     update all fields, provide a field mask of "&#42;".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> updatePipelineAsync(
       Pipeline pipeline, FieldMask updateMask) {
@@ -5697,6 +6459,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single pipeline.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5704,7 +6476,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdatePipelineRequest request =
    *       UpdatePipelineRequest.newBuilder()
@@ -5718,7 +6490,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> updatePipelineAsync(
       UpdatePipelineRequest request) {
@@ -5727,7 +6498,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single pipeline.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePipelineAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single pipeline.
    *
    * <p>Sample code:
    *
@@ -5736,7 +6516,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdatePipelineRequest request =
    *       UpdatePipelineRequest.newBuilder()
@@ -5759,7 +6539,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single pipeline.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePipelineAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Update a single pipeline.
    *
    * <p>Sample code:
    *
@@ -5768,7 +6556,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdatePipelineRequest request =
    *       UpdatePipelineRequest.newBuilder()
@@ -5791,6 +6579,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single pipeline.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5798,7 +6596,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   PipelineName name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]");
    *   String etag = "etag3123477";
@@ -5809,10 +6607,9 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the Pipeline to be deleted.
    * @param etag Optional. If provided, the Pipeline will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> deletePipelineAsync(
-      PipelineName name, String etag) {
+      @Nullable PipelineName name, String etag) {
     DeletePipelineRequest request =
         DeletePipelineRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5825,6 +6622,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single pipeline.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5832,7 +6639,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name = PipelineName.of("[PROJECT]", "[LOCATION]", "[PIPELINE]").toString();
    *   String etag = "etag3123477";
@@ -5843,7 +6650,6 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the Pipeline to be deleted.
    * @param etag Optional. If provided, the Pipeline will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> deletePipelineAsync(
       String name, String etag) {
@@ -5856,6 +6662,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single pipeline.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5863,7 +6679,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeletePipelineRequest request =
    *       DeletePipelineRequest.newBuilder()
@@ -5877,7 +6693,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Pipeline, OperationMetadata> deletePipelineAsync(
       DeletePipelineRequest request) {
@@ -5886,7 +6701,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single pipeline.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePipelineAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single pipeline.
    *
    * <p>Sample code:
    *
@@ -5895,7 +6719,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeletePipelineRequest request =
    *       DeletePipelineRequest.newBuilder()
@@ -5918,7 +6742,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single pipeline.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePipelineAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single pipeline.
    *
    * <p>Sample code:
    *
@@ -5927,7 +6759,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeletePipelineRequest request =
    *       DeletePipelineRequest.newBuilder()
@@ -5957,7 +6789,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleApiSourceName name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]");
@@ -5968,7 +6800,7 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the google api source to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GoogleApiSource getGoogleApiSource(GoogleApiSourceName name) {
+  public final GoogleApiSource getGoogleApiSource(@Nullable GoogleApiSourceName name) {
     GetGoogleApiSourceRequest request =
         GetGoogleApiSourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5987,7 +6819,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]").toString();
@@ -6015,7 +6847,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleApiSourceRequest request =
    *       GetGoogleApiSourceRequest.newBuilder()
@@ -6036,7 +6868,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single GoogleApiSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGoogleApiSource(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>Get a single GoogleApiSource.
    *
    * <p>Sample code:
    *
@@ -6045,7 +6884,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetGoogleApiSourceRequest request =
    *       GetGoogleApiSourceRequest.newBuilder()
@@ -6076,7 +6915,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoogleApiSource element : eventarcClient.listGoogleApiSources(parent).iterateAll()) {
@@ -6088,7 +6927,8 @@ public class EventarcClient implements BackgroundResource {
    * @param parent Required. The parent collection to list GoogleApiSources on.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGoogleApiSourcesPagedResponse listGoogleApiSources(LocationName parent) {
+  public final ListGoogleApiSourcesPagedResponse listGoogleApiSources(
+      @Nullable LocationName parent) {
     ListGoogleApiSourcesRequest request =
         ListGoogleApiSourcesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6107,7 +6947,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoogleApiSource element : eventarcClient.listGoogleApiSources(parent).iterateAll()) {
@@ -6136,7 +6976,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListGoogleApiSourcesRequest request =
    *       ListGoogleApiSourcesRequest.newBuilder()
@@ -6171,7 +7011,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListGoogleApiSourcesRequest request =
    *       ListGoogleApiSourcesRequest.newBuilder()
@@ -6197,7 +7037,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List GoogleApiSources.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoogleApiSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>List GoogleApiSources.
    *
    * <p>Sample code:
    *
@@ -6206,7 +7053,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListGoogleApiSourcesRequest request =
    *       ListGoogleApiSourcesRequest.newBuilder()
@@ -6241,6 +7088,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new GoogleApiSource in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6248,7 +7105,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoogleApiSource googleApiSource = GoogleApiSource.newBuilder().build();
@@ -6264,10 +7121,9 @@ public class EventarcClient implements BackgroundResource {
    * @param googleApiSource Required. The google api source to create.
    * @param googleApiSourceId Required. The user-provided ID to be assigned to the GoogleApiSource.
    *     It should match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> createGoogleApiSourceAsync(
-      LocationName parent, GoogleApiSource googleApiSource, String googleApiSourceId) {
+      @Nullable LocationName parent, GoogleApiSource googleApiSource, String googleApiSourceId) {
     CreateGoogleApiSourceRequest request =
         CreateGoogleApiSourceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6281,6 +7137,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new GoogleApiSource in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6288,7 +7154,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoogleApiSource googleApiSource = GoogleApiSource.newBuilder().build();
@@ -6304,7 +7170,6 @@ public class EventarcClient implements BackgroundResource {
    * @param googleApiSource Required. The google api source to create.
    * @param googleApiSourceId Required. The user-provided ID to be assigned to the GoogleApiSource.
    *     It should match the format `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> createGoogleApiSourceAsync(
       String parent, GoogleApiSource googleApiSource, String googleApiSourceId) {
@@ -6321,6 +7186,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Create a new GoogleApiSource in a particular project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6328,7 +7203,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateGoogleApiSourceRequest request =
    *       CreateGoogleApiSourceRequest.newBuilder()
@@ -6342,7 +7217,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> createGoogleApiSourceAsync(
       CreateGoogleApiSourceRequest request) {
@@ -6351,7 +7225,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new GoogleApiSource in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGoogleApiSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new GoogleApiSource in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -6360,7 +7243,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateGoogleApiSourceRequest request =
    *       CreateGoogleApiSourceRequest.newBuilder()
@@ -6383,7 +7266,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new GoogleApiSource in a particular project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGoogleApiSourceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Create a new GoogleApiSource in a particular project and location.
    *
    * <p>Sample code:
    *
@@ -6392,7 +7283,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   CreateGoogleApiSourceRequest request =
    *       CreateGoogleApiSourceRequest.newBuilder()
@@ -6417,6 +7308,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single GoogleApiSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6424,7 +7325,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleApiSource googleApiSource = GoogleApiSource.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6437,7 +7338,6 @@ public class EventarcClient implements BackgroundResource {
    * @param updateMask Optional. The fields to be updated; only fields explicitly provided are
    *     updated. If no field mask is provided, all provided fields in the request are updated. To
    *     update all fields, provide a field mask of "&#42;".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> updateGoogleApiSourceAsync(
       GoogleApiSource googleApiSource, FieldMask updateMask) {
@@ -6453,6 +7353,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Update a single GoogleApiSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6460,7 +7370,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleApiSourceRequest request =
    *       UpdateGoogleApiSourceRequest.newBuilder()
@@ -6474,7 +7384,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> updateGoogleApiSourceAsync(
       UpdateGoogleApiSourceRequest request) {
@@ -6483,7 +7392,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single GoogleApiSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGoogleApiSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a single GoogleApiSource.
    *
    * <p>Sample code:
    *
@@ -6492,7 +7410,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleApiSourceRequest request =
    *       UpdateGoogleApiSourceRequest.newBuilder()
@@ -6515,7 +7433,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single GoogleApiSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGoogleApiSourceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Update a single GoogleApiSource.
    *
    * <p>Sample code:
    *
@@ -6524,7 +7450,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   UpdateGoogleApiSourceRequest request =
    *       UpdateGoogleApiSourceRequest.newBuilder()
@@ -6549,6 +7475,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single GoogleApiSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6556,7 +7492,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GoogleApiSourceName name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]");
@@ -6568,10 +7504,9 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the GoogleApiSource to be deleted.
    * @param etag Optional. If provided, the MessageBus will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> deleteGoogleApiSourceAsync(
-      GoogleApiSourceName name, String etag) {
+      @Nullable GoogleApiSourceName name, String etag) {
     DeleteGoogleApiSourceRequest request =
         DeleteGoogleApiSourceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6584,6 +7519,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single GoogleApiSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6591,7 +7536,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   String name =
    *       GoogleApiSourceName.of("[PROJECT]", "[LOCATION]", "[GOOGLE_API_SOURCE]").toString();
@@ -6603,7 +7548,6 @@ public class EventarcClient implements BackgroundResource {
    * @param name Required. The name of the GoogleApiSource to be deleted.
    * @param etag Optional. If provided, the MessageBus will only be deleted if the etag matches the
    *     current etag on the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> deleteGoogleApiSourceAsync(
       String name, String etag) {
@@ -6616,6 +7560,16 @@ public class EventarcClient implements BackgroundResource {
   /**
    * Delete a single GoogleApiSource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6623,7 +7577,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteGoogleApiSourceRequest request =
    *       DeleteGoogleApiSourceRequest.newBuilder()
@@ -6639,7 +7593,6 @@ public class EventarcClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoogleApiSource, OperationMetadata> deleteGoogleApiSourceAsync(
       DeleteGoogleApiSourceRequest request) {
@@ -6648,7 +7601,16 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single GoogleApiSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGoogleApiSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single GoogleApiSource.
    *
    * <p>Sample code:
    *
@@ -6657,7 +7619,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteGoogleApiSourceRequest request =
    *       DeleteGoogleApiSourceRequest.newBuilder()
@@ -6682,7 +7644,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single GoogleApiSource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGoogleApiSourceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EventarcSettings}.
+   *
+   * <p>Delete a single GoogleApiSource.
    *
    * <p>Sample code:
    *
@@ -6691,7 +7661,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   DeleteGoogleApiSourceRequest request =
    *       DeleteGoogleApiSourceRequest.newBuilder()
@@ -6725,7 +7695,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6758,7 +7728,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6782,7 +7752,14 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -6791,7 +7768,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -6830,7 +7807,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = eventarcClient.getLocation(request);
@@ -6846,7 +7823,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -6855,7 +7838,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = eventarcClient.getLocationCallable().futureCall(request);
@@ -6881,7 +7864,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6902,7 +7885,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -6913,7 +7902,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -6943,7 +7932,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -6963,7 +7952,13 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EventarcSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -6973,7 +7968,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -7006,7 +8001,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7026,8 +8021,15 @@ public class EventarcClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EventarcSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -7040,7 +8042,7 @@ public class EventarcClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EventarcClient eventarcClient = EventarcClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -7117,8 +8119,8 @@ public class EventarcClient implements BackgroundResource {
       extends AbstractPage<ListTriggersRequest, ListTriggersResponse, Trigger, ListTriggersPage> {
 
     private ListTriggersPage(
-        PageContext<ListTriggersRequest, ListTriggersResponse, Trigger> context,
-        ListTriggersResponse response) {
+        @Nullable PageContext<ListTriggersRequest, ListTriggersResponse, Trigger> context,
+        @Nullable ListTriggersResponse response) {
       super(context, response);
     }
 
@@ -7128,14 +8130,14 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListTriggersPage createPage(
-        PageContext<ListTriggersRequest, ListTriggersResponse, Trigger> context,
-        ListTriggersResponse response) {
+        @Nullable PageContext<ListTriggersRequest, ListTriggersResponse, Trigger> context,
+        @Nullable ListTriggersResponse response) {
       return new ListTriggersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTriggersPage> createPageAsync(
-        PageContext<ListTriggersRequest, ListTriggersResponse, Trigger> context,
+        @Nullable PageContext<ListTriggersRequest, ListTriggersResponse, Trigger> context,
         ApiFuture<ListTriggersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7149,7 +8151,8 @@ public class EventarcClient implements BackgroundResource {
           ListTriggersPage,
           ListTriggersFixedSizeCollection> {
 
-    private ListTriggersFixedSizeCollection(List<ListTriggersPage> pages, int collectionSize) {
+    private ListTriggersFixedSizeCollection(
+        @Nullable List<ListTriggersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7159,7 +8162,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListTriggersFixedSizeCollection createCollection(
-        List<ListTriggersPage> pages, int collectionSize) {
+        @Nullable List<ListTriggersPage> pages, int collectionSize) {
       return new ListTriggersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7192,8 +8195,8 @@ public class EventarcClient implements BackgroundResource {
       extends AbstractPage<ListChannelsRequest, ListChannelsResponse, Channel, ListChannelsPage> {
 
     private ListChannelsPage(
-        PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
-        ListChannelsResponse response) {
+        @Nullable PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
+        @Nullable ListChannelsResponse response) {
       super(context, response);
     }
 
@@ -7203,14 +8206,14 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListChannelsPage createPage(
-        PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
-        ListChannelsResponse response) {
+        @Nullable PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
+        @Nullable ListChannelsResponse response) {
       return new ListChannelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChannelsPage> createPageAsync(
-        PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
+        @Nullable PageContext<ListChannelsRequest, ListChannelsResponse, Channel> context,
         ApiFuture<ListChannelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7224,7 +8227,8 @@ public class EventarcClient implements BackgroundResource {
           ListChannelsPage,
           ListChannelsFixedSizeCollection> {
 
-    private ListChannelsFixedSizeCollection(List<ListChannelsPage> pages, int collectionSize) {
+    private ListChannelsFixedSizeCollection(
+        @Nullable List<ListChannelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7234,7 +8238,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListChannelsFixedSizeCollection createCollection(
-        List<ListChannelsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelsPage> pages, int collectionSize) {
       return new ListChannelsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7268,8 +8272,8 @@ public class EventarcClient implements BackgroundResource {
           ListProvidersRequest, ListProvidersResponse, Provider, ListProvidersPage> {
 
     private ListProvidersPage(
-        PageContext<ListProvidersRequest, ListProvidersResponse, Provider> context,
-        ListProvidersResponse response) {
+        @Nullable PageContext<ListProvidersRequest, ListProvidersResponse, Provider> context,
+        @Nullable ListProvidersResponse response) {
       super(context, response);
     }
 
@@ -7279,14 +8283,14 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListProvidersPage createPage(
-        PageContext<ListProvidersRequest, ListProvidersResponse, Provider> context,
-        ListProvidersResponse response) {
+        @Nullable PageContext<ListProvidersRequest, ListProvidersResponse, Provider> context,
+        @Nullable ListProvidersResponse response) {
       return new ListProvidersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProvidersPage> createPageAsync(
-        PageContext<ListProvidersRequest, ListProvidersResponse, Provider> context,
+        @Nullable PageContext<ListProvidersRequest, ListProvidersResponse, Provider> context,
         ApiFuture<ListProvidersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7300,7 +8304,8 @@ public class EventarcClient implements BackgroundResource {
           ListProvidersPage,
           ListProvidersFixedSizeCollection> {
 
-    private ListProvidersFixedSizeCollection(List<ListProvidersPage> pages, int collectionSize) {
+    private ListProvidersFixedSizeCollection(
+        @Nullable List<ListProvidersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7310,7 +8315,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListProvidersFixedSizeCollection createCollection(
-        List<ListProvidersPage> pages, int collectionSize) {
+        @Nullable List<ListProvidersPage> pages, int collectionSize) {
       return new ListProvidersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7349,10 +8354,11 @@ public class EventarcClient implements BackgroundResource {
           ListChannelConnectionsPage> {
 
     private ListChannelConnectionsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelConnectionsRequest, ListChannelConnectionsResponse, ChannelConnection>
             context,
-        ListChannelConnectionsResponse response) {
+        @Nullable ListChannelConnectionsResponse response) {
       super(context, response);
     }
 
@@ -7362,16 +8368,18 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListChannelConnectionsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelConnectionsRequest, ListChannelConnectionsResponse, ChannelConnection>
             context,
-        ListChannelConnectionsResponse response) {
+        @Nullable ListChannelConnectionsResponse response) {
       return new ListChannelConnectionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChannelConnectionsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelConnectionsRequest, ListChannelConnectionsResponse, ChannelConnection>
             context,
         ApiFuture<ListChannelConnectionsResponse> futureResponse) {
@@ -7388,7 +8396,7 @@ public class EventarcClient implements BackgroundResource {
           ListChannelConnectionsFixedSizeCollection> {
 
     private ListChannelConnectionsFixedSizeCollection(
-        List<ListChannelConnectionsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelConnectionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7398,7 +8406,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListChannelConnectionsFixedSizeCollection createCollection(
-        List<ListChannelConnectionsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelConnectionsPage> pages, int collectionSize) {
       return new ListChannelConnectionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7432,8 +8440,9 @@ public class EventarcClient implements BackgroundResource {
           ListMessageBusesRequest, ListMessageBusesResponse, MessageBus, ListMessageBusesPage> {
 
     private ListMessageBusesPage(
-        PageContext<ListMessageBusesRequest, ListMessageBusesResponse, MessageBus> context,
-        ListMessageBusesResponse response) {
+        @Nullable PageContext<ListMessageBusesRequest, ListMessageBusesResponse, MessageBus>
+            context,
+        @Nullable ListMessageBusesResponse response) {
       super(context, response);
     }
 
@@ -7443,14 +8452,16 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListMessageBusesPage createPage(
-        PageContext<ListMessageBusesRequest, ListMessageBusesResponse, MessageBus> context,
-        ListMessageBusesResponse response) {
+        @Nullable PageContext<ListMessageBusesRequest, ListMessageBusesResponse, MessageBus>
+            context,
+        @Nullable ListMessageBusesResponse response) {
       return new ListMessageBusesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMessageBusesPage> createPageAsync(
-        PageContext<ListMessageBusesRequest, ListMessageBusesResponse, MessageBus> context,
+        @Nullable PageContext<ListMessageBusesRequest, ListMessageBusesResponse, MessageBus>
+            context,
         ApiFuture<ListMessageBusesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7465,7 +8476,7 @@ public class EventarcClient implements BackgroundResource {
           ListMessageBusesFixedSizeCollection> {
 
     private ListMessageBusesFixedSizeCollection(
-        List<ListMessageBusesPage> pages, int collectionSize) {
+        @Nullable List<ListMessageBusesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7475,7 +8486,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListMessageBusesFixedSizeCollection createCollection(
-        List<ListMessageBusesPage> pages, int collectionSize) {
+        @Nullable List<ListMessageBusesPage> pages, int collectionSize) {
       return new ListMessageBusesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7513,9 +8524,10 @@ public class EventarcClient implements BackgroundResource {
           ListMessageBusEnrollmentsPage> {
 
     private ListMessageBusEnrollmentsPage(
-        PageContext<ListMessageBusEnrollmentsRequest, ListMessageBusEnrollmentsResponse, String>
+        @Nullable
+            PageContext<ListMessageBusEnrollmentsRequest, ListMessageBusEnrollmentsResponse, String>
             context,
-        ListMessageBusEnrollmentsResponse response) {
+        @Nullable ListMessageBusEnrollmentsResponse response) {
       super(context, response);
     }
 
@@ -7525,15 +8537,17 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListMessageBusEnrollmentsPage createPage(
-        PageContext<ListMessageBusEnrollmentsRequest, ListMessageBusEnrollmentsResponse, String>
+        @Nullable
+            PageContext<ListMessageBusEnrollmentsRequest, ListMessageBusEnrollmentsResponse, String>
             context,
-        ListMessageBusEnrollmentsResponse response) {
+        @Nullable ListMessageBusEnrollmentsResponse response) {
       return new ListMessageBusEnrollmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMessageBusEnrollmentsPage> createPageAsync(
-        PageContext<ListMessageBusEnrollmentsRequest, ListMessageBusEnrollmentsResponse, String>
+        @Nullable
+            PageContext<ListMessageBusEnrollmentsRequest, ListMessageBusEnrollmentsResponse, String>
             context,
         ApiFuture<ListMessageBusEnrollmentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7549,7 +8563,7 @@ public class EventarcClient implements BackgroundResource {
           ListMessageBusEnrollmentsFixedSizeCollection> {
 
     private ListMessageBusEnrollmentsFixedSizeCollection(
-        List<ListMessageBusEnrollmentsPage> pages, int collectionSize) {
+        @Nullable List<ListMessageBusEnrollmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7559,7 +8573,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListMessageBusEnrollmentsFixedSizeCollection createCollection(
-        List<ListMessageBusEnrollmentsPage> pages, int collectionSize) {
+        @Nullable List<ListMessageBusEnrollmentsPage> pages, int collectionSize) {
       return new ListMessageBusEnrollmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7593,8 +8607,8 @@ public class EventarcClient implements BackgroundResource {
           ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment, ListEnrollmentsPage> {
 
     private ListEnrollmentsPage(
-        PageContext<ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment> context,
-        ListEnrollmentsResponse response) {
+        @Nullable PageContext<ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment> context,
+        @Nullable ListEnrollmentsResponse response) {
       super(context, response);
     }
 
@@ -7604,14 +8618,14 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListEnrollmentsPage createPage(
-        PageContext<ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment> context,
-        ListEnrollmentsResponse response) {
+        @Nullable PageContext<ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment> context,
+        @Nullable ListEnrollmentsResponse response) {
       return new ListEnrollmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEnrollmentsPage> createPageAsync(
-        PageContext<ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment> context,
+        @Nullable PageContext<ListEnrollmentsRequest, ListEnrollmentsResponse, Enrollment> context,
         ApiFuture<ListEnrollmentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7626,7 +8640,7 @@ public class EventarcClient implements BackgroundResource {
           ListEnrollmentsFixedSizeCollection> {
 
     private ListEnrollmentsFixedSizeCollection(
-        List<ListEnrollmentsPage> pages, int collectionSize) {
+        @Nullable List<ListEnrollmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7636,7 +8650,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListEnrollmentsFixedSizeCollection createCollection(
-        List<ListEnrollmentsPage> pages, int collectionSize) {
+        @Nullable List<ListEnrollmentsPage> pages, int collectionSize) {
       return new ListEnrollmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7670,8 +8684,8 @@ public class EventarcClient implements BackgroundResource {
           ListPipelinesRequest, ListPipelinesResponse, Pipeline, ListPipelinesPage> {
 
     private ListPipelinesPage(
-        PageContext<ListPipelinesRequest, ListPipelinesResponse, Pipeline> context,
-        ListPipelinesResponse response) {
+        @Nullable PageContext<ListPipelinesRequest, ListPipelinesResponse, Pipeline> context,
+        @Nullable ListPipelinesResponse response) {
       super(context, response);
     }
 
@@ -7681,14 +8695,14 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListPipelinesPage createPage(
-        PageContext<ListPipelinesRequest, ListPipelinesResponse, Pipeline> context,
-        ListPipelinesResponse response) {
+        @Nullable PageContext<ListPipelinesRequest, ListPipelinesResponse, Pipeline> context,
+        @Nullable ListPipelinesResponse response) {
       return new ListPipelinesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPipelinesPage> createPageAsync(
-        PageContext<ListPipelinesRequest, ListPipelinesResponse, Pipeline> context,
+        @Nullable PageContext<ListPipelinesRequest, ListPipelinesResponse, Pipeline> context,
         ApiFuture<ListPipelinesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7702,7 +8716,8 @@ public class EventarcClient implements BackgroundResource {
           ListPipelinesPage,
           ListPipelinesFixedSizeCollection> {
 
-    private ListPipelinesFixedSizeCollection(List<ListPipelinesPage> pages, int collectionSize) {
+    private ListPipelinesFixedSizeCollection(
+        @Nullable List<ListPipelinesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7712,7 +8727,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListPipelinesFixedSizeCollection createCollection(
-        List<ListPipelinesPage> pages, int collectionSize) {
+        @Nullable List<ListPipelinesPage> pages, int collectionSize) {
       return new ListPipelinesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7750,9 +8765,10 @@ public class EventarcClient implements BackgroundResource {
           ListGoogleApiSourcesPage> {
 
     private ListGoogleApiSourcesPage(
-        PageContext<ListGoogleApiSourcesRequest, ListGoogleApiSourcesResponse, GoogleApiSource>
+        @Nullable
+            PageContext<ListGoogleApiSourcesRequest, ListGoogleApiSourcesResponse, GoogleApiSource>
             context,
-        ListGoogleApiSourcesResponse response) {
+        @Nullable ListGoogleApiSourcesResponse response) {
       super(context, response);
     }
 
@@ -7762,15 +8778,17 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListGoogleApiSourcesPage createPage(
-        PageContext<ListGoogleApiSourcesRequest, ListGoogleApiSourcesResponse, GoogleApiSource>
+        @Nullable
+            PageContext<ListGoogleApiSourcesRequest, ListGoogleApiSourcesResponse, GoogleApiSource>
             context,
-        ListGoogleApiSourcesResponse response) {
+        @Nullable ListGoogleApiSourcesResponse response) {
       return new ListGoogleApiSourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGoogleApiSourcesPage> createPageAsync(
-        PageContext<ListGoogleApiSourcesRequest, ListGoogleApiSourcesResponse, GoogleApiSource>
+        @Nullable
+            PageContext<ListGoogleApiSourcesRequest, ListGoogleApiSourcesResponse, GoogleApiSource>
             context,
         ApiFuture<ListGoogleApiSourcesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7786,7 +8804,7 @@ public class EventarcClient implements BackgroundResource {
           ListGoogleApiSourcesFixedSizeCollection> {
 
     private ListGoogleApiSourcesFixedSizeCollection(
-        List<ListGoogleApiSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListGoogleApiSourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7796,7 +8814,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListGoogleApiSourcesFixedSizeCollection createCollection(
-        List<ListGoogleApiSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListGoogleApiSourcesPage> pages, int collectionSize) {
       return new ListGoogleApiSourcesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7830,8 +8848,8 @@ public class EventarcClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -7841,14 +8859,14 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7862,7 +8880,8 @@ public class EventarcClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7872,7 +8891,7 @@ public class EventarcClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

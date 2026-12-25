@@ -22,6 +22,10 @@ import com.google.cloud.auditmanager.v1.AuditManagerClient;
 import com.google.cloud.auditmanager.v1.AuditReport;
 import com.google.cloud.auditmanager.v1.GenerateAuditReportRequest;
 import com.google.cloud.auditmanager.v1.OperationMetadata;
+import com.google.cloud.auditmanager.v1.ParameterOverrides;
+import com.google.cloud.auditmanager.v1.ReportExportFormat;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 public class AsyncGenerateAuditReportLRO {
 
@@ -34,13 +38,16 @@ public class AsyncGenerateAuditReportLRO {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
       GenerateAuditReportRequest request =
           GenerateAuditReportRequest.newBuilder()
               .setScope("scope109264468")
               .setComplianceStandard("complianceStandard-1534269448")
               .setComplianceFramework("complianceFramework-1808314333")
+              .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+              .setValidateOnly(true)
+              .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
               .build();
       OperationFuture<AuditReport, OperationMetadata> future =
           auditManagerClient.generateAuditReportOperationCallable().futureCall(request);

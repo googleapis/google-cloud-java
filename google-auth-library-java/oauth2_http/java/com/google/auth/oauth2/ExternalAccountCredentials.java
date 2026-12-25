@@ -55,7 +55,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.regex.Pattern;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Base external account credentials class.
@@ -63,13 +64,15 @@ import javax.annotation.Nullable;
  * <p>Handles initializing external credentials, calls to the Security Token Service, and service
  * account impersonation.
  */
+@NullMarked
 public abstract class ExternalAccountCredentials extends GoogleCredentials {
 
   private static final long serialVersionUID = 8049126194174465023L;
 
   static final String EXECUTABLE_SOURCE_KEY = "executable";
 
-  static final String DEFAULT_TOKEN_URL = "https://sts.{UNIVERSE_DOMAIN}/v1/token";
+  static final String DEFAULT_STS_TOKEN_URL_FORMAT = "https://sts.%s/v1/token";
+  static final String DEFAULT_MTLS_STS_TOKEN_URL_FORMAT = "https://sts.mtls.%s/v1/token";
   static final String PROGRAMMATIC_METRICS_HEADER_VALUE = "programmatic";
 
   private final String transportFactoryClassName;
@@ -81,22 +84,23 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   private final ServiceAccountImpersonationOptions serviceAccountImpersonationOptions;
   private ExternalAccountMetricsHandler metricsHandler;
 
-  @Nullable private final String tokenInfoUrl;
-  @Nullable private final String serviceAccountImpersonationUrl;
-  @Nullable private final String clientId;
-  @Nullable private final String clientSecret;
+  private final @Nullable String tokenInfoUrl;
+  private final @Nullable String serviceAccountImpersonationUrl;
+  private final @Nullable String targetServiceAccountEmail;
+  private final @Nullable String clientId;
+  private final @Nullable String clientSecret;
 
   // This is used for Workforce Pools. It is passed to the Security Token Service during token
   // exchange in the `options` param and will be embedded in the token by the Security Token
   // Service.
-  @Nullable private final String workforcePoolUserProject;
+  private final @Nullable String workforcePoolUserProject;
 
-  protected transient HttpTransportFactory transportFactory;
+  protected transient volatile HttpTransportFactory transportFactory;
 
-  @Nullable protected ImpersonatedCredentials impersonatedCredentials;
+  protected transient volatile @Nullable ImpersonatedCredentials impersonatedCredentials;
 
-  private EnvironmentProvider environmentProvider;
-  private PropertyProvider propertyProvider;
+  private final EnvironmentProvider environmentProvider;
+  private final PropertyProvider propertyProvider;
 
   /**
    * Constructor with minimum identifying information and custom HTTP transport. Does not support
@@ -109,7 +113,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    *     token exchange spec. Indicates the type of the security token in the credential file
    * @param tokenUrl the Security Token Service token exchange endpoint
    * @param tokenInfoUrl the endpoint used to retrieve account related information. Required for
-   *     gCloud session account identification.
+   *     gcloud session account identification.
    * @param credentialSource the external credential source
    * @param serviceAccountImpersonationUrl the URL for the service account impersonation request.
    *     This URL is required for some APIs. If this URL is not available, the access token from the
@@ -120,7 +124,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    * @param scopes the scopes to request during the authorization grant. May be null.
    */
   protected ExternalAccountCredentials(
-      HttpTransportFactory transportFactory,
+      @Nullable HttpTransportFactory transportFactory,
       String audience,
       String subjectTokenType,
       String tokenUrl,
@@ -157,7 +161,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    *     token exchange spec. Indicates the type of the security token in the credential file
    * @param tokenUrl the Security Token Service token exchange endpoint
    * @param tokenInfoUrl the endpoint used to retrieve account related information. Required for
-   *     gCloud session account identification.
+   *     gcloud session account identification.
    * @param credentialSource the external credential source
    * @param serviceAccountImpersonationUrl the URL for the service account impersonation request.
    *     This URL is required for some APIs. If this URL is not available, the access token from the
@@ -170,7 +174,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    *     SystemEnvironmentProvider}.
    */
   protected ExternalAccountCredentials(
-      HttpTransportFactory transportFactory,
+      @Nullable HttpTransportFactory transportFactory,
       String audience,
       String subjectTokenType,
       String tokenUrl,
@@ -194,6 +198,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     this.credentialSource = checkNotNull(credentialSource);
     this.tokenInfoUrl = tokenInfoUrl;
     this.serviceAccountImpersonationUrl = serviceAccountImpersonationUrl;
+    this.targetServiceAccountEmail = null;
     this.clientId = clientId;
     this.clientSecret = clientSecret;
     this.scopes =
@@ -234,11 +239,14 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     this.credentialSource = builder.credentialSource;
     this.tokenInfoUrl = builder.tokenInfoUrl;
     this.serviceAccountImpersonationUrl = builder.serviceAccountImpersonationUrl;
+    this.targetServiceAccountEmail = builder.targetServiceAccountEmail;
     this.clientId = builder.clientId;
     this.clientSecret = builder.clientSecret;
 
+    // Precedence: an explicit or non-default custom tokenUrl always takes priority. Otherwise, when
+    // builder.tokenUrl is null, compute the default STS URL from the final universe domain.
     if (builder.tokenUrl == null) {
-      this.tokenUrl = DEFAULT_TOKEN_URL.replace("{UNIVERSE_DOMAIN}", this.getUniverseDomain());
+      this.tokenUrl = String.format(builder.defaultTokenUrlFormat, this.getUniverseDomain());
     } else {
       this.tokenUrl = builder.tokenUrl;
     }
@@ -263,7 +271,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     this.workforcePoolUserProject = builder.workforcePoolUserProject;
     if (workforcePoolUserProject != null && !isWorkforcePoolConfiguration()) {
       throw new IllegalArgumentException(
-          "The workforce_pool_user_project parameter should only be provided for a Workforce Pool configuration.");
+          "The workforce_pool_user_project parameter should only be provided for a Workforce Pool"
+              + " configuration.");
     }
 
     validateTokenUrl(tokenUrl);
@@ -279,31 +288,30 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     this.name = GoogleCredentialsInfo.EXTERNAL_ACCOUNT_CREDENTIALS.getCredentialName();
   }
 
-  ImpersonatedCredentials buildImpersonatedCredentials() {
+  @Nullable ImpersonatedCredentials buildImpersonatedCredentials() {
     if (serviceAccountImpersonationUrl == null) {
       return null;
     }
-    // Create a copy of this instance without service account impersonation.
-    ExternalAccountCredentials sourceCredentials;
-    if (this instanceof AwsCredentials) {
-      sourceCredentials =
-          AwsCredentials.newBuilder((AwsCredentials) this)
-              .setServiceAccountImpersonationUrl(null)
-              .build();
-    } else if (this instanceof PluggableAuthCredentials) {
-      sourceCredentials =
-          PluggableAuthCredentials.newBuilder((PluggableAuthCredentials) this)
-              .setServiceAccountImpersonationUrl(null)
-              .build();
-    } else {
-      sourceCredentials =
-          IdentityPoolCredentials.newBuilder((IdentityPoolCredentials) this)
-              .setServiceAccountImpersonationUrl(null)
-              .build();
-    }
-
     String targetPrincipal =
         ImpersonatedCredentials.extractTargetPrincipal(serviceAccountImpersonationUrl);
+    // Create a copy of this instance without service account impersonation.
+    ExternalAccountCredentials.Builder sourceBuilder;
+    if (this instanceof AwsCredentials) {
+      sourceBuilder = AwsCredentials.newBuilder((AwsCredentials) this);
+    } else if (this instanceof PluggableAuthCredentials) {
+      sourceBuilder = PluggableAuthCredentials.newBuilder((PluggableAuthCredentials) this);
+    } else {
+      sourceBuilder = IdentityPoolCredentials.newBuilder((IdentityPoolCredentials) this);
+    }
+    // The intermediate STS access token on sourceCredentials is used to authenticate to the IAM
+    // Credentials generateAccessToken endpoint, which requires the cloud-platform scope (whereas
+    // this.scopes are passed to ImpersonatedCredentials below for the final impersonated token).
+    sourceBuilder
+        .setServiceAccountImpersonationUrl(null)
+        .setScopes(Collections.singletonList(OAuth2Utils.CLOUD_PLATFORM_SCOPE));
+    sourceBuilder.targetServiceAccountEmail = targetPrincipal;
+    sourceBuilder.setAccessToken(null);
+    ExternalAccountCredentials sourceCredentials = sourceBuilder.build();
     return ImpersonatedCredentials.newBuilder()
         .setSourceCredentials(sourceCredentials)
         .setHttpTransportFactory(transportFactory)
@@ -346,7 +354,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   }
 
   @Override
-  public Map<String, List<String>> getRequestMetadata(URI uri) throws IOException {
+  public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
     Map<String, List<String>> requestMetadata = super.getRequestMetadata(uri);
     return addQuotaProjectIdToRequestMetadata(quotaProjectId, requestMetadata);
   }
@@ -354,14 +362,15 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   /**
    * Returns credentials defined by a JSON file stream.
    *
-   * <p>Returns {@link IdentityPoolCredentials} or {@link AwsCredentials}.
+   * <p>Returns {@link IdentityPoolCredentials}, {@link AwsCredentials}, or {@link
+   * PluggableAuthCredentials}.
    *
    * <p>Important: If you accept a credential configuration (credential JSON/File/Stream) from an
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @return the credential defined by the credentialsStream
@@ -375,14 +384,15 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   /**
    * Returns credentials defined by a JSON file stream.
    *
-   * <p>Returns a {@link IdentityPoolCredentials} or {@link AwsCredentials}.
+   * <p>Returns {@link IdentityPoolCredentials}, {@link AwsCredentials}, or {@link
+   * PluggableAuthCredentials}.
    *
    * <p>Important: If you accept a credential configuration (credential JSON/File/Stream) from an
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @param transportFactory the HTTP transport factory used to create the transport to get access
@@ -411,14 +421,14 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
   }
 
   /**
-   * Returns external account credentials defined by JSON using the format generated by gCloud.
+   * Returns external account credentials defined by JSON using the format generated by gcloud.
    *
    * <p>Important: If you accept a credential configuration (credential JSON/File/Stream) from an
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@link <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param json a map from the JSON representing the credentials
    * @param transportFactory HTTP transport factory, creates the transport used to get access tokens
@@ -429,6 +439,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
       Map<String, Object> json, HttpTransportFactory transportFactory) {
     String audience = (String) json.get("audience");
     String subjectTokenType = (String) json.get("subject_token_type");
+    String actorTokenType = (String) json.get("actor_token_type");
     String tokenUrl = (String) json.get("token_url");
 
     Map<String, Object> credentialSourceMap = (Map<String, Object>) json.get("credential_source");
@@ -446,7 +457,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
         getOptional(json, "service_account_impersonation", Map.class);
 
     if (impersonationOptionsMap == null) {
-      impersonationOptionsMap = new HashMap<String, Object>();
+      impersonationOptionsMap = new HashMap<>();
     }
 
     if (isAwsCredential(credentialSourceMap)) {
@@ -485,6 +496,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
         .setHttpTransportFactory(transportFactory)
         .setAudience(audience)
         .setSubjectTokenType(subjectTokenType)
+        .setActorTokenType(actorTokenType)
         .setTokenUrl(tokenUrl)
         .setTokenInfoUrl(tokenInfoUrl)
         .setCredentialSource(new IdentityPoolCredentialSource(credentialSourceMap))
@@ -498,7 +510,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
         .build();
   }
 
-  private static <T> T getOptional(Map<String, Object> json, String fieldName, Class<T> clazz) {
+  private static <T> @Nullable T getOptional(
+      Map<String, Object> json, String fieldName, Class<T> clazz) {
     Object value = json.get(fieldName);
     if (value == null || Data.isNull(value)) {
       return null;
@@ -516,8 +529,21 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
         && ((String) credentialSource.get("environment_id")).startsWith("aws");
   }
 
-  private boolean shouldBuildImpersonatedCredential() {
-    return this.serviceAccountImpersonationUrl != null && this.impersonatedCredentials == null;
+  @Nullable ImpersonatedCredentials getImpersonatedCredentials() {
+    if (this.serviceAccountImpersonationUrl == null) {
+      return null;
+    }
+    ImpersonatedCredentials local = this.impersonatedCredentials;
+    if (local == null) {
+      synchronized (this) {
+        local = this.impersonatedCredentials;
+        if (local == null) {
+          local = this.buildImpersonatedCredentials();
+          this.impersonatedCredentials = local;
+        }
+      }
+    }
+    return local;
   }
 
   /**
@@ -529,17 +555,34 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
    */
   protected AccessToken exchangeExternalCredentialForAccessToken(
       StsTokenExchangeRequest stsTokenExchangeRequest) throws IOException {
+    return exchangeExternalCredentialForAccessToken(stsTokenExchangeRequest, this.transportFactory);
+  }
+
+  /**
+   * Exchanges the external credential for a Google Cloud access token using the specified transport
+   * factory. This overload allows callers to provide a per-cycle transport factory, for example one
+   * pinned to a specific mTLS certificate.
+   *
+   * @param stsTokenExchangeRequest the Security Token Service token exchange request
+   * @param cycleTransportFactory the HTTP transport factory to use for this exchange
+   * @return the access token returned by the Security Token Service
+   * @throws OAuthException if the call to the Security Token Service fails
+   */
+  protected AccessToken exchangeExternalCredentialForAccessToken(
+      StsTokenExchangeRequest stsTokenExchangeRequest, HttpTransportFactory cycleTransportFactory)
+      throws IOException {
     // Handle service account impersonation if necessary.
-    if (this.shouldBuildImpersonatedCredential()) {
-      this.impersonatedCredentials = this.buildImpersonatedCredentials();
-    }
-    if (this.impersonatedCredentials != null) {
-      return this.impersonatedCredentials.refreshAccessToken();
+    ImpersonatedCredentials impersonated = getImpersonatedCredentials();
+    if (impersonated != null) {
+      return impersonated.refreshAccessToken(
+          cycleTransportFactory == this.transportFactory ? null : cycleTransportFactory);
     }
 
     StsRequestHandler.Builder requestHandler =
         StsRequestHandler.newBuilder(
-            tokenUrl, stsTokenExchangeRequest, transportFactory.create().createRequestFactory());
+            tokenUrl,
+            stsTokenExchangeRequest,
+            cycleTransportFactory.create().createRequestFactory());
 
     // If this credential was initialized with a Workforce configuration then the
     // workforcePoolUserProject must be passed to the Security Token Service via the internal
@@ -589,7 +632,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     return tokenUrl;
   }
 
-  public String getTokenInfoUrl() {
+  public @Nullable String getTokenInfoUrl() {
     return tokenInfoUrl;
   }
 
@@ -604,44 +647,37 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     transportFactory = newInstance(transportFactoryClassName);
   }
 
-  @Nullable
-  public String getServiceAccountImpersonationUrl() {
+  public @Nullable String getServiceAccountImpersonationUrl() {
     return serviceAccountImpersonationUrl;
   }
 
   /**
    * @return The service account email to be impersonated, if available
    */
-  @Nullable
-  public String getServiceAccountEmail() {
+  public @Nullable String getServiceAccountEmail() {
     if (serviceAccountImpersonationUrl == null || serviceAccountImpersonationUrl.isEmpty()) {
-      return null;
+      return targetServiceAccountEmail;
     }
     return ImpersonatedCredentials.extractTargetPrincipal(serviceAccountImpersonationUrl);
   }
 
-  @Nullable
-  public String getClientId() {
+  public @Nullable String getClientId() {
     return clientId;
   }
 
-  @Nullable
-  public String getClientSecret() {
+  public @Nullable String getClientSecret() {
     return clientSecret;
   }
 
-  @Nullable
-  public Collection<String> getScopes() {
+  public @Nullable Collection<String> getScopes() {
     return scopes;
   }
 
-  @Nullable
-  public String getWorkforcePoolUserProject() {
+  public @Nullable String getWorkforcePoolUserProject() {
     return workforcePoolUserProject;
   }
 
-  @Nullable
-  public ServiceAccountImpersonationOptions getServiceAccountImpersonationOptions() {
+  public @Nullable ServiceAccountImpersonationOptions getServiceAccountImpersonationOptions() {
     return serviceAccountImpersonationOptions;
   }
 
@@ -692,13 +728,9 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
 
     // Scheme must be https and host must not be null.
-    if (uri.getScheme() == null
-        || uri.getHost() == null
-        || !"https".equals(uri.getScheme().toLowerCase(Locale.US))) {
-      return false;
-    }
-
-    return true;
+    return uri.getScheme() != null
+        && uri.getHost() != null
+        && "https".equals(uri.getScheme().toLowerCase(Locale.US));
   }
 
   /**
@@ -763,31 +795,58 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
   }
 
+  /**
+   * Checks whether {@code tokenUrl} matches the standard or mTLS default STS URL for {@code
+   * universeDomain} and returns its format string, or {@code null} if it is a custom override.
+   *
+   * <p>Built credentials only store the resolved {@code tokenUrl}, so {@code
+   * Builder(ExternalAccountCredentials)} uses this check to decide whether {@code
+   * toBuilder().setUniverseDomain(...)} should recompute the default (preserving standard vs. mTLS)
+   * or leave a custom URL pinned.
+   */
+  private static @Nullable String matchingDefaultTokenUrlFormat(
+      String tokenUrl, String universeDomain) {
+    if (String.format(DEFAULT_STS_TOKEN_URL_FORMAT, universeDomain).equals(tokenUrl)) {
+      return DEFAULT_STS_TOKEN_URL_FORMAT;
+    }
+    if (String.format(DEFAULT_MTLS_STS_TOKEN_URL_FORMAT, universeDomain).equals(tokenUrl)) {
+      return DEFAULT_MTLS_STS_TOKEN_URL_FORMAT;
+    }
+    return null;
+  }
+
   /** Base builder for external account credentials. */
   public abstract static class Builder extends GoogleCredentials.Builder {
 
-    protected String audience;
-    protected String subjectTokenType;
-    protected String tokenUrl;
-    protected String tokenInfoUrl;
-    protected CredentialSource credentialSource;
-    protected EnvironmentProvider environmentProvider;
-    protected PropertyProvider propertyProvider;
-    protected HttpTransportFactory transportFactory;
+    protected @Nullable String audience;
+    protected @Nullable String subjectTokenType;
+    protected @Nullable String tokenUrl;
+    // Format used when tokenUrl is null at build() time. Fresh builders default to the standard
+    // (non-mTLS) STS endpoint. Builder(ExternalAccountCredentials) overrides this to
+    // DEFAULT_MTLS_STS_TOKEN_URL_FORMAT when copying a credential with a default mTLS STS URL so
+    // toBuilder() preserves mTLS across universe changes.
+    private String defaultTokenUrlFormat = DEFAULT_STS_TOKEN_URL_FORMAT;
+    protected @Nullable String tokenInfoUrl;
+    protected @Nullable CredentialSource credentialSource;
+    protected @Nullable EnvironmentProvider environmentProvider;
+    protected @Nullable PropertyProvider propertyProvider;
+    protected @Nullable HttpTransportFactory transportFactory;
 
-    @Nullable protected String serviceAccountImpersonationUrl;
-    @Nullable protected String clientId;
-    @Nullable protected String clientSecret;
-    @Nullable protected Collection<String> scopes;
-    @Nullable protected String workforcePoolUserProject;
-    @Nullable protected ServiceAccountImpersonationOptions serviceAccountImpersonationOptions;
+    protected @Nullable String serviceAccountImpersonationUrl;
+    private @Nullable String targetServiceAccountEmail;
+    protected @Nullable String clientId;
+    protected @Nullable String clientSecret;
+    protected @Nullable Collection<String> scopes;
+    protected @Nullable String workforcePoolUserProject;
+    protected @Nullable ServiceAccountImpersonationOptions serviceAccountImpersonationOptions;
 
-    /* The field is not being used and value not set. Superseded by the same field in the
-    {@link GoogleCredentials.Builder}.
-    */
-    @Nullable @Deprecated protected String universeDomain;
+    /**
+     * @deprecated The field is not being used and value not set. Superseded by the same field in
+     *     the {@link GoogleCredentials.Builder}.
+     */
+    @Deprecated protected @Nullable String universeDomain;
 
-    @Nullable protected ExternalAccountMetricsHandler metricsHandler;
+    protected @Nullable ExternalAccountMetricsHandler metricsHandler;
 
     protected Builder() {}
 
@@ -796,9 +855,25 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
       this.transportFactory = credentials.transportFactory;
       this.audience = credentials.audience;
       this.subjectTokenType = credentials.subjectTokenType;
-      this.tokenUrl = credentials.tokenUrl;
+      // Built credentials always have tokenUrl populated, either with a custom override or with the
+      // standard or mTLS default STS URL for credentials.getUniverseDomain() (from builder defaults
+      // or gcloud JSON). Clear tokenUrl to null and keep the matching format when it equals one of
+      // those universe defaults so toBuilder().setUniverseDomain(...) recomputes it. Any custom
+      // tokenUrl stays non-null and keeps priority over universeDomain, as do explicit
+      // setTokenUrl() calls.
+      String matchedFormat =
+          matchingDefaultTokenUrlFormat(credentials.tokenUrl, credentials.getUniverseDomain());
+      if (matchedFormat != null) {
+        this.tokenUrl = null;
+        this.defaultTokenUrlFormat = matchedFormat;
+      } else {
+        this.tokenUrl = credentials.tokenUrl;
+      }
       this.tokenInfoUrl = credentials.tokenInfoUrl;
+      // Intentionally preserved verbatim as an explicit full-URL override (consistent with
+      // ImpersonatedCredentials.iamEndpointOverride and sibling auth libraries).
       this.serviceAccountImpersonationUrl = credentials.serviceAccountImpersonationUrl;
+      this.targetServiceAccountEmail = credentials.targetServiceAccountEmail;
       this.credentialSource = credentials.credentialSource;
       this.clientId = credentials.clientId;
       this.clientSecret = credentials.clientSecret;
@@ -862,7 +937,8 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
     }
 
     /**
-     * Sets the Security Token Service token exchange endpoint.
+     * Sets the Security Token Service token exchange endpoint. When set, this custom URL takes
+     * precedence over the default URL derived from {@code universeDomain}.
      *
      * @param tokenUrl the Security Token Service token exchange url to set
      * @return this {@code Builder} object
@@ -894,13 +970,15 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
      * @return this {@code Builder} object
      */
     @CanIgnoreReturnValue
-    public Builder setServiceAccountImpersonationUrl(String serviceAccountImpersonationUrl) {
+    public Builder setServiceAccountImpersonationUrl(
+        @Nullable String serviceAccountImpersonationUrl) {
       this.serviceAccountImpersonationUrl = serviceAccountImpersonationUrl;
+      this.targetServiceAccountEmail = null;
       return this;
     }
 
     /**
-     * Sets the optional endpoint used to retrieve account related information. Required for gCloud
+     * Sets the optional endpoint used to retrieve account related information. Required for gcloud
      * session account identification.
      *
      * @param tokenInfoUrl the token info url to set
@@ -920,7 +998,7 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
      */
     @Override
     @CanIgnoreReturnValue
-    public Builder setQuotaProjectId(String quotaProjectId) {
+    public Builder setQuotaProjectId(@Nullable String quotaProjectId) {
       super.setQuotaProjectId(quotaProjectId);
       return this;
     }
@@ -982,8 +1060,9 @@ public abstract class ExternalAccountCredentials extends GoogleCredentials {
      * @return this {@code Builder} object
      */
     @CanIgnoreReturnValue
-    public Builder setServiceAccountImpersonationOptions(Map<String, Object> optionsMap) {
-      this.serviceAccountImpersonationOptions = new ServiceAccountImpersonationOptions(optionsMap);
+    public Builder setServiceAccountImpersonationOptions(@Nullable Map<String, Object> optionsMap) {
+      this.serviceAccountImpersonationOptions =
+          optionsMap == null ? null : new ServiceAccountImpersonationOptions(optionsMap);
       return this;
     }
 

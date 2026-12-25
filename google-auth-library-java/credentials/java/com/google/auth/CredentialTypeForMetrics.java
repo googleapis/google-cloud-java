@@ -31,6 +31,8 @@
 
 package com.google.auth;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Defines the different types of credentials that can be used for metrics.
  *
@@ -40,10 +42,9 @@ package com.google.auth;
  * <p>Credentials with type {@code CredentialTypeForMetrics.DO_NOT_SEND} is default value for
  * credential implementations that do not set type specifically. It is not expected to send metrics.
  *
- * <p>
- *
  * @see #getLabel()
  */
+@NullMarked
 public enum CredentialTypeForMetrics {
   USER_CREDENTIALS("u"),
   SERVICE_ACCOUNT_CREDENTIALS_AT("sa"),

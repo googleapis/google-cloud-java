@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
  *     DnsThreatDetectorServiceClient.create()) {
  *   DnsThreatDetectorName name =
@@ -251,8 +252,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DnsThreatDetectorServiceSettings to create(). For example:
@@ -264,13 +266,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DnsThreatDetectorServiceSettings dnsThreatDetectorServiceSettings =
  *     DnsThreatDetectorServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
  *     DnsThreatDetectorServiceClient.create(dnsThreatDetectorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dnsThreatDetectorServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -280,11 +285,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DnsThreatDetectorServiceSettings dnsThreatDetectorServiceSettings =
  *     DnsThreatDetectorServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
  *     DnsThreatDetectorServiceClient.create(dnsThreatDetectorServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dnsThreatDetectorServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -292,7 +300,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DnsThreatDetectorServiceClient implements BackgroundResource {
-  private final DnsThreatDetectorServiceSettings settings;
+  private final @Nullable DnsThreatDetectorServiceSettings settings;
   private final DnsThreatDetectorServiceStub stub;
 
   /** Constructs an instance of DnsThreatDetectorServiceClient with default settings. */
@@ -334,7 +342,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final DnsThreatDetectorServiceSettings getSettings() {
+  public final @Nullable DnsThreatDetectorServiceSettings getSettings() {
     return settings;
   }
 
@@ -353,7 +361,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -367,7 +375,8 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * @param parent Required. The parent value for `ListDnsThreatDetectorsRequest`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDnsThreatDetectorsPagedResponse listDnsThreatDetectors(LocationName parent) {
+  public final ListDnsThreatDetectorsPagedResponse listDnsThreatDetectors(
+      @Nullable LocationName parent) {
     ListDnsThreatDetectorsRequest request =
         ListDnsThreatDetectorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -386,7 +395,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -417,7 +426,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   ListDnsThreatDetectorsRequest request =
@@ -452,7 +461,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   ListDnsThreatDetectorsRequest request =
@@ -477,7 +486,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DnsThreatDetectors in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDnsThreatDetectors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Lists DnsThreatDetectors in a given project and location.
    *
    * <p>Sample code:
    *
@@ -486,7 +502,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   ListDnsThreatDetectorsRequest request =
@@ -527,7 +543,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   DnsThreatDetectorName name =
@@ -539,7 +555,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * @param name Required. Name of the DnsThreatDetector resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DnsThreatDetector getDnsThreatDetector(DnsThreatDetectorName name) {
+  public final DnsThreatDetector getDnsThreatDetector(@Nullable DnsThreatDetectorName name) {
     GetDnsThreatDetectorRequest request =
         GetDnsThreatDetectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -558,7 +574,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   String name =
@@ -587,7 +603,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   GetDnsThreatDetectorRequest request =
@@ -609,7 +625,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a single DnsThreatDetector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDnsThreatDetector(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Gets the details of a single DnsThreatDetector.
    *
    * <p>Sample code:
    *
@@ -618,7 +641,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   GetDnsThreatDetectorRequest request =
@@ -650,7 +673,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -669,7 +692,9 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DnsThreatDetector createDnsThreatDetector(
-      LocationName parent, DnsThreatDetector dnsThreatDetector, String dnsThreatDetectorId) {
+      @Nullable LocationName parent,
+      DnsThreatDetector dnsThreatDetector,
+      String dnsThreatDetectorId) {
     CreateDnsThreatDetectorRequest request =
         CreateDnsThreatDetectorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -690,7 +715,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -730,7 +755,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   CreateDnsThreatDetectorRequest request =
@@ -752,7 +777,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DnsThreatDetector in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDnsThreatDetector(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Creates a new DnsThreatDetector in a given project and location.
    *
    * <p>Sample code:
    *
@@ -761,7 +793,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   CreateDnsThreatDetectorRequest request =
@@ -793,7 +825,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   DnsThreatDetector dnsThreatDetector = DnsThreatDetector.newBuilder().build();
@@ -832,7 +864,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   UpdateDnsThreatDetectorRequest request =
@@ -853,7 +885,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a single DnsThreatDetector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDnsThreatDetector(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Updates a single DnsThreatDetector.
    *
    * <p>Sample code:
    *
@@ -862,7 +901,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   UpdateDnsThreatDetectorRequest request =
@@ -893,7 +932,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   DnsThreatDetectorName name =
@@ -905,7 +944,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * @param name Required. Name of the DnsThreatDetector resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDnsThreatDetector(DnsThreatDetectorName name) {
+  public final void deleteDnsThreatDetector(@Nullable DnsThreatDetectorName name) {
     DeleteDnsThreatDetectorRequest request =
         DeleteDnsThreatDetectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -924,7 +963,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   String name =
@@ -953,7 +992,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   DeleteDnsThreatDetectorRequest request =
@@ -975,7 +1014,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DnsThreatDetector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDnsThreatDetector(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Deletes a single DnsThreatDetector.
    *
    * <p>Sample code:
    *
@@ -984,7 +1030,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   DeleteDnsThreatDetectorRequest request =
@@ -1028,7 +1074,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1074,7 +1120,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1100,7 +1146,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1121,7 +1174,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1162,7 +1215,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1179,7 +1232,13 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1188,7 +1247,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1216,7 +1275,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1241,7 +1300,13 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1252,7 +1317,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1287,7 +1352,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1311,7 +1376,13 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1321,7 +1392,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1359,7 +1430,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1384,8 +1455,15 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DnsThreatDetectorServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1398,7 +1476,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DnsThreatDetectorServiceClient dnsThreatDetectorServiceClient =
    *     DnsThreatDetectorServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1485,10 +1563,11 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
           ListDnsThreatDetectorsPage> {
 
     private ListDnsThreatDetectorsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDnsThreatDetectorsRequest, ListDnsThreatDetectorsResponse, DnsThreatDetector>
             context,
-        ListDnsThreatDetectorsResponse response) {
+        @Nullable ListDnsThreatDetectorsResponse response) {
       super(context, response);
     }
 
@@ -1498,16 +1577,18 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
     @Override
     protected ListDnsThreatDetectorsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDnsThreatDetectorsRequest, ListDnsThreatDetectorsResponse, DnsThreatDetector>
             context,
-        ListDnsThreatDetectorsResponse response) {
+        @Nullable ListDnsThreatDetectorsResponse response) {
       return new ListDnsThreatDetectorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDnsThreatDetectorsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDnsThreatDetectorsRequest, ListDnsThreatDetectorsResponse, DnsThreatDetector>
             context,
         ApiFuture<ListDnsThreatDetectorsResponse> futureResponse) {
@@ -1524,7 +1605,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
           ListDnsThreatDetectorsFixedSizeCollection> {
 
     private ListDnsThreatDetectorsFixedSizeCollection(
-        List<ListDnsThreatDetectorsPage> pages, int collectionSize) {
+        @Nullable List<ListDnsThreatDetectorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1534,7 +1615,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
     @Override
     protected ListDnsThreatDetectorsFixedSizeCollection createCollection(
-        List<ListDnsThreatDetectorsPage> pages, int collectionSize) {
+        @Nullable List<ListDnsThreatDetectorsPage> pages, int collectionSize) {
       return new ListDnsThreatDetectorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1568,8 +1649,8 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1579,14 +1660,14 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1600,7 +1681,8 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1610,7 +1692,7 @@ public class DnsThreatDetectorServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

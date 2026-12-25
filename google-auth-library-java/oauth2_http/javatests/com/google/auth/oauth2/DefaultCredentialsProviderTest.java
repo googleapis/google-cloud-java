@@ -67,10 +67,31 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** Test case for {@link DefaultCredentialsProvider}. */
 class DefaultCredentialsProviderTest {
+
+  @BeforeEach
+  void setUp() {
+    // Isolate tests and opt out of bound tokens by default to avoid polling delays
+    AgentIdentityUtils.setEnvironmentProvider(
+        name -> {
+          if (AgentIdentityUtils.GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN.equals(name)) {
+            return "false"; // Triggers isTokenBindingEnabled() = false
+          }
+          return null;
+        });
+  }
+
+  @AfterEach
+  void tearDown() {
+    // Reset to default behavior.
+    AgentIdentityUtils.resetForTest();
+  }
 
   private static final String USER_CLIENT_SECRET = "jakuaL9YyieakhECKL2SwZcu";
   private static final String USER_CLIENT_ID = "ya29.1.AADtN_UtlxN3PuGAxrN2XQnZTVRvDyVWnYq4I6dws";
@@ -901,21 +922,21 @@ class DefaultCredentialsProviderTest {
     }
 
     @Override
-    String getEnv(String name) {
+    @Nullable String getEnv(String name) {
       return variables.get(name);
     }
 
-    void setEnv(String name, String value) {
+    void setEnv(String name, @Nullable String value) {
       variables.put(name, value);
     }
 
     @Override
-    String getProperty(String property, String def) {
+    @Nullable String getProperty(String property, @Nullable String def) {
       String value = properties.get(property);
       return value == null ? def : value;
     }
 
-    void setProperty(String property, String value) {
+    void setProperty(String property, @Nullable String value) {
       properties.put(property, value);
     }
 

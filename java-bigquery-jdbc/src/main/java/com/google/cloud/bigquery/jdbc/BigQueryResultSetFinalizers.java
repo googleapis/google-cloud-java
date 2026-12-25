@@ -23,11 +23,30 @@ import java.util.concurrent.Future;
 
 @InternalApi
 class BigQueryResultSetFinalizers {
-  private static final BigQueryJdbcResultSetLogger LOG =
-      BigQueryJdbcResultSetLogger.getLogger(BigQueryResultSetFinalizers.class);
+  /**
+   * Base PhantomReference the GC daemon knows how to clean up. Owns the shared logger so subclasses
+   * initialize it synchronously on construction (JLS §12.4.1) rather than lazily on the GC daemon
+   * thread when {@link #finalizeResources()} first runs.
+   */
+  abstract static class ResultSetFinalizer<T> extends PhantomReference<T> {
+    private static final BigQueryJdbcResultSetLogger LOG =
+        BigQueryJdbcResultSetLogger.getLogger(BigQueryResultSetFinalizers.class);
+
+    ResultSetFinalizer(T referent, ReferenceQueue<? super T> q) {
+      super(referent, q);
+    }
+
+    // Free resources. Remove all the hard refs
+    final void finalizeResources() {
+      LOG.finestTrace("finalizeResources");
+      cancelOwnedTasks();
+    }
+
+    abstract void cancelOwnedTasks();
+  }
 
   @InternalApi
-  static class ArrowResultSetFinalizer extends PhantomReference<BigQueryArrowResultSet> {
+  static class ArrowResultSetFinalizer extends ResultSetFinalizer<BigQueryArrowResultSet> {
     Future<?> ownedTask;
 
     public ArrowResultSetFinalizer(
@@ -38,9 +57,8 @@ class BigQueryResultSetFinalizers {
       this.ownedTask = ownedTask;
     }
 
-    // Free resources. Remove all the hard refs
-    public void finalizeResources() {
-      LOG.finestTrace("finalizeResources");
+    @Override
+    void cancelOwnedTasks() {
       if (ownedTask != null) {
         ownedTask.cancel(true);
       }
@@ -48,7 +66,7 @@ class BigQueryResultSetFinalizers {
   }
 
   @InternalApi
-  static class JsonResultSetFinalizer extends PhantomReference<BigQueryJsonResultSet> {
+  static class JsonResultSetFinalizer extends ResultSetFinalizer<BigQueryJsonResultSet> {
     Future<?>[] ownedTasks;
 
     public JsonResultSetFinalizer(
@@ -59,9 +77,8 @@ class BigQueryResultSetFinalizers {
       this.ownedTasks = ownedTasks;
     }
 
-    // Free resources. Remove all the hard refs
-    public void finalizeResources() {
-      LOG.finestTrace("finalizeResources");
+    @Override
+    void cancelOwnedTasks() {
       if (ownedTasks != null) {
         for (Future<?> ownedTask : ownedTasks) {
           ownedTask.cancel(true);

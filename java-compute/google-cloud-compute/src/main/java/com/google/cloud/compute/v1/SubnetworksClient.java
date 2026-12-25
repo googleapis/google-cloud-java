@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The Subnetworks API.
+ *
+ * <p>This client uses Subnetworks version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -95,7 +98,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String subnetwork)
  *      </ul>
@@ -114,7 +117,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> expandIpCidrRangeAsync(ExpandIpCidrRangeSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> expandIpCidrRangeAsync(String project, String region, String subnetwork, SubnetworksExpandIpCidrRangeRequest subnetworksExpandIpCidrRangeRequestResource)
  *      </ul>
@@ -169,7 +172,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, Subnetwork subnetworkResource)
  *      </ul>
@@ -226,7 +229,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String subnetwork, Subnetwork subnetworkResource)
  *      </ul>
@@ -263,7 +266,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setPrivateIpGoogleAccessAsync(SetPrivateIpGoogleAccessSubnetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setPrivateIpGoogleAccessAsync(String project, String region, String subnetwork, SubnetworksSetPrivateIpGoogleAccessRequest subnetworksSetPrivateIpGoogleAccessRequestResource)
  *      </ul>
@@ -297,8 +300,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SubnetworksSettings to
  * create(). For example:
@@ -310,12 +314,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SubnetworksSettings subnetworksSettings =
  *     SubnetworksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SubnetworksClient subnetworksClient = SubnetworksClient.create(subnetworksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subnetworksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -325,10 +332,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SubnetworksSettings subnetworksSettings =
  *     SubnetworksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SubnetworksClient subnetworksClient = SubnetworksClient.create(subnetworksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * subnetworksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -336,7 +346,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SubnetworksClient implements BackgroundResource {
-  private final SubnetworksSettings settings;
+  private final @Nullable SubnetworksSettings settings;
   private final SubnetworksStub stub;
 
   /** Constructs an instance of SubnetworksClient with default settings. */
@@ -375,7 +385,7 @@ public class SubnetworksClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SubnetworksSettings getSettings() {
+  public final @Nullable SubnetworksSettings getSettings() {
     return settings;
   }
 
@@ -397,7 +407,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, SubnetworksScopedList> element :
@@ -430,7 +440,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   AggregatedListSubnetworksRequest request =
    *       AggregatedListSubnetworksRequest.newBuilder()
@@ -440,7 +450,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .setViews("views112204398")
    *           .build();
@@ -473,7 +482,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   AggregatedListSubnetworksRequest request =
    *       AggregatedListSubnetworksRequest.newBuilder()
@@ -483,7 +492,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .setViews("views112204398")
    *           .build();
@@ -503,7 +511,14 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of subnetworks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SubnetworksSettings}.
+   *
+   * <p>Retrieves an aggregated list of subnetworks.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -515,7 +530,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   AggregatedListSubnetworksRequest request =
    *       AggregatedListSubnetworksRequest.newBuilder()
@@ -525,7 +540,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .setViews("views112204398")
    *           .build();
@@ -554,6 +568,16 @@ public class SubnetworksClient implements BackgroundResource {
   /**
    * Deletes the specified subnetwork.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -561,7 +585,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -573,7 +597,6 @@ public class SubnetworksClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param subnetwork Name of the Subnetwork resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String subnetwork) {
@@ -590,6 +613,16 @@ public class SubnetworksClient implements BackgroundResource {
   /**
    * Deletes the specified subnetwork.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -597,7 +630,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   DeleteSubnetworkRequest request =
    *       DeleteSubnetworkRequest.newBuilder()
@@ -611,7 +644,6 @@ public class SubnetworksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(DeleteSubnetworkRequest request) {
     return deleteOperationCallable().futureCall(request);
@@ -619,7 +651,16 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified subnetwork.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified subnetwork.
    *
    * <p>Sample code:
    *
@@ -628,7 +669,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   DeleteSubnetworkRequest request =
    *       DeleteSubnetworkRequest.newBuilder()
@@ -651,7 +692,15 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified subnetwork.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}.
+   *
+   * <p>Deletes the specified subnetwork.
    *
    * <p>Sample code:
    *
@@ -660,7 +709,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   DeleteSubnetworkRequest request =
    *       DeleteSubnetworkRequest.newBuilder()
@@ -683,6 +732,16 @@ public class SubnetworksClient implements BackgroundResource {
   /**
    * Expands the IP CIDR range of the subnetwork to a specified value.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -690,7 +749,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -709,7 +768,6 @@ public class SubnetworksClient implements BackgroundResource {
    * @param region Name of the region scoping this request.
    * @param subnetwork Name of the Subnetwork resource to update.
    * @param subnetworksExpandIpCidrRangeRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> expandIpCidrRangeAsync(
       String project,
@@ -731,6 +789,16 @@ public class SubnetworksClient implements BackgroundResource {
   /**
    * Expands the IP CIDR range of the subnetwork to a specified value.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -738,7 +806,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ExpandIpCidrRangeSubnetworkRequest request =
    *       ExpandIpCidrRangeSubnetworkRequest.newBuilder()
@@ -754,7 +822,6 @@ public class SubnetworksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> expandIpCidrRangeAsync(
       ExpandIpCidrRangeSubnetworkRequest request) {
@@ -763,7 +830,16 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Expands the IP CIDR range of the subnetwork to a specified value.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code expandIpCidrRangeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Expands the IP CIDR range of the subnetwork to a specified value.
    *
    * <p>Sample code:
    *
@@ -772,7 +848,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ExpandIpCidrRangeSubnetworkRequest request =
    *       ExpandIpCidrRangeSubnetworkRequest.newBuilder()
@@ -797,7 +873,15 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Expands the IP CIDR range of the subnetwork to a specified value.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code expandIpCidrRangeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}.
+   *
+   * <p>Expands the IP CIDR range of the subnetwork to a specified value.
    *
    * <p>Sample code:
    *
@@ -806,7 +890,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ExpandIpCidrRangeSubnetworkRequest request =
    *       ExpandIpCidrRangeSubnetworkRequest.newBuilder()
@@ -840,7 +924,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -875,7 +959,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetSubnetworkRequest request =
    *       GetSubnetworkRequest.newBuilder()
@@ -897,7 +981,13 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified subnetwork.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SubnetworksSettings}.
+   *
+   * <p>Returns the specified subnetwork.
    *
    * <p>Sample code:
    *
@@ -906,7 +996,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetSubnetworkRequest request =
    *       GetSubnetworkRequest.newBuilder()
@@ -937,7 +1027,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -973,7 +1063,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetIamPolicySubnetworkRequest request =
    *       GetIamPolicySubnetworkRequest.newBuilder()
@@ -995,7 +1085,13 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SubnetworksSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -1005,7 +1101,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   GetIamPolicySubnetworkRequest request =
    *       GetIamPolicySubnetworkRequest.newBuilder()
@@ -1028,6 +1124,16 @@ public class SubnetworksClient implements BackgroundResource {
   /**
    * Creates a subnetwork in the specified project using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1035,7 +1141,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1047,7 +1153,6 @@ public class SubnetworksClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param subnetworkResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, Subnetwork subnetworkResource) {
@@ -1064,6 +1169,16 @@ public class SubnetworksClient implements BackgroundResource {
   /**
    * Creates a subnetwork in the specified project using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1071,7 +1186,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   InsertSubnetworkRequest request =
    *       InsertSubnetworkRequest.newBuilder()
@@ -1085,7 +1200,6 @@ public class SubnetworksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(InsertSubnetworkRequest request) {
     return insertOperationCallable().futureCall(request);
@@ -1093,7 +1207,16 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a subnetwork in the specified project using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a subnetwork in the specified project using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -1102,7 +1225,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   InsertSubnetworkRequest request =
    *       InsertSubnetworkRequest.newBuilder()
@@ -1125,7 +1248,15 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a subnetwork in the specified project using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}.
+   *
+   * <p>Creates a subnetwork in the specified project using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -1134,7 +1265,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   InsertSubnetworkRequest request =
    *       InsertSubnetworkRequest.newBuilder()
@@ -1164,7 +1295,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1195,7 +1326,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListSubnetworksRequest request =
    *       ListSubnetworksRequest.newBuilder()
@@ -1205,7 +1336,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .setViews("views112204398")
    *           .build();
    *   for (Subnetwork element : subnetworksClient.list(request).iterateAll()) {
@@ -1232,7 +1362,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListSubnetworksRequest request =
    *       ListSubnetworksRequest.newBuilder()
@@ -1242,7 +1372,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .setViews("views112204398")
    *           .build();
    *   ApiFuture<Subnetwork> future = subnetworksClient.listPagedCallable().futureCall(request);
@@ -1259,7 +1388,14 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of subnetworks available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SubnetworksSettings}.
+   *
+   * <p>Retrieves a list of subnetworks available to the specified project.
    *
    * <p>Sample code:
    *
@@ -1268,7 +1404,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListSubnetworksRequest request =
    *       ListSubnetworksRequest.newBuilder()
@@ -1278,7 +1414,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .setViews("views112204398")
    *           .build();
    *   while (true) {
@@ -1311,7 +1446,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   for (UsableSubnetwork element : subnetworksClient.listUsable(project).iterateAll()) {
@@ -1340,7 +1475,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -1349,7 +1484,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProject("serviceProject1947145892")
    *           .build();
    *   for (UsableSubnetwork element : subnetworksClient.listUsable(request).iterateAll()) {
@@ -1376,7 +1510,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -1385,7 +1519,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProject("serviceProject1947145892")
    *           .build();
    *   ApiFuture<UsableSubnetwork> future =
@@ -1404,7 +1537,14 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an aggregated list of all usable subnetworks in the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUsable(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SubnetworksSettings}.
+   *
+   * <p>Retrieves an aggregated list of all usable subnetworks in the project.
    *
    * <p>Sample code:
    *
@@ -1413,7 +1553,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   ListUsableSubnetworksRequest request =
    *       ListUsableSubnetworksRequest.newBuilder()
@@ -1422,7 +1562,6 @@ public class SubnetworksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProject("serviceProject1947145892")
    *           .build();
    *   while (true) {
@@ -1452,6 +1591,16 @@ public class SubnetworksClient implements BackgroundResource {
    * be updated with a patch request as indicated in the field descriptions. You must specify the
    * current fingerprint of the subnetwork resource being patched.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1459,7 +1608,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1474,7 +1623,6 @@ public class SubnetworksClient implements BackgroundResource {
    * @param region Name of the region scoping this request.
    * @param subnetwork Name of the Subnetwork resource to patch.
    * @param subnetworkResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project, String region, String subnetwork, Subnetwork subnetworkResource) {
@@ -1494,6 +1642,16 @@ public class SubnetworksClient implements BackgroundResource {
    * be updated with a patch request as indicated in the field descriptions. You must specify the
    * current fingerprint of the subnetwork resource being patched.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1501,7 +1659,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   PatchSubnetworkRequest request =
    *       PatchSubnetworkRequest.newBuilder()
@@ -1517,7 +1675,6 @@ public class SubnetworksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(PatchSubnetworkRequest request) {
     return patchOperationCallable().futureCall(request);
@@ -1525,9 +1682,18 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified subnetwork with the data included in the request. Only certain fields can
-   * be updated with a patch request as indicated in the field descriptions. You must specify the
-   * current fingerprint of the subnetwork resource being patched.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified subnetwork with the data included in the request. Only certain fields
+   * can be updated with a patch request as indicated in the field descriptions. You must specify
+   * the current fingerprint of the subnetwork resource being patched.
    *
    * <p>Sample code:
    *
@@ -1536,7 +1702,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   PatchSubnetworkRequest request =
    *       PatchSubnetworkRequest.newBuilder()
@@ -1561,9 +1727,17 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified subnetwork with the data included in the request. Only certain fields can
-   * be updated with a patch request as indicated in the field descriptions. You must specify the
-   * current fingerprint of the subnetwork resource being patched.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}.
+   *
+   * <p>Patches the specified subnetwork with the data included in the request. Only certain fields
+   * can be updated with a patch request as indicated in the field descriptions. You must specify
+   * the current fingerprint of the subnetwork resource being patched.
    *
    * <p>Sample code:
    *
@@ -1572,7 +1746,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   PatchSubnetworkRequest request =
    *       PatchSubnetworkRequest.newBuilder()
@@ -1604,7 +1778,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1648,7 +1822,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetIamPolicySubnetworkRequest request =
    *       SetIamPolicySubnetworkRequest.newBuilder()
@@ -1670,7 +1844,13 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SubnetworksSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1679,7 +1859,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetIamPolicySubnetworkRequest request =
    *       SetIamPolicySubnetworkRequest.newBuilder()
@@ -1703,6 +1883,16 @@ public class SubnetworksClient implements BackgroundResource {
    * Set whether VMs in this subnet can access Google services without assigning external IP
    * addresses through Private Google Access.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1710,7 +1900,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1730,7 +1920,6 @@ public class SubnetworksClient implements BackgroundResource {
    * @param region Name of the region scoping this request.
    * @param subnetwork Name of the Subnetwork resource.
    * @param subnetworksSetPrivateIpGoogleAccessRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setPrivateIpGoogleAccessAsync(
       String project,
@@ -1754,6 +1943,16 @@ public class SubnetworksClient implements BackgroundResource {
    * Set whether VMs in this subnet can access Google services without assigning external IP
    * addresses through Private Google Access.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1761,7 +1960,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetPrivateIpGoogleAccessSubnetworkRequest request =
    *       SetPrivateIpGoogleAccessSubnetworkRequest.newBuilder()
@@ -1777,7 +1976,6 @@ public class SubnetworksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setPrivateIpGoogleAccessAsync(
       SetPrivateIpGoogleAccessSubnetworkRequest request) {
@@ -1786,7 +1984,16 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Set whether VMs in this subnet can access Google services without assigning external IP
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setPrivateIpGoogleAccessAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Set whether VMs in this subnet can access Google services without assigning external IP
    * addresses through Private Google Access.
    *
    * <p>Sample code:
@@ -1796,7 +2003,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetPrivateIpGoogleAccessSubnetworkRequest request =
    *       SetPrivateIpGoogleAccessSubnetworkRequest.newBuilder()
@@ -1821,7 +2028,16 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Set whether VMs in this subnet can access Google services without assigning external IP
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setPrivateIpGoogleAccessAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SubnetworksSettings}.
+   *
+   * <p>Set whether VMs in this subnet can access Google services without assigning external IP
    * addresses through Private Google Access.
    *
    * <p>Sample code:
@@ -1831,7 +2047,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   SetPrivateIpGoogleAccessSubnetworkRequest request =
    *       SetPrivateIpGoogleAccessSubnetworkRequest.newBuilder()
@@ -1865,7 +2081,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1910,7 +2126,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   TestIamPermissionsSubnetworkRequest request =
    *       TestIamPermissionsSubnetworkRequest.newBuilder()
@@ -1933,7 +2149,14 @@ public class SubnetworksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SubnetworksSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1942,7 +2165,7 @@ public class SubnetworksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SubnetworksClient subnetworksClient = SubnetworksClient.create()) {
    *   TestIamPermissionsSubnetworkRequest request =
    *       TestIamPermissionsSubnetworkRequest.newBuilder()
@@ -2029,12 +2252,13 @@ public class SubnetworksClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListSubnetworksRequest,
                 SubnetworkAggregatedList,
                 Map.Entry<String, SubnetworksScopedList>>
             context,
-        SubnetworkAggregatedList response) {
+        @Nullable SubnetworkAggregatedList response) {
       super(context, response);
     }
 
@@ -2044,18 +2268,20 @@ public class SubnetworksClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListSubnetworksRequest,
                 SubnetworkAggregatedList,
                 Map.Entry<String, SubnetworksScopedList>>
             context,
-        SubnetworkAggregatedList response) {
+        @Nullable SubnetworkAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListSubnetworksRequest,
                 SubnetworkAggregatedList,
                 Map.Entry<String, SubnetworksScopedList>>
@@ -2073,7 +2299,8 @@ public class SubnetworksClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2083,7 +2310,7 @@ public class SubnetworksClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2110,8 +2337,8 @@ public class SubnetworksClient implements BackgroundResource {
       extends AbstractPage<ListSubnetworksRequest, SubnetworkList, Subnetwork, ListPage> {
 
     private ListPage(
-        PageContext<ListSubnetworksRequest, SubnetworkList, Subnetwork> context,
-        SubnetworkList response) {
+        @Nullable PageContext<ListSubnetworksRequest, SubnetworkList, Subnetwork> context,
+        @Nullable SubnetworkList response) {
       super(context, response);
     }
 
@@ -2121,14 +2348,14 @@ public class SubnetworksClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListSubnetworksRequest, SubnetworkList, Subnetwork> context,
-        SubnetworkList response) {
+        @Nullable PageContext<ListSubnetworksRequest, SubnetworkList, Subnetwork> context,
+        @Nullable SubnetworkList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListSubnetworksRequest, SubnetworkList, Subnetwork> context,
+        @Nullable PageContext<ListSubnetworksRequest, SubnetworkList, Subnetwork> context,
         ApiFuture<SubnetworkList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2138,7 +2365,7 @@ public class SubnetworksClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSubnetworksRequest, SubnetworkList, Subnetwork, ListPage, ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2147,7 +2374,8 @@ public class SubnetworksClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2183,9 +2411,11 @@ public class SubnetworksClient implements BackgroundResource {
           ListUsablePage> {
 
     private ListUsablePage(
-        PageContext<ListUsableSubnetworksRequest, UsableSubnetworksAggregatedList, UsableSubnetwork>
+        @Nullable
+            PageContext<
+                ListUsableSubnetworksRequest, UsableSubnetworksAggregatedList, UsableSubnetwork>
             context,
-        UsableSubnetworksAggregatedList response) {
+        @Nullable UsableSubnetworksAggregatedList response) {
       super(context, response);
     }
 
@@ -2195,15 +2425,19 @@ public class SubnetworksClient implements BackgroundResource {
 
     @Override
     protected ListUsablePage createPage(
-        PageContext<ListUsableSubnetworksRequest, UsableSubnetworksAggregatedList, UsableSubnetwork>
+        @Nullable
+            PageContext<
+                ListUsableSubnetworksRequest, UsableSubnetworksAggregatedList, UsableSubnetwork>
             context,
-        UsableSubnetworksAggregatedList response) {
+        @Nullable UsableSubnetworksAggregatedList response) {
       return new ListUsablePage(context, response);
     }
 
     @Override
     public ApiFuture<ListUsablePage> createPageAsync(
-        PageContext<ListUsableSubnetworksRequest, UsableSubnetworksAggregatedList, UsableSubnetwork>
+        @Nullable
+            PageContext<
+                ListUsableSubnetworksRequest, UsableSubnetworksAggregatedList, UsableSubnetwork>
             context,
         ApiFuture<UsableSubnetworksAggregatedList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2218,7 +2452,8 @@ public class SubnetworksClient implements BackgroundResource {
           ListUsablePage,
           ListUsableFixedSizeCollection> {
 
-    private ListUsableFixedSizeCollection(List<ListUsablePage> pages, int collectionSize) {
+    private ListUsableFixedSizeCollection(
+        @Nullable List<ListUsablePage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2228,7 +2463,7 @@ public class SubnetworksClient implements BackgroundResource {
 
     @Override
     protected ListUsableFixedSizeCollection createCollection(
-        List<ListUsablePage> pages, int collectionSize) {
+        @Nullable List<ListUsablePage> pages, int collectionSize) {
       return new ListUsableFixedSizeCollection(pages, collectionSize);
     }
   }

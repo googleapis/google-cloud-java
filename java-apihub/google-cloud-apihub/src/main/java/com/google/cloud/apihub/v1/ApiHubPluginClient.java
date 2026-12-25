@@ -35,6 +35,7 @@ import com.google.cloud.location.ListLocationsResponse;
 import com.google.cloud.location.Location;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.longrunning.Operation;
+import com.google.protobuf.ByteString;
 import com.google.protobuf.Empty;
 import com.google.protobuf.FieldMask;
 import java.io.IOException;
@@ -42,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -55,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
  *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
  *   Plugin response = apiHubPluginClient.getPlugin(name);
@@ -176,7 +178,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePluginAsync(DeletePluginRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePluginAsync(PluginName name)
  *           <li><p> deletePluginAsync(String name)
@@ -196,7 +198,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createPluginInstanceAsync(CreatePluginInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPluginInstanceAsync(PluginName parent, PluginInstance pluginInstance, String pluginInstanceId)
  *           <li><p> createPluginInstanceAsync(String parent, PluginInstance pluginInstance, String pluginInstanceId)
@@ -216,7 +218,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> executePluginInstanceActionAsync(ExecutePluginInstanceActionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> executePluginInstanceActionAsync(PluginInstanceName name, ActionExecutionDetail actionExecutionDetail)
  *           <li><p> executePluginInstanceActionAsync(String name, ActionExecutionDetail actionExecutionDetail)
@@ -275,7 +277,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> enablePluginInstanceActionAsync(EnablePluginInstanceActionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enablePluginInstanceActionAsync(PluginInstanceName name, String actionId)
  *           <li><p> enablePluginInstanceActionAsync(String name, String actionId)
@@ -295,7 +297,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> disablePluginInstanceActionAsync(DisablePluginInstanceActionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disablePluginInstanceActionAsync(PluginInstanceName name, String actionId)
  *           <li><p> disablePluginInstanceActionAsync(String name, String actionId)
@@ -339,7 +341,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePluginInstanceAsync(DeletePluginInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePluginInstanceAsync(PluginInstanceName name)
  *           <li><p> deletePluginInstanceAsync(String name)
@@ -352,8 +354,29 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> ManagePluginInstanceSourceData</td>
+ *      <td><p> Manages data for a given plugin instance.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> managePluginInstanceSourceData(ManagePluginInstanceSourceDataRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> managePluginInstanceSourceData(PluginInstanceName name, ManagePluginInstanceSourceDataRequest.DataType dataType, ManagePluginInstanceSourceDataRequest.Action action, String relativePath, ByteString data)
+ *           <li><p> managePluginInstanceSourceData(String name, ManagePluginInstanceSourceDataRequest.DataType dataType, ManagePluginInstanceSourceDataRequest.Action action, String relativePath, ByteString data)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> managePluginInstanceSourceDataCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -385,8 +408,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApiHubPluginSettings to
  * create(). For example:
@@ -398,12 +422,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApiHubPluginSettings apiHubPluginSettings =
  *     ApiHubPluginSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create(apiHubPluginSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubPluginClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -413,10 +440,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApiHubPluginSettings apiHubPluginSettings =
  *     ApiHubPluginSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create(apiHubPluginSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubPluginClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -424,7 +454,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ApiHubPluginClient implements BackgroundResource {
-  private final ApiHubPluginSettings settings;
+  private final @Nullable ApiHubPluginSettings settings;
   private final ApiHubPluginStub stub;
   private final OperationsClient httpJsonOperationsClient;
 
@@ -466,7 +496,7 @@ public class ApiHubPluginClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ApiHubPluginSettings getSettings() {
+  public final @Nullable ApiHubPluginSettings getSettings() {
     return settings;
   }
 
@@ -493,7 +523,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   Plugin response = apiHubPluginClient.getPlugin(name);
@@ -504,7 +534,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/plugins/{plugin}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Plugin getPlugin(PluginName name) {
+  public final Plugin getPlugin(@Nullable PluginName name) {
     GetPluginRequest request =
         GetPluginRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPlugin(request);
@@ -521,7 +551,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   Plugin response = apiHubPluginClient.getPlugin(name);
@@ -548,7 +578,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginRequest request =
    *       GetPluginRequest.newBuilder()
@@ -567,7 +597,13 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get an API Hub plugin.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPlugin(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubPluginSettings}.
+   *
+   * <p>Get an API Hub plugin.
    *
    * <p>Sample code:
    *
@@ -576,7 +612,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginRequest request =
    *       GetPluginRequest.newBuilder()
@@ -603,7 +639,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   Plugin response = apiHubPluginClient.enablePlugin(name);
@@ -614,7 +650,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/plugins/{plugin}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Plugin enablePlugin(PluginName name) {
+  public final Plugin enablePlugin(@Nullable PluginName name) {
     EnablePluginRequest request =
         EnablePluginRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return enablePlugin(request);
@@ -631,7 +667,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   Plugin response = apiHubPluginClient.enablePlugin(name);
@@ -658,7 +694,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginRequest request =
    *       EnablePluginRequest.newBuilder()
@@ -677,7 +713,13 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a plugin. The `state` of the plugin after enabling is `ENABLED`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enablePlugin(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubPluginSettings}.
+   *
+   * <p>Enables a plugin. The `state` of the plugin after enabling is `ENABLED`
    *
    * <p>Sample code:
    *
@@ -686,7 +728,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginRequest request =
    *       EnablePluginRequest.newBuilder()
@@ -713,7 +755,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   Plugin response = apiHubPluginClient.disablePlugin(name);
@@ -724,7 +766,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/plugins/{plugin}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Plugin disablePlugin(PluginName name) {
+  public final Plugin disablePlugin(@Nullable PluginName name) {
     DisablePluginRequest request =
         DisablePluginRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return disablePlugin(request);
@@ -741,7 +783,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   Plugin response = apiHubPluginClient.disablePlugin(name);
@@ -768,7 +810,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginRequest request =
    *       DisablePluginRequest.newBuilder()
@@ -787,7 +829,13 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a plugin. The `state` of the plugin after disabling is `DISABLED`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disablePlugin(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubPluginSettings}.
+   *
+   * <p>Disables a plugin. The `state` of the plugin after disabling is `DISABLED`
    *
    * <p>Sample code:
    *
@@ -796,7 +844,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginRequest request =
    *       DisablePluginRequest.newBuilder()
@@ -824,7 +872,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Plugin plugin = Plugin.newBuilder().build();
@@ -848,7 +896,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     characters and valid characters are /[a-z][A-Z][0-9]-_/.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Plugin createPlugin(LocationName parent, Plugin plugin, String pluginId) {
+  public final Plugin createPlugin(@Nullable LocationName parent, Plugin plugin, String pluginId) {
     CreatePluginRequest request =
         CreatePluginRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -870,7 +918,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Plugin plugin = Plugin.newBuilder().build();
@@ -916,7 +964,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginRequest request =
    *       CreatePluginRequest.newBuilder()
@@ -937,8 +985,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create an API Hub plugin resource in the API hub. Once a plugin is created, it can be used to
-   * create plugin instances.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPlugin(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubPluginSettings}.
+   *
+   * <p>Create an API Hub plugin resource in the API hub. Once a plugin is created, it can be used
+   * to create plugin instances.
    *
    * <p>Sample code:
    *
@@ -947,7 +1001,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginRequest request =
    *       CreatePluginRequest.newBuilder()
@@ -976,7 +1030,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Plugin element : apiHubPluginClient.listPlugins(parent).iterateAll()) {
@@ -989,7 +1043,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPluginsPagedResponse listPlugins(LocationName parent) {
+  public final ListPluginsPagedResponse listPlugins(@Nullable LocationName parent) {
     ListPluginsRequest request =
         ListPluginsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1008,7 +1062,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Plugin element : apiHubPluginClient.listPlugins(parent).iterateAll()) {
@@ -1037,7 +1091,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginsRequest request =
    *       ListPluginsRequest.newBuilder()
@@ -1070,7 +1124,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginsRequest request =
    *       ListPluginsRequest.newBuilder()
@@ -1094,7 +1148,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all the plugins in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPlugins(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubPluginSettings}.
+   *
+   * <p>List all the plugins in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1103,7 +1164,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginsRequest request =
    *       ListPluginsRequest.newBuilder()
@@ -1135,6 +1196,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1142,7 +1213,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   apiHubPluginClient.deletePluginAsync(name).get();
@@ -1151,9 +1222,9 @@ public class ApiHubPluginClient implements BackgroundResource {
    *
    * @param name Required. The name of the Plugin resource to delete. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deletePluginAsync(PluginName name) {
+  public final OperationFuture<Empty, OperationMetadata> deletePluginAsync(
+      @Nullable PluginName name) {
     DeletePluginRequest request =
         DeletePluginRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deletePluginAsync(request);
@@ -1163,6 +1234,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1170,7 +1251,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   apiHubPluginClient.deletePluginAsync(name).get();
@@ -1179,7 +1260,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    *
    * @param name Required. The name of the Plugin resource to delete. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePluginAsync(String name) {
     DeletePluginRequest request = DeletePluginRequest.newBuilder().setName(name).build();
@@ -1190,6 +1270,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1197,7 +1287,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginRequest request =
    *       DeletePluginRequest.newBuilder()
@@ -1208,7 +1298,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePluginAsync(
       DeletePluginRequest request) {
@@ -1217,7 +1306,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePluginAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
    *
    * <p>Sample code:
    *
@@ -1226,7 +1324,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginRequest request =
    *       DeletePluginRequest.newBuilder()
@@ -1246,7 +1344,15 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePluginAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}.
+   *
+   * <p>Delete a Plugin in API hub. Note, only user owned plugins can be deleted via this method.
    *
    * <p>Sample code:
    *
@@ -1255,7 +1361,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginRequest request =
    *       DeletePluginRequest.newBuilder()
@@ -1275,6 +1381,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Creates a Plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1282,7 +1398,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   PluginInstance pluginInstance = PluginInstance.newBuilder().build();
@@ -1305,10 +1421,9 @@ public class ApiHubPluginClient implements BackgroundResource {
    *       <li>If not provided, a system generated id will be used.
    *     </ul>
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][A-Z][0-9]-_/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PluginInstance, OperationMetadata> createPluginInstanceAsync(
-      PluginName parent, PluginInstance pluginInstance, String pluginInstanceId) {
+      @Nullable PluginName parent, PluginInstance pluginInstance, String pluginInstanceId) {
     CreatePluginInstanceRequest request =
         CreatePluginInstanceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1322,6 +1437,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Creates a Plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1329,7 +1454,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   PluginInstance pluginInstance = PluginInstance.newBuilder().build();
@@ -1352,7 +1477,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    *       <li>If not provided, a system generated id will be used.
    *     </ul>
    *     <p>This value should be 4-63 characters, and valid characters are /[a-z][A-Z][0-9]-_/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PluginInstance, OperationMetadata> createPluginInstanceAsync(
       String parent, PluginInstance pluginInstance, String pluginInstanceId) {
@@ -1369,6 +1493,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Creates a Plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1376,7 +1510,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginInstanceRequest request =
    *       CreatePluginInstanceRequest.newBuilder()
@@ -1389,7 +1523,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PluginInstance, OperationMetadata> createPluginInstanceAsync(
       CreatePluginInstanceRequest request) {
@@ -1398,7 +1531,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPluginInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -1407,7 +1549,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginInstanceRequest request =
    *       CreatePluginInstanceRequest.newBuilder()
@@ -1429,7 +1571,15 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPluginInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}.
+   *
+   * <p>Creates a Plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -1438,7 +1588,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   CreatePluginInstanceRequest request =
    *       CreatePluginInstanceRequest.newBuilder()
@@ -1462,6 +1612,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Executes a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1469,7 +1629,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -1482,11 +1642,10 @@ public class ApiHubPluginClient implements BackgroundResource {
    * @param name Required. The name of the plugin instance to execute. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @param actionExecutionDetail Required. The execution details for the action to execute.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExecutePluginInstanceActionResponse, OperationMetadata>
       executePluginInstanceActionAsync(
-          PluginInstanceName name, ActionExecutionDetail actionExecutionDetail) {
+          @Nullable PluginInstanceName name, ActionExecutionDetail actionExecutionDetail) {
     ExecutePluginInstanceActionRequest request =
         ExecutePluginInstanceActionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1499,6 +1658,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Executes a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1506,7 +1675,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -1519,7 +1688,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * @param name Required. The name of the plugin instance to execute. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @param actionExecutionDetail Required. The execution details for the action to execute.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExecutePluginInstanceActionResponse, OperationMetadata>
       executePluginInstanceActionAsync(String name, ActionExecutionDetail actionExecutionDetail) {
@@ -1535,6 +1703,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Executes a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1542,7 +1720,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ExecutePluginInstanceActionRequest request =
    *       ExecutePluginInstanceActionRequest.newBuilder()
@@ -1557,7 +1735,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExecutePluginInstanceActionResponse, OperationMetadata>
       executePluginInstanceActionAsync(ExecutePluginInstanceActionRequest request) {
@@ -1566,7 +1743,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Executes a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code executePluginInstanceActionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Executes a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -1575,7 +1761,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ExecutePluginInstanceActionRequest request =
    *       ExecutePluginInstanceActionRequest.newBuilder()
@@ -1601,7 +1787,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Executes a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code executePluginInstanceActionAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}.
+   *
+   * <p>Executes a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -1610,7 +1805,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ExecutePluginInstanceActionRequest request =
    *       ExecutePluginInstanceActionRequest.newBuilder()
@@ -1642,7 +1837,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -1654,7 +1849,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PluginInstance getPluginInstance(PluginInstanceName name) {
+  public final PluginInstance getPluginInstance(@Nullable PluginInstanceName name) {
     GetPluginInstanceRequest request =
         GetPluginInstanceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1673,7 +1868,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -1701,7 +1896,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginInstanceRequest request =
    *       GetPluginInstanceRequest.newBuilder()
@@ -1722,7 +1917,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get an API Hub plugin instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPluginInstance(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubPluginSettings}.
+   *
+   * <p>Get an API Hub plugin instance.
    *
    * <p>Sample code:
    *
@@ -1731,7 +1933,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetPluginInstanceRequest request =
    *       GetPluginInstanceRequest.newBuilder()
@@ -1762,7 +1964,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginName parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]");
    *   for (PluginInstance element : apiHubPluginClient.listPluginInstances(parent).iterateAll()) {
@@ -1776,7 +1978,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    *     multiple plugins, use the - character instead of the plugin ID.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPluginInstancesPagedResponse listPluginInstances(PluginName parent) {
+  public final ListPluginInstancesPagedResponse listPluginInstances(@Nullable PluginName parent) {
     ListPluginInstancesRequest request =
         ListPluginInstancesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1796,7 +1998,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String parent = PluginName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]").toString();
    *   for (PluginInstance element : apiHubPluginClient.listPluginInstances(parent).iterateAll()) {
@@ -1828,7 +2030,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginInstancesRequest request =
    *       ListPluginInstancesRequest.newBuilder()
@@ -1863,7 +2065,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginInstancesRequest request =
    *       ListPluginInstancesRequest.newBuilder()
@@ -1888,7 +2090,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all the plugins in a given project and location. `-` can be used as wildcard value for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPluginInstances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubPluginSettings}.
+   *
+   * <p>List all the plugins in a given project and location. `-` can be used as wildcard value for
    * {plugin_id}
    *
    * <p>Sample code:
@@ -1898,7 +2107,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListPluginInstancesRequest request =
    *       ListPluginInstancesRequest.newBuilder()
@@ -1932,6 +2141,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Enables a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1939,7 +2158,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -1952,10 +2171,9 @@ public class ApiHubPluginClient implements BackgroundResource {
    * @param name Required. The name of the plugin instance to enable. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @param actionId Required. The action id to enable.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnablePluginInstanceActionResponse, OperationMetadata>
-      enablePluginInstanceActionAsync(PluginInstanceName name, String actionId) {
+      enablePluginInstanceActionAsync(@Nullable PluginInstanceName name, String actionId) {
     EnablePluginInstanceActionRequest request =
         EnablePluginInstanceActionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1968,6 +2186,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Enables a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1975,7 +2203,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -1988,7 +2216,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * @param name Required. The name of the plugin instance to enable. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @param actionId Required. The action id to enable.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnablePluginInstanceActionResponse, OperationMetadata>
       enablePluginInstanceActionAsync(String name, String actionId) {
@@ -2001,6 +2228,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Enables a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2008,7 +2245,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginInstanceActionRequest request =
    *       EnablePluginInstanceActionRequest.newBuilder()
@@ -2023,7 +2260,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<EnablePluginInstanceActionResponse, OperationMetadata>
       enablePluginInstanceActionAsync(EnablePluginInstanceActionRequest request) {
@@ -2032,7 +2268,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enablePluginInstanceActionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -2041,7 +2286,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginInstanceActionRequest request =
    *       EnablePluginInstanceActionRequest.newBuilder()
@@ -2065,7 +2310,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enablePluginInstanceActionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}.
+   *
+   * <p>Enables a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -2074,7 +2328,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   EnablePluginInstanceActionRequest request =
    *       EnablePluginInstanceActionRequest.newBuilder()
@@ -2099,6 +2353,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Disables a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2106,7 +2370,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -2119,10 +2383,9 @@ public class ApiHubPluginClient implements BackgroundResource {
    * @param name Required. The name of the plugin instance to disable. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @param actionId Required. The action id to disable.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DisablePluginInstanceActionResponse, OperationMetadata>
-      disablePluginInstanceActionAsync(PluginInstanceName name, String actionId) {
+      disablePluginInstanceActionAsync(@Nullable PluginInstanceName name, String actionId) {
     DisablePluginInstanceActionRequest request =
         DisablePluginInstanceActionRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2135,6 +2398,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Disables a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2142,7 +2415,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -2155,7 +2428,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * @param name Required. The name of the plugin instance to disable. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
    * @param actionId Required. The action id to disable.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DisablePluginInstanceActionResponse, OperationMetadata>
       disablePluginInstanceActionAsync(String name, String actionId) {
@@ -2168,6 +2440,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Disables a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2175,7 +2457,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginInstanceActionRequest request =
    *       DisablePluginInstanceActionRequest.newBuilder()
@@ -2190,7 +2472,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DisablePluginInstanceActionResponse, OperationMetadata>
       disablePluginInstanceActionAsync(DisablePluginInstanceActionRequest request) {
@@ -2199,7 +2480,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disablePluginInstanceActionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -2208,7 +2498,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginInstanceActionRequest request =
    *       DisablePluginInstanceActionRequest.newBuilder()
@@ -2234,7 +2524,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disablePluginInstanceActionAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}.
+   *
+   * <p>Disables a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -2243,7 +2542,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DisablePluginInstanceActionRequest request =
    *       DisablePluginInstanceActionRequest.newBuilder()
@@ -2290,7 +2589,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstance pluginInstance = PluginInstance.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2338,7 +2637,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   UpdatePluginInstanceRequest request =
    *       UpdatePluginInstanceRequest.newBuilder()
@@ -2358,7 +2657,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a plugin instance in the API hub. The following fields in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePluginInstance(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubPluginSettings}.
+   *
+   * <p>Updates a plugin instance in the API hub. The following fields in the
    * [plugin_instance][google.cloud.apihub.v1.PluginInstance] can be updated currently:
    *
    * <ul>
@@ -2382,7 +2688,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   UpdatePluginInstanceRequest request =
    *       UpdatePluginInstanceRequest.newBuilder()
@@ -2405,6 +2711,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Deletes a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2412,7 +2728,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   PluginInstanceName name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
@@ -2422,10 +2738,9 @@ public class ApiHubPluginClient implements BackgroundResource {
    *
    * @param name Required. The name of the plugin instance to delete. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePluginInstanceAsync(
-      PluginInstanceName name) {
+      @Nullable PluginInstanceName name) {
     DeletePluginInstanceRequest request =
         DeletePluginInstanceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2437,6 +2752,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Deletes a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2444,7 +2769,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   String name =
    *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
@@ -2454,7 +2779,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    *
    * @param name Required. The name of the plugin instance to delete. Format:
    *     `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePluginInstanceAsync(String name) {
     DeletePluginInstanceRequest request =
@@ -2466,6 +2790,16 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Deletes a plugin instance in the API hub.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2473,7 +2807,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginInstanceRequest request =
    *       DeletePluginInstanceRequest.newBuilder()
@@ -2486,7 +2820,6 @@ public class ApiHubPluginClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePluginInstanceAsync(
       DeletePluginInstanceRequest request) {
@@ -2495,7 +2828,16 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePluginInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -2504,7 +2846,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginInstanceRequest request =
    *       DeletePluginInstanceRequest.newBuilder()
@@ -2526,7 +2868,15 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a plugin instance in the API hub.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePluginInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubPluginSettings}.
+   *
+   * <p>Deletes a plugin instance in the API hub.
    *
    * <p>Sample code:
    *
@@ -2535,7 +2885,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   DeletePluginInstanceRequest request =
    *       DeletePluginInstanceRequest.newBuilder()
@@ -2557,7 +2907,7 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Manages data for a given plugin instance.
    *
    * <p>Sample code:
    *
@@ -2566,7 +2916,198 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
+   *   PluginInstanceName name =
+   *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]");
+   *   ManagePluginInstanceSourceDataRequest.DataType dataType =
+   *       ManagePluginInstanceSourceDataRequest.DataType.forNumber(0);
+   *   ManagePluginInstanceSourceDataRequest.Action action =
+   *       ManagePluginInstanceSourceDataRequest.Action.forNumber(0);
+   *   String relativePath = "relativePath-70808303";
+   *   ByteString data = ByteString.EMPTY;
+   *   ManagePluginInstanceSourceDataResponse response =
+   *       apiHubPluginClient.managePluginInstanceSourceData(
+   *           name, dataType, action, relativePath, data);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the plugin instance for which data needs to be managed.
+   *     Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
+   * @param dataType Required. Type of data to be managed.
+   * @param action Required. Action to be performed.
+   * @param relativePath Required. Relative path of data being managed for a given plugin instance.
+   * @param data Required. Data to be managed.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ManagePluginInstanceSourceDataResponse managePluginInstanceSourceData(
+      @Nullable PluginInstanceName name,
+      ManagePluginInstanceSourceDataRequest.DataType dataType,
+      ManagePluginInstanceSourceDataRequest.Action action,
+      String relativePath,
+      ByteString data) {
+    ManagePluginInstanceSourceDataRequest request =
+        ManagePluginInstanceSourceDataRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setDataType(dataType)
+            .setAction(action)
+            .setRelativePath(relativePath)
+            .setData(data)
+            .build();
+    return managePluginInstanceSourceData(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Manages data for a given plugin instance.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
+   *   String name =
+   *       PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]").toString();
+   *   ManagePluginInstanceSourceDataRequest.DataType dataType =
+   *       ManagePluginInstanceSourceDataRequest.DataType.forNumber(0);
+   *   ManagePluginInstanceSourceDataRequest.Action action =
+   *       ManagePluginInstanceSourceDataRequest.Action.forNumber(0);
+   *   String relativePath = "relativePath-70808303";
+   *   ByteString data = ByteString.EMPTY;
+   *   ManagePluginInstanceSourceDataResponse response =
+   *       apiHubPluginClient.managePluginInstanceSourceData(
+   *           name, dataType, action, relativePath, data);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the plugin instance for which data needs to be managed.
+   *     Format: `projects/{project}/locations/{location}/plugins/{plugin}/instances/{instance}`
+   * @param dataType Required. Type of data to be managed.
+   * @param action Required. Action to be performed.
+   * @param relativePath Required. Relative path of data being managed for a given plugin instance.
+   * @param data Required. Data to be managed.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ManagePluginInstanceSourceDataResponse managePluginInstanceSourceData(
+      String name,
+      ManagePluginInstanceSourceDataRequest.DataType dataType,
+      ManagePluginInstanceSourceDataRequest.Action action,
+      String relativePath,
+      ByteString data) {
+    ManagePluginInstanceSourceDataRequest request =
+        ManagePluginInstanceSourceDataRequest.newBuilder()
+            .setName(name)
+            .setDataType(dataType)
+            .setAction(action)
+            .setRelativePath(relativePath)
+            .setData(data)
+            .build();
+    return managePluginInstanceSourceData(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Manages data for a given plugin instance.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
+   *   ManagePluginInstanceSourceDataRequest request =
+   *       ManagePluginInstanceSourceDataRequest.newBuilder()
+   *           .setName(
+   *               PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]")
+   *                   .toString())
+   *           .setRelativePath("relativePath-70808303")
+   *           .setData(ByteString.EMPTY)
+   *           .build();
+   *   ManagePluginInstanceSourceDataResponse response =
+   *       apiHubPluginClient.managePluginInstanceSourceData(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ManagePluginInstanceSourceDataResponse managePluginInstanceSourceData(
+      ManagePluginInstanceSourceDataRequest request) {
+    return managePluginInstanceSourceDataCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * managePluginInstanceSourceData(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubPluginSettings}.
+   *
+   * <p>Manages data for a given plugin instance.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
+   *   ManagePluginInstanceSourceDataRequest request =
+   *       ManagePluginInstanceSourceDataRequest.newBuilder()
+   *           .setName(
+   *               PluginInstanceName.of("[PROJECT]", "[LOCATION]", "[PLUGIN]", "[INSTANCE]")
+   *                   .toString())
+   *           .setRelativePath("relativePath-70808303")
+   *           .setData(ByteString.EMPTY)
+   *           .build();
+   *   ApiFuture<ManagePluginInstanceSourceDataResponse> future =
+   *       apiHubPluginClient.managePluginInstanceSourceDataCallable().futureCall(request);
+   *   // Do something.
+   *   ManagePluginInstanceSourceDataResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          ManagePluginInstanceSourceDataRequest, ManagePluginInstanceSourceDataResponse>
+      managePluginInstanceSourceDataCallable() {
+    return stub.managePluginInstanceSourceDataCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2592,6 +3133,18 @@ public class ApiHubPluginClient implements BackgroundResource {
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2599,7 +3152,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2624,7 +3177,26 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubPluginSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -2633,7 +3205,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2672,7 +3244,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = apiHubPluginClient.getLocation(request);
@@ -2688,7 +3260,13 @@ public class ApiHubPluginClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubPluginSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2697,7 +3275,7 @@ public class ApiHubPluginClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubPluginClient apiHubPluginClient = ApiHubPluginClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = apiHubPluginClient.getLocationCallable().futureCall(request);
@@ -2766,8 +3344,8 @@ public class ApiHubPluginClient implements BackgroundResource {
       extends AbstractPage<ListPluginsRequest, ListPluginsResponse, Plugin, ListPluginsPage> {
 
     private ListPluginsPage(
-        PageContext<ListPluginsRequest, ListPluginsResponse, Plugin> context,
-        ListPluginsResponse response) {
+        @Nullable PageContext<ListPluginsRequest, ListPluginsResponse, Plugin> context,
+        @Nullable ListPluginsResponse response) {
       super(context, response);
     }
 
@@ -2777,14 +3355,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
     @Override
     protected ListPluginsPage createPage(
-        PageContext<ListPluginsRequest, ListPluginsResponse, Plugin> context,
-        ListPluginsResponse response) {
+        @Nullable PageContext<ListPluginsRequest, ListPluginsResponse, Plugin> context,
+        @Nullable ListPluginsResponse response) {
       return new ListPluginsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPluginsPage> createPageAsync(
-        PageContext<ListPluginsRequest, ListPluginsResponse, Plugin> context,
+        @Nullable PageContext<ListPluginsRequest, ListPluginsResponse, Plugin> context,
         ApiFuture<ListPluginsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2798,7 +3376,8 @@ public class ApiHubPluginClient implements BackgroundResource {
           ListPluginsPage,
           ListPluginsFixedSizeCollection> {
 
-    private ListPluginsFixedSizeCollection(List<ListPluginsPage> pages, int collectionSize) {
+    private ListPluginsFixedSizeCollection(
+        @Nullable List<ListPluginsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2808,7 +3387,7 @@ public class ApiHubPluginClient implements BackgroundResource {
 
     @Override
     protected ListPluginsFixedSizeCollection createCollection(
-        List<ListPluginsPage> pages, int collectionSize) {
+        @Nullable List<ListPluginsPage> pages, int collectionSize) {
       return new ListPluginsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2846,9 +3425,10 @@ public class ApiHubPluginClient implements BackgroundResource {
           ListPluginInstancesPage> {
 
     private ListPluginInstancesPage(
-        PageContext<ListPluginInstancesRequest, ListPluginInstancesResponse, PluginInstance>
+        @Nullable
+            PageContext<ListPluginInstancesRequest, ListPluginInstancesResponse, PluginInstance>
             context,
-        ListPluginInstancesResponse response) {
+        @Nullable ListPluginInstancesResponse response) {
       super(context, response);
     }
 
@@ -2858,15 +3438,17 @@ public class ApiHubPluginClient implements BackgroundResource {
 
     @Override
     protected ListPluginInstancesPage createPage(
-        PageContext<ListPluginInstancesRequest, ListPluginInstancesResponse, PluginInstance>
+        @Nullable
+            PageContext<ListPluginInstancesRequest, ListPluginInstancesResponse, PluginInstance>
             context,
-        ListPluginInstancesResponse response) {
+        @Nullable ListPluginInstancesResponse response) {
       return new ListPluginInstancesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPluginInstancesPage> createPageAsync(
-        PageContext<ListPluginInstancesRequest, ListPluginInstancesResponse, PluginInstance>
+        @Nullable
+            PageContext<ListPluginInstancesRequest, ListPluginInstancesResponse, PluginInstance>
             context,
         ApiFuture<ListPluginInstancesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2882,7 +3464,7 @@ public class ApiHubPluginClient implements BackgroundResource {
           ListPluginInstancesFixedSizeCollection> {
 
     private ListPluginInstancesFixedSizeCollection(
-        List<ListPluginInstancesPage> pages, int collectionSize) {
+        @Nullable List<ListPluginInstancesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2892,7 +3474,7 @@ public class ApiHubPluginClient implements BackgroundResource {
 
     @Override
     protected ListPluginInstancesFixedSizeCollection createCollection(
-        List<ListPluginInstancesPage> pages, int collectionSize) {
+        @Nullable List<ListPluginInstancesPage> pages, int collectionSize) {
       return new ListPluginInstancesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2926,8 +3508,8 @@ public class ApiHubPluginClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2937,14 +3519,14 @@ public class ApiHubPluginClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2958,7 +3540,8 @@ public class ApiHubPluginClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2968,7 +3551,7 @@ public class ApiHubPluginClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

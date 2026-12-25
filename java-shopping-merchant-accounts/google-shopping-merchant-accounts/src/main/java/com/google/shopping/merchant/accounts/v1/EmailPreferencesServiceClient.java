@@ -25,10 +25,16 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support the `EmailPreferences` API.
+ *
+ * <p>For more information, see [Change your Merchant Center email
+ * preferences](https://support.google.com/merchants/answer/9370919) and [Manage Merchant Center
+ * email
+ * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -38,7 +44,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
  *     EmailPreferencesServiceClient.create()) {
  *   EmailPreferencesName name = EmailPreferencesName.of("[ACCOUNT]", "[EMAIL]");
@@ -102,8 +108,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * EmailPreferencesServiceSettings to create(). For example:
@@ -115,13 +122,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EmailPreferencesServiceSettings emailPreferencesServiceSettings =
  *     EmailPreferencesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EmailPreferencesServiceClient emailPreferencesServiceClient =
  *     EmailPreferencesServiceClient.create(emailPreferencesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * emailPreferencesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -131,11 +141,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EmailPreferencesServiceSettings emailPreferencesServiceSettings =
  *     EmailPreferencesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EmailPreferencesServiceClient emailPreferencesServiceClient =
  *     EmailPreferencesServiceClient.create(emailPreferencesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * emailPreferencesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -146,11 +159,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EmailPreferencesServiceSettings emailPreferencesServiceSettings =
  *     EmailPreferencesServiceSettings.newHttpJsonBuilder().build();
  * EmailPreferencesServiceClient emailPreferencesServiceClient =
  *     EmailPreferencesServiceClient.create(emailPreferencesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * emailPreferencesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -158,7 +173,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class EmailPreferencesServiceClient implements BackgroundResource {
-  private final EmailPreferencesServiceSettings settings;
+  private final @Nullable EmailPreferencesServiceSettings settings;
   private final EmailPreferencesServiceStub stub;
 
   /** Constructs an instance of EmailPreferencesServiceClient with default settings. */
@@ -199,7 +214,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final EmailPreferencesServiceSettings getSettings() {
+  public final @Nullable EmailPreferencesServiceSettings getSettings() {
     return settings;
   }
 
@@ -221,7 +236,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   EmailPreferencesName name = EmailPreferencesName.of("[ACCOUNT]", "[EMAIL]");
@@ -233,7 +248,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    *     `accounts/{account}/users/{email}/emailPreferences`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final EmailPreferences getEmailPreferences(EmailPreferencesName name) {
+  public final EmailPreferences getEmailPreferences(@Nullable EmailPreferencesName name) {
     GetEmailPreferencesRequest request =
         GetEmailPreferencesRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -255,7 +270,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   String name = EmailPreferencesName.of("[ACCOUNT]", "[EMAIL]").toString();
@@ -287,7 +302,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   GetEmailPreferencesRequest request =
@@ -307,7 +322,14 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the email preferences for a Merchant Center account user. This service only permits
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEmailPreferences(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EmailPreferencesServiceSettings}.
+   *
+   * <p>Returns the email preferences for a Merchant Center account user. This service only permits
    * retrieving and updating email preferences for the authenticated user. Use the
    * name=accounts/&#42;/users/me/emailPreferences alias to get preferences for the authenticated
    * user.
@@ -319,7 +341,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   GetEmailPreferencesRequest request =
@@ -357,7 +379,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   EmailPreferences emailPreferences = EmailPreferences.newBuilder().build();
@@ -402,7 +424,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   UpdateEmailPreferencesRequest request =
@@ -423,8 +445,15 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the email preferences for a Merchant Center account user. Advanced account users should
-   * specify the advanced account rather than a sub-account of the advanced account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateEmailPreferences(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EmailPreferencesServiceSettings}.
+   *
+   * <p>Updates the email preferences for a Merchant Center account user. Advanced account users
+   * should specify the advanced account rather than a sub-account of the advanced account.
    *
    * <p>Preferences which are not explicitly selected in the update mask will not be updated.
    *
@@ -440,7 +469,7 @@ public class EmailPreferencesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
    *     EmailPreferencesServiceClient.create()) {
    *   UpdateEmailPreferencesRequest request =

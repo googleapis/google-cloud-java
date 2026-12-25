@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
  *   Tenant tenant = Tenant.newBuilder().build();
@@ -165,8 +166,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TenantServiceSettings to
  * create(). For example:
@@ -178,12 +180,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TenantServiceSettings tenantServiceSettings =
  *     TenantServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TenantServiceClient tenantServiceClient = TenantServiceClient.create(tenantServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tenantServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -193,10 +198,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TenantServiceSettings tenantServiceSettings =
  *     TenantServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TenantServiceClient tenantServiceClient = TenantServiceClient.create(tenantServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tenantServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -207,10 +215,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TenantServiceSettings tenantServiceSettings =
  *     TenantServiceSettings.newHttpJsonBuilder().build();
  * TenantServiceClient tenantServiceClient = TenantServiceClient.create(tenantServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tenantServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -218,7 +228,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TenantServiceClient implements BackgroundResource {
-  private final TenantServiceSettings settings;
+  private final @Nullable TenantServiceSettings settings;
   private final TenantServiceStub stub;
 
   /** Constructs an instance of TenantServiceClient with default settings. */
@@ -258,7 +268,7 @@ public class TenantServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TenantServiceSettings getSettings() {
+  public final @Nullable TenantServiceSettings getSettings() {
     return settings;
   }
 
@@ -277,7 +287,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Tenant tenant = Tenant.newBuilder().build();
@@ -290,7 +300,7 @@ public class TenantServiceClient implements BackgroundResource {
    * @param tenant Required. The tenant to be created.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Tenant createTenant(ProjectName parent, Tenant tenant) {
+  public final Tenant createTenant(@Nullable ProjectName parent, Tenant tenant) {
     CreateTenantRequest request =
         CreateTenantRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -310,7 +320,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Tenant tenant = Tenant.newBuilder().build();
@@ -340,7 +350,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   CreateTenantRequest request =
    *       CreateTenantRequest.newBuilder()
@@ -360,7 +370,13 @@ public class TenantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new tenant entity.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TenantServiceSettings}.
+   *
+   * <p>Creates a new tenant entity.
    *
    * <p>Sample code:
    *
@@ -369,7 +385,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   CreateTenantRequest request =
    *       CreateTenantRequest.newBuilder()
@@ -397,7 +413,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   TenantName name = TenantName.of("[PROJECT]", "[TENANT]");
    *   Tenant response = tenantServiceClient.getTenant(name);
@@ -409,7 +425,7 @@ public class TenantServiceClient implements BackgroundResource {
    *     "projects/foo/tenants/bar".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Tenant getTenant(TenantName name) {
+  public final Tenant getTenant(@Nullable TenantName name) {
     GetTenantRequest request =
         GetTenantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTenant(request);
@@ -426,7 +442,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   String name = TenantName.of("[PROJECT]", "[TENANT]").toString();
    *   Tenant response = tenantServiceClient.getTenant(name);
@@ -454,7 +470,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   GetTenantRequest request =
    *       GetTenantRequest.newBuilder()
@@ -473,7 +489,13 @@ public class TenantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves specified tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TenantServiceSettings}.
+   *
+   * <p>Retrieves specified tenant.
    *
    * <p>Sample code:
    *
@@ -482,7 +504,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   GetTenantRequest request =
    *       GetTenantRequest.newBuilder()
@@ -509,7 +531,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   Tenant tenant = Tenant.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -543,7 +565,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   UpdateTenantRequest request =
    *       UpdateTenantRequest.newBuilder()
@@ -563,7 +585,13 @@ public class TenantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates specified tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TenantServiceSettings}.
+   *
+   * <p>Updates specified tenant.
    *
    * <p>Sample code:
    *
@@ -572,7 +600,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   UpdateTenantRequest request =
    *       UpdateTenantRequest.newBuilder()
@@ -600,7 +628,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   TenantName name = TenantName.of("[PROJECT]", "[TENANT]");
    *   tenantServiceClient.deleteTenant(name);
@@ -612,7 +640,7 @@ public class TenantServiceClient implements BackgroundResource {
    *     "projects/foo/tenants/bar".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteTenant(TenantName name) {
+  public final void deleteTenant(@Nullable TenantName name) {
     DeleteTenantRequest request =
         DeleteTenantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteTenant(request);
@@ -629,7 +657,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   String name = TenantName.of("[PROJECT]", "[TENANT]").toString();
    *   tenantServiceClient.deleteTenant(name);
@@ -657,7 +685,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   DeleteTenantRequest request =
    *       DeleteTenantRequest.newBuilder()
@@ -676,7 +704,13 @@ public class TenantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes specified tenant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTenant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TenantServiceSettings}.
+   *
+   * <p>Deletes specified tenant.
    *
    * <p>Sample code:
    *
@@ -685,7 +719,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   DeleteTenantRequest request =
    *       DeleteTenantRequest.newBuilder()
@@ -712,7 +746,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (Tenant element : tenantServiceClient.listTenants(parent).iterateAll()) {
@@ -725,7 +759,7 @@ public class TenantServiceClient implements BackgroundResource {
    *     <p>The format is "projects/{project_id}", for example, "projects/foo".
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTenantsPagedResponse listTenants(ProjectName parent) {
+  public final ListTenantsPagedResponse listTenants(@Nullable ProjectName parent) {
     ListTenantsRequest request =
         ListTenantsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -744,7 +778,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (Tenant element : tenantServiceClient.listTenants(parent).iterateAll()) {
@@ -773,7 +807,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   ListTenantsRequest request =
    *       ListTenantsRequest.newBuilder()
@@ -805,7 +839,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   ListTenantsRequest request =
    *       ListTenantsRequest.newBuilder()
@@ -828,7 +862,14 @@ public class TenantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all tenants associated with the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTenants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TenantServiceSettings}.
+   *
+   * <p>Lists all tenants associated with the project.
    *
    * <p>Sample code:
    *
@@ -837,7 +878,7 @@ public class TenantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TenantServiceClient tenantServiceClient = TenantServiceClient.create()) {
    *   ListTenantsRequest request =
    *       ListTenantsRequest.newBuilder()
@@ -920,8 +961,8 @@ public class TenantServiceClient implements BackgroundResource {
       extends AbstractPage<ListTenantsRequest, ListTenantsResponse, Tenant, ListTenantsPage> {
 
     private ListTenantsPage(
-        PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
-        ListTenantsResponse response) {
+        @Nullable PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
+        @Nullable ListTenantsResponse response) {
       super(context, response);
     }
 
@@ -931,14 +972,14 @@ public class TenantServiceClient implements BackgroundResource {
 
     @Override
     protected ListTenantsPage createPage(
-        PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
-        ListTenantsResponse response) {
+        @Nullable PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
+        @Nullable ListTenantsResponse response) {
       return new ListTenantsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTenantsPage> createPageAsync(
-        PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
+        @Nullable PageContext<ListTenantsRequest, ListTenantsResponse, Tenant> context,
         ApiFuture<ListTenantsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -952,7 +993,8 @@ public class TenantServiceClient implements BackgroundResource {
           ListTenantsPage,
           ListTenantsFixedSizeCollection> {
 
-    private ListTenantsFixedSizeCollection(List<ListTenantsPage> pages, int collectionSize) {
+    private ListTenantsFixedSizeCollection(
+        @Nullable List<ListTenantsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -962,7 +1004,7 @@ public class TenantServiceClient implements BackgroundResource {
 
     @Override
     protected ListTenantsFixedSizeCollection createCollection(
-        List<ListTenantsPage> pages, int collectionSize) {
+        @Nullable List<ListTenantsPage> pages, int collectionSize) {
       return new ListTenantsFixedSizeCollection(pages, collectionSize);
     }
   }

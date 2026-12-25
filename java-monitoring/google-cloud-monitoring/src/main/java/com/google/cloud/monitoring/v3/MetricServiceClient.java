@@ -53,6 +53,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
  *   MonitoredResourceDescriptorName name =
  *       MonitoredResourceDescriptorName.ofProjectMonitoredResourceDescriptorName(
@@ -274,8 +275,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MetricServiceSettings to
  * create(). For example:
@@ -287,12 +289,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MetricServiceSettings metricServiceSettings =
  *     MetricServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MetricServiceClient metricServiceClient = MetricServiceClient.create(metricServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -302,10 +307,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MetricServiceSettings metricServiceSettings =
  *     MetricServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MetricServiceClient metricServiceClient = MetricServiceClient.create(metricServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -313,7 +321,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MetricServiceClient implements BackgroundResource {
-  private final MetricServiceSettings settings;
+  private final @Nullable MetricServiceSettings settings;
   private final MetricServiceStub stub;
 
   /** Constructs an instance of MetricServiceClient with default settings. */
@@ -353,7 +361,7 @@ public class MetricServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MetricServiceSettings getSettings() {
+  public final @Nullable MetricServiceSettings getSettings() {
     return settings;
   }
 
@@ -372,7 +380,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
    *   for (MonitoredResourceDescriptor element :
@@ -388,7 +396,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMonitoredResourceDescriptorsPagedResponse listMonitoredResourceDescriptors(
-      ResourceName name) {
+      @Nullable ResourceName name) {
     ListMonitoredResourceDescriptorsRequest request =
         ListMonitoredResourceDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -407,7 +415,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   for (MonitoredResourceDescriptor element :
@@ -423,7 +431,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMonitoredResourceDescriptorsPagedResponse listMonitoredResourceDescriptors(
-      OrganizationName name) {
+      @Nullable OrganizationName name) {
     ListMonitoredResourceDescriptorsRequest request =
         ListMonitoredResourceDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -442,7 +450,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   for (MonitoredResourceDescriptor element :
@@ -458,7 +466,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMonitoredResourceDescriptorsPagedResponse listMonitoredResourceDescriptors(
-      ProjectName name) {
+      @Nullable ProjectName name) {
     ListMonitoredResourceDescriptorsRequest request =
         ListMonitoredResourceDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -477,7 +485,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   for (MonitoredResourceDescriptor element :
@@ -510,7 +518,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListMonitoredResourceDescriptorsRequest request =
    *       ListMonitoredResourceDescriptorsRequest.newBuilder()
@@ -545,7 +553,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListMonitoredResourceDescriptorsRequest request =
    *       ListMonitoredResourceDescriptorsRequest.newBuilder()
@@ -571,7 +579,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists monitored resource descriptors that match a filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMonitoredResourceDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Lists monitored resource descriptors that match a filter.
    *
    * <p>Sample code:
    *
@@ -580,7 +595,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListMonitoredResourceDescriptorsRequest request =
    *       ListMonitoredResourceDescriptorsRequest.newBuilder()
@@ -622,7 +637,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   MonitoredResourceDescriptorName name =
    *       MonitoredResourceDescriptorName.ofProjectMonitoredResourceDescriptorName(
@@ -638,7 +653,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MonitoredResourceDescriptor getMonitoredResourceDescriptor(
-      MonitoredResourceDescriptorName name) {
+      @Nullable MonitoredResourceDescriptorName name) {
     GetMonitoredResourceDescriptorRequest request =
         GetMonitoredResourceDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -657,7 +672,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name =
    *       MonitoredResourceDescriptorName.ofProjectMonitoredResourceDescriptorName(
@@ -690,7 +705,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   GetMonitoredResourceDescriptorRequest request =
    *       GetMonitoredResourceDescriptorRequest.newBuilder()
@@ -714,7 +729,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single monitored resource descriptor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getMonitoredResourceDescriptor(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Gets a single monitored resource descriptor.
    *
    * <p>Sample code:
    *
@@ -723,7 +745,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   GetMonitoredResourceDescriptorRequest request =
    *       GetMonitoredResourceDescriptorRequest.newBuilder()
@@ -755,7 +777,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
    *   for (MetricDescriptor element :
@@ -770,7 +792,8 @@ public class MetricServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMetricDescriptorsPagedResponse listMetricDescriptors(ResourceName name) {
+  public final ListMetricDescriptorsPagedResponse listMetricDescriptors(
+      @Nullable ResourceName name) {
     ListMetricDescriptorsRequest request =
         ListMetricDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -789,7 +812,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   for (MetricDescriptor element :
@@ -804,7 +827,8 @@ public class MetricServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMetricDescriptorsPagedResponse listMetricDescriptors(OrganizationName name) {
+  public final ListMetricDescriptorsPagedResponse listMetricDescriptors(
+      @Nullable OrganizationName name) {
     ListMetricDescriptorsRequest request =
         ListMetricDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -823,7 +847,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   for (MetricDescriptor element :
@@ -838,7 +862,8 @@ public class MetricServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMetricDescriptorsPagedResponse listMetricDescriptors(ProjectName name) {
+  public final ListMetricDescriptorsPagedResponse listMetricDescriptors(
+      @Nullable ProjectName name) {
     ListMetricDescriptorsRequest request =
         ListMetricDescriptorsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -857,7 +882,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   for (MetricDescriptor element :
@@ -889,7 +914,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListMetricDescriptorsRequest request =
    *       ListMetricDescriptorsRequest.newBuilder()
@@ -925,7 +950,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListMetricDescriptorsRequest request =
    *       ListMetricDescriptorsRequest.newBuilder()
@@ -951,7 +976,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists metric descriptors that match a filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMetricDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Lists metric descriptors that match a filter.
    *
    * <p>Sample code:
    *
@@ -960,7 +992,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListMetricDescriptorsRequest request =
    *       ListMetricDescriptorsRequest.newBuilder()
@@ -1002,7 +1034,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   MetricDescriptorName name =
    *       MetricDescriptorName.ofProjectMetricDescriptorName("[PROJECT]", "[METRIC_DESCRIPTOR]");
@@ -1016,7 +1048,7 @@ public class MetricServiceClient implements BackgroundResource {
    *     `"compute.googleapis.com/instance/disk/read_bytes_count"`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MetricDescriptor getMetricDescriptor(MetricDescriptorName name) {
+  public final MetricDescriptor getMetricDescriptor(@Nullable MetricDescriptorName name) {
     GetMetricDescriptorRequest request =
         GetMetricDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1035,7 +1067,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name =
    *       MetricDescriptorName.ofProjectMetricDescriptorName("[PROJECT]", "[METRIC_DESCRIPTOR]")
@@ -1067,7 +1099,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   GetMetricDescriptorRequest request =
    *       GetMetricDescriptorRequest.newBuilder()
@@ -1089,7 +1121,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single metric descriptor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMetricDescriptor(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Gets a single metric descriptor.
    *
    * <p>Sample code:
    *
@@ -1098,7 +1137,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   GetMetricDescriptorRequest request =
    *       GetMetricDescriptorRequest.newBuilder()
@@ -1132,7 +1171,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
    *   MetricDescriptor metricDescriptor = MetricDescriptor.newBuilder().build();
@@ -1148,7 +1187,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MetricDescriptor createMetricDescriptor(
-      ResourceName name, MetricDescriptor metricDescriptor) {
+      @Nullable ResourceName name, MetricDescriptor metricDescriptor) {
     CreateMetricDescriptorRequest request =
         CreateMetricDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1170,7 +1209,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   MetricDescriptor metricDescriptor = MetricDescriptor.newBuilder().build();
@@ -1186,7 +1225,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MetricDescriptor createMetricDescriptor(
-      OrganizationName name, MetricDescriptor metricDescriptor) {
+      @Nullable OrganizationName name, MetricDescriptor metricDescriptor) {
     CreateMetricDescriptorRequest request =
         CreateMetricDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1208,7 +1247,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   MetricDescriptor metricDescriptor = MetricDescriptor.newBuilder().build();
@@ -1224,7 +1263,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MetricDescriptor createMetricDescriptor(
-      ProjectName name, MetricDescriptor metricDescriptor) {
+      @Nullable ProjectName name, MetricDescriptor metricDescriptor) {
     CreateMetricDescriptorRequest request =
         CreateMetricDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1246,7 +1285,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   MetricDescriptor metricDescriptor = MetricDescriptor.newBuilder().build();
@@ -1284,7 +1323,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   CreateMetricDescriptorRequest request =
    *       CreateMetricDescriptorRequest.newBuilder()
@@ -1304,9 +1343,17 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new metric descriptor. The creation is executed asynchronously. User-created metric
-   * descriptors define [custom metrics](https://cloud.google.com/monitoring/custom-metrics). The
-   * metric descriptor is updated if it already exists, except that metric labels are never removed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMetricDescriptor(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Creates a new metric descriptor. The creation is executed asynchronously. User-created
+   * metric descriptors define [custom metrics](https://cloud.google.com/monitoring/custom-metrics).
+   * The metric descriptor is updated if it already exists, except that metric labels are never
+   * removed.
    *
    * <p>Sample code:
    *
@@ -1315,7 +1362,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   CreateMetricDescriptorRequest request =
    *       CreateMetricDescriptorRequest.newBuilder()
@@ -1346,7 +1393,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   MetricDescriptorName name =
    *       MetricDescriptorName.ofProjectMetricDescriptorName("[PROJECT]", "[METRIC_DESCRIPTOR]");
@@ -1359,7 +1406,7 @@ public class MetricServiceClient implements BackgroundResource {
    *     <p>An example of `[METRIC_ID]` is: `"custom.googleapis.com/my_test_metric"`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMetricDescriptor(MetricDescriptorName name) {
+  public final void deleteMetricDescriptor(@Nullable MetricDescriptorName name) {
     DeleteMetricDescriptorRequest request =
         DeleteMetricDescriptorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1379,7 +1426,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name =
    *       MetricDescriptorName.ofProjectMetricDescriptorName("[PROJECT]", "[METRIC_DESCRIPTOR]")
@@ -1411,7 +1458,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   DeleteMetricDescriptorRequest request =
    *       DeleteMetricDescriptorRequest.newBuilder()
@@ -1433,7 +1480,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a metric descriptor. Only user-created [custom
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMetricDescriptor(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Deletes a metric descriptor. Only user-created [custom
    * metrics](https://cloud.google.com/monitoring/custom-metrics) can be deleted.
    *
    * <p>Sample code:
@@ -1443,7 +1497,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   DeleteMetricDescriptorRequest request =
    *       DeleteMetricDescriptorRequest.newBuilder()
@@ -1475,7 +1529,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
    *   String filter = "filter-1274492040";
@@ -1503,7 +1557,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListTimeSeriesPagedResponse listTimeSeries(
-      ResourceName name,
+      @Nullable ResourceName name,
       String filter,
       TimeInterval interval,
       ListTimeSeriesRequest.TimeSeriesView view) {
@@ -1528,7 +1582,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   String filter = "filter-1274492040";
@@ -1556,7 +1610,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListTimeSeriesPagedResponse listTimeSeries(
-      OrganizationName name,
+      @Nullable OrganizationName name,
       String filter,
       TimeInterval interval,
       ListTimeSeriesRequest.TimeSeriesView view) {
@@ -1581,7 +1635,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   String filter = "filter-1274492040";
@@ -1609,7 +1663,7 @@ public class MetricServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListTimeSeriesPagedResponse listTimeSeries(
-      ProjectName name,
+      @Nullable ProjectName name,
       String filter,
       TimeInterval interval,
       ListTimeSeriesRequest.TimeSeriesView view) {
@@ -1634,7 +1688,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   String filter = "filter-1274492040";
@@ -1687,7 +1741,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListTimeSeriesRequest request =
    *       ListTimeSeriesRequest.newBuilder()
@@ -1724,7 +1778,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListTimeSeriesRequest request =
    *       ListTimeSeriesRequest.newBuilder()
@@ -1753,7 +1807,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists time series that match a filter.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTimeSeries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Lists time series that match a filter.
    *
    * <p>Sample code:
    *
@@ -1762,7 +1823,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ListTimeSeriesRequest request =
    *       ListTimeSeriesRequest.newBuilder()
@@ -1811,7 +1872,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   List<TimeSeries> timeSeries = new ArrayList<>();
@@ -1829,7 +1890,7 @@ public class MetricServiceClient implements BackgroundResource {
    *     <p>The maximum number of `TimeSeries` objects per `Create` request is 200.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void createTimeSeries(ProjectName name, List<TimeSeries> timeSeries) {
+  public final void createTimeSeries(@Nullable ProjectName name, List<TimeSeries> timeSeries) {
     CreateTimeSeriesRequest request =
         CreateTimeSeriesRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1853,7 +1914,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   List<TimeSeries> timeSeries = new ArrayList<>();
@@ -1892,7 +1953,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   CreateTimeSeriesRequest request =
    *       CreateTimeSeriesRequest.newBuilder()
@@ -1912,7 +1973,14 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or adds data to one or more time series. The response is empty if all time series in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTimeSeries(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Creates or adds data to one or more time series. The response is empty if all time series in
    * the request were written. If any time series could not be written, a corresponding failure
    * message is included in the error response. This method does not support [resource locations
    * constraint of an organization
@@ -1925,7 +1993,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   CreateTimeSeriesRequest request =
    *       CreateTimeSeriesRequest.newBuilder()
@@ -1958,7 +2026,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   List<TimeSeries> timeSeries = new ArrayList<>();
@@ -1976,7 +2044,8 @@ public class MetricServiceClient implements BackgroundResource {
    *     <p>The maximum number of `TimeSeries` objects per `Create` request is 200.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void createServiceTimeSeries(ProjectName name, List<TimeSeries> timeSeries) {
+  public final void createServiceTimeSeries(
+      @Nullable ProjectName name, List<TimeSeries> timeSeries) {
     CreateTimeSeriesRequest request =
         CreateTimeSeriesRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2001,7 +2070,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   List<TimeSeries> timeSeries = new ArrayList<>();
@@ -2041,7 +2110,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   CreateTimeSeriesRequest request =
    *       CreateTimeSeriesRequest.newBuilder()
@@ -2061,11 +2130,18 @@ public class MetricServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or adds data to one or more service time series. A service time series is a time series
-   * for a metric from a Google Cloud service. The response is empty if all time series in the
-   * request were written. If any time series could not be written, a corresponding failure message
-   * is included in the error response. This endpoint rejects writes to user-defined metrics. This
-   * method is only for use by Google Cloud services. Use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServiceTimeSeries(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricServiceSettings}.
+   *
+   * <p>Creates or adds data to one or more service time series. A service time series is a time
+   * series for a metric from a Google Cloud service. The response is empty if all time series in
+   * the request were written. If any time series could not be written, a corresponding failure
+   * message is included in the error response. This endpoint rejects writes to user-defined
+   * metrics. This method is only for use by Google Cloud services. Use
    * [projects.timeSeries.create][google.monitoring.v3.MetricService.CreateTimeSeries] instead.
    *
    * <p>Sample code:
@@ -2075,7 +2151,7 @@ public class MetricServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricServiceClient metricServiceClient = MetricServiceClient.create()) {
    *   CreateTimeSeriesRequest request =
    *       CreateTimeSeriesRequest.newBuilder()
@@ -2161,12 +2237,13 @@ public class MetricServiceClient implements BackgroundResource {
           ListMonitoredResourceDescriptorsPage> {
 
     private ListMonitoredResourceDescriptorsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMonitoredResourceDescriptorsRequest,
                 ListMonitoredResourceDescriptorsResponse,
                 MonitoredResourceDescriptor>
             context,
-        ListMonitoredResourceDescriptorsResponse response) {
+        @Nullable ListMonitoredResourceDescriptorsResponse response) {
       super(context, response);
     }
 
@@ -2176,18 +2253,20 @@ public class MetricServiceClient implements BackgroundResource {
 
     @Override
     protected ListMonitoredResourceDescriptorsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMonitoredResourceDescriptorsRequest,
                 ListMonitoredResourceDescriptorsResponse,
                 MonitoredResourceDescriptor>
             context,
-        ListMonitoredResourceDescriptorsResponse response) {
+        @Nullable ListMonitoredResourceDescriptorsResponse response) {
       return new ListMonitoredResourceDescriptorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMonitoredResourceDescriptorsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMonitoredResourceDescriptorsRequest,
                 ListMonitoredResourceDescriptorsResponse,
                 MonitoredResourceDescriptor>
@@ -2206,7 +2285,7 @@ public class MetricServiceClient implements BackgroundResource {
           ListMonitoredResourceDescriptorsFixedSizeCollection> {
 
     private ListMonitoredResourceDescriptorsFixedSizeCollection(
-        List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2216,7 +2295,7 @@ public class MetricServiceClient implements BackgroundResource {
 
     @Override
     protected ListMonitoredResourceDescriptorsFixedSizeCollection createCollection(
-        List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
       return new ListMonitoredResourceDescriptorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2254,9 +2333,11 @@ public class MetricServiceClient implements BackgroundResource {
           ListMetricDescriptorsPage> {
 
     private ListMetricDescriptorsPage(
-        PageContext<ListMetricDescriptorsRequest, ListMetricDescriptorsResponse, MetricDescriptor>
+        @Nullable
+            PageContext<
+                ListMetricDescriptorsRequest, ListMetricDescriptorsResponse, MetricDescriptor>
             context,
-        ListMetricDescriptorsResponse response) {
+        @Nullable ListMetricDescriptorsResponse response) {
       super(context, response);
     }
 
@@ -2266,15 +2347,19 @@ public class MetricServiceClient implements BackgroundResource {
 
     @Override
     protected ListMetricDescriptorsPage createPage(
-        PageContext<ListMetricDescriptorsRequest, ListMetricDescriptorsResponse, MetricDescriptor>
+        @Nullable
+            PageContext<
+                ListMetricDescriptorsRequest, ListMetricDescriptorsResponse, MetricDescriptor>
             context,
-        ListMetricDescriptorsResponse response) {
+        @Nullable ListMetricDescriptorsResponse response) {
       return new ListMetricDescriptorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMetricDescriptorsPage> createPageAsync(
-        PageContext<ListMetricDescriptorsRequest, ListMetricDescriptorsResponse, MetricDescriptor>
+        @Nullable
+            PageContext<
+                ListMetricDescriptorsRequest, ListMetricDescriptorsResponse, MetricDescriptor>
             context,
         ApiFuture<ListMetricDescriptorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2290,7 +2375,7 @@ public class MetricServiceClient implements BackgroundResource {
           ListMetricDescriptorsFixedSizeCollection> {
 
     private ListMetricDescriptorsFixedSizeCollection(
-        List<ListMetricDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListMetricDescriptorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2300,7 +2385,7 @@ public class MetricServiceClient implements BackgroundResource {
 
     @Override
     protected ListMetricDescriptorsFixedSizeCollection createCollection(
-        List<ListMetricDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListMetricDescriptorsPage> pages, int collectionSize) {
       return new ListMetricDescriptorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2334,8 +2419,8 @@ public class MetricServiceClient implements BackgroundResource {
           ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries, ListTimeSeriesPage> {
 
     private ListTimeSeriesPage(
-        PageContext<ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries> context,
-        ListTimeSeriesResponse response) {
+        @Nullable PageContext<ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries> context,
+        @Nullable ListTimeSeriesResponse response) {
       super(context, response);
     }
 
@@ -2345,14 +2430,14 @@ public class MetricServiceClient implements BackgroundResource {
 
     @Override
     protected ListTimeSeriesPage createPage(
-        PageContext<ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries> context,
-        ListTimeSeriesResponse response) {
+        @Nullable PageContext<ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries> context,
+        @Nullable ListTimeSeriesResponse response) {
       return new ListTimeSeriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTimeSeriesPage> createPageAsync(
-        PageContext<ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries> context,
+        @Nullable PageContext<ListTimeSeriesRequest, ListTimeSeriesResponse, TimeSeries> context,
         ApiFuture<ListTimeSeriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2366,7 +2451,8 @@ public class MetricServiceClient implements BackgroundResource {
           ListTimeSeriesPage,
           ListTimeSeriesFixedSizeCollection> {
 
-    private ListTimeSeriesFixedSizeCollection(List<ListTimeSeriesPage> pages, int collectionSize) {
+    private ListTimeSeriesFixedSizeCollection(
+        @Nullable List<ListTimeSeriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2376,7 +2462,7 @@ public class MetricServiceClient implements BackgroundResource {
 
     @Override
     protected ListTimeSeriesFixedSizeCollection createCollection(
-        List<ListTimeSeriesPage> pages, int collectionSize) {
+        @Nullable List<ListTimeSeriesPage> pages, int collectionSize) {
       return new ListTimeSeriesFixedSizeCollection(pages, collectionSize);
     }
   }

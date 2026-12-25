@@ -31,12 +31,15 @@ package com.google.api.gax.rpc;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
 
 import com.google.api.gax.core.NoCredentialsProvider;
 import com.google.api.gax.rpc.internal.EnvironmentProvider;
 import com.google.api.gax.rpc.mtls.CertificateBasedAccess;
 import com.google.api.gax.rpc.testing.FakeMtlsProvider;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
+import com.google.auth.mtls.CertificateSourceUnavailableException;
 import com.google.auth.mtls.MtlsProvider;
 import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.common.truth.Truth;
@@ -63,7 +66,7 @@ class EndpointContextTest {
             .setClientSettingsEndpoint(DEFAULT_ENDPOINT)
             .setMtlsEndpoint(DEFAULT_MTLS_ENDPOINT)
             .setMtlsProvider(mtlsProvider);
-    statusCode = Mockito.mock(StatusCode.class);
+    statusCode = Mockito.mock(StatusCode.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(statusCode.getCode()).thenReturn(StatusCode.Code.UNAUTHENTICATED);
     Mockito.when(statusCode.getTransportCode()).thenReturn(Status.Code.UNAUTHENTICATED);
   }
@@ -75,9 +78,10 @@ class EndpointContextTest {
         new FakeMtlsProvider(
             FakeMtlsProvider.createTestMtlsKeyStore(), "", throwExceptionForGetKeyStore);
     boolean switchToMtlsEndpointAllowed = false;
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "auto" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.AUTO);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     Truth.assertThat(
             defaultEndpointContextBuilder.mtlsEndpointResolver(
                 DEFAULT_ENDPOINT,
@@ -95,9 +99,10 @@ class EndpointContextTest {
         new FakeMtlsProvider(
             FakeMtlsProvider.createTestMtlsKeyStore(), "", throwExceptionForGetKeyStore);
     boolean switchToMtlsEndpointAllowed = true;
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "auto" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.AUTO);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     Truth.assertThat(
             defaultEndpointContextBuilder.mtlsEndpointResolver(
                 DEFAULT_ENDPOINT,
@@ -115,9 +120,10 @@ class EndpointContextTest {
         new FakeMtlsProvider(
             FakeMtlsProvider.createTestMtlsKeyStore(), "", throwExceptionForGetKeyStore);
     boolean switchToMtlsEndpointAllowed = true;
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "always" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.ALWAYS);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     Truth.assertThat(
             defaultEndpointContextBuilder.mtlsEndpointResolver(
                 DEFAULT_ENDPOINT,
@@ -135,9 +141,10 @@ class EndpointContextTest {
         new FakeMtlsProvider(
             FakeMtlsProvider.createTestMtlsKeyStore(), "", throwExceptionForGetKeyStore);
     boolean switchToMtlsEndpointAllowed = true;
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "never" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.NEVER);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     Truth.assertThat(
             defaultEndpointContextBuilder.mtlsEndpointResolver(
                 DEFAULT_ENDPOINT,
@@ -154,9 +161,10 @@ class EndpointContextTest {
     boolean throwExceptionForGetKeyStore = false;
     MtlsProvider mtlsProvider = new FakeMtlsProvider(null, "", throwExceptionForGetKeyStore);
     boolean switchToMtlsEndpointAllowed = true;
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "auto" : "false");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.AUTO);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(false);
     Truth.assertThat(
             defaultEndpointContextBuilder.mtlsEndpointResolver(
                 DEFAULT_ENDPOINT,
@@ -172,9 +180,10 @@ class EndpointContextTest {
     boolean throwExceptionForGetKeyStore = true;
     MtlsProvider mtlsProvider = new FakeMtlsProvider(null, "", throwExceptionForGetKeyStore);
     boolean switchToMtlsEndpointAllowed = true;
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "auto" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.AUTO);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     assertThrows(
         IOException.class,
         () ->
@@ -270,9 +279,10 @@ class EndpointContextTest {
   void endpointContextBuild_mtlsConfigured_GDU() throws IOException {
     MtlsProvider mtlsProvider =
         new FakeMtlsProvider(FakeMtlsProvider.createTestMtlsKeyStore(), "", false);
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "always" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.ALWAYS);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     EndpointContext endpointContext =
         defaultEndpointContextBuilder
             .setClientSettingsEndpoint(null)
@@ -291,9 +301,10 @@ class EndpointContextTest {
       throws IOException {
     MtlsProvider mtlsProvider =
         new FakeMtlsProvider(FakeMtlsProvider.createTestMtlsKeyStore(), "", false);
-    CertificateBasedAccess certificateBasedAccess =
-        new CertificateBasedAccess(
-            name -> name.equals("GOOGLE_API_USE_MTLS_ENDPOINT") ? "always" : "true");
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.ALWAYS);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
     EndpointContext.Builder endpointContextBuilder =
         defaultEndpointContextBuilder
             .setUniverseDomain("random.com")
@@ -382,7 +393,8 @@ class EndpointContextTest {
 
   @Test
   void endpointContextBuild_shouldUseS2A_tlsEndpoint() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -399,7 +411,8 @@ class EndpointContextTest {
   @Test
   void hasValidUniverseDomain_gdchFlow_anyCredentials() throws IOException {
     Credentials noCredentials = NoCredentialsProvider.create().getCredentials();
-    Credentials validCredentials = Mockito.mock(Credentials.class);
+    Credentials validCredentials =
+        mock(Credentials.class, Mockito.withSettings().withoutAnnotations());
     EndpointContext endpointContext =
         defaultEndpointContextBuilder.setUniverseDomain(null).setUsingGDCH(true).build();
     endpointContext.validateUniverseDomain(noCredentials, statusCode);
@@ -425,7 +438,7 @@ class EndpointContextTest {
 
   @Test
   void hasValidUniverseDomain_credentialsInGDU_configInGDU() throws IOException {
-    Credentials credentials = Mockito.mock(Credentials.class);
+    Credentials credentials = mock(Credentials.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(credentials.getUniverseDomain()).thenReturn(Credentials.GOOGLE_DEFAULT_UNIVERSE);
     EndpointContext endpointContext = defaultEndpointContextBuilder.build();
     endpointContext.validateUniverseDomain(credentials, statusCode);
@@ -434,7 +447,7 @@ class EndpointContextTest {
   // Non-GDU Universe Domain could be any domain, but this test refers uses `test.com`
   @Test
   void hasValidUniverseDomain_credentialsNonGDU_configInGDU() throws IOException {
-    Credentials credentials = Mockito.mock(Credentials.class);
+    Credentials credentials = mock(Credentials.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(credentials.getUniverseDomain()).thenReturn("test.com");
     EndpointContext endpointContext = defaultEndpointContextBuilder.build();
     assertThrows(
@@ -445,7 +458,7 @@ class EndpointContextTest {
   // Non-GDU Universe Domain could be any domain, but this test refers uses `test.com`
   @Test
   void hasValidUniverseDomain_credentialsNonGDU_configNonGDU() throws IOException {
-    Credentials credentials = Mockito.mock(Credentials.class);
+    Credentials credentials = mock(Credentials.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(credentials.getUniverseDomain()).thenReturn("test.com");
     EndpointContext endpointContext =
         defaultEndpointContextBuilder.setUniverseDomain("test.com").build();
@@ -455,7 +468,7 @@ class EndpointContextTest {
   // Non-GDU Universe Domain could be any domain, but this test refers uses `test.com`
   @Test
   void hasValidUniverseDomain_credentialsInGDU_configNonGDU() throws IOException {
-    Credentials credentials = Mockito.mock(Credentials.class);
+    Credentials credentials = mock(Credentials.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(credentials.getUniverseDomain()).thenReturn(Credentials.GOOGLE_DEFAULT_UNIVERSE);
     EndpointContext endpointContext =
         defaultEndpointContextBuilder.setUniverseDomain("test.com").build();
@@ -469,7 +482,8 @@ class EndpointContextTest {
   @Test
   void hasValidUniverseDomain_computeEngineCredentials_noValidationOnUniverseDomain()
       throws IOException {
-    Credentials credentials = Mockito.mock(ComputeEngineCredentials.class);
+    Credentials credentials =
+        mock(ComputeEngineCredentials.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(credentials.getUniverseDomain()).thenReturn(Credentials.GOOGLE_DEFAULT_UNIVERSE);
     EndpointContext endpointContext =
         defaultEndpointContextBuilder
@@ -480,8 +494,22 @@ class EndpointContextTest {
   }
 
   @Test
+  void hasValidUniverseDomain_apiKeyCredentials_skipsValidation() throws IOException {
+    Credentials apiKeyCredentials = ApiKeyCredentials.create("test-api-key");
+    EndpointContext defaultEndpointContext = defaultEndpointContextBuilder.build();
+    EndpointContext customEndpointContext =
+        defaultEndpointContextBuilder.setUniverseDomain("test.com").build();
+
+    assertDoesNotThrow(
+        () -> defaultEndpointContext.validateUniverseDomain(apiKeyCredentials, statusCode));
+    assertDoesNotThrow(
+        () -> customEndpointContext.validateUniverseDomain(apiKeyCredentials, statusCode));
+  }
+
+  @Test
   void shouldUseS2A_envVarNotSet_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("false");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -495,7 +523,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_UsingGDCH_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -509,7 +538,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_customEndpointSetViaClientSettings_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -523,7 +553,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_customEndpointSetViaTransportChannelProvider_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -537,7 +568,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_mtlsEndpointNull_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -552,7 +584,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_mtlsEndpointEmpty_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -567,7 +600,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_mtlsEndpointNotGoogleDefaultUniverse_returnsFalse() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -582,7 +616,8 @@ class EndpointContextTest {
 
   @Test
   void shouldUseS2A_success() throws IOException {
-    EnvironmentProvider envProvider = Mockito.mock(EnvironmentProvider.class);
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
     Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
     defaultEndpointContextBuilder =
         defaultEndpointContextBuilder
@@ -592,6 +627,77 @@ class EndpointContextTest {
             .setTransportChannelProviderEndpoint("")
             .setUsingGDCH(false);
     Truth.assertThat(defaultEndpointContextBuilder.shouldUseS2A()).isTrue();
+  }
+
+  @Test
+  void shouldUseS2A_nonGduUniverseDomain_withGduMtlsEndpoint_throwsIllegalArgumentException() {
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
+    Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
+    defaultEndpointContextBuilder =
+        defaultEndpointContextBuilder
+            .setEnvProvider(envProvider)
+            .setResolvedUniverseDomain("testdomain.org")
+            .setClientSettingsEndpoint("")
+            .setTransportChannelProviderEndpoint("")
+            .setMtlsEndpoint(DEFAULT_MTLS_ENDPOINT)
+            .setUsingGDCH(false);
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class, () -> defaultEndpointContextBuilder.shouldUseS2A());
+    Truth.assertThat(exception)
+        .hasMessageThat()
+        .isEqualTo("S2A is not supported in any universe other than googleapis.com");
+  }
+
+  @Test
+  void shouldUseS2A_spoofedSubstringMtlsEndpoint_returnsFalse() {
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
+    Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
+    defaultEndpointContextBuilder =
+        defaultEndpointContextBuilder
+            .setEnvProvider(envProvider)
+            .setResolvedUniverseDomain(Credentials.GOOGLE_DEFAULT_UNIVERSE)
+            .setClientSettingsEndpoint("")
+            .setTransportChannelProviderEndpoint("")
+            .setMtlsEndpoint("test.mtls.googleapis.com.evil.com:443")
+            .setUsingGDCH(false);
+    Truth.assertThat(defaultEndpointContextBuilder.shouldUseS2A()).isFalse();
+  }
+
+  @Test
+  void endpointContextBuild_nonGduUniverseDomain_withS2AEnabled_throwsIllegalArgumentException() {
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
+    Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("true");
+    EndpointContext.Builder builder =
+        defaultEndpointContextBuilder
+            .setEnvProvider(envProvider)
+            .setUniverseDomain("testdomain.org")
+            .setClientSettingsEndpoint(null)
+            .setTransportChannelProviderEndpoint(null);
+    IllegalArgumentException exception =
+        assertThrows(IllegalArgumentException.class, builder::build);
+    Truth.assertThat(exception)
+        .hasMessageThat()
+        .isEqualTo("S2A is not supported in any universe other than googleapis.com");
+  }
+
+  @Test
+  void endpointContextBuild_nonGduUniverseDomain_withS2ADisabled_succeeds() throws IOException {
+    EnvironmentProvider envProvider =
+        mock(EnvironmentProvider.class, Mockito.withSettings().withoutAnnotations());
+    Mockito.when(envProvider.getenv(EndpointContext.S2A_ENV_ENABLE_USE_S2A)).thenReturn("false");
+    EndpointContext endpointContext =
+        defaultEndpointContextBuilder
+            .setEnvProvider(envProvider)
+            .setUniverseDomain("testdomain.org")
+            .setClientSettingsEndpoint(null)
+            .setTransportChannelProviderEndpoint(null)
+            .build();
+    Truth.assertThat(endpointContext.useS2A()).isFalse();
+    Truth.assertThat(endpointContext.resolvedEndpoint()).isEqualTo("test.testdomain.org:443");
   }
 
   @Test
@@ -722,5 +828,40 @@ class EndpointContextTest {
     EndpointContext endpointContext =
         defaultEndpointContextBuilder.setUniverseDomain("random.com").build();
     Truth.assertThat(endpointContext.getUrlDomain()).isEqualTo("test.random.com");
+  }
+
+  @Test
+  void endpointContextBuild_whenDefaultMtlsProviderThrowsIOException_propagatesIOException()
+      throws Exception {
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
+    IOException expected = new IOException("Corrupt PEM file");
+    Mockito.when(certificateBasedAccess.createDefaultMtlsProvider()).thenThrow(expected);
+
+    EndpointContext.Builder builder =
+        defaultEndpointContextBuilder
+            .setMtlsProvider(null)
+            .setCertificateBasedAccess(certificateBasedAccess);
+    IOException actual = assertThrows(IOException.class, builder::build);
+    Truth.assertThat(actual).isSameInstanceAs(expected);
+  }
+
+  @Test
+  void
+      endpointContextBuild_whenDefaultMtlsProviderThrowsCertificateSourceUnavailable_fallsBackToRegularEndpoint()
+          throws Exception {
+    CertificateBasedAccess certificateBasedAccess = Mockito.mock(CertificateBasedAccess.class);
+    Mockito.when(certificateBasedAccess.useMtlsClientCertificate()).thenReturn(true);
+    Mockito.when(certificateBasedAccess.getMtlsEndpointUsagePolicy())
+        .thenReturn(CertificateBasedAccess.MtlsEndpointUsagePolicy.AUTO);
+    Mockito.when(certificateBasedAccess.createDefaultMtlsProvider())
+        .thenThrow(new CertificateSourceUnavailableException("No certificates on disk"));
+
+    EndpointContext endpointContext =
+        defaultEndpointContextBuilder
+            .setMtlsProvider(null)
+            .setCertificateBasedAccess(certificateBasedAccess)
+            .build();
+    Truth.assertThat(endpointContext.resolvedEndpoint()).isEqualTo(DEFAULT_ENDPOINT);
   }
 }

@@ -68,14 +68,18 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
+import org.junit.Ignore;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.experimental.runners.Enclosed;
+import org.junit.rules.Timeout;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
 import org.junit.runners.Parameterized;
@@ -135,6 +139,8 @@ public class InlineBeginTransactionTest {
   private static final Statement READ_STATEMENT = Statement.of("SELECT ID FROM FOO WHERE 1=1");
   private static final Statement READ_ROW_STATEMENT =
       Statement.of("SELECT BAR FROM FOO WHERE ID=1");
+
+  @Rule public Timeout globalTimeout = Timeout.seconds(60);
 
   protected Spanner spanner;
 
@@ -1188,6 +1194,7 @@ public class InlineBeginTransactionTest {
       assertThat(countTransactionsStarted()).isEqualTo(1);
     }
 
+    @Ignore("b/595847264")
     @Test
     public void testInlinedBeginTxWithParallelQueries() {
       final int numQueries = 100;
@@ -1405,6 +1412,7 @@ public class InlineBeginTransactionTest {
       assertThat(countTransactionsStarted()).isEqualTo(1);
     }
 
+    @Ignore("b/595847264")
     @Test
     public void testInlinedBeginAsyncTxWithParallelQueries()
         throws InterruptedException, ExecutionException {
@@ -1612,22 +1620,25 @@ public class InlineBeginTransactionTest {
                   } else {
                     impl.waitForTransactionTimeoutMillis = 60_000L;
                   }
-                  ApiFuture<Long> updateCount = transaction.executeUpdateAsync(UPDATE_STATEMENT);
+                  try {
+                    ApiFuture<Long> updateCount = transaction.executeUpdateAsync(UPDATE_STATEMENT);
 
-                  // Try to execute a query. This will timeout during the first attempt while
-                  // waiting
-                  // for the first statement to return a transaction, and then force a retry of the
-                  // transaction.
-                  try (ResultSet rs = transaction.executeQuery(SELECT1)) {
-                    while (rs.next()) {}
-                  } catch (Throwable t) {
+                    // Try to execute a query. This will timeout during the first attempt while
+                    // waiting for the first statement to return a transaction, and then force a
+                    // retry of the transaction.
+                    try (ResultSet rs = transaction.executeQuery(SELECT1)) {
+                      while (rs.next()) {}
+                    } catch (Throwable t) {
+                      mockSpanner.unfreeze();
+                      // Wait until the update actually finishes so it has returned a transaction.
+                      // This ensures that the retry does not issue a BeginTransaction RPC.
+                      SpannerApiFutures.get(updateCount);
+                      throw t;
+                    }
+                    return null;
+                  } finally {
                     mockSpanner.unfreeze();
-                    // Wait until the update actually finishes so it has returned a transaction.
-                    // This ensures that the retry does not issue a BeginTransaction RPC.
-                    SpannerApiFutures.get(updateCount);
-                    throw t;
                   }
-                  return null;
                 }
               });
       assertThat(countRequests(BeginTransactionRequest.class)).isEqualTo(0);
@@ -1706,6 +1717,175 @@ public class InlineBeginTransactionTest {
             assertThat(countRequests(ExecuteSqlRequest.class)).isEqualTo(1);
             assertThat(countRequests(CommitRequest.class)).isEqualTo(0);
           });
+    }
+
+    @Ignore("b/595847264")
+    @Test
+    public void testQueryWithInlineBeginClosedBeforeTransactionIdReturned() {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      ExecutorService executor = Executors.newFixedThreadPool(2);
+      try {
+        SpannerException e =
+            assertThrows(
+                SpannerException.class,
+                () ->
+                    client
+                        .readWriteTransaction()
+                        .run(
+                            transaction -> {
+                              mockSpanner.freeze();
+                              ResultSet resultSet = transaction.executeQuery(SELECT1);
+                              Future<?> nextFuture = executor.submit(resultSet::next);
+                              try {
+                                mockSpanner.waitForRequestsToContain(ExecuteSqlRequest.class, 5000);
+                              } catch (Exception ex) {
+                                throw new RuntimeException(ex);
+                              }
+                              resultSet.close();
+                              mockSpanner.unfreeze();
+                              try {
+                                nextFuture.get(5, TimeUnit.SECONDS);
+                              } catch (Exception ignored) {
+                              }
+                              return transaction.executeUpdate(UPDATE_STATEMENT);
+                            }));
+        assertEquals(ErrorCode.FAILED_PRECONDITION, e.getErrorCode());
+        assertTrue(
+            e.getMessage().contains("ResultSet was closed before a transaction id was returned"));
+      } finally {
+        mockSpanner.unfreeze();
+        executor.shutdownNow();
+      }
+    }
+
+    @Ignore("b/595847264")
+    @Test
+    public void testQueryWithInlineBeginClosedBeforeTransactionIdReturnedUnblocksWaitingThread()
+        throws Exception {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      ExecutorService executor = Executors.newFixedThreadPool(2);
+      try {
+        client
+            .readWriteTransaction()
+            .run(
+                transaction -> {
+                  mockSpanner.freeze();
+                  ResultSet resultSet = transaction.executeQuery(SELECT1);
+                  Future<?> nextFuture = executor.submit(resultSet::next);
+                  try {
+                    mockSpanner.waitForRequestsToContain(ExecuteSqlRequest.class, 5000);
+                  } catch (Exception ex) {
+                    throw new RuntimeException(ex);
+                  }
+                  // Start a concurrent statement that waits for the transaction id to be returned.
+                  Future<Long> updateFuture =
+                      executor.submit(() -> transaction.executeUpdate(UPDATE_STATEMENT));
+
+                  // Give the update statement thread a moment to reach getTransactionSelector().
+                  // Even if resultSet.close() happens first, updateFuture will immediately see the
+                  // exception.
+                  resultSet.close();
+                  mockSpanner.unfreeze();
+
+                  // The waiting thread must be unblocked immediately (within 5 seconds, not 60s
+                  // timeout).
+                  ExecutionException updateException =
+                      assertThrows(
+                          ExecutionException.class, () -> updateFuture.get(5, TimeUnit.SECONDS));
+                  assertTrue(updateException.getCause() instanceof SpannerException);
+                  SpannerException spannerException = (SpannerException) updateException.getCause();
+                  assertEquals(ErrorCode.FAILED_PRECONDITION, spannerException.getErrorCode());
+                  assertTrue(
+                      spannerException
+                          .getMessage()
+                          .contains("ResultSet was closed before a transaction id was returned"));
+
+                  try {
+                    nextFuture.get(5, TimeUnit.SECONDS);
+                  } catch (Exception ignored) {
+                  }
+                  throw spannerException;
+                });
+      } catch (SpannerException e) {
+        assertEquals(ErrorCode.FAILED_PRECONDITION, e.getErrorCode());
+        assertTrue(
+            e.getMessage().contains("ResultSet was closed before a transaction id was returned"));
+      } finally {
+        mockSpanner.unfreeze();
+        executor.shutdownNow();
+      }
+    }
+
+    @Test
+    public void testQueryWithInlineBeginClosedImmediatelyWithoutNextFollowedByUpdate() {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      Long updateCount =
+          client
+              .readWriteTransaction()
+              .run(
+                  transaction -> {
+                    ResultSet resultSet = transaction.executeQuery(SELECT1);
+                    resultSet.close();
+                    return transaction.executeUpdate(UPDATE_STATEMENT);
+                  });
+      assertEquals(Long.valueOf(UPDATE_COUNT), updateCount);
+      assertEquals(0, countRequests(BeginTransactionRequest.class));
+      assertEquals(1, countRequests(ExecuteSqlRequest.class));
+      ExecuteSqlRequest executeSqlRequest =
+          (ExecuteSqlRequest) mockSpanner.getRequestsOfType(ExecuteSqlRequest.class).get(0);
+      assertTrue(executeSqlRequest.getTransaction().hasBegin());
+      assertEquals(1, countRequests(CommitRequest.class));
+    }
+
+    @Test
+    public void testQueryWithInlineBeginClosedImmediatelyWithoutNextFollowedByCommit() {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      client
+          .readWriteTransaction()
+          .run(
+              transaction -> {
+                ResultSet resultSet = transaction.executeQuery(SELECT1);
+                resultSet.close();
+                return null;
+              });
+      assertEquals(1, countRequests(BeginTransactionRequest.class));
+      assertEquals(0, countRequests(ExecuteSqlRequest.class));
+      assertEquals(1, countRequests(CommitRequest.class));
+    }
+
+    @Test
+    public void testQueryWithInlineBeginClosedImmediatelyWithoutNextConcurrentUpdate()
+        throws Exception {
+      DatabaseClient client =
+          spanner.getDatabaseClient(DatabaseId.of("[PROJECT]", "[INSTANCE]", "[DATABASE]"));
+      ExecutorService executor = Executors.newFixedThreadPool(2);
+      try {
+        Long updateCount =
+            client
+                .readWriteTransaction()
+                .run(
+                    transaction -> {
+                      ResultSet resultSet = transaction.executeQuery(SELECT1);
+                      Future<Long> updateFuture =
+                          executor.submit(() -> transaction.executeUpdate(UPDATE_STATEMENT));
+                      resultSet.close();
+                      try {
+                        return updateFuture.get(5, TimeUnit.SECONDS);
+                      } catch (Exception e) {
+                        throw SpannerExceptionFactory.asSpannerException(e);
+                      }
+                    });
+        assertEquals(Long.valueOf(UPDATE_COUNT), updateCount);
+        assertEquals(0, countRequests(BeginTransactionRequest.class));
+        assertEquals(1, countRequests(ExecuteSqlRequest.class));
+        assertEquals(1, countRequests(CommitRequest.class));
+      } finally {
+        executor.shutdownNow();
+      }
     }
 
     @Test

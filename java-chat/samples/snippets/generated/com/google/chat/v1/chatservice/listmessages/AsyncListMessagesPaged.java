@@ -20,6 +20,7 @@ package com.google.chat.v1.samples;
 import com.google.chat.v1.ChatServiceClient;
 import com.google.chat.v1.ListMessagesRequest;
 import com.google.chat.v1.ListMessagesResponse;
+import com.google.chat.v1.MarkupSyntax;
 import com.google.chat.v1.Message;
 import com.google.chat.v1.SpaceName;
 import com.google.common.base.Strings;
@@ -35,7 +36,7 @@ public class AsyncListMessagesPaged {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
       ListMessagesRequest request =
           ListMessagesRequest.newBuilder()
@@ -45,6 +46,7 @@ public class AsyncListMessagesPaged {
               .setFilter("filter-1274492040")
               .setOrderBy("orderBy-1207110587")
               .setShowDeleted(true)
+              .setMarkupSyntax(MarkupSyntax.forNumber(0))
               .build();
       while (true) {
         ListMessagesResponse response = chatServiceClient.listMessagesCallable().call(request);

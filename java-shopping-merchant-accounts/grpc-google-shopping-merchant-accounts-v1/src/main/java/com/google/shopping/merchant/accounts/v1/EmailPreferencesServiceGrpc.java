@@ -22,6 +22,10 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  *
  * <pre>
  * Service to support the `EmailPreferences` API.
+ * For more information, see [Change your Merchant Center email
+ * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+ * Merchant Center email
+ * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -197,6 +201,10 @@ public final class EmailPreferencesServiceGrpc {
    *
    * <pre>
    * Service to support the `EmailPreferences` API.
+   * For more information, see [Change your Merchant Center email
+   * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+   * Merchant Center email
+   * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
    * </pre>
    */
   public interface AsyncService {
@@ -249,6 +257,10 @@ public final class EmailPreferencesServiceGrpc {
    *
    * <pre>
    * Service to support the `EmailPreferences` API.
+   * For more information, see [Change your Merchant Center email
+   * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+   * Merchant Center email
+   * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
    * </pre>
    */
   public abstract static class EmailPreferencesServiceImplBase
@@ -265,6 +277,10 @@ public final class EmailPreferencesServiceGrpc {
    *
    * <pre>
    * Service to support the `EmailPreferences` API.
+   * For more information, see [Change your Merchant Center email
+   * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+   * Merchant Center email
+   * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
    * </pre>
    */
   public static final class EmailPreferencesServiceStub
@@ -331,6 +347,10 @@ public final class EmailPreferencesServiceGrpc {
    *
    * <pre>
    * Service to support the `EmailPreferences` API.
+   * For more information, see [Change your Merchant Center email
+   * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+   * Merchant Center email
+   * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
    * </pre>
    */
   public static final class EmailPreferencesServiceBlockingV2Stub
@@ -392,6 +412,10 @@ public final class EmailPreferencesServiceGrpc {
    *
    * <pre>
    * Service to support the `EmailPreferences` API.
+   * For more information, see [Change your Merchant Center email
+   * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+   * Merchant Center email
+   * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
    * </pre>
    */
   public static final class EmailPreferencesServiceBlockingStub
@@ -452,6 +476,10 @@ public final class EmailPreferencesServiceGrpc {
    *
    * <pre>
    * Service to support the `EmailPreferences` API.
+   * For more information, see [Change your Merchant Center email
+   * preferences](https://support.google.com/merchants/answer/9370919) and [Manage
+   * Merchant Center email
+   * preferences](https://developers.google.com/merchant/api/guides/accounts/email-notifications).
    * </pre>
    */
   public static final class EmailPreferencesServiceFutureStub

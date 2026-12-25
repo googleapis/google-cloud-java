@@ -92,6 +92,7 @@ import com.google.cloud.certificatemanager.v1.ListTrustConfigsRequest;
 import com.google.cloud.certificatemanager.v1.ListTrustConfigsResponse;
 import com.google.cloud.certificatemanager.v1.OperationMetadata;
 import com.google.cloud.certificatemanager.v1.TrustConfig;
+import com.google.cloud.certificatemanager.v1.UpdateCertificateIssuanceConfigRequest;
 import com.google.cloud.certificatemanager.v1.UpdateCertificateMapEntryRequest;
 import com.google.cloud.certificatemanager.v1.UpdateCertificateMapRequest;
 import com.google.cloud.certificatemanager.v1.UpdateCertificateRequest;
@@ -112,6 +113,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -129,8 +131,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getCertificate:
  *
  * <pre>{@code
@@ -138,7 +140,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CertificateManagerStubSettings.Builder certificateManagerSettingsBuilder =
  *     CertificateManagerStubSettings.newBuilder();
  * certificateManagerSettingsBuilder
@@ -161,20 +163,22 @@ import org.jspecify.annotations.NullMarked;
  *     certificateManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createCertificate:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createCertificate:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CertificateManagerStubSettings.Builder certificateManagerSettingsBuilder =
  *     CertificateManagerStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -285,6 +289,11 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
   private final OperationCallSettings<
           CreateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
       createCertificateIssuanceConfigOperationSettings;
+  private final UnaryCallSettings<UpdateCertificateIssuanceConfigRequest, Operation>
+      updateCertificateIssuanceConfigSettings;
+  private final OperationCallSettings<
+          UpdateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
+      updateCertificateIssuanceConfigOperationSettings;
   private final UnaryCallSettings<DeleteCertificateIssuanceConfigRequest, Operation>
       deleteCertificateIssuanceConfigSettings;
   private final OperationCallSettings<
@@ -970,6 +979,19 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
     return createCertificateIssuanceConfigOperationSettings;
   }
 
+  /** Returns the object with the settings used for calls to updateCertificateIssuanceConfig. */
+  public UnaryCallSettings<UpdateCertificateIssuanceConfigRequest, Operation>
+      updateCertificateIssuanceConfigSettings() {
+    return updateCertificateIssuanceConfigSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateCertificateIssuanceConfig. */
+  public OperationCallSettings<
+          UpdateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
+      updateCertificateIssuanceConfigOperationSettings() {
+    return updateCertificateIssuanceConfigOperationSettings;
+  }
+
   /** Returns the object with the settings used for calls to deleteCertificateIssuanceConfig. */
   public UnaryCallSettings<DeleteCertificateIssuanceConfigRequest, Operation>
       deleteCertificateIssuanceConfigSettings() {
@@ -1137,7 +1159,7 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -1201,6 +1223,10 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
         settingsBuilder.createCertificateIssuanceConfigSettings().build();
     createCertificateIssuanceConfigOperationSettings =
         settingsBuilder.createCertificateIssuanceConfigOperationSettings().build();
+    updateCertificateIssuanceConfigSettings =
+        settingsBuilder.updateCertificateIssuanceConfigSettings().build();
+    updateCertificateIssuanceConfigOperationSettings =
+        settingsBuilder.updateCertificateIssuanceConfigOperationSettings().build();
     deleteCertificateIssuanceConfigSettings =
         settingsBuilder.deleteCertificateIssuanceConfigSettings().build();
     deleteCertificateIssuanceConfigOperationSettings =
@@ -1331,6 +1357,11 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
     private final OperationCallSettings.Builder<
             CreateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
         createCertificateIssuanceConfigOperationSettings;
+    private final UnaryCallSettings.Builder<UpdateCertificateIssuanceConfigRequest, Operation>
+        updateCertificateIssuanceConfigSettings;
+    private final OperationCallSettings.Builder<
+            UpdateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
+        updateCertificateIssuanceConfigOperationSettings;
     private final UnaryCallSettings.Builder<DeleteCertificateIssuanceConfigRequest, Operation>
         deleteCertificateIssuanceConfigSettings;
     private final OperationCallSettings.Builder<
@@ -1397,7 +1428,7 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listCertificatesSettings = PagedCallSettings.newBuilder(LIST_CERTIFICATES_PAGE_STR_FACT);
@@ -1440,6 +1471,8 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
       getCertificateIssuanceConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCertificateIssuanceConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createCertificateIssuanceConfigOperationSettings = OperationCallSettings.newBuilder();
+      updateCertificateIssuanceConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateCertificateIssuanceConfigOperationSettings = OperationCallSettings.newBuilder();
       deleteCertificateIssuanceConfigSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteCertificateIssuanceConfigOperationSettings = OperationCallSettings.newBuilder();
       listTrustConfigsSettings = PagedCallSettings.newBuilder(LIST_TRUST_CONFIGS_PAGE_STR_FACT);
@@ -1478,6 +1511,7 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
               listCertificateIssuanceConfigsSettings,
               getCertificateIssuanceConfigSettings,
               createCertificateIssuanceConfigSettings,
+              updateCertificateIssuanceConfigSettings,
               deleteCertificateIssuanceConfigSettings,
               listTrustConfigsSettings,
               getTrustConfigSettings,
@@ -1541,6 +1575,10 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
           settings.createCertificateIssuanceConfigSettings.toBuilder();
       createCertificateIssuanceConfigOperationSettings =
           settings.createCertificateIssuanceConfigOperationSettings.toBuilder();
+      updateCertificateIssuanceConfigSettings =
+          settings.updateCertificateIssuanceConfigSettings.toBuilder();
+      updateCertificateIssuanceConfigOperationSettings =
+          settings.updateCertificateIssuanceConfigOperationSettings.toBuilder();
       deleteCertificateIssuanceConfigSettings =
           settings.deleteCertificateIssuanceConfigSettings.toBuilder();
       deleteCertificateIssuanceConfigOperationSettings =
@@ -1581,6 +1619,7 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
               listCertificateIssuanceConfigsSettings,
               getCertificateIssuanceConfigSettings,
               createCertificateIssuanceConfigSettings,
+              updateCertificateIssuanceConfigSettings,
               deleteCertificateIssuanceConfigSettings,
               listTrustConfigsSettings,
               getTrustConfigSettings,
@@ -1730,6 +1769,11 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
           .createCertificateIssuanceConfigSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateCertificateIssuanceConfigSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
       builder
           .deleteCertificateIssuanceConfigSettings()
@@ -2070,6 +2114,32 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
                       newUnaryCallSettingsBuilder()
                   .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
                   .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(
+                  CertificateIssuanceConfig.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(OperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
+      builder
+          .updateCertificateIssuanceConfigOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<UpdateCertificateIssuanceConfigRequest, OperationSnapshot>
+                      newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"))
                   .build())
           .setResponseTransformer(
               ProtoOperationTransformers.ResponseTransformer.create(
@@ -2436,6 +2506,19 @@ public class CertificateManagerStubSettings extends StubSettings<CertificateMana
             CreateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
         createCertificateIssuanceConfigOperationSettings() {
       return createCertificateIssuanceConfigOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateCertificateIssuanceConfig. */
+    public UnaryCallSettings.Builder<UpdateCertificateIssuanceConfigRequest, Operation>
+        updateCertificateIssuanceConfigSettings() {
+      return updateCertificateIssuanceConfigSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateCertificateIssuanceConfig. */
+    public OperationCallSettings.Builder<
+            UpdateCertificateIssuanceConfigRequest, CertificateIssuanceConfig, OperationMetadata>
+        updateCertificateIssuanceConfigOperationSettings() {
+      return updateCertificateIssuanceConfigOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to deleteCertificateIssuanceConfig. */

@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountLimitsServiceClient accountLimitsServiceClient =
  *     AccountLimitsServiceClient.create()) {
  *   AccountLimitName name = AccountLimitName.of("[ACCOUNT]", "[LIMIT]");
@@ -108,8 +109,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccountLimitsServiceSettings
  * to create(). For example:
@@ -121,13 +123,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccountLimitsServiceSettings accountLimitsServiceSettings =
  *     AccountLimitsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccountLimitsServiceClient accountLimitsServiceClient =
  *     AccountLimitsServiceClient.create(accountLimitsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountLimitsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +142,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccountLimitsServiceSettings accountLimitsServiceSettings =
  *     AccountLimitsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccountLimitsServiceClient accountLimitsServiceClient =
  *     AccountLimitsServiceClient.create(accountLimitsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountLimitsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -152,11 +160,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccountLimitsServiceSettings accountLimitsServiceSettings =
  *     AccountLimitsServiceSettings.newHttpJsonBuilder().build();
  * AccountLimitsServiceClient accountLimitsServiceClient =
  *     AccountLimitsServiceClient.create(accountLimitsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountLimitsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -164,7 +174,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AccountLimitsServiceClient implements BackgroundResource {
-  private final AccountLimitsServiceSettings settings;
+  private final @Nullable AccountLimitsServiceSettings settings;
   private final AccountLimitsServiceStub stub;
 
   /** Constructs an instance of AccountLimitsServiceClient with default settings. */
@@ -204,7 +214,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AccountLimitsServiceSettings getSettings() {
+  public final @Nullable AccountLimitsServiceSettings getSettings() {
     return settings;
   }
 
@@ -223,7 +233,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   AccountLimitName name = AccountLimitName.of("[ACCOUNT]", "[LIMIT]");
@@ -235,7 +245,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    *     `accounts/{account}/limits/{limit}` For example: `accounts/123/limits/products~ADS_NON_EEA`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccountLimit getAccountLimit(AccountLimitName name) {
+  public final AccountLimit getAccountLimit(@Nullable AccountLimitName name) {
     GetAccountLimitRequest request =
         GetAccountLimitRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAccountLimit(request);
@@ -252,7 +262,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   String name = AccountLimitName.of("[ACCOUNT]", "[LIMIT]").toString();
@@ -280,7 +290,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   GetAccountLimitRequest request =
@@ -300,7 +310,13 @@ public class AccountLimitsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an account limit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccountLimit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountLimitsServiceSettings}.
+   *
+   * <p>Retrieves an account limit.
    *
    * <p>Sample code:
    *
@@ -309,7 +325,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   GetAccountLimitRequest request =
@@ -338,7 +354,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -352,7 +368,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * @param parent Required. The parent account. Format: `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccountLimitsPagedResponse listAccountLimits(AccountName parent) {
+  public final ListAccountLimitsPagedResponse listAccountLimits(@Nullable AccountName parent) {
     ListAccountLimitsRequest request =
         ListAccountLimitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -371,7 +387,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -402,7 +418,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   ListAccountLimitsRequest request =
@@ -437,7 +453,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   ListAccountLimitsRequest request =
@@ -463,7 +479,14 @@ public class AccountLimitsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the limits of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountLimits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountLimitsServiceSettings}.
+   *
+   * <p>Lists the limits of an account.
    *
    * <p>Sample code:
    *
@@ -472,7 +495,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountLimitsServiceClient accountLimitsServiceClient =
    *     AccountLimitsServiceClient.create()) {
    *   ListAccountLimitsRequest request =
@@ -565,8 +588,9 @@ public class AccountLimitsServiceClient implements BackgroundResource {
           ListAccountLimitsPage> {
 
     private ListAccountLimitsPage(
-        PageContext<ListAccountLimitsRequest, ListAccountLimitsResponse, AccountLimit> context,
-        ListAccountLimitsResponse response) {
+        @Nullable PageContext<ListAccountLimitsRequest, ListAccountLimitsResponse, AccountLimit>
+            context,
+        @Nullable ListAccountLimitsResponse response) {
       super(context, response);
     }
 
@@ -576,14 +600,16 @@ public class AccountLimitsServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountLimitsPage createPage(
-        PageContext<ListAccountLimitsRequest, ListAccountLimitsResponse, AccountLimit> context,
-        ListAccountLimitsResponse response) {
+        @Nullable PageContext<ListAccountLimitsRequest, ListAccountLimitsResponse, AccountLimit>
+            context,
+        @Nullable ListAccountLimitsResponse response) {
       return new ListAccountLimitsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountLimitsPage> createPageAsync(
-        PageContext<ListAccountLimitsRequest, ListAccountLimitsResponse, AccountLimit> context,
+        @Nullable PageContext<ListAccountLimitsRequest, ListAccountLimitsResponse, AccountLimit>
+            context,
         ApiFuture<ListAccountLimitsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -598,7 +624,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
           ListAccountLimitsFixedSizeCollection> {
 
     private ListAccountLimitsFixedSizeCollection(
-        List<ListAccountLimitsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountLimitsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -608,7 +634,7 @@ public class AccountLimitsServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccountLimitsFixedSizeCollection createCollection(
-        List<ListAccountLimitsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountLimitsPage> pages, int collectionSize) {
       return new ListAccountLimitsFixedSizeCollection(pages, collectionSize);
     }
   }

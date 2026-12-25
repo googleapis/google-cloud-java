@@ -25,6 +25,8 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * configuration, encompassing return policies for both ads and free listings
  * ## programs. This API defines the following resource model:
  * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+ * For more information, see [Manage your online return
+ * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -310,6 +312,8 @@ public final class OnlineReturnPolicyServiceGrpc {
    * configuration, encompassing return policies for both ads and free listings
    * ## programs. This API defines the following resource model:
    * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    */
   public interface AsyncService {
@@ -383,6 +387,8 @@ public final class OnlineReturnPolicyServiceGrpc {
    * configuration, encompassing return policies for both ads and free listings
    * ## programs. This API defines the following resource model:
    * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    */
   public abstract static class OnlineReturnPolicyServiceImplBase
@@ -402,6 +408,8 @@ public final class OnlineReturnPolicyServiceGrpc {
    * configuration, encompassing return policies for both ads and free listings
    * ## programs. This API defines the following resource model:
    * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    */
   public static final class OnlineReturnPolicyServiceStub
@@ -494,6 +502,8 @@ public final class OnlineReturnPolicyServiceGrpc {
    * configuration, encompassing return policies for both ads and free listings
    * ## programs. This API defines the following resource model:
    * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    */
   public static final class OnlineReturnPolicyServiceBlockingV2Stub
@@ -576,6 +586,8 @@ public final class OnlineReturnPolicyServiceGrpc {
    * configuration, encompassing return policies for both ads and free listings
    * ## programs. This API defines the following resource model:
    * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    */
   public static final class OnlineReturnPolicyServiceBlockingStub
@@ -654,6 +666,8 @@ public final class OnlineReturnPolicyServiceGrpc {
    * configuration, encompassing return policies for both ads and free listings
    * ## programs. This API defines the following resource model:
    * [OnlineReturnPolicy][google.shopping.merchant.accounts.v1.OnlineReturnPolicy]
+   * For more information, see [Manage your online return
+   * policies](https://developers.google.com/merchant/api/guides/online-return-policies/overview).
    * </pre>
    */
   public static final class OnlineReturnPolicyServiceFutureStub

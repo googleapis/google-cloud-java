@@ -42,6 +42,8 @@ import com.google.cloud.apihub.v1.ListPluginInstancesRequest;
 import com.google.cloud.apihub.v1.ListPluginInstancesResponse;
 import com.google.cloud.apihub.v1.ListPluginsRequest;
 import com.google.cloud.apihub.v1.ListPluginsResponse;
+import com.google.cloud.apihub.v1.ManagePluginInstanceSourceDataRequest;
+import com.google.cloud.apihub.v1.ManagePluginInstanceSourceDataResponse;
 import com.google.cloud.apihub.v1.OperationMetadata;
 import com.google.cloud.apihub.v1.Plugin;
 import com.google.cloud.apihub.v1.PluginInstance;
@@ -54,6 +56,7 @@ import com.google.longrunning.Operation;
 import com.google.protobuf.Empty;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -65,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
 @Generated("by gapic-generator-java")
 public abstract class ApiHubPluginStub implements BackgroundResource {
 
-  public OperationsStub getHttpJsonOperationsStub() {
+  public @Nullable OperationsStub getHttpJsonOperationsStub() {
     throw new UnsupportedOperationException("Not implemented: getHttpJsonOperationsStub()");
   }
 
@@ -181,6 +184,13 @@ public abstract class ApiHubPluginStub implements BackgroundResource {
 
   public UnaryCallable<DeletePluginInstanceRequest, Operation> deletePluginInstanceCallable() {
     throw new UnsupportedOperationException("Not implemented: deletePluginInstanceCallable()");
+  }
+
+  public UnaryCallable<
+          ManagePluginInstanceSourceDataRequest, ManagePluginInstanceSourceDataResponse>
+      managePluginInstanceSourceDataCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: managePluginInstanceSourceDataCallable()");
   }
 
   public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>

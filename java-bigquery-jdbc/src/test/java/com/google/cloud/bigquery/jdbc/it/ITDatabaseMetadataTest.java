@@ -25,6 +25,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.cloud.ServiceOptions;
+import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
@@ -33,18 +34,21 @@ import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Random;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 public class ITDatabaseMetadataTest extends ITBase {
@@ -70,9 +74,6 @@ public class ITDatabaseMetadataTest extends ITBase {
     // Set up Dataset
     ITBase.setUpTable(DATASET, TABLE_NAME);
   }
-
-  @AfterAll
-  public static void afterClass() throws SQLException {}
 
   @Disabled
   @Test
@@ -270,6 +271,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("advanced")
   public void testTableConstraints() throws SQLException {
     Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
     ResultSet primaryKey1 =
@@ -388,6 +390,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("advanced")
   public void testMetadataResultSetsDoNotInterfere() throws SQLException {
     try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl)) {
       DatabaseMetaData metaData = connection.getMetaData();
@@ -421,6 +424,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("advanced") // Asserts this driver returns only the connection's project as a catalog.
   public void testDatabaseMetadataGetCatalogs() throws SQLException {
 
     Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
@@ -443,6 +447,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("advanced")
   public void testDatabaseMetadataGetProcedures() throws SQLException {
 
     Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
@@ -720,6 +725,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testDatabaseMetadataGetTables() throws SQLException {
     Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
     DatabaseMetaData databaseMetaData = connection.getMetaData();
@@ -820,6 +826,234 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
+  @Tag("advanced")
+  public void testDatabaseMetadataGetTables_PropertyGraph() throws SQLException {
+    String nodeTable = "GRAPH_NODE_TABLE_" + randomNumber;
+    String edgeTable = "GRAPH_EDGE_TABLE_" + randomNumber;
+    String graphName = "TEST_GRAPH_GET_TABLES" + randomNumber;
+    String graphUrl = ITBase.connectionUrl + ";EnableGraphMetadata=1";
+
+    try (Connection conn = DriverManager.getConnection(graphUrl);
+        Statement stmt = conn.createStatement()) {
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE `%s.%s.%s` (id INT64 NOT NULL, name STRING)",
+              PROJECT_ID, DATASET, nodeTable));
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE `%s.%s.%s` (id INT64 NOT NULL, dst_id INT64 NOT NULL)",
+              PROJECT_ID, DATASET, edgeTable));
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE PROPERTY GRAPH `%s.%s.%s` "
+                  + "NODE TABLES (`%s.%s.%s` AS Person KEY (id)) "
+                  + "EDGE TABLES (`%s.%s.%s` AS Knows KEY (id, dst_id) "
+                  + "SOURCE KEY (id) REFERENCES Person (id) "
+                  + "DESTINATION KEY (dst_id) REFERENCES Person (id))",
+              PROJECT_ID,
+              DATASET,
+              graphName,
+              PROJECT_ID,
+              DATASET,
+              nodeTable,
+              PROJECT_ID,
+              DATASET,
+              edgeTable));
+
+      DatabaseMetaData metaData = conn.getMetaData();
+
+      // 1. Verify getTableTypes() includes "GRAPH TABLE"
+      verifyTableTypes(metaData, Arrays.asList("EXTERNAL", "GRAPH TABLE", "TABLE", "VIEW"));
+
+      // 2. Verify getTables() with wildcard pattern returns both node and edge elements
+      Set<String> graphTables = new HashSet<>();
+      try (ResultSet rs =
+          metaData.getTables(PROJECT_ID, DATASET, graphName + ".%", new String[] {"GRAPH TABLE"})) {
+        while (rs.next()) {
+          Assertions.assertEquals(PROJECT_ID, rs.getString("TABLE_CAT"));
+          Assertions.assertEquals(DATASET, rs.getString("TABLE_SCHEM"));
+          Assertions.assertEquals("GRAPH TABLE", rs.getString("TABLE_TYPE"));
+          Assertions.assertTrue(rs.getString("REMARKS").startsWith("Source: "));
+          graphTables.add(rs.getString("TABLE_NAME"));
+        }
+      }
+      Assertions.assertTrue(graphTables.contains(graphName + ".Person"));
+      Assertions.assertTrue(graphTables.contains(graphName + ".Knows"));
+      Assertions.assertEquals(2, graphTables.size());
+
+      // 3. Verify getPrimaryKeys() for graph elements (exact names, dataset-scoped and
+      // region-scoped)
+      // 3a. Single-column key on the node element
+      try (ResultSet rs = metaData.getPrimaryKeys(PROJECT_ID, DATASET, graphName + ".Person")) {
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals(PROJECT_ID, rs.getString("TABLE_CAT"));
+        Assertions.assertEquals(DATASET, rs.getString("TABLE_SCHEM"));
+        Assertions.assertEquals(graphName + ".Person", rs.getString("TABLE_NAME"));
+        Assertions.assertEquals("id", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(1, rs.getShort("KEY_SEQ"));
+        Assertions.assertNull(rs.getString("PK_NAME"));
+        Assertions.assertFalse(rs.next());
+      }
+
+      // 3b. Composite key on the edge element — rows arrive sorted by COLUMN_NAME
+      //     (defineGetPrimaryKeysComparator), so "dst_id" precedes "id".
+      try (ResultSet rs = metaData.getPrimaryKeys(PROJECT_ID, DATASET, graphName + ".Knows")) {
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("dst_id", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(2, rs.getShort("KEY_SEQ"));
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("id", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(1, rs.getShort("KEY_SEQ"));
+        Assertions.assertFalse(rs.next());
+      }
+
+      // 3c. schema == null -> region-scoped INFORMATION_SCHEMA path; same rows expected
+      try (ResultSet rs = metaData.getPrimaryKeys(PROJECT_ID, null, graphName + ".Person")) {
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals(DATASET, rs.getString("TABLE_SCHEM"));
+        Assertions.assertEquals("id", rs.getString("COLUMN_NAME"));
+        Assertions.assertFalse(rs.next());
+      }
+
+      // 3d. Unknown element -> no rows (exact match, no wildcard expansion)
+      try (ResultSet rs =
+          metaData.getPrimaryKeys(PROJECT_ID, DATASET, graphName + ".DoesNotExist")) {
+        Assertions.assertFalse(rs.next());
+      }
+    }
+  }
+
+  @Test
+  @Tag("disable_universe_domain")
+  @Tag("advanced")
+  public void testDatabaseMetadataGetColumns_PropertyGraph() throws SQLException {
+    String nodeTable = "GRAPH_COL_NODE_TABLE_" + randomNumber;
+    String edgeTable = "GRAPH_COL_EDGE_TABLE_" + randomNumber;
+    String graphName = "TEST_GRAPH_GET_COLUMNS_" + randomNumber;
+    String graphUrl = ITBase.connectionUrl + ";EnableGraphMetadata=1";
+
+    try (Connection conn = DriverManager.getConnection(graphUrl);
+        Statement stmt = conn.createStatement()) {
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE `%s.%s.%s` ("
+                  + "id INT64 NOT NULL, "
+                  + "name STRING, "
+                  + "list_price NUMERIC OPTIONS(description='List price in USD'))",
+              PROJECT_ID, DATASET, nodeTable));
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE TABLE `%s.%s.%s` ("
+                  + "id INT64 NOT NULL, dst_id INT64 NOT NULL, weight INT64)",
+              PROJECT_ID, DATASET, edgeTable));
+      stmt.execute(
+          String.format(
+              "CREATE OR REPLACE PROPERTY GRAPH `%s.%s.%s` "
+                  + "NODE TABLES ("
+                  + "  `%s.%s.%s` AS Person KEY (id) "
+                  + "    LABEL Person PROPERTIES ("
+                  + "      id, name, list_price, MEASURE(AVG(list_price)) AS avg_list_price) "
+                  + "    LABEL Customer PROPERTIES (id, name), "
+                  + "  `%s.%s.%s` AS Tag KEY (id) "
+                  + "    LABEL Tag NO PROPERTIES"
+                  + ") "
+                  + "EDGE TABLES ("
+                  + "  `%s.%s.%s` AS Knows KEY (id, dst_id) "
+                  + "    SOURCE KEY (id) REFERENCES Person (id) "
+                  + "    DESTINATION KEY (dst_id) REFERENCES Person (id) "
+                  + "    LABEL Knows PROPERTIES (id, dst_id, weight * 2 AS double_weight)"
+                  + ")",
+              PROJECT_ID,
+              DATASET,
+              graphName,
+              PROJECT_ID,
+              DATASET,
+              nodeTable,
+              PROJECT_ID,
+              DATASET,
+              nodeTable,
+              PROJECT_ID,
+              DATASET,
+              edgeTable));
+
+      DatabaseMetaData metaData = conn.getMetaData();
+
+      // 1. Node element with deduplicated multi-label properties (id, name) and a measure
+      try (ResultSet rs = metaData.getColumns(PROJECT_ID, DATASET, graphName + ".Person", "%")) {
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals(PROJECT_ID, rs.getString("TABLE_CAT"));
+        Assertions.assertEquals(DATASET, rs.getString("TABLE_SCHEM"));
+        Assertions.assertEquals(graphName + ".Person", rs.getString("TABLE_NAME"));
+        Assertions.assertEquals("id", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(Types.BIGINT, rs.getInt("DATA_TYPE"));
+        Assertions.assertEquals("INT64", rs.getString("TYPE_NAME"));
+        Assertions.assertEquals(DatabaseMetaData.columnNullableUnknown, rs.getInt("NULLABLE"));
+        Assertions.assertEquals("", rs.getString("IS_NULLABLE"));
+        Assertions.assertEquals(1, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertEquals("NO", rs.getString("IS_AUTOINCREMENT"));
+        Assertions.assertEquals("NO", rs.getString("IS_GENERATEDCOLUMN"));
+
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("name", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(Types.NVARCHAR, rs.getInt("DATA_TYPE"));
+        Assertions.assertEquals("STRING", rs.getString("TYPE_NAME"));
+        Assertions.assertEquals(2, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertEquals("NO", rs.getString("IS_GENERATEDCOLUMN"));
+
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("list_price", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(Types.NUMERIC, rs.getInt("DATA_TYPE"));
+        Assertions.assertEquals("NUMERIC", rs.getString("TYPE_NAME"));
+        Assertions.assertEquals(3, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertEquals("NO", rs.getString("IS_GENERATEDCOLUMN"));
+
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("avg_list_price", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(Types.NUMERIC, rs.getInt("DATA_TYPE"));
+        Assertions.assertEquals("NUMERIC", rs.getString("TYPE_NAME"));
+        Assertions.assertEquals(4, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertTrue(rs.getString("REMARKS").startsWith("MEASURE: "));
+        Assertions.assertEquals("YES", rs.getString("IS_GENERATEDCOLUMN"));
+
+        Assertions.assertFalse(rs.next());
+      }
+
+      // 2. Edge element with a calculated property filtered by columnNamePattern
+      //    ORDINAL_POSITION must be the property's index in the element table (3rd of
+      //    id, dst_id, double_weight), not its index among the filtered results (1).
+      try (ResultSet rs =
+          metaData.getColumns(PROJECT_ID, DATASET, graphName + ".Knows", "double_weight")) {
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals(graphName + ".Knows", rs.getString("TABLE_NAME"));
+        Assertions.assertEquals("double_weight", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(Types.BIGINT, rs.getInt("DATA_TYPE"));
+        Assertions.assertEquals("INT64", rs.getString("TYPE_NAME"));
+        Assertions.assertEquals("YES", rs.getString("IS_GENERATEDCOLUMN"));
+        Assertions.assertEquals(3, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertFalse(rs.next());
+      }
+
+      // 2b. Wildcard sub-pattern: positions must still reflect the full element table.
+      try (ResultSet rs = metaData.getColumns(PROJECT_ID, DATASET, graphName + ".Knows", "d%")) {
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("dst_id", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(2, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertTrue(rs.next());
+        Assertions.assertEquals("double_weight", rs.getString("COLUMN_NAME"));
+        Assertions.assertEquals(3, rs.getInt("ORDINAL_POSITION"));
+        Assertions.assertFalse(rs.next());
+      }
+
+      // 3. Element declared with NO PROPERTIES returns 0 rows in getColumns
+      try (ResultSet rs = metaData.getColumns(PROJECT_ID, DATASET, graphName + ".Tag", "%")) {
+        Assertions.assertFalse(rs.next());
+      }
+    }
+  }
+
+  @Test
+  @Tag("disable_universe_domain")
   public void testDatabaseMetadataGetSchemas() throws SQLException {
     Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
     DatabaseMetaData databaseMetaData = connection.getMetaData();
@@ -850,10 +1084,9 @@ public class ITDatabaseMetadataTest extends ITBase {
     Assertions.assertFalse(rsNoMatch.next());
 
     // Test case 4: Get schemas with non-existent catalog
-    Assertions.assertThrows(
-        SQLException.class,
-        () -> databaseMetaData.getSchemas("invalid-catalog", null),
-        "Should throw SQLException for non-existent catalog");
+    ResultSet rsInvalid = databaseMetaData.getSchemas("invalid-catalog", null);
+    Assertions.assertFalse(
+        rsInvalid.next(), "Should return empty ResultSet for non-existent catalog");
     connection.close();
   }
 
@@ -893,6 +1126,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testDatabaseMetaDataGetFunctions() throws SQLException {
     Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
     DatabaseMetaData databaseMetaData = connection.getMetaData();
@@ -1132,6 +1366,7 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testAdditionalProjectsInMetadata() throws SQLException {
     String additionalProjectsValue = "bigquery-public-data";
     String datasetInAdditionalProject = "baseball";
@@ -1187,6 +1422,8 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("advanced")
+  @Tag("disable_universe_domain")
   public void testFilterTablesOnDefaultDataset_getTables() throws SQLException {
 
     String defaultDatasetValue = CONSTRAINTS_DATASET;
@@ -1257,6 +1494,8 @@ public class ITDatabaseMetadataTest extends ITBase {
   }
 
   @Test
+  @Tag("advanced")
+  @Tag("disable_universe_domain")
   public void testFilterTablesOnDefaultDataset_getColumns() throws SQLException {
     String defaultDatasetValue = CONSTRAINTS_DATASET;
     String tableInDefaultDataset = CONSTRAINTS_TABLE_NAME;
@@ -1352,8 +1591,10 @@ public class ITDatabaseMetadataTest extends ITBase {
 
     assertFalse(metaData.usesLocalFiles()); // false
     assertFalse(metaData.usesLocalFilePerTable()); // false
+    assertTrue(metaData.supportsMixedCaseIdentifiers());
     assertFalse(metaData.storesUpperCaseIdentifiers()); // false
     assertFalse(metaData.storesLowerCaseIdentifiers()); // false
+    assertFalse(metaData.storesMixedCaseIdentifiers());
     assertTrue(metaData.supportsMixedCaseQuotedIdentifiers());
     assertFalse(metaData.storesUpperCaseQuotedIdentifiers()); // false
     assertFalse(metaData.storesLowerCaseQuotedIdentifiers()); // false
@@ -1704,7 +1945,8 @@ public class ITDatabaseMetadataTest extends ITBase {
     Statement statement = connection.createStatement();
     statement.execute(
         String.format(
-            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN timestamp);",
+            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN"
+                + " timestamp);",
             ITBase.DEFAULT_CATALOG, dataset, jdbctesttable));
 
     ResultSet resultSet =
@@ -1786,7 +2028,8 @@ public class ITDatabaseMetadataTest extends ITBase {
     Statement statement = connection.createStatement();
     statement.execute(
         String.format(
-            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN timestamp);",
+            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN"
+                + " timestamp);",
             ITBase.DEFAULT_CATALOG, dataset, jdbctesttable));
     ResultSet resultSet =
         metaData.getColumns(ITBase.DEFAULT_CATALOG, dataset, jdbctesttable, "%COLUMN");
@@ -1803,5 +2046,120 @@ public class ITDatabaseMetadataTest extends ITBase {
     resultSet.close();
     assertTrue(count > 0);
     connection.createStatement().execute("drop table if exists " + dataset + "." + jdbctesttable);
+  }
+
+  @Test
+  // Not yet verified against a custom universe domain (uses is_case_insensitive = TRUE and Unicode
+  // identifiers); keep tagged per module testing rules until verified there.
+  @Tag("disable_universe_domain")
+  public void testIdentifierCaseSensitivityAndPatternMatching() throws Exception {
+    String prefix = ITBase.getUniqueDatasetName("bqjdbc_");
+    String dsCs = prefix + "_cs";
+    String dsCi = prefix + "_ci";
+    String dsCiUpper = dsCi.toUpperCase(Locale.ROOT);
+
+    try (AutoCloseable dropCs = () -> ITBase.cleanUp(dsCs);
+        AutoCloseable dropCi = () -> ITBase.cleanUp(dsCi)) {
+      ITBase.setUpDataset(dsCs);
+      try (Connection connection = DriverManager.getConnection(ITBase.connectionUrl);
+          Statement statement = connection.createStatement()) {
+        statement.execute(
+            String.format(
+                "CREATE SCHEMA IF NOT EXISTS `%s.%s` OPTIONS(is_case_insensitive = TRUE,"
+                    + " default_table_expiration_days = 5)",
+                PROJECT_ID, dsCi));
+        statement.execute(
+            String.format(
+                "CREATE TABLE `%s.%s.Sales_1` (k INT64, `\u212A` INT64)", PROJECT_ID, dsCs));
+        statement.execute(
+            String.format("CREATE TABLE `%s.%s.sales_1` (k INT64)", PROJECT_ID, dsCs));
+        statement.execute(
+            String.format("CREATE TABLE `%s.%s.Sales_1` (k INT64)", PROJECT_ID, dsCi));
+        statement.execute(
+            String.format(
+                "CREATE PROCEDURE `%s.%s.MyProc`(IN InArg INT64) BEGIN END", PROJECT_ID, dsCi));
+        statement.execute(
+            String.format(
+                "CREATE PROCEDURE `%s.%s.myproc`(IN InArg INT64) BEGIN END", PROJECT_ID, dsCi));
+
+        DatabaseMetaData metaData = connection.getMetaData();
+        String escape = metaData.getSearchStringEscape();
+        String escDsCs = escapeUnderscore(dsCs, escape);
+        String escDsCi = escapeUnderscore(dsCi, escape);
+
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getSchemas(
+                    PROJECT_ID, escapeUnderscore(dsCs.toUpperCase(Locale.ROOT), escape)),
+                "TABLE_SCHEM"));
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCs, "SALES" + escape + "_1", null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCs, "Sales%", null), "TABLE_NAME"));
+        // Proves k and Kelvin sign (U+212A) coexist and folding is US-ASCII only.
+        assertEquals(
+            Collections.singletonList("k"),
+            readColumnValues(
+                metaData.getColumns(PROJECT_ID, escDsCs, escapeUnderscore("Sales_1", escape), "K"),
+                "COLUMN_NAME"));
+
+        assertEquals(
+            Collections.singletonList(dsCi),
+            readColumnValues(
+                metaData.getSchemas(PROJECT_ID, escapeUnderscore(dsCiUpper, escape)),
+                "TABLE_SCHEM"));
+        assertEquals(
+            Collections.singletonList("Sales_1"),
+            readColumnValues(
+                metaData.getTables(PROJECT_ID, escDsCi, escapeUnderscore("sales_1", escape), null),
+                "TABLE_NAME"));
+        assertEquals(
+            Collections.singletonList("MyProc"),
+            readColumnValues(
+                metaData.getProcedures(PROJECT_ID, escDsCi, "MyP%"), "PROCEDURE_NAME"));
+        assertEquals(
+            Collections.emptyList(),
+            readColumnValues(
+                metaData.getProcedures(PROJECT_ID, escDsCi, "MYPROC"), "PROCEDURE_NAME"));
+        assertEquals(
+            Collections.singletonList("InArg"),
+            readColumnValues(
+                metaData.getProcedureColumns(PROJECT_ID, escDsCi, "MyP%", "inarg"), "COLUMN_NAME"));
+      }
+
+      String ciDefaultUrl =
+          new URIBuilder(ITBase.connectionUrl)
+              .append("DefaultDataset", dsCiUpper)
+              .append("FilterTablesOnDefaultDataset", true)
+              .toString();
+      try (Connection ciConnection = DriverManager.getConnection(ciDefaultUrl);
+          ResultSet rs = ciConnection.getMetaData().getTables(null, null, "%", null)) {
+        assertTrue(rs.next());
+        assertEquals(dsCi, rs.getString("TABLE_SCHEM"));
+        assertEquals("Sales_1", rs.getString("TABLE_NAME"));
+        assertFalse(rs.next());
+      }
+    }
+  }
+
+  private static String escapeUnderscore(String value, String escape) {
+    return value.replace("_", escape + "_");
+  }
+
+  private static List<String> readColumnValues(ResultSet resultSet, String columnName)
+      throws SQLException {
+    List<String> values = new ArrayList<>();
+    try (ResultSet rs = resultSet) {
+      while (rs.next()) {
+        values.add(rs.getString(columnName));
+      }
+    }
+    return values;
   }
 }

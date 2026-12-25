@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionInstanceTemplates API.
+ *
+ * <p>This client uses RegionInstanceTemplates version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
  *     RegionInstanceTemplatesClient.create()) {
  *   String project = "project-309310695";
@@ -77,7 +80,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionInstanceTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String instanceTemplate)
  *      </ul>
@@ -114,7 +117,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionInstanceTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, InstanceTemplate instanceTemplateResource)
  *      </ul>
@@ -149,8 +152,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionInstanceTemplatesSettings to create(). For example:
@@ -162,13 +166,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionInstanceTemplatesSettings regionInstanceTemplatesSettings =
  *     RegionInstanceTemplatesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionInstanceTemplatesClient regionInstanceTemplatesClient =
  *     RegionInstanceTemplatesClient.create(regionInstanceTemplatesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstanceTemplatesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -178,11 +185,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionInstanceTemplatesSettings regionInstanceTemplatesSettings =
  *     RegionInstanceTemplatesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionInstanceTemplatesClient regionInstanceTemplatesClient =
  *     RegionInstanceTemplatesClient.create(regionInstanceTemplatesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstanceTemplatesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -190,7 +200,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionInstanceTemplatesClient implements BackgroundResource {
-  private final RegionInstanceTemplatesSettings settings;
+  private final @Nullable RegionInstanceTemplatesSettings settings;
   private final RegionInstanceTemplatesStub stub;
 
   /** Constructs an instance of RegionInstanceTemplatesClient with default settings. */
@@ -231,7 +241,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionInstanceTemplatesSettings getSettings() {
+  public final @Nullable RegionInstanceTemplatesSettings getSettings() {
     return settings;
   }
 
@@ -244,6 +254,16 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * Deletes the specified instance template. Deleting an instance template is permanent and cannot
    * be undone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -251,7 +271,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   String project = "project-309310695";
@@ -265,7 +285,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region The name of the region for this request.
    * @param instanceTemplate The name of the instance template to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String instanceTemplate) {
@@ -283,6 +302,16 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * Deletes the specified instance template. Deleting an instance template is permanent and cannot
    * be undone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -290,7 +319,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   DeleteRegionInstanceTemplateRequest request =
@@ -305,7 +334,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionInstanceTemplateRequest request) {
@@ -314,8 +342,17 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified instance template. Deleting an instance template is permanent and cannot
-   * be undone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceTemplatesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified instance template. Deleting an instance template is permanent and
+   * cannot be undone.
    *
    * <p>Sample code:
    *
@@ -324,7 +361,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   DeleteRegionInstanceTemplateRequest request =
@@ -348,8 +385,16 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified instance template. Deleting an instance template is permanent and cannot
-   * be undone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceTemplatesSettings}.
+   *
+   * <p>Deletes the specified instance template. Deleting an instance template is permanent and
+   * cannot be undone.
    *
    * <p>Sample code:
    *
@@ -358,7 +403,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   DeleteRegionInstanceTemplateRequest request =
@@ -390,7 +435,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   String project = "project-309310695";
@@ -427,7 +472,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   GetRegionInstanceTemplateRequest request =
@@ -449,7 +494,13 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified instance template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionInstanceTemplatesSettings}.
+   *
+   * <p>Returns the specified instance template.
    *
    * <p>Sample code:
    *
@@ -458,7 +509,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   GetRegionInstanceTemplateRequest request =
@@ -483,6 +534,16 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * Creates an instance template in the specified project and region using the global instance
    * template whose URL is included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -490,7 +551,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   String project = "project-309310695";
@@ -506,7 +567,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region The name of the region for this request.
    * @param instanceTemplateResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, InstanceTemplate instanceTemplateResource) {
@@ -524,6 +584,16 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * Creates an instance template in the specified project and region using the global instance
    * template whose URL is included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -531,7 +601,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   InsertRegionInstanceTemplateRequest request =
@@ -546,7 +616,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionInstanceTemplateRequest request) {
@@ -555,7 +624,16 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance template in the specified project and region using the global instance
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceTemplatesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an instance template in the specified project and region using the global instance
    * template whose URL is included in the request.
    *
    * <p>Sample code:
@@ -565,7 +643,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   InsertRegionInstanceTemplateRequest request =
@@ -589,7 +667,15 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance template in the specified project and region using the global instance
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceTemplatesSettings}.
+   *
+   * <p>Creates an instance template in the specified project and region using the global instance
    * template whose URL is included in the request.
    *
    * <p>Sample code:
@@ -599,7 +685,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   InsertRegionInstanceTemplateRequest request =
@@ -632,7 +718,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   String project = "project-309310695";
@@ -669,7 +755,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   ListRegionInstanceTemplatesRequest request =
@@ -680,7 +766,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (InstanceTemplate element : regionInstanceTemplatesClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -707,7 +792,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   ListRegionInstanceTemplatesRequest request =
@@ -718,7 +803,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<InstanceTemplate> future =
    *       regionInstanceTemplatesClient.listPagedCallable().futureCall(request);
@@ -736,7 +820,14 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of instance templates that are contained within the specified project and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionInstanceTemplatesSettings}.
+   *
+   * <p>Retrieves a list of instance templates that are contained within the specified project and
    * region.
    *
    * <p>Sample code:
@@ -746,7 +837,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceTemplatesClient regionInstanceTemplatesClient =
    *     RegionInstanceTemplatesClient.create()) {
    *   ListRegionInstanceTemplatesRequest request =
@@ -757,7 +848,6 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     InstanceTemplateList response = regionInstanceTemplatesClient.listCallable().call(request);
@@ -837,9 +927,10 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
           ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate, ListPage> {
 
     private ListPage(
-        PageContext<ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate>
+        @Nullable
+            PageContext<ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate>
             context,
-        InstanceTemplateList response) {
+        @Nullable InstanceTemplateList response) {
       super(context, response);
     }
 
@@ -849,15 +940,17 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate>
+        @Nullable
+            PageContext<ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate>
             context,
-        InstanceTemplateList response) {
+        @Nullable InstanceTemplateList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate>
+        @Nullable
+            PageContext<ListRegionInstanceTemplatesRequest, InstanceTemplateList, InstanceTemplate>
             context,
         ApiFuture<InstanceTemplateList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -872,7 +965,7 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -881,7 +974,8 @@ public class RegionInstanceTemplatesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

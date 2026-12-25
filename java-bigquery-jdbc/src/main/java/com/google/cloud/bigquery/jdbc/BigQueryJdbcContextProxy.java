@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -34,11 +35,13 @@ class BigQueryJdbcContextProxy implements InvocationHandler {
 
   private final Object target;
   private final String connectionId;
+  private final ConnectionLogContext connectionContext;
   private final Class<?> interfaceType;
 
   private BigQueryJdbcContextProxy(Object target, String connectionId, Class<?> interfaceType) {
     this.target = target;
     this.connectionId = connectionId;
+    this.connectionContext = BigQueryJdbcRootLogger.resolveContext(connectionId);
     this.interfaceType = interfaceType;
   }
 
@@ -131,7 +134,7 @@ class BigQueryJdbcContextProxy implements InvocationHandler {
     }
 
     // Wrap execution in the context of the active connection for all non-bypassed methods
-    try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connectionId)) {
+    try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.withContext(connectionContext)) {
       boolean isFinerLoggable = LOG.isLoggable(Level.FINER);
       String targetClassName = null;
       if (isFinerLoggable) {
@@ -172,10 +175,15 @@ class BigQueryJdbcContextProxy implements InvocationHandler {
 
       // Unified Context Logger: Captures and logs every exception exactly once with the Connection
       // context
-      try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connectionId)) {
+      try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.withContext(connectionContext)) {
         String errMsg = cause.getMessage() != null ? cause.getMessage() : cause.toString();
         LOG.severe("Exception occurred during " + methodName + ": " + errMsg, cause);
       }
+
+      TelemetryManager.recordError(
+          TelemetryManager.extractErrorCode(cause),
+          TelemetryManager.extractSqlState(cause),
+          methodName);
 
       throw cause;
     }

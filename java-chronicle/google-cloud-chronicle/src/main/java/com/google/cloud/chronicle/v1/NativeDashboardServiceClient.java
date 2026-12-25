@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NativeDashboardServiceClient nativeDashboardServiceClient =
  *     NativeDashboardServiceClient.create()) {
  *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -301,8 +302,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NativeDashboardServiceSettings
  * to create(). For example:
@@ -314,13 +316,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NativeDashboardServiceSettings nativeDashboardServiceSettings =
  *     NativeDashboardServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NativeDashboardServiceClient nativeDashboardServiceClient =
  *     NativeDashboardServiceClient.create(nativeDashboardServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nativeDashboardServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -330,11 +335,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NativeDashboardServiceSettings nativeDashboardServiceSettings =
  *     NativeDashboardServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NativeDashboardServiceClient nativeDashboardServiceClient =
  *     NativeDashboardServiceClient.create(nativeDashboardServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nativeDashboardServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -345,11 +353,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NativeDashboardServiceSettings nativeDashboardServiceSettings =
  *     NativeDashboardServiceSettings.newHttpJsonBuilder().build();
  * NativeDashboardServiceClient nativeDashboardServiceClient =
  *     NativeDashboardServiceClient.create(nativeDashboardServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nativeDashboardServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -357,7 +367,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NativeDashboardServiceClient implements BackgroundResource {
-  private final NativeDashboardServiceSettings settings;
+  private final @Nullable NativeDashboardServiceSettings settings;
   private final NativeDashboardServiceStub stub;
 
   /** Constructs an instance of NativeDashboardServiceClient with default settings. */
@@ -398,7 +408,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final NativeDashboardServiceSettings getSettings() {
+  public final @Nullable NativeDashboardServiceSettings getSettings() {
     return settings;
   }
 
@@ -417,7 +427,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -433,7 +443,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NativeDashboard createNativeDashboard(
-      InstanceName parent, NativeDashboard nativeDashboard) {
+      @Nullable InstanceName parent, NativeDashboard nativeDashboard) {
     CreateNativeDashboardRequest request =
         CreateNativeDashboardRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -453,7 +463,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -489,7 +499,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   CreateNativeDashboardRequest request =
@@ -510,7 +520,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createNativeDashboard(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Create a dashboard.
    *
    * <p>Sample code:
    *
@@ -519,7 +536,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   CreateNativeDashboardRequest request =
@@ -550,7 +567,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -563,7 +580,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/nativeDashboards/{dashboard}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NativeDashboard getNativeDashboard(NativeDashboardName name) {
+  public final NativeDashboard getNativeDashboard(@Nullable NativeDashboardName name) {
     GetNativeDashboardRequest request =
         GetNativeDashboardRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -582,7 +599,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -612,7 +629,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   GetNativeDashboardRequest request =
@@ -635,7 +652,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNativeDashboard(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Get a dashboard.
    *
    * <p>Sample code:
    *
@@ -644,7 +668,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   GetNativeDashboardRequest request =
@@ -677,7 +701,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -692,7 +716,8 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNativeDashboardsPagedResponse listNativeDashboards(InstanceName parent) {
+  public final ListNativeDashboardsPagedResponse listNativeDashboards(
+      @Nullable InstanceName parent) {
     ListNativeDashboardsRequest request =
         ListNativeDashboardsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -711,7 +736,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -743,7 +768,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ListNativeDashboardsRequest request =
@@ -779,7 +804,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ListNativeDashboardsRequest request =
@@ -805,7 +830,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all dashboards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNativeDashboards(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>List all dashboards.
    *
    * <p>Sample code:
    *
@@ -814,7 +846,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ListNativeDashboardsRequest request =
@@ -856,7 +888,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboard nativeDashboard = NativeDashboard.newBuilder().build();
@@ -895,7 +927,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   UpdateNativeDashboardRequest request =
@@ -916,7 +948,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateNativeDashboard(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Update a dashboard.
    *
    * <p>Sample code:
    *
@@ -925,7 +964,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   UpdateNativeDashboardRequest request =
@@ -956,7 +995,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -974,7 +1013,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final NativeDashboard duplicateNativeDashboard(
-      NativeDashboardName name, NativeDashboard nativeDashboard) {
+      @Nullable NativeDashboardName name, NativeDashboard nativeDashboard) {
     DuplicateNativeDashboardRequest request =
         DuplicateNativeDashboardRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -994,7 +1033,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -1032,7 +1071,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   DuplicateNativeDashboardRequest request =
@@ -1055,7 +1094,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Duplicate a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * duplicateNativeDashboard(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Duplicate a dashboard.
    *
    * <p>Sample code:
    *
@@ -1064,7 +1110,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   DuplicateNativeDashboardRequest request =
@@ -1097,7 +1143,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -1110,7 +1156,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/nativeDashboards/{dashboard}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteNativeDashboard(NativeDashboardName name) {
+  public final void deleteNativeDashboard(@Nullable NativeDashboardName name) {
     DeleteNativeDashboardRequest request =
         DeleteNativeDashboardRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1129,7 +1175,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -1159,7 +1205,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   DeleteNativeDashboardRequest request =
@@ -1181,7 +1227,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteNativeDashboard(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Delete a dashboard.
    *
    * <p>Sample code:
    *
@@ -1190,7 +1243,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   DeleteNativeDashboardRequest request =
@@ -1221,7 +1274,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -1240,7 +1293,9 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AddChartResponse addChart(
-      NativeDashboardName name, DashboardQuery dashboardQuery, DashboardChart dashboardChart) {
+      @Nullable NativeDashboardName name,
+      DashboardQuery dashboardQuery,
+      DashboardChart dashboardChart) {
     AddChartRequest request =
         AddChartRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1261,7 +1316,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -1301,7 +1356,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   AddChartRequest request =
@@ -1326,7 +1381,13 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Add chart in a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addChart(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Add chart in a dashboard.
    *
    * <p>Sample code:
    *
@@ -1335,7 +1396,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   AddChartRequest request =
@@ -1369,7 +1430,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -1382,7 +1443,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/nativeDashboards/{dashboard}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NativeDashboard removeChart(NativeDashboardName name) {
+  public final NativeDashboard removeChart(@Nullable NativeDashboardName name) {
     RemoveChartRequest request =
         RemoveChartRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return removeChart(request);
@@ -1399,7 +1460,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -1428,7 +1489,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   RemoveChartRequest request =
@@ -1453,7 +1514,13 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Remove chart from a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeChart(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Remove chart from a dashboard.
    *
    * <p>Sample code:
    *
@@ -1462,7 +1529,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   RemoveChartRequest request =
@@ -1496,7 +1563,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -1522,7 +1589,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EditChartResponse editChart(
-      NativeDashboardName name,
+      @Nullable NativeDashboardName name,
       DashboardQuery dashboardQuery,
       DashboardChart dashboardChart,
       FieldMask editMask) {
@@ -1547,7 +1614,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -1598,7 +1665,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   EditChartRequest request =
@@ -1624,7 +1691,13 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Edit chart in a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code editChart(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Edit chart in a dashboard.
    *
    * <p>Sample code:
    *
@@ -1633,7 +1706,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   EditChartRequest request =
@@ -1668,7 +1741,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   NativeDashboardName name =
@@ -1681,7 +1754,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/nativeDashboards/{dashboard}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DuplicateChartResponse duplicateChart(NativeDashboardName name) {
+  public final DuplicateChartResponse duplicateChart(@Nullable NativeDashboardName name) {
     DuplicateChartRequest request =
         DuplicateChartRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return duplicateChart(request);
@@ -1698,7 +1771,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String name =
@@ -1727,7 +1800,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   DuplicateChartRequest request =
@@ -1752,7 +1825,13 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Duplicate chart in a dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code duplicateChart(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Duplicate chart in a dashboard.
    *
    * <p>Sample code:
    *
@@ -1761,7 +1840,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   DuplicateChartRequest request =
@@ -1796,7 +1875,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1812,7 +1891,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ExportNativeDashboardsResponse exportNativeDashboards(
-      InstanceName parent, List<String> names) {
+      @Nullable InstanceName parent, List<String> names) {
     ExportNativeDashboardsRequest request =
         ExportNativeDashboardsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1832,7 +1911,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1865,7 +1944,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ExportNativeDashboardsRequest request =
@@ -1888,7 +1967,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports the dashboards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportNativeDashboards(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Exports the dashboards.
    *
    * <p>Sample code:
    *
@@ -1897,7 +1983,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ExportNativeDashboardsRequest request =
@@ -1928,7 +2014,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -1945,7 +2031,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ImportNativeDashboardsResponse importNativeDashboards(
-      InstanceName parent, ImportNativeDashboardsInlineSource source) {
+      @Nullable InstanceName parent, ImportNativeDashboardsInlineSource source) {
     ImportNativeDashboardsRequest request =
         ImportNativeDashboardsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1965,7 +2051,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -1999,7 +2085,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ImportNativeDashboardsRequest request =
@@ -2022,7 +2108,14 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports the dashboards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importNativeDashboards(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeDashboardServiceSettings}.
+   *
+   * <p>Imports the dashboards.
    *
    * <p>Sample code:
    *
@@ -2031,7 +2124,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeDashboardServiceClient nativeDashboardServiceClient =
    *     NativeDashboardServiceClient.create()) {
    *   ImportNativeDashboardsRequest request =
@@ -2114,9 +2207,10 @@ public class NativeDashboardServiceClient implements BackgroundResource {
           ListNativeDashboardsPage> {
 
     private ListNativeDashboardsPage(
-        PageContext<ListNativeDashboardsRequest, ListNativeDashboardsResponse, NativeDashboard>
+        @Nullable
+            PageContext<ListNativeDashboardsRequest, ListNativeDashboardsResponse, NativeDashboard>
             context,
-        ListNativeDashboardsResponse response) {
+        @Nullable ListNativeDashboardsResponse response) {
       super(context, response);
     }
 
@@ -2126,15 +2220,17 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
     @Override
     protected ListNativeDashboardsPage createPage(
-        PageContext<ListNativeDashboardsRequest, ListNativeDashboardsResponse, NativeDashboard>
+        @Nullable
+            PageContext<ListNativeDashboardsRequest, ListNativeDashboardsResponse, NativeDashboard>
             context,
-        ListNativeDashboardsResponse response) {
+        @Nullable ListNativeDashboardsResponse response) {
       return new ListNativeDashboardsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNativeDashboardsPage> createPageAsync(
-        PageContext<ListNativeDashboardsRequest, ListNativeDashboardsResponse, NativeDashboard>
+        @Nullable
+            PageContext<ListNativeDashboardsRequest, ListNativeDashboardsResponse, NativeDashboard>
             context,
         ApiFuture<ListNativeDashboardsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2150,7 +2246,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
           ListNativeDashboardsFixedSizeCollection> {
 
     private ListNativeDashboardsFixedSizeCollection(
-        List<ListNativeDashboardsPage> pages, int collectionSize) {
+        @Nullable List<ListNativeDashboardsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2160,7 +2256,7 @@ public class NativeDashboardServiceClient implements BackgroundResource {
 
     @Override
     protected ListNativeDashboardsFixedSizeCollection createCollection(
-        List<ListNativeDashboardsPage> pages, int collectionSize) {
+        @Nullable List<ListNativeDashboardsPage> pages, int collectionSize) {
       return new ListNativeDashboardsFixedSizeCollection(pages, collectionSize);
     }
   }

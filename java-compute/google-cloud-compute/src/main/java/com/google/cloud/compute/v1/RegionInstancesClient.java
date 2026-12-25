@@ -26,10 +26,13 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionInstances API.
+ *
+ * <p>This client uses RegionInstances version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -39,7 +42,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionInstancesClient regionInstancesClient = RegionInstancesClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -71,7 +74,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> bulkInsertAsync(BulkInsertRegionInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkInsertAsync(String project, String region, BulkInsertInstanceResource bulkInsertInstanceResourceResource)
  *      </ul>
@@ -87,8 +90,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionInstancesSettings to
  * create(). For example:
@@ -100,13 +104,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionInstancesSettings regionInstancesSettings =
  *     RegionInstancesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionInstancesClient regionInstancesClient =
  *     RegionInstancesClient.create(regionInstancesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstancesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -116,11 +123,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionInstancesSettings regionInstancesSettings =
  *     RegionInstancesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionInstancesClient regionInstancesClient =
  *     RegionInstancesClient.create(regionInstancesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstancesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -128,7 +138,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionInstancesClient implements BackgroundResource {
-  private final RegionInstancesSettings settings;
+  private final @Nullable RegionInstancesSettings settings;
   private final RegionInstancesStub stub;
 
   /** Constructs an instance of RegionInstancesClient with default settings. */
@@ -168,7 +178,7 @@ public class RegionInstancesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionInstancesSettings getSettings() {
+  public final @Nullable RegionInstancesSettings getSettings() {
     return settings;
   }
 
@@ -181,6 +191,16 @@ public class RegionInstancesClient implements BackgroundResource {
    * Creates multiple instances in a given region. Count specifies the number of instances to
    * create.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -188,7 +208,7 @@ public class RegionInstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstancesClient regionInstancesClient = RegionInstancesClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -204,7 +224,6 @@ public class RegionInstancesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region The name of the region for this request.
    * @param bulkInsertInstanceResourceResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> bulkInsertAsync(
       String project,
@@ -224,6 +243,16 @@ public class RegionInstancesClient implements BackgroundResource {
    * Creates multiple instances in a given region. Count specifies the number of instances to
    * create.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -231,7 +260,7 @@ public class RegionInstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstancesClient regionInstancesClient = RegionInstancesClient.create()) {
    *   BulkInsertRegionInstanceRequest request =
    *       BulkInsertRegionInstanceRequest.newBuilder()
@@ -246,7 +275,6 @@ public class RegionInstancesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> bulkInsertAsync(
       BulkInsertRegionInstanceRequest request) {
@@ -255,7 +283,16 @@ public class RegionInstancesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates multiple instances in a given region. Count specifies the number of instances to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkInsertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstancesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates multiple instances in a given region. Count specifies the number of instances to
    * create.
    *
    * <p>Sample code:
@@ -265,7 +302,7 @@ public class RegionInstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstancesClient regionInstancesClient = RegionInstancesClient.create()) {
    *   BulkInsertRegionInstanceRequest request =
    *       BulkInsertRegionInstanceRequest.newBuilder()
@@ -289,7 +326,15 @@ public class RegionInstancesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates multiple instances in a given region. Count specifies the number of instances to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkInsertAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstancesSettings}.
+   *
+   * <p>Creates multiple instances in a given region. Count specifies the number of instances to
    * create.
    *
    * <p>Sample code:
@@ -299,7 +344,7 @@ public class RegionInstancesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstancesClient regionInstancesClient = RegionInstancesClient.create()) {
    *   BulkInsertRegionInstanceRequest request =
    *       BulkInsertRegionInstanceRequest.newBuilder()

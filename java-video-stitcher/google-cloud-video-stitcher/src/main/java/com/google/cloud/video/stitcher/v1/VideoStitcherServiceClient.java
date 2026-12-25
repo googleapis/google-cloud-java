@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -54,7 +55,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VideoStitcherServiceClient videoStitcherServiceClient =
  *     VideoStitcherServiceClient.create()) {
  *   CdnKeyName name = CdnKeyName.of("[PROJECT]", "[LOCATION]", "[CDN_KEY]");
@@ -81,7 +82,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCdnKeyAsync(CreateCdnKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCdnKeyAsync(LocationName parent, CdnKey cdnKey, String cdnKeyId)
  *           <li><p> createCdnKeyAsync(String parent, CdnKey cdnKey, String cdnKeyId)
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteCdnKeyAsync(DeleteCdnKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCdnKeyAsync(CdnKeyName name)
  *           <li><p> deleteCdnKeyAsync(String name)
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateCdnKeyAsync(UpdateCdnKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCdnKeyAsync(CdnKey cdnKey, FieldMask updateMask)
  *      </ul>
@@ -334,7 +335,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSlateAsync(CreateSlateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSlateAsync(LocationName parent, Slate slate, String slateId)
  *           <li><p> createSlateAsync(String parent, Slate slate, String slateId)
@@ -393,7 +394,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSlateAsync(UpdateSlateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSlateAsync(Slate slate, FieldMask updateMask)
  *      </ul>
@@ -412,7 +413,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSlateAsync(DeleteSlateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSlateAsync(SlateName name)
  *           <li><p> deleteSlateAsync(String name)
@@ -470,7 +471,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createLiveConfigAsync(CreateLiveConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createLiveConfigAsync(LocationName parent, LiveConfig liveConfig, String liveConfigId)
  *           <li><p> createLiveConfigAsync(String parent, LiveConfig liveConfig, String liveConfigId)
@@ -529,7 +530,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteLiveConfigAsync(DeleteLiveConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteLiveConfigAsync(LiveConfigName name)
  *           <li><p> deleteLiveConfigAsync(String name)
@@ -549,7 +550,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateLiveConfigAsync(UpdateLiveConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateLiveConfigAsync(LiveConfig liveConfig, FieldMask updateMask)
  *      </ul>
@@ -568,7 +569,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createVodConfigAsync(CreateVodConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createVodConfigAsync(LocationName parent, VodConfig vodConfig, String vodConfigId)
  *           <li><p> createVodConfigAsync(String parent, VodConfig vodConfig, String vodConfigId)
@@ -627,7 +628,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteVodConfigAsync(DeleteVodConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVodConfigAsync(VodConfigName name)
  *           <li><p> deleteVodConfigAsync(String name)
@@ -647,7 +648,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateVodConfigAsync(UpdateVodConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVodConfigAsync(VodConfig vodConfig, FieldMask updateMask)
  *      </ul>
@@ -663,8 +664,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VideoStitcherServiceSettings
  * to create(). For example:
@@ -676,13 +678,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VideoStitcherServiceSettings videoStitcherServiceSettings =
  *     VideoStitcherServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VideoStitcherServiceClient videoStitcherServiceClient =
  *     VideoStitcherServiceClient.create(videoStitcherServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * videoStitcherServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -692,11 +697,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VideoStitcherServiceSettings videoStitcherServiceSettings =
  *     VideoStitcherServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VideoStitcherServiceClient videoStitcherServiceClient =
  *     VideoStitcherServiceClient.create(videoStitcherServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * videoStitcherServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -704,7 +712,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class VideoStitcherServiceClient implements BackgroundResource {
-  private final VideoStitcherServiceSettings settings;
+  private final @Nullable VideoStitcherServiceSettings settings;
   private final VideoStitcherServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -747,7 +755,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final VideoStitcherServiceSettings getSettings() {
+  public final @Nullable VideoStitcherServiceSettings getSettings() {
     return settings;
   }
 
@@ -767,6 +775,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Creates a new CDN key.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -774,7 +792,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -793,10 +811,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     <p>This value should conform to RFC-1034, which restricts to lower-case letters, numbers,
    *     and hyphen, with the first character a letter, the last a letter or a number, and a 63
    *     character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CdnKey, OperationMetadata> createCdnKeyAsync(
-      LocationName parent, CdnKey cdnKey, String cdnKeyId) {
+      @Nullable LocationName parent, CdnKey cdnKey, String cdnKeyId) {
     CreateCdnKeyRequest request =
         CreateCdnKeyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -810,6 +827,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Creates a new CDN key.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -817,7 +844,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -836,7 +863,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     <p>This value should conform to RFC-1034, which restricts to lower-case letters, numbers,
    *     and hyphen, with the first character a letter, the last a letter or a number, and a 63
    *     character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CdnKey, OperationMetadata> createCdnKeyAsync(
       String parent, CdnKey cdnKey, String cdnKeyId) {
@@ -853,6 +879,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Creates a new CDN key.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -860,7 +896,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateCdnKeyRequest request =
@@ -874,7 +910,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CdnKey, OperationMetadata> createCdnKeyAsync(
       CreateCdnKeyRequest request) {
@@ -883,7 +918,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CDN key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCdnKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new CDN key.
    *
    * <p>Sample code:
    *
@@ -892,7 +936,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateCdnKeyRequest request =
@@ -915,7 +959,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new CDN key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCdnKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Creates a new CDN key.
    *
    * <p>Sample code:
    *
@@ -924,7 +976,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateCdnKeyRequest request =
@@ -955,7 +1007,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -969,7 +1021,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCdnKeysPagedResponse listCdnKeys(LocationName parent) {
+  public final ListCdnKeysPagedResponse listCdnKeys(@Nullable LocationName parent) {
     ListCdnKeysRequest request =
         ListCdnKeysRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -988,7 +1040,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1018,7 +1070,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListCdnKeysRequest request =
@@ -1053,7 +1105,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListCdnKeysRequest request =
@@ -1080,7 +1132,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all CDN keys in the specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCdnKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Lists all CDN keys in the specified project and location.
    *
    * <p>Sample code:
    *
@@ -1089,7 +1148,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListCdnKeysRequest request =
@@ -1131,7 +1190,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CdnKeyName name = CdnKeyName.of("[PROJECT]", "[LOCATION]", "[CDN_KEY]");
@@ -1143,7 +1202,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/cdnKeys/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CdnKey getCdnKey(CdnKeyName name) {
+  public final CdnKey getCdnKey(@Nullable CdnKeyName name) {
     GetCdnKeyRequest request =
         GetCdnKeyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCdnKey(request);
@@ -1160,7 +1219,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = CdnKeyName.of("[PROJECT]", "[LOCATION]", "[CDN_KEY]").toString();
@@ -1188,7 +1247,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetCdnKeyRequest request =
@@ -1208,7 +1267,13 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified CDN key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCdnKey(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified CDN key.
    *
    * <p>Sample code:
    *
@@ -1217,7 +1282,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetCdnKeyRequest request =
@@ -1238,6 +1303,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified CDN key.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1245,7 +1320,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CdnKeyName name = CdnKeyName.of("[PROJECT]", "[LOCATION]", "[CDN_KEY]");
@@ -1255,9 +1330,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the CDN key to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/cdnKeys/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteCdnKeyAsync(CdnKeyName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteCdnKeyAsync(
+      @Nullable CdnKeyName name) {
     DeleteCdnKeyRequest request =
         DeleteCdnKeyRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteCdnKeyAsync(request);
@@ -1267,6 +1342,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified CDN key.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1274,7 +1359,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = CdnKeyName.of("[PROJECT]", "[LOCATION]", "[CDN_KEY]").toString();
@@ -1284,7 +1369,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the CDN key to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/cdnKeys/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCdnKeyAsync(String name) {
     DeleteCdnKeyRequest request = DeleteCdnKeyRequest.newBuilder().setName(name).build();
@@ -1295,6 +1379,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified CDN key.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1302,7 +1396,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteCdnKeyRequest request =
@@ -1314,7 +1408,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCdnKeyAsync(
       DeleteCdnKeyRequest request) {
@@ -1323,7 +1416,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified CDN key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCdnKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified CDN key.
    *
    * <p>Sample code:
    *
@@ -1332,7 +1434,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteCdnKeyRequest request =
@@ -1353,7 +1455,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified CDN key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCdnKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Deletes the specified CDN key.
    *
    * <p>Sample code:
    *
@@ -1362,7 +1472,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteCdnKeyRequest request =
@@ -1384,6 +1494,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified CDN key. Only update fields specified in the call method body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1391,7 +1511,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CdnKey cdnKey = CdnKey.newBuilder().build();
@@ -1404,7 +1524,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CdnKey, OperationMetadata> updateCdnKeyAsync(
       CdnKey cdnKey, FieldMask updateMask) {
@@ -1417,6 +1536,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified CDN key. Only update fields specified in the call method body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1424,7 +1553,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateCdnKeyRequest request =
@@ -1437,7 +1566,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CdnKey, OperationMetadata> updateCdnKeyAsync(
       UpdateCdnKeyRequest request) {
@@ -1446,7 +1574,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified CDN key. Only update fields specified in the call method body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCdnKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified CDN key. Only update fields specified in the call method body.
    *
    * <p>Sample code:
    *
@@ -1455,7 +1592,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateCdnKeyRequest request =
@@ -1477,7 +1614,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified CDN key. Only update fields specified in the call method body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCdnKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Updates the specified CDN key. Only update fields specified in the call method body.
    *
    * <p>Sample code:
    *
@@ -1486,7 +1631,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateCdnKeyRequest request =
@@ -1517,7 +1662,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1531,7 +1676,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param vodSession Required. Parameters for creating a session.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VodSession createVodSession(LocationName parent, VodSession vodSession) {
+  public final VodSession createVodSession(@Nullable LocationName parent, VodSession vodSession) {
     CreateVodSessionRequest request =
         CreateVodSessionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1552,7 +1697,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1584,7 +1729,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateVodSessionRequest request =
@@ -1605,8 +1750,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a client side playback VOD session and returns the full tracking and playback metadata
-   * of the session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createVodSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Creates a client side playback VOD session and returns the full tracking and playback
+   * metadata of the session.
    *
    * <p>Sample code:
    *
@@ -1615,7 +1767,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateVodSessionRequest request =
@@ -1646,7 +1798,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodSessionName name = VodSessionName.of("[PROJECT]", "[LOCATION]", "[VOD_SESSION]");
@@ -1658,7 +1810,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/vodSessions/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VodSession getVodSession(VodSessionName name) {
+  public final VodSession getVodSession(@Nullable VodSessionName name) {
     GetVodSessionRequest request =
         GetVodSessionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getVodSession(request);
@@ -1676,7 +1828,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = VodSessionName.of("[PROJECT]", "[LOCATION]", "[VOD_SESSION]").toString();
@@ -1705,7 +1857,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodSessionRequest request =
@@ -1725,7 +1877,13 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the full tracking, playback metadata, and relevant ad-ops logs for the specified VOD
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVodSession(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the full tracking, playback metadata, and relevant ad-ops logs for the specified VOD
    * session.
    *
    * <p>Sample code:
@@ -1735,7 +1893,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodSessionRequest request =
@@ -1764,7 +1922,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodSessionName parent = VodSessionName.of("[PROJECT]", "[LOCATION]", "[VOD_SESSION]");
@@ -1779,7 +1937,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/vodSessions/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVodStitchDetailsPagedResponse listVodStitchDetails(VodSessionName parent) {
+  public final ListVodStitchDetailsPagedResponse listVodStitchDetails(
+      @Nullable VodSessionName parent) {
     ListVodStitchDetailsRequest request =
         ListVodStitchDetailsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1798,7 +1957,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = VodSessionName.of("[PROJECT]", "[LOCATION]", "[VOD_SESSION]").toString();
@@ -1830,7 +1989,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodStitchDetailsRequest request =
@@ -1865,7 +2024,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodStitchDetailsRequest request =
@@ -1890,7 +2049,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of detailed stitching information of the specified VOD session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVodStitchDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns a list of detailed stitching information of the specified VOD session.
    *
    * <p>Sample code:
    *
@@ -1899,7 +2065,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodStitchDetailsRequest request =
@@ -1940,7 +2106,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodStitchDetailName name =
@@ -1954,7 +2120,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/vodSessions/{vod_session_id}/vodStitchDetails/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VodStitchDetail getVodStitchDetail(VodStitchDetailName name) {
+  public final VodStitchDetail getVodStitchDetail(@Nullable VodStitchDetailName name) {
     GetVodStitchDetailRequest request =
         GetVodStitchDetailRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1973,7 +2139,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name =
@@ -2005,7 +2171,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodStitchDetailRequest request =
@@ -2028,7 +2194,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified stitching information for the specified VOD session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVodStitchDetail(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified stitching information for the specified VOD session.
    *
    * <p>Sample code:
    *
@@ -2037,7 +2210,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodStitchDetailRequest request =
@@ -2070,7 +2243,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodSessionName parent = VodSessionName.of("[PROJECT]", "[LOCATION]", "[VOD_SESSION]");
@@ -2085,7 +2258,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/vodSessions/{vod_session_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVodAdTagDetailsPagedResponse listVodAdTagDetails(VodSessionName parent) {
+  public final ListVodAdTagDetailsPagedResponse listVodAdTagDetails(
+      @Nullable VodSessionName parent) {
     ListVodAdTagDetailsRequest request =
         ListVodAdTagDetailsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2104,7 +2278,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = VodSessionName.of("[PROJECT]", "[LOCATION]", "[VOD_SESSION]").toString();
@@ -2136,7 +2310,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodAdTagDetailsRequest request =
@@ -2171,7 +2345,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodAdTagDetailsRequest request =
@@ -2196,7 +2370,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Return the list of ad tag details for the specified VOD session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVodAdTagDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Return the list of ad tag details for the specified VOD session.
    *
    * <p>Sample code:
    *
@@ -2205,7 +2386,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodAdTagDetailsRequest request =
@@ -2246,7 +2427,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodAdTagDetailName name =
@@ -2260,7 +2441,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/vodSessions/{vod_session_id}/vodAdTagDetails/{vod_ad_tag_detail}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VodAdTagDetail getVodAdTagDetail(VodAdTagDetailName name) {
+  public final VodAdTagDetail getVodAdTagDetail(@Nullable VodAdTagDetailName name) {
     GetVodAdTagDetailRequest request =
         GetVodAdTagDetailRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2279,7 +2460,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name =
@@ -2310,7 +2491,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodAdTagDetailRequest request =
@@ -2333,7 +2514,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified ad tag detail for the specified VOD session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVodAdTagDetail(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified ad tag detail for the specified VOD session.
    *
    * <p>Sample code:
    *
@@ -2342,7 +2530,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodAdTagDetailRequest request =
@@ -2374,7 +2562,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LiveSessionName parent = LiveSessionName.of("[PROJECT]", "[LOCATION]", "[LIVE_SESSION]");
@@ -2389,7 +2577,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/liveSessions/{live_session}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLiveAdTagDetailsPagedResponse listLiveAdTagDetails(LiveSessionName parent) {
+  public final ListLiveAdTagDetailsPagedResponse listLiveAdTagDetails(
+      @Nullable LiveSessionName parent) {
     ListLiveAdTagDetailsRequest request =
         ListLiveAdTagDetailsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2408,7 +2597,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LiveSessionName.of("[PROJECT]", "[LOCATION]", "[LIVE_SESSION]").toString();
@@ -2440,7 +2629,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListLiveAdTagDetailsRequest request =
@@ -2475,7 +2664,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListLiveAdTagDetailsRequest request =
@@ -2500,7 +2689,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Return the list of ad tag details for the specified live session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLiveAdTagDetails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Return the list of ad tag details for the specified live session.
    *
    * <p>Sample code:
    *
@@ -2509,7 +2705,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListLiveAdTagDetailsRequest request =
@@ -2550,7 +2746,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LiveAdTagDetailName name =
@@ -2564,7 +2760,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/liveSessions/{live_session}/liveAdTagDetails/{live_ad_tag_detail}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LiveAdTagDetail getLiveAdTagDetail(LiveAdTagDetailName name) {
+  public final LiveAdTagDetail getLiveAdTagDetail(@Nullable LiveAdTagDetailName name) {
     GetLiveAdTagDetailRequest request =
         GetLiveAdTagDetailRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2583,7 +2779,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name =
@@ -2615,7 +2811,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetLiveAdTagDetailRequest request =
@@ -2638,7 +2834,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified ad tag detail for the specified live session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLiveAdTagDetail(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified ad tag detail for the specified live session.
    *
    * <p>Sample code:
    *
@@ -2647,7 +2850,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetLiveAdTagDetailRequest request =
@@ -2673,6 +2876,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Creates a slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2680,7 +2893,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2696,10 +2909,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param slateId Required. The unique identifier for the slate. This value should conform to
    *     RFC-1034, which restricts to lower-case letters, numbers, and hyphen, with the first
    *     character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Slate, OperationMetadata> createSlateAsync(
-      LocationName parent, Slate slate, String slateId) {
+      @Nullable LocationName parent, Slate slate, String slateId) {
     CreateSlateRequest request =
         CreateSlateRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2713,6 +2925,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Creates a slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2720,7 +2942,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2736,7 +2958,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param slateId Required. The unique identifier for the slate. This value should conform to
    *     RFC-1034, which restricts to lower-case letters, numbers, and hyphen, with the first
    *     character a letter, the last a letter or a number, and a 63 character maximum.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Slate, OperationMetadata> createSlateAsync(
       String parent, Slate slate, String slateId) {
@@ -2753,6 +2974,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Creates a slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2760,7 +2991,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateSlateRequest request =
@@ -2775,7 +3006,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Slate, OperationMetadata> createSlateAsync(
       CreateSlateRequest request) {
@@ -2784,7 +3014,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSlateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a slate.
    *
    * <p>Sample code:
    *
@@ -2793,7 +3032,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateSlateRequest request =
@@ -2817,7 +3056,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSlateAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Creates a slate.
    *
    * <p>Sample code:
    *
@@ -2826,7 +3073,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateSlateRequest request =
@@ -2858,7 +3105,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2872,7 +3119,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSlatesPagedResponse listSlates(LocationName parent) {
+  public final ListSlatesPagedResponse listSlates(@Nullable LocationName parent) {
     ListSlatesRequest request =
         ListSlatesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSlates(request);
@@ -2889,7 +3136,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2919,7 +3166,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListSlatesRequest request =
@@ -2954,7 +3201,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListSlatesRequest request =
@@ -2980,7 +3227,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all slates in the specified project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSlates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Lists all slates in the specified project and location.
    *
    * <p>Sample code:
    *
@@ -2989,7 +3243,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListSlatesRequest request =
@@ -3030,7 +3284,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   SlateName name = SlateName.of("[PROJECT]", "[LOCATION]", "[SLATE]");
@@ -3042,7 +3296,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/slates/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Slate getSlate(SlateName name) {
+  public final Slate getSlate(@Nullable SlateName name) {
     GetSlateRequest request =
         GetSlateRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSlate(request);
@@ -3059,7 +3313,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = SlateName.of("[PROJECT]", "[LOCATION]", "[SLATE]").toString();
@@ -3087,7 +3341,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetSlateRequest request =
@@ -3107,7 +3361,13 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSlate(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified slate.
    *
    * <p>Sample code:
    *
@@ -3116,7 +3376,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetSlateRequest request =
@@ -3137,6 +3397,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3144,7 +3414,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   Slate slate = Slate.newBuilder().build();
@@ -3155,7 +3425,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param slate Required. The resource with updated fields.
    * @param updateMask Required. The update mask which specifies fields which should be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Slate, OperationMetadata> updateSlateAsync(
       Slate slate, FieldMask updateMask) {
@@ -3168,6 +3437,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3175,7 +3454,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateSlateRequest request =
@@ -3188,7 +3467,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Slate, OperationMetadata> updateSlateAsync(
       UpdateSlateRequest request) {
@@ -3197,7 +3475,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSlateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified slate.
    *
    * <p>Sample code:
    *
@@ -3206,7 +3493,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateSlateRequest request =
@@ -3228,7 +3515,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSlateAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Updates the specified slate.
    *
    * <p>Sample code:
    *
@@ -3237,7 +3532,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateSlateRequest request =
@@ -3260,6 +3555,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3267,7 +3572,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   SlateName name = SlateName.of("[PROJECT]", "[LOCATION]", "[SLATE]");
@@ -3277,9 +3582,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the slate to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/slates/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteSlateAsync(SlateName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteSlateAsync(
+      @Nullable SlateName name) {
     DeleteSlateRequest request =
         DeleteSlateRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSlateAsync(request);
@@ -3289,6 +3594,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3296,7 +3611,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = SlateName.of("[PROJECT]", "[LOCATION]", "[SLATE]").toString();
@@ -3306,7 +3621,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the slate to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/slates/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSlateAsync(String name) {
     DeleteSlateRequest request = DeleteSlateRequest.newBuilder().setName(name).build();
@@ -3317,6 +3631,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified slate.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3324,7 +3648,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteSlateRequest request =
@@ -3336,7 +3660,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSlateAsync(
       DeleteSlateRequest request) {
@@ -3345,7 +3668,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSlateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified slate.
    *
    * <p>Sample code:
    *
@@ -3354,7 +3686,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteSlateRequest request =
@@ -3375,7 +3707,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified slate.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSlateAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Deletes the specified slate.
    *
    * <p>Sample code:
    *
@@ -3384,7 +3724,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteSlateRequest request =
@@ -3413,7 +3753,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3427,7 +3767,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param liveSession Required. Parameters for creating a live session.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LiveSession createLiveSession(LocationName parent, LiveSession liveSession) {
+  public final LiveSession createLiveSession(
+      @Nullable LocationName parent, LiveSession liveSession) {
     CreateLiveSessionRequest request =
         CreateLiveSessionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3447,7 +3788,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3478,7 +3819,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateLiveSessionRequest request =
@@ -3499,7 +3840,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new live session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLiveSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Creates a new live session.
    *
    * <p>Sample code:
    *
@@ -3508,7 +3856,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateLiveSessionRequest request =
@@ -3538,7 +3886,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LiveSessionName name = LiveSessionName.of("[PROJECT]", "[LOCATION]", "[LIVE_SESSION]");
@@ -3550,7 +3898,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/liveSessions/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LiveSession getLiveSession(LiveSessionName name) {
+  public final LiveSession getLiveSession(@Nullable LiveSessionName name) {
     GetLiveSessionRequest request =
         GetLiveSessionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getLiveSession(request);
@@ -3567,7 +3915,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = LiveSessionName.of("[PROJECT]", "[LOCATION]", "[LIVE_SESSION]").toString();
@@ -3595,7 +3943,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetLiveSessionRequest request =
@@ -3615,7 +3963,13 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the details for the specified live session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLiveSession(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the details for the specified live session.
    *
    * <p>Sample code:
    *
@@ -3624,7 +3978,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetLiveSessionRequest request =
@@ -3646,6 +4000,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Registers the live config with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3653,7 +4017,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3668,10 +4032,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @param liveConfig Required. The live config resource to create.
    * @param liveConfigId Required. The unique identifier ID to use for the live config.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LiveConfig, OperationMetadata> createLiveConfigAsync(
-      LocationName parent, LiveConfig liveConfig, String liveConfigId) {
+      @Nullable LocationName parent, LiveConfig liveConfig, String liveConfigId) {
     CreateLiveConfigRequest request =
         CreateLiveConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3685,6 +4048,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Registers the live config with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3692,7 +4065,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3707,7 +4080,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @param liveConfig Required. The live config resource to create.
    * @param liveConfigId Required. The unique identifier ID to use for the live config.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LiveConfig, OperationMetadata> createLiveConfigAsync(
       String parent, LiveConfig liveConfig, String liveConfigId) {
@@ -3724,6 +4096,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Registers the live config with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3731,7 +4113,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateLiveConfigRequest request =
@@ -3746,7 +4128,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LiveConfig, OperationMetadata> createLiveConfigAsync(
       CreateLiveConfigRequest request) {
@@ -3755,7 +4136,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the live config with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createLiveConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers the live config with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -3764,7 +4154,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateLiveConfigRequest request =
@@ -3788,7 +4178,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the live config with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createLiveConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Registers the live config with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -3797,7 +4195,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateLiveConfigRequest request =
@@ -3830,7 +4228,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3844,7 +4242,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLiveConfigsPagedResponse listLiveConfigs(LocationName parent) {
+  public final ListLiveConfigsPagedResponse listLiveConfigs(@Nullable LocationName parent) {
     ListLiveConfigsRequest request =
         ListLiveConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3864,7 +4262,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3895,7 +4293,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListLiveConfigsRequest request =
@@ -3931,7 +4329,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListLiveConfigsRequest request =
@@ -3958,8 +4356,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all live configs managed by the Video Stitcher that belong to the specified project and
-   * region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLiveConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Lists all live configs managed by the Video Stitcher that belong to the specified project
+   * and region.
    *
    * <p>Sample code:
    *
@@ -3968,7 +4373,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListLiveConfigsRequest request =
@@ -4011,7 +4416,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LiveConfigName name = LiveConfigName.of("[PROJECT]", "[LOCATION]", "[LIVE_CONFIG]");
@@ -4023,7 +4428,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/liveConfigs/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LiveConfig getLiveConfig(LiveConfigName name) {
+  public final LiveConfig getLiveConfig(@Nullable LiveConfigName name) {
     GetLiveConfigRequest request =
         GetLiveConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getLiveConfig(request);
@@ -4040,7 +4445,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = LiveConfigName.of("[PROJECT]", "[LOCATION]", "[LIVE_CONFIG]").toString();
@@ -4068,7 +4473,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetLiveConfigRequest request =
@@ -4088,7 +4493,13 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified live config managed by the Video Stitcher service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLiveConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified live config managed by the Video Stitcher service.
    *
    * <p>Sample code:
    *
@@ -4097,7 +4508,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetLiveConfigRequest request =
@@ -4119,6 +4530,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified live config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4126,7 +4547,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LiveConfigName name = LiveConfigName.of("[PROJECT]", "[LOCATION]", "[LIVE_CONFIG]");
@@ -4136,10 +4557,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the live config to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/liveConfigs/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteLiveConfigAsync(
-      LiveConfigName name) {
+      @Nullable LiveConfigName name) {
     DeleteLiveConfigRequest request =
         DeleteLiveConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteLiveConfigAsync(request);
@@ -4149,6 +4569,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified live config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4156,7 +4586,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = LiveConfigName.of("[PROJECT]", "[LOCATION]", "[LIVE_CONFIG]").toString();
@@ -4166,7 +4596,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the live config to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/liveConfigs/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteLiveConfigAsync(String name) {
     DeleteLiveConfigRequest request = DeleteLiveConfigRequest.newBuilder().setName(name).build();
@@ -4177,6 +4606,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified live config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4184,7 +4623,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteLiveConfigRequest request =
@@ -4196,7 +4635,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteLiveConfigAsync(
       DeleteLiveConfigRequest request) {
@@ -4205,7 +4643,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified live config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteLiveConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified live config.
    *
    * <p>Sample code:
    *
@@ -4214,7 +4661,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteLiveConfigRequest request =
@@ -4235,7 +4682,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified live config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteLiveConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Deletes the specified live config.
    *
    * <p>Sample code:
    *
@@ -4244,7 +4699,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteLiveConfigRequest request =
@@ -4266,6 +4721,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified LiveConfig. Only update fields specified in the call method body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4273,7 +4738,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LiveConfig liveConfig = LiveConfig.newBuilder().build();
@@ -4287,7 +4752,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LiveConfig, OperationMetadata> updateLiveConfigAsync(
       LiveConfig liveConfig, FieldMask updateMask) {
@@ -4303,6 +4767,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified LiveConfig. Only update fields specified in the call method body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4310,7 +4784,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateLiveConfigRequest request =
@@ -4323,7 +4797,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<LiveConfig, OperationMetadata> updateLiveConfigAsync(
       UpdateLiveConfigRequest request) {
@@ -4332,7 +4805,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified LiveConfig. Only update fields specified in the call method body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateLiveConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified LiveConfig. Only update fields specified in the call method body.
    *
    * <p>Sample code:
    *
@@ -4341,7 +4823,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateLiveConfigRequest request =
@@ -4363,7 +4845,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified LiveConfig. Only update fields specified in the call method body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateLiveConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Updates the specified LiveConfig. Only update fields specified in the call method body.
    *
    * <p>Sample code:
    *
@@ -4372,7 +4862,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateLiveConfigRequest request =
@@ -4395,6 +4885,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Registers the VOD config with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4402,7 +4902,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4417,10 +4917,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @param vodConfig Required. The VOD config resource to create.
    * @param vodConfigId Required. The unique identifier ID to use for the VOD config.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VodConfig, OperationMetadata> createVodConfigAsync(
-      LocationName parent, VodConfig vodConfig, String vodConfigId) {
+      @Nullable LocationName parent, VodConfig vodConfig, String vodConfigId) {
     CreateVodConfigRequest request =
         CreateVodConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4434,6 +4933,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Registers the VOD config with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4441,7 +4950,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4456,7 +4965,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @param vodConfig Required. The VOD config resource to create.
    * @param vodConfigId Required. The unique identifier ID to use for the VOD config.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VodConfig, OperationMetadata> createVodConfigAsync(
       String parent, VodConfig vodConfig, String vodConfigId) {
@@ -4473,6 +4981,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Registers the VOD config with the provided unique ID in the specified region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4480,7 +4998,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateVodConfigRequest request =
@@ -4495,7 +5013,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VodConfig, OperationMetadata> createVodConfigAsync(
       CreateVodConfigRequest request) {
@@ -4504,7 +5021,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the VOD config with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createVodConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers the VOD config with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -4513,7 +5039,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateVodConfigRequest request =
@@ -4537,7 +5063,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers the VOD config with the provided unique ID in the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createVodConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Registers the VOD config with the provided unique ID in the specified region.
    *
    * <p>Sample code:
    *
@@ -4546,7 +5080,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   CreateVodConfigRequest request =
@@ -4579,7 +5113,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4593,7 +5127,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListVodConfigsPagedResponse listVodConfigs(LocationName parent) {
+  public final ListVodConfigsPagedResponse listVodConfigs(@Nullable LocationName parent) {
     ListVodConfigsRequest request =
         ListVodConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4613,7 +5147,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4644,7 +5178,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodConfigsRequest request =
@@ -4680,7 +5214,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodConfigsRequest request =
@@ -4707,7 +5241,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all VOD configs managed by the Video Stitcher API that belong to the specified project
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVodConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Lists all VOD configs managed by the Video Stitcher API that belong to the specified project
    * and region.
    *
    * <p>Sample code:
@@ -4717,7 +5258,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   ListVodConfigsRequest request =
@@ -4760,7 +5301,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodConfigName name = VodConfigName.of("[PROJECT]", "[LOCATION]", "[VOD_CONFIG]");
@@ -4772,7 +5313,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/vodConfigs/{id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VodConfig getVodConfig(VodConfigName name) {
+  public final VodConfig getVodConfig(@Nullable VodConfigName name) {
     GetVodConfigRequest request =
         GetVodConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getVodConfig(request);
@@ -4789,7 +5330,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = VodConfigName.of("[PROJECT]", "[LOCATION]", "[VOD_CONFIG]").toString();
@@ -4817,7 +5358,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodConfigRequest request =
@@ -4837,7 +5378,13 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified VOD config managed by the Video Stitcher API service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVodConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VideoStitcherServiceSettings}.
+   *
+   * <p>Returns the specified VOD config managed by the Video Stitcher API service.
    *
    * <p>Sample code:
    *
@@ -4846,7 +5393,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   GetVodConfigRequest request =
@@ -4868,6 +5415,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified VOD config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4875,7 +5432,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodConfigName name = VodConfigName.of("[PROJECT]", "[LOCATION]", "[VOD_CONFIG]");
@@ -4885,9 +5442,9 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the VOD config to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/vodConfigs/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteVodConfigAsync(VodConfigName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteVodConfigAsync(
+      @Nullable VodConfigName name) {
     DeleteVodConfigRequest request =
         DeleteVodConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteVodConfigAsync(request);
@@ -4897,6 +5454,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified VOD config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4904,7 +5471,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   String name = VodConfigName.of("[PROJECT]", "[LOCATION]", "[VOD_CONFIG]").toString();
@@ -4914,7 +5481,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the VOD config to be deleted, in the form of
    *     `projects/{project_number}/locations/{location}/vodConfigs/{id}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVodConfigAsync(String name) {
     DeleteVodConfigRequest request = DeleteVodConfigRequest.newBuilder().setName(name).build();
@@ -4925,6 +5491,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Deletes the specified VOD config.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4932,7 +5508,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteVodConfigRequest request =
@@ -4944,7 +5520,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVodConfigAsync(
       DeleteVodConfigRequest request) {
@@ -4953,7 +5528,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified VOD config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteVodConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified VOD config.
    *
    * <p>Sample code:
    *
@@ -4962,7 +5546,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteVodConfigRequest request =
@@ -4983,7 +5567,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified VOD config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteVodConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Deletes the specified VOD config.
    *
    * <p>Sample code:
    *
@@ -4992,7 +5584,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   DeleteVodConfigRequest request =
@@ -5014,6 +5606,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified VOD config. Only update fields specified in the call method body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5021,7 +5623,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   VodConfig vodConfig = VodConfig.newBuilder().build();
@@ -5035,7 +5637,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * @param updateMask Required. The update mask applies to the resource. For the `FieldMask`
    *     definition, see
    *     https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#fieldmask
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VodConfig, OperationMetadata> updateVodConfigAsync(
       VodConfig vodConfig, FieldMask updateMask) {
@@ -5051,6 +5652,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
   /**
    * Updates the specified VOD config. Only update fields specified in the call method body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5058,7 +5669,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateVodConfigRequest request =
@@ -5071,7 +5682,6 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<VodConfig, OperationMetadata> updateVodConfigAsync(
       UpdateVodConfigRequest request) {
@@ -5080,7 +5690,16 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified VOD config. Only update fields specified in the call method body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateVodConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified VOD config. Only update fields specified in the call method body.
    *
    * <p>Sample code:
    *
@@ -5089,7 +5708,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateVodConfigRequest request =
@@ -5111,7 +5730,15 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified VOD config. Only update fields specified in the call method body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateVodConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VideoStitcherServiceSettings}.
+   *
+   * <p>Updates the specified VOD config. Only update fields specified in the call method body.
    *
    * <p>Sample code:
    *
@@ -5120,7 +5747,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VideoStitcherServiceClient videoStitcherServiceClient =
    *     VideoStitcherServiceClient.create()) {
    *   UpdateVodConfigRequest request =
@@ -5195,8 +5822,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
       extends AbstractPage<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey, ListCdnKeysPage> {
 
     private ListCdnKeysPage(
-        PageContext<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey> context,
-        ListCdnKeysResponse response) {
+        @Nullable PageContext<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey> context,
+        @Nullable ListCdnKeysResponse response) {
       super(context, response);
     }
 
@@ -5206,14 +5833,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListCdnKeysPage createPage(
-        PageContext<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey> context,
-        ListCdnKeysResponse response) {
+        @Nullable PageContext<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey> context,
+        @Nullable ListCdnKeysResponse response) {
       return new ListCdnKeysPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCdnKeysPage> createPageAsync(
-        PageContext<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey> context,
+        @Nullable PageContext<ListCdnKeysRequest, ListCdnKeysResponse, CdnKey> context,
         ApiFuture<ListCdnKeysResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5227,7 +5854,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListCdnKeysPage,
           ListCdnKeysFixedSizeCollection> {
 
-    private ListCdnKeysFixedSizeCollection(List<ListCdnKeysPage> pages, int collectionSize) {
+    private ListCdnKeysFixedSizeCollection(
+        @Nullable List<ListCdnKeysPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5237,7 +5865,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListCdnKeysFixedSizeCollection createCollection(
-        List<ListCdnKeysPage> pages, int collectionSize) {
+        @Nullable List<ListCdnKeysPage> pages, int collectionSize) {
       return new ListCdnKeysFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5275,9 +5903,10 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListVodStitchDetailsPage> {
 
     private ListVodStitchDetailsPage(
-        PageContext<ListVodStitchDetailsRequest, ListVodStitchDetailsResponse, VodStitchDetail>
+        @Nullable
+            PageContext<ListVodStitchDetailsRequest, ListVodStitchDetailsResponse, VodStitchDetail>
             context,
-        ListVodStitchDetailsResponse response) {
+        @Nullable ListVodStitchDetailsResponse response) {
       super(context, response);
     }
 
@@ -5287,15 +5916,17 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListVodStitchDetailsPage createPage(
-        PageContext<ListVodStitchDetailsRequest, ListVodStitchDetailsResponse, VodStitchDetail>
+        @Nullable
+            PageContext<ListVodStitchDetailsRequest, ListVodStitchDetailsResponse, VodStitchDetail>
             context,
-        ListVodStitchDetailsResponse response) {
+        @Nullable ListVodStitchDetailsResponse response) {
       return new ListVodStitchDetailsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVodStitchDetailsPage> createPageAsync(
-        PageContext<ListVodStitchDetailsRequest, ListVodStitchDetailsResponse, VodStitchDetail>
+        @Nullable
+            PageContext<ListVodStitchDetailsRequest, ListVodStitchDetailsResponse, VodStitchDetail>
             context,
         ApiFuture<ListVodStitchDetailsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5311,7 +5942,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListVodStitchDetailsFixedSizeCollection> {
 
     private ListVodStitchDetailsFixedSizeCollection(
-        List<ListVodStitchDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListVodStitchDetailsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5321,7 +5952,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListVodStitchDetailsFixedSizeCollection createCollection(
-        List<ListVodStitchDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListVodStitchDetailsPage> pages, int collectionSize) {
       return new ListVodStitchDetailsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5359,9 +5990,10 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListVodAdTagDetailsPage> {
 
     private ListVodAdTagDetailsPage(
-        PageContext<ListVodAdTagDetailsRequest, ListVodAdTagDetailsResponse, VodAdTagDetail>
+        @Nullable
+            PageContext<ListVodAdTagDetailsRequest, ListVodAdTagDetailsResponse, VodAdTagDetail>
             context,
-        ListVodAdTagDetailsResponse response) {
+        @Nullable ListVodAdTagDetailsResponse response) {
       super(context, response);
     }
 
@@ -5371,15 +6003,17 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListVodAdTagDetailsPage createPage(
-        PageContext<ListVodAdTagDetailsRequest, ListVodAdTagDetailsResponse, VodAdTagDetail>
+        @Nullable
+            PageContext<ListVodAdTagDetailsRequest, ListVodAdTagDetailsResponse, VodAdTagDetail>
             context,
-        ListVodAdTagDetailsResponse response) {
+        @Nullable ListVodAdTagDetailsResponse response) {
       return new ListVodAdTagDetailsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVodAdTagDetailsPage> createPageAsync(
-        PageContext<ListVodAdTagDetailsRequest, ListVodAdTagDetailsResponse, VodAdTagDetail>
+        @Nullable
+            PageContext<ListVodAdTagDetailsRequest, ListVodAdTagDetailsResponse, VodAdTagDetail>
             context,
         ApiFuture<ListVodAdTagDetailsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5395,7 +6029,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListVodAdTagDetailsFixedSizeCollection> {
 
     private ListVodAdTagDetailsFixedSizeCollection(
-        List<ListVodAdTagDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListVodAdTagDetailsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5405,7 +6039,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListVodAdTagDetailsFixedSizeCollection createCollection(
-        List<ListVodAdTagDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListVodAdTagDetailsPage> pages, int collectionSize) {
       return new ListVodAdTagDetailsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5443,9 +6077,10 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListLiveAdTagDetailsPage> {
 
     private ListLiveAdTagDetailsPage(
-        PageContext<ListLiveAdTagDetailsRequest, ListLiveAdTagDetailsResponse, LiveAdTagDetail>
+        @Nullable
+            PageContext<ListLiveAdTagDetailsRequest, ListLiveAdTagDetailsResponse, LiveAdTagDetail>
             context,
-        ListLiveAdTagDetailsResponse response) {
+        @Nullable ListLiveAdTagDetailsResponse response) {
       super(context, response);
     }
 
@@ -5455,15 +6090,17 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListLiveAdTagDetailsPage createPage(
-        PageContext<ListLiveAdTagDetailsRequest, ListLiveAdTagDetailsResponse, LiveAdTagDetail>
+        @Nullable
+            PageContext<ListLiveAdTagDetailsRequest, ListLiveAdTagDetailsResponse, LiveAdTagDetail>
             context,
-        ListLiveAdTagDetailsResponse response) {
+        @Nullable ListLiveAdTagDetailsResponse response) {
       return new ListLiveAdTagDetailsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLiveAdTagDetailsPage> createPageAsync(
-        PageContext<ListLiveAdTagDetailsRequest, ListLiveAdTagDetailsResponse, LiveAdTagDetail>
+        @Nullable
+            PageContext<ListLiveAdTagDetailsRequest, ListLiveAdTagDetailsResponse, LiveAdTagDetail>
             context,
         ApiFuture<ListLiveAdTagDetailsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5479,7 +6116,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListLiveAdTagDetailsFixedSizeCollection> {
 
     private ListLiveAdTagDetailsFixedSizeCollection(
-        List<ListLiveAdTagDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListLiveAdTagDetailsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5489,7 +6126,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListLiveAdTagDetailsFixedSizeCollection createCollection(
-        List<ListLiveAdTagDetailsPage> pages, int collectionSize) {
+        @Nullable List<ListLiveAdTagDetailsPage> pages, int collectionSize) {
       return new ListLiveAdTagDetailsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5520,8 +6157,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
       extends AbstractPage<ListSlatesRequest, ListSlatesResponse, Slate, ListSlatesPage> {
 
     private ListSlatesPage(
-        PageContext<ListSlatesRequest, ListSlatesResponse, Slate> context,
-        ListSlatesResponse response) {
+        @Nullable PageContext<ListSlatesRequest, ListSlatesResponse, Slate> context,
+        @Nullable ListSlatesResponse response) {
       super(context, response);
     }
 
@@ -5531,14 +6168,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListSlatesPage createPage(
-        PageContext<ListSlatesRequest, ListSlatesResponse, Slate> context,
-        ListSlatesResponse response) {
+        @Nullable PageContext<ListSlatesRequest, ListSlatesResponse, Slate> context,
+        @Nullable ListSlatesResponse response) {
       return new ListSlatesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSlatesPage> createPageAsync(
-        PageContext<ListSlatesRequest, ListSlatesResponse, Slate> context,
+        @Nullable PageContext<ListSlatesRequest, ListSlatesResponse, Slate> context,
         ApiFuture<ListSlatesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5552,7 +6189,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListSlatesPage,
           ListSlatesFixedSizeCollection> {
 
-    private ListSlatesFixedSizeCollection(List<ListSlatesPage> pages, int collectionSize) {
+    private ListSlatesFixedSizeCollection(
+        @Nullable List<ListSlatesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5562,7 +6200,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListSlatesFixedSizeCollection createCollection(
-        List<ListSlatesPage> pages, int collectionSize) {
+        @Nullable List<ListSlatesPage> pages, int collectionSize) {
       return new ListSlatesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5596,8 +6234,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig, ListLiveConfigsPage> {
 
     private ListLiveConfigsPage(
-        PageContext<ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig> context,
-        ListLiveConfigsResponse response) {
+        @Nullable PageContext<ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig> context,
+        @Nullable ListLiveConfigsResponse response) {
       super(context, response);
     }
 
@@ -5607,14 +6245,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListLiveConfigsPage createPage(
-        PageContext<ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig> context,
-        ListLiveConfigsResponse response) {
+        @Nullable PageContext<ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig> context,
+        @Nullable ListLiveConfigsResponse response) {
       return new ListLiveConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLiveConfigsPage> createPageAsync(
-        PageContext<ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig> context,
+        @Nullable PageContext<ListLiveConfigsRequest, ListLiveConfigsResponse, LiveConfig> context,
         ApiFuture<ListLiveConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5629,7 +6267,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListLiveConfigsFixedSizeCollection> {
 
     private ListLiveConfigsFixedSizeCollection(
-        List<ListLiveConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListLiveConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5639,7 +6277,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListLiveConfigsFixedSizeCollection createCollection(
-        List<ListLiveConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListLiveConfigsPage> pages, int collectionSize) {
       return new ListLiveConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5673,8 +6311,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListVodConfigsRequest, ListVodConfigsResponse, VodConfig, ListVodConfigsPage> {
 
     private ListVodConfigsPage(
-        PageContext<ListVodConfigsRequest, ListVodConfigsResponse, VodConfig> context,
-        ListVodConfigsResponse response) {
+        @Nullable PageContext<ListVodConfigsRequest, ListVodConfigsResponse, VodConfig> context,
+        @Nullable ListVodConfigsResponse response) {
       super(context, response);
     }
 
@@ -5684,14 +6322,14 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListVodConfigsPage createPage(
-        PageContext<ListVodConfigsRequest, ListVodConfigsResponse, VodConfig> context,
-        ListVodConfigsResponse response) {
+        @Nullable PageContext<ListVodConfigsRequest, ListVodConfigsResponse, VodConfig> context,
+        @Nullable ListVodConfigsResponse response) {
       return new ListVodConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVodConfigsPage> createPageAsync(
-        PageContext<ListVodConfigsRequest, ListVodConfigsResponse, VodConfig> context,
+        @Nullable PageContext<ListVodConfigsRequest, ListVodConfigsResponse, VodConfig> context,
         ApiFuture<ListVodConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5705,7 +6343,8 @@ public class VideoStitcherServiceClient implements BackgroundResource {
           ListVodConfigsPage,
           ListVodConfigsFixedSizeCollection> {
 
-    private ListVodConfigsFixedSizeCollection(List<ListVodConfigsPage> pages, int collectionSize) {
+    private ListVodConfigsFixedSizeCollection(
+        @Nullable List<ListVodConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5715,7 +6354,7 @@ public class VideoStitcherServiceClient implements BackgroundResource {
 
     @Override
     protected ListVodConfigsFixedSizeCollection createCollection(
-        List<ListVodConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListVodConfigsPage> pages, int collectionSize) {
       return new ListVodConfigsFixedSizeCollection(pages, collectionSize);
     }
   }

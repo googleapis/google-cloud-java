@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,7 +40,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LfpSaleServiceClient lfpSaleServiceClient = LfpSaleServiceClient.create()) {
  *   InsertLfpSaleRequest request =
  *       InsertLfpSaleRequest.newBuilder()
@@ -79,8 +80,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LfpSaleServiceSettings to
  * create(). For example:
@@ -92,12 +94,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LfpSaleServiceSettings lfpSaleServiceSettings =
  *     LfpSaleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LfpSaleServiceClient lfpSaleServiceClient = LfpSaleServiceClient.create(lfpSaleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lfpSaleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -107,10 +112,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LfpSaleServiceSettings lfpSaleServiceSettings =
  *     LfpSaleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LfpSaleServiceClient lfpSaleServiceClient = LfpSaleServiceClient.create(lfpSaleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lfpSaleServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -121,10 +129,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LfpSaleServiceSettings lfpSaleServiceSettings =
  *     LfpSaleServiceSettings.newHttpJsonBuilder().build();
  * LfpSaleServiceClient lfpSaleServiceClient = LfpSaleServiceClient.create(lfpSaleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lfpSaleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -132,7 +142,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LfpSaleServiceClient implements BackgroundResource {
-  private final LfpSaleServiceSettings settings;
+  private final @Nullable LfpSaleServiceSettings settings;
   private final LfpSaleServiceStub stub;
 
   /** Constructs an instance of LfpSaleServiceClient with default settings. */
@@ -172,7 +182,7 @@ public class LfpSaleServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final LfpSaleServiceSettings getSettings() {
+  public final @Nullable LfpSaleServiceSettings getSettings() {
     return settings;
   }
 
@@ -191,7 +201,7 @@ public class LfpSaleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpSaleServiceClient lfpSaleServiceClient = LfpSaleServiceClient.create()) {
    *   InsertLfpSaleRequest request =
    *       InsertLfpSaleRequest.newBuilder()
@@ -211,7 +221,13 @@ public class LfpSaleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a `LfpSale` for the given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertLfpSale(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LfpSaleServiceSettings}.
+   *
+   * <p>Inserts a `LfpSale` for the given merchant.
    *
    * <p>Sample code:
    *
@@ -220,7 +236,7 @@ public class LfpSaleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LfpSaleServiceClient lfpSaleServiceClient = LfpSaleServiceClient.create()) {
    *   InsertLfpSaleRequest request =
    *       InsertLfpSaleRequest.newBuilder()

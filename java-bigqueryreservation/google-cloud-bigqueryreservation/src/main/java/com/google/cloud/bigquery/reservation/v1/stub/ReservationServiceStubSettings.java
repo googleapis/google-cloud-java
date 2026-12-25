@@ -87,6 +87,7 @@ import com.google.cloud.bigquery.reservation.v1.SplitCapacityCommitmentResponse;
 import com.google.cloud.bigquery.reservation.v1.UpdateAssignmentRequest;
 import com.google.cloud.bigquery.reservation.v1.UpdateBiReservationRequest;
 import com.google.cloud.bigquery.reservation.v1.UpdateCapacityCommitmentRequest;
+import com.google.cloud.bigquery.reservation.v1.UpdateReservationGroupRequest;
 import com.google.cloud.bigquery.reservation.v1.UpdateReservationRequest;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -103,6 +104,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -120,8 +122,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createReservation:
  *
  * <pre>{@code
@@ -129,7 +131,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ReservationServiceStubSettings.Builder reservationServiceSettingsBuilder =
  *     ReservationServiceStubSettings.newBuilder();
  * reservationServiceSettingsBuilder
@@ -152,9 +154,8 @@ import org.jspecify.annotations.NullMarked;
  *     reservationServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -226,6 +227,8 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
           ListReservationGroupsResponse,
           ListReservationGroupsPagedResponse>
       listReservationGroupsSettings;
+  private final UnaryCallSettings<UpdateReservationGroupRequest, ReservationGroup>
+      updateReservationGroupSettings;
 
   private static final PagedListDescriptor<
           ListReservationsRequest, ListReservationsResponse, Reservation>
@@ -769,6 +772,12 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
     return listReservationGroupsSettings;
   }
 
+  /** Returns the object with the settings used for calls to updateReservationGroup. */
+  public UnaryCallSettings<UpdateReservationGroupRequest, ReservationGroup>
+      updateReservationGroupSettings() {
+    return updateReservationGroupSettings;
+  }
+
   public ReservationServiceStub createStub() throws IOException {
     if (getTransportChannelProvider()
         .getTransportName()
@@ -868,7 +877,7 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -909,6 +918,7 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
     getReservationGroupSettings = settingsBuilder.getReservationGroupSettings().build();
     deleteReservationGroupSettings = settingsBuilder.deleteReservationGroupSettings().build();
     listReservationGroupsSettings = settingsBuilder.listReservationGroupsSettings().build();
+    updateReservationGroupSettings = settingsBuilder.updateReservationGroupSettings().build();
   }
 
   @Override
@@ -993,6 +1003,8 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
             ListReservationGroupsResponse,
             ListReservationGroupsPagedResponse>
         listReservationGroupsSettings;
+    private final UnaryCallSettings.Builder<UpdateReservationGroupRequest, ReservationGroup>
+        updateReservationGroupSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -1043,7 +1055,7 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       createReservationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -1078,6 +1090,7 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
       deleteReservationGroupSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listReservationGroupsSettings =
           PagedCallSettings.newBuilder(LIST_RESERVATION_GROUPS_PAGE_STR_FACT);
+      updateReservationGroupSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -1109,7 +1122,8 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
               createReservationGroupSettings,
               getReservationGroupSettings,
               deleteReservationGroupSettings,
-              listReservationGroupsSettings);
+              listReservationGroupsSettings,
+              updateReservationGroupSettings);
       initDefaults(this);
     }
 
@@ -1145,6 +1159,7 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
       getReservationGroupSettings = settings.getReservationGroupSettings.toBuilder();
       deleteReservationGroupSettings = settings.deleteReservationGroupSettings.toBuilder();
       listReservationGroupsSettings = settings.listReservationGroupsSettings.toBuilder();
+      updateReservationGroupSettings = settings.updateReservationGroupSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -1176,7 +1191,8 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
               createReservationGroupSettings,
               getReservationGroupSettings,
               deleteReservationGroupSettings,
-              listReservationGroupsSettings);
+              listReservationGroupsSettings,
+              updateReservationGroupSettings);
     }
 
     private static Builder createDefault() {
@@ -1346,6 +1362,11 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
 
       builder
           .listReservationGroupsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .updateReservationGroupSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -1551,6 +1572,12 @@ public class ReservationServiceStubSettings extends StubSettings<ReservationServ
             ListReservationGroupsPagedResponse>
         listReservationGroupsSettings() {
       return listReservationGroupsSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateReservationGroup. */
+    public UnaryCallSettings.Builder<UpdateReservationGroupRequest, ReservationGroup>
+        updateReservationGroupSettings() {
+      return updateReservationGroupSettings;
     }
 
     @Override

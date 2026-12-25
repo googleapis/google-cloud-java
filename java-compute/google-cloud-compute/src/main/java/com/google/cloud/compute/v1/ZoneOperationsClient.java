@@ -32,10 +32,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The ZoneOperations API.
+ *
+ * <p>This client uses ZoneOperations version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -45,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
  *   String project = "project-309310695";
  *   String zone = "zone3744684";
@@ -144,8 +147,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ZoneOperationsSettings to
  * create(). For example:
@@ -157,12 +161,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ZoneOperationsSettings zoneOperationsSettings =
  *     ZoneOperationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create(zoneOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * zoneOperationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -172,10 +179,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ZoneOperationsSettings zoneOperationsSettings =
  *     ZoneOperationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create(zoneOperationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * zoneOperationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -183,7 +193,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ZoneOperationsClient implements BackgroundResource {
-  private final ZoneOperationsSettings settings;
+  private final @Nullable ZoneOperationsSettings settings;
   private final ZoneOperationsStub stub;
 
   /** Constructs an instance of ZoneOperationsClient with default settings. */
@@ -223,7 +233,7 @@ public class ZoneOperationsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ZoneOperationsSettings getSettings() {
+  public final @Nullable ZoneOperationsSettings getSettings() {
     return settings;
   }
 
@@ -242,7 +252,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -277,7 +287,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   DeleteZoneOperationRequest request =
    *       DeleteZoneOperationRequest.newBuilder()
@@ -298,7 +308,13 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified zone-specific Operations resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code delete(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZoneOperationsSettings}.
+   *
+   * <p>Deletes the specified zone-specific Operations resource.
    *
    * <p>Sample code:
    *
@@ -307,7 +323,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   DeleteZoneOperationRequest request =
    *       DeleteZoneOperationRequest.newBuilder()
@@ -338,7 +354,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -373,7 +389,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   GetZoneOperationRequest request =
    *       GetZoneOperationRequest.newBuilder()
@@ -394,7 +410,13 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified zone-specific Operations resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZoneOperationsSettings}.
+   *
+   * <p>Retrieves the specified zone-specific Operations resource.
    *
    * <p>Sample code:
    *
@@ -403,7 +425,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   GetZoneOperationRequest request =
    *       GetZoneOperationRequest.newBuilder()
@@ -432,7 +454,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -463,7 +485,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   ListZoneOperationsRequest request =
    *       ListZoneOperationsRequest.newBuilder()
@@ -472,7 +494,6 @@ public class ZoneOperationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   for (Operation element : zoneOperationsClient.list(request).iterateAll()) {
@@ -499,7 +520,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   ListZoneOperationsRequest request =
    *       ListZoneOperationsRequest.newBuilder()
@@ -508,7 +529,6 @@ public class ZoneOperationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   ApiFuture<Operation> future = zoneOperationsClient.listPagedCallable().futureCall(request);
@@ -525,7 +545,14 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of Operation resources contained within the specified zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ZoneOperationsSettings}.
+   *
+   * <p>Retrieves a list of Operation resources contained within the specified zone.
    *
    * <p>Sample code:
    *
@@ -534,7 +561,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   ListZoneOperationsRequest request =
    *       ListZoneOperationsRequest.newBuilder()
@@ -543,7 +570,6 @@ public class ZoneOperationsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setZone("zone3744684")
    *           .build();
    *   while (true) {
@@ -586,7 +612,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   String project = "project-309310695";
    *   String zone = "zone3744684";
@@ -631,7 +657,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   WaitZoneOperationRequest request =
    *       WaitZoneOperationRequest.newBuilder()
@@ -652,10 +678,16 @@ public class ZoneOperationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Waits for the specified Operation resource to return as `DONE` or for the request to approach
-   * the 2 minute deadline, and retrieves the specified Operation resource. This method waits for no
-   * more than the 2 minutes and then returns the current state of the operation, which might be
-   * `DONE` or still in progress.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code wait(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ZoneOperationsSettings}.
+   *
+   * <p>Waits for the specified Operation resource to return as `DONE` or for the request to
+   * approach the 2 minute deadline, and retrieves the specified Operation resource. This method
+   * waits for no more than the 2 minutes and then returns the current state of the operation, which
+   * might be `DONE` or still in progress.
    *
    * <p>This method is called on a best-effort basis. Specifically:
    *
@@ -671,7 +703,7 @@ public class ZoneOperationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ZoneOperationsClient zoneOperationsClient = ZoneOperationsClient.create()) {
    *   WaitZoneOperationRequest request =
    *       WaitZoneOperationRequest.newBuilder()
@@ -741,8 +773,8 @@ public class ZoneOperationsClient implements BackgroundResource {
       extends AbstractPage<ListZoneOperationsRequest, OperationList, Operation, ListPage> {
 
     private ListPage(
-        PageContext<ListZoneOperationsRequest, OperationList, Operation> context,
-        OperationList response) {
+        @Nullable PageContext<ListZoneOperationsRequest, OperationList, Operation> context,
+        @Nullable OperationList response) {
       super(context, response);
     }
 
@@ -752,14 +784,14 @@ public class ZoneOperationsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListZoneOperationsRequest, OperationList, Operation> context,
-        OperationList response) {
+        @Nullable PageContext<ListZoneOperationsRequest, OperationList, Operation> context,
+        @Nullable OperationList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListZoneOperationsRequest, OperationList, Operation> context,
+        @Nullable PageContext<ListZoneOperationsRequest, OperationList, Operation> context,
         ApiFuture<OperationList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -769,7 +801,7 @@ public class ZoneOperationsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListZoneOperationsRequest, OperationList, Operation, ListPage, ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -778,7 +810,8 @@ public class ZoneOperationsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

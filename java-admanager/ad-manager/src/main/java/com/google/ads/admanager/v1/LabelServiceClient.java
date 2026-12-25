@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
  *   LabelName name = LabelName.of("[NETWORK_CODE]", "[LABEL]");
  *   Label response = labelServiceClient.getLabel(name);
@@ -65,7 +66,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetLabel</td>
- *      <td><p> API to retrieve a `Label` object.</td>
+ *      <td><p> Retrieves a `Label` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -84,7 +85,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListLabels</td>
- *      <td><p> API to retrieve a list of `Label` objects.</td>
+ *      <td><p> Lists `Label` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -104,7 +105,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateLabel</td>
- *      <td><p> API to create a `Label` object.</td>
+ *      <td><p> Creates a `Label` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -123,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateLabels</td>
- *      <td><p> API to batch create `Label` objects.</td>
+ *      <td><p> Creates `Label` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -139,7 +140,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateLabel</td>
- *      <td><p> API to update a `Label` object.</td>
+ *      <td><p> Updates a `Label` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -157,7 +158,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateLabels</td>
- *      <td><p> API to batch update `Label` objects.</td>
+ *      <td><p> Batch updates `Label` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -173,7 +174,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchActivateLabels</td>
- *      <td><p> API to activate `Label` objects.</td>
+ *      <td><p> Activates `Label` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -192,7 +193,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchDeactivateLabels</td>
- *      <td><p> API to deactivate `Label` objects.</td>
+ *      <td><p> Deactivates `Label` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -214,8 +215,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LabelServiceSettings to
  * create(). For example:
@@ -227,12 +229,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LabelServiceSettings labelServiceSettings =
  *     LabelServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LabelServiceClient labelServiceClient = LabelServiceClient.create(labelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * labelServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,10 +247,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LabelServiceSettings labelServiceSettings =
  *     LabelServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LabelServiceClient labelServiceClient = LabelServiceClient.create(labelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * labelServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -253,7 +261,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LabelServiceClient implements BackgroundResource {
-  private final LabelServiceSettings settings;
+  private final @Nullable LabelServiceSettings settings;
   private final LabelServiceStub stub;
 
   /** Constructs an instance of LabelServiceClient with default settings. */
@@ -292,7 +300,7 @@ public class LabelServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final LabelServiceSettings getSettings() {
+  public final @Nullable LabelServiceSettings getSettings() {
     return settings;
   }
 
@@ -302,7 +310,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Label` object.
+   * Retrieves a `Label` object.
    *
    * <p>Sample code:
    *
@@ -311,7 +319,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   LabelName name = LabelName.of("[NETWORK_CODE]", "[LABEL]");
    *   Label response = labelServiceClient.getLabel(name);
@@ -322,7 +330,7 @@ public class LabelServiceClient implements BackgroundResource {
    *     `networks/{network_code}/labels/{label_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Label getLabel(LabelName name) {
+  public final Label getLabel(@Nullable LabelName name) {
     GetLabelRequest request =
         GetLabelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getLabel(request);
@@ -330,7 +338,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Label` object.
+   * Retrieves a `Label` object.
    *
    * <p>Sample code:
    *
@@ -339,7 +347,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String name = LabelName.of("[NETWORK_CODE]", "[LABEL]").toString();
    *   Label response = labelServiceClient.getLabel(name);
@@ -357,7 +365,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Label` object.
+   * Retrieves a `Label` object.
    *
    * <p>Sample code:
    *
@@ -366,7 +374,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   GetLabelRequest request =
    *       GetLabelRequest.newBuilder()
@@ -385,7 +393,13 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Label` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLabel(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link LabelServiceSettings}.
+   *
+   * <p>Retrieves a `Label` object.
    *
    * <p>Sample code:
    *
@@ -394,7 +408,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   GetLabelRequest request =
    *       GetLabelRequest.newBuilder()
@@ -412,7 +426,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Label` objects.
+   * Lists `Label` objects.
    *
    * <p>Sample code:
    *
@@ -421,7 +435,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Label element : labelServiceClient.listLabels(parent).iterateAll()) {
@@ -434,7 +448,7 @@ public class LabelServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLabelsPagedResponse listLabels(NetworkName parent) {
+  public final ListLabelsPagedResponse listLabels(@Nullable NetworkName parent) {
     ListLabelsRequest request =
         ListLabelsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listLabels(request);
@@ -442,7 +456,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Label` objects.
+   * Lists `Label` objects.
    *
    * <p>Sample code:
    *
@@ -451,7 +465,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Label element : labelServiceClient.listLabels(parent).iterateAll()) {
@@ -471,7 +485,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Label` objects.
+   * Lists `Label` objects.
    *
    * <p>Sample code:
    *
@@ -480,7 +494,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   ListLabelsRequest request =
    *       ListLabelsRequest.newBuilder()
@@ -506,7 +520,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Label` objects.
+   * Lists `Label` objects.
    *
    * <p>Sample code:
    *
@@ -515,7 +529,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   ListLabelsRequest request =
    *       ListLabelsRequest.newBuilder()
@@ -540,7 +554,14 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Label` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LabelServiceSettings}.
+   *
+   * <p>Lists `Label` objects.
    *
    * <p>Sample code:
    *
@@ -549,7 +570,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   ListLabelsRequest request =
    *       ListLabelsRequest.newBuilder()
@@ -581,7 +602,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Label` object.
+   * Creates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -590,7 +611,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Label label = Label.newBuilder().build();
@@ -603,7 +624,7 @@ public class LabelServiceClient implements BackgroundResource {
    * @param label Required. The `Label` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Label createLabel(NetworkName parent, Label label) {
+  public final Label createLabel(@Nullable NetworkName parent, Label label) {
     CreateLabelRequest request =
         CreateLabelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -614,7 +635,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Label` object.
+   * Creates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -623,7 +644,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Label label = Label.newBuilder().build();
@@ -644,7 +665,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Label` object.
+   * Creates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -653,7 +674,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   CreateLabelRequest request =
    *       CreateLabelRequest.newBuilder()
@@ -673,7 +694,13 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Label` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLabel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LabelServiceSettings}.
+   *
+   * <p>Creates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -682,7 +709,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   CreateLabelRequest request =
    *       CreateLabelRequest.newBuilder()
@@ -701,7 +728,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Label` objects.
+   * Creates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -710,7 +737,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateLabelRequest> requests = new ArrayList<>();
@@ -725,7 +752,7 @@ public class LabelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateLabelsResponse batchCreateLabels(
-      NetworkName parent, List<CreateLabelRequest> requests) {
+      @Nullable NetworkName parent, List<CreateLabelRequest> requests) {
     BatchCreateLabelsRequest request =
         BatchCreateLabelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -736,7 +763,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Label` objects.
+   * Creates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -745,7 +772,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateLabelRequest> requests = new ArrayList<>();
@@ -768,7 +795,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Label` objects.
+   * Creates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -777,7 +804,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchCreateLabelsRequest request =
    *       BatchCreateLabelsRequest.newBuilder()
@@ -797,7 +824,14 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Label` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateLabels(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LabelServiceSettings}.
+   *
+   * <p>Creates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -806,7 +840,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchCreateLabelsRequest request =
    *       BatchCreateLabelsRequest.newBuilder()
@@ -827,7 +861,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Label` object.
+   * Updates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -836,7 +870,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   Label label = Label.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -857,7 +891,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Label` object.
+   * Updates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -866,7 +900,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   UpdateLabelRequest request =
    *       UpdateLabelRequest.newBuilder()
@@ -886,7 +920,13 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Label` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLabel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LabelServiceSettings}.
+   *
+   * <p>Updates a `Label` object.
    *
    * <p>Sample code:
    *
@@ -895,7 +935,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   UpdateLabelRequest request =
    *       UpdateLabelRequest.newBuilder()
@@ -914,7 +954,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Label` objects.
+   * Batch updates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -923,7 +963,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateLabelRequest> requests = new ArrayList<>();
@@ -938,7 +978,7 @@ public class LabelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateLabelsResponse batchUpdateLabels(
-      NetworkName parent, List<UpdateLabelRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateLabelRequest> requests) {
     BatchUpdateLabelsRequest request =
         BatchUpdateLabelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -949,7 +989,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Label` objects.
+   * Batch updates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -958,7 +998,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateLabelRequest> requests = new ArrayList<>();
@@ -981,7 +1021,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Label` objects.
+   * Batch updates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -990,7 +1030,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchUpdateLabelsRequest request =
    *       BatchUpdateLabelsRequest.newBuilder()
@@ -1010,7 +1050,14 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Label` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateLabels(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LabelServiceSettings}.
+   *
+   * <p>Batch updates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1019,7 +1066,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchUpdateLabelsRequest request =
    *       BatchUpdateLabelsRequest.newBuilder()
@@ -1040,7 +1087,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate `Label` objects.
+   * Activates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1049,7 +1096,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1063,7 +1110,7 @@ public class LabelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateLabelsResponse batchActivateLabels(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchActivateLabelsRequest request =
         BatchActivateLabelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1074,7 +1121,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate `Label` objects.
+   * Activates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1083,7 +1130,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1104,7 +1151,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate `Label` objects.
+   * Activates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1113,7 +1160,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchActivateLabelsRequest request =
    *       BatchActivateLabelsRequest.newBuilder()
@@ -1133,7 +1180,14 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to activate `Label` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchActivateLabels(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LabelServiceSettings}.
+   *
+   * <p>Activates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1142,7 +1196,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchActivateLabelsRequest request =
    *       BatchActivateLabelsRequest.newBuilder()
@@ -1163,7 +1217,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate `Label` objects.
+   * Deactivates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1172,7 +1226,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1187,7 +1241,7 @@ public class LabelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateLabelsResponse batchDeactivateLabels(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchDeactivateLabelsRequest request =
         BatchDeactivateLabelsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1198,7 +1252,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate `Label` objects.
+   * Deactivates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1207,7 +1261,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1230,7 +1284,7 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate `Label` objects.
+   * Deactivates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1239,7 +1293,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchDeactivateLabelsRequest request =
    *       BatchDeactivateLabelsRequest.newBuilder()
@@ -1260,7 +1314,14 @@ public class LabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to deactivate `Label` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeactivateLabels(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LabelServiceSettings}.
+   *
+   * <p>Deactivates `Label` objects.
    *
    * <p>Sample code:
    *
@@ -1269,7 +1330,7 @@ public class LabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
    *   BatchDeactivateLabelsRequest request =
    *       BatchDeactivateLabelsRequest.newBuilder()
@@ -1344,8 +1405,8 @@ public class LabelServiceClient implements BackgroundResource {
       extends AbstractPage<ListLabelsRequest, ListLabelsResponse, Label, ListLabelsPage> {
 
     private ListLabelsPage(
-        PageContext<ListLabelsRequest, ListLabelsResponse, Label> context,
-        ListLabelsResponse response) {
+        @Nullable PageContext<ListLabelsRequest, ListLabelsResponse, Label> context,
+        @Nullable ListLabelsResponse response) {
       super(context, response);
     }
 
@@ -1355,14 +1416,14 @@ public class LabelServiceClient implements BackgroundResource {
 
     @Override
     protected ListLabelsPage createPage(
-        PageContext<ListLabelsRequest, ListLabelsResponse, Label> context,
-        ListLabelsResponse response) {
+        @Nullable PageContext<ListLabelsRequest, ListLabelsResponse, Label> context,
+        @Nullable ListLabelsResponse response) {
       return new ListLabelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLabelsPage> createPageAsync(
-        PageContext<ListLabelsRequest, ListLabelsResponse, Label> context,
+        @Nullable PageContext<ListLabelsRequest, ListLabelsResponse, Label> context,
         ApiFuture<ListLabelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1376,7 +1437,8 @@ public class LabelServiceClient implements BackgroundResource {
           ListLabelsPage,
           ListLabelsFixedSizeCollection> {
 
-    private ListLabelsFixedSizeCollection(List<ListLabelsPage> pages, int collectionSize) {
+    private ListLabelsFixedSizeCollection(
+        @Nullable List<ListLabelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1386,7 +1448,7 @@ public class LabelServiceClient implements BackgroundResource {
 
     @Override
     protected ListLabelsFixedSizeCollection createCollection(
-        List<ListLabelsPage> pages, int collectionSize) {
+        @Nullable List<ListLabelsPage> pages, int collectionSize) {
       return new ListLabelsFixedSizeCollection(pages, collectionSize);
     }
   }

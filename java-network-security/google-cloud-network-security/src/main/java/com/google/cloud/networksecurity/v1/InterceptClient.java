@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InterceptClient interceptClient = InterceptClient.create()) {
  *   InterceptEndpointGroupName name =
  *       InterceptEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_ENDPOINT_GROUP]");
@@ -126,7 +127,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInterceptEndpointGroupAsync(CreateInterceptEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInterceptEndpointGroupAsync(LocationName parent, InterceptEndpointGroup interceptEndpointGroup, String interceptEndpointGroupId)
  *           <li><p> createInterceptEndpointGroupAsync(String parent, InterceptEndpointGroup interceptEndpointGroup, String interceptEndpointGroupId)
@@ -146,7 +147,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInterceptEndpointGroupAsync(UpdateInterceptEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInterceptEndpointGroupAsync(InterceptEndpointGroup interceptEndpointGroup, FieldMask updateMask)
  *      </ul>
@@ -165,7 +166,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInterceptEndpointGroupAsync(DeleteInterceptEndpointGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInterceptEndpointGroupAsync(InterceptEndpointGroupName name)
  *           <li><p> deleteInterceptEndpointGroupAsync(String name)
@@ -224,7 +225,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInterceptEndpointGroupAssociationAsync(CreateInterceptEndpointGroupAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInterceptEndpointGroupAssociationAsync(LocationName parent, InterceptEndpointGroupAssociation interceptEndpointGroupAssociation, String interceptEndpointGroupAssociationId)
  *           <li><p> createInterceptEndpointGroupAssociationAsync(String parent, InterceptEndpointGroupAssociation interceptEndpointGroupAssociation, String interceptEndpointGroupAssociationId)
@@ -244,7 +245,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInterceptEndpointGroupAssociationAsync(UpdateInterceptEndpointGroupAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInterceptEndpointGroupAssociationAsync(InterceptEndpointGroupAssociation interceptEndpointGroupAssociation, FieldMask updateMask)
  *      </ul>
@@ -263,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInterceptEndpointGroupAssociationAsync(DeleteInterceptEndpointGroupAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInterceptEndpointGroupAssociationAsync(InterceptEndpointGroupAssociationName name)
  *           <li><p> deleteInterceptEndpointGroupAssociationAsync(String name)
@@ -322,7 +323,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInterceptDeploymentGroupAsync(CreateInterceptDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInterceptDeploymentGroupAsync(LocationName parent, InterceptDeploymentGroup interceptDeploymentGroup, String interceptDeploymentGroupId)
  *           <li><p> createInterceptDeploymentGroupAsync(String parent, InterceptDeploymentGroup interceptDeploymentGroup, String interceptDeploymentGroupId)
@@ -342,7 +343,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInterceptDeploymentGroupAsync(UpdateInterceptDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInterceptDeploymentGroupAsync(InterceptDeploymentGroup interceptDeploymentGroup, FieldMask updateMask)
  *      </ul>
@@ -361,7 +362,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInterceptDeploymentGroupAsync(DeleteInterceptDeploymentGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInterceptDeploymentGroupAsync(InterceptDeploymentGroupName name)
  *           <li><p> deleteInterceptDeploymentGroupAsync(String name)
@@ -420,7 +421,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInterceptDeploymentAsync(CreateInterceptDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInterceptDeploymentAsync(LocationName parent, InterceptDeployment interceptDeployment, String interceptDeploymentId)
  *           <li><p> createInterceptDeploymentAsync(String parent, InterceptDeployment interceptDeployment, String interceptDeploymentId)
@@ -440,7 +441,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInterceptDeploymentAsync(UpdateInterceptDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInterceptDeploymentAsync(InterceptDeployment interceptDeployment, FieldMask updateMask)
  *      </ul>
@@ -459,7 +460,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInterceptDeploymentAsync(DeleteInterceptDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInterceptDeploymentAsync(InterceptDeploymentName name)
  *           <li><p> deleteInterceptDeploymentAsync(String name)
@@ -551,8 +552,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InterceptSettings to create().
  * For example:
@@ -564,12 +566,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InterceptSettings interceptSettings =
  *     InterceptSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InterceptClient interceptClient = InterceptClient.create(interceptSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interceptClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -579,10 +584,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InterceptSettings interceptSettings =
  *     InterceptSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InterceptClient interceptClient = InterceptClient.create(interceptSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * interceptClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -590,7 +598,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class InterceptClient implements BackgroundResource {
-  private final InterceptSettings settings;
+  private final @Nullable InterceptSettings settings;
   private final InterceptStub stub;
   private final OperationsClient operationsClient;
 
@@ -631,7 +639,7 @@ public class InterceptClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final InterceptSettings getSettings() {
+  public final @Nullable InterceptSettings getSettings() {
     return settings;
   }
 
@@ -658,7 +666,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (InterceptEndpointGroup element :
@@ -673,7 +681,7 @@ public class InterceptClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListInterceptEndpointGroupsPagedResponse listInterceptEndpointGroups(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListInterceptEndpointGroupsRequest request =
         ListInterceptEndpointGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -692,7 +700,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (InterceptEndpointGroup element :
@@ -723,7 +731,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptEndpointGroupsRequest request =
    *       ListInterceptEndpointGroupsRequest.newBuilder()
@@ -759,7 +767,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptEndpointGroupsRequest request =
    *       ListInterceptEndpointGroupsRequest.newBuilder()
@@ -786,7 +794,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists endpoint groups in a given project and location. See https://google.aip.dev/132.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInterceptEndpointGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Lists endpoint groups in a given project and location. See https://google.aip.dev/132.
    *
    * <p>Sample code:
    *
@@ -795,7 +810,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptEndpointGroupsRequest request =
    *       ListInterceptEndpointGroupsRequest.newBuilder()
@@ -838,7 +853,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptEndpointGroupName name =
    *       InterceptEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_ENDPOINT_GROUP]");
@@ -850,7 +865,8 @@ public class InterceptClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/interceptEndpointGroups/{intercept_endpoint_group}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final InterceptEndpointGroup getInterceptEndpointGroup(InterceptEndpointGroupName name) {
+  public final InterceptEndpointGroup getInterceptEndpointGroup(
+      @Nullable InterceptEndpointGroupName name) {
     GetInterceptEndpointGroupRequest request =
         GetInterceptEndpointGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -869,7 +885,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_ENDPOINT_GROUP]")
@@ -899,7 +915,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptEndpointGroupRequest request =
    *       GetInterceptEndpointGroupRequest.newBuilder()
@@ -922,7 +938,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific endpoint group. See https://google.aip.dev/131.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getInterceptEndpointGroup(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Gets a specific endpoint group. See https://google.aip.dev/131.
    *
    * <p>Sample code:
    *
@@ -931,7 +954,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptEndpointGroupRequest request =
    *       GetInterceptEndpointGroupRequest.newBuilder()
@@ -956,6 +979,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -963,7 +996,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   InterceptEndpointGroup interceptEndpointGroup = InterceptEndpointGroup.newBuilder().build();
@@ -981,11 +1014,10 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptEndpointGroup Required. The endpoint group to create.
    * @param interceptEndpointGroupId Required. The ID to use for the endpoint group, which will
    *     become the final component of the endpoint group's resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroup, OperationMetadata>
       createInterceptEndpointGroupAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           InterceptEndpointGroup interceptEndpointGroup,
           String interceptEndpointGroupId) {
     CreateInterceptEndpointGroupRequest request =
@@ -1001,6 +1033,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1008,7 +1050,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   InterceptEndpointGroup interceptEndpointGroup = InterceptEndpointGroup.newBuilder().build();
@@ -1026,7 +1068,6 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptEndpointGroup Required. The endpoint group to create.
    * @param interceptEndpointGroupId Required. The ID to use for the endpoint group, which will
    *     become the final component of the endpoint group's resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroup, OperationMetadata>
       createInterceptEndpointGroupAsync(
@@ -1046,6 +1087,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1053,7 +1104,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptEndpointGroupRequest request =
    *       CreateInterceptEndpointGroupRequest.newBuilder()
@@ -1068,7 +1119,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroup, OperationMetadata>
       createInterceptEndpointGroupAsync(CreateInterceptEndpointGroupRequest request) {
@@ -1077,7 +1127,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInterceptEndpointGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -1086,7 +1145,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptEndpointGroupRequest request =
    *       CreateInterceptEndpointGroupRequest.newBuilder()
@@ -1110,7 +1169,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInterceptEndpointGroupAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Creates an endpoint group in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -1119,7 +1187,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptEndpointGroupRequest request =
    *       CreateInterceptEndpointGroupRequest.newBuilder()
@@ -1144,6 +1212,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates an endpoint group. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1151,7 +1229,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptEndpointGroup interceptEndpointGroup = InterceptEndpointGroup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1166,7 +1244,6 @@ public class InterceptClient implements BackgroundResource {
    * @param updateMask Optional. The list of fields to update. Fields are specified relative to the
    *     endpoint group (e.g. `description`; &#42;not&#42; `intercept_endpoint_group.description`).
    *     See https://google.aip.dev/161 for more details.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroup, OperationMetadata>
       updateInterceptEndpointGroupAsync(
@@ -1183,6 +1260,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates an endpoint group. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1190,7 +1277,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptEndpointGroupRequest request =
    *       UpdateInterceptEndpointGroupRequest.newBuilder()
@@ -1204,7 +1291,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroup, OperationMetadata>
       updateInterceptEndpointGroupAsync(UpdateInterceptEndpointGroupRequest request) {
@@ -1213,7 +1299,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an endpoint group. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInterceptEndpointGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an endpoint group. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -1222,7 +1317,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptEndpointGroupRequest request =
    *       UpdateInterceptEndpointGroupRequest.newBuilder()
@@ -1245,7 +1340,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an endpoint group. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInterceptEndpointGroupAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Updates an endpoint group. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -1254,7 +1358,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptEndpointGroupRequest request =
    *       UpdateInterceptEndpointGroupRequest.newBuilder()
@@ -1278,6 +1382,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes an endpoint group. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1285,7 +1399,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptEndpointGroupName name =
    *       InterceptEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_ENDPOINT_GROUP]");
@@ -1294,10 +1408,9 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The endpoint group to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptEndpointGroupAsync(
-      InterceptEndpointGroupName name) {
+      @Nullable InterceptEndpointGroupName name) {
     DeleteInterceptEndpointGroupRequest request =
         DeleteInterceptEndpointGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1309,6 +1422,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes an endpoint group. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1316,7 +1439,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptEndpointGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_ENDPOINT_GROUP]")
@@ -1326,7 +1449,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The endpoint group to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptEndpointGroupAsync(
       String name) {
@@ -1339,6 +1461,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes an endpoint group. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1346,7 +1478,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptEndpointGroupRequest request =
    *       DeleteInterceptEndpointGroupRequest.newBuilder()
@@ -1361,7 +1493,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptEndpointGroupAsync(
       DeleteInterceptEndpointGroupRequest request) {
@@ -1370,7 +1501,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an endpoint group. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInterceptEndpointGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an endpoint group. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -1379,7 +1519,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptEndpointGroupRequest request =
    *       DeleteInterceptEndpointGroupRequest.newBuilder()
@@ -1403,7 +1543,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an endpoint group. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInterceptEndpointGroupAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Deletes an endpoint group. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -1412,7 +1561,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptEndpointGroupRequest request =
    *       DeleteInterceptEndpointGroupRequest.newBuilder()
@@ -1445,7 +1594,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (InterceptEndpointGroupAssociation element :
@@ -1460,7 +1609,7 @@ public class InterceptClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListInterceptEndpointGroupAssociationsPagedResponse
-      listInterceptEndpointGroupAssociations(LocationName parent) {
+      listInterceptEndpointGroupAssociations(@Nullable LocationName parent) {
     ListInterceptEndpointGroupAssociationsRequest request =
         ListInterceptEndpointGroupAssociationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1479,7 +1628,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (InterceptEndpointGroupAssociation element :
@@ -1511,7 +1660,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptEndpointGroupAssociationsRequest request =
    *       ListInterceptEndpointGroupAssociationsRequest.newBuilder()
@@ -1548,7 +1697,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptEndpointGroupAssociationsRequest request =
    *       ListInterceptEndpointGroupAssociationsRequest.newBuilder()
@@ -1576,7 +1725,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists associations in a given project and location. See https://google.aip.dev/132.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInterceptEndpointGroupAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Lists associations in a given project and location. See https://google.aip.dev/132.
    *
    * <p>Sample code:
    *
@@ -1585,7 +1741,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptEndpointGroupAssociationsRequest request =
    *       ListInterceptEndpointGroupAssociationsRequest.newBuilder()
@@ -1630,7 +1786,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptEndpointGroupAssociationName name =
    *       InterceptEndpointGroupAssociationName.of(
@@ -1645,7 +1801,7 @@ public class InterceptClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final InterceptEndpointGroupAssociation getInterceptEndpointGroupAssociation(
-      InterceptEndpointGroupAssociationName name) {
+      @Nullable InterceptEndpointGroupAssociationName name) {
     GetInterceptEndpointGroupAssociationRequest request =
         GetInterceptEndpointGroupAssociationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1664,7 +1820,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptEndpointGroupAssociationName.of(
@@ -1696,7 +1852,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptEndpointGroupAssociationRequest request =
    *       GetInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -1720,7 +1876,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific association. See https://google.aip.dev/131.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getInterceptEndpointGroupAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Gets a specific association. See https://google.aip.dev/131.
    *
    * <p>Sample code:
    *
@@ -1729,7 +1892,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptEndpointGroupAssociationRequest request =
    *       GetInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -1755,6 +1918,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates an association in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1762,7 +1935,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   InterceptEndpointGroupAssociation interceptEndpointGroupAssociation =
@@ -1782,11 +1955,10 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptEndpointGroupAssociationId Optional. The ID to use for the new association,
    *     which will become the final component of the endpoint group's resource name. If not
    *     provided, the server will generate a unique ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroupAssociation, OperationMetadata>
       createInterceptEndpointGroupAssociationAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           InterceptEndpointGroupAssociation interceptEndpointGroupAssociation,
           String interceptEndpointGroupAssociationId) {
     CreateInterceptEndpointGroupAssociationRequest request =
@@ -1802,6 +1974,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates an association in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1809,7 +1991,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   InterceptEndpointGroupAssociation interceptEndpointGroupAssociation =
@@ -1829,7 +2011,6 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptEndpointGroupAssociationId Optional. The ID to use for the new association,
    *     which will become the final component of the endpoint group's resource name. If not
    *     provided, the server will generate a unique ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroupAssociation, OperationMetadata>
       createInterceptEndpointGroupAssociationAsync(
@@ -1849,6 +2030,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates an association in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1856,7 +2047,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptEndpointGroupAssociationRequest request =
    *       CreateInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -1873,7 +2064,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroupAssociation, OperationMetadata>
       createInterceptEndpointGroupAssociationAsync(
@@ -1883,7 +2073,17 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an association in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInterceptEndpointGroupAssociationAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an association in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -1892,7 +2092,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptEndpointGroupAssociationRequest request =
    *       CreateInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -1922,7 +2122,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an association in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInterceptEndpointGroupAssociationAsync(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Creates an association in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -1931,7 +2140,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptEndpointGroupAssociationRequest request =
    *       CreateInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -1958,6 +2167,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates an association. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1965,7 +2184,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptEndpointGroupAssociation interceptEndpointGroupAssociation =
    *       InterceptEndpointGroupAssociation.newBuilder().build();
@@ -1983,7 +2202,6 @@ public class InterceptClient implements BackgroundResource {
    *     association (e.g. `description`; &#42;not&#42;
    *     `intercept_endpoint_group_association.description`). See https://google.aip.dev/161 for
    *     more details.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroupAssociation, OperationMetadata>
       updateInterceptEndpointGroupAssociationAsync(
@@ -2001,6 +2219,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates an association. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2008,7 +2236,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptEndpointGroupAssociationRequest request =
    *       UpdateInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -2023,7 +2251,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptEndpointGroupAssociation, OperationMetadata>
       updateInterceptEndpointGroupAssociationAsync(
@@ -2033,7 +2260,17 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an association. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInterceptEndpointGroupAssociationAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an association. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -2042,7 +2279,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptEndpointGroupAssociationRequest request =
    *       UpdateInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -2070,7 +2307,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an association. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInterceptEndpointGroupAssociationAsync(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Updates an association. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -2079,7 +2325,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptEndpointGroupAssociationRequest request =
    *       UpdateInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -2104,6 +2350,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes an association. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2111,7 +2367,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptEndpointGroupAssociationName name =
    *       InterceptEndpointGroupAssociationName.of(
@@ -2121,10 +2377,10 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The association to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata>
-      deleteInterceptEndpointGroupAssociationAsync(InterceptEndpointGroupAssociationName name) {
+      deleteInterceptEndpointGroupAssociationAsync(
+          @Nullable InterceptEndpointGroupAssociationName name) {
     DeleteInterceptEndpointGroupAssociationRequest request =
         DeleteInterceptEndpointGroupAssociationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2136,6 +2392,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes an association. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2143,7 +2409,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptEndpointGroupAssociationName.of(
@@ -2154,7 +2420,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The association to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata>
       deleteInterceptEndpointGroupAssociationAsync(String name) {
@@ -2167,6 +2432,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes an association. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2174,7 +2449,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptEndpointGroupAssociationRequest request =
    *       DeleteInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -2189,7 +2464,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata>
       deleteInterceptEndpointGroupAssociationAsync(
@@ -2199,7 +2473,17 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an association. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInterceptEndpointGroupAssociationAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an association. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -2208,7 +2492,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptEndpointGroupAssociationRequest request =
    *       DeleteInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -2235,7 +2519,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an association. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInterceptEndpointGroupAssociationAsync(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Deletes an association. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -2244,7 +2537,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptEndpointGroupAssociationRequest request =
    *       DeleteInterceptEndpointGroupAssociationRequest.newBuilder()
@@ -2277,7 +2570,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (InterceptDeploymentGroup element :
@@ -2292,7 +2585,7 @@ public class InterceptClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListInterceptDeploymentGroupsPagedResponse listInterceptDeploymentGroups(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListInterceptDeploymentGroupsRequest request =
         ListInterceptDeploymentGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2311,7 +2604,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (InterceptDeploymentGroup element :
@@ -2343,7 +2636,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptDeploymentGroupsRequest request =
    *       ListInterceptDeploymentGroupsRequest.newBuilder()
@@ -2379,7 +2672,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptDeploymentGroupsRequest request =
    *       ListInterceptDeploymentGroupsRequest.newBuilder()
@@ -2406,7 +2699,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists deployment groups in a given project and location. See https://google.aip.dev/132.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInterceptDeploymentGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Lists deployment groups in a given project and location. See https://google.aip.dev/132.
    *
    * <p>Sample code:
    *
@@ -2415,7 +2715,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptDeploymentGroupsRequest request =
    *       ListInterceptDeploymentGroupsRequest.newBuilder()
@@ -2458,7 +2758,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptDeploymentGroupName name =
    *       InterceptDeploymentGroupName.of(
@@ -2472,7 +2772,7 @@ public class InterceptClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final InterceptDeploymentGroup getInterceptDeploymentGroup(
-      InterceptDeploymentGroupName name) {
+      @Nullable InterceptDeploymentGroupName name) {
     GetInterceptDeploymentGroupRequest request =
         GetInterceptDeploymentGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2491,7 +2791,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptDeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_DEPLOYMENT_GROUP]")
@@ -2521,7 +2821,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptDeploymentGroupRequest request =
    *       GetInterceptDeploymentGroupRequest.newBuilder()
@@ -2544,7 +2844,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific deployment group. See https://google.aip.dev/131.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getInterceptDeploymentGroup(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Gets a specific deployment group. See https://google.aip.dev/131.
    *
    * <p>Sample code:
    *
@@ -2553,7 +2860,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptDeploymentGroupRequest request =
    *       GetInterceptDeploymentGroupRequest.newBuilder()
@@ -2578,6 +2885,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates a deployment group in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2585,7 +2902,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   InterceptDeploymentGroup interceptDeploymentGroup =
@@ -2604,11 +2921,10 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptDeploymentGroup Required. The deployment group to create.
    * @param interceptDeploymentGroupId Required. The ID to use for the new deployment group, which
    *     will become the final component of the deployment group's resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeploymentGroup, OperationMetadata>
       createInterceptDeploymentGroupAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           InterceptDeploymentGroup interceptDeploymentGroup,
           String interceptDeploymentGroupId) {
     CreateInterceptDeploymentGroupRequest request =
@@ -2624,6 +2940,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates a deployment group in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2631,7 +2957,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   InterceptDeploymentGroup interceptDeploymentGroup =
@@ -2650,7 +2976,6 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptDeploymentGroup Required. The deployment group to create.
    * @param interceptDeploymentGroupId Required. The ID to use for the new deployment group, which
    *     will become the final component of the deployment group's resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeploymentGroup, OperationMetadata>
       createInterceptDeploymentGroupAsync(
@@ -2670,6 +2995,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates a deployment group in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2677,7 +3012,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptDeploymentGroupRequest request =
    *       CreateInterceptDeploymentGroupRequest.newBuilder()
@@ -2692,7 +3027,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeploymentGroup, OperationMetadata>
       createInterceptDeploymentGroupAsync(CreateInterceptDeploymentGroupRequest request) {
@@ -2701,7 +3035,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment group in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInterceptDeploymentGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a deployment group in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -2710,7 +3053,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptDeploymentGroupRequest request =
    *       CreateInterceptDeploymentGroupRequest.newBuilder()
@@ -2734,7 +3077,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment group in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInterceptDeploymentGroupAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Creates a deployment group in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -2743,7 +3095,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptDeploymentGroupRequest request =
    *       CreateInterceptDeploymentGroupRequest.newBuilder()
@@ -2768,6 +3120,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates a deployment group. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2775,7 +3137,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptDeploymentGroup interceptDeploymentGroup =
    *       InterceptDeploymentGroup.newBuilder().build();
@@ -2791,7 +3153,6 @@ public class InterceptClient implements BackgroundResource {
    * @param updateMask Optional. The list of fields to update. Fields are specified relative to the
    *     deployment group (e.g. `description`; &#42;not&#42;
    *     `intercept_deployment_group.description`). See https://google.aip.dev/161 for more details.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeploymentGroup, OperationMetadata>
       updateInterceptDeploymentGroupAsync(
@@ -2808,6 +3169,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates a deployment group. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2815,7 +3186,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptDeploymentGroupRequest request =
    *       UpdateInterceptDeploymentGroupRequest.newBuilder()
@@ -2829,7 +3200,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeploymentGroup, OperationMetadata>
       updateInterceptDeploymentGroupAsync(UpdateInterceptDeploymentGroupRequest request) {
@@ -2838,7 +3208,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a deployment group. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInterceptDeploymentGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a deployment group. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -2847,7 +3226,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptDeploymentGroupRequest request =
    *       UpdateInterceptDeploymentGroupRequest.newBuilder()
@@ -2870,7 +3249,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a deployment group. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInterceptDeploymentGroupAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Updates a deployment group. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -2879,7 +3267,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptDeploymentGroupRequest request =
    *       UpdateInterceptDeploymentGroupRequest.newBuilder()
@@ -2903,6 +3291,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes a deployment group. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2910,7 +3308,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptDeploymentGroupName name =
    *       InterceptDeploymentGroupName.of(
@@ -2920,10 +3318,9 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The deployment group to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptDeploymentGroupAsync(
-      InterceptDeploymentGroupName name) {
+      @Nullable InterceptDeploymentGroupName name) {
     DeleteInterceptDeploymentGroupRequest request =
         DeleteInterceptDeploymentGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2935,6 +3332,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes a deployment group. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2942,7 +3349,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptDeploymentGroupName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_DEPLOYMENT_GROUP]")
@@ -2952,7 +3359,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The deployment group to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptDeploymentGroupAsync(
       String name) {
@@ -2965,6 +3371,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes a deployment group. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2972,7 +3388,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptDeploymentGroupRequest request =
    *       DeleteInterceptDeploymentGroupRequest.newBuilder()
@@ -2987,7 +3403,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptDeploymentGroupAsync(
       DeleteInterceptDeploymentGroupRequest request) {
@@ -2996,7 +3411,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a deployment group. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInterceptDeploymentGroupAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a deployment group. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -3005,7 +3429,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptDeploymentGroupRequest request =
    *       DeleteInterceptDeploymentGroupRequest.newBuilder()
@@ -3029,7 +3453,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a deployment group. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInterceptDeploymentGroupAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Deletes a deployment group. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -3038,7 +3471,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptDeploymentGroupRequest request =
    *       DeleteInterceptDeploymentGroupRequest.newBuilder()
@@ -3071,7 +3504,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (InterceptDeployment element :
@@ -3086,7 +3519,8 @@ public class InterceptClient implements BackgroundResource {
    *     details.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListInterceptDeploymentsPagedResponse listInterceptDeployments(LocationName parent) {
+  public final ListInterceptDeploymentsPagedResponse listInterceptDeployments(
+      @Nullable LocationName parent) {
     ListInterceptDeploymentsRequest request =
         ListInterceptDeploymentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3105,7 +3539,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (InterceptDeployment element :
@@ -3137,7 +3571,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptDeploymentsRequest request =
    *       ListInterceptDeploymentsRequest.newBuilder()
@@ -3173,7 +3607,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptDeploymentsRequest request =
    *       ListInterceptDeploymentsRequest.newBuilder()
@@ -3199,7 +3633,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists deployments in a given project and location. See https://google.aip.dev/132.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInterceptDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Lists deployments in a given project and location. See https://google.aip.dev/132.
    *
    * <p>Sample code:
    *
@@ -3208,7 +3649,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListInterceptDeploymentsRequest request =
    *       ListInterceptDeploymentsRequest.newBuilder()
@@ -3250,7 +3691,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptDeploymentName name =
    *       InterceptDeploymentName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_DEPLOYMENT]");
@@ -3262,7 +3703,7 @@ public class InterceptClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/interceptDeployments/{intercept_deployment}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final InterceptDeployment getInterceptDeployment(InterceptDeploymentName name) {
+  public final InterceptDeployment getInterceptDeployment(@Nullable InterceptDeploymentName name) {
     GetInterceptDeploymentRequest request =
         GetInterceptDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3281,7 +3722,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptDeploymentName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_DEPLOYMENT]")
@@ -3311,7 +3752,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptDeploymentRequest request =
    *       GetInterceptDeploymentRequest.newBuilder()
@@ -3332,7 +3773,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specific deployment. See https://google.aip.dev/131.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInterceptDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Gets a specific deployment. See https://google.aip.dev/131.
    *
    * <p>Sample code:
    *
@@ -3341,7 +3789,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetInterceptDeploymentRequest request =
    *       GetInterceptDeploymentRequest.newBuilder()
@@ -3365,6 +3813,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates a deployment in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3372,7 +3830,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   InterceptDeployment interceptDeployment = InterceptDeployment.newBuilder().build();
@@ -3389,11 +3847,10 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptDeployment Required. The deployment to create.
    * @param interceptDeploymentId Required. The ID to use for the new deployment, which will become
    *     the final component of the deployment's resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeployment, OperationMetadata>
       createInterceptDeploymentAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           InterceptDeployment interceptDeployment,
           String interceptDeploymentId) {
     CreateInterceptDeploymentRequest request =
@@ -3409,6 +3866,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates a deployment in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3416,7 +3883,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   InterceptDeployment interceptDeployment = InterceptDeployment.newBuilder().build();
@@ -3433,7 +3900,6 @@ public class InterceptClient implements BackgroundResource {
    * @param interceptDeployment Required. The deployment to create.
    * @param interceptDeploymentId Required. The ID to use for the new deployment, which will become
    *     the final component of the deployment's resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeployment, OperationMetadata>
       createInterceptDeploymentAsync(
@@ -3451,6 +3917,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Creates a deployment in a given project and location. See https://google.aip.dev/133.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3458,7 +3934,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptDeploymentRequest request =
    *       CreateInterceptDeploymentRequest.newBuilder()
@@ -3472,7 +3948,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeployment, OperationMetadata>
       createInterceptDeploymentAsync(CreateInterceptDeploymentRequest request) {
@@ -3481,7 +3956,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInterceptDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a deployment in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -3490,7 +3974,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptDeploymentRequest request =
    *       CreateInterceptDeploymentRequest.newBuilder()
@@ -3514,7 +3998,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment in a given project and location. See https://google.aip.dev/133.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInterceptDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Creates a deployment in a given project and location. See https://google.aip.dev/133.
    *
    * <p>Sample code:
    *
@@ -3523,7 +4016,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   CreateInterceptDeploymentRequest request =
    *       CreateInterceptDeploymentRequest.newBuilder()
@@ -3548,6 +4041,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates a deployment. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3555,7 +4058,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptDeployment interceptDeployment = InterceptDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3568,7 +4071,6 @@ public class InterceptClient implements BackgroundResource {
    * @param updateMask Optional. The list of fields to update. Fields are specified relative to the
    *     deployment (e.g. `description`; &#42;not&#42; `intercept_deployment.description`). See
    *     https://google.aip.dev/161 for more details.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeployment, OperationMetadata>
       updateInterceptDeploymentAsync(
@@ -3585,6 +4087,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Updates a deployment. See https://google.aip.dev/134.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3592,7 +4104,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptDeploymentRequest request =
    *       UpdateInterceptDeploymentRequest.newBuilder()
@@ -3605,7 +4117,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InterceptDeployment, OperationMetadata>
       updateInterceptDeploymentAsync(UpdateInterceptDeploymentRequest request) {
@@ -3614,7 +4125,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a deployment. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInterceptDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a deployment. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -3623,7 +4143,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptDeploymentRequest request =
    *       UpdateInterceptDeploymentRequest.newBuilder()
@@ -3646,7 +4166,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a deployment. See https://google.aip.dev/134.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInterceptDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Updates a deployment. See https://google.aip.dev/134.
    *
    * <p>Sample code:
    *
@@ -3655,7 +4184,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   UpdateInterceptDeploymentRequest request =
    *       UpdateInterceptDeploymentRequest.newBuilder()
@@ -3679,6 +4208,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes a deployment. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3686,7 +4225,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   InterceptDeploymentName name =
    *       InterceptDeploymentName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_DEPLOYMENT]");
@@ -3695,10 +4234,9 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptDeploymentAsync(
-      InterceptDeploymentName name) {
+      @Nullable InterceptDeploymentName name) {
     DeleteInterceptDeploymentRequest request =
         DeleteInterceptDeploymentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3710,6 +4248,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes a deployment. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3717,7 +4265,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   String name =
    *       InterceptDeploymentName.of("[PROJECT]", "[LOCATION]", "[INTERCEPT_DEPLOYMENT]")
@@ -3727,7 +4275,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptDeploymentAsync(
       String name) {
@@ -3740,6 +4287,16 @@ public class InterceptClient implements BackgroundResource {
   /**
    * Deletes a deployment. See https://google.aip.dev/135.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3747,7 +4304,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptDeploymentRequest request =
    *       DeleteInterceptDeploymentRequest.newBuilder()
@@ -3761,7 +4318,6 @@ public class InterceptClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInterceptDeploymentAsync(
       DeleteInterceptDeploymentRequest request) {
@@ -3770,7 +4326,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a deployment. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInterceptDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a deployment. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -3779,7 +4344,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptDeploymentRequest request =
    *       DeleteInterceptDeploymentRequest.newBuilder()
@@ -3802,7 +4367,16 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a deployment. See https://google.aip.dev/135.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInterceptDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InterceptSettings}.
+   *
+   * <p>Deletes a deployment. See https://google.aip.dev/135.
    *
    * <p>Sample code:
    *
@@ -3811,7 +4385,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   DeleteInterceptDeploymentRequest request =
    *       DeleteInterceptDeploymentRequest.newBuilder()
@@ -3855,7 +4429,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3900,7 +4474,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3924,7 +4498,14 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -3945,7 +4526,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3984,7 +4565,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = interceptClient.getLocation(request);
@@ -4000,7 +4581,13 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InterceptSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4009,7 +4596,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = interceptClient.getLocationCallable().futureCall(request);
@@ -4035,7 +4622,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4059,7 +4646,13 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InterceptSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -4070,7 +4663,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4103,7 +4696,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4126,7 +4719,13 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InterceptSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -4136,7 +4735,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4172,7 +4771,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4195,8 +4794,15 @@ public class InterceptClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InterceptSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -4209,7 +4815,7 @@ public class InterceptClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InterceptClient interceptClient = InterceptClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4298,12 +4904,13 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptEndpointGroupsPage> {
 
     private ListInterceptEndpointGroupsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptEndpointGroupsRequest,
                 ListInterceptEndpointGroupsResponse,
                 InterceptEndpointGroup>
             context,
-        ListInterceptEndpointGroupsResponse response) {
+        @Nullable ListInterceptEndpointGroupsResponse response) {
       super(context, response);
     }
 
@@ -4313,18 +4920,20 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptEndpointGroupsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptEndpointGroupsRequest,
                 ListInterceptEndpointGroupsResponse,
                 InterceptEndpointGroup>
             context,
-        ListInterceptEndpointGroupsResponse response) {
+        @Nullable ListInterceptEndpointGroupsResponse response) {
       return new ListInterceptEndpointGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInterceptEndpointGroupsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptEndpointGroupsRequest,
                 ListInterceptEndpointGroupsResponse,
                 InterceptEndpointGroup>
@@ -4343,7 +4952,7 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptEndpointGroupsFixedSizeCollection> {
 
     private ListInterceptEndpointGroupsFixedSizeCollection(
-        List<ListInterceptEndpointGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptEndpointGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4353,7 +4962,7 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptEndpointGroupsFixedSizeCollection createCollection(
-        List<ListInterceptEndpointGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptEndpointGroupsPage> pages, int collectionSize) {
       return new ListInterceptEndpointGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4397,12 +5006,13 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptEndpointGroupAssociationsPage> {
 
     private ListInterceptEndpointGroupAssociationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptEndpointGroupAssociationsRequest,
                 ListInterceptEndpointGroupAssociationsResponse,
                 InterceptEndpointGroupAssociation>
             context,
-        ListInterceptEndpointGroupAssociationsResponse response) {
+        @Nullable ListInterceptEndpointGroupAssociationsResponse response) {
       super(context, response);
     }
 
@@ -4412,18 +5022,20 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptEndpointGroupAssociationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptEndpointGroupAssociationsRequest,
                 ListInterceptEndpointGroupAssociationsResponse,
                 InterceptEndpointGroupAssociation>
             context,
-        ListInterceptEndpointGroupAssociationsResponse response) {
+        @Nullable ListInterceptEndpointGroupAssociationsResponse response) {
       return new ListInterceptEndpointGroupAssociationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInterceptEndpointGroupAssociationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptEndpointGroupAssociationsRequest,
                 ListInterceptEndpointGroupAssociationsResponse,
                 InterceptEndpointGroupAssociation>
@@ -4442,7 +5054,7 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptEndpointGroupAssociationsFixedSizeCollection> {
 
     private ListInterceptEndpointGroupAssociationsFixedSizeCollection(
-        List<ListInterceptEndpointGroupAssociationsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptEndpointGroupAssociationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4453,7 +5065,7 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptEndpointGroupAssociationsFixedSizeCollection createCollection(
-        List<ListInterceptEndpointGroupAssociationsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptEndpointGroupAssociationsPage> pages, int collectionSize) {
       return new ListInterceptEndpointGroupAssociationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4495,12 +5107,13 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptDeploymentGroupsPage> {
 
     private ListInterceptDeploymentGroupsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptDeploymentGroupsRequest,
                 ListInterceptDeploymentGroupsResponse,
                 InterceptDeploymentGroup>
             context,
-        ListInterceptDeploymentGroupsResponse response) {
+        @Nullable ListInterceptDeploymentGroupsResponse response) {
       super(context, response);
     }
 
@@ -4510,18 +5123,20 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptDeploymentGroupsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptDeploymentGroupsRequest,
                 ListInterceptDeploymentGroupsResponse,
                 InterceptDeploymentGroup>
             context,
-        ListInterceptDeploymentGroupsResponse response) {
+        @Nullable ListInterceptDeploymentGroupsResponse response) {
       return new ListInterceptDeploymentGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInterceptDeploymentGroupsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptDeploymentGroupsRequest,
                 ListInterceptDeploymentGroupsResponse,
                 InterceptDeploymentGroup>
@@ -4540,7 +5155,7 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptDeploymentGroupsFixedSizeCollection> {
 
     private ListInterceptDeploymentGroupsFixedSizeCollection(
-        List<ListInterceptDeploymentGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptDeploymentGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4550,7 +5165,7 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptDeploymentGroupsFixedSizeCollection createCollection(
-        List<ListInterceptDeploymentGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptDeploymentGroupsPage> pages, int collectionSize) {
       return new ListInterceptDeploymentGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4591,12 +5206,13 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptDeploymentsPage> {
 
     private ListInterceptDeploymentsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptDeploymentsRequest,
                 ListInterceptDeploymentsResponse,
                 InterceptDeployment>
             context,
-        ListInterceptDeploymentsResponse response) {
+        @Nullable ListInterceptDeploymentsResponse response) {
       super(context, response);
     }
 
@@ -4606,18 +5222,20 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptDeploymentsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptDeploymentsRequest,
                 ListInterceptDeploymentsResponse,
                 InterceptDeployment>
             context,
-        ListInterceptDeploymentsResponse response) {
+        @Nullable ListInterceptDeploymentsResponse response) {
       return new ListInterceptDeploymentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInterceptDeploymentsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListInterceptDeploymentsRequest,
                 ListInterceptDeploymentsResponse,
                 InterceptDeployment>
@@ -4636,7 +5254,7 @@ public class InterceptClient implements BackgroundResource {
           ListInterceptDeploymentsFixedSizeCollection> {
 
     private ListInterceptDeploymentsFixedSizeCollection(
-        List<ListInterceptDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptDeploymentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4646,7 +5264,7 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListInterceptDeploymentsFixedSizeCollection createCollection(
-        List<ListInterceptDeploymentsPage> pages, int collectionSize) {
+        @Nullable List<ListInterceptDeploymentsPage> pages, int collectionSize) {
       return new ListInterceptDeploymentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4680,8 +5298,8 @@ public class InterceptClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -4691,14 +5309,14 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4712,7 +5330,8 @@ public class InterceptClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4722,7 +5341,7 @@ public class InterceptClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

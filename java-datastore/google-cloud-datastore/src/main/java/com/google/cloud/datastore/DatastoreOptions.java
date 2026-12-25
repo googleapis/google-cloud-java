@@ -17,9 +17,11 @@
 package com.google.cloud.datastore;
 
 import static com.google.cloud.datastore.Validator.validateNamespace;
+import static com.google.datastore.v1.client.DatastoreFactory.DEFAULT_HOST;
 
 import com.google.api.core.BetaApi;
 import com.google.api.gax.grpc.ChannelPoolSettings;
+import com.google.api.gax.grpc.GrpcTransportChannel;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.cloud.ServiceDefaults;
@@ -30,14 +32,17 @@ import com.google.cloud.datastore.spi.DatastoreRpcFactory;
 import com.google.cloud.datastore.spi.v1.DatastoreRpc;
 import com.google.cloud.datastore.spi.v1.GrpcDatastoreRpc;
 import com.google.cloud.datastore.spi.v1.HttpDatastoreRpc;
+import com.google.cloud.datastore.telemetry.TraceUtil;
 import com.google.cloud.datastore.v1.DatastoreSettings;
 import com.google.cloud.grpc.GrpcTransportOptions;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
+import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.logging.Logger;
@@ -77,12 +82,16 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   @Deprecated public static final int MAX_CHANNEL_COUNT = 10;
 
   private transient TransportChannelProvider channelProvider = null;
+  // Tracks only caller-supplied channelProvider so toBuilder() does not carry over an
+  // auto-generated provider whose baked-in endpoint or telemetry configurator may become stale.
+  private transient TransportChannelProvider customChannelProvider = null;
 
   private final String namespace;
   private final String databaseId;
+  private final ImmutableList<String> requestTags;
 
   private final transient @Nonnull DatastoreOpenTelemetryOptions openTelemetryOptions;
-  private final transient @Nonnull com.google.cloud.datastore.telemetry.TraceUtil traceUtil;
+  @Nonnull private final transient TraceUtil traceUtil;
 
   public static class DefaultDatastoreFactory implements DatastoreFactory {
 
@@ -113,7 +122,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   }
 
   @Nonnull
-  com.google.cloud.datastore.telemetry.TraceUtil getTraceUtil() {
+  TraceUtil getTraceUtil() {
     return traceUtil;
   }
 
@@ -127,6 +136,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
 
     private String namespace;
     private String databaseId;
+    private ImmutableList<String> requestTags = ImmutableList.of();
     private TransportChannelProvider channelProvider = null;
     private String host;
 
@@ -142,20 +152,11 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
       super(options);
       this.namespace = options.namespace;
       this.databaseId = options.databaseId;
+      this.requestTags = options.requestTags;
       this.openTelemetryOptions = options.openTelemetryOptions;
-      this.channelProvider = validateChannelProvider(options.channelProvider);
+      this.channelProvider = options.customChannelProvider;
       this.host = options.getHost();
       this.transportOptions = options.getTransportOptions();
-    }
-
-    private TransportChannelProvider validateChannelProvider(
-        TransportChannelProvider channelProvider) {
-      Preconditions.checkNotNull(channelProvider, "TransportChannelProvider cannot be null");
-      if (!(channelProvider instanceof InstantiatingGrpcChannelProvider)) {
-        throw new IllegalArgumentException(
-            "Only GRPC channels are allowed for " + API_SHORT_NAME + ".");
-      }
-      return channelProvider;
     }
 
     /**
@@ -205,12 +206,12 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
      *
      * <p>This functionality is experimental and subject to change.
      *
-     * @param channelProvider A InstantiatingGrpcChannelProvider object that defines the transport
+     * @param channelProvider A {@link TransportChannelProvider} object that defines the transport
      *     provider for this client.
      */
     @BetaApi
     public Builder setChannelProvider(TransportChannelProvider channelProvider) {
-      this.channelProvider = validateChannelProvider(channelProvider);
+      this.channelProvider = channelProvider;
       return this;
     }
 
@@ -228,13 +229,13 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
      */
     @Override
     public DatastoreOptions build() {
-      if (this.host == null) {
-        // Use whatever host value the user passes in, otherwise use the transport specific default
-        // host values
+      // Normalize null or transport-default hosts to the active transport's default so switching
+      // transports via toBuilder() never carries over a stale default endpoint.
+      if (this.host == null || DatastoreUtils.isDefaultHost(this.host)) {
         if (this.transportOptions instanceof GrpcTransportOptions) {
-          this.setHost(DatastoreSettings.getDefaultEndpoint());
+          this.setHost(DatastoreUtils.DEFAULT_GRPC_DATASTORE_ENDPOINT);
         } else if (this.transportOptions instanceof HttpTransportOptions) {
-          this.setHost(com.google.datastore.v1.client.DatastoreFactory.DEFAULT_HOST);
+          this.setHost(DEFAULT_HOST);
         }
       }
       return new DatastoreOptions(this);
@@ -248,6 +249,21 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
 
     public Builder setDatabaseId(String databaseId) {
       this.databaseId = databaseId;
+      return this;
+    }
+
+    /**
+     * Sets the request tags to be associated with all requests sent by this client.
+     *
+     * <p>These instance-level tags will be merged with any request-level options or tags specified
+     * via {@link DatastoreExecutionOptions} before sending a request.
+     *
+     * @param requestTags the list of request tags to set
+     * @return the builder object
+     */
+    public Builder setRequestTags(List<String> requestTags) {
+      Preconditions.checkNotNull(requestTags, "Request tags cannot be null");
+      this.requestTags = ImmutableList.copyOf(requestTags);
       return this;
     }
 
@@ -272,10 +288,11 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
         builder.openTelemetryOptions != null
             ? builder.openTelemetryOptions
             : DatastoreOpenTelemetryOptions.newBuilder().build();
-    this.traceUtil = com.google.cloud.datastore.telemetry.TraceUtil.getInstance(this);
+    this.traceUtil = TraceUtil.getInstance(this);
 
     namespace = MoreObjects.firstNonNull(builder.namespace, defaultNamespace());
     databaseId = MoreObjects.firstNonNull(builder.databaseId, DEFAULT_DATABASE_ID);
+    requestTags = builder.requestTags;
 
     // ChannelProvider is used by GAX but HttpJson does not use it so we safely ignore it.
     if (getTransportOptions() instanceof HttpTransportOptions && builder.channelProvider != null) {
@@ -300,15 +317,26 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
 
         InstantiatingGrpcChannelProvider.Builder channelProviderBuilder =
             DatastoreSettings.defaultGrpcTransportProviderBuilder()
-                .setChannelPoolSettings(datastoreChannelPoolSettings)
-                .setEndpoint(getHost());
+                .setChannelPoolSettings(datastoreChannelPoolSettings);
+        // Only pin the endpoint when a custom host is configured; otherwise leave it unset
+        // so GAX resolves datastore.<universeDomain>:443 automatically.
+        if (getHost() != null && !DatastoreUtils.isDefaultHost(getHost())) {
+          channelProviderBuilder.setEndpoint(getHost());
+        }
         if (traceUtil.getChannelConfigurator() != null) {
           // Intercept the grpc channel calls to add telemetry info.
           channelProviderBuilder.setChannelConfigurator(traceUtil.getChannelConfigurator());
         }
         this.channelProvider = channelProviderBuilder.build();
       } else {
+        // Allow any TransportChannelProvider that uses gRPC (e.g., FixedTransportChannelProvider).
+        if (!GrpcTransportChannel.getGrpcTransportName()
+            .equals(builder.channelProvider.getTransportName())) {
+          throw new IllegalArgumentException(
+              "Only GRPC channels are allowed for " + API_SHORT_NAME + ".");
+        }
         this.channelProvider = builder.channelProvider;
+        this.customChannelProvider = builder.channelProvider;
       }
     }
   }
@@ -320,7 +348,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
   @Override
   protected String getDefaultHost() {
     String host = System.getProperty(LOCAL_HOST_ENV_VAR, System.getenv(LOCAL_HOST_ENV_VAR));
-    return host != null ? host : com.google.datastore.v1.client.DatastoreFactory.DEFAULT_HOST;
+    return host != null ? host : DEFAULT_HOST;
   }
 
   @Override
@@ -370,6 +398,18 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     return this.databaseId;
   }
 
+  /**
+   * Returns the request tags to be associated with all requests sent by this client.
+   *
+   * <p>These instance-level tags are merged with any request-level options or tags passed via
+   * {@link DatastoreExecutionOptions} before sending a request.
+   *
+   * @return the request tags
+   */
+  public List<String> getRequestTags() {
+    return requestTags;
+  }
+
   /** Returns a default {@code DatastoreOptions} instance. */
   public static DatastoreOptions getDefaultInstance() {
     return newBuilder().build();
@@ -404,7 +444,7 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseHashCode(), namespace, databaseId);
+    return Objects.hash(baseHashCode(), namespace, databaseId, requestTags);
   }
 
   @Override
@@ -415,7 +455,8 @@ public class DatastoreOptions extends ServiceOptions<Datastore, DatastoreOptions
     DatastoreOptions other = (DatastoreOptions) obj;
     return baseEquals(other)
         && Objects.equals(namespace, other.namespace)
-        && Objects.equals(databaseId, other.databaseId);
+        && Objects.equals(databaseId, other.databaseId)
+        && Objects.equals(requestTags, other.requestTags);
   }
 
   public static Builder newBuilder() {

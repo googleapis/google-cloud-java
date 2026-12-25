@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -40,6 +41,9 @@ import org.jspecify.annotations.NullMarked;
  * ## This API defines the following resource model:
  *
  * <p>[OmnichannelSetting][google.shopping.merchant.accounts.v1.OmnichannelSetting]
+ *
+ * <p>For more information, see [Manage omnichannel
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-omnichannel-settings).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -49,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
  *     OmnichannelSettingsServiceClient.create()) {
  *   OmnichannelSettingName name = OmnichannelSettingName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]");
@@ -162,8 +166,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OmnichannelSettingsServiceSettings to create(). For example:
@@ -175,13 +180,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OmnichannelSettingsServiceSettings omnichannelSettingsServiceSettings =
  *     OmnichannelSettingsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
  *     OmnichannelSettingsServiceClient.create(omnichannelSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * omnichannelSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -191,11 +199,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OmnichannelSettingsServiceSettings omnichannelSettingsServiceSettings =
  *     OmnichannelSettingsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
  *     OmnichannelSettingsServiceClient.create(omnichannelSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * omnichannelSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -206,11 +217,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OmnichannelSettingsServiceSettings omnichannelSettingsServiceSettings =
  *     OmnichannelSettingsServiceSettings.newHttpJsonBuilder().build();
  * OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
  *     OmnichannelSettingsServiceClient.create(omnichannelSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * omnichannelSettingsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -218,7 +231,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class OmnichannelSettingsServiceClient implements BackgroundResource {
-  private final OmnichannelSettingsServiceSettings settings;
+  private final @Nullable OmnichannelSettingsServiceSettings settings;
   private final OmnichannelSettingsServiceStub stub;
 
   /** Constructs an instance of OmnichannelSettingsServiceClient with default settings. */
@@ -260,7 +273,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final OmnichannelSettingsServiceSettings getSettings() {
+  public final @Nullable OmnichannelSettingsServiceSettings getSettings() {
     return settings;
   }
 
@@ -279,7 +292,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   OmnichannelSettingName name = OmnichannelSettingName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]");
@@ -291,7 +304,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    *     `accounts/{account}/omnichannelSettings/{omnichannel_setting}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OmnichannelSetting getOmnichannelSetting(OmnichannelSettingName name) {
+  public final OmnichannelSetting getOmnichannelSetting(@Nullable OmnichannelSettingName name) {
     GetOmnichannelSettingRequest request =
         GetOmnichannelSettingRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -310,7 +323,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   String name = OmnichannelSettingName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]").toString();
@@ -339,7 +352,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   GetOmnichannelSettingRequest request =
@@ -359,7 +372,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the omnichannel settings for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOmnichannelSetting(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Get the omnichannel settings for a given merchant.
    *
    * <p>Sample code:
    *
@@ -368,7 +388,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   GetOmnichannelSettingRequest request =
@@ -398,7 +418,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -413,7 +433,8 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    *     `accounts/{account}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOmnichannelSettingsPagedResponse listOmnichannelSettings(AccountName parent) {
+  public final ListOmnichannelSettingsPagedResponse listOmnichannelSettings(
+      @Nullable AccountName parent) {
     ListOmnichannelSettingsRequest request =
         ListOmnichannelSettingsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -432,7 +453,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -464,7 +485,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   ListOmnichannelSettingsRequest request =
@@ -499,7 +520,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   ListOmnichannelSettingsRequest request =
@@ -526,7 +547,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all the omnichannel settings for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOmnichannelSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>List all the omnichannel settings for a given merchant.
    *
    * <p>Sample code:
    *
@@ -535,7 +563,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   ListOmnichannelSettingsRequest request =
@@ -576,7 +604,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -592,7 +620,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OmnichannelSetting createOmnichannelSetting(
-      AccountName parent, OmnichannelSetting omnichannelSetting) {
+      @Nullable AccountName parent, OmnichannelSetting omnichannelSetting) {
     CreateOmnichannelSettingRequest request =
         CreateOmnichannelSettingRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -612,7 +640,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -648,7 +676,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   CreateOmnichannelSettingRequest request =
@@ -671,7 +699,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create the omnichannel settings for a given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createOmnichannelSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Create the omnichannel settings for a given merchant.
    *
    * <p>Sample code:
    *
@@ -680,7 +715,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   CreateOmnichannelSettingRequest request =
@@ -711,7 +746,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   OmnichannelSetting omnichannelSetting = OmnichannelSetting.newBuilder().build();
@@ -752,7 +787,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   UpdateOmnichannelSettingRequest request =
@@ -775,7 +810,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the omnichannel setting for a given merchant in a given country.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateOmnichannelSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Update the omnichannel setting for a given merchant in a given country.
    *
    * <p>Sample code:
    *
@@ -784,7 +826,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   UpdateOmnichannelSettingRequest request =
@@ -815,7 +857,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   OmnichannelSettingName name = OmnichannelSettingName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]");
@@ -829,7 +871,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RequestInventoryVerificationResponse requestInventoryVerification(
-      OmnichannelSettingName name) {
+      @Nullable OmnichannelSettingName name) {
     RequestInventoryVerificationRequest request =
         RequestInventoryVerificationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -848,7 +890,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   String name = OmnichannelSettingName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]").toString();
@@ -878,7 +920,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   RequestInventoryVerificationRequest request =
@@ -900,7 +942,14 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Requests inventory verification for a given merchant in a given country.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * requestInventoryVerification(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OmnichannelSettingsServiceSettings}.
+   *
+   * <p>Requests inventory verification for a given merchant in a given country.
    *
    * <p>Sample code:
    *
@@ -909,7 +958,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
    *     OmnichannelSettingsServiceClient.create()) {
    *   RequestInventoryVerificationRequest request =
@@ -995,10 +1044,11 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
           ListOmnichannelSettingsPage> {
 
     private ListOmnichannelSettingsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOmnichannelSettingsRequest, ListOmnichannelSettingsResponse, OmnichannelSetting>
             context,
-        ListOmnichannelSettingsResponse response) {
+        @Nullable ListOmnichannelSettingsResponse response) {
       super(context, response);
     }
 
@@ -1008,16 +1058,18 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
     @Override
     protected ListOmnichannelSettingsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOmnichannelSettingsRequest, ListOmnichannelSettingsResponse, OmnichannelSetting>
             context,
-        ListOmnichannelSettingsResponse response) {
+        @Nullable ListOmnichannelSettingsResponse response) {
       return new ListOmnichannelSettingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOmnichannelSettingsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListOmnichannelSettingsRequest, ListOmnichannelSettingsResponse, OmnichannelSetting>
             context,
         ApiFuture<ListOmnichannelSettingsResponse> futureResponse) {
@@ -1034,7 +1086,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
           ListOmnichannelSettingsFixedSizeCollection> {
 
     private ListOmnichannelSettingsFixedSizeCollection(
-        List<ListOmnichannelSettingsPage> pages, int collectionSize) {
+        @Nullable List<ListOmnichannelSettingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1044,7 +1096,7 @@ public class OmnichannelSettingsServiceClient implements BackgroundResource {
 
     @Override
     protected ListOmnichannelSettingsFixedSizeCollection createCollection(
-        List<ListOmnichannelSettingsPage> pages, int collectionSize) {
+        @Nullable List<ListOmnichannelSettingsPage> pages, int collectionSize) {
       return new ListOmnichannelSettingsFixedSizeCollection(pages, collectionSize);
     }
   }

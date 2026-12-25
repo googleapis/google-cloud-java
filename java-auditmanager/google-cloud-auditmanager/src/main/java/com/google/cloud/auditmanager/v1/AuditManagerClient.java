@@ -36,11 +36,13 @@ import com.google.cloud.location.ListLocationsResponse;
 import com.google.cloud.location.Location;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.longrunning.Operation;
+import com.google.protobuf.FieldMask;
 import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -54,11 +56,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
- *   String scope = "scope109264468";
- *   List<EnrollResourceRequest.EligibleDestination> destinations = new ArrayList<>();
- *   Enrollment response = auditManagerClient.enrollResource(scope, destinations);
+ *   EnrollmentStatusScopeName parent =
+ *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
+ *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
+ *   String auditScheduleId = "auditScheduleId1594553421";
+ *   AuditSchedule response =
+ *       auditManagerClient.createAuditSchedule(parent, auditSchedule, auditScheduleId);
  * }
  * }</pre>
  *
@@ -73,8 +78,86 @@ import org.jspecify.annotations.NullMarked;
  *      <th>Method Variants</th>
  *    </tr>
  *    <tr>
+ *      <td><p> CreateAuditSchedule</td>
+ *      <td><p> Creates a new audit schedule in a given location for an organization, folder, or project.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createAuditSchedule(CreateAuditScheduleRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> createAuditSchedule(EnrollmentStatusScopeName parent, AuditSchedule auditSchedule, String auditScheduleId)
+ *           <li><p> createAuditSchedule(LocationName parent, AuditSchedule auditSchedule, String auditScheduleId)
+ *           <li><p> createAuditSchedule(String parent, AuditSchedule auditSchedule, String auditScheduleId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createAuditScheduleCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateAuditSchedule</td>
+ *      <td><p> Updates an existing audit schedule.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateAuditSchedule(UpdateAuditScheduleRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> updateAuditSchedule(AuditSchedule auditSchedule, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateAuditScheduleCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> GetAuditSchedule</td>
+ *      <td><p> Gets details of a single audit schedule.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getAuditSchedule(GetAuditScheduleRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getAuditSchedule(AuditScheduleName name)
+ *           <li><p> getAuditSchedule(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getAuditScheduleCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListAuditSchedules</td>
+ *      <td><p> Lists audit schedules in a given location for an organization, folder, or project.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listAuditSchedules(ListAuditSchedulesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listAuditSchedules(EnrollmentStatusScopeName parent)
+ *           <li><p> listAuditSchedules(LocationName parent)
+ *           <li><p> listAuditSchedules(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listAuditSchedulesPagedCallable()
+ *           <li><p> listAuditSchedulesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> EnrollResource</td>
- *      <td><p> Enrolls the customer resource(folder/project/organization) to the audit manager service by creating the audit managers Service Agent in customers workload and granting required permissions to the Service Agent. Please note that if enrollment request is made on the already enrolled workload then enrollment is executed overriding the existing set of destinations.</td>
+ *      <td><p> Adds your project, folder, or organization to Audit Manager. This method creates the Audit Manager service agent in your workload and grants required permissions to the service agent. If you make this request on a workload that's already enrolled, then this method overrides the existing set of destinations.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -92,7 +175,12 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GenerateAuditScopeReport</td>
- *      <td><p> Generates a demo report highlighting different responsibilities (Google/Customer/ shared) required to be fulfilled for the customer's workload to be compliant with the given standard.</td>
+ *      <td><p> Generates an audit scope report for the given standard.
+ * <p>  The report includes the following:
+ * <ul>
+ * <li>  The technical attributes and constraints that Audit Manager uses to   verify your compliance with a framework.
+ * <li>  A list of Google Cloud services and resources that are within the   scope of the framework.
+ * </ul></td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -110,13 +198,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GenerateAuditReport</td>
- *      <td><p> Register the Audit Report generation requests and returns the OperationId using which the customer can track the report generation progress.</td>
+ *      <td><p> Registers audit report generation requests. This method returns the operation identifier that you can use to track the report generation progress.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> generateAuditReportAsync(GenerateAuditReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateAuditReportAsync(String scope, String gcsUri, String complianceStandard, GenerateAuditReportRequest.AuditReportFormat reportFormat)
  *      </ul>
@@ -129,7 +217,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListAuditReports</td>
- *      <td><p> Lists audit reports in the selected parent scope</td>
+ *      <td><p> Lists the audit reports for the organization, folder, or project that you specify as the parent scope.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -150,7 +238,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetAuditReport</td>
- *      <td><p> Get the overall audit report</td>
+ *      <td><p> Gets the full metadata and findings for an audit report.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -169,7 +257,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetResourceEnrollmentStatus</td>
- *      <td><p> Get a resource along with its enrollment status.</td>
+ *      <td><p> Gets a resource and its enrollment status.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -188,7 +276,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListResourceEnrollmentStatuses</td>
- *      <td><p> Fetches all resources under the parent along with their enrollment.</td>
+ *      <td><p> Lists all the folders and projects in an organization or folder, along with their enrollments.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -208,7 +296,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListControls</td>
- *      <td><p> Gets controls needed to be implemented to be compliant to a standard.</td>
+ *      <td><p> Lists the controls that you must implement to become compliant to a regulatory standard.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -227,9 +315,28 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> DownloadCertifications</td>
+ *      <td><p> Download multiple compliance documents in a single zip file.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> downloadCertifications(DownloadCertificationsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> downloadCertifications(String name, String certificationFramework)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> downloadCertificationsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.This method can be called in two ways:
- * <p> &#42;   &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;   &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or other locations specifically visibleto the project.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -261,8 +368,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AuditManagerSettings to
  * create(). For example:
@@ -274,12 +382,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AuditManagerSettings auditManagerSettings =
  *     AuditManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -289,10 +400,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AuditManagerSettings auditManagerSettings =
  *     AuditManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -303,9 +417,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditManagerSettings auditManagerSettings = AuditManagerSettings.newHttpJsonBuilder().build();
  * AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -313,7 +429,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AuditManagerClient implements BackgroundResource {
-  private final AuditManagerSettings settings;
+  private final @Nullable AuditManagerSettings settings;
   private final AuditManagerStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -360,7 +476,7 @@ public class AuditManagerClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AuditManagerSettings getSettings() {
+  public final @Nullable AuditManagerSettings getSettings() {
     return settings;
   }
 
@@ -387,10 +503,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enrolls the customer resource(folder/project/organization) to the audit manager service by
-   * creating the audit managers Service Agent in customers workload and granting required
-   * permissions to the Service Agent. Please note that if enrollment request is made on the already
-   * enrolled workload then enrollment is executed overriding the existing set of destinations.
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -399,7 +512,682 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   EnrollmentStatusScopeName parent =
+   *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
+   *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
+   *   String auditScheduleId = "auditScheduleId1594553421";
+   *   AuditSchedule response =
+   *       auditManagerClient.createAuditSchedule(parent, auditSchedule, auditScheduleId);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Project, folder, or organization that this audit schedule is for, in
+   *     one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @param auditSchedule Required. Audit schedule to create.
+   * @param auditScheduleId Required. ID to use for the audit schedule, which becomes the final
+   *     component of the audit schedule's resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule createAuditSchedule(
+      @Nullable EnrollmentStatusScopeName parent,
+      AuditSchedule auditSchedule,
+      String auditScheduleId) {
+    CreateAuditScheduleRequest request =
+        CreateAuditScheduleRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setAuditSchedule(auditSchedule)
+            .setAuditScheduleId(auditScheduleId)
+            .build();
+    return createAuditSchedule(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
+   *   String auditScheduleId = "auditScheduleId1594553421";
+   *   AuditSchedule response =
+   *       auditManagerClient.createAuditSchedule(parent, auditSchedule, auditScheduleId);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Project, folder, or organization that this audit schedule is for, in
+   *     one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @param auditSchedule Required. Audit schedule to create.
+   * @param auditScheduleId Required. ID to use for the audit schedule, which becomes the final
+   *     component of the audit schedule's resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule createAuditSchedule(
+      @Nullable LocationName parent, AuditSchedule auditSchedule, String auditScheduleId) {
+    CreateAuditScheduleRequest request =
+        CreateAuditScheduleRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setAuditSchedule(auditSchedule)
+            .setAuditScheduleId(auditScheduleId)
+            .build();
+    return createAuditSchedule(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
+   *   String auditScheduleId = "auditScheduleId1594553421";
+   *   AuditSchedule response =
+   *       auditManagerClient.createAuditSchedule(parent, auditSchedule, auditScheduleId);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Project, folder, or organization that this audit schedule is for, in
+   *     one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @param auditSchedule Required. Audit schedule to create.
+   * @param auditScheduleId Required. ID to use for the audit schedule, which becomes the final
+   *     component of the audit schedule's resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule createAuditSchedule(
+      String parent, AuditSchedule auditSchedule, String auditScheduleId) {
+    CreateAuditScheduleRequest request =
+        CreateAuditScheduleRequest.newBuilder()
+            .setParent(parent)
+            .setAuditSchedule(auditSchedule)
+            .setAuditScheduleId(auditScheduleId)
+            .build();
+    return createAuditSchedule(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   CreateAuditScheduleRequest request =
+   *       CreateAuditScheduleRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setAuditSchedule(AuditSchedule.newBuilder().build())
+   *           .setAuditScheduleId("auditScheduleId1594553421")
+   *           .setValidateOnly(true)
+   *           .build();
+   *   AuditSchedule response = auditManagerClient.createAuditSchedule(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule createAuditSchedule(CreateAuditScheduleRequest request) {
+    return createAuditScheduleCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAuditSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Creates a new audit schedule in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   CreateAuditScheduleRequest request =
+   *       CreateAuditScheduleRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setAuditSchedule(AuditSchedule.newBuilder().build())
+   *           .setAuditScheduleId("auditScheduleId1594553421")
+   *           .setValidateOnly(true)
+   *           .build();
+   *   ApiFuture<AuditSchedule> future =
+   *       auditManagerClient.createAuditScheduleCallable().futureCall(request);
+   *   // Do something.
+   *   AuditSchedule response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateAuditScheduleRequest, AuditSchedule>
+      createAuditScheduleCallable() {
+    return stub.createAuditScheduleCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   AuditSchedule response = auditManagerClient.updateAuditSchedule(auditSchedule, updateMask);
+   * }
+   * }</pre>
+   *
+   * @param auditSchedule Required. Audit schedule to update.
+   * @param updateMask Optional. List of fields to update.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule updateAuditSchedule(
+      AuditSchedule auditSchedule, FieldMask updateMask) {
+    UpdateAuditScheduleRequest request =
+        UpdateAuditScheduleRequest.newBuilder()
+            .setAuditSchedule(auditSchedule)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateAuditSchedule(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   UpdateAuditScheduleRequest request =
+   *       UpdateAuditScheduleRequest.newBuilder()
+   *           .setAuditSchedule(AuditSchedule.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setValidateOnly(true)
+   *           .build();
+   *   AuditSchedule response = auditManagerClient.updateAuditSchedule(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule updateAuditSchedule(UpdateAuditScheduleRequest request) {
+    return updateAuditScheduleCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAuditSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Updates an existing audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   UpdateAuditScheduleRequest request =
+   *       UpdateAuditScheduleRequest.newBuilder()
+   *           .setAuditSchedule(AuditSchedule.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setValidateOnly(true)
+   *           .build();
+   *   ApiFuture<AuditSchedule> future =
+   *       auditManagerClient.updateAuditScheduleCallable().futureCall(request);
+   *   // Do something.
+   *   AuditSchedule response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateAuditScheduleRequest, AuditSchedule>
+      updateAuditScheduleCallable() {
+    return stub.updateAuditScheduleCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details of a single audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   AuditScheduleName name =
+   *       AuditScheduleName.ofProjectLocationAuditScheduleName(
+   *           "[PROJECT]", "[LOCATION]", "[AUDIT_SCHEDULE]");
+   *   AuditSchedule response = auditManagerClient.getAuditSchedule(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. Name of the audit schedule to retrieve, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}/auditSchedules/{audit_schedule}`
+   *       <li>`folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+   *       <li>`organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
+   *     </ul>
+   *
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule getAuditSchedule(@Nullable AuditScheduleName name) {
+    GetAuditScheduleRequest request =
+        GetAuditScheduleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
+    return getAuditSchedule(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details of a single audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   String name =
+   *       AuditScheduleName.ofProjectLocationAuditScheduleName(
+   *               "[PROJECT]", "[LOCATION]", "[AUDIT_SCHEDULE]")
+   *           .toString();
+   *   AuditSchedule response = auditManagerClient.getAuditSchedule(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. Name of the audit schedule to retrieve, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}/auditSchedules/{audit_schedule}`
+   *       <li>`folders/{folder}/locations/{location}/auditSchedules/{audit_schedule}`
+   *       <li>`organizations/{organization}/locations/{location}/auditSchedules/{audit_schedule}`
+   *     </ul>
+   *
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule getAuditSchedule(String name) {
+    GetAuditScheduleRequest request = GetAuditScheduleRequest.newBuilder().setName(name).build();
+    return getAuditSchedule(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets details of a single audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   GetAuditScheduleRequest request =
+   *       GetAuditScheduleRequest.newBuilder()
+   *           .setName(
+   *               AuditScheduleName.ofProjectLocationAuditScheduleName(
+   *                       "[PROJECT]", "[LOCATION]", "[AUDIT_SCHEDULE]")
+   *                   .toString())
+   *           .build();
+   *   AuditSchedule response = auditManagerClient.getAuditSchedule(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final AuditSchedule getAuditSchedule(GetAuditScheduleRequest request) {
+    return getAuditScheduleCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAuditSchedule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Gets details of a single audit schedule.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   GetAuditScheduleRequest request =
+   *       GetAuditScheduleRequest.newBuilder()
+   *           .setName(
+   *               AuditScheduleName.ofProjectLocationAuditScheduleName(
+   *                       "[PROJECT]", "[LOCATION]", "[AUDIT_SCHEDULE]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<AuditSchedule> future =
+   *       auditManagerClient.getAuditScheduleCallable().futureCall(request);
+   *   // Do something.
+   *   AuditSchedule response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetAuditScheduleRequest, AuditSchedule> getAuditScheduleCallable() {
+    return stub.getAuditScheduleCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists audit schedules in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   EnrollmentStatusScopeName parent =
+   *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
+   *   for (AuditSchedule element : auditManagerClient.listAuditSchedules(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Parent for the audit schedule, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListAuditSchedulesPagedResponse listAuditSchedules(
+      @Nullable EnrollmentStatusScopeName parent) {
+    ListAuditSchedulesRequest request =
+        ListAuditSchedulesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listAuditSchedules(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists audit schedules in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   for (AuditSchedule element : auditManagerClient.listAuditSchedules(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Parent for the audit schedule, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListAuditSchedulesPagedResponse listAuditSchedules(@Nullable LocationName parent) {
+    ListAuditSchedulesRequest request =
+        ListAuditSchedulesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listAuditSchedules(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists audit schedules in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   for (AuditSchedule element : auditManagerClient.listAuditSchedules(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Parent for the audit schedule, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListAuditSchedulesPagedResponse listAuditSchedules(String parent) {
+    ListAuditSchedulesRequest request =
+        ListAuditSchedulesRequest.newBuilder().setParent(parent).build();
+    return listAuditSchedules(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists audit schedules in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   ListAuditSchedulesRequest request =
+   *       ListAuditSchedulesRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (AuditSchedule element : auditManagerClient.listAuditSchedules(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListAuditSchedulesPagedResponse listAuditSchedules(
+      ListAuditSchedulesRequest request) {
+    return listAuditSchedulesPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists audit schedules in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   ListAuditSchedulesRequest request =
+   *       ListAuditSchedulesRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<AuditSchedule> future =
+   *       auditManagerClient.listAuditSchedulesPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (AuditSchedule element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListAuditSchedulesRequest, ListAuditSchedulesPagedResponse>
+      listAuditSchedulesPagedCallable() {
+    return stub.listAuditSchedulesPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAuditSchedules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Lists audit schedules in a given location for an organization, folder, or project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   ListAuditSchedulesRequest request =
+   *       ListAuditSchedulesRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     ListAuditSchedulesResponse response =
+   *         auditManagerClient.listAuditSchedulesCallable().call(request);
+   *     for (AuditSchedule element : response.getAuditSchedulesList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListAuditSchedulesRequest, ListAuditSchedulesResponse>
+      listAuditSchedulesCallable() {
+    return stub.listAuditSchedulesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Adds your project, folder, or organization to Audit Manager. This method creates the Audit
+   * Manager service agent in your workload and grants required permissions to the service agent. If
+   * you make this request on a workload that's already enrolled, then this method overrides the
+   * existing set of destinations.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String scope = "scope109264468";
    *   List<EnrollResourceRequest.EligibleDestination> destinations = new ArrayList<>();
@@ -407,15 +1195,20 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param scope Required. The resource to be enrolled to the audit manager. Scope format should be
-   *     resource_type/resource_identifier Eg: projects/{project}/locations/{location},
-   *     folders/{folder}/locations/{location} organizations/{organization}/locations/{location}
-   * @param destinations Required. List of destination among which customer can choose to upload
-   *     their reports during the audit process. While enrolling at a organization/folder level,
-   *     customer can choose Cloud storage bucket in any project. If the audit is triggered at
-   *     project level using the service agent at organization/folder level, all the destination
-   *     options associated with respective organization/folder level service agent will be
-   *     available to auditing projects.
+   * @param scope Required. Organization, folder, or project to enroll in Audit Manager, in one of
+   *     the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @param destinations Required. Cloud Storage buckets that you can upload your audit reports to
+   *     during the audit process.
+   *     <p>When you enroll an organization or folder, you can choose a Cloud Storage bucket from
+   *     any project in the organization or folder. If you run an audit at the project level using
+   *     the service agent at the organization or folder level, all the buckets that are associated
+   *     with the service agent are available.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Enrollment enrollResource(
@@ -427,10 +1220,10 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enrolls the customer resource(folder/project/organization) to the audit manager service by
-   * creating the audit managers Service Agent in customers workload and granting required
-   * permissions to the Service Agent. Please note that if enrollment request is made on the already
-   * enrolled workload then enrollment is executed overriding the existing set of destinations.
+   * Adds your project, folder, or organization to Audit Manager. This method creates the Audit
+   * Manager service agent in your workload and grants required permissions to the service agent. If
+   * you make this request on a workload that's already enrolled, then this method overrides the
+   * existing set of destinations.
    *
    * <p>Sample code:
    *
@@ -439,12 +1232,13 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollResourceRequest request =
    *       EnrollResourceRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .addAllDestinations(new ArrayList<EnrollResourceRequest.EligibleDestination>())
+   *           .setValidateOnly(true)
    *           .build();
    *   Enrollment response = auditManagerClient.enrollResource(request);
    * }
@@ -459,10 +1253,16 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enrolls the customer resource(folder/project/organization) to the audit manager service by
-   * creating the audit managers Service Agent in customers workload and granting required
-   * permissions to the Service Agent. Please note that if enrollment request is made on the already
-   * enrolled workload then enrollment is executed overriding the existing set of destinations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enrollResource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AuditManagerSettings}.
+   *
+   * <p>Adds your project, folder, or organization to Audit Manager. This method creates the Audit
+   * Manager service agent in your workload and grants required permissions to the service agent. If
+   * you make this request on a workload that's already enrolled, then this method overrides the
+   * existing set of destinations.
    *
    * <p>Sample code:
    *
@@ -471,12 +1271,13 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollResourceRequest request =
    *       EnrollResourceRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .addAllDestinations(new ArrayList<EnrollResourceRequest.EligibleDestination>())
+   *           .setValidateOnly(true)
    *           .build();
    *   ApiFuture<Enrollment> future =
    *       auditManagerClient.enrollResourceCallable().futureCall(request);
@@ -491,8 +1292,15 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a demo report highlighting different responsibilities (Google/Customer/ shared)
-   * required to be fulfilled for the customer's workload to be compliant with the given standard.
+   * Generates an audit scope report for the given standard.
+   *
+   * <p>The report includes the following:
+   *
+   * <ul>
+   *   <li>The technical attributes and constraints that Audit Manager uses to verify your
+   *       compliance with a framework.
+   *   <li>A list of Google Cloud services and resources that are within the scope of the framework.
+   * </ul>
    *
    * <p>Sample code:
    *
@@ -501,7 +1309,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String scope = "scope109264468";
    *   String complianceStandard = "complianceStandard-1534269448";
@@ -512,12 +1320,18 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param scope Required. Scope for which the AuditScopeReport is required. Must be of format
-   *     resource_type/resource_identifier Eg: projects/{project}/locations/{location},
-   *     folders/{folder}/locations/{location}
-   * @param complianceStandard Required. Compliance Standard against which the Scope Report must be
-   *     generated. Eg: FEDRAMP_MODERATE
-   * @param reportFormat Required. The format in which the Scope report bytes should be returned.
+   * @param scope Required. Project or folder that the audit scope report is generated for, in one
+   *     of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @param complianceStandard Optional. Deprecated. The standard (industry or regulatory
+   *     requirements) that the audit scope report is run against.
+   *     <p>Use the `compliance_framework` field instead.
+   * @param reportFormat Required. Format for the audit scope report.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AuditScopeReport generateAuditScopeReport(
@@ -535,8 +1349,15 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a demo report highlighting different responsibilities (Google/Customer/ shared)
-   * required to be fulfilled for the customer's workload to be compliant with the given standard.
+   * Generates an audit scope report for the given standard.
+   *
+   * <p>The report includes the following:
+   *
+   * <ul>
+   *   <li>The technical attributes and constraints that Audit Manager uses to verify your
+   *       compliance with a framework.
+   *   <li>A list of Google Cloud services and resources that are within the scope of the framework.
+   * </ul>
    *
    * <p>Sample code:
    *
@@ -545,13 +1366,15 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditScopeReportRequest request =
    *       GenerateAuditScopeReportRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .setComplianceStandard("complianceStandard-1534269448")
    *           .setComplianceFramework("complianceFramework-1808314333")
+   *           .setValidateOnly(true)
+   *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
    *           .build();
    *   AuditScopeReport response = auditManagerClient.generateAuditScopeReport(request);
    * }
@@ -566,8 +1389,22 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a demo report highlighting different responsibilities (Google/Customer/ shared)
-   * required to be fulfilled for the customer's workload to be compliant with the given standard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateAuditScopeReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Generates an audit scope report for the given standard.
+   *
+   * <p>The report includes the following:
+   *
+   * <ul>
+   *   <li>The technical attributes and constraints that Audit Manager uses to verify your
+   *       compliance with a framework.
+   *   <li>A list of Google Cloud services and resources that are within the scope of the framework.
+   * </ul>
    *
    * <p>Sample code:
    *
@@ -576,13 +1413,15 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditScopeReportRequest request =
    *       GenerateAuditScopeReportRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .setComplianceStandard("complianceStandard-1534269448")
    *           .setComplianceFramework("complianceFramework-1808314333")
+   *           .setValidateOnly(true)
+   *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
    *           .build();
    *   ApiFuture<AuditScopeReport> future =
    *       auditManagerClient.generateAuditScopeReportCallable().futureCall(request);
@@ -598,8 +1437,18 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register the Audit Report generation requests and returns the OperationId using which the
-   * customer can track the report generation progress.
+   * Registers audit report generation requests. This method returns the operation identifier that
+   * you can use to track the report generation progress.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -608,7 +1457,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String scope = "scope109264468";
    *   String gcsUri = "gcsUri-1251224875";
@@ -622,16 +1471,19 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param scope Required. Scope for which the AuditScopeReport is required. Must be of format
-   *     resource_type/resource_identifier Eg: projects/{project}/locations/{location},
-   *     folders/{folder}/locations/{location}
-   * @param gcsUri Destination Cloud storage bucket where report and evidence must be uploaded. The
-   *     Cloud storage bucket provided here must be selected among the buckets entered during the
-   *     enrollment process.
-   * @param complianceStandard Required. Compliance Standard against which the Scope Report must be
-   *     generated. Eg: FEDRAMP_MODERATE
-   * @param reportFormat Required. The format in which the audit report should be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   * @param scope Required. Organization, folder, or project that the audit applies to, in one of
+   *     the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
+   * @param gcsUri URL for the Cloud Storage bucket where the report and evidence is uploaded. You
+   *     must select a bucket that was provided during the enrollment process.
+   * @param complianceStandard Optional. Deprecated. Compliance standard for the audit report.
+   *     <p>Use the `compliance_framework` field instead.
+   * @param reportFormat Required. Format for the audit report.
    */
   public final OperationFuture<AuditReport, OperationMetadata> generateAuditReportAsync(
       String scope,
@@ -650,8 +1502,18 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register the Audit Report generation requests and returns the OperationId using which the
-   * customer can track the report generation progress.
+   * Registers audit report generation requests. This method returns the operation identifier that
+   * you can use to track the report generation progress.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -660,20 +1522,22 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditReportRequest request =
    *       GenerateAuditReportRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .setComplianceStandard("complianceStandard-1534269448")
    *           .setComplianceFramework("complianceFramework-1808314333")
+   *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+   *           .setValidateOnly(true)
+   *           .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
    *           .build();
    *   AuditReport response = auditManagerClient.generateAuditReportAsync(request).get();
    * }
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AuditReport, OperationMetadata> generateAuditReportAsync(
       GenerateAuditReportRequest request) {
@@ -682,8 +1546,17 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register the Audit Report generation requests and returns the OperationId using which the
-   * customer can track the report generation progress.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code generateAuditReportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AuditManagerSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers audit report generation requests. This method returns the operation identifier
+   * that you can use to track the report generation progress.
    *
    * <p>Sample code:
    *
@@ -692,13 +1565,16 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditReportRequest request =
    *       GenerateAuditReportRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .setComplianceStandard("complianceStandard-1534269448")
    *           .setComplianceFramework("complianceFramework-1808314333")
+   *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+   *           .setValidateOnly(true)
+   *           .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
    *           .build();
    *   OperationFuture<AuditReport, OperationMetadata> future =
    *       auditManagerClient.generateAuditReportOperationCallable().futureCall(request);
@@ -714,8 +1590,16 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register the Audit Report generation requests and returns the OperationId using which the
-   * customer can track the report generation progress.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code generateAuditReportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AuditManagerSettings}.
+   *
+   * <p>Registers audit report generation requests. This method returns the operation identifier
+   * that you can use to track the report generation progress.
    *
    * <p>Sample code:
    *
@@ -724,13 +1608,16 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditReportRequest request =
    *       GenerateAuditReportRequest.newBuilder()
    *           .setScope("scope109264468")
    *           .setComplianceStandard("complianceStandard-1534269448")
    *           .setComplianceFramework("complianceFramework-1808314333")
+   *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
+   *           .setValidateOnly(true)
+   *           .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
    *           .build();
    *   ApiFuture<Operation> future =
    *       auditManagerClient.generateAuditReportCallable().futureCall(request);
@@ -745,7 +1632,8 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit reports in the selected parent scope
+   * Lists the audit reports for the organization, folder, or project that you specify as the parent
+   * scope.
    *
    * <p>Sample code:
    *
@@ -754,7 +1642,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollmentStatusScopeName parent =
    *       EnrollmentStatusScopeName.ofOrganizationLocationName("[ORGANIZATION]", "[LOCATION]");
@@ -764,10 +1652,18 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent scope for which to list the reports.
+   * @param parent Required. Parent organization, folder, or project to list reports for, in one of
+   *     the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAuditReportsPagedResponse listAuditReports(EnrollmentStatusScopeName parent) {
+  public final ListAuditReportsPagedResponse listAuditReports(
+      @Nullable EnrollmentStatusScopeName parent) {
     ListAuditReportsRequest request =
         ListAuditReportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -777,7 +1673,8 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit reports in the selected parent scope
+   * Lists the audit reports for the organization, folder, or project that you specify as the parent
+   * scope.
    *
    * <p>Sample code:
    *
@@ -786,7 +1683,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AuditReport element : auditManagerClient.listAuditReports(parent).iterateAll()) {
@@ -795,10 +1692,17 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent scope for which to list the reports.
+   * @param parent Required. Parent organization, folder, or project to list reports for, in one of
+   *     the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAuditReportsPagedResponse listAuditReports(LocationName parent) {
+  public final ListAuditReportsPagedResponse listAuditReports(@Nullable LocationName parent) {
     ListAuditReportsRequest request =
         ListAuditReportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -808,7 +1712,8 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit reports in the selected parent scope
+   * Lists the audit reports for the organization, folder, or project that you specify as the parent
+   * scope.
    *
    * <p>Sample code:
    *
@@ -817,7 +1722,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AuditReport element : auditManagerClient.listAuditReports(parent).iterateAll()) {
@@ -826,7 +1731,14 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent scope for which to list the reports.
+   * @param parent Required. Parent organization, folder, or project to list reports for, in one of
+   *     the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}`
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListAuditReportsPagedResponse listAuditReports(String parent) {
@@ -837,7 +1749,8 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit reports in the selected parent scope
+   * Lists the audit reports for the organization, folder, or project that you specify as the parent
+   * scope.
    *
    * <p>Sample code:
    *
@@ -846,7 +1759,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditReportsRequest request =
    *       ListAuditReportsRequest.newBuilder()
@@ -869,7 +1782,8 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit reports in the selected parent scope
+   * Lists the audit reports for the organization, folder, or project that you specify as the parent
+   * scope.
    *
    * <p>Sample code:
    *
@@ -878,7 +1792,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditReportsRequest request =
    *       ListAuditReportsRequest.newBuilder()
@@ -902,7 +1816,15 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit reports in the selected parent scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAuditReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Lists the audit reports for the organization, folder, or project that you specify as the
+   * parent scope.
    *
    * <p>Sample code:
    *
@@ -911,7 +1833,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditReportsRequest request =
    *       ListAuditReportsRequest.newBuilder()
@@ -942,7 +1864,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the overall audit report
+   * Gets the full metadata and findings for an audit report.
    *
    * <p>Sample code:
    *
@@ -951,7 +1873,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   AuditReportName name =
    *       AuditReportName.ofFolderLocationAuditReportName(
@@ -960,12 +1882,16 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param name Required. Format
-   *     projects/{project}/locations/{location}/auditReports/{audit_report},
-   *     folders/{folder}/locations/{location}/auditReports/{audit_report}
+   * @param name Required. Name of the audit report, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}/auditReports/{audit_report}`
+   *       <li>`folders/{folder}/locations/{location}/auditReports/{audit_report}`
+   *       <li>`organizations/{organization}/locations/{location}/auditReports/{audit_report}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AuditReport getAuditReport(AuditReportName name) {
+  public final AuditReport getAuditReport(@Nullable AuditReportName name) {
     GetAuditReportRequest request =
         GetAuditReportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAuditReport(request);
@@ -973,7 +1899,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the overall audit report
+   * Gets the full metadata and findings for an audit report.
    *
    * <p>Sample code:
    *
@@ -982,7 +1908,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String name =
    *       AuditReportName.ofProjectLocationAuditReportName(
@@ -992,9 +1918,13 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param name Required. Format
-   *     projects/{project}/locations/{location}/auditReports/{audit_report},
-   *     folders/{folder}/locations/{location}/auditReports/{audit_report}
+   * @param name Required. Name of the audit report, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}/auditReports/{audit_report}`
+   *       <li>`folders/{folder}/locations/{location}/auditReports/{audit_report}`
+   *       <li>`organizations/{organization}/locations/{location}/auditReports/{audit_report}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AuditReport getAuditReport(String name) {
@@ -1004,7 +1934,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the overall audit report
+   * Gets the full metadata and findings for an audit report.
    *
    * <p>Sample code:
    *
@@ -1013,7 +1943,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetAuditReportRequest request =
    *       GetAuditReportRequest.newBuilder()
@@ -1035,7 +1965,13 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the overall audit report
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAuditReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AuditManagerSettings}.
+   *
+   * <p>Gets the full metadata and findings for an audit report.
    *
    * <p>Sample code:
    *
@@ -1044,7 +1980,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetAuditReportRequest request =
    *       GetAuditReportRequest.newBuilder()
@@ -1066,7 +2002,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a resource along with its enrollment status.
+   * Gets a resource and its enrollment status.
    *
    * <p>Sample code:
    *
@@ -1075,7 +2011,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ResourceEnrollmentStatusName name =
    *       ResourceEnrollmentStatusName.ofProjectLocationResourceEnrollmentStatusName(
@@ -1084,14 +2020,17 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param name Required. Format
-   *     folders/{folder}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status},
-   *     projects/{project}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status},
-   *     organizations/{organization}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}
+   * @param name Required. Name of the resource enrollment status, in one of the following formats:
+   *     <ul>
+   *       <li>`folders/{folder}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}`
+   *       <li>`projects/{project}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}`
+   *       <li>`organizations/{organization}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ResourceEnrollmentStatus getResourceEnrollmentStatus(
-      ResourceEnrollmentStatusName name) {
+      @Nullable ResourceEnrollmentStatusName name) {
     GetResourceEnrollmentStatusRequest request =
         GetResourceEnrollmentStatusRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1101,7 +2040,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a resource along with its enrollment status.
+   * Gets a resource and its enrollment status.
    *
    * <p>Sample code:
    *
@@ -1110,7 +2049,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String name =
    *       ResourceEnrollmentStatusName.ofFolderLocationResourceEnrollmentStatusName(
@@ -1120,10 +2059,13 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param name Required. Format
-   *     folders/{folder}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status},
-   *     projects/{project}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status},
-   *     organizations/{organization}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}
+   * @param name Required. Name of the resource enrollment status, in one of the following formats:
+   *     <ul>
+   *       <li>`folders/{folder}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}`
+   *       <li>`projects/{project}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}`
+   *       <li>`organizations/{organization}/locations/{location}/resourceEnrollmentStatuses/{resource_enrollment_status}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ResourceEnrollmentStatus getResourceEnrollmentStatus(String name) {
@@ -1134,7 +2076,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a resource along with its enrollment status.
+   * Gets a resource and its enrollment status.
    *
    * <p>Sample code:
    *
@@ -1143,7 +2085,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetResourceEnrollmentStatusRequest request =
    *       GetResourceEnrollmentStatusRequest.newBuilder()
@@ -1166,7 +2108,14 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a resource along with its enrollment status.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getResourceEnrollmentStatus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Gets a resource and its enrollment status.
    *
    * <p>Sample code:
    *
@@ -1175,7 +2124,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetResourceEnrollmentStatusRequest request =
    *       GetResourceEnrollmentStatusRequest.newBuilder()
@@ -1198,7 +2147,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all resources under the parent along with their enrollment.
+   * Lists all the folders and projects in an organization or folder, along with their enrollments.
    *
    * <p>Sample code:
    *
@@ -1207,7 +2156,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollmentStatusScopeName parent =
    *       EnrollmentStatusScopeName.ofOrganizationLocationName("[ORGANIZATION]", "[LOCATION]");
@@ -1218,12 +2167,17 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent scope for which the list of resources with enrollments are
-   *     required.
+   * @param parent Required. Parent organization or folder to list enrollment statuses for, in one
+   *     of the following formats:
+   *     <ul>
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListResourceEnrollmentStatusesPagedResponse listResourceEnrollmentStatuses(
-      EnrollmentStatusScopeName parent) {
+      @Nullable EnrollmentStatusScopeName parent) {
     ListResourceEnrollmentStatusesRequest request =
         ListResourceEnrollmentStatusesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1233,7 +2187,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all resources under the parent along with their enrollment.
+   * Lists all the folders and projects in an organization or folder, along with their enrollments.
    *
    * <p>Sample code:
    *
@@ -1242,7 +2196,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent =
    *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]").toString();
@@ -1253,8 +2207,13 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent scope for which the list of resources with enrollments are
-   *     required.
+   * @param parent Required. Parent organization or folder to list enrollment statuses for, in one
+   *     of the following formats:
+   *     <ul>
+   *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListResourceEnrollmentStatusesPagedResponse listResourceEnrollmentStatuses(
@@ -1266,7 +2225,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all resources under the parent along with their enrollment.
+   * Lists all the folders and projects in an organization or folder, along with their enrollments.
    *
    * <p>Sample code:
    *
@@ -1275,7 +2234,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListResourceEnrollmentStatusesRequest request =
    *       ListResourceEnrollmentStatusesRequest.newBuilder()
@@ -1303,7 +2262,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all resources under the parent along with their enrollment.
+   * Lists all the folders and projects in an organization or folder, along with their enrollments.
    *
    * <p>Sample code:
    *
@@ -1312,7 +2271,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListResourceEnrollmentStatusesRequest request =
    *       ListResourceEnrollmentStatusesRequest.newBuilder()
@@ -1340,7 +2299,15 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all resources under the parent along with their enrollment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listResourceEnrollmentStatuses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Lists all the folders and projects in an organization or folder, along with their
+   * enrollments.
    *
    * <p>Sample code:
    *
@@ -1349,7 +2316,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListResourceEnrollmentStatusesRequest request =
    *       ListResourceEnrollmentStatusesRequest.newBuilder()
@@ -1384,7 +2351,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets controls needed to be implemented to be compliant to a standard.
+   * Lists the controls that you must implement to become compliant to a regulatory standard.
    *
    * <p>Sample code:
    *
@@ -1393,7 +2360,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   StandardName parent =
    *       StandardName.ofOrganizationLocationStandardName(
@@ -1404,11 +2371,16 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Format projects/{project}/locations/{location}/standards/{standard},
-   *     folders/{folder}/locations/{location}/standards/{standard}
+   * @param parent Required. Standard to list controls for, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}/standards/{standard}`
+   *       <li>`folders/{folder}/locations/{location}/standards/{standard}`
+   *       <li>`organizations/{organization}/locations/{location}/standards/{standard}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListControlsPagedResponse listControls(StandardName parent) {
+  public final ListControlsPagedResponse listControls(@Nullable StandardName parent) {
     ListControlsRequest request =
         ListControlsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1418,7 +2390,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets controls needed to be implemented to be compliant to a standard.
+   * Lists the controls that you must implement to become compliant to a regulatory standard.
    *
    * <p>Sample code:
    *
@@ -1427,7 +2399,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent =
    *       StandardName.ofProjectLocationStandardName("[PROJECT]", "[LOCATION]", "[STANDARD]")
@@ -1438,8 +2410,13 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Format projects/{project}/locations/{location}/standards/{standard},
-   *     folders/{folder}/locations/{location}/standards/{standard}
+   * @param parent Required. Standard to list controls for, in one of the following formats:
+   *     <ul>
+   *       <li>`projects/{project}/locations/{location}/standards/{standard}`
+   *       <li>`folders/{folder}/locations/{location}/standards/{standard}`
+   *       <li>`organizations/{organization}/locations/{location}/standards/{standard}`
+   *     </ul>
+   *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListControlsPagedResponse listControls(String parent) {
@@ -1449,7 +2426,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets controls needed to be implemented to be compliant to a standard.
+   * Lists the controls that you must implement to become compliant to a regulatory standard.
    *
    * <p>Sample code:
    *
@@ -1458,7 +2435,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -1484,7 +2461,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets controls needed to be implemented to be compliant to a standard.
+   * Lists the controls that you must implement to become compliant to a regulatory standard.
    *
    * <p>Sample code:
    *
@@ -1493,7 +2470,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -1520,7 +2497,14 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets controls needed to be implemented to be compliant to a standard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listControls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Lists the controls that you must implement to become compliant to a regulatory standard.
    *
    * <p>Sample code:
    *
@@ -1529,7 +2513,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -1561,13 +2545,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
-   *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * Download multiple compliance documents in a single zip file.
    *
    * <p>Sample code:
    *
@@ -1576,7 +2554,125 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   String name = "name3373707";
+   *   String certificationFramework = "certificationFramework1283812964";
+   *   DownloadCertificationsResponse response =
+   *       auditManagerClient.downloadCertifications(name, certificationFramework);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The name of the organization, folder, or project that you want to
+   *     download compliance documents for. Supported formats include:
+   *     `organizations/{organization}/locations/global` `folders/{folder}/locations/global`
+   *     `projects/{project}/locations/global`
+   * @param certificationFramework Required. The certification framework to download. Supported
+   *     values: `fedramp-20x-class-b`. Values are case-insensitive. Unsupported values return an
+   *     `INVALID_ARGUMENT` error.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DownloadCertificationsResponse downloadCertifications(
+      String name, String certificationFramework) {
+    DownloadCertificationsRequest request =
+        DownloadCertificationsRequest.newBuilder()
+            .setName(name)
+            .setCertificationFramework(certificationFramework)
+            .build();
+    return downloadCertifications(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Download multiple compliance documents in a single zip file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   DownloadCertificationsRequest request =
+   *       DownloadCertificationsRequest.newBuilder()
+   *           .setName("name3373707")
+   *           .setCertificationFramework("certificationFramework1283812964")
+   *           .build();
+   *   DownloadCertificationsResponse response = auditManagerClient.downloadCertifications(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DownloadCertificationsResponse downloadCertifications(
+      DownloadCertificationsRequest request) {
+    return downloadCertificationsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code downloadCertifications(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
+   *
+   * <p>Download multiple compliance documents in a single zip file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
+   *   DownloadCertificationsRequest request =
+   *       DownloadCertificationsRequest.newBuilder()
+   *           .setName("name3373707")
+   *           .setCertificationFramework("certificationFramework1283812964")
+   *           .build();
+   *   ApiFuture<DownloadCertificationsResponse> future =
+   *       auditManagerClient.downloadCertificationsCallable().futureCall(request);
+   *   // Do something.
+   *   DownloadCertificationsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DownloadCertificationsRequest, DownloadCertificationsResponse>
+      downloadCertificationsCallable() {
+    return stub.downloadCertificationsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1600,13 +2696,19 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Lists information about the supported locations for this service.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1615,7 +2717,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1640,13 +2742,26 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditManagerSettings}.
    *
-   * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
-   * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
-   * /v1/projects/{project_id}/locations`. This may include publiclocations as well as private or
-   * other locations specifically visibleto the project.
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -1655,7 +2770,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1694,7 +2809,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = auditManagerClient.getLocation(request);
@@ -1710,7 +2825,13 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AuditManagerSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1719,7 +2840,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = auditManagerClient.getLocationCallable().futureCall(request);
@@ -1762,6 +2883,89 @@ public class AuditManagerClient implements BackgroundResource {
     return stub.awaitTermination(duration, unit);
   }
 
+  public static class ListAuditSchedulesPagedResponse
+      extends AbstractPagedListResponse<
+          ListAuditSchedulesRequest,
+          ListAuditSchedulesResponse,
+          AuditSchedule,
+          ListAuditSchedulesPage,
+          ListAuditSchedulesFixedSizeCollection> {
+
+    public static ApiFuture<ListAuditSchedulesPagedResponse> createAsync(
+        PageContext<ListAuditSchedulesRequest, ListAuditSchedulesResponse, AuditSchedule> context,
+        ApiFuture<ListAuditSchedulesResponse> futureResponse) {
+      ApiFuture<ListAuditSchedulesPage> futurePage =
+          ListAuditSchedulesPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new ListAuditSchedulesPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private ListAuditSchedulesPagedResponse(ListAuditSchedulesPage page) {
+      super(page, ListAuditSchedulesFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListAuditSchedulesPage
+      extends AbstractPage<
+          ListAuditSchedulesRequest,
+          ListAuditSchedulesResponse,
+          AuditSchedule,
+          ListAuditSchedulesPage> {
+
+    private ListAuditSchedulesPage(
+        @Nullable PageContext<ListAuditSchedulesRequest, ListAuditSchedulesResponse, AuditSchedule>
+            context,
+        @Nullable ListAuditSchedulesResponse response) {
+      super(context, response);
+    }
+
+    private static ListAuditSchedulesPage createEmptyPage() {
+      return new ListAuditSchedulesPage(null, null);
+    }
+
+    @Override
+    protected ListAuditSchedulesPage createPage(
+        @Nullable PageContext<ListAuditSchedulesRequest, ListAuditSchedulesResponse, AuditSchedule>
+            context,
+        @Nullable ListAuditSchedulesResponse response) {
+      return new ListAuditSchedulesPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListAuditSchedulesPage> createPageAsync(
+        @Nullable PageContext<ListAuditSchedulesRequest, ListAuditSchedulesResponse, AuditSchedule>
+            context,
+        ApiFuture<ListAuditSchedulesResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListAuditSchedulesFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListAuditSchedulesRequest,
+          ListAuditSchedulesResponse,
+          AuditSchedule,
+          ListAuditSchedulesPage,
+          ListAuditSchedulesFixedSizeCollection> {
+
+    private ListAuditSchedulesFixedSizeCollection(
+        @Nullable List<ListAuditSchedulesPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListAuditSchedulesFixedSizeCollection createEmptyCollection() {
+      return new ListAuditSchedulesFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListAuditSchedulesFixedSizeCollection createCollection(
+        @Nullable List<ListAuditSchedulesPage> pages, int collectionSize) {
+      return new ListAuditSchedulesFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
   public static class ListAuditReportsPagedResponse
       extends AbstractPagedListResponse<
           ListAuditReportsRequest,
@@ -1791,8 +2995,9 @@ public class AuditManagerClient implements BackgroundResource {
           ListAuditReportsRequest, ListAuditReportsResponse, AuditReport, ListAuditReportsPage> {
 
     private ListAuditReportsPage(
-        PageContext<ListAuditReportsRequest, ListAuditReportsResponse, AuditReport> context,
-        ListAuditReportsResponse response) {
+        @Nullable PageContext<ListAuditReportsRequest, ListAuditReportsResponse, AuditReport>
+            context,
+        @Nullable ListAuditReportsResponse response) {
       super(context, response);
     }
 
@@ -1802,14 +3007,16 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListAuditReportsPage createPage(
-        PageContext<ListAuditReportsRequest, ListAuditReportsResponse, AuditReport> context,
-        ListAuditReportsResponse response) {
+        @Nullable PageContext<ListAuditReportsRequest, ListAuditReportsResponse, AuditReport>
+            context,
+        @Nullable ListAuditReportsResponse response) {
       return new ListAuditReportsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAuditReportsPage> createPageAsync(
-        PageContext<ListAuditReportsRequest, ListAuditReportsResponse, AuditReport> context,
+        @Nullable PageContext<ListAuditReportsRequest, ListAuditReportsResponse, AuditReport>
+            context,
         ApiFuture<ListAuditReportsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1824,7 +3031,7 @@ public class AuditManagerClient implements BackgroundResource {
           ListAuditReportsFixedSizeCollection> {
 
     private ListAuditReportsFixedSizeCollection(
-        List<ListAuditReportsPage> pages, int collectionSize) {
+        @Nullable List<ListAuditReportsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1834,7 +3041,7 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListAuditReportsFixedSizeCollection createCollection(
-        List<ListAuditReportsPage> pages, int collectionSize) {
+        @Nullable List<ListAuditReportsPage> pages, int collectionSize) {
       return new ListAuditReportsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1876,12 +3083,13 @@ public class AuditManagerClient implements BackgroundResource {
           ListResourceEnrollmentStatusesPage> {
 
     private ListResourceEnrollmentStatusesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListResourceEnrollmentStatusesRequest,
                 ListResourceEnrollmentStatusesResponse,
                 ResourceEnrollmentStatus>
             context,
-        ListResourceEnrollmentStatusesResponse response) {
+        @Nullable ListResourceEnrollmentStatusesResponse response) {
       super(context, response);
     }
 
@@ -1891,18 +3099,20 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListResourceEnrollmentStatusesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListResourceEnrollmentStatusesRequest,
                 ListResourceEnrollmentStatusesResponse,
                 ResourceEnrollmentStatus>
             context,
-        ListResourceEnrollmentStatusesResponse response) {
+        @Nullable ListResourceEnrollmentStatusesResponse response) {
       return new ListResourceEnrollmentStatusesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListResourceEnrollmentStatusesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListResourceEnrollmentStatusesRequest,
                 ListResourceEnrollmentStatusesResponse,
                 ResourceEnrollmentStatus>
@@ -1921,7 +3131,7 @@ public class AuditManagerClient implements BackgroundResource {
           ListResourceEnrollmentStatusesFixedSizeCollection> {
 
     private ListResourceEnrollmentStatusesFixedSizeCollection(
-        List<ListResourceEnrollmentStatusesPage> pages, int collectionSize) {
+        @Nullable List<ListResourceEnrollmentStatusesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1931,7 +3141,7 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListResourceEnrollmentStatusesFixedSizeCollection createCollection(
-        List<ListResourceEnrollmentStatusesPage> pages, int collectionSize) {
+        @Nullable List<ListResourceEnrollmentStatusesPage> pages, int collectionSize) {
       return new ListResourceEnrollmentStatusesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1964,8 +3174,8 @@ public class AuditManagerClient implements BackgroundResource {
       extends AbstractPage<ListControlsRequest, ListControlsResponse, Control, ListControlsPage> {
 
     private ListControlsPage(
-        PageContext<ListControlsRequest, ListControlsResponse, Control> context,
-        ListControlsResponse response) {
+        @Nullable PageContext<ListControlsRequest, ListControlsResponse, Control> context,
+        @Nullable ListControlsResponse response) {
       super(context, response);
     }
 
@@ -1975,14 +3185,14 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListControlsPage createPage(
-        PageContext<ListControlsRequest, ListControlsResponse, Control> context,
-        ListControlsResponse response) {
+        @Nullable PageContext<ListControlsRequest, ListControlsResponse, Control> context,
+        @Nullable ListControlsResponse response) {
       return new ListControlsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListControlsPage> createPageAsync(
-        PageContext<ListControlsRequest, ListControlsResponse, Control> context,
+        @Nullable PageContext<ListControlsRequest, ListControlsResponse, Control> context,
         ApiFuture<ListControlsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1996,7 +3206,8 @@ public class AuditManagerClient implements BackgroundResource {
           ListControlsPage,
           ListControlsFixedSizeCollection> {
 
-    private ListControlsFixedSizeCollection(List<ListControlsPage> pages, int collectionSize) {
+    private ListControlsFixedSizeCollection(
+        @Nullable List<ListControlsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2006,7 +3217,7 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListControlsFixedSizeCollection createCollection(
-        List<ListControlsPage> pages, int collectionSize) {
+        @Nullable List<ListControlsPage> pages, int collectionSize) {
       return new ListControlsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2040,8 +3251,8 @@ public class AuditManagerClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2051,14 +3262,14 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2072,7 +3283,8 @@ public class AuditManagerClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2082,7 +3294,7 @@ public class AuditManagerClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

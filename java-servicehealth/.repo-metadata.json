@@ -12,6 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-servicehealth",
   "api_id": "servicehealth.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": true,
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1466723\u0026template=1161103",
   "rpc_documentation": "https://cloud.google.com/service-health/docs/reference/rpc"
 }

@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   List<OperatorQuery> queries = new ArrayList<>();
@@ -163,7 +164,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createOperatorAsync(CreateOperatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOperatorAsync(LocationName parent, Operator operator, String operatorId)
  *           <li><p> createOperatorAsync(String parent, Operator operator, String operatorId)
@@ -183,7 +184,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateOperatorAsync(UpdateOperatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOperatorAsync(Operator operator, FieldMask updateMask)
  *      </ul>
@@ -202,7 +203,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteOperatorAsync(DeleteOperatorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOperatorAsync(OperatorName name)
  *           <li><p> deleteOperatorAsync(String name)
@@ -261,7 +262,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAnalysisAsync(CreateAnalysisRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAnalysisAsync(ClusterName parent, Analysis analysis, String analysisId)
  *           <li><p> createAnalysisAsync(String parent, Analysis analysis, String analysisId)
@@ -281,7 +282,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAnalysisAsync(UpdateAnalysisRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAnalysisAsync(Analysis analysis, FieldMask updateMask)
  *      </ul>
@@ -300,7 +301,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAnalysisAsync(DeleteAnalysisRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAnalysisAsync(AnalysisName name)
  *           <li><p> deleteAnalysisAsync(String name)
@@ -359,7 +360,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createProcessAsync(CreateProcessRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createProcessAsync(ClusterName parent, Process process, String processId)
  *           <li><p> createProcessAsync(String parent, Process process, String processId)
@@ -379,7 +380,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateProcessAsync(UpdateProcessRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateProcessAsync(Process process, FieldMask updateMask)
  *      </ul>
@@ -398,7 +399,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteProcessAsync(DeleteProcessRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteProcessAsync(ProcessName name)
  *           <li><p> deleteProcessAsync(String name)
@@ -461,8 +462,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LiveVideoAnalyticsSettings to
  * create(). For example:
@@ -474,13 +476,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LiveVideoAnalyticsSettings liveVideoAnalyticsSettings =
  *     LiveVideoAnalyticsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LiveVideoAnalyticsClient liveVideoAnalyticsClient =
  *     LiveVideoAnalyticsClient.create(liveVideoAnalyticsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * liveVideoAnalyticsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -490,11 +495,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LiveVideoAnalyticsSettings liveVideoAnalyticsSettings =
  *     LiveVideoAnalyticsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LiveVideoAnalyticsClient liveVideoAnalyticsClient =
  *     LiveVideoAnalyticsClient.create(liveVideoAnalyticsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * liveVideoAnalyticsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -505,11 +513,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * LiveVideoAnalyticsSettings liveVideoAnalyticsSettings =
  *     LiveVideoAnalyticsSettings.newHttpJsonBuilder().build();
  * LiveVideoAnalyticsClient liveVideoAnalyticsClient =
  *     LiveVideoAnalyticsClient.create(liveVideoAnalyticsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * liveVideoAnalyticsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -517,7 +527,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LiveVideoAnalyticsClient implements BackgroundResource {
-  private final LiveVideoAnalyticsSettings settings;
+  private final @Nullable LiveVideoAnalyticsSettings settings;
   private final LiveVideoAnalyticsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -565,7 +575,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final LiveVideoAnalyticsSettings getSettings() {
+  public final @Nullable LiveVideoAnalyticsSettings getSettings() {
     return settings;
   }
 
@@ -601,7 +611,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Operator element : liveVideoAnalyticsClient.listPublicOperators(parent).iterateAll()) {
@@ -613,7 +623,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Parent value for ListPublicOperatorsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPublicOperatorsPagedResponse listPublicOperators(LocationName parent) {
+  public final ListPublicOperatorsPagedResponse listPublicOperators(@Nullable LocationName parent) {
     ListPublicOperatorsRequest request =
         ListPublicOperatorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -632,7 +642,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Operator element : liveVideoAnalyticsClient.listPublicOperators(parent).iterateAll()) {
@@ -661,7 +671,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListPublicOperatorsRequest request =
    *       ListPublicOperatorsRequest.newBuilder()
@@ -696,7 +706,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListPublicOperatorsRequest request =
    *       ListPublicOperatorsRequest.newBuilder()
@@ -722,7 +732,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ListPublicOperators returns all the operators in public registry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPublicOperators(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>ListPublicOperators returns all the operators in public registry.
    *
    * <p>Sample code:
    *
@@ -731,7 +748,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListPublicOperatorsRequest request =
    *       ListPublicOperatorsRequest.newBuilder()
@@ -773,7 +790,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<OperatorQuery> queries = new ArrayList<>();
@@ -787,7 +804,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ResolveOperatorInfoResponse resolveOperatorInfo(
-      LocationName parent, List<OperatorQuery> queries) {
+      @Nullable LocationName parent, List<OperatorQuery> queries) {
     ResolveOperatorInfoRequest request =
         ResolveOperatorInfoRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -807,7 +824,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<OperatorQuery> queries = new ArrayList<>();
@@ -838,7 +855,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ResolveOperatorInfoRequest request =
    *       ResolveOperatorInfoRequest.newBuilder()
@@ -858,7 +875,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ResolveOperatorInfo returns the operator information based on the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resolveOperatorInfo(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>ResolveOperatorInfo returns the operator information based on the request.
    *
    * <p>Sample code:
    *
@@ -867,7 +891,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ResolveOperatorInfoRequest request =
    *       ResolveOperatorInfoRequest.newBuilder()
@@ -897,7 +921,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Operator element : liveVideoAnalyticsClient.listOperators(parent).iterateAll()) {
@@ -909,7 +933,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Parent value for ListOperatorsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOperatorsPagedResponse listOperators(LocationName parent) {
+  public final ListOperatorsPagedResponse listOperators(@Nullable LocationName parent) {
     ListOperatorsRequest request =
         ListOperatorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -928,7 +952,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Operator element : liveVideoAnalyticsClient.listOperators(parent).iterateAll()) {
@@ -956,7 +980,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListOperatorsRequest request =
    *       ListOperatorsRequest.newBuilder()
@@ -990,7 +1014,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListOperatorsRequest request =
    *       ListOperatorsRequest.newBuilder()
@@ -1016,7 +1040,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Operators in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOperators(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Lists Operators in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1025,7 +1056,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListOperatorsRequest request =
    *       ListOperatorsRequest.newBuilder()
@@ -1066,7 +1097,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   OperatorName name = OperatorName.of("[PROJECT]", "[LOCATION]", "[OPERATOR]");
    *   Operator response = liveVideoAnalyticsClient.getOperator(name);
@@ -1076,7 +1107,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Operator getOperator(OperatorName name) {
+  public final Operator getOperator(@Nullable OperatorName name) {
     GetOperatorRequest request =
         GetOperatorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getOperator(request);
@@ -1093,7 +1124,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String name = OperatorName.of("[PROJECT]", "[LOCATION]", "[OPERATOR]").toString();
    *   Operator response = liveVideoAnalyticsClient.getOperator(name);
@@ -1119,7 +1150,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetOperatorRequest request =
    *       GetOperatorRequest.newBuilder()
@@ -1138,7 +1169,13 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Operator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOperator(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Gets details of a single Operator.
    *
    * <p>Sample code:
    *
@@ -1147,7 +1184,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetOperatorRequest request =
    *       GetOperatorRequest.newBuilder()
@@ -1168,6 +1205,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Operator in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1175,7 +1222,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Operator operator = Operator.newBuilder().build();
@@ -1188,10 +1235,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param operator Required. The resource being created.
    * @param operatorId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operator, OperationMetadata> createOperatorAsync(
-      LocationName parent, Operator operator, String operatorId) {
+      @Nullable LocationName parent, Operator operator, String operatorId) {
     CreateOperatorRequest request =
         CreateOperatorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1205,6 +1251,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Operator in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1212,7 +1268,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Operator operator = Operator.newBuilder().build();
@@ -1225,7 +1281,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param operator Required. The resource being created.
    * @param operatorId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operator, OperationMetadata> createOperatorAsync(
       String parent, Operator operator, String operatorId) {
@@ -1242,6 +1297,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Operator in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1249,7 +1314,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateOperatorRequest request =
    *       CreateOperatorRequest.newBuilder()
@@ -1263,7 +1328,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operator, OperationMetadata> createOperatorAsync(
       CreateOperatorRequest request) {
@@ -1272,7 +1336,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Operator in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOperatorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Operator in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1281,7 +1354,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateOperatorRequest request =
    *       CreateOperatorRequest.newBuilder()
@@ -1304,7 +1377,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Operator in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOperatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Creates a new Operator in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1313,7 +1394,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateOperatorRequest request =
    *       CreateOperatorRequest.newBuilder()
@@ -1337,6 +1418,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Operator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1344,7 +1435,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   Operator operator = Operator.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1357,7 +1448,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    *     Operator resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operator, OperationMetadata> updateOperatorAsync(
       Operator operator, FieldMask updateMask) {
@@ -1370,6 +1460,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Operator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1377,7 +1477,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateOperatorRequest request =
    *       UpdateOperatorRequest.newBuilder()
@@ -1390,7 +1490,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operator, OperationMetadata> updateOperatorAsync(
       UpdateOperatorRequest request) {
@@ -1399,7 +1498,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Operator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateOperatorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Operator.
    *
    * <p>Sample code:
    *
@@ -1408,7 +1516,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateOperatorRequest request =
    *       UpdateOperatorRequest.newBuilder()
@@ -1430,7 +1538,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Operator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateOperatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Updates the parameters of a single Operator.
    *
    * <p>Sample code:
    *
@@ -1439,7 +1555,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateOperatorRequest request =
    *       UpdateOperatorRequest.newBuilder()
@@ -1462,6 +1578,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Operator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1469,7 +1595,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   OperatorName name = OperatorName.of("[PROJECT]", "[LOCATION]", "[OPERATOR]");
    *   liveVideoAnalyticsClient.deleteOperatorAsync(name).get();
@@ -1477,9 +1603,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteOperatorAsync(OperatorName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteOperatorAsync(
+      @Nullable OperatorName name) {
     DeleteOperatorRequest request =
         DeleteOperatorRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteOperatorAsync(request);
@@ -1489,6 +1615,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Operator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1496,7 +1632,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String name = OperatorName.of("[PROJECT]", "[LOCATION]", "[OPERATOR]").toString();
    *   liveVideoAnalyticsClient.deleteOperatorAsync(name).get();
@@ -1504,7 +1640,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOperatorAsync(String name) {
     DeleteOperatorRequest request = DeleteOperatorRequest.newBuilder().setName(name).build();
@@ -1515,6 +1650,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Operator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1522,7 +1667,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteOperatorRequest request =
    *       DeleteOperatorRequest.newBuilder()
@@ -1534,7 +1679,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOperatorAsync(
       DeleteOperatorRequest request) {
@@ -1543,7 +1687,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Operator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOperatorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Operator.
    *
    * <p>Sample code:
    *
@@ -1552,7 +1705,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteOperatorRequest request =
    *       DeleteOperatorRequest.newBuilder()
@@ -1573,7 +1726,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Operator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOperatorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Deletes a single Operator.
    *
    * <p>Sample code:
    *
@@ -1582,7 +1743,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteOperatorRequest request =
    *       DeleteOperatorRequest.newBuilder()
@@ -1611,7 +1772,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ClusterName parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   for (Analysis element : liveVideoAnalyticsClient.listAnalyses(parent).iterateAll()) {
@@ -1623,7 +1784,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Parent value for ListAnalysesRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAnalysesPagedResponse listAnalyses(ClusterName parent) {
+  public final ListAnalysesPagedResponse listAnalyses(@Nullable ClusterName parent) {
     ListAnalysesRequest request =
         ListAnalysesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1642,7 +1803,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   for (Analysis element : liveVideoAnalyticsClient.listAnalyses(parent).iterateAll()) {
@@ -1670,7 +1831,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListAnalysesRequest request =
    *       ListAnalysesRequest.newBuilder()
@@ -1704,7 +1865,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListAnalysesRequest request =
    *       ListAnalysesRequest.newBuilder()
@@ -1730,7 +1891,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Analyses in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalyses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Lists Analyses in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1739,7 +1907,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListAnalysesRequest request =
    *       ListAnalysesRequest.newBuilder()
@@ -1780,7 +1948,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   AnalysisName name = AnalysisName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[ANALYSIS]");
    *   Analysis response = liveVideoAnalyticsClient.getAnalysis(name);
@@ -1790,7 +1958,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Analysis getAnalysis(AnalysisName name) {
+  public final Analysis getAnalysis(@Nullable AnalysisName name) {
     GetAnalysisRequest request =
         GetAnalysisRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAnalysis(request);
@@ -1807,7 +1975,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String name =
    *       AnalysisName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[ANALYSIS]").toString();
@@ -1834,7 +2002,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetAnalysisRequest request =
    *       GetAnalysisRequest.newBuilder()
@@ -1854,7 +2022,13 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnalysis(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Gets details of a single Analysis.
    *
    * <p>Sample code:
    *
@@ -1863,7 +2037,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetAnalysisRequest request =
    *       GetAnalysisRequest.newBuilder()
@@ -1885,6 +2059,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Analysis in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1892,7 +2076,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ClusterName parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   Analysis analysis = Analysis.newBuilder().build();
@@ -1905,10 +2089,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param analysis Required. The resource being created.
    * @param analysisId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, OperationMetadata> createAnalysisAsync(
-      ClusterName parent, Analysis analysis, String analysisId) {
+      @Nullable ClusterName parent, Analysis analysis, String analysisId) {
     CreateAnalysisRequest request =
         CreateAnalysisRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1922,6 +2105,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Analysis in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1929,7 +2122,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   Analysis analysis = Analysis.newBuilder().build();
@@ -1942,7 +2135,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param analysis Required. The resource being created.
    * @param analysisId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, OperationMetadata> createAnalysisAsync(
       String parent, Analysis analysis, String analysisId) {
@@ -1959,6 +2151,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Analysis in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1966,7 +2168,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateAnalysisRequest request =
    *       CreateAnalysisRequest.newBuilder()
@@ -1980,7 +2182,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, OperationMetadata> createAnalysisAsync(
       CreateAnalysisRequest request) {
@@ -1989,7 +2190,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Analysis in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAnalysisAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Analysis in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1998,7 +2208,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateAnalysisRequest request =
    *       CreateAnalysisRequest.newBuilder()
@@ -2021,7 +2231,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Analysis in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAnalysisAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Creates a new Analysis in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2030,7 +2248,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateAnalysisRequest request =
    *       CreateAnalysisRequest.newBuilder()
@@ -2054,6 +2272,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Analysis.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2061,7 +2289,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   Analysis analysis = Analysis.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2074,7 +2302,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    *     Analysis resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, OperationMetadata> updateAnalysisAsync(
       Analysis analysis, FieldMask updateMask) {
@@ -2087,6 +2314,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Analysis.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2094,7 +2331,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateAnalysisRequest request =
    *       UpdateAnalysisRequest.newBuilder()
@@ -2107,7 +2344,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, OperationMetadata> updateAnalysisAsync(
       UpdateAnalysisRequest request) {
@@ -2116,7 +2352,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAnalysisAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Analysis.
    *
    * <p>Sample code:
    *
@@ -2125,7 +2370,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateAnalysisRequest request =
    *       UpdateAnalysisRequest.newBuilder()
@@ -2147,7 +2392,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAnalysisAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Updates the parameters of a single Analysis.
    *
    * <p>Sample code:
    *
@@ -2156,7 +2409,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateAnalysisRequest request =
    *       UpdateAnalysisRequest.newBuilder()
@@ -2179,6 +2432,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Analysis.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2186,7 +2449,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   AnalysisName name = AnalysisName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[ANALYSIS]");
    *   liveVideoAnalyticsClient.deleteAnalysisAsync(name).get();
@@ -2194,9 +2457,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteAnalysisAsync(AnalysisName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteAnalysisAsync(
+      @Nullable AnalysisName name) {
     DeleteAnalysisRequest request =
         DeleteAnalysisRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteAnalysisAsync(request);
@@ -2206,6 +2469,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Analysis.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2213,7 +2486,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String name =
    *       AnalysisName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[ANALYSIS]").toString();
@@ -2222,7 +2495,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAnalysisAsync(String name) {
     DeleteAnalysisRequest request = DeleteAnalysisRequest.newBuilder().setName(name).build();
@@ -2233,6 +2505,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Analysis.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2240,7 +2522,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteAnalysisRequest request =
    *       DeleteAnalysisRequest.newBuilder()
@@ -2253,7 +2535,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAnalysisAsync(
       DeleteAnalysisRequest request) {
@@ -2262,7 +2543,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAnalysisAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Analysis.
    *
    * <p>Sample code:
    *
@@ -2271,7 +2561,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteAnalysisRequest request =
    *       DeleteAnalysisRequest.newBuilder()
@@ -2293,7 +2583,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAnalysisAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Deletes a single Analysis.
    *
    * <p>Sample code:
    *
@@ -2302,7 +2600,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteAnalysisRequest request =
    *       DeleteAnalysisRequest.newBuilder()
@@ -2332,7 +2630,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ClusterName parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   for (Process element : liveVideoAnalyticsClient.listProcesses(parent).iterateAll()) {
@@ -2344,7 +2642,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Parent value for ListProcessesRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListProcessesPagedResponse listProcesses(ClusterName parent) {
+  public final ListProcessesPagedResponse listProcesses(@Nullable ClusterName parent) {
     ListProcessesRequest request =
         ListProcessesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2363,7 +2661,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   for (Process element : liveVideoAnalyticsClient.listProcesses(parent).iterateAll()) {
@@ -2391,7 +2689,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListProcessesRequest request =
    *       ListProcessesRequest.newBuilder()
@@ -2425,7 +2723,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListProcessesRequest request =
    *       ListProcessesRequest.newBuilder()
@@ -2451,7 +2749,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Processes in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProcesses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Lists Processes in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2460,7 +2765,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListProcessesRequest request =
    *       ListProcessesRequest.newBuilder()
@@ -2501,7 +2806,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ProcessName name = ProcessName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[PROCESS]");
    *   Process response = liveVideoAnalyticsClient.getProcess(name);
@@ -2511,7 +2816,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Process getProcess(ProcessName name) {
+  public final Process getProcess(@Nullable ProcessName name) {
     GetProcessRequest request =
         GetProcessRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getProcess(request);
@@ -2528,7 +2833,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String name = ProcessName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[PROCESS]").toString();
    *   Process response = liveVideoAnalyticsClient.getProcess(name);
@@ -2554,7 +2859,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetProcessRequest request =
    *       GetProcessRequest.newBuilder()
@@ -2574,7 +2879,13 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProcess(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Gets details of a single Process.
    *
    * <p>Sample code:
    *
@@ -2583,7 +2894,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetProcessRequest request =
    *       GetProcessRequest.newBuilder()
@@ -2604,6 +2915,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Process in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2611,7 +2932,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ClusterName parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   Process process = Process.newBuilder().build();
@@ -2624,10 +2945,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param process Required. The resource being created.
    * @param processId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Process, OperationMetadata> createProcessAsync(
-      ClusterName parent, Process process, String processId) {
+      @Nullable ClusterName parent, Process process, String processId) {
     CreateProcessRequest request =
         CreateProcessRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2641,6 +2961,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Process in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2648,7 +2978,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   Process process = Process.newBuilder().build();
@@ -2661,7 +2991,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * @param parent Required. Value for parent.
    * @param process Required. The resource being created.
    * @param processId Required. Id of the requesting object.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Process, OperationMetadata> createProcessAsync(
       String parent, Process process, String processId) {
@@ -2678,6 +3007,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Creates a new Process in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2685,7 +3024,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateProcessRequest request =
    *       CreateProcessRequest.newBuilder()
@@ -2699,7 +3038,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Process, OperationMetadata> createProcessAsync(
       CreateProcessRequest request) {
@@ -2708,7 +3046,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Process in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createProcessAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Process in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2717,7 +3064,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateProcessRequest request =
    *       CreateProcessRequest.newBuilder()
@@ -2740,7 +3087,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Process in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createProcessAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Creates a new Process in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2749,7 +3104,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   CreateProcessRequest request =
    *       CreateProcessRequest.newBuilder()
@@ -2773,6 +3128,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2780,7 +3145,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   Process process = Process.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2793,7 +3158,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    *     Process resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Process, OperationMetadata> updateProcessAsync(
       Process process, FieldMask updateMask) {
@@ -2806,6 +3170,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2813,7 +3187,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateProcessRequest request =
    *       UpdateProcessRequest.newBuilder()
@@ -2826,7 +3200,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Process, OperationMetadata> updateProcessAsync(
       UpdateProcessRequest request) {
@@ -2835,7 +3208,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateProcessAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Process.
    *
    * <p>Sample code:
    *
@@ -2844,7 +3226,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateProcessRequest request =
    *       UpdateProcessRequest.newBuilder()
@@ -2866,7 +3248,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateProcessAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Updates the parameters of a single Process.
    *
    * <p>Sample code:
    *
@@ -2875,7 +3265,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   UpdateProcessRequest request =
    *       UpdateProcessRequest.newBuilder()
@@ -2898,6 +3288,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2905,7 +3305,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ProcessName name = ProcessName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[PROCESS]");
    *   liveVideoAnalyticsClient.deleteProcessAsync(name).get();
@@ -2913,9 +3313,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteProcessAsync(ProcessName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteProcessAsync(
+      @Nullable ProcessName name) {
     DeleteProcessRequest request =
         DeleteProcessRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteProcessAsync(request);
@@ -2925,6 +3325,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2932,7 +3342,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String name = ProcessName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]", "[PROCESS]").toString();
    *   liveVideoAnalyticsClient.deleteProcessAsync(name).get();
@@ -2940,7 +3350,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteProcessAsync(String name) {
     DeleteProcessRequest request = DeleteProcessRequest.newBuilder().setName(name).build();
@@ -2951,6 +3360,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Deletes a single Process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2958,7 +3377,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteProcessRequest request =
    *       DeleteProcessRequest.newBuilder()
@@ -2971,7 +3390,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteProcessAsync(
       DeleteProcessRequest request) {
@@ -2980,7 +3398,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteProcessAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Process.
    *
    * <p>Sample code:
    *
@@ -2989,7 +3416,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteProcessRequest request =
    *       DeleteProcessRequest.newBuilder()
@@ -3011,7 +3438,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Process.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteProcessAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Deletes a single Process.
    *
    * <p>Sample code:
    *
@@ -3020,7 +3455,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   DeleteProcessRequest request =
    *       DeleteProcessRequest.newBuilder()
@@ -3043,6 +3478,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Run all of the processes to "completion". Max time for each process is the LRO time limit.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3050,7 +3495,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ClusterName parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]");
    *   List<CreateProcessRequest> requests = new ArrayList<>();
@@ -3061,10 +3506,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    *
    * @param parent Required. The parent resource shared by all processes being created.
    * @param requests Required. The create process requests.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchRunProcessResponse, OperationMetadata> batchRunProcessAsync(
-      ClusterName parent, List<CreateProcessRequest> requests) {
+      @Nullable ClusterName parent, List<CreateProcessRequest> requests) {
     BatchRunProcessRequest request =
         BatchRunProcessRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3077,6 +3521,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Run all of the processes to "completion". Max time for each process is the LRO time limit.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3084,7 +3538,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   String parent = ClusterName.of("[PROJECT]", "[LOCATION]", "[CLUSTER]").toString();
    *   List<CreateProcessRequest> requests = new ArrayList<>();
@@ -3095,7 +3549,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    *
    * @param parent Required. The parent resource shared by all processes being created.
    * @param requests Required. The create process requests.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchRunProcessResponse, OperationMetadata> batchRunProcessAsync(
       String parent, List<CreateProcessRequest> requests) {
@@ -3108,6 +3561,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
   /**
    * Run all of the processes to "completion". Max time for each process is the LRO time limit.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3115,7 +3578,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   BatchRunProcessRequest request =
    *       BatchRunProcessRequest.newBuilder()
@@ -3130,7 +3593,6 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchRunProcessResponse, OperationMetadata> batchRunProcessAsync(
       BatchRunProcessRequest request) {
@@ -3139,7 +3601,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Run all of the processes to "completion". Max time for each process is the LRO time limit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchRunProcessAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Run all of the processes to "completion". Max time for each process is the LRO time limit.
    *
    * <p>Sample code:
    *
@@ -3148,7 +3619,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   BatchRunProcessRequest request =
    *       BatchRunProcessRequest.newBuilder()
@@ -3171,7 +3642,15 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Run all of the processes to "completion". Max time for each process is the LRO time limit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchRunProcessAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * LiveVideoAnalyticsSettings}.
+   *
+   * <p>Run all of the processes to "completion". Max time for each process is the LRO time limit.
    *
    * <p>Sample code:
    *
@@ -3180,7 +3659,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   BatchRunProcessRequest request =
    *       BatchRunProcessRequest.newBuilder()
@@ -3211,7 +3690,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3244,7 +3723,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3269,7 +3748,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -3278,7 +3764,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3318,7 +3804,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = liveVideoAnalyticsClient.getLocation(request);
@@ -3334,7 +3820,13 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LiveVideoAnalyticsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -3343,7 +3835,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LiveVideoAnalyticsClient liveVideoAnalyticsClient = LiveVideoAnalyticsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -3419,8 +3911,9 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListPublicOperatorsPage> {
 
     private ListPublicOperatorsPage(
-        PageContext<ListPublicOperatorsRequest, ListPublicOperatorsResponse, Operator> context,
-        ListPublicOperatorsResponse response) {
+        @Nullable PageContext<ListPublicOperatorsRequest, ListPublicOperatorsResponse, Operator>
+            context,
+        @Nullable ListPublicOperatorsResponse response) {
       super(context, response);
     }
 
@@ -3430,14 +3923,16 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListPublicOperatorsPage createPage(
-        PageContext<ListPublicOperatorsRequest, ListPublicOperatorsResponse, Operator> context,
-        ListPublicOperatorsResponse response) {
+        @Nullable PageContext<ListPublicOperatorsRequest, ListPublicOperatorsResponse, Operator>
+            context,
+        @Nullable ListPublicOperatorsResponse response) {
       return new ListPublicOperatorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPublicOperatorsPage> createPageAsync(
-        PageContext<ListPublicOperatorsRequest, ListPublicOperatorsResponse, Operator> context,
+        @Nullable PageContext<ListPublicOperatorsRequest, ListPublicOperatorsResponse, Operator>
+            context,
         ApiFuture<ListPublicOperatorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3452,7 +3947,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListPublicOperatorsFixedSizeCollection> {
 
     private ListPublicOperatorsFixedSizeCollection(
-        List<ListPublicOperatorsPage> pages, int collectionSize) {
+        @Nullable List<ListPublicOperatorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3462,7 +3957,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListPublicOperatorsFixedSizeCollection createCollection(
-        List<ListPublicOperatorsPage> pages, int collectionSize) {
+        @Nullable List<ListPublicOperatorsPage> pages, int collectionSize) {
       return new ListPublicOperatorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3496,8 +3991,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListOperatorsRequest, ListOperatorsResponse, Operator, ListOperatorsPage> {
 
     private ListOperatorsPage(
-        PageContext<ListOperatorsRequest, ListOperatorsResponse, Operator> context,
-        ListOperatorsResponse response) {
+        @Nullable PageContext<ListOperatorsRequest, ListOperatorsResponse, Operator> context,
+        @Nullable ListOperatorsResponse response) {
       super(context, response);
     }
 
@@ -3507,14 +4002,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListOperatorsPage createPage(
-        PageContext<ListOperatorsRequest, ListOperatorsResponse, Operator> context,
-        ListOperatorsResponse response) {
+        @Nullable PageContext<ListOperatorsRequest, ListOperatorsResponse, Operator> context,
+        @Nullable ListOperatorsResponse response) {
       return new ListOperatorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOperatorsPage> createPageAsync(
-        PageContext<ListOperatorsRequest, ListOperatorsResponse, Operator> context,
+        @Nullable PageContext<ListOperatorsRequest, ListOperatorsResponse, Operator> context,
         ApiFuture<ListOperatorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3528,7 +4023,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListOperatorsPage,
           ListOperatorsFixedSizeCollection> {
 
-    private ListOperatorsFixedSizeCollection(List<ListOperatorsPage> pages, int collectionSize) {
+    private ListOperatorsFixedSizeCollection(
+        @Nullable List<ListOperatorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3538,7 +4034,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListOperatorsFixedSizeCollection createCollection(
-        List<ListOperatorsPage> pages, int collectionSize) {
+        @Nullable List<ListOperatorsPage> pages, int collectionSize) {
       return new ListOperatorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3571,8 +4067,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
       extends AbstractPage<ListAnalysesRequest, ListAnalysesResponse, Analysis, ListAnalysesPage> {
 
     private ListAnalysesPage(
-        PageContext<ListAnalysesRequest, ListAnalysesResponse, Analysis> context,
-        ListAnalysesResponse response) {
+        @Nullable PageContext<ListAnalysesRequest, ListAnalysesResponse, Analysis> context,
+        @Nullable ListAnalysesResponse response) {
       super(context, response);
     }
 
@@ -3582,14 +4078,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListAnalysesPage createPage(
-        PageContext<ListAnalysesRequest, ListAnalysesResponse, Analysis> context,
-        ListAnalysesResponse response) {
+        @Nullable PageContext<ListAnalysesRequest, ListAnalysesResponse, Analysis> context,
+        @Nullable ListAnalysesResponse response) {
       return new ListAnalysesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAnalysesPage> createPageAsync(
-        PageContext<ListAnalysesRequest, ListAnalysesResponse, Analysis> context,
+        @Nullable PageContext<ListAnalysesRequest, ListAnalysesResponse, Analysis> context,
         ApiFuture<ListAnalysesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3603,7 +4099,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListAnalysesPage,
           ListAnalysesFixedSizeCollection> {
 
-    private ListAnalysesFixedSizeCollection(List<ListAnalysesPage> pages, int collectionSize) {
+    private ListAnalysesFixedSizeCollection(
+        @Nullable List<ListAnalysesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3613,7 +4110,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListAnalysesFixedSizeCollection createCollection(
-        List<ListAnalysesPage> pages, int collectionSize) {
+        @Nullable List<ListAnalysesPage> pages, int collectionSize) {
       return new ListAnalysesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3647,8 +4144,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListProcessesRequest, ListProcessesResponse, Process, ListProcessesPage> {
 
     private ListProcessesPage(
-        PageContext<ListProcessesRequest, ListProcessesResponse, Process> context,
-        ListProcessesResponse response) {
+        @Nullable PageContext<ListProcessesRequest, ListProcessesResponse, Process> context,
+        @Nullable ListProcessesResponse response) {
       super(context, response);
     }
 
@@ -3658,14 +4155,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListProcessesPage createPage(
-        PageContext<ListProcessesRequest, ListProcessesResponse, Process> context,
-        ListProcessesResponse response) {
+        @Nullable PageContext<ListProcessesRequest, ListProcessesResponse, Process> context,
+        @Nullable ListProcessesResponse response) {
       return new ListProcessesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProcessesPage> createPageAsync(
-        PageContext<ListProcessesRequest, ListProcessesResponse, Process> context,
+        @Nullable PageContext<ListProcessesRequest, ListProcessesResponse, Process> context,
         ApiFuture<ListProcessesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3679,7 +4176,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListProcessesPage,
           ListProcessesFixedSizeCollection> {
 
-    private ListProcessesFixedSizeCollection(List<ListProcessesPage> pages, int collectionSize) {
+    private ListProcessesFixedSizeCollection(
+        @Nullable List<ListProcessesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3689,7 +4187,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListProcessesFixedSizeCollection createCollection(
-        List<ListProcessesPage> pages, int collectionSize) {
+        @Nullable List<ListProcessesPage> pages, int collectionSize) {
       return new ListProcessesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -3723,8 +4221,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -3734,14 +4232,14 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -3755,7 +4253,8 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -3765,7 +4264,7 @@ public class LiveVideoAnalyticsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

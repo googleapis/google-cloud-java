@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -48,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
  *   CreateScanConfigRequest request =
  *       CreateScanConfigRequest.newBuilder()
@@ -261,8 +262,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WebSecurityScannerSettings to
  * create(). For example:
@@ -274,13 +276,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WebSecurityScannerSettings webSecurityScannerSettings =
  *     WebSecurityScannerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WebSecurityScannerClient webSecurityScannerClient =
  *     WebSecurityScannerClient.create(webSecurityScannerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webSecurityScannerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -290,11 +295,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WebSecurityScannerSettings webSecurityScannerSettings =
  *     WebSecurityScannerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WebSecurityScannerClient webSecurityScannerClient =
  *     WebSecurityScannerClient.create(webSecurityScannerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webSecurityScannerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -305,11 +313,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WebSecurityScannerSettings webSecurityScannerSettings =
  *     WebSecurityScannerSettings.newHttpJsonBuilder().build();
  * WebSecurityScannerClient webSecurityScannerClient =
  *     WebSecurityScannerClient.create(webSecurityScannerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webSecurityScannerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -317,7 +327,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class WebSecurityScannerClient implements BackgroundResource {
-  private final WebSecurityScannerSettings settings;
+  private final @Nullable WebSecurityScannerSettings settings;
   private final WebSecurityScannerStub stub;
 
   /** Constructs an instance of WebSecurityScannerClient with default settings. */
@@ -357,7 +367,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final WebSecurityScannerSettings getSettings() {
+  public final @Nullable WebSecurityScannerSettings getSettings() {
     return settings;
   }
 
@@ -376,7 +386,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   CreateScanConfigRequest request =
    *       CreateScanConfigRequest.newBuilder()
@@ -396,7 +406,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createScanConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Creates a new ScanConfig.
    *
    * <p>Sample code:
    *
@@ -405,7 +422,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   CreateScanConfigRequest request =
    *       CreateScanConfigRequest.newBuilder()
@@ -434,7 +451,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   DeleteScanConfigRequest request =
    *       DeleteScanConfigRequest.newBuilder().setName("name3373707").build();
@@ -451,7 +468,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing ScanConfig and its child resources.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteScanConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Deletes an existing ScanConfig and its child resources.
    *
    * <p>Sample code:
    *
@@ -460,7 +484,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   DeleteScanConfigRequest request =
    *       DeleteScanConfigRequest.newBuilder().setName("name3373707").build();
@@ -486,7 +510,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   GetScanConfigRequest request =
    *       GetScanConfigRequest.newBuilder().setName("name3373707").build();
@@ -503,7 +527,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScanConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Gets a ScanConfig.
    *
    * <p>Sample code:
    *
@@ -512,7 +542,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   GetScanConfigRequest request =
    *       GetScanConfigRequest.newBuilder().setName("name3373707").build();
@@ -538,7 +568,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListScanConfigsRequest request =
    *       ListScanConfigsRequest.newBuilder()
@@ -570,7 +600,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListScanConfigsRequest request =
    *       ListScanConfigsRequest.newBuilder()
@@ -594,7 +624,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ScanConfigs under a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScanConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Lists ScanConfigs under a given project.
    *
    * <p>Sample code:
    *
@@ -603,7 +640,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListScanConfigsRequest request =
    *       ListScanConfigsRequest.newBuilder()
@@ -643,7 +680,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   UpdateScanConfigRequest request =
    *       UpdateScanConfigRequest.newBuilder()
@@ -663,7 +700,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ScanConfig. This method support partial update of a ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateScanConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Updates a ScanConfig. This method support partial update of a ScanConfig.
    *
    * <p>Sample code:
    *
@@ -672,7 +716,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   UpdateScanConfigRequest request =
    *       UpdateScanConfigRequest.newBuilder()
@@ -701,7 +745,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   StartScanRunRequest request = StartScanRunRequest.newBuilder().setName("name3373707").build();
    *   ScanRun response = webSecurityScannerClient.startScanRun(request);
@@ -717,7 +761,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Start a ScanRun according to the given ScanConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startScanRun(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Start a ScanRun according to the given ScanConfig.
    *
    * <p>Sample code:
    *
@@ -726,7 +776,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   StartScanRunRequest request = StartScanRunRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<ScanRun> future =
@@ -751,7 +801,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   GetScanRunRequest request = GetScanRunRequest.newBuilder().setName("name3373707").build();
    *   ScanRun response = webSecurityScannerClient.getScanRun(request);
@@ -767,7 +817,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getScanRun(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Gets a ScanRun.
    *
    * <p>Sample code:
    *
@@ -776,7 +832,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   GetScanRunRequest request = GetScanRunRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<ScanRun> future = webSecurityScannerClient.getScanRunCallable().futureCall(request);
@@ -800,7 +856,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListScanRunsRequest request =
    *       ListScanRunsRequest.newBuilder()
@@ -832,7 +888,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListScanRunsRequest request =
    *       ListScanRunsRequest.newBuilder()
@@ -856,7 +912,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ScanRuns under a given ScanConfig, in descending order of ScanRun stop time.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listScanRuns(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>Lists ScanRuns under a given ScanConfig, in descending order of ScanRun stop time.
    *
    * <p>Sample code:
    *
@@ -865,7 +928,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListScanRunsRequest request =
    *       ListScanRunsRequest.newBuilder()
@@ -904,7 +967,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   StopScanRunRequest request = StopScanRunRequest.newBuilder().setName("name3373707").build();
    *   ScanRun response = webSecurityScannerClient.stopScanRun(request);
@@ -920,7 +983,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops a ScanRun. The stopped ScanRun is returned.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code stopScanRun(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Stops a ScanRun. The stopped ScanRun is returned.
    *
    * <p>Sample code:
    *
@@ -929,7 +998,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   StopScanRunRequest request = StopScanRunRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<ScanRun> future =
@@ -954,7 +1023,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListCrawledUrlsRequest request =
    *       ListCrawledUrlsRequest.newBuilder()
@@ -986,7 +1055,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListCrawledUrlsRequest request =
    *       ListCrawledUrlsRequest.newBuilder()
@@ -1010,7 +1079,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List CrawledUrls under a given ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCrawledUrls(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>List CrawledUrls under a given ScanRun.
    *
    * <p>Sample code:
    *
@@ -1019,7 +1095,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListCrawledUrlsRequest request =
    *       ListCrawledUrlsRequest.newBuilder()
@@ -1059,7 +1135,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   GetFindingRequest request = GetFindingRequest.newBuilder().setName("name3373707").build();
    *   Finding response = webSecurityScannerClient.getFinding(request);
@@ -1075,7 +1151,13 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Finding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFinding(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WebSecurityScannerSettings}.
+   *
+   * <p>Gets a Finding.
    *
    * <p>Sample code:
    *
@@ -1084,7 +1166,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   GetFindingRequest request = GetFindingRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Finding> future = webSecurityScannerClient.getFindingCallable().futureCall(request);
@@ -1108,7 +1190,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListFindingsRequest request =
    *       ListFindingsRequest.newBuilder()
@@ -1141,7 +1223,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListFindingsRequest request =
    *       ListFindingsRequest.newBuilder()
@@ -1166,7 +1248,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List Findings under a given ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>List Findings under a given ScanRun.
    *
    * <p>Sample code:
    *
@@ -1175,7 +1264,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListFindingsRequest request =
    *       ListFindingsRequest.newBuilder()
@@ -1215,7 +1304,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListFindingTypeStatsRequest request =
    *       ListFindingTypeStatsRequest.newBuilder().setParent("parent-995424086").build();
@@ -1234,7 +1323,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all FindingTypeStats under a given ScanRun.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listFindingTypeStats(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WebSecurityScannerSettings}.
+   *
+   * <p>List all FindingTypeStats under a given ScanRun.
    *
    * <p>Sample code:
    *
@@ -1243,7 +1339,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebSecurityScannerClient webSecurityScannerClient = WebSecurityScannerClient.create()) {
    *   ListFindingTypeStatsRequest request =
    *       ListFindingTypeStatsRequest.newBuilder().setParent("parent-995424086").build();
@@ -1318,8 +1414,8 @@ public class WebSecurityScannerClient implements BackgroundResource {
           ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig, ListScanConfigsPage> {
 
     private ListScanConfigsPage(
-        PageContext<ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig> context,
-        ListScanConfigsResponse response) {
+        @Nullable PageContext<ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig> context,
+        @Nullable ListScanConfigsResponse response) {
       super(context, response);
     }
 
@@ -1329,14 +1425,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListScanConfigsPage createPage(
-        PageContext<ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig> context,
-        ListScanConfigsResponse response) {
+        @Nullable PageContext<ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig> context,
+        @Nullable ListScanConfigsResponse response) {
       return new ListScanConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListScanConfigsPage> createPageAsync(
-        PageContext<ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig> context,
+        @Nullable PageContext<ListScanConfigsRequest, ListScanConfigsResponse, ScanConfig> context,
         ApiFuture<ListScanConfigsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1351,7 +1447,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
           ListScanConfigsFixedSizeCollection> {
 
     private ListScanConfigsFixedSizeCollection(
-        List<ListScanConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListScanConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1361,7 +1457,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListScanConfigsFixedSizeCollection createCollection(
-        List<ListScanConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListScanConfigsPage> pages, int collectionSize) {
       return new ListScanConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1394,8 +1490,8 @@ public class WebSecurityScannerClient implements BackgroundResource {
       extends AbstractPage<ListScanRunsRequest, ListScanRunsResponse, ScanRun, ListScanRunsPage> {
 
     private ListScanRunsPage(
-        PageContext<ListScanRunsRequest, ListScanRunsResponse, ScanRun> context,
-        ListScanRunsResponse response) {
+        @Nullable PageContext<ListScanRunsRequest, ListScanRunsResponse, ScanRun> context,
+        @Nullable ListScanRunsResponse response) {
       super(context, response);
     }
 
@@ -1405,14 +1501,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListScanRunsPage createPage(
-        PageContext<ListScanRunsRequest, ListScanRunsResponse, ScanRun> context,
-        ListScanRunsResponse response) {
+        @Nullable PageContext<ListScanRunsRequest, ListScanRunsResponse, ScanRun> context,
+        @Nullable ListScanRunsResponse response) {
       return new ListScanRunsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListScanRunsPage> createPageAsync(
-        PageContext<ListScanRunsRequest, ListScanRunsResponse, ScanRun> context,
+        @Nullable PageContext<ListScanRunsRequest, ListScanRunsResponse, ScanRun> context,
         ApiFuture<ListScanRunsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1426,7 +1522,8 @@ public class WebSecurityScannerClient implements BackgroundResource {
           ListScanRunsPage,
           ListScanRunsFixedSizeCollection> {
 
-    private ListScanRunsFixedSizeCollection(List<ListScanRunsPage> pages, int collectionSize) {
+    private ListScanRunsFixedSizeCollection(
+        @Nullable List<ListScanRunsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1436,7 +1533,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListScanRunsFixedSizeCollection createCollection(
-        List<ListScanRunsPage> pages, int collectionSize) {
+        @Nullable List<ListScanRunsPage> pages, int collectionSize) {
       return new ListScanRunsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1470,8 +1567,8 @@ public class WebSecurityScannerClient implements BackgroundResource {
           ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl, ListCrawledUrlsPage> {
 
     private ListCrawledUrlsPage(
-        PageContext<ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl> context,
-        ListCrawledUrlsResponse response) {
+        @Nullable PageContext<ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl> context,
+        @Nullable ListCrawledUrlsResponse response) {
       super(context, response);
     }
 
@@ -1481,14 +1578,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListCrawledUrlsPage createPage(
-        PageContext<ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl> context,
-        ListCrawledUrlsResponse response) {
+        @Nullable PageContext<ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl> context,
+        @Nullable ListCrawledUrlsResponse response) {
       return new ListCrawledUrlsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCrawledUrlsPage> createPageAsync(
-        PageContext<ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl> context,
+        @Nullable PageContext<ListCrawledUrlsRequest, ListCrawledUrlsResponse, CrawledUrl> context,
         ApiFuture<ListCrawledUrlsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1503,7 +1600,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
           ListCrawledUrlsFixedSizeCollection> {
 
     private ListCrawledUrlsFixedSizeCollection(
-        List<ListCrawledUrlsPage> pages, int collectionSize) {
+        @Nullable List<ListCrawledUrlsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1513,7 +1610,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListCrawledUrlsFixedSizeCollection createCollection(
-        List<ListCrawledUrlsPage> pages, int collectionSize) {
+        @Nullable List<ListCrawledUrlsPage> pages, int collectionSize) {
       return new ListCrawledUrlsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1546,8 +1643,8 @@ public class WebSecurityScannerClient implements BackgroundResource {
       extends AbstractPage<ListFindingsRequest, ListFindingsResponse, Finding, ListFindingsPage> {
 
     private ListFindingsPage(
-        PageContext<ListFindingsRequest, ListFindingsResponse, Finding> context,
-        ListFindingsResponse response) {
+        @Nullable PageContext<ListFindingsRequest, ListFindingsResponse, Finding> context,
+        @Nullable ListFindingsResponse response) {
       super(context, response);
     }
 
@@ -1557,14 +1654,14 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListFindingsPage createPage(
-        PageContext<ListFindingsRequest, ListFindingsResponse, Finding> context,
-        ListFindingsResponse response) {
+        @Nullable PageContext<ListFindingsRequest, ListFindingsResponse, Finding> context,
+        @Nullable ListFindingsResponse response) {
       return new ListFindingsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFindingsPage> createPageAsync(
-        PageContext<ListFindingsRequest, ListFindingsResponse, Finding> context,
+        @Nullable PageContext<ListFindingsRequest, ListFindingsResponse, Finding> context,
         ApiFuture<ListFindingsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1578,7 +1675,8 @@ public class WebSecurityScannerClient implements BackgroundResource {
           ListFindingsPage,
           ListFindingsFixedSizeCollection> {
 
-    private ListFindingsFixedSizeCollection(List<ListFindingsPage> pages, int collectionSize) {
+    private ListFindingsFixedSizeCollection(
+        @Nullable List<ListFindingsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1588,7 +1686,7 @@ public class WebSecurityScannerClient implements BackgroundResource {
 
     @Override
     protected ListFindingsFixedSizeCollection createCollection(
-        List<ListFindingsPage> pages, int collectionSize) {
+        @Nullable List<ListFindingsPage> pages, int collectionSize) {
       return new ListFindingsFixedSizeCollection(pages, collectionSize);
     }
   }

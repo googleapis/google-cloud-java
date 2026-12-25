@@ -227,4 +227,9 @@
     <className>com/google/cloud/bigquery/DatasetInfo*</className>
     <method>*setResourceTags(*)</method>
   </difference>
+  <difference>
+    <differenceType>7013</differenceType>
+    <className>com/google/cloud/bigquery/DatasetInfo*</className>
+    <method>*setIsCaseInsensitive(*)</method>
+  </difference>
   </differences>

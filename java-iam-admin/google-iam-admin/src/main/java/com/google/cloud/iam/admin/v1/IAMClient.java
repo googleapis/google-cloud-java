@@ -87,6 +87,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -129,7 +130,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IAMClient iAMClient = IAMClient.create()) {
  *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
  *   ServiceAccount response = iAMClient.getServiceAccount(name);
@@ -701,8 +702,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of IAMSettings to create(). For
  * example:
@@ -714,12 +716,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * IAMSettings iAMSettings =
  *     IAMSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * IAMClient iAMClient = IAMClient.create(iAMSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * iAMClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -729,9 +734,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * IAMSettings iAMSettings = IAMSettings.newBuilder().setEndpoint(myEndpoint).build();
  * IAMClient iAMClient = IAMClient.create(iAMSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * iAMClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -739,7 +747,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class IAMClient implements BackgroundResource {
-  private final IAMSettings settings;
+  private final @Nullable IAMSettings settings;
   private final IAMStub stub;
 
   /** Constructs an instance of IAMClient with default settings. */
@@ -777,7 +785,7 @@ public class IAMClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final IAMSettings getSettings() {
+  public final @Nullable IAMSettings getSettings() {
     return settings;
   }
 
@@ -797,7 +805,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   for (ServiceAccount element : iAMClient.listServiceAccounts(name).iterateAll()) {
@@ -810,7 +818,7 @@ public class IAMClient implements BackgroundResource {
    *     such as `projects/my-project-123`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListServiceAccountsPagedResponse listServiceAccounts(ProjectName name) {
+  public final ListServiceAccountsPagedResponse listServiceAccounts(@Nullable ProjectName name) {
     ListServiceAccountsRequest request =
         ListServiceAccountsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -830,7 +838,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   for (ServiceAccount element : iAMClient.listServiceAccounts(name).iterateAll()) {
@@ -861,7 +869,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListServiceAccountsRequest request =
    *       ListServiceAccountsRequest.newBuilder()
@@ -895,7 +903,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListServiceAccountsRequest request =
    *       ListServiceAccountsRequest.newBuilder()
@@ -919,7 +927,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every [ServiceAccount][google.iam.admin.v1.ServiceAccount] that belongs to a specific
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServiceAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every [ServiceAccount][google.iam.admin.v1.ServiceAccount] that belongs to a specific
    * project.
    *
    * <p>Sample code:
@@ -929,7 +944,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListServiceAccountsRequest request =
    *       ListServiceAccountsRequest.newBuilder()
@@ -969,7 +984,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   ServiceAccount response = iAMClient.getServiceAccount(name);
@@ -982,7 +997,7 @@ public class IAMClient implements BackgroundResource {
    *     `email` address or the `unique_id` of the service account.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ServiceAccount getServiceAccount(ServiceAccountName name) {
+  public final ServiceAccount getServiceAccount(@Nullable ServiceAccountName name) {
     GetServiceAccountRequest request =
         GetServiceAccountRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1001,7 +1016,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]").toString();
    *   ServiceAccount response = iAMClient.getServiceAccount(name);
@@ -1030,7 +1045,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetServiceAccountRequest request =
    *       GetServiceAccountRequest.newBuilder()
@@ -1049,7 +1064,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Gets a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
    *
@@ -1058,7 +1080,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetServiceAccountRequest request =
    *       GetServiceAccountRequest.newBuilder()
@@ -1085,7 +1107,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   String accountId = "accountId-1827029976";
@@ -1106,7 +1128,7 @@ public class IAMClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ServiceAccount createServiceAccount(
-      ProjectName name, String accountId, ServiceAccount serviceAccount) {
+      @Nullable ProjectName name, String accountId, ServiceAccount serviceAccount) {
     CreateServiceAccountRequest request =
         CreateServiceAccountRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1127,7 +1149,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   String accountId = "accountId-1827029976";
@@ -1169,7 +1191,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   CreateServiceAccountRequest request =
    *       CreateServiceAccountRequest.newBuilder()
@@ -1190,7 +1212,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Creates a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
    *
@@ -1199,7 +1228,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   CreateServiceAccountRequest request =
    *       CreateServiceAccountRequest.newBuilder()
@@ -1235,7 +1264,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccount request =
    *       ServiceAccount.newBuilder()
@@ -1262,7 +1291,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * &#42;&#42;Note:&#42;&#42; We are in the process of deprecating this method. Use
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>&#42;&#42;Note:&#42;&#42; We are in the process of deprecating this method. Use
    * [PatchServiceAccount][google.iam.admin.v1.IAM.PatchServiceAccount] instead.
    *
    * <p>Updates a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
@@ -1276,7 +1312,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccount request =
    *       ServiceAccount.newBuilder()
@@ -1312,7 +1348,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   PatchServiceAccountRequest request =
    *       PatchServiceAccountRequest.newBuilder()
@@ -1332,7 +1368,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code patchServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Patches a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
    *
@@ -1341,7 +1384,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   PatchServiceAccountRequest request =
    *       PatchServiceAccountRequest.newBuilder()
@@ -1384,7 +1427,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   iAMClient.deleteServiceAccount(name);
@@ -1397,7 +1440,7 @@ public class IAMClient implements BackgroundResource {
    *     `email` address or the `unique_id` of the service account.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteServiceAccount(ServiceAccountName name) {
+  public final void deleteServiceAccount(@Nullable ServiceAccountName name) {
     DeleteServiceAccountRequest request =
         DeleteServiceAccountRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1429,7 +1472,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]").toString();
    *   iAMClient.deleteServiceAccount(name);
@@ -1472,7 +1515,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DeleteServiceAccountRequest request =
    *       DeleteServiceAccountRequest.newBuilder()
@@ -1491,7 +1534,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Deletes a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>&#42;&#42;Warning:&#42;&#42; After you delete a service account, you might not be able to
    * undelete it. If you know that you need to re-enable the service account in the future, use
@@ -1513,7 +1563,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DeleteServiceAccountRequest request =
    *       DeleteServiceAccountRequest.newBuilder()
@@ -1546,7 +1596,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UndeleteServiceAccountRequest request =
    *       UndeleteServiceAccountRequest.newBuilder().setName("name3373707").build();
@@ -1564,7 +1614,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores a deleted [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code undeleteServiceAccount(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Restores a deleted [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>&#42;&#42;Important:&#42;&#42; It is not always possible to restore a deleted service
    * account. Use this method only as a last resort.
@@ -1579,7 +1636,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UndeleteServiceAccountRequest request =
    *       UndeleteServiceAccountRequest.newBuilder().setName("name3373707").build();
@@ -1613,7 +1670,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   EnableServiceAccountRequest request =
    *       EnableServiceAccountRequest.newBuilder().setName("name3373707").build();
@@ -1630,7 +1687,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] that was disabled by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableServiceAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Enables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] that was disabled by
    * [DisableServiceAccount][google.iam.admin.v1.IAM.DisableServiceAccount].
    *
    * <p>If the service account is already enabled, then this method has no effect.
@@ -1646,7 +1710,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   EnableServiceAccountRequest request =
    *       EnableServiceAccountRequest.newBuilder().setName("name3373707").build();
@@ -1685,7 +1749,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DisableServiceAccountRequest request =
    *       DisableServiceAccountRequest.newBuilder().setName("name3373707").build();
@@ -1702,7 +1766,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] immediately.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableServiceAccount(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Disables a [ServiceAccount][google.iam.admin.v1.ServiceAccount] immediately.
    *
    * <p>If an application uses the service account to authenticate, that application can no longer
    * call Google APIs or access Google Cloud resources. Existing access tokens for the service
@@ -1725,7 +1796,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DisableServiceAccountRequest request =
    *       DisableServiceAccountRequest.newBuilder().setName("name3373707").build();
@@ -1750,7 +1821,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   List<ListServiceAccountKeysRequest.KeyType> keyTypes = new ArrayList<>();
@@ -1767,7 +1838,7 @@ public class IAMClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListServiceAccountKeysResponse listServiceAccountKeys(
-      ServiceAccountName name, List<ListServiceAccountKeysRequest.KeyType> keyTypes) {
+      @Nullable ServiceAccountName name, List<ListServiceAccountKeysRequest.KeyType> keyTypes) {
     ListServiceAccountKeysRequest request =
         ListServiceAccountKeysRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1787,7 +1858,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]").toString();
    *   List<ListServiceAccountKeysRequest.KeyType> keyTypes = new ArrayList<>();
@@ -1821,7 +1892,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListServiceAccountKeysRequest request =
    *       ListServiceAccountKeysRequest.newBuilder()
@@ -1842,7 +1913,15 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey] for a service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listServiceAccountKeys(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey] for a service
+   * account.
    *
    * <p>Sample code:
    *
@@ -1851,7 +1930,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListServiceAccountKeysRequest request =
    *       ListServiceAccountKeysRequest.newBuilder()
@@ -1881,7 +1960,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]");
    *   ServiceAccountPublicKeyType publicKeyType = ServiceAccountPublicKeyType.forNumber(0);
@@ -1898,7 +1977,7 @@ public class IAMClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ServiceAccountKey getServiceAccountKey(
-      KeyName name, ServiceAccountPublicKeyType publicKeyType) {
+      @Nullable KeyName name, ServiceAccountPublicKeyType publicKeyType) {
     GetServiceAccountKeyRequest request =
         GetServiceAccountKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1918,7 +1997,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]").toString();
    *   ServiceAccountPublicKeyType publicKeyType = ServiceAccountPublicKeyType.forNumber(0);
@@ -1955,7 +2034,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetServiceAccountKeyRequest request =
    *       GetServiceAccountKeyRequest.newBuilder()
@@ -1975,7 +2054,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceAccountKey(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Gets a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
    *
    * <p>Sample code:
    *
@@ -1984,7 +2070,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetServiceAccountKeyRequest request =
    *       GetServiceAccountKeyRequest.newBuilder()
@@ -2014,7 +2100,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   ServiceAccountPrivateKeyType privateKeyType = ServiceAccountPrivateKeyType.forNumber(0);
@@ -2035,7 +2121,7 @@ public class IAMClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ServiceAccountKey createServiceAccountKey(
-      ServiceAccountName name,
+      @Nullable ServiceAccountName name,
       ServiceAccountPrivateKeyType privateKeyType,
       ServiceAccountKeyAlgorithm keyAlgorithm) {
     CreateServiceAccountKeyRequest request =
@@ -2058,7 +2144,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]").toString();
    *   ServiceAccountPrivateKeyType privateKeyType = ServiceAccountPrivateKeyType.forNumber(0);
@@ -2102,7 +2188,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   CreateServiceAccountKeyRequest request =
    *       CreateServiceAccountKeyRequest.newBuilder()
@@ -2123,7 +2209,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Creates a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
    *
    * <p>Sample code:
    *
@@ -2132,7 +2225,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   CreateServiceAccountKeyRequest request =
    *       CreateServiceAccountKeyRequest.newBuilder()
@@ -2167,7 +2260,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UploadServiceAccountKeyRequest request =
    *       UploadServiceAccountKeyRequest.newBuilder()
@@ -2187,7 +2280,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads the public key portion of a key pair that you manage, and associates the public key
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Uploads the public key portion of a key pair that you manage, and associates the public key
    * with a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>After you upload the public key, you can use the private key from the key pair as a service
@@ -2200,7 +2300,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UploadServiceAccountKeyRequest request =
    *       UploadServiceAccountKeyRequest.newBuilder()
@@ -2232,7 +2332,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]");
    *   iAMClient.deleteServiceAccountKey(name);
@@ -2245,7 +2345,7 @@ public class IAMClient implements BackgroundResource {
    *     `email` address or the `unique_id` of the service account.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteServiceAccountKey(KeyName name) {
+  public final void deleteServiceAccountKey(@Nullable KeyName name) {
     DeleteServiceAccountKeyRequest request =
         DeleteServiceAccountKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2266,7 +2366,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]").toString();
    *   iAMClient.deleteServiceAccountKey(name);
@@ -2298,7 +2398,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DeleteServiceAccountKeyRequest request =
    *       DeleteServiceAccountKeyRequest.newBuilder()
@@ -2317,7 +2417,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. Deleting a service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Deletes a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. Deleting a service
    * account key does not revoke short-lived credentials that have been issued based on the service
    * account key.
    *
@@ -2328,7 +2435,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DeleteServiceAccountKeyRequest request =
    *       DeleteServiceAccountKeyRequest.newBuilder()
@@ -2358,7 +2465,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]");
    *   iAMClient.disableServiceAccountKey(name);
@@ -2371,7 +2478,7 @@ public class IAMClient implements BackgroundResource {
    *     The `ACCOUNT` value can be the `email` address or the `unique_id` of the service account.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void disableServiceAccountKey(KeyName name) {
+  public final void disableServiceAccountKey(@Nullable KeyName name) {
     DisableServiceAccountKeyRequest request =
         DisableServiceAccountKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2392,7 +2499,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]").toString();
    *   iAMClient.disableServiceAccountKey(name);
@@ -2424,7 +2531,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DisableServiceAccountKeyRequest request =
    *       DisableServiceAccountKeyRequest.newBuilder()
@@ -2443,7 +2550,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. A disabled service
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * disableServiceAccountKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Disable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey]. A disabled service
    * account key can be re-enabled with
    * [EnableServiceAccountKey][google.iam.admin.v1.IAM.EnableServiceAccountKey].
    *
@@ -2454,7 +2568,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DisableServiceAccountKeyRequest request =
    *       DisableServiceAccountKeyRequest.newBuilder()
@@ -2482,7 +2596,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]");
    *   iAMClient.enableServiceAccountKey(name);
@@ -2495,7 +2609,7 @@ public class IAMClient implements BackgroundResource {
    *     The `ACCOUNT` value can be the `email` address or the `unique_id` of the service account.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void enableServiceAccountKey(KeyName name) {
+  public final void enableServiceAccountKey(@Nullable KeyName name) {
     EnableServiceAccountKeyRequest request =
         EnableServiceAccountKeyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2514,7 +2628,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[SERVICE_ACCOUNT]", "[KEY]").toString();
    *   iAMClient.enableServiceAccountKey(name);
@@ -2544,7 +2658,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   EnableServiceAccountKeyRequest request =
    *       EnableServiceAccountKeyRequest.newBuilder()
@@ -2563,7 +2677,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableServiceAccountKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Enable a [ServiceAccountKey][google.iam.admin.v1.ServiceAccountKey].
    *
    * <p>Sample code:
    *
@@ -2572,7 +2693,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   EnableServiceAccountKeyRequest request =
    *       EnableServiceAccountKeyRequest.newBuilder()
@@ -2607,7 +2728,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   ByteString bytesToSign = ByteString.EMPTY;
@@ -2628,7 +2749,8 @@ public class IAMClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final SignBlobResponse signBlob(ServiceAccountName name, ByteString bytesToSign) {
+  public final SignBlobResponse signBlob(
+      @Nullable ServiceAccountName name, ByteString bytesToSign) {
     SignBlobRequest request =
         SignBlobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2655,7 +2777,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]").toString();
    *   ByteString bytesToSign = ByteString.EMPTY;
@@ -2700,7 +2822,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   SignBlobRequest request =
    *       SignBlobRequest.newBuilder()
@@ -2722,7 +2844,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * &#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signBlob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>&#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
    * [`signBlob`](https://cloud.google.com/iam/help/rest-credentials/v1/projects.serviceAccounts/signBlob)
    * method in the IAM Service Account Credentials API instead. If you currently use this method,
    * see the [migration guide](https://cloud.google.com/iam/help/credentials/migrate-api) for
@@ -2738,7 +2866,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   SignBlobRequest request =
    *       SignBlobRequest.newBuilder()
@@ -2776,7 +2904,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ServiceAccountName name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   String payload = "payload-786701938";
@@ -2802,7 +2930,7 @@ public class IAMClient implements BackgroundResource {
    * @deprecated This method is deprecated and will be removed in the next major version update.
    */
   @Deprecated
-  public final SignJwtResponse signJwt(ServiceAccountName name, String payload) {
+  public final SignJwtResponse signJwt(@Nullable ServiceAccountName name, String payload) {
     SignJwtRequest request =
         SignJwtRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2829,7 +2957,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String name = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]").toString();
    *   String payload = "payload-786701938";
@@ -2878,7 +3006,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   SignJwtRequest request =
    *       SignJwtRequest.newBuilder()
@@ -2900,7 +3028,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * &#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code signJwt(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>&#42;&#42;Note:&#42;&#42; This method is deprecated. Use the
    * [`signJwt`](https://cloud.google.com/iam/help/rest-credentials/v1/projects.serviceAccounts/signJwt)
    * method in the IAM Service Account Credentials API instead. If you currently use this method,
    * see the [migration guide](https://cloud.google.com/iam/help/credentials/migrate-api) for
@@ -2916,7 +3050,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   SignJwtRequest request =
    *       SignJwtRequest.newBuilder()
@@ -2955,7 +3089,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ResourceName resource = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   Policy response = iAMClient.getIamPolicy(resource);
@@ -2966,7 +3100,7 @@ public class IAMClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -2993,7 +3127,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String resource = ProjectName.of("[PROJECT]").toString();
    *   Policy response = iAMClient.getIamPolicy(resource);
@@ -3028,7 +3162,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3048,8 +3182,15 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy that is attached to a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
-   * This IAM policy specifies which principals have access to the service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Gets the IAM policy that is attached to a
+   * [ServiceAccount][google.iam.admin.v1.ServiceAccount]. This IAM policy specifies which
+   * principals have access to the service account.
    *
    * <p>This method does not tell you whether the service account has been granted any roles on
    * other resources. To check whether a service account has role grants on a resource, use the
@@ -3065,7 +3206,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3108,7 +3249,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ResourceName resource = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   Policy policy = Policy.newBuilder().build();
@@ -3123,7 +3264,7 @@ public class IAMClient implements BackgroundResource {
    *     Platform services (such as Projects) might reject them.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource, Policy policy) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -3158,7 +3299,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String resource = ProjectName.of("[PROJECT]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -3205,7 +3346,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3226,7 +3367,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy that is attached to a [ServiceAccount][google.iam.admin.v1.ServiceAccount].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Sets the IAM policy that is attached to a
+   * [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Use this method to grant or revoke access to the service account. For example, you could
    * grant a principal the ability to impersonate the service account.
@@ -3250,7 +3398,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3280,7 +3428,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ResourceName resource = ServiceAccountName.of("[PROJECT]", "[SERVICE_ACCOUNT]");
    *   List<String> permissions = new ArrayList<>();
@@ -3296,7 +3444,7 @@ public class IAMClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TestIamPermissionsResponse testIamPermissions(
-      ResourceName resource, List<String> permissions) {
+      @Nullable ResourceName resource, List<String> permissions) {
     TestIamPermissionsRequest request =
         TestIamPermissionsRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -3317,7 +3465,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String resource = ProjectName.of("[PROJECT]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -3354,7 +3502,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3374,7 +3522,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tests whether the caller has the specified permissions on a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Tests whether the caller has the specified permissions on a
    * [ServiceAccount][google.iam.admin.v1.ServiceAccount].
    *
    * <p>Sample code:
@@ -3384,7 +3539,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3415,7 +3570,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   String fullResourceName = "fullResourceName-853732376";
    *   for (Role element : iAMClient.queryGrantableRoles(fullResourceName).iterateAll()) {
@@ -3449,7 +3604,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryGrantableRolesRequest request =
    *       QueryGrantableRolesRequest.newBuilder()
@@ -3484,7 +3639,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryGrantableRolesRequest request =
    *       QueryGrantableRolesRequest.newBuilder()
@@ -3508,7 +3663,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryGrantableRoles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists roles that can be granted on a Google Cloud resource. A role is grantable if the IAM
    * policy for the resource can contain bindings to the role.
    *
    * <p>Sample code:
@@ -3518,7 +3680,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryGrantableRolesRequest request =
    *       QueryGrantableRolesRequest.newBuilder()
@@ -3560,7 +3722,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListRolesRequest request =
    *       ListRolesRequest.newBuilder()
@@ -3595,7 +3757,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListRolesRequest request =
    *       ListRolesRequest.newBuilder()
@@ -3619,8 +3781,15 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every predefined [Role][google.iam.admin.v1.Role] that IAM supports, or every custom role
-   * that is defined for an organization or project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRoles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every predefined [Role][google.iam.admin.v1.Role] that IAM supports, or every custom
+   * role that is defined for an organization or project.
    *
    * <p>Sample code:
    *
@@ -3629,7 +3798,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   ListRolesRequest request =
    *       ListRolesRequest.newBuilder()
@@ -3669,7 +3838,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetRoleRequest request =
    *       GetRoleRequest.newBuilder().setName("GetRoleRequest84528163".toString()).build();
@@ -3686,7 +3855,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the definition of a [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRole(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Gets the definition of a [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3695,7 +3870,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   GetRoleRequest request =
    *       GetRoleRequest.newBuilder().setName("GetRoleRequest84528163".toString()).build();
@@ -3720,7 +3895,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   CreateRoleRequest request =
    *       CreateRoleRequest.newBuilder()
@@ -3741,7 +3916,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Creates a new custom [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3750,7 +3931,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   CreateRoleRequest request =
    *       CreateRoleRequest.newBuilder()
@@ -3779,7 +3960,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UpdateRoleRequest request =
    *       UpdateRoleRequest.newBuilder()
@@ -3800,7 +3981,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the definition of a custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Updates the definition of a custom [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3809,7 +3996,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UpdateRoleRequest request =
    *       UpdateRoleRequest.newBuilder()
@@ -3855,7 +4042,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DeleteRoleRequest request =
    *       DeleteRoleRequest.newBuilder()
@@ -3875,7 +4062,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Deletes a custom [Role][google.iam.admin.v1.Role].
    *
    * <p>When you delete a custom role, the following changes occur immediately:
    *
@@ -3901,7 +4094,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   DeleteRoleRequest request =
    *       DeleteRoleRequest.newBuilder()
@@ -3929,7 +4122,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UndeleteRoleRequest request =
    *       UndeleteRoleRequest.newBuilder()
@@ -3949,7 +4142,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeletes a custom [Role][google.iam.admin.v1.Role].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code undeleteRole(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Undeletes a custom [Role][google.iam.admin.v1.Role].
    *
    * <p>Sample code:
    *
@@ -3958,7 +4157,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   UndeleteRoleRequest request =
    *       UndeleteRoleRequest.newBuilder()
@@ -3987,7 +4186,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryTestablePermissionsRequest request =
    *       QueryTestablePermissionsRequest.newBuilder()
@@ -4021,7 +4220,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryTestablePermissionsRequest request =
    *       QueryTestablePermissionsRequest.newBuilder()
@@ -4045,7 +4244,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists every permission that you can test on a resource. A permission is testable if you can
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code queryTestablePermissions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Lists every permission that you can test on a resource. A permission is testable if you can
    * check whether a principal has that permission on the resource.
    *
    * <p>Sample code:
@@ -4055,7 +4261,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryTestablePermissionsRequest request =
    *       QueryTestablePermissionsRequest.newBuilder()
@@ -4099,7 +4305,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryAuditableServicesRequest request =
    *       QueryAuditableServicesRequest.newBuilder()
@@ -4119,7 +4325,14 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of services that allow you to opt into audit logs that are not generated by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code queryAuditableServices(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IAMSettings}.
+   *
+   * <p>Returns a list of services that allow you to opt into audit logs that are not generated by
    * default.
    *
    * <p>To learn more about audit logs, see the [Logging
@@ -4132,7 +4345,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   QueryAuditableServicesRequest request =
    *       QueryAuditableServicesRequest.newBuilder()
@@ -4166,7 +4379,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   LintPolicyRequest request =
    *       LintPolicyRequest.newBuilder().setFullResourceName("fullResourceName-853732376").build();
@@ -4183,7 +4396,13 @@ public class IAMClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lints, or validates, an IAM policy. Currently checks the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lintPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IAMSettings}.
+   *
+   * <p>Lints, or validates, an IAM policy. Currently checks the
    * [google.iam.v1.Binding.condition][google.iam.v1.Binding.condition] field, which contains a
    * condition expression for a role binding.
    *
@@ -4197,7 +4416,7 @@ public class IAMClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IAMClient iAMClient = IAMClient.create()) {
    *   LintPolicyRequest request =
    *       LintPolicyRequest.newBuilder().setFullResourceName("fullResourceName-853732376").build();
@@ -4274,9 +4493,10 @@ public class IAMClient implements BackgroundResource {
           ListServiceAccountsPage> {
 
     private ListServiceAccountsPage(
-        PageContext<ListServiceAccountsRequest, ListServiceAccountsResponse, ServiceAccount>
+        @Nullable
+            PageContext<ListServiceAccountsRequest, ListServiceAccountsResponse, ServiceAccount>
             context,
-        ListServiceAccountsResponse response) {
+        @Nullable ListServiceAccountsResponse response) {
       super(context, response);
     }
 
@@ -4286,15 +4506,17 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected ListServiceAccountsPage createPage(
-        PageContext<ListServiceAccountsRequest, ListServiceAccountsResponse, ServiceAccount>
+        @Nullable
+            PageContext<ListServiceAccountsRequest, ListServiceAccountsResponse, ServiceAccount>
             context,
-        ListServiceAccountsResponse response) {
+        @Nullable ListServiceAccountsResponse response) {
       return new ListServiceAccountsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServiceAccountsPage> createPageAsync(
-        PageContext<ListServiceAccountsRequest, ListServiceAccountsResponse, ServiceAccount>
+        @Nullable
+            PageContext<ListServiceAccountsRequest, ListServiceAccountsResponse, ServiceAccount>
             context,
         ApiFuture<ListServiceAccountsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -4310,7 +4532,7 @@ public class IAMClient implements BackgroundResource {
           ListServiceAccountsFixedSizeCollection> {
 
     private ListServiceAccountsFixedSizeCollection(
-        List<ListServiceAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListServiceAccountsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4320,7 +4542,7 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected ListServiceAccountsFixedSizeCollection createCollection(
-        List<ListServiceAccountsPage> pages, int collectionSize) {
+        @Nullable List<ListServiceAccountsPage> pages, int collectionSize) {
       return new ListServiceAccountsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4354,8 +4576,9 @@ public class IAMClient implements BackgroundResource {
           QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role, QueryGrantableRolesPage> {
 
     private QueryGrantableRolesPage(
-        PageContext<QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role> context,
-        QueryGrantableRolesResponse response) {
+        @Nullable PageContext<QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role>
+            context,
+        @Nullable QueryGrantableRolesResponse response) {
       super(context, response);
     }
 
@@ -4365,14 +4588,16 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected QueryGrantableRolesPage createPage(
-        PageContext<QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role> context,
-        QueryGrantableRolesResponse response) {
+        @Nullable PageContext<QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role>
+            context,
+        @Nullable QueryGrantableRolesResponse response) {
       return new QueryGrantableRolesPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryGrantableRolesPage> createPageAsync(
-        PageContext<QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role> context,
+        @Nullable PageContext<QueryGrantableRolesRequest, QueryGrantableRolesResponse, Role>
+            context,
         ApiFuture<QueryGrantableRolesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4387,7 +4612,7 @@ public class IAMClient implements BackgroundResource {
           QueryGrantableRolesFixedSizeCollection> {
 
     private QueryGrantableRolesFixedSizeCollection(
-        List<QueryGrantableRolesPage> pages, int collectionSize) {
+        @Nullable List<QueryGrantableRolesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4397,7 +4622,7 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected QueryGrantableRolesFixedSizeCollection createCollection(
-        List<QueryGrantableRolesPage> pages, int collectionSize) {
+        @Nullable List<QueryGrantableRolesPage> pages, int collectionSize) {
       return new QueryGrantableRolesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4424,8 +4649,8 @@ public class IAMClient implements BackgroundResource {
       extends AbstractPage<ListRolesRequest, ListRolesResponse, Role, ListRolesPage> {
 
     private ListRolesPage(
-        PageContext<ListRolesRequest, ListRolesResponse, Role> context,
-        ListRolesResponse response) {
+        @Nullable PageContext<ListRolesRequest, ListRolesResponse, Role> context,
+        @Nullable ListRolesResponse response) {
       super(context, response);
     }
 
@@ -4435,14 +4660,14 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected ListRolesPage createPage(
-        PageContext<ListRolesRequest, ListRolesResponse, Role> context,
-        ListRolesResponse response) {
+        @Nullable PageContext<ListRolesRequest, ListRolesResponse, Role> context,
+        @Nullable ListRolesResponse response) {
       return new ListRolesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRolesPage> createPageAsync(
-        PageContext<ListRolesRequest, ListRolesResponse, Role> context,
+        @Nullable PageContext<ListRolesRequest, ListRolesResponse, Role> context,
         ApiFuture<ListRolesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4452,7 +4677,7 @@ public class IAMClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListRolesRequest, ListRolesResponse, Role, ListRolesPage, ListRolesFixedSizeCollection> {
 
-    private ListRolesFixedSizeCollection(List<ListRolesPage> pages, int collectionSize) {
+    private ListRolesFixedSizeCollection(@Nullable List<ListRolesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4462,7 +4687,7 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected ListRolesFixedSizeCollection createCollection(
-        List<ListRolesPage> pages, int collectionSize) {
+        @Nullable List<ListRolesPage> pages, int collectionSize) {
       return new ListRolesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4500,9 +4725,11 @@ public class IAMClient implements BackgroundResource {
           QueryTestablePermissionsPage> {
 
     private QueryTestablePermissionsPage(
-        PageContext<QueryTestablePermissionsRequest, QueryTestablePermissionsResponse, Permission>
+        @Nullable
+            PageContext<
+                QueryTestablePermissionsRequest, QueryTestablePermissionsResponse, Permission>
             context,
-        QueryTestablePermissionsResponse response) {
+        @Nullable QueryTestablePermissionsResponse response) {
       super(context, response);
     }
 
@@ -4512,15 +4739,19 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected QueryTestablePermissionsPage createPage(
-        PageContext<QueryTestablePermissionsRequest, QueryTestablePermissionsResponse, Permission>
+        @Nullable
+            PageContext<
+                QueryTestablePermissionsRequest, QueryTestablePermissionsResponse, Permission>
             context,
-        QueryTestablePermissionsResponse response) {
+        @Nullable QueryTestablePermissionsResponse response) {
       return new QueryTestablePermissionsPage(context, response);
     }
 
     @Override
     public ApiFuture<QueryTestablePermissionsPage> createPageAsync(
-        PageContext<QueryTestablePermissionsRequest, QueryTestablePermissionsResponse, Permission>
+        @Nullable
+            PageContext<
+                QueryTestablePermissionsRequest, QueryTestablePermissionsResponse, Permission>
             context,
         ApiFuture<QueryTestablePermissionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -4536,7 +4767,7 @@ public class IAMClient implements BackgroundResource {
           QueryTestablePermissionsFixedSizeCollection> {
 
     private QueryTestablePermissionsFixedSizeCollection(
-        List<QueryTestablePermissionsPage> pages, int collectionSize) {
+        @Nullable List<QueryTestablePermissionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4546,7 +4777,7 @@ public class IAMClient implements BackgroundResource {
 
     @Override
     protected QueryTestablePermissionsFixedSizeCollection createCollection(
-        List<QueryTestablePermissionsPage> pages, int collectionSize) {
+        @Nullable List<QueryTestablePermissionsPage> pages, int collectionSize) {
       return new QueryTestablePermissionsFixedSizeCollection(pages, collectionSize);
     }
   }

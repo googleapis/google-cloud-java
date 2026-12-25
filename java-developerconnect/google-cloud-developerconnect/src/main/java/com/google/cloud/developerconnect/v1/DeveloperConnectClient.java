@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
  *   ConnectionName name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
  *   Connection response = developerConnectClient.getConnection(name);
@@ -121,7 +122,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createConnectionAsync(CreateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createConnectionAsync(LocationName parent, Connection connection, String connectionId)
  *           <li><p> createConnectionAsync(String parent, Connection connection, String connectionId)
@@ -141,7 +142,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateConnectionAsync(UpdateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateConnectionAsync(Connection connection, FieldMask updateMask)
  *      </ul>
@@ -160,7 +161,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteConnectionAsync(DeleteConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteConnectionAsync(ConnectionName name)
  *           <li><p> deleteConnectionAsync(String name)
@@ -180,7 +181,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createGitRepositoryLinkAsync(CreateGitRepositoryLinkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGitRepositoryLinkAsync(ConnectionName parent, GitRepositoryLink gitRepositoryLink, String gitRepositoryLinkId)
  *           <li><p> createGitRepositoryLinkAsync(String parent, GitRepositoryLink gitRepositoryLink, String gitRepositoryLinkId)
@@ -200,7 +201,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteGitRepositoryLinkAsync(DeleteGitRepositoryLinkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGitRepositoryLinkAsync(GitRepositoryLinkName name)
  *           <li><p> deleteGitRepositoryLinkAsync(String name)
@@ -290,6 +291,25 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> OpenGitRepositoryLinkPullRequest</td>
+ *      <td><p> Opens a Pull Request in the remote SCM repository associated with a GitRepositoryLink.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> openGitRepositoryLinkPullRequest(OpenGitRepositoryLinkPullRequestRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> openGitRepositoryLinkPullRequest(GitRepositoryLinkName name, PullRequest pullRequest)
+ *           <li><p> openGitRepositoryLinkPullRequest(String name, PullRequest pullRequest)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> openGitRepositoryLinkPullRequestCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> FetchLinkableGitRepositories</td>
  *      <td><p> FetchLinkableGitRepositories returns a list of git repositories from an SCM that are available to be added to a Connection.</td>
  *      <td>
@@ -349,6 +369,179 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> DiffGitRepositoryLinkCommit</td>
+ *      <td><p> Diff commits for a GitRepositoryLink.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> diffGitRepositoryLinkCommit(DiffGitRepositoryLinkCommitRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> diffGitRepositoryLinkCommit(GitRepositoryLinkName name, String baseSha, String headSha)
+ *           <li><p> diffGitRepositoryLinkCommit(String name, String baseSha, String headSha)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> diffGitRepositoryLinkCommitCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchGitRepositoryLinkCommit</td>
+ *      <td><p> Fetch Commit details from a Git repository link.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkCommit(FetchGitRepositoryLinkCommitRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkCommit(GitRepositoryLinkName name, String commitSha)
+ *           <li><p> fetchGitRepositoryLinkCommit(String name, String commitSha)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkCommitCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchGitRepositoryLinkCommitList</td>
+ *      <td><p> Fetch a list of Commits from a Git repository link.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkCommitList(FetchGitRepositoryLinkCommitListRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkCommitList(GitRepositoryLinkName name, String ref)
+ *           <li><p> fetchGitRepositoryLinkCommitList(String name, String ref)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkCommitListPagedCallable()
+ *           <li><p> fetchGitRepositoryLinkCommitListCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchGitRepositoryLinkFileBlame</td>
+ *      <td><p> Fetches blame information for a file or line range in a file.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkFileBlame(FetchGitRepositoryLinkFileBlameRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkFileBlame(GitRepositoryLinkName name, String ref, String path)
+ *           <li><p> fetchGitRepositoryLinkFileBlame(String name, String ref, String path)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkFileBlameCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchGitRepositoryLinkPullRequest</td>
+ *      <td><p> Fetch Pull Request details from a Git repository link.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkPullRequest(FetchGitRepositoryLinkPullRequestRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkPullRequest(GitRepositoryLinkName name, String pullRequestId)
+ *           <li><p> fetchGitRepositoryLinkPullRequest(String name, String pullRequestId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkPullRequestCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> AddGitRepositoryLinkPullRequestComment</td>
+ *      <td><p> Add a comment to a Pull Request.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> addGitRepositoryLinkPullRequestComment(AddGitRepositoryLinkPullRequestCommentRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> addGitRepositoryLinkPullRequestComment(GitRepositoryLinkName name, String pullRequestId, PullRequestComment comment)
+ *           <li><p> addGitRepositoryLinkPullRequestComment(String name, String pullRequestId, PullRequestComment comment)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> addGitRepositoryLinkPullRequestCommentCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> AddGitRepositoryLinkPullRequestReviewComment</td>
+ *      <td><p> Add a review comment (inline on diff) to a Pull Request.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> addGitRepositoryLinkPullRequestReviewComment(AddGitRepositoryLinkPullRequestReviewCommentRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> addGitRepositoryLinkPullRequestReviewComment(GitRepositoryLinkName name, String pullRequestId, PullRequestReviewComment comment)
+ *           <li><p> addGitRepositoryLinkPullRequestReviewComment(String name, String pullRequestId, PullRequestReviewComment comment)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> addGitRepositoryLinkPullRequestReviewCommentCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ModifyGitRepositoryLinkPullRequest</td>
+ *      <td><p> Modifies a Pull Request in the remote SCM repository associated with a GitRepositoryLink.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> modifyGitRepositoryLinkPullRequest(ModifyGitRepositoryLinkPullRequestRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> modifyGitRepositoryLinkPullRequest(GitRepositoryLinkName name, String pullRequestId)
+ *           <li><p> modifyGitRepositoryLinkPullRequest(String name, String pullRequestId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> modifyGitRepositoryLinkPullRequestCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> FetchGitRepositoryLinkPullRequestList</td>
+ *      <td><p> Fetches a list of Pull Requests from the remote repository.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkPullRequestList(FetchGitRepositoryLinkPullRequestListRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkPullRequestList(GitRepositoryLinkName name)
+ *           <li><p> fetchGitRepositoryLinkPullRequestList(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchGitRepositoryLinkPullRequestListPagedCallable()
+ *           <li><p> fetchGitRepositoryLinkPullRequestListCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> ListAccountConnectors</td>
  *      <td><p> Lists AccountConnectors in a given project and location.</td>
  *      <td>
@@ -395,7 +588,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAccountConnectorAsync(CreateAccountConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAccountConnectorAsync(LocationName parent, AccountConnector accountConnector, String accountConnectorId)
  *           <li><p> createAccountConnectorAsync(String parent, AccountConnector accountConnector, String accountConnectorId)
@@ -415,7 +608,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAccountConnectorAsync(UpdateAccountConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAccountConnectorAsync(AccountConnector accountConnector, FieldMask updateMask)
  *      </ul>
@@ -434,7 +627,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAccountConnectorAsync(DeleteAccountConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccountConnectorAsync(AccountConnectorName name)
  *           <li><p> deleteAccountConnectorAsync(String name)
@@ -493,7 +686,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteUserAsync(DeleteUserRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteUserAsync(UserName name)
  *           <li><p> deleteUserAsync(String name)
@@ -532,7 +725,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSelfAsync(DeleteSelfRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSelfAsync(AccountConnectorName name)
  *           <li><p> deleteSelfAsync(String name)
@@ -617,8 +810,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DeveloperConnectSettings to
  * create(). For example:
@@ -630,13 +824,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeveloperConnectSettings developerConnectSettings =
  *     DeveloperConnectSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeveloperConnectClient developerConnectClient =
  *     DeveloperConnectClient.create(developerConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * developerConnectClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -646,11 +843,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeveloperConnectSettings developerConnectSettings =
  *     DeveloperConnectSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeveloperConnectClient developerConnectClient =
  *     DeveloperConnectClient.create(developerConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * developerConnectClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -661,11 +861,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DeveloperConnectSettings developerConnectSettings =
  *     DeveloperConnectSettings.newHttpJsonBuilder().build();
  * DeveloperConnectClient developerConnectClient =
  *     DeveloperConnectClient.create(developerConnectSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * developerConnectClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -673,7 +875,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DeveloperConnectClient implements BackgroundResource {
-  private final DeveloperConnectSettings settings;
+  private final @Nullable DeveloperConnectSettings settings;
   private final DeveloperConnectStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -721,7 +923,7 @@ public class DeveloperConnectClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final DeveloperConnectSettings getSettings() {
+  public final @Nullable DeveloperConnectSettings getSettings() {
     return settings;
   }
 
@@ -757,7 +959,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Connection element : developerConnectClient.listConnections(parent).iterateAll()) {
@@ -769,7 +971,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param parent Required. Parent value for ListConnectionsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListConnectionsPagedResponse listConnections(LocationName parent) {
+  public final ListConnectionsPagedResponse listConnections(@Nullable LocationName parent) {
     ListConnectionsRequest request =
         ListConnectionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -788,7 +990,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Connection element : developerConnectClient.listConnections(parent).iterateAll()) {
@@ -816,7 +1018,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -850,7 +1052,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -876,7 +1078,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Connections in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Lists Connections in a given project and location.
    *
    * <p>Sample code:
    *
@@ -885,7 +1094,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -927,7 +1136,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   Connection response = developerConnectClient.getConnection(name);
@@ -937,7 +1146,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Connection getConnection(ConnectionName name) {
+  public final Connection getConnection(@Nullable ConnectionName name) {
     GetConnectionRequest request =
         GetConnectionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getConnection(request);
@@ -954,7 +1163,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   Connection response = developerConnectClient.getConnection(name);
@@ -980,7 +1189,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -999,7 +1208,13 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConnection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperConnectSettings}.
+   *
+   * <p>Gets details of a single Connection.
    *
    * <p>Sample code:
    *
@@ -1008,7 +1223,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -1029,6 +1244,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Creates a new Connection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1036,7 +1261,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Connection connection = Connection.newBuilder().build();
@@ -1050,10 +1275,9 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param connection Required. The resource being created
    * @param connectionId Required. Id of the requesting object If auto-generating Id server-side,
    *     remove this field and connection_id from the method_signature of Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Connection, OperationMetadata> createConnectionAsync(
-      LocationName parent, Connection connection, String connectionId) {
+      @Nullable LocationName parent, Connection connection, String connectionId) {
     CreateConnectionRequest request =
         CreateConnectionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1067,6 +1291,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Creates a new Connection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1074,7 +1308,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Connection connection = Connection.newBuilder().build();
@@ -1088,7 +1322,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param connection Required. The resource being created
    * @param connectionId Required. Id of the requesting object If auto-generating Id server-side,
    *     remove this field and connection_id from the method_signature of Create RPC
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Connection, OperationMetadata> createConnectionAsync(
       String parent, Connection connection, String connectionId) {
@@ -1105,6 +1338,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Creates a new Connection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1112,7 +1355,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -1127,7 +1370,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Connection, OperationMetadata> createConnectionAsync(
       CreateConnectionRequest request) {
@@ -1136,7 +1378,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Connection in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createConnectionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Connection in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1145,7 +1396,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -1169,7 +1420,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Connection in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createConnectionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Creates a new Connection in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1178,7 +1437,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -1203,6 +1462,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Connection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1210,7 +1479,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   Connection connection = Connection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1224,7 +1493,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     Connection resource by the update. The fields specified in the update_mask are relative to
    *     the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Connection, OperationMetadata> updateConnectionAsync(
       Connection connection, FieldMask updateMask) {
@@ -1240,6 +1508,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Connection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1247,7 +1525,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -1262,7 +1540,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Connection, OperationMetadata> updateConnectionAsync(
       UpdateConnectionRequest request) {
@@ -1271,7 +1548,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateConnectionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Connection.
    *
    * <p>Sample code:
    *
@@ -1280,7 +1566,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -1304,7 +1590,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateConnectionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Updates the parameters of a single Connection.
    *
    * <p>Sample code:
    *
@@ -1313,7 +1607,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -1338,6 +1632,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single Connection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1345,7 +1649,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   developerConnectClient.deleteConnectionAsync(name).get();
@@ -1353,10 +1657,9 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConnectionAsync(
-      ConnectionName name) {
+      @Nullable ConnectionName name) {
     DeleteConnectionRequest request =
         DeleteConnectionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteConnectionAsync(request);
@@ -1366,6 +1669,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single Connection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1373,7 +1686,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   developerConnectClient.deleteConnectionAsync(name).get();
@@ -1381,7 +1694,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConnectionAsync(String name) {
     DeleteConnectionRequest request = DeleteConnectionRequest.newBuilder().setName(name).build();
@@ -1392,6 +1704,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single Connection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1399,7 +1721,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -1413,7 +1735,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteConnectionAsync(
       DeleteConnectionRequest request) {
@@ -1422,7 +1743,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteConnectionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Connection.
    *
    * <p>Sample code:
    *
@@ -1431,7 +1761,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -1454,7 +1784,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteConnectionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Deletes a single Connection.
    *
    * <p>Sample code:
    *
@@ -1463,7 +1801,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -1491,6 +1829,16 @@ public class DeveloperConnectClient implements BackgroundResource {
    * Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other
    * Connections will have events forwarded to Cloud Build.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1498,7 +1846,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   GitRepositoryLink gitRepositoryLink = GitRepositoryLink.newBuilder().build();
@@ -1515,10 +1863,11 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param gitRepositoryLinkId Required. The ID to use for the repository, which will become the
    *     final component of the repository's resource name. This ID should be unique in the
    *     connection. Allows alphanumeric characters and any of -._~%!$&amp;'()&#42;+,;={@literal @}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GitRepositoryLink, OperationMetadata> createGitRepositoryLinkAsync(
-      ConnectionName parent, GitRepositoryLink gitRepositoryLink, String gitRepositoryLinkId) {
+      @Nullable ConnectionName parent,
+      GitRepositoryLink gitRepositoryLink,
+      String gitRepositoryLinkId) {
     CreateGitRepositoryLinkRequest request =
         CreateGitRepositoryLinkRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1536,6 +1885,16 @@ public class DeveloperConnectClient implements BackgroundResource {
    * Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other
    * Connections will have events forwarded to Cloud Build.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1543,7 +1902,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   GitRepositoryLink gitRepositoryLink = GitRepositoryLink.newBuilder().build();
@@ -1560,7 +1919,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param gitRepositoryLinkId Required. The ID to use for the repository, which will become the
    *     final component of the repository's resource name. This ID should be unique in the
    *     connection. Allows alphanumeric characters and any of -._~%!$&amp;'()&#42;+,;={@literal @}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GitRepositoryLink, OperationMetadata> createGitRepositoryLinkAsync(
       String parent, GitRepositoryLink gitRepositoryLink, String gitRepositoryLinkId) {
@@ -1581,6 +1939,16 @@ public class DeveloperConnectClient implements BackgroundResource {
    * Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other
    * Connections will have events forwarded to Cloud Build.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1588,7 +1956,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateGitRepositoryLinkRequest request =
    *       CreateGitRepositoryLinkRequest.newBuilder()
@@ -1604,7 +1972,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GitRepositoryLink, OperationMetadata> createGitRepositoryLinkAsync(
       CreateGitRepositoryLinkRequest request) {
@@ -1613,7 +1980,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a GitRepositoryLink. Upon linking a Git Repository, Developer Connect will configure
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGitRepositoryLinkAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a GitRepositoryLink. Upon linking a Git Repository, Developer Connect will configure
    * the Git Repository to send webhook events to Developer Connect. Connections that use Firebase
    * GitHub Application will have events forwarded to the Firebase service. Connections that use
    * Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other
@@ -1626,7 +2002,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateGitRepositoryLinkRequest request =
    *       CreateGitRepositoryLinkRequest.newBuilder()
@@ -1651,7 +2027,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a GitRepositoryLink. Upon linking a Git Repository, Developer Connect will configure
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGitRepositoryLinkAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Creates a GitRepositoryLink. Upon linking a Git Repository, Developer Connect will configure
    * the Git Repository to send webhook events to Developer Connect. Connections that use Firebase
    * GitHub Application will have events forwarded to the Firebase service. Connections that use
    * Gemini Code Assist will have events forwarded to Gemini Code Assist service. All other
@@ -1664,7 +2049,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateGitRepositoryLinkRequest request =
    *       CreateGitRepositoryLinkRequest.newBuilder()
@@ -1690,6 +2075,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single GitRepositoryLink.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1697,7 +2092,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -1707,10 +2102,9 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGitRepositoryLinkAsync(
-      GitRepositoryLinkName name) {
+      @Nullable GitRepositoryLinkName name) {
     DeleteGitRepositoryLinkRequest request =
         DeleteGitRepositoryLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1722,6 +2116,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single GitRepositoryLink.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1729,7 +2133,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -1740,7 +2144,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGitRepositoryLinkAsync(String name) {
     DeleteGitRepositoryLinkRequest request =
@@ -1752,6 +2155,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single GitRepositoryLink.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1759,7 +2172,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteGitRepositoryLinkRequest request =
    *       DeleteGitRepositoryLinkRequest.newBuilder()
@@ -1776,7 +2189,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGitRepositoryLinkAsync(
       DeleteGitRepositoryLinkRequest request) {
@@ -1785,7 +2197,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GitRepositoryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGitRepositoryLinkAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single GitRepositoryLink.
    *
    * <p>Sample code:
    *
@@ -1794,7 +2215,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteGitRepositoryLinkRequest request =
    *       DeleteGitRepositoryLinkRequest.newBuilder()
@@ -1820,7 +2241,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GitRepositoryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGitRepositoryLinkAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Deletes a single GitRepositoryLink.
    *
    * <p>Sample code:
    *
@@ -1829,7 +2259,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteGitRepositoryLinkRequest request =
    *       DeleteGitRepositoryLinkRequest.newBuilder()
@@ -1864,7 +2294,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   for (GitRepositoryLink element :
@@ -1877,7 +2307,8 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param parent Required. Parent value for ListGitRepositoryLinksRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGitRepositoryLinksPagedResponse listGitRepositoryLinks(ConnectionName parent) {
+  public final ListGitRepositoryLinksPagedResponse listGitRepositoryLinks(
+      @Nullable ConnectionName parent) {
     ListGitRepositoryLinksRequest request =
         ListGitRepositoryLinksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1896,7 +2327,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   for (GitRepositoryLink element :
@@ -1926,7 +2357,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListGitRepositoryLinksRequest request =
    *       ListGitRepositoryLinksRequest.newBuilder()
@@ -1962,7 +2393,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListGitRepositoryLinksRequest request =
    *       ListGitRepositoryLinksRequest.newBuilder()
@@ -1988,7 +2419,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GitRepositoryLinks in a given project, location, and connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGitRepositoryLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Lists GitRepositoryLinks in a given project, location, and connection.
    *
    * <p>Sample code:
    *
@@ -1997,7 +2435,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListGitRepositoryLinksRequest request =
    *       ListGitRepositoryLinksRequest.newBuilder()
@@ -2039,7 +2477,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName name =
    *       GitRepositoryLinkName.of(
@@ -2051,7 +2489,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GitRepositoryLink getGitRepositoryLink(GitRepositoryLinkName name) {
+  public final GitRepositoryLink getGitRepositoryLink(@Nullable GitRepositoryLinkName name) {
     GetGitRepositoryLinkRequest request =
         GetGitRepositoryLinkRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2070,7 +2508,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       GitRepositoryLinkName.of(
@@ -2100,7 +2538,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetGitRepositoryLinkRequest request =
    *       GetGitRepositoryLinkRequest.newBuilder()
@@ -2122,7 +2560,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single GitRepositoryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGitRepositoryLink(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Gets details of a single GitRepositoryLink.
    *
    * <p>Sample code:
    *
@@ -2131,7 +2576,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetGitRepositoryLinkRequest request =
    *       GetGitRepositoryLinkRequest.newBuilder()
@@ -2163,7 +2608,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2178,7 +2623,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FetchReadWriteTokenResponse fetchReadWriteToken(
-      GitRepositoryLinkName gitRepositoryLink) {
+      @Nullable GitRepositoryLinkName gitRepositoryLink) {
     FetchReadWriteTokenRequest request =
         FetchReadWriteTokenRequest.newBuilder()
             .setGitRepositoryLink(gitRepositoryLink == null ? null : gitRepositoryLink.toString())
@@ -2197,7 +2642,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2229,7 +2674,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadWriteTokenRequest request =
    *       FetchReadWriteTokenRequest.newBuilder()
@@ -2251,7 +2696,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches read/write token of a given gitRepositoryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchReadWriteToken(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetches read/write token of a given gitRepositoryLink.
    *
    * <p>Sample code:
    *
@@ -2260,7 +2712,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadWriteTokenRequest request =
    *       FetchReadWriteTokenRequest.newBuilder()
@@ -2292,7 +2744,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2305,7 +2757,8 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FetchReadTokenResponse fetchReadToken(GitRepositoryLinkName gitRepositoryLink) {
+  public final FetchReadTokenResponse fetchReadToken(
+      @Nullable GitRepositoryLinkName gitRepositoryLink) {
     FetchReadTokenRequest request =
         FetchReadTokenRequest.newBuilder()
             .setGitRepositoryLink(gitRepositoryLink == null ? null : gitRepositoryLink.toString())
@@ -2324,7 +2777,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2355,7 +2808,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadTokenRequest request =
    *       FetchReadTokenRequest.newBuilder()
@@ -2377,7 +2830,13 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches read token of a given gitRepositoryLink.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchReadToken(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetches read token of a given gitRepositoryLink.
    *
    * <p>Sample code:
    *
@@ -2386,7 +2845,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchReadTokenRequest request =
    *       FetchReadTokenRequest.newBuilder()
@@ -2409,6 +2868,155 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Opens a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   PullRequest pullRequest = PullRequest.newBuilder().build();
+   *   PullRequest response =
+   *       developerConnectClient.openGitRepositoryLinkPullRequest(name, pullRequest);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The GitRepositoryLink resource name in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequest Required. The Pull Request details to open. Input fields used: title, body,
+   *     head_ref, base_ref.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest openGitRepositoryLinkPullRequest(
+      @Nullable GitRepositoryLinkName name, PullRequest pullRequest) {
+    OpenGitRepositoryLinkPullRequestRequest request =
+        OpenGitRepositoryLinkPullRequestRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setPullRequest(pullRequest)
+            .build();
+    return openGitRepositoryLinkPullRequest(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Opens a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   PullRequest pullRequest = PullRequest.newBuilder().build();
+   *   PullRequest response =
+   *       developerConnectClient.openGitRepositoryLinkPullRequest(name, pullRequest);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The GitRepositoryLink resource name in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequest Required. The Pull Request details to open. Input fields used: title, body,
+   *     head_ref, base_ref.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest openGitRepositoryLinkPullRequest(String name, PullRequest pullRequest) {
+    OpenGitRepositoryLinkPullRequestRequest request =
+        OpenGitRepositoryLinkPullRequestRequest.newBuilder()
+            .setName(name)
+            .setPullRequest(pullRequest)
+            .build();
+    return openGitRepositoryLinkPullRequest(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Opens a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   OpenGitRepositoryLinkPullRequestRequest request =
+   *       OpenGitRepositoryLinkPullRequestRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequest(PullRequest.newBuilder().build())
+   *           .build();
+   *   PullRequest response = developerConnectClient.openGitRepositoryLinkPullRequest(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest openGitRepositoryLinkPullRequest(
+      OpenGitRepositoryLinkPullRequestRequest request) {
+    return openGitRepositoryLinkPullRequestCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * openGitRepositoryLinkPullRequest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Opens a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   OpenGitRepositoryLinkPullRequestRequest request =
+   *       OpenGitRepositoryLinkPullRequestRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequest(PullRequest.newBuilder().build())
+   *           .build();
+   *   ApiFuture<PullRequest> future =
+   *       developerConnectClient.openGitRepositoryLinkPullRequestCallable().futureCall(request);
+   *   // Do something.
+   *   PullRequest response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<OpenGitRepositoryLinkPullRequestRequest, PullRequest>
+      openGitRepositoryLinkPullRequestCallable() {
+    return stub.openGitRepositoryLinkPullRequestCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * FetchLinkableGitRepositories returns a list of git repositories from an SCM that are available
    * to be added to a Connection.
    *
@@ -2419,7 +3027,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   for (LinkableGitRepository element :
@@ -2434,7 +3042,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FetchLinkableGitRepositoriesPagedResponse fetchLinkableGitRepositories(
-      ConnectionName connection) {
+      @Nullable ConnectionName connection) {
     FetchLinkableGitRepositoriesRequest request =
         FetchLinkableGitRepositoriesRequest.newBuilder()
             .setConnection(connection == null ? null : connection.toString())
@@ -2454,7 +3062,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   for (LinkableGitRepository element :
@@ -2487,7 +3095,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchLinkableGitRepositoriesRequest request =
    *       FetchLinkableGitRepositoriesRequest.newBuilder()
@@ -2523,7 +3131,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchLinkableGitRepositoriesRequest request =
    *       FetchLinkableGitRepositoriesRequest.newBuilder()
@@ -2549,8 +3157,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * FetchLinkableGitRepositories returns a list of git repositories from an SCM that are available
-   * to be added to a Connection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchLinkableGitRepositories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>FetchLinkableGitRepositories returns a list of git repositories from an SCM that are
+   * available to be added to a Connection.
    *
    * <p>Sample code:
    *
@@ -2559,7 +3174,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchLinkableGitRepositoriesRequest request =
    *       FetchLinkableGitRepositoriesRequest.newBuilder()
@@ -2603,7 +3218,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ConnectionName connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]");
    *   FetchGitHubInstallationsResponse response =
@@ -2616,7 +3231,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FetchGitHubInstallationsResponse fetchGitHubInstallations(
-      ConnectionName connection) {
+      @Nullable ConnectionName connection) {
     FetchGitHubInstallationsRequest request =
         FetchGitHubInstallationsRequest.newBuilder()
             .setConnection(connection == null ? null : connection.toString())
@@ -2637,7 +3252,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String connection = ConnectionName.of("[PROJECT]", "[LOCATION]", "[CONNECTION]").toString();
    *   FetchGitHubInstallationsResponse response =
@@ -2668,7 +3283,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitHubInstallationsRequest request =
    *       FetchGitHubInstallationsRequest.newBuilder()
@@ -2690,7 +3305,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * FetchGitHubInstallations returns the list of GitHub Installations that are available to be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchGitHubInstallations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>FetchGitHubInstallations returns the list of GitHub Installations that are available to be
    * added to a Connection. For github.com, only installations accessible to the authorizer token
    * are returned. For GitHub Enterprise, all installations are returned.
    *
@@ -2701,7 +3323,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitHubInstallationsRequest request =
    *       FetchGitHubInstallationsRequest.newBuilder()
@@ -2731,7 +3353,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GitRepositoryLinkName gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2750,7 +3372,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FetchGitRefsPagedResponse fetchGitRefs(
-      GitRepositoryLinkName gitRepositoryLink, FetchGitRefsRequest.RefType refType) {
+      @Nullable GitRepositoryLinkName gitRepositoryLink, FetchGitRefsRequest.RefType refType) {
     FetchGitRefsRequest request =
         FetchGitRefsRequest.newBuilder()
             .setGitRepositoryLink(gitRepositoryLink == null ? null : gitRepositoryLink.toString())
@@ -2770,7 +3392,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String gitRepositoryLink =
    *       GitRepositoryLinkName.of(
@@ -2810,7 +3432,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRefsRequest request =
    *       FetchGitRefsRequest.newBuilder()
@@ -2845,7 +3467,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRefsRequest request =
    *       FetchGitRefsRequest.newBuilder()
@@ -2872,7 +3494,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch the list of branches or tags for a given repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchGitRefs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetch the list of branches or tags for a given repository.
    *
    * <p>Sample code:
    *
@@ -2881,7 +3510,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchGitRefsRequest request =
    *       FetchGitRefsRequest.newBuilder()
@@ -2913,6 +3542,1525 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Diff commits for a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String baseSha = "baseSha-332627941";
+   *   String headSha = "headSha795290284";
+   *   DiffGitRepositoryLinkCommitResponse response =
+   *       developerConnectClient.diffGitRepositoryLinkCommit(name, baseSha, headSha);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink.
+   * @param baseSha Required. The base commit SHA or ref.
+   * @param headSha Required. The head commit SHA or ref.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DiffGitRepositoryLinkCommitResponse diffGitRepositoryLinkCommit(
+      @Nullable GitRepositoryLinkName name, String baseSha, String headSha) {
+    DiffGitRepositoryLinkCommitRequest request =
+        DiffGitRepositoryLinkCommitRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setBaseSha(baseSha)
+            .setHeadSha(headSha)
+            .build();
+    return diffGitRepositoryLinkCommit(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Diff commits for a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String baseSha = "baseSha-332627941";
+   *   String headSha = "headSha795290284";
+   *   DiffGitRepositoryLinkCommitResponse response =
+   *       developerConnectClient.diffGitRepositoryLinkCommit(name, baseSha, headSha);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink.
+   * @param baseSha Required. The base commit SHA or ref.
+   * @param headSha Required. The head commit SHA or ref.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DiffGitRepositoryLinkCommitResponse diffGitRepositoryLinkCommit(
+      String name, String baseSha, String headSha) {
+    DiffGitRepositoryLinkCommitRequest request =
+        DiffGitRepositoryLinkCommitRequest.newBuilder()
+            .setName(name)
+            .setBaseSha(baseSha)
+            .setHeadSha(headSha)
+            .build();
+    return diffGitRepositoryLinkCommit(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Diff commits for a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   DiffGitRepositoryLinkCommitRequest request =
+   *       DiffGitRepositoryLinkCommitRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setBaseSha("baseSha-332627941")
+   *           .setHeadSha("headSha795290284")
+   *           .addAllPathFilters(new ArrayList<String>())
+   *           .build();
+   *   DiffGitRepositoryLinkCommitResponse response =
+   *       developerConnectClient.diffGitRepositoryLinkCommit(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final DiffGitRepositoryLinkCommitResponse diffGitRepositoryLinkCommit(
+      DiffGitRepositoryLinkCommitRequest request) {
+    return diffGitRepositoryLinkCommitCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * diffGitRepositoryLinkCommit(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Diff commits for a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   DiffGitRepositoryLinkCommitRequest request =
+   *       DiffGitRepositoryLinkCommitRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setBaseSha("baseSha-332627941")
+   *           .setHeadSha("headSha795290284")
+   *           .addAllPathFilters(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<DiffGitRepositoryLinkCommitResponse> future =
+   *       developerConnectClient.diffGitRepositoryLinkCommitCallable().futureCall(request);
+   *   // Do something.
+   *   DiffGitRepositoryLinkCommitResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          DiffGitRepositoryLinkCommitRequest, DiffGitRepositoryLinkCommitResponse>
+      diffGitRepositoryLinkCommitCallable() {
+    return stub.diffGitRepositoryLinkCommitCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch Commit details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String commitSha = "commitSha-1491174411";
+   *   FetchGitRepositoryLinkCommitResponse response =
+   *       developerConnectClient.fetchGitRepositoryLinkCommit(name, commitSha);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param commitSha Required. The commit SHA, or symbolic revision (e.g., branch name, tag, or Git
+   *     reference).
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkCommitResponse fetchGitRepositoryLinkCommit(
+      @Nullable GitRepositoryLinkName name, String commitSha) {
+    FetchGitRepositoryLinkCommitRequest request =
+        FetchGitRepositoryLinkCommitRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setCommitSha(commitSha)
+            .build();
+    return fetchGitRepositoryLinkCommit(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch Commit details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String commitSha = "commitSha-1491174411";
+   *   FetchGitRepositoryLinkCommitResponse response =
+   *       developerConnectClient.fetchGitRepositoryLinkCommit(name, commitSha);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param commitSha Required. The commit SHA, or symbolic revision (e.g., branch name, tag, or Git
+   *     reference).
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkCommitResponse fetchGitRepositoryLinkCommit(
+      String name, String commitSha) {
+    FetchGitRepositoryLinkCommitRequest request =
+        FetchGitRepositoryLinkCommitRequest.newBuilder()
+            .setName(name)
+            .setCommitSha(commitSha)
+            .build();
+    return fetchGitRepositoryLinkCommit(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch Commit details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkCommitRequest request =
+   *       FetchGitRepositoryLinkCommitRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setCommitSha("commitSha-1491174411")
+   *           .setView(CommitView.forNumber(0))
+   *           .addAllPathFilters(new ArrayList<String>())
+   *           .build();
+   *   FetchGitRepositoryLinkCommitResponse response =
+   *       developerConnectClient.fetchGitRepositoryLinkCommit(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkCommitResponse fetchGitRepositoryLinkCommit(
+      FetchGitRepositoryLinkCommitRequest request) {
+    return fetchGitRepositoryLinkCommitCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchGitRepositoryLinkCommit(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetch Commit details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkCommitRequest request =
+   *       FetchGitRepositoryLinkCommitRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setCommitSha("commitSha-1491174411")
+   *           .setView(CommitView.forNumber(0))
+   *           .addAllPathFilters(new ArrayList<String>())
+   *           .build();
+   *   ApiFuture<FetchGitRepositoryLinkCommitResponse> future =
+   *       developerConnectClient.fetchGitRepositoryLinkCommitCallable().futureCall(request);
+   *   // Do something.
+   *   FetchGitRepositoryLinkCommitResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchGitRepositoryLinkCommitRequest, FetchGitRepositoryLinkCommitResponse>
+      fetchGitRepositoryLinkCommitCallable() {
+    return stub.fetchGitRepositoryLinkCommitCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch a list of Commits from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String ref = "ref112787";
+   *   for (SCMCommit element :
+   *       developerConnectClient.fetchGitRepositoryLinkCommitList(name, ref).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param ref Optional. The commit SHA, or symbolic revision (e.g., branch name, tag, or Git
+   *     reference) from which to start listing commits.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkCommitListPagedResponse fetchGitRepositoryLinkCommitList(
+      @Nullable GitRepositoryLinkName name, String ref) {
+    FetchGitRepositoryLinkCommitListRequest request =
+        FetchGitRepositoryLinkCommitListRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setRef(ref)
+            .build();
+    return fetchGitRepositoryLinkCommitList(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch a list of Commits from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String ref = "ref112787";
+   *   for (SCMCommit element :
+   *       developerConnectClient.fetchGitRepositoryLinkCommitList(name, ref).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param ref Optional. The commit SHA, or symbolic revision (e.g., branch name, tag, or Git
+   *     reference) from which to start listing commits.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkCommitListPagedResponse fetchGitRepositoryLinkCommitList(
+      String name, String ref) {
+    FetchGitRepositoryLinkCommitListRequest request =
+        FetchGitRepositoryLinkCommitListRequest.newBuilder().setName(name).setRef(ref).build();
+    return fetchGitRepositoryLinkCommitList(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch a list of Commits from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkCommitListRequest request =
+   *       FetchGitRepositoryLinkCommitListRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setRef("ref112787")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setView(CommitView.forNumber(0))
+   *           .build();
+   *   for (SCMCommit element :
+   *       developerConnectClient.fetchGitRepositoryLinkCommitList(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkCommitListPagedResponse fetchGitRepositoryLinkCommitList(
+      FetchGitRepositoryLinkCommitListRequest request) {
+    return fetchGitRepositoryLinkCommitListPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch a list of Commits from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkCommitListRequest request =
+   *       FetchGitRepositoryLinkCommitListRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setRef("ref112787")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setView(CommitView.forNumber(0))
+   *           .build();
+   *   ApiFuture<SCMCommit> future =
+   *       developerConnectClient
+   *           .fetchGitRepositoryLinkCommitListPagedCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   for (SCMCommit element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchGitRepositoryLinkCommitListRequest, FetchGitRepositoryLinkCommitListPagedResponse>
+      fetchGitRepositoryLinkCommitListPagedCallable() {
+    return stub.fetchGitRepositoryLinkCommitListPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchGitRepositoryLinkCommitList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetch a list of Commits from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkCommitListRequest request =
+   *       FetchGitRepositoryLinkCommitListRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setRef("ref112787")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setView(CommitView.forNumber(0))
+   *           .build();
+   *   while (true) {
+   *     FetchGitRepositoryLinkCommitListResponse response =
+   *         developerConnectClient.fetchGitRepositoryLinkCommitListCallable().call(request);
+   *     for (SCMCommit element : response.getCommitsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchGitRepositoryLinkCommitListRequest, FetchGitRepositoryLinkCommitListResponse>
+      fetchGitRepositoryLinkCommitListCallable() {
+    return stub.fetchGitRepositoryLinkCommitListCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches blame information for a file or line range in a file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String ref = "ref112787";
+   *   String path = "path3433509";
+   *   FetchGitRepositoryLinkFileBlameResponse response =
+   *       developerConnectClient.fetchGitRepositoryLinkFileBlame(name, ref, path);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param ref Required. The SCM commit SHA, or symbolic revision (e.g., branch name, tag) from
+   *     which to fetch the blame.
+   * @param path Required. The file path within the repository.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkFileBlameResponse fetchGitRepositoryLinkFileBlame(
+      @Nullable GitRepositoryLinkName name, String ref, String path) {
+    FetchGitRepositoryLinkFileBlameRequest request =
+        FetchGitRepositoryLinkFileBlameRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setRef(ref)
+            .setPath(path)
+            .build();
+    return fetchGitRepositoryLinkFileBlame(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches blame information for a file or line range in a file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String ref = "ref112787";
+   *   String path = "path3433509";
+   *   FetchGitRepositoryLinkFileBlameResponse response =
+   *       developerConnectClient.fetchGitRepositoryLinkFileBlame(name, ref, path);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param ref Required. The SCM commit SHA, or symbolic revision (e.g., branch name, tag) from
+   *     which to fetch the blame.
+   * @param path Required. The file path within the repository.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkFileBlameResponse fetchGitRepositoryLinkFileBlame(
+      String name, String ref, String path) {
+    FetchGitRepositoryLinkFileBlameRequest request =
+        FetchGitRepositoryLinkFileBlameRequest.newBuilder()
+            .setName(name)
+            .setRef(ref)
+            .setPath(path)
+            .build();
+    return fetchGitRepositoryLinkFileBlame(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches blame information for a file or line range in a file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkFileBlameRequest request =
+   *       FetchGitRepositoryLinkFileBlameRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setRef("ref112787")
+   *           .setPath("path3433509")
+   *           .setFirstLine(-161037277)
+   *           .setLastLine(2013070333)
+   *           .build();
+   *   FetchGitRepositoryLinkFileBlameResponse response =
+   *       developerConnectClient.fetchGitRepositoryLinkFileBlame(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkFileBlameResponse fetchGitRepositoryLinkFileBlame(
+      FetchGitRepositoryLinkFileBlameRequest request) {
+    return fetchGitRepositoryLinkFileBlameCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchGitRepositoryLinkFileBlame(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetches blame information for a file or line range in a file.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkFileBlameRequest request =
+   *       FetchGitRepositoryLinkFileBlameRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setRef("ref112787")
+   *           .setPath("path3433509")
+   *           .setFirstLine(-161037277)
+   *           .setLastLine(2013070333)
+   *           .build();
+   *   ApiFuture<FetchGitRepositoryLinkFileBlameResponse> future =
+   *       developerConnectClient.fetchGitRepositoryLinkFileBlameCallable().futureCall(request);
+   *   // Do something.
+   *   FetchGitRepositoryLinkFileBlameResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchGitRepositoryLinkFileBlameRequest, FetchGitRepositoryLinkFileBlameResponse>
+      fetchGitRepositoryLinkFileBlameCallable() {
+    return stub.fetchGitRepositoryLinkFileBlameCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch Pull Request details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequest response =
+   *       developerConnectClient.fetchGitRepositoryLinkPullRequest(name, pullRequestId);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The ID of the Pull Request.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest fetchGitRepositoryLinkPullRequest(
+      @Nullable GitRepositoryLinkName name, String pullRequestId) {
+    FetchGitRepositoryLinkPullRequestRequest request =
+        FetchGitRepositoryLinkPullRequestRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setPullRequestId(pullRequestId)
+            .build();
+    return fetchGitRepositoryLinkPullRequest(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch Pull Request details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequest response =
+   *       developerConnectClient.fetchGitRepositoryLinkPullRequest(name, pullRequestId);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The ID of the Pull Request.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest fetchGitRepositoryLinkPullRequest(String name, String pullRequestId) {
+    FetchGitRepositoryLinkPullRequestRequest request =
+        FetchGitRepositoryLinkPullRequestRequest.newBuilder()
+            .setName(name)
+            .setPullRequestId(pullRequestId)
+            .build();
+    return fetchGitRepositoryLinkPullRequest(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetch Pull Request details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkPullRequestRequest request =
+   *       FetchGitRepositoryLinkPullRequestRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .build();
+   *   PullRequest response = developerConnectClient.fetchGitRepositoryLinkPullRequest(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest fetchGitRepositoryLinkPullRequest(
+      FetchGitRepositoryLinkPullRequestRequest request) {
+    return fetchGitRepositoryLinkPullRequestCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchGitRepositoryLinkPullRequest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetch Pull Request details from a Git repository link.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkPullRequestRequest request =
+   *       FetchGitRepositoryLinkPullRequestRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .build();
+   *   ApiFuture<PullRequest> future =
+   *       developerConnectClient.fetchGitRepositoryLinkPullRequestCallable().futureCall(request);
+   *   // Do something.
+   *   PullRequest response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<FetchGitRepositoryLinkPullRequestRequest, PullRequest>
+      fetchGitRepositoryLinkPullRequestCallable() {
+    return stub.fetchGitRepositoryLinkPullRequestCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Add a comment to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequestComment comment = PullRequestComment.newBuilder().build();
+   *   PullRequestComment response =
+   *       developerConnectClient.addGitRepositoryLinkPullRequestComment(
+   *           name, pullRequestId, comment);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The ID of the Pull Request.
+   * @param comment Required. The comment to add.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequestComment addGitRepositoryLinkPullRequestComment(
+      @Nullable GitRepositoryLinkName name, String pullRequestId, PullRequestComment comment) {
+    AddGitRepositoryLinkPullRequestCommentRequest request =
+        AddGitRepositoryLinkPullRequestCommentRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setPullRequestId(pullRequestId)
+            .setComment(comment)
+            .build();
+    return addGitRepositoryLinkPullRequestComment(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Add a comment to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequestComment comment = PullRequestComment.newBuilder().build();
+   *   PullRequestComment response =
+   *       developerConnectClient.addGitRepositoryLinkPullRequestComment(
+   *           name, pullRequestId, comment);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The ID of the Pull Request.
+   * @param comment Required. The comment to add.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequestComment addGitRepositoryLinkPullRequestComment(
+      String name, String pullRequestId, PullRequestComment comment) {
+    AddGitRepositoryLinkPullRequestCommentRequest request =
+        AddGitRepositoryLinkPullRequestCommentRequest.newBuilder()
+            .setName(name)
+            .setPullRequestId(pullRequestId)
+            .setComment(comment)
+            .build();
+    return addGitRepositoryLinkPullRequestComment(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Add a comment to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   AddGitRepositoryLinkPullRequestCommentRequest request =
+   *       AddGitRepositoryLinkPullRequestCommentRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .setComment(PullRequestComment.newBuilder().build())
+   *           .build();
+   *   PullRequestComment response =
+   *       developerConnectClient.addGitRepositoryLinkPullRequestComment(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequestComment addGitRepositoryLinkPullRequestComment(
+      AddGitRepositoryLinkPullRequestCommentRequest request) {
+    return addGitRepositoryLinkPullRequestCommentCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * addGitRepositoryLinkPullRequestComment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Add a comment to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   AddGitRepositoryLinkPullRequestCommentRequest request =
+   *       AddGitRepositoryLinkPullRequestCommentRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .setComment(PullRequestComment.newBuilder().build())
+   *           .build();
+   *   ApiFuture<PullRequestComment> future =
+   *       developerConnectClient
+   *           .addGitRepositoryLinkPullRequestCommentCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   PullRequestComment response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<AddGitRepositoryLinkPullRequestCommentRequest, PullRequestComment>
+      addGitRepositoryLinkPullRequestCommentCallable() {
+    return stub.addGitRepositoryLinkPullRequestCommentCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Add a review comment (inline on diff) to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequestReviewComment comment = PullRequestReviewComment.newBuilder().build();
+   *   PullRequestReviewComment response =
+   *       developerConnectClient.addGitRepositoryLinkPullRequestReviewComment(
+   *           name, pullRequestId, comment);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The ID of the Pull Request.
+   * @param comment Required. The review comment to add.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequestReviewComment addGitRepositoryLinkPullRequestReviewComment(
+      @Nullable GitRepositoryLinkName name,
+      String pullRequestId,
+      PullRequestReviewComment comment) {
+    AddGitRepositoryLinkPullRequestReviewCommentRequest request =
+        AddGitRepositoryLinkPullRequestReviewCommentRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setPullRequestId(pullRequestId)
+            .setComment(comment)
+            .build();
+    return addGitRepositoryLinkPullRequestReviewComment(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Add a review comment (inline on diff) to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequestReviewComment comment = PullRequestReviewComment.newBuilder().build();
+   *   PullRequestReviewComment response =
+   *       developerConnectClient.addGitRepositoryLinkPullRequestReviewComment(
+   *           name, pullRequestId, comment);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The resource name of the GitRepositoryLink in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The ID of the Pull Request.
+   * @param comment Required. The review comment to add.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequestReviewComment addGitRepositoryLinkPullRequestReviewComment(
+      String name, String pullRequestId, PullRequestReviewComment comment) {
+    AddGitRepositoryLinkPullRequestReviewCommentRequest request =
+        AddGitRepositoryLinkPullRequestReviewCommentRequest.newBuilder()
+            .setName(name)
+            .setPullRequestId(pullRequestId)
+            .setComment(comment)
+            .build();
+    return addGitRepositoryLinkPullRequestReviewComment(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Add a review comment (inline on diff) to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   AddGitRepositoryLinkPullRequestReviewCommentRequest request =
+   *       AddGitRepositoryLinkPullRequestReviewCommentRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .setComment(PullRequestReviewComment.newBuilder().build())
+   *           .setCommitId("commitId-602292046")
+   *           .build();
+   *   PullRequestReviewComment response =
+   *       developerConnectClient.addGitRepositoryLinkPullRequestReviewComment(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequestReviewComment addGitRepositoryLinkPullRequestReviewComment(
+      AddGitRepositoryLinkPullRequestReviewCommentRequest request) {
+    return addGitRepositoryLinkPullRequestReviewCommentCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * addGitRepositoryLinkPullRequestReviewComment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Add a review comment (inline on diff) to a Pull Request.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   AddGitRepositoryLinkPullRequestReviewCommentRequest request =
+   *       AddGitRepositoryLinkPullRequestReviewCommentRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .setComment(PullRequestReviewComment.newBuilder().build())
+   *           .setCommitId("commitId-602292046")
+   *           .build();
+   *   ApiFuture<PullRequestReviewComment> future =
+   *       developerConnectClient
+   *           .addGitRepositoryLinkPullRequestReviewCommentCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   PullRequestReviewComment response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          AddGitRepositoryLinkPullRequestReviewCommentRequest, PullRequestReviewComment>
+      addGitRepositoryLinkPullRequestReviewCommentCallable() {
+    return stub.addGitRepositoryLinkPullRequestReviewCommentCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Modifies a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequest response =
+   *       developerConnectClient.modifyGitRepositoryLinkPullRequest(name, pullRequestId);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The GitRepositoryLink resource name in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The SCM-specific Pull Request identifier (e.g., "45").
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest modifyGitRepositoryLinkPullRequest(
+      @Nullable GitRepositoryLinkName name, String pullRequestId) {
+    ModifyGitRepositoryLinkPullRequestRequest request =
+        ModifyGitRepositoryLinkPullRequestRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .setPullRequestId(pullRequestId)
+            .build();
+    return modifyGitRepositoryLinkPullRequest(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Modifies a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   String pullRequestId = "pullRequestId1573471045";
+   *   PullRequest response =
+   *       developerConnectClient.modifyGitRepositoryLinkPullRequest(name, pullRequestId);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The GitRepositoryLink resource name in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @param pullRequestId Required. The SCM-specific Pull Request identifier (e.g., "45").
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest modifyGitRepositoryLinkPullRequest(String name, String pullRequestId) {
+    ModifyGitRepositoryLinkPullRequestRequest request =
+        ModifyGitRepositoryLinkPullRequestRequest.newBuilder()
+            .setName(name)
+            .setPullRequestId(pullRequestId)
+            .build();
+    return modifyGitRepositoryLinkPullRequest(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Modifies a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   ModifyGitRepositoryLinkPullRequestRequest request =
+   *       ModifyGitRepositoryLinkPullRequestRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .setTitle("title110371416")
+   *           .setBody("body3029410")
+   *           .setBaseRef("baseRef-332628990")
+   *           .build();
+   *   PullRequest response = developerConnectClient.modifyGitRepositoryLinkPullRequest(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final PullRequest modifyGitRepositoryLinkPullRequest(
+      ModifyGitRepositoryLinkPullRequestRequest request) {
+    return modifyGitRepositoryLinkPullRequestCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * modifyGitRepositoryLinkPullRequest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Modifies a Pull Request in the remote SCM repository associated with a GitRepositoryLink.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   ModifyGitRepositoryLinkPullRequestRequest request =
+   *       ModifyGitRepositoryLinkPullRequestRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setPullRequestId("pullRequestId1573471045")
+   *           .setTitle("title110371416")
+   *           .setBody("body3029410")
+   *           .setBaseRef("baseRef-332628990")
+   *           .build();
+   *   ApiFuture<PullRequest> future =
+   *       developerConnectClient.modifyGitRepositoryLinkPullRequestCallable().futureCall(request);
+   *   // Do something.
+   *   PullRequest response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ModifyGitRepositoryLinkPullRequestRequest, PullRequest>
+      modifyGitRepositoryLinkPullRequestCallable() {
+    return stub.modifyGitRepositoryLinkPullRequestCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a list of Pull Requests from the remote repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   GitRepositoryLinkName name =
+   *       GitRepositoryLinkName.of(
+   *           "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]");
+   *   for (PullRequest element :
+   *       developerConnectClient.fetchGitRepositoryLinkPullRequestList(name).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param name Required. The GitRepositoryLink resource name in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkPullRequestListPagedResponse
+      fetchGitRepositoryLinkPullRequestList(@Nullable GitRepositoryLinkName name) {
+    FetchGitRepositoryLinkPullRequestListRequest request =
+        FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchGitRepositoryLinkPullRequestList(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a list of Pull Requests from the remote repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   String name =
+   *       GitRepositoryLinkName.of(
+   *               "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *           .toString();
+   *   for (PullRequest element :
+   *       developerConnectClient.fetchGitRepositoryLinkPullRequestList(name).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param name Required. The GitRepositoryLink resource name in the format
+   *     `projects/&#42;/locations/&#42;/connections/&#42;/gitRepositoryLinks/&#42;`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkPullRequestListPagedResponse
+      fetchGitRepositoryLinkPullRequestList(String name) {
+    FetchGitRepositoryLinkPullRequestListRequest request =
+        FetchGitRepositoryLinkPullRequestListRequest.newBuilder().setName(name).build();
+    return fetchGitRepositoryLinkPullRequestList(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a list of Pull Requests from the remote repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkPullRequestListRequest request =
+   *       FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setFilter("filter-1274492040")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (PullRequest element :
+   *       developerConnectClient.fetchGitRepositoryLinkPullRequestList(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchGitRepositoryLinkPullRequestListPagedResponse
+      fetchGitRepositoryLinkPullRequestList(FetchGitRepositoryLinkPullRequestListRequest request) {
+    return fetchGitRepositoryLinkPullRequestListPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches a list of Pull Requests from the remote repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkPullRequestListRequest request =
+   *       FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setFilter("filter-1274492040")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<PullRequest> future =
+   *       developerConnectClient
+   *           .fetchGitRepositoryLinkPullRequestListPagedCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   for (PullRequest element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchGitRepositoryLinkPullRequestListRequest,
+          FetchGitRepositoryLinkPullRequestListPagedResponse>
+      fetchGitRepositoryLinkPullRequestListPagedCallable() {
+    return stub.fetchGitRepositoryLinkPullRequestListPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchGitRepositoryLinkPullRequestList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetches a list of Pull Requests from the remote repository.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
+   *   FetchGitRepositoryLinkPullRequestListRequest request =
+   *       FetchGitRepositoryLinkPullRequestListRequest.newBuilder()
+   *           .setName(
+   *               GitRepositoryLinkName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[CONNECTION]", "[GIT_REPOSITORY_LINK]")
+   *                   .toString())
+   *           .setFilter("filter-1274492040")
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     FetchGitRepositoryLinkPullRequestListResponse response =
+   *         developerConnectClient.fetchGitRepositoryLinkPullRequestListCallable().call(request);
+   *     for (PullRequest element : response.getPullRequestsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchGitRepositoryLinkPullRequestListRequest,
+          FetchGitRepositoryLinkPullRequestListResponse>
+      fetchGitRepositoryLinkPullRequestListCallable() {
+    return stub.fetchGitRepositoryLinkPullRequestListCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Lists AccountConnectors in a given project and location.
    *
    * <p>Sample code:
@@ -2922,7 +5070,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AccountConnector element :
@@ -2935,7 +5083,8 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param parent Required. Parent value for ListAccountConnectorsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccountConnectorsPagedResponse listAccountConnectors(LocationName parent) {
+  public final ListAccountConnectorsPagedResponse listAccountConnectors(
+      @Nullable LocationName parent) {
     ListAccountConnectorsRequest request =
         ListAccountConnectorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2954,7 +5103,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AccountConnector element :
@@ -2984,7 +5133,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListAccountConnectorsRequest request =
    *       ListAccountConnectorsRequest.newBuilder()
@@ -3020,7 +5169,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListAccountConnectorsRequest request =
    *       ListAccountConnectorsRequest.newBuilder()
@@ -3046,7 +5195,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AccountConnectors in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccountConnectors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Lists AccountConnectors in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3055,7 +5211,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListAccountConnectorsRequest request =
    *       ListAccountConnectorsRequest.newBuilder()
@@ -3097,7 +5253,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -3108,7 +5264,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AccountConnector getAccountConnector(AccountConnectorName name) {
+  public final AccountConnector getAccountConnector(@Nullable AccountConnectorName name) {
     GetAccountConnectorRequest request =
         GetAccountConnectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3127,7 +5283,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -3155,7 +5311,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetAccountConnectorRequest request =
    *       GetAccountConnectorRequest.newBuilder()
@@ -3176,7 +5332,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single AccountConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccountConnector(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Gets details of a single AccountConnector.
    *
    * <p>Sample code:
    *
@@ -3185,7 +5348,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetAccountConnectorRequest request =
    *       GetAccountConnectorRequest.newBuilder()
@@ -3209,6 +5372,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Creates a new AccountConnector in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3216,7 +5389,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AccountConnector accountConnector = AccountConnector.newBuilder().build();
@@ -3234,10 +5407,9 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     the final component of the AccountConnector's resource name. Its format should adhere to
    *     https://google.aip.dev/122#resource-id-segments Names must be unique per-project
    *     per-location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccountConnector, OperationMetadata> createAccountConnectorAsync(
-      LocationName parent, AccountConnector accountConnector, String accountConnectorId) {
+      @Nullable LocationName parent, AccountConnector accountConnector, String accountConnectorId) {
     CreateAccountConnectorRequest request =
         CreateAccountConnectorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3251,6 +5423,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Creates a new AccountConnector in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3258,7 +5440,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AccountConnector accountConnector = AccountConnector.newBuilder().build();
@@ -3276,7 +5458,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     the final component of the AccountConnector's resource name. Its format should adhere to
    *     https://google.aip.dev/122#resource-id-segments Names must be unique per-project
    *     per-location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccountConnector, OperationMetadata> createAccountConnectorAsync(
       String parent, AccountConnector accountConnector, String accountConnectorId) {
@@ -3293,6 +5474,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Creates a new AccountConnector in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3300,7 +5491,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateAccountConnectorRequest request =
    *       CreateAccountConnectorRequest.newBuilder()
@@ -3315,7 +5506,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccountConnector, OperationMetadata> createAccountConnectorAsync(
       CreateAccountConnectorRequest request) {
@@ -3324,7 +5514,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AccountConnector in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAccountConnectorAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new AccountConnector in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3333,7 +5532,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateAccountConnectorRequest request =
    *       CreateAccountConnectorRequest.newBuilder()
@@ -3357,7 +5556,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AccountConnector in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAccountConnectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Creates a new AccountConnector in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3366,7 +5573,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   CreateAccountConnectorRequest request =
    *       CreateAccountConnectorRequest.newBuilder()
@@ -3392,6 +5599,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Updates the parameters of a single AccountConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3399,7 +5616,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnector accountConnector = AccountConnector.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3410,7 +5627,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    *
    * @param accountConnector Required. The AccountConnector to update.
    * @param updateMask Optional. The list of fields to be updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccountConnector, OperationMetadata> updateAccountConnectorAsync(
       AccountConnector accountConnector, FieldMask updateMask) {
@@ -3426,6 +5642,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Updates the parameters of a single AccountConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3433,7 +5659,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateAccountConnectorRequest request =
    *       UpdateAccountConnectorRequest.newBuilder()
@@ -3448,7 +5674,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccountConnector, OperationMetadata> updateAccountConnectorAsync(
       UpdateAccountConnectorRequest request) {
@@ -3457,7 +5682,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single AccountConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAccountConnectorAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single AccountConnector.
    *
    * <p>Sample code:
    *
@@ -3466,7 +5700,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateAccountConnectorRequest request =
    *       UpdateAccountConnectorRequest.newBuilder()
@@ -3490,7 +5724,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single AccountConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAccountConnectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Updates the parameters of a single AccountConnector.
    *
    * <p>Sample code:
    *
@@ -3499,7 +5741,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UpdateAccountConnectorRequest request =
    *       UpdateAccountConnectorRequest.newBuilder()
@@ -3525,6 +5767,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single AccountConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3532,7 +5784,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -3541,10 +5793,9 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAccountConnectorAsync(
-      AccountConnectorName name) {
+      @Nullable AccountConnectorName name) {
     DeleteAccountConnectorRequest request =
         DeleteAccountConnectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3556,6 +5807,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single AccountConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3563,7 +5824,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -3572,7 +5833,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAccountConnectorAsync(String name) {
     DeleteAccountConnectorRequest request =
@@ -3584,6 +5844,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single AccountConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3591,7 +5861,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteAccountConnectorRequest request =
    *       DeleteAccountConnectorRequest.newBuilder()
@@ -3608,7 +5878,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAccountConnectorAsync(
       DeleteAccountConnectorRequest request) {
@@ -3617,7 +5886,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single AccountConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAccountConnectorAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single AccountConnector.
    *
    * <p>Sample code:
    *
@@ -3626,7 +5904,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteAccountConnectorRequest request =
    *       DeleteAccountConnectorRequest.newBuilder()
@@ -3652,7 +5930,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single AccountConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAccountConnectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Deletes a single AccountConnector.
    *
    * <p>Sample code:
    *
@@ -3661,7 +5947,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteAccountConnectorRequest request =
    *       DeleteAccountConnectorRequest.newBuilder()
@@ -3696,7 +5982,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -3708,7 +5994,8 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/accountConnectors/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FetchAccessTokenResponse fetchAccessToken(AccountConnectorName accountConnector) {
+  public final FetchAccessTokenResponse fetchAccessToken(
+      @Nullable AccountConnectorName accountConnector) {
     FetchAccessTokenRequest request =
         FetchAccessTokenRequest.newBuilder()
             .setAccountConnector(accountConnector == null ? null : accountConnector.toString())
@@ -3727,7 +6014,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -3756,7 +6043,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchAccessTokenRequest request =
    *       FetchAccessTokenRequest.newBuilder()
@@ -3777,7 +6064,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches OAuth access token based on end user credentials.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchAccessToken(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetches OAuth access token based on end user credentials.
    *
    * <p>Sample code:
    *
@@ -3786,7 +6080,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchAccessTokenRequest request =
    *       FetchAccessTokenRequest.newBuilder()
@@ -3817,7 +6111,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName parent =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -3830,7 +6124,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param parent Required. Parent value for ListUsersRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUsersPagedResponse listUsers(AccountConnectorName parent) {
+  public final ListUsersPagedResponse listUsers(@Nullable AccountConnectorName parent) {
     ListUsersRequest request =
         ListUsersRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listUsers(request);
@@ -3847,7 +6141,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String parent =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -3876,7 +6170,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -3912,7 +6206,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -3938,7 +6232,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Users in a given project, location, and account_connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUsers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Lists Users in a given project, location, and account_connector.
    *
    * <p>Sample code:
    *
@@ -3947,7 +6248,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListUsersRequest request =
    *       ListUsersRequest.newBuilder()
@@ -3982,6 +6283,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single User.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3989,7 +6300,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   UserName name = UserName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]", "[USER]");
    *   developerConnectClient.deleteUserAsync(name).get();
@@ -3997,9 +6308,8 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteUserAsync(UserName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteUserAsync(@Nullable UserName name) {
     DeleteUserRequest request =
         DeleteUserRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteUserAsync(request);
@@ -4009,6 +6319,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single User.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4016,7 +6336,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       UserName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]", "[USER]").toString();
@@ -4025,7 +6345,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteUserAsync(String name) {
     DeleteUserRequest request = DeleteUserRequest.newBuilder().setName(name).build();
@@ -4036,6 +6355,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Deletes a single User.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4043,7 +6372,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -4059,7 +6388,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteUserAsync(
       DeleteUserRequest request) {
@@ -4068,7 +6396,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single User.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteUserAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single User.
    *
    * <p>Sample code:
    *
@@ -4077,7 +6414,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -4102,7 +6439,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single User.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteUserAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Deletes a single User.
    *
    * <p>Sample code:
    *
@@ -4111,7 +6456,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteUserRequest request =
    *       DeleteUserRequest.newBuilder()
@@ -4143,7 +6488,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -4154,7 +6499,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * @param name Required. Name of the AccountConnector resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final User fetchSelf(AccountConnectorName name) {
+  public final User fetchSelf(@Nullable AccountConnectorName name) {
     FetchSelfRequest request =
         FetchSelfRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return fetchSelf(request);
@@ -4171,7 +6516,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -4198,7 +6543,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchSelfRequest request =
    *       FetchSelfRequest.newBuilder()
@@ -4219,7 +6564,13 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch the User based on the user credentials.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchSelf(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperConnectSettings}.
+   *
+   * <p>Fetch the User based on the user credentials.
    *
    * <p>Sample code:
    *
@@ -4228,7 +6579,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FetchSelfRequest request =
    *       FetchSelfRequest.newBuilder()
@@ -4250,6 +6601,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Delete the User based on the user credentials.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4257,7 +6618,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -4266,10 +6627,9 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the AccountConnector resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSelfAsync(
-      AccountConnectorName name) {
+      @Nullable AccountConnectorName name) {
     DeleteSelfRequest request =
         DeleteSelfRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSelfAsync(request);
@@ -4279,6 +6639,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Delete the User based on the user credentials.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4286,7 +6656,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String name =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -4295,7 +6665,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the AccountConnector resource
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSelfAsync(String name) {
     DeleteSelfRequest request = DeleteSelfRequest.newBuilder().setName(name).build();
@@ -4306,6 +6675,16 @@ public class DeveloperConnectClient implements BackgroundResource {
   /**
    * Delete the User based on the user credentials.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4313,7 +6692,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteSelfRequest request =
    *       DeleteSelfRequest.newBuilder()
@@ -4326,7 +6705,6 @@ public class DeveloperConnectClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSelfAsync(
       DeleteSelfRequest request) {
@@ -4335,7 +6713,16 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete the User based on the user credentials.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSelfAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete the User based on the user credentials.
    *
    * <p>Sample code:
    *
@@ -4344,7 +6731,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteSelfRequest request =
    *       DeleteSelfRequest.newBuilder()
@@ -4366,7 +6753,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete the User based on the user credentials.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSelfAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DeveloperConnectSettings}.
+   *
+   * <p>Delete the User based on the user credentials.
    *
    * <p>Sample code:
    *
@@ -4375,7 +6770,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   DeleteSelfRequest request =
    *       DeleteSelfRequest.newBuilder()
@@ -4404,7 +6799,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -4416,7 +6811,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/accountConnectors/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final StartOAuthResponse startOAuth(AccountConnectorName accountConnector) {
+  public final StartOAuthResponse startOAuth(@Nullable AccountConnectorName accountConnector) {
     StartOAuthRequest request =
         StartOAuthRequest.newBuilder()
             .setAccountConnector(accountConnector == null ? null : accountConnector.toString())
@@ -4435,7 +6830,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -4464,7 +6859,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   StartOAuthRequest request =
    *       StartOAuthRequest.newBuilder()
@@ -4485,7 +6880,13 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts OAuth flow for an account connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startOAuth(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperConnectSettings}.
+   *
+   * <p>Starts OAuth flow for an account connector.
    *
    * <p>Sample code:
    *
@@ -4494,7 +6895,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   StartOAuthRequest request =
    *       StartOAuthRequest.newBuilder()
@@ -4524,7 +6925,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   AccountConnectorName accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]");
@@ -4536,7 +6937,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    *     `projects/&#42;/locations/&#42;/accountConnectors/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FinishOAuthResponse finishOAuth(AccountConnectorName accountConnector) {
+  public final FinishOAuthResponse finishOAuth(@Nullable AccountConnectorName accountConnector) {
     FinishOAuthRequest request =
         FinishOAuthRequest.newBuilder()
             .setAccountConnector(accountConnector == null ? null : accountConnector.toString())
@@ -4555,7 +6956,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   String accountConnector =
    *       AccountConnectorName.of("[PROJECT]", "[LOCATION]", "[ACCOUNT_CONNECTOR]").toString();
@@ -4584,7 +6985,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FinishOAuthRequest request =
    *       FinishOAuthRequest.newBuilder()
@@ -4605,7 +7006,13 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finishes OAuth flow for an account connector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code finishOAuth(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperConnectSettings}.
+   *
+   * <p>Finishes OAuth flow for an account connector.
    *
    * <p>Sample code:
    *
@@ -4614,7 +7021,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   FinishOAuthRequest request =
    *       FinishOAuthRequest.newBuilder()
@@ -4650,7 +7057,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4689,7 +7096,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4714,8 +7121,15 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperConnectSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.This method can be called
+   * in two ways:
    *
    * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
    * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
@@ -4729,7 +7143,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -4769,7 +7183,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = developerConnectClient.getLocation(request);
@@ -4785,7 +7199,13 @@ public class DeveloperConnectClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperConnectSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -4794,7 +7214,7 @@ public class DeveloperConnectClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeveloperConnectClient developerConnectClient = DeveloperConnectClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = developerConnectClient.getLocationCallable().futureCall(request);
@@ -4866,8 +7286,8 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListConnectionsRequest, ListConnectionsResponse, Connection, ListConnectionsPage> {
 
     private ListConnectionsPage(
-        PageContext<ListConnectionsRequest, ListConnectionsResponse, Connection> context,
-        ListConnectionsResponse response) {
+        @Nullable PageContext<ListConnectionsRequest, ListConnectionsResponse, Connection> context,
+        @Nullable ListConnectionsResponse response) {
       super(context, response);
     }
 
@@ -4877,14 +7297,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListConnectionsPage createPage(
-        PageContext<ListConnectionsRequest, ListConnectionsResponse, Connection> context,
-        ListConnectionsResponse response) {
+        @Nullable PageContext<ListConnectionsRequest, ListConnectionsResponse, Connection> context,
+        @Nullable ListConnectionsResponse response) {
       return new ListConnectionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListConnectionsPage> createPageAsync(
-        PageContext<ListConnectionsRequest, ListConnectionsResponse, Connection> context,
+        @Nullable PageContext<ListConnectionsRequest, ListConnectionsResponse, Connection> context,
         ApiFuture<ListConnectionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4899,7 +7319,7 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListConnectionsFixedSizeCollection> {
 
     private ListConnectionsFixedSizeCollection(
-        List<ListConnectionsPage> pages, int collectionSize) {
+        @Nullable List<ListConnectionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4909,7 +7329,7 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListConnectionsFixedSizeCollection createCollection(
-        List<ListConnectionsPage> pages, int collectionSize) {
+        @Nullable List<ListConnectionsPage> pages, int collectionSize) {
       return new ListConnectionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4948,10 +7368,11 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListGitRepositoryLinksPage> {
 
     private ListGitRepositoryLinksPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGitRepositoryLinksRequest, ListGitRepositoryLinksResponse, GitRepositoryLink>
             context,
-        ListGitRepositoryLinksResponse response) {
+        @Nullable ListGitRepositoryLinksResponse response) {
       super(context, response);
     }
 
@@ -4961,16 +7382,18 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListGitRepositoryLinksPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGitRepositoryLinksRequest, ListGitRepositoryLinksResponse, GitRepositoryLink>
             context,
-        ListGitRepositoryLinksResponse response) {
+        @Nullable ListGitRepositoryLinksResponse response) {
       return new ListGitRepositoryLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGitRepositoryLinksPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGitRepositoryLinksRequest, ListGitRepositoryLinksResponse, GitRepositoryLink>
             context,
         ApiFuture<ListGitRepositoryLinksResponse> futureResponse) {
@@ -4987,7 +7410,7 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListGitRepositoryLinksFixedSizeCollection> {
 
     private ListGitRepositoryLinksFixedSizeCollection(
-        List<ListGitRepositoryLinksPage> pages, int collectionSize) {
+        @Nullable List<ListGitRepositoryLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4997,7 +7420,7 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListGitRepositoryLinksFixedSizeCollection createCollection(
-        List<ListGitRepositoryLinksPage> pages, int collectionSize) {
+        @Nullable List<ListGitRepositoryLinksPage> pages, int collectionSize) {
       return new ListGitRepositoryLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5039,12 +7462,13 @@ public class DeveloperConnectClient implements BackgroundResource {
           FetchLinkableGitRepositoriesPage> {
 
     private FetchLinkableGitRepositoriesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchLinkableGitRepositoriesRequest,
                 FetchLinkableGitRepositoriesResponse,
                 LinkableGitRepository>
             context,
-        FetchLinkableGitRepositoriesResponse response) {
+        @Nullable FetchLinkableGitRepositoriesResponse response) {
       super(context, response);
     }
 
@@ -5054,18 +7478,20 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected FetchLinkableGitRepositoriesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchLinkableGitRepositoriesRequest,
                 FetchLinkableGitRepositoriesResponse,
                 LinkableGitRepository>
             context,
-        FetchLinkableGitRepositoriesResponse response) {
+        @Nullable FetchLinkableGitRepositoriesResponse response) {
       return new FetchLinkableGitRepositoriesPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchLinkableGitRepositoriesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchLinkableGitRepositoriesRequest,
                 FetchLinkableGitRepositoriesResponse,
                 LinkableGitRepository>
@@ -5084,7 +7510,7 @@ public class DeveloperConnectClient implements BackgroundResource {
           FetchLinkableGitRepositoriesFixedSizeCollection> {
 
     private FetchLinkableGitRepositoriesFixedSizeCollection(
-        List<FetchLinkableGitRepositoriesPage> pages, int collectionSize) {
+        @Nullable List<FetchLinkableGitRepositoriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5094,7 +7520,7 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected FetchLinkableGitRepositoriesFixedSizeCollection createCollection(
-        List<FetchLinkableGitRepositoriesPage> pages, int collectionSize) {
+        @Nullable List<FetchLinkableGitRepositoriesPage> pages, int collectionSize) {
       return new FetchLinkableGitRepositoriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5127,8 +7553,8 @@ public class DeveloperConnectClient implements BackgroundResource {
       extends AbstractPage<FetchGitRefsRequest, FetchGitRefsResponse, String, FetchGitRefsPage> {
 
     private FetchGitRefsPage(
-        PageContext<FetchGitRefsRequest, FetchGitRefsResponse, String> context,
-        FetchGitRefsResponse response) {
+        @Nullable PageContext<FetchGitRefsRequest, FetchGitRefsResponse, String> context,
+        @Nullable FetchGitRefsResponse response) {
       super(context, response);
     }
 
@@ -5138,14 +7564,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected FetchGitRefsPage createPage(
-        PageContext<FetchGitRefsRequest, FetchGitRefsResponse, String> context,
-        FetchGitRefsResponse response) {
+        @Nullable PageContext<FetchGitRefsRequest, FetchGitRefsResponse, String> context,
+        @Nullable FetchGitRefsResponse response) {
       return new FetchGitRefsPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchGitRefsPage> createPageAsync(
-        PageContext<FetchGitRefsRequest, FetchGitRefsResponse, String> context,
+        @Nullable PageContext<FetchGitRefsRequest, FetchGitRefsResponse, String> context,
         ApiFuture<FetchGitRefsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5159,7 +7585,8 @@ public class DeveloperConnectClient implements BackgroundResource {
           FetchGitRefsPage,
           FetchGitRefsFixedSizeCollection> {
 
-    private FetchGitRefsFixedSizeCollection(List<FetchGitRefsPage> pages, int collectionSize) {
+    private FetchGitRefsFixedSizeCollection(
+        @Nullable List<FetchGitRefsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5169,8 +7596,211 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected FetchGitRefsFixedSizeCollection createCollection(
-        List<FetchGitRefsPage> pages, int collectionSize) {
+        @Nullable List<FetchGitRefsPage> pages, int collectionSize) {
       return new FetchGitRefsFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class FetchGitRepositoryLinkCommitListPagedResponse
+      extends AbstractPagedListResponse<
+          FetchGitRepositoryLinkCommitListRequest,
+          FetchGitRepositoryLinkCommitListResponse,
+          SCMCommit,
+          FetchGitRepositoryLinkCommitListPage,
+          FetchGitRepositoryLinkCommitListFixedSizeCollection> {
+
+    public static ApiFuture<FetchGitRepositoryLinkCommitListPagedResponse> createAsync(
+        PageContext<
+                FetchGitRepositoryLinkCommitListRequest,
+                FetchGitRepositoryLinkCommitListResponse,
+                SCMCommit>
+            context,
+        ApiFuture<FetchGitRepositoryLinkCommitListResponse> futureResponse) {
+      ApiFuture<FetchGitRepositoryLinkCommitListPage> futurePage =
+          FetchGitRepositoryLinkCommitListPage.createEmptyPage()
+              .createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new FetchGitRepositoryLinkCommitListPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private FetchGitRepositoryLinkCommitListPagedResponse(
+        FetchGitRepositoryLinkCommitListPage page) {
+      super(page, FetchGitRepositoryLinkCommitListFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class FetchGitRepositoryLinkCommitListPage
+      extends AbstractPage<
+          FetchGitRepositoryLinkCommitListRequest,
+          FetchGitRepositoryLinkCommitListResponse,
+          SCMCommit,
+          FetchGitRepositoryLinkCommitListPage> {
+
+    private FetchGitRepositoryLinkCommitListPage(
+        @Nullable
+            PageContext<
+                FetchGitRepositoryLinkCommitListRequest,
+                FetchGitRepositoryLinkCommitListResponse,
+                SCMCommit>
+            context,
+        @Nullable FetchGitRepositoryLinkCommitListResponse response) {
+      super(context, response);
+    }
+
+    private static FetchGitRepositoryLinkCommitListPage createEmptyPage() {
+      return new FetchGitRepositoryLinkCommitListPage(null, null);
+    }
+
+    @Override
+    protected FetchGitRepositoryLinkCommitListPage createPage(
+        @Nullable
+            PageContext<
+                FetchGitRepositoryLinkCommitListRequest,
+                FetchGitRepositoryLinkCommitListResponse,
+                SCMCommit>
+            context,
+        @Nullable FetchGitRepositoryLinkCommitListResponse response) {
+      return new FetchGitRepositoryLinkCommitListPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<FetchGitRepositoryLinkCommitListPage> createPageAsync(
+        @Nullable
+            PageContext<
+                FetchGitRepositoryLinkCommitListRequest,
+                FetchGitRepositoryLinkCommitListResponse,
+                SCMCommit>
+            context,
+        ApiFuture<FetchGitRepositoryLinkCommitListResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class FetchGitRepositoryLinkCommitListFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          FetchGitRepositoryLinkCommitListRequest,
+          FetchGitRepositoryLinkCommitListResponse,
+          SCMCommit,
+          FetchGitRepositoryLinkCommitListPage,
+          FetchGitRepositoryLinkCommitListFixedSizeCollection> {
+
+    private FetchGitRepositoryLinkCommitListFixedSizeCollection(
+        @Nullable List<FetchGitRepositoryLinkCommitListPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static FetchGitRepositoryLinkCommitListFixedSizeCollection createEmptyCollection() {
+      return new FetchGitRepositoryLinkCommitListFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected FetchGitRepositoryLinkCommitListFixedSizeCollection createCollection(
+        @Nullable List<FetchGitRepositoryLinkCommitListPage> pages, int collectionSize) {
+      return new FetchGitRepositoryLinkCommitListFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class FetchGitRepositoryLinkPullRequestListPagedResponse
+      extends AbstractPagedListResponse<
+          FetchGitRepositoryLinkPullRequestListRequest,
+          FetchGitRepositoryLinkPullRequestListResponse,
+          PullRequest,
+          FetchGitRepositoryLinkPullRequestListPage,
+          FetchGitRepositoryLinkPullRequestListFixedSizeCollection> {
+
+    public static ApiFuture<FetchGitRepositoryLinkPullRequestListPagedResponse> createAsync(
+        PageContext<
+                FetchGitRepositoryLinkPullRequestListRequest,
+                FetchGitRepositoryLinkPullRequestListResponse,
+                PullRequest>
+            context,
+        ApiFuture<FetchGitRepositoryLinkPullRequestListResponse> futureResponse) {
+      ApiFuture<FetchGitRepositoryLinkPullRequestListPage> futurePage =
+          FetchGitRepositoryLinkPullRequestListPage.createEmptyPage()
+              .createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new FetchGitRepositoryLinkPullRequestListPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private FetchGitRepositoryLinkPullRequestListPagedResponse(
+        FetchGitRepositoryLinkPullRequestListPage page) {
+      super(page, FetchGitRepositoryLinkPullRequestListFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class FetchGitRepositoryLinkPullRequestListPage
+      extends AbstractPage<
+          FetchGitRepositoryLinkPullRequestListRequest,
+          FetchGitRepositoryLinkPullRequestListResponse,
+          PullRequest,
+          FetchGitRepositoryLinkPullRequestListPage> {
+
+    private FetchGitRepositoryLinkPullRequestListPage(
+        @Nullable
+            PageContext<
+                FetchGitRepositoryLinkPullRequestListRequest,
+                FetchGitRepositoryLinkPullRequestListResponse,
+                PullRequest>
+            context,
+        @Nullable FetchGitRepositoryLinkPullRequestListResponse response) {
+      super(context, response);
+    }
+
+    private static FetchGitRepositoryLinkPullRequestListPage createEmptyPage() {
+      return new FetchGitRepositoryLinkPullRequestListPage(null, null);
+    }
+
+    @Override
+    protected FetchGitRepositoryLinkPullRequestListPage createPage(
+        @Nullable
+            PageContext<
+                FetchGitRepositoryLinkPullRequestListRequest,
+                FetchGitRepositoryLinkPullRequestListResponse,
+                PullRequest>
+            context,
+        @Nullable FetchGitRepositoryLinkPullRequestListResponse response) {
+      return new FetchGitRepositoryLinkPullRequestListPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<FetchGitRepositoryLinkPullRequestListPage> createPageAsync(
+        @Nullable
+            PageContext<
+                FetchGitRepositoryLinkPullRequestListRequest,
+                FetchGitRepositoryLinkPullRequestListResponse,
+                PullRequest>
+            context,
+        ApiFuture<FetchGitRepositoryLinkPullRequestListResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class FetchGitRepositoryLinkPullRequestListFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          FetchGitRepositoryLinkPullRequestListRequest,
+          FetchGitRepositoryLinkPullRequestListResponse,
+          PullRequest,
+          FetchGitRepositoryLinkPullRequestListPage,
+          FetchGitRepositoryLinkPullRequestListFixedSizeCollection> {
+
+    private FetchGitRepositoryLinkPullRequestListFixedSizeCollection(
+        @Nullable List<FetchGitRepositoryLinkPullRequestListPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static FetchGitRepositoryLinkPullRequestListFixedSizeCollection
+        createEmptyCollection() {
+      return new FetchGitRepositoryLinkPullRequestListFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected FetchGitRepositoryLinkPullRequestListFixedSizeCollection createCollection(
+        @Nullable List<FetchGitRepositoryLinkPullRequestListPage> pages, int collectionSize) {
+      return new FetchGitRepositoryLinkPullRequestListFixedSizeCollection(pages, collectionSize);
     }
   }
 
@@ -5207,9 +7837,11 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListAccountConnectorsPage> {
 
     private ListAccountConnectorsPage(
-        PageContext<ListAccountConnectorsRequest, ListAccountConnectorsResponse, AccountConnector>
+        @Nullable
+            PageContext<
+                ListAccountConnectorsRequest, ListAccountConnectorsResponse, AccountConnector>
             context,
-        ListAccountConnectorsResponse response) {
+        @Nullable ListAccountConnectorsResponse response) {
       super(context, response);
     }
 
@@ -5219,15 +7851,19 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListAccountConnectorsPage createPage(
-        PageContext<ListAccountConnectorsRequest, ListAccountConnectorsResponse, AccountConnector>
+        @Nullable
+            PageContext<
+                ListAccountConnectorsRequest, ListAccountConnectorsResponse, AccountConnector>
             context,
-        ListAccountConnectorsResponse response) {
+        @Nullable ListAccountConnectorsResponse response) {
       return new ListAccountConnectorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccountConnectorsPage> createPageAsync(
-        PageContext<ListAccountConnectorsRequest, ListAccountConnectorsResponse, AccountConnector>
+        @Nullable
+            PageContext<
+                ListAccountConnectorsRequest, ListAccountConnectorsResponse, AccountConnector>
             context,
         ApiFuture<ListAccountConnectorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -5243,7 +7879,7 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListAccountConnectorsFixedSizeCollection> {
 
     private ListAccountConnectorsFixedSizeCollection(
-        List<ListAccountConnectorsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountConnectorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5253,7 +7889,7 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListAccountConnectorsFixedSizeCollection createCollection(
-        List<ListAccountConnectorsPage> pages, int collectionSize) {
+        @Nullable List<ListAccountConnectorsPage> pages, int collectionSize) {
       return new ListAccountConnectorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5280,8 +7916,8 @@ public class DeveloperConnectClient implements BackgroundResource {
       extends AbstractPage<ListUsersRequest, ListUsersResponse, User, ListUsersPage> {
 
     private ListUsersPage(
-        PageContext<ListUsersRequest, ListUsersResponse, User> context,
-        ListUsersResponse response) {
+        @Nullable PageContext<ListUsersRequest, ListUsersResponse, User> context,
+        @Nullable ListUsersResponse response) {
       super(context, response);
     }
 
@@ -5291,14 +7927,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListUsersPage createPage(
-        PageContext<ListUsersRequest, ListUsersResponse, User> context,
-        ListUsersResponse response) {
+        @Nullable PageContext<ListUsersRequest, ListUsersResponse, User> context,
+        @Nullable ListUsersResponse response) {
       return new ListUsersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUsersPage> createPageAsync(
-        PageContext<ListUsersRequest, ListUsersResponse, User> context,
+        @Nullable PageContext<ListUsersRequest, ListUsersResponse, User> context,
         ApiFuture<ListUsersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5308,7 +7944,7 @@ public class DeveloperConnectClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListUsersRequest, ListUsersResponse, User, ListUsersPage, ListUsersFixedSizeCollection> {
 
-    private ListUsersFixedSizeCollection(List<ListUsersPage> pages, int collectionSize) {
+    private ListUsersFixedSizeCollection(@Nullable List<ListUsersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5318,7 +7954,7 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListUsersFixedSizeCollection createCollection(
-        List<ListUsersPage> pages, int collectionSize) {
+        @Nullable List<ListUsersPage> pages, int collectionSize) {
       return new ListUsersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -5352,8 +7988,8 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -5363,14 +7999,14 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -5384,7 +8020,8 @@ public class DeveloperConnectClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -5394,7 +8031,7 @@ public class DeveloperConnectClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -74,7 +75,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
  *   DockerImageName name =
  *       DockerImageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[DOCKER_IMAGE]");
@@ -325,7 +326,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createRepositoryAsync(CreateRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRepositoryAsync(LocationName parent, Repository repository, String repositoryId)
  *           <li><p> createRepositoryAsync(String parent, Repository repository, String repositoryId)
@@ -363,7 +364,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteRepositoryAsync(DeleteRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRepositoryAsync(RepositoryName name)
  *           <li><p> deleteRepositoryAsync(String name)
@@ -422,7 +423,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deletePackageAsync(DeletePackageRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePackageAsync(PackageName name)
  *           <li><p> deletePackageAsync(String name)
@@ -479,7 +480,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteVersionAsync(DeleteVersionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVersionAsync(String name)
  *      </ul>
@@ -498,7 +499,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> batchDeleteVersionsAsync(BatchDeleteVersionsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchDeleteVersionsAsync(PackageName parent, List&lt;String&gt; names)
  *           <li><p> batchDeleteVersionsAsync(String parent, List&lt;String&gt; names)
@@ -575,7 +576,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteFileAsync(DeleteFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFileAsync(FileName name)
  *           <li><p> deleteFileAsync(String name)
@@ -972,7 +973,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createAttachmentAsync(CreateAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAttachmentAsync(RepositoryName parent, Attachment attachment, String attachmentId)
  *           <li><p> createAttachmentAsync(String parent, Attachment attachment, String attachmentId)
@@ -992,7 +993,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAttachmentAsync(DeleteAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAttachmentAsync(AttachmentName name)
  *           <li><p> deleteAttachmentAsync(String name)
@@ -1054,8 +1055,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ArtifactRegistrySettings to
  * create(). For example:
@@ -1067,13 +1069,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ArtifactRegistrySettings artifactRegistrySettings =
  *     ArtifactRegistrySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ArtifactRegistryClient artifactRegistryClient =
  *     ArtifactRegistryClient.create(artifactRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * artifactRegistryClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1083,11 +1088,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ArtifactRegistrySettings artifactRegistrySettings =
  *     ArtifactRegistrySettings.newBuilder().setEndpoint(myEndpoint).build();
  * ArtifactRegistryClient artifactRegistryClient =
  *     ArtifactRegistryClient.create(artifactRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * artifactRegistryClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1098,11 +1106,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ArtifactRegistrySettings artifactRegistrySettings =
  *     ArtifactRegistrySettings.newHttpJsonBuilder().build();
  * ArtifactRegistryClient artifactRegistryClient =
  *     ArtifactRegistryClient.create(artifactRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * artifactRegistryClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1110,7 +1120,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ArtifactRegistryClient implements BackgroundResource {
-  private final ArtifactRegistrySettings settings;
+  private final @Nullable ArtifactRegistrySettings settings;
   private final ArtifactRegistryStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1158,7 +1168,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final ArtifactRegistrySettings getSettings() {
+  public final @Nullable ArtifactRegistrySettings getSettings() {
     return settings;
   }
 
@@ -1194,7 +1204,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = "parent-995424086";
    *   for (DockerImage element : artifactRegistryClient.listDockerImages(parent).iterateAll()) {
@@ -1223,7 +1233,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListDockerImagesRequest request =
    *       ListDockerImagesRequest.newBuilder()
@@ -1256,7 +1266,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListDockerImagesRequest request =
    *       ListDockerImagesRequest.newBuilder()
@@ -1281,7 +1291,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists docker images.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDockerImages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists docker images.
    *
    * <p>Sample code:
    *
@@ -1290,7 +1307,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListDockerImagesRequest request =
    *       ListDockerImagesRequest.newBuilder()
@@ -1331,7 +1348,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DockerImageName name =
    *       DockerImageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[DOCKER_IMAGE]");
@@ -1342,7 +1359,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the docker images.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DockerImage getDockerImage(DockerImageName name) {
+  public final DockerImage getDockerImage(@Nullable DockerImageName name) {
     GetDockerImageRequest request =
         GetDockerImageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDockerImage(request);
@@ -1359,7 +1376,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       DockerImageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[DOCKER_IMAGE]")
@@ -1387,7 +1404,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetDockerImageRequest request =
    *       GetDockerImageRequest.newBuilder()
@@ -1408,7 +1425,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a docker image.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDockerImage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a docker image.
    *
    * <p>Sample code:
    *
@@ -1417,7 +1440,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetDockerImageRequest request =
    *       GetDockerImageRequest.newBuilder()
@@ -1447,7 +1470,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (MavenArtifact element : artifactRegistryClient.listMavenArtifacts(parent).iterateAll()) {
@@ -1459,7 +1482,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource whose maven artifacts will be listed.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMavenArtifactsPagedResponse listMavenArtifacts(RepositoryName parent) {
+  public final ListMavenArtifactsPagedResponse listMavenArtifacts(@Nullable RepositoryName parent) {
     ListMavenArtifactsRequest request =
         ListMavenArtifactsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1478,7 +1501,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (MavenArtifact element : artifactRegistryClient.listMavenArtifacts(parent).iterateAll()) {
@@ -1507,7 +1530,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListMavenArtifactsRequest request =
    *       ListMavenArtifactsRequest.newBuilder()
@@ -1541,7 +1564,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListMavenArtifactsRequest request =
    *       ListMavenArtifactsRequest.newBuilder()
@@ -1565,7 +1588,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists maven artifacts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMavenArtifacts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists maven artifacts.
    *
    * <p>Sample code:
    *
@@ -1574,7 +1604,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListMavenArtifactsRequest request =
    *       ListMavenArtifactsRequest.newBuilder()
@@ -1614,7 +1644,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   MavenArtifactName name =
    *       MavenArtifactName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[MAVEN_ARTIFACT]");
@@ -1625,7 +1655,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the maven artifact.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MavenArtifact getMavenArtifact(MavenArtifactName name) {
+  public final MavenArtifact getMavenArtifact(@Nullable MavenArtifactName name) {
     GetMavenArtifactRequest request =
         GetMavenArtifactRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMavenArtifact(request);
@@ -1642,7 +1672,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       MavenArtifactName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[MAVEN_ARTIFACT]")
@@ -1670,7 +1700,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetMavenArtifactRequest request =
    *       GetMavenArtifactRequest.newBuilder()
@@ -1692,7 +1722,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a maven artifact.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMavenArtifact(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a maven artifact.
    *
    * <p>Sample code:
    *
@@ -1701,7 +1738,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetMavenArtifactRequest request =
    *       GetMavenArtifactRequest.newBuilder()
@@ -1732,7 +1769,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (NpmPackage element : artifactRegistryClient.listNpmPackages(parent).iterateAll()) {
@@ -1744,7 +1781,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource whose npm packages will be listed.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNpmPackagesPagedResponse listNpmPackages(RepositoryName parent) {
+  public final ListNpmPackagesPagedResponse listNpmPackages(@Nullable RepositoryName parent) {
     ListNpmPackagesRequest request =
         ListNpmPackagesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1763,7 +1800,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (NpmPackage element : artifactRegistryClient.listNpmPackages(parent).iterateAll()) {
@@ -1791,7 +1828,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListNpmPackagesRequest request =
    *       ListNpmPackagesRequest.newBuilder()
@@ -1823,7 +1860,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListNpmPackagesRequest request =
    *       ListNpmPackagesRequest.newBuilder()
@@ -1847,7 +1884,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists npm packages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNpmPackages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists npm packages.
    *
    * <p>Sample code:
    *
@@ -1856,7 +1900,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListNpmPackagesRequest request =
    *       ListNpmPackagesRequest.newBuilder()
@@ -1896,7 +1940,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   NpmPackageName name =
    *       NpmPackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[NPM_PACKAGE]");
@@ -1907,7 +1951,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the npm package.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final NpmPackage getNpmPackage(NpmPackageName name) {
+  public final NpmPackage getNpmPackage(@Nullable NpmPackageName name) {
     GetNpmPackageRequest request =
         GetNpmPackageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNpmPackage(request);
@@ -1924,7 +1968,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       NpmPackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[NPM_PACKAGE]").toString();
@@ -1951,7 +1995,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetNpmPackageRequest request =
    *       GetNpmPackageRequest.newBuilder()
@@ -1972,7 +2016,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a npm package.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNpmPackage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a npm package.
    *
    * <p>Sample code:
    *
@@ -1981,7 +2031,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetNpmPackageRequest request =
    *       GetNpmPackageRequest.newBuilder()
@@ -2011,7 +2061,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (PythonPackage element : artifactRegistryClient.listPythonPackages(parent).iterateAll()) {
@@ -2023,7 +2073,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource whose python packages will be listed.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPythonPackagesPagedResponse listPythonPackages(RepositoryName parent) {
+  public final ListPythonPackagesPagedResponse listPythonPackages(@Nullable RepositoryName parent) {
     ListPythonPackagesRequest request =
         ListPythonPackagesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2042,7 +2092,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (PythonPackage element : artifactRegistryClient.listPythonPackages(parent).iterateAll()) {
@@ -2071,7 +2121,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListPythonPackagesRequest request =
    *       ListPythonPackagesRequest.newBuilder()
@@ -2105,7 +2155,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListPythonPackagesRequest request =
    *       ListPythonPackagesRequest.newBuilder()
@@ -2129,7 +2179,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists python packages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPythonPackages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists python packages.
    *
    * <p>Sample code:
    *
@@ -2138,7 +2195,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListPythonPackagesRequest request =
    *       ListPythonPackagesRequest.newBuilder()
@@ -2178,7 +2235,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   PythonPackageName name =
    *       PythonPackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PYTHON_PACKAGE]");
@@ -2189,7 +2246,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the python package.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PythonPackage getPythonPackage(PythonPackageName name) {
+  public final PythonPackage getPythonPackage(@Nullable PythonPackageName name) {
     GetPythonPackageRequest request =
         GetPythonPackageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPythonPackage(request);
@@ -2206,7 +2263,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       PythonPackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PYTHON_PACKAGE]")
@@ -2234,7 +2291,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetPythonPackageRequest request =
    *       GetPythonPackageRequest.newBuilder()
@@ -2256,7 +2313,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a python package.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPythonPackage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a python package.
    *
    * <p>Sample code:
    *
@@ -2265,7 +2329,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetPythonPackageRequest request =
    *       GetPythonPackageRequest.newBuilder()
@@ -2291,6 +2355,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Package, Version, and File resources are created based on the imported artifacts. Imported
    * artifacts that conflict with existing resources are ignored.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2298,7 +2372,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ImportAptArtifactsRequest request =
    *       ImportAptArtifactsRequest.newBuilder().setParent("parent-995424086").build();
@@ -2308,7 +2382,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportAptArtifactsResponse, ImportAptArtifactsMetadata>
       importAptArtifactsAsync(ImportAptArtifactsRequest request) {
@@ -2317,7 +2390,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports Apt artifacts. The returned Operation will complete once the resources are imported.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importAptArtifactsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports Apt artifacts. The returned Operation will complete once the resources are imported.
    * Package, Version, and File resources are created based on the imported artifacts. Imported
    * artifacts that conflict with existing resources are ignored.
    *
@@ -2328,7 +2410,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ImportAptArtifactsRequest request =
    *       ImportAptArtifactsRequest.newBuilder().setParent("parent-995424086").build();
@@ -2347,7 +2429,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports Apt artifacts. The returned Operation will complete once the resources are imported.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importAptArtifactsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Imports Apt artifacts. The returned Operation will complete once the resources are imported.
    * Package, Version, and File resources are created based on the imported artifacts. Imported
    * artifacts that conflict with existing resources are ignored.
    *
@@ -2358,7 +2448,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ImportAptArtifactsRequest request =
    *       ImportAptArtifactsRequest.newBuilder().setParent("parent-995424086").build();
@@ -2379,6 +2469,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * imported. Package, Version, and File resources are created based on the imported artifacts.
    * Imported artifacts that conflict with existing resources are ignored.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2386,7 +2486,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ImportYumArtifactsRequest request =
    *       ImportYumArtifactsRequest.newBuilder().setParent("parent-995424086").build();
@@ -2396,7 +2496,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportYumArtifactsResponse, ImportYumArtifactsMetadata>
       importYumArtifactsAsync(ImportYumArtifactsRequest request) {
@@ -2405,7 +2504,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports Yum (RPM) artifacts. The returned Operation will complete once the resources are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importYumArtifactsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports Yum (RPM) artifacts. The returned Operation will complete once the resources are
    * imported. Package, Version, and File resources are created based on the imported artifacts.
    * Imported artifacts that conflict with existing resources are ignored.
    *
@@ -2416,7 +2524,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ImportYumArtifactsRequest request =
    *       ImportYumArtifactsRequest.newBuilder().setParent("parent-995424086").build();
@@ -2435,7 +2543,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports Yum (RPM) artifacts. The returned Operation will complete once the resources are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importYumArtifactsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Imports Yum (RPM) artifacts. The returned Operation will complete once the resources are
    * imported. Package, Version, and File resources are created based on the imported artifacts.
    * Imported artifacts that conflict with existing resources are ignored.
    *
@@ -2446,7 +2562,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ImportYumArtifactsRequest request =
    *       ImportYumArtifactsRequest.newBuilder().setParent("parent-995424086").build();
@@ -2472,7 +2588,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Repository element : artifactRegistryClient.listRepositories(parent).iterateAll()) {
@@ -2484,7 +2600,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource whose repositories will be listed.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRepositoriesPagedResponse listRepositories(LocationName parent) {
+  public final ListRepositoriesPagedResponse listRepositories(@Nullable LocationName parent) {
     ListRepositoriesRequest request =
         ListRepositoriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2503,7 +2619,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Repository element : artifactRegistryClient.listRepositories(parent).iterateAll()) {
@@ -2532,7 +2648,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2566,7 +2682,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2592,7 +2708,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists repositories.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRepositories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists repositories.
    *
    * <p>Sample code:
    *
@@ -2601,7 +2724,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2643,7 +2766,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Repository response = artifactRegistryClient.getRepository(name);
@@ -2653,7 +2776,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the repository to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Repository getRepository(RepositoryName name) {
+  public final Repository getRepository(@Nullable RepositoryName name) {
     GetRepositoryRequest request =
         GetRepositoryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRepository(request);
@@ -2670,7 +2793,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Repository response = artifactRegistryClient.getRepository(name);
@@ -2696,7 +2819,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -2715,7 +2838,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRepository(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a repository.
    *
    * <p>Sample code:
    *
@@ -2724,7 +2853,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -2746,6 +2875,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Creates a repository. The returned Operation will finish once the repository has been created.
    * Its response will be the created Repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2753,7 +2892,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Repository repository = Repository.newBuilder().build();
@@ -2766,10 +2905,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource where the repository will be created.
    * @param repository Required. The repository to be created.
    * @param repositoryId Required. The repository id to use for this repository.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> createRepositoryAsync(
-      LocationName parent, Repository repository, String repositoryId) {
+      @Nullable LocationName parent, Repository repository, String repositoryId) {
     CreateRepositoryRequest request =
         CreateRepositoryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2784,6 +2922,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Creates a repository. The returned Operation will finish once the repository has been created.
    * Its response will be the created Repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2791,7 +2939,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Repository repository = Repository.newBuilder().build();
@@ -2804,7 +2952,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource where the repository will be created.
    * @param repository Required. The repository to be created.
    * @param repositoryId Required. The repository id to use for this repository.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> createRepositoryAsync(
       String parent, Repository repository, String repositoryId) {
@@ -2822,6 +2969,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Creates a repository. The returned Operation will finish once the repository has been created.
    * Its response will be the created Repository.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2829,7 +2986,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2842,7 +2999,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Repository, OperationMetadata> createRepositoryAsync(
       CreateRepositoryRequest request) {
@@ -2851,8 +3007,17 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a repository. The returned Operation will finish once the repository has been created.
-   * Its response will be the created Repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRepositoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a repository. The returned Operation will finish once the repository has been
+   * created. Its response will be the created Repository.
    *
    * <p>Sample code:
    *
@@ -2861,7 +3026,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2883,8 +3048,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a repository. The returned Operation will finish once the repository has been created.
-   * Its response will be the created Repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRepositoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Creates a repository. The returned Operation will finish once the repository has been
+   * created. Its response will be the created Repository.
    *
    * <p>Sample code:
    *
@@ -2893,7 +3066,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2923,7 +3096,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   Repository repository = Repository.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2956,7 +3129,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2976,7 +3149,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a repository.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRepository(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates a repository.
    *
    * <p>Sample code:
    *
@@ -2985,7 +3165,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -3009,6 +3189,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * repository has been deleted. It will not have any Operation metadata and will return a
    * google.protobuf.Empty response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3016,7 +3206,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   artifactRegistryClient.deleteRepositoryAsync(name).get();
@@ -3024,10 +3214,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the repository to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRepositoryAsync(
-      RepositoryName name) {
+      @Nullable RepositoryName name) {
     DeleteRepositoryRequest request =
         DeleteRepositoryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteRepositoryAsync(request);
@@ -3039,6 +3228,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * repository has been deleted. It will not have any Operation metadata and will return a
    * google.protobuf.Empty response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3046,7 +3245,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   artifactRegistryClient.deleteRepositoryAsync(name).get();
@@ -3054,7 +3253,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the repository to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRepositoryAsync(String name) {
     DeleteRepositoryRequest request = DeleteRepositoryRequest.newBuilder().setName(name).build();
@@ -3067,6 +3265,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * repository has been deleted. It will not have any Operation metadata and will return a
    * google.protobuf.Empty response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3074,7 +3282,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -3085,7 +3293,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRepositoryAsync(
       DeleteRepositoryRequest request) {
@@ -3094,7 +3301,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a repository and all of its contents. The returned Operation will finish once the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRepositoryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a repository and all of its contents. The returned Operation will finish once the
    * repository has been deleted. It will not have any Operation metadata and will return a
    * google.protobuf.Empty response.
    *
@@ -3105,7 +3321,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -3125,7 +3341,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a repository and all of its contents. The returned Operation will finish once the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRepositoryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Deletes a repository and all of its contents. The returned Operation will finish once the
    * repository has been deleted. It will not have any Operation metadata and will return a
    * google.protobuf.Empty response.
    *
@@ -3136,7 +3360,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -3164,7 +3388,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Package element : artifactRegistryClient.listPackages(parent).iterateAll()) {
@@ -3176,7 +3400,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource whose packages will be listed.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPackagesPagedResponse listPackages(RepositoryName parent) {
+  public final ListPackagesPagedResponse listPackages(@Nullable RepositoryName parent) {
     ListPackagesRequest request =
         ListPackagesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3195,7 +3419,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Package element : artifactRegistryClient.listPackages(parent).iterateAll()) {
@@ -3223,7 +3447,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListPackagesRequest request =
    *       ListPackagesRequest.newBuilder()
@@ -3257,7 +3481,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListPackagesRequest request =
    *       ListPackagesRequest.newBuilder()
@@ -3283,7 +3507,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists packages.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPackages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists packages.
    *
    * <p>Sample code:
    *
@@ -3292,7 +3523,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListPackagesRequest request =
    *       ListPackagesRequest.newBuilder()
@@ -3332,7 +3563,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   PackageName name = PackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PACKAGE]");
    *   Package response = artifactRegistryClient.getPackage(name);
@@ -3342,7 +3573,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the package to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Package getPackage(PackageName name) {
+  public final Package getPackage(@Nullable PackageName name) {
     GetPackageRequest request =
         GetPackageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPackage(request);
@@ -3359,7 +3590,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       PackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PACKAGE]").toString();
@@ -3386,7 +3617,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetPackageRequest request =
    *       GetPackageRequest.newBuilder()
@@ -3406,7 +3637,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a package.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPackage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a package.
    *
    * <p>Sample code:
    *
@@ -3415,7 +3652,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetPackageRequest request =
    *       GetPackageRequest.newBuilder()
@@ -3437,6 +3674,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a package and all of its versions and tags. The returned operation will complete once
    * the package has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3444,7 +3691,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   PackageName name = PackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PACKAGE]");
    *   artifactRegistryClient.deletePackageAsync(name).get();
@@ -3452,9 +3699,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the package to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deletePackageAsync(PackageName name) {
+  public final OperationFuture<Empty, OperationMetadata> deletePackageAsync(
+      @Nullable PackageName name) {
     DeletePackageRequest request =
         DeletePackageRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deletePackageAsync(request);
@@ -3465,6 +3712,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a package and all of its versions and tags. The returned operation will complete once
    * the package has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3472,7 +3729,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       PackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PACKAGE]").toString();
@@ -3481,7 +3738,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the package to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePackageAsync(String name) {
     DeletePackageRequest request = DeletePackageRequest.newBuilder().setName(name).build();
@@ -3493,6 +3749,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a package and all of its versions and tags. The returned operation will complete once
    * the package has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3500,7 +3766,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeletePackageRequest request =
    *       DeletePackageRequest.newBuilder()
@@ -3512,7 +3778,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePackageAsync(
       DeletePackageRequest request) {
@@ -3521,8 +3786,17 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a package and all of its versions and tags. The returned operation will complete once
-   * the package has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePackageAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a package and all of its versions and tags. The returned operation will complete
+   * once the package has been deleted.
    *
    * <p>Sample code:
    *
@@ -3531,7 +3805,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeletePackageRequest request =
    *       DeletePackageRequest.newBuilder()
@@ -3552,8 +3826,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a package and all of its versions and tags. The returned operation will complete once
-   * the package has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePackageAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Deletes a package and all of its versions and tags. The returned operation will complete
+   * once the package has been deleted.
    *
    * <p>Sample code:
    *
@@ -3562,7 +3844,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeletePackageRequest request =
    *       DeletePackageRequest.newBuilder()
@@ -3591,7 +3873,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Version element : artifactRegistryClient.listVersions(parent).iterateAll()) {
@@ -3619,7 +3901,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListVersionsRequest request =
    *       ListVersionsRequest.newBuilder()
@@ -3654,7 +3936,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListVersionsRequest request =
    *       ListVersionsRequest.newBuilder()
@@ -3681,7 +3963,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists versions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists versions.
    *
    * <p>Sample code:
    *
@@ -3690,7 +3979,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListVersionsRequest request =
    *       ListVersionsRequest.newBuilder()
@@ -3731,7 +4020,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = "name3373707";
    *   Version response = artifactRegistryClient.getVersion(name);
@@ -3757,7 +4046,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetVersionRequest request =
    *       GetVersionRequest.newBuilder()
@@ -3777,7 +4066,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a version
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVersion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a version
    *
    * <p>Sample code:
    *
@@ -3786,7 +4081,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetVersionRequest request =
    *       GetVersionRequest.newBuilder()
@@ -3808,6 +4103,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a version and all of its content. The returned operation will complete once the version
    * has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3815,7 +4120,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = "name3373707";
    *   artifactRegistryClient.deleteVersionAsync(name).get();
@@ -3823,7 +4128,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name The name of the version to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVersionAsync(String name) {
     DeleteVersionRequest request = DeleteVersionRequest.newBuilder().setName(name).build();
@@ -3835,6 +4139,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a version and all of its content. The returned operation will complete once the version
    * has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3842,7 +4156,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteVersionRequest request =
    *       DeleteVersionRequest.newBuilder().setName("name3373707").setForce(true).build();
@@ -3851,7 +4165,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteVersionAsync(
       DeleteVersionRequest request) {
@@ -3860,8 +4173,17 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a version and all of its content. The returned operation will complete once the version
-   * has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteVersionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a version and all of its content. The returned operation will complete once the
+   * version has been deleted.
    *
    * <p>Sample code:
    *
@@ -3870,7 +4192,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteVersionRequest request =
    *       DeleteVersionRequest.newBuilder().setName("name3373707").setForce(true).build();
@@ -3888,8 +4210,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a version and all of its content. The returned operation will complete once the version
-   * has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteVersionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Deletes a version and all of its content. The returned operation will complete once the
+   * version has been deleted.
    *
    * <p>Sample code:
    *
@@ -3898,7 +4228,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteVersionRequest request =
    *       DeleteVersionRequest.newBuilder().setName("name3373707").setForce(true).build();
@@ -3918,6 +4248,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes multiple versions across a repository. The returned operation will complete once the
    * versions have been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3925,7 +4265,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   PackageName parent = PackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PACKAGE]");
    *   List<String> names = new ArrayList<>();
@@ -3937,10 +4277,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param names Required. The names of the versions to delete. The maximum number of versions
    *     deleted per batch is determined by the service and is dependent on the available resources
    *     in the region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, BatchDeleteVersionsMetadata> batchDeleteVersionsAsync(
-      PackageName parent, List<String> names) {
+      @Nullable PackageName parent, List<String> names) {
     BatchDeleteVersionsRequest request =
         BatchDeleteVersionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3954,6 +4293,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes multiple versions across a repository. The returned operation will complete once the
    * versions have been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3961,7 +4310,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent =
    *       PackageName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PACKAGE]").toString();
@@ -3974,7 +4323,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param names Required. The names of the versions to delete. The maximum number of versions
    *     deleted per batch is determined by the service and is dependent on the available resources
    *     in the region.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, BatchDeleteVersionsMetadata> batchDeleteVersionsAsync(
       String parent, List<String> names) {
@@ -3988,6 +4336,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes multiple versions across a repository. The returned operation will complete once the
    * versions have been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3995,7 +4353,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   BatchDeleteVersionsRequest request =
    *       BatchDeleteVersionsRequest.newBuilder()
@@ -4009,7 +4367,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, BatchDeleteVersionsMetadata> batchDeleteVersionsAsync(
       BatchDeleteVersionsRequest request) {
@@ -4018,7 +4375,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes multiple versions across a repository. The returned operation will complete once the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchDeleteVersionsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes multiple versions across a repository. The returned operation will complete once the
    * versions have been deleted.
    *
    * <p>Sample code:
@@ -4028,7 +4394,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   BatchDeleteVersionsRequest request =
    *       BatchDeleteVersionsRequest.newBuilder()
@@ -4051,7 +4417,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes multiple versions across a repository. The returned operation will complete once the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchDeleteVersionsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Deletes multiple versions across a repository. The returned operation will complete once the
    * versions have been deleted.
    *
    * <p>Sample code:
@@ -4061,7 +4435,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   BatchDeleteVersionsRequest request =
    *       BatchDeleteVersionsRequest.newBuilder()
@@ -4092,7 +4466,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   Version version = Version.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4122,7 +4496,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateVersionRequest request =
    *       UpdateVersionRequest.newBuilder()
@@ -4142,7 +4516,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateVersion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates a version.
    *
    * <p>Sample code:
    *
@@ -4151,7 +4531,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateVersionRequest request =
    *       UpdateVersionRequest.newBuilder()
@@ -4180,7 +4560,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (File element : artifactRegistryClient.listFiles(parent).iterateAll()) {
@@ -4193,7 +4573,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    *     "projects/p1/locations/us-central1/repositories/repo1
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFilesPagedResponse listFiles(RepositoryName parent) {
+  public final ListFilesPagedResponse listFiles(@Nullable RepositoryName parent) {
     ListFilesRequest request =
         ListFilesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listFiles(request);
@@ -4210,7 +4590,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (File element : artifactRegistryClient.listFiles(parent).iterateAll()) {
@@ -4239,7 +4619,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListFilesRequest request =
    *       ListFilesRequest.newBuilder()
@@ -4273,7 +4653,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListFilesRequest request =
    *       ListFilesRequest.newBuilder()
@@ -4297,7 +4677,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists files.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists files.
    *
    * <p>Sample code:
    *
@@ -4306,7 +4693,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListFilesRequest request =
    *       ListFilesRequest.newBuilder()
@@ -4346,7 +4733,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   FileName name = FileName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[FILE]");
    *   File response = artifactRegistryClient.getFile(name);
@@ -4356,7 +4743,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the file to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final File getFile(FileName name) {
+  public final File getFile(@Nullable FileName name) {
     GetFileRequest request =
         GetFileRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getFile(request);
@@ -4373,7 +4760,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = FileName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[FILE]").toString();
    *   File response = artifactRegistryClient.getFile(name);
@@ -4399,7 +4786,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetFileRequest request =
    *       GetFileRequest.newBuilder()
@@ -4418,7 +4805,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFile(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a file.
    *
    * <p>Sample code:
    *
@@ -4427,7 +4820,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetFileRequest request =
    *       GetFileRequest.newBuilder()
@@ -4448,6 +4841,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a file and all of its content. It is only allowed on generic repositories. The returned
    * operation will complete once the file has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4455,7 +4858,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   FileName name = FileName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[FILE]");
    *   artifactRegistryClient.deleteFileAsync(name).get();
@@ -4463,9 +4866,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the file to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteFileAsync(FileName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteFileAsync(@Nullable FileName name) {
     DeleteFileRequest request =
         DeleteFileRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteFileAsync(request);
@@ -4476,6 +4878,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a file and all of its content. It is only allowed on generic repositories. The returned
    * operation will complete once the file has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4483,7 +4895,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = FileName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[FILE]").toString();
    *   artifactRegistryClient.deleteFileAsync(name).get();
@@ -4491,7 +4903,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the file to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFileAsync(String name) {
     DeleteFileRequest request = DeleteFileRequest.newBuilder().setName(name).build();
@@ -4503,6 +4914,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Deletes a file and all of its content. It is only allowed on generic repositories. The returned
    * operation will complete once the file has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4510,7 +4931,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteFileRequest request =
    *       DeleteFileRequest.newBuilder()
@@ -4521,7 +4942,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteFileAsync(
       DeleteFileRequest request) {
@@ -4530,8 +4950,17 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a file and all of its content. It is only allowed on generic repositories. The returned
-   * operation will complete once the file has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFileAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a file and all of its content. It is only allowed on generic repositories. The
+   * returned operation will complete once the file has been deleted.
    *
    * <p>Sample code:
    *
@@ -4540,7 +4969,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteFileRequest request =
    *       DeleteFileRequest.newBuilder()
@@ -4560,8 +4989,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a file and all of its content. It is only allowed on generic repositories. The returned
-   * operation will complete once the file has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFileAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Deletes a file and all of its content. It is only allowed on generic repositories. The
+   * returned operation will complete once the file has been deleted.
    *
    * <p>Sample code:
    *
@@ -4570,7 +5007,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteFileRequest request =
    *       DeleteFileRequest.newBuilder()
@@ -4597,7 +5034,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   File file = File.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4628,7 +5065,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateFileRequest request =
    *       UpdateFileRequest.newBuilder()
@@ -4648,7 +5085,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a file.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates a file.
    *
    * <p>Sample code:
    *
@@ -4657,7 +5100,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateFileRequest request =
    *       UpdateFileRequest.newBuilder()
@@ -4685,7 +5128,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Tag element : artifactRegistryClient.listTags(parent).iterateAll()) {
@@ -4714,7 +5157,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListTagsRequest request =
    *       ListTagsRequest.newBuilder()
@@ -4747,7 +5190,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListTagsRequest request =
    *       ListTagsRequest.newBuilder()
@@ -4770,7 +5213,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists tags.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTags(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists tags.
    *
    * <p>Sample code:
    *
@@ -4779,7 +5229,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListTagsRequest request =
    *       ListTagsRequest.newBuilder()
@@ -4818,7 +5268,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = "name3373707";
    *   Tag response = artifactRegistryClient.getTag(name);
@@ -4844,7 +5294,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetTagRequest request = GetTagRequest.newBuilder().setName("name3373707").build();
    *   Tag response = artifactRegistryClient.getTag(request);
@@ -4860,7 +5310,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a tag.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTag(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a tag.
    *
    * <p>Sample code:
    *
@@ -4869,7 +5325,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetTagRequest request = GetTagRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Tag> future = artifactRegistryClient.getTagCallable().futureCall(request);
@@ -4893,7 +5349,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = "parent-995424086";
    *   Tag tag = Tag.newBuilder().build();
@@ -4924,7 +5380,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateTagRequest request =
    *       CreateTagRequest.newBuilder()
@@ -4945,7 +5401,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a tag.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTag(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Creates a tag.
    *
    * <p>Sample code:
    *
@@ -4954,7 +5416,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateTagRequest request =
    *       CreateTagRequest.newBuilder()
@@ -4983,7 +5445,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   Tag tag = Tag.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5013,7 +5475,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateTagRequest request =
    *       UpdateTagRequest.newBuilder()
@@ -5033,7 +5495,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a tag.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTag(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates a tag.
    *
    * <p>Sample code:
    *
@@ -5042,7 +5510,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateTagRequest request =
    *       UpdateTagRequest.newBuilder()
@@ -5070,7 +5538,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = "name3373707";
    *   artifactRegistryClient.deleteTag(name);
@@ -5096,7 +5564,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteTagRequest request = DeleteTagRequest.newBuilder().setName("name3373707").build();
    *   artifactRegistryClient.deleteTag(request);
@@ -5112,7 +5580,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a tag.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTag(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Deletes a tag.
    *
    * <p>Sample code:
    *
@@ -5121,7 +5595,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteTagRequest request = DeleteTagRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Empty> future = artifactRegistryClient.deleteTagCallable().futureCall(request);
@@ -5145,7 +5619,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Rule rule = Rule.newBuilder().build();
@@ -5159,7 +5633,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param ruleId The rule id to use for this repository.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Rule createRule(RepositoryName parent, Rule rule, String ruleId) {
+  public final Rule createRule(@Nullable RepositoryName parent, Rule rule, String ruleId) {
     CreateRuleRequest request =
         CreateRuleRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5180,7 +5654,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Rule rule = Rule.newBuilder().build();
@@ -5211,7 +5685,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateRuleRequest request =
    *       CreateRuleRequest.newBuilder()
@@ -5232,7 +5706,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Creates a rule.
    *
    * <p>Sample code:
    *
@@ -5241,7 +5721,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateRuleRequest request =
    *       CreateRuleRequest.newBuilder()
@@ -5270,7 +5750,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Rule element : artifactRegistryClient.listRules(parent).iterateAll()) {
@@ -5283,7 +5763,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    *     example: `projects/p1/locations/us-central1/repositories/repo1`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRulesPagedResponse listRules(RepositoryName parent) {
+  public final ListRulesPagedResponse listRules(@Nullable RepositoryName parent) {
     ListRulesRequest request =
         ListRulesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listRules(request);
@@ -5300,7 +5780,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Rule element : artifactRegistryClient.listRules(parent).iterateAll()) {
@@ -5329,7 +5809,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -5361,7 +5841,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -5383,7 +5863,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists rules.
    *
    * <p>Sample code:
    *
@@ -5392,7 +5879,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListRulesRequest request =
    *       ListRulesRequest.newBuilder()
@@ -5430,7 +5917,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RULE]");
    *   Rule response = artifactRegistryClient.getRule(name);
@@ -5440,7 +5927,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the rule to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Rule getRule(RuleName name) {
+  public final Rule getRule(@Nullable RuleName name) {
     GetRuleRequest request =
         GetRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRule(request);
@@ -5457,7 +5944,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RULE]").toString();
    *   Rule response = artifactRegistryClient.getRule(name);
@@ -5483,7 +5970,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetRuleRequest request =
    *       GetRuleRequest.newBuilder()
@@ -5502,7 +5989,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRule(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets a rule.
    *
    * <p>Sample code:
    *
@@ -5511,7 +6004,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetRuleRequest request =
    *       GetRuleRequest.newBuilder()
@@ -5538,7 +6031,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   Rule rule = Rule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5568,7 +6061,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateRuleRequest request =
    *       UpdateRuleRequest.newBuilder()
@@ -5588,7 +6081,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates a rule.
    *
    * <p>Sample code:
    *
@@ -5597,7 +6096,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateRuleRequest request =
    *       UpdateRuleRequest.newBuilder()
@@ -5625,7 +6124,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RuleName name = RuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RULE]");
    *   artifactRegistryClient.deleteRule(name);
@@ -5635,7 +6134,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the rule to delete.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRule(RuleName name) {
+  public final void deleteRule(@Nullable RuleName name) {
     DeleteRuleRequest request =
         DeleteRuleRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteRule(request);
@@ -5652,7 +6151,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = RuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[RULE]").toString();
    *   artifactRegistryClient.deleteRule(name);
@@ -5678,7 +6177,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteRuleRequest request =
    *       DeleteRuleRequest.newBuilder()
@@ -5697,7 +6196,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Deletes a rule.
    *
    * <p>Sample code:
    *
@@ -5706,7 +6211,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteRuleRequest request =
    *       DeleteRuleRequest.newBuilder()
@@ -5733,7 +6238,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -5754,7 +6259,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the IAM policy for a given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates the IAM policy for a given resource.
    *
    * <p>Sample code:
    *
@@ -5763,7 +6274,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -5792,7 +6303,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -5812,7 +6323,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy for a given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets the IAM policy for a given resource.
    *
    * <p>Sample code:
    *
@@ -5821,7 +6338,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -5849,7 +6366,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -5869,7 +6386,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tests if the caller has a list of permissions on a resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Tests if the caller has a list of permissions on a resource.
    *
    * <p>Sample code:
    *
@@ -5878,7 +6402,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -5908,7 +6432,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ProjectSettingsName name = ProjectSettingsName.of("[PROJECT]");
    *   ProjectSettings response = artifactRegistryClient.getProjectSettings(name);
@@ -5918,7 +6442,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the projectSettings resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ProjectSettings getProjectSettings(ProjectSettingsName name) {
+  public final ProjectSettings getProjectSettings(@Nullable ProjectSettingsName name) {
     GetProjectSettingsRequest request =
         GetProjectSettingsRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5937,7 +6461,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = ProjectSettingsName.of("[PROJECT]").toString();
    *   ProjectSettings response = artifactRegistryClient.getProjectSettings(name);
@@ -5964,7 +6488,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetProjectSettingsRequest request =
    *       GetProjectSettingsRequest.newBuilder()
@@ -5983,7 +6507,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the Settings for the Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProjectSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Retrieves the Settings for the Project.
    *
    * <p>Sample code:
    *
@@ -5992,7 +6523,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetProjectSettingsRequest request =
    *       GetProjectSettingsRequest.newBuilder()
@@ -6021,7 +6552,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ProjectSettings projectSettings = ProjectSettings.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6055,7 +6586,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateProjectSettingsRequest request =
    *       UpdateProjectSettingsRequest.newBuilder()
@@ -6075,7 +6606,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Settings for the Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProjectSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates the Settings for the Project.
    *
    * <p>Sample code:
    *
@@ -6084,7 +6622,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateProjectSettingsRequest request =
    *       UpdateProjectSettingsRequest.newBuilder()
@@ -6114,7 +6652,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   VpcscConfigName name = VpcscConfigName.of("[PROJECT]", "[LOCATION]");
    *   VPCSCConfig response = artifactRegistryClient.getVPCSCConfig(name);
@@ -6124,7 +6662,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the VPCSCConfig resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final VPCSCConfig getVPCSCConfig(VpcscConfigName name) {
+  public final VPCSCConfig getVPCSCConfig(@Nullable VpcscConfigName name) {
     GetVPCSCConfigRequest request =
         GetVPCSCConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getVPCSCConfig(request);
@@ -6141,7 +6679,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name = VpcscConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   VPCSCConfig response = artifactRegistryClient.getVPCSCConfig(name);
@@ -6167,7 +6705,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetVPCSCConfigRequest request =
    *       GetVPCSCConfigRequest.newBuilder()
@@ -6186,7 +6724,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the VPCSC Config for the Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getVPCSCConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Retrieves the VPCSC Config for the Project.
    *
    * <p>Sample code:
    *
@@ -6195,7 +6739,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetVPCSCConfigRequest request =
    *       GetVPCSCConfigRequest.newBuilder()
@@ -6223,7 +6767,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   VPCSCConfig vpcscConfig = VPCSCConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6255,7 +6799,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateVPCSCConfigRequest request =
    *       UpdateVPCSCConfigRequest.newBuilder()
@@ -6275,7 +6819,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the VPCSC Config for the Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateVPCSCConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates the VPCSC Config for the Project.
    *
    * <p>Sample code:
    *
@@ -6284,7 +6835,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdateVPCSCConfigRequest request =
    *       UpdateVPCSCConfigRequest.newBuilder()
@@ -6313,7 +6864,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   Package package_ = Package.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6343,7 +6894,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdatePackageRequest request =
    *       UpdatePackageRequest.newBuilder()
@@ -6363,7 +6914,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a package.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePackage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Updates a package.
    *
    * <p>Sample code:
    *
@@ -6372,7 +6929,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   UpdatePackageRequest request =
    *       UpdatePackageRequest.newBuilder()
@@ -6401,7 +6958,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Attachment element : artifactRegistryClient.listAttachments(parent).iterateAll()) {
@@ -6413,7 +6970,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource whose attachments will be listed.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAttachmentsPagedResponse listAttachments(RepositoryName parent) {
+  public final ListAttachmentsPagedResponse listAttachments(@Nullable RepositoryName parent) {
     ListAttachmentsRequest request =
         ListAttachmentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6432,7 +6989,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Attachment element : artifactRegistryClient.listAttachments(parent).iterateAll()) {
@@ -6460,7 +7017,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListAttachmentsRequest request =
    *       ListAttachmentsRequest.newBuilder()
@@ -6493,7 +7050,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListAttachmentsRequest request =
    *       ListAttachmentsRequest.newBuilder()
@@ -6518,7 +7075,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists attachments.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAttachments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists attachments.
    *
    * <p>Sample code:
    *
@@ -6527,7 +7091,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListAttachmentsRequest request =
    *       ListAttachmentsRequest.newBuilder()
@@ -6568,7 +7132,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   AttachmentName name =
    *       AttachmentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ATTACHMENT]");
@@ -6579,7 +7143,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param name Required. The name of the attachment to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Attachment getAttachment(AttachmentName name) {
+  public final Attachment getAttachment(@Nullable AttachmentName name) {
     GetAttachmentRequest request =
         GetAttachmentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAttachment(request);
@@ -6596,7 +7160,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       AttachmentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ATTACHMENT]").toString();
@@ -6623,7 +7187,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetAttachmentRequest request =
    *       GetAttachmentRequest.newBuilder()
@@ -6644,7 +7208,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an attachment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttachment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets an attachment.
    *
    * <p>Sample code:
    *
@@ -6653,7 +7223,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetAttachmentRequest request =
    *       GetAttachmentRequest.newBuilder()
@@ -6677,6 +7247,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Creates an attachment. The returned Operation will finish once the attachment has been created.
    * Its response will be the created attachment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6684,7 +7264,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Attachment attachment = Attachment.newBuilder().build();
@@ -6697,10 +7277,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource where the attachment will be created.
    * @param attachment Required. The attachment to be created.
    * @param attachmentId Required. The attachment id to use for this attachment.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Attachment, OperationMetadata> createAttachmentAsync(
-      RepositoryName parent, Attachment attachment, String attachmentId) {
+      @Nullable RepositoryName parent, Attachment attachment, String attachmentId) {
     CreateAttachmentRequest request =
         CreateAttachmentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6715,6 +7294,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Creates an attachment. The returned Operation will finish once the attachment has been created.
    * Its response will be the created attachment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6722,7 +7311,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Attachment attachment = Attachment.newBuilder().build();
@@ -6735,7 +7324,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * @param parent Required. The name of the parent resource where the attachment will be created.
    * @param attachment Required. The attachment to be created.
    * @param attachmentId Required. The attachment id to use for this attachment.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Attachment, OperationMetadata> createAttachmentAsync(
       String parent, Attachment attachment, String attachmentId) {
@@ -6753,6 +7341,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * Creates an attachment. The returned Operation will finish once the attachment has been created.
    * Its response will be the created attachment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6760,7 +7358,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateAttachmentRequest request =
    *       CreateAttachmentRequest.newBuilder()
@@ -6773,7 +7371,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Attachment, OperationMetadata> createAttachmentAsync(
       CreateAttachmentRequest request) {
@@ -6782,8 +7379,17 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an attachment. The returned Operation will finish once the attachment has been created.
-   * Its response will be the created attachment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAttachmentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an attachment. The returned Operation will finish once the attachment has been
+   * created. Its response will be the created attachment.
    *
    * <p>Sample code:
    *
@@ -6792,7 +7398,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateAttachmentRequest request =
    *       CreateAttachmentRequest.newBuilder()
@@ -6814,8 +7420,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an attachment. The returned Operation will finish once the attachment has been created.
-   * Its response will be the created attachment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAttachmentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Creates an attachment. The returned Operation will finish once the attachment has been
+   * created. Its response will be the created attachment.
    *
    * <p>Sample code:
    *
@@ -6824,7 +7438,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   CreateAttachmentRequest request =
    *       CreateAttachmentRequest.newBuilder()
@@ -6849,6 +7463,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * deleted. It will not have any Operation metadata and will return a `google.protobuf.Empty`
    * response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6856,7 +7480,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   AttachmentName name =
    *       AttachmentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ATTACHMENT]");
@@ -6865,10 +7489,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the attachment to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAttachmentAsync(
-      AttachmentName name) {
+      @Nullable AttachmentName name) {
     DeleteAttachmentRequest request =
         DeleteAttachmentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteAttachmentAsync(request);
@@ -6880,6 +7503,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * deleted. It will not have any Operation metadata and will return a `google.protobuf.Empty`
    * response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6887,7 +7520,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   String name =
    *       AttachmentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ATTACHMENT]").toString();
@@ -6896,7 +7529,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the attachment to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAttachmentAsync(String name) {
     DeleteAttachmentRequest request = DeleteAttachmentRequest.newBuilder().setName(name).build();
@@ -6909,6 +7541,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * deleted. It will not have any Operation metadata and will return a `google.protobuf.Empty`
    * response.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6916,7 +7558,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteAttachmentRequest request =
    *       DeleteAttachmentRequest.newBuilder()
@@ -6929,7 +7571,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAttachmentAsync(
       DeleteAttachmentRequest request) {
@@ -6938,7 +7579,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an attachment. The returned Operation will finish once the attachments has been
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAttachmentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an attachment. The returned Operation will finish once the attachments has been
    * deleted. It will not have any Operation metadata and will return a `google.protobuf.Empty`
    * response.
    *
@@ -6949,7 +7599,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteAttachmentRequest request =
    *       DeleteAttachmentRequest.newBuilder()
@@ -6971,7 +7621,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an attachment. The returned Operation will finish once the attachments has been
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAttachmentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Deletes an attachment. The returned Operation will finish once the attachments has been
    * deleted. It will not have any Operation metadata and will return a `google.protobuf.Empty`
    * response.
    *
@@ -6982,7 +7640,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   DeleteAttachmentRequest request =
    *       DeleteAttachmentRequest.newBuilder()
@@ -7005,6 +7663,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
   /**
    * Exports an artifact to a Cloud Storage bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7012,7 +7680,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ExportArtifactRequest request =
    *       ExportArtifactRequest.newBuilder()
@@ -7024,7 +7692,6 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportArtifactResponse, ExportArtifactMetadata> exportArtifactAsync(
       ExportArtifactRequest request) {
@@ -7033,7 +7700,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports an artifact to a Cloud Storage bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportArtifactAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports an artifact to a Cloud Storage bucket.
    *
    * <p>Sample code:
    *
@@ -7042,7 +7718,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ExportArtifactRequest request =
    *       ExportArtifactRequest.newBuilder()
@@ -7064,7 +7740,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports an artifact to a Cloud Storage bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportArtifactAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ArtifactRegistrySettings}.
+   *
+   * <p>Exports an artifact to a Cloud Storage bucket.
    *
    * <p>Sample code:
    *
@@ -7073,7 +7757,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ExportArtifactRequest request =
    *       ExportArtifactRequest.newBuilder()
@@ -7108,7 +7792,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7147,7 +7831,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7172,8 +7856,15 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.This method can be called in
-   * two ways:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ArtifactRegistrySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.This method can be called
+   * in two ways:
    *
    * <p>&#42; &#42;&#42;List all public locations:&#42;&#42; Use the path `GET /v1/locations`.&#42;
    * &#42;&#42;List project-visible locations:&#42;&#42; Use the path`GET
@@ -7187,7 +7878,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7227,7 +7918,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = artifactRegistryClient.getLocation(request);
@@ -7243,7 +7934,13 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ArtifactRegistrySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -7252,7 +7949,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ArtifactRegistryClient artifactRegistryClient = ArtifactRegistryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = artifactRegistryClient.getLocationCallable().futureCall(request);
@@ -7324,8 +8021,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListDockerImagesRequest, ListDockerImagesResponse, DockerImage, ListDockerImagesPage> {
 
     private ListDockerImagesPage(
-        PageContext<ListDockerImagesRequest, ListDockerImagesResponse, DockerImage> context,
-        ListDockerImagesResponse response) {
+        @Nullable PageContext<ListDockerImagesRequest, ListDockerImagesResponse, DockerImage>
+            context,
+        @Nullable ListDockerImagesResponse response) {
       super(context, response);
     }
 
@@ -7335,14 +8033,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListDockerImagesPage createPage(
-        PageContext<ListDockerImagesRequest, ListDockerImagesResponse, DockerImage> context,
-        ListDockerImagesResponse response) {
+        @Nullable PageContext<ListDockerImagesRequest, ListDockerImagesResponse, DockerImage>
+            context,
+        @Nullable ListDockerImagesResponse response) {
       return new ListDockerImagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDockerImagesPage> createPageAsync(
-        PageContext<ListDockerImagesRequest, ListDockerImagesResponse, DockerImage> context,
+        @Nullable PageContext<ListDockerImagesRequest, ListDockerImagesResponse, DockerImage>
+            context,
         ApiFuture<ListDockerImagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7357,7 +8057,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListDockerImagesFixedSizeCollection> {
 
     private ListDockerImagesFixedSizeCollection(
-        List<ListDockerImagesPage> pages, int collectionSize) {
+        @Nullable List<ListDockerImagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7367,7 +8067,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListDockerImagesFixedSizeCollection createCollection(
-        List<ListDockerImagesPage> pages, int collectionSize) {
+        @Nullable List<ListDockerImagesPage> pages, int collectionSize) {
       return new ListDockerImagesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7404,8 +8104,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListMavenArtifactsPage> {
 
     private ListMavenArtifactsPage(
-        PageContext<ListMavenArtifactsRequest, ListMavenArtifactsResponse, MavenArtifact> context,
-        ListMavenArtifactsResponse response) {
+        @Nullable PageContext<ListMavenArtifactsRequest, ListMavenArtifactsResponse, MavenArtifact>
+            context,
+        @Nullable ListMavenArtifactsResponse response) {
       super(context, response);
     }
 
@@ -7415,14 +8116,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListMavenArtifactsPage createPage(
-        PageContext<ListMavenArtifactsRequest, ListMavenArtifactsResponse, MavenArtifact> context,
-        ListMavenArtifactsResponse response) {
+        @Nullable PageContext<ListMavenArtifactsRequest, ListMavenArtifactsResponse, MavenArtifact>
+            context,
+        @Nullable ListMavenArtifactsResponse response) {
       return new ListMavenArtifactsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMavenArtifactsPage> createPageAsync(
-        PageContext<ListMavenArtifactsRequest, ListMavenArtifactsResponse, MavenArtifact> context,
+        @Nullable PageContext<ListMavenArtifactsRequest, ListMavenArtifactsResponse, MavenArtifact>
+            context,
         ApiFuture<ListMavenArtifactsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7437,7 +8140,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListMavenArtifactsFixedSizeCollection> {
 
     private ListMavenArtifactsFixedSizeCollection(
-        List<ListMavenArtifactsPage> pages, int collectionSize) {
+        @Nullable List<ListMavenArtifactsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7447,7 +8150,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListMavenArtifactsFixedSizeCollection createCollection(
-        List<ListMavenArtifactsPage> pages, int collectionSize) {
+        @Nullable List<ListMavenArtifactsPage> pages, int collectionSize) {
       return new ListMavenArtifactsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7481,8 +8184,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage, ListNpmPackagesPage> {
 
     private ListNpmPackagesPage(
-        PageContext<ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage> context,
-        ListNpmPackagesResponse response) {
+        @Nullable PageContext<ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage> context,
+        @Nullable ListNpmPackagesResponse response) {
       super(context, response);
     }
 
@@ -7492,14 +8195,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListNpmPackagesPage createPage(
-        PageContext<ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage> context,
-        ListNpmPackagesResponse response) {
+        @Nullable PageContext<ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage> context,
+        @Nullable ListNpmPackagesResponse response) {
       return new ListNpmPackagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNpmPackagesPage> createPageAsync(
-        PageContext<ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage> context,
+        @Nullable PageContext<ListNpmPackagesRequest, ListNpmPackagesResponse, NpmPackage> context,
         ApiFuture<ListNpmPackagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7514,7 +8217,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListNpmPackagesFixedSizeCollection> {
 
     private ListNpmPackagesFixedSizeCollection(
-        List<ListNpmPackagesPage> pages, int collectionSize) {
+        @Nullable List<ListNpmPackagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7524,7 +8227,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListNpmPackagesFixedSizeCollection createCollection(
-        List<ListNpmPackagesPage> pages, int collectionSize) {
+        @Nullable List<ListNpmPackagesPage> pages, int collectionSize) {
       return new ListNpmPackagesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7561,8 +8264,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListPythonPackagesPage> {
 
     private ListPythonPackagesPage(
-        PageContext<ListPythonPackagesRequest, ListPythonPackagesResponse, PythonPackage> context,
-        ListPythonPackagesResponse response) {
+        @Nullable PageContext<ListPythonPackagesRequest, ListPythonPackagesResponse, PythonPackage>
+            context,
+        @Nullable ListPythonPackagesResponse response) {
       super(context, response);
     }
 
@@ -7572,14 +8276,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListPythonPackagesPage createPage(
-        PageContext<ListPythonPackagesRequest, ListPythonPackagesResponse, PythonPackage> context,
-        ListPythonPackagesResponse response) {
+        @Nullable PageContext<ListPythonPackagesRequest, ListPythonPackagesResponse, PythonPackage>
+            context,
+        @Nullable ListPythonPackagesResponse response) {
       return new ListPythonPackagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPythonPackagesPage> createPageAsync(
-        PageContext<ListPythonPackagesRequest, ListPythonPackagesResponse, PythonPackage> context,
+        @Nullable PageContext<ListPythonPackagesRequest, ListPythonPackagesResponse, PythonPackage>
+            context,
         ApiFuture<ListPythonPackagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7594,7 +8300,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListPythonPackagesFixedSizeCollection> {
 
     private ListPythonPackagesFixedSizeCollection(
-        List<ListPythonPackagesPage> pages, int collectionSize) {
+        @Nullable List<ListPythonPackagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7604,7 +8310,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListPythonPackagesFixedSizeCollection createCollection(
-        List<ListPythonPackagesPage> pages, int collectionSize) {
+        @Nullable List<ListPythonPackagesPage> pages, int collectionSize) {
       return new ListPythonPackagesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7638,8 +8344,9 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListRepositoriesRequest, ListRepositoriesResponse, Repository, ListRepositoriesPage> {
 
     private ListRepositoriesPage(
-        PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository> context,
-        ListRepositoriesResponse response) {
+        @Nullable PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository>
+            context,
+        @Nullable ListRepositoriesResponse response) {
       super(context, response);
     }
 
@@ -7649,14 +8356,16 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListRepositoriesPage createPage(
-        PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository> context,
-        ListRepositoriesResponse response) {
+        @Nullable PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository>
+            context,
+        @Nullable ListRepositoriesResponse response) {
       return new ListRepositoriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRepositoriesPage> createPageAsync(
-        PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository> context,
+        @Nullable PageContext<ListRepositoriesRequest, ListRepositoriesResponse, Repository>
+            context,
         ApiFuture<ListRepositoriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7671,7 +8380,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListRepositoriesFixedSizeCollection> {
 
     private ListRepositoriesFixedSizeCollection(
-        List<ListRepositoriesPage> pages, int collectionSize) {
+        @Nullable List<ListRepositoriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7681,7 +8390,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListRepositoriesFixedSizeCollection createCollection(
-        List<ListRepositoriesPage> pages, int collectionSize) {
+        @Nullable List<ListRepositoriesPage> pages, int collectionSize) {
       return new ListRepositoriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7714,8 +8423,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractPage<ListPackagesRequest, ListPackagesResponse, Package, ListPackagesPage> {
 
     private ListPackagesPage(
-        PageContext<ListPackagesRequest, ListPackagesResponse, Package> context,
-        ListPackagesResponse response) {
+        @Nullable PageContext<ListPackagesRequest, ListPackagesResponse, Package> context,
+        @Nullable ListPackagesResponse response) {
       super(context, response);
     }
 
@@ -7725,14 +8434,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListPackagesPage createPage(
-        PageContext<ListPackagesRequest, ListPackagesResponse, Package> context,
-        ListPackagesResponse response) {
+        @Nullable PageContext<ListPackagesRequest, ListPackagesResponse, Package> context,
+        @Nullable ListPackagesResponse response) {
       return new ListPackagesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPackagesPage> createPageAsync(
-        PageContext<ListPackagesRequest, ListPackagesResponse, Package> context,
+        @Nullable PageContext<ListPackagesRequest, ListPackagesResponse, Package> context,
         ApiFuture<ListPackagesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7746,7 +8455,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListPackagesPage,
           ListPackagesFixedSizeCollection> {
 
-    private ListPackagesFixedSizeCollection(List<ListPackagesPage> pages, int collectionSize) {
+    private ListPackagesFixedSizeCollection(
+        @Nullable List<ListPackagesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7756,7 +8466,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListPackagesFixedSizeCollection createCollection(
-        List<ListPackagesPage> pages, int collectionSize) {
+        @Nullable List<ListPackagesPage> pages, int collectionSize) {
       return new ListPackagesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7789,8 +8499,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractPage<ListVersionsRequest, ListVersionsResponse, Version, ListVersionsPage> {
 
     private ListVersionsPage(
-        PageContext<ListVersionsRequest, ListVersionsResponse, Version> context,
-        ListVersionsResponse response) {
+        @Nullable PageContext<ListVersionsRequest, ListVersionsResponse, Version> context,
+        @Nullable ListVersionsResponse response) {
       super(context, response);
     }
 
@@ -7800,14 +8510,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListVersionsPage createPage(
-        PageContext<ListVersionsRequest, ListVersionsResponse, Version> context,
-        ListVersionsResponse response) {
+        @Nullable PageContext<ListVersionsRequest, ListVersionsResponse, Version> context,
+        @Nullable ListVersionsResponse response) {
       return new ListVersionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListVersionsPage> createPageAsync(
-        PageContext<ListVersionsRequest, ListVersionsResponse, Version> context,
+        @Nullable PageContext<ListVersionsRequest, ListVersionsResponse, Version> context,
         ApiFuture<ListVersionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7821,7 +8531,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListVersionsPage,
           ListVersionsFixedSizeCollection> {
 
-    private ListVersionsFixedSizeCollection(List<ListVersionsPage> pages, int collectionSize) {
+    private ListVersionsFixedSizeCollection(
+        @Nullable List<ListVersionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7831,7 +8542,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListVersionsFixedSizeCollection createCollection(
-        List<ListVersionsPage> pages, int collectionSize) {
+        @Nullable List<ListVersionsPage> pages, int collectionSize) {
       return new ListVersionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7858,8 +8569,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractPage<ListFilesRequest, ListFilesResponse, File, ListFilesPage> {
 
     private ListFilesPage(
-        PageContext<ListFilesRequest, ListFilesResponse, File> context,
-        ListFilesResponse response) {
+        @Nullable PageContext<ListFilesRequest, ListFilesResponse, File> context,
+        @Nullable ListFilesResponse response) {
       super(context, response);
     }
 
@@ -7869,14 +8580,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListFilesPage createPage(
-        PageContext<ListFilesRequest, ListFilesResponse, File> context,
-        ListFilesResponse response) {
+        @Nullable PageContext<ListFilesRequest, ListFilesResponse, File> context,
+        @Nullable ListFilesResponse response) {
       return new ListFilesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFilesPage> createPageAsync(
-        PageContext<ListFilesRequest, ListFilesResponse, File> context,
+        @Nullable PageContext<ListFilesRequest, ListFilesResponse, File> context,
         ApiFuture<ListFilesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7886,7 +8597,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListFilesRequest, ListFilesResponse, File, ListFilesPage, ListFilesFixedSizeCollection> {
 
-    private ListFilesFixedSizeCollection(List<ListFilesPage> pages, int collectionSize) {
+    private ListFilesFixedSizeCollection(@Nullable List<ListFilesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7896,7 +8607,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListFilesFixedSizeCollection createCollection(
-        List<ListFilesPage> pages, int collectionSize) {
+        @Nullable List<ListFilesPage> pages, int collectionSize) {
       return new ListFilesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7923,7 +8634,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractPage<ListTagsRequest, ListTagsResponse, Tag, ListTagsPage> {
 
     private ListTagsPage(
-        PageContext<ListTagsRequest, ListTagsResponse, Tag> context, ListTagsResponse response) {
+        @Nullable PageContext<ListTagsRequest, ListTagsResponse, Tag> context,
+        @Nullable ListTagsResponse response) {
       super(context, response);
     }
 
@@ -7933,13 +8645,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListTagsPage createPage(
-        PageContext<ListTagsRequest, ListTagsResponse, Tag> context, ListTagsResponse response) {
+        @Nullable PageContext<ListTagsRequest, ListTagsResponse, Tag> context,
+        @Nullable ListTagsResponse response) {
       return new ListTagsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTagsPage> createPageAsync(
-        PageContext<ListTagsRequest, ListTagsResponse, Tag> context,
+        @Nullable PageContext<ListTagsRequest, ListTagsResponse, Tag> context,
         ApiFuture<ListTagsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7949,7 +8662,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListTagsRequest, ListTagsResponse, Tag, ListTagsPage, ListTagsFixedSizeCollection> {
 
-    private ListTagsFixedSizeCollection(List<ListTagsPage> pages, int collectionSize) {
+    private ListTagsFixedSizeCollection(@Nullable List<ListTagsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7959,7 +8672,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListTagsFixedSizeCollection createCollection(
-        List<ListTagsPage> pages, int collectionSize) {
+        @Nullable List<ListTagsPage> pages, int collectionSize) {
       return new ListTagsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7986,8 +8699,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractPage<ListRulesRequest, ListRulesResponse, Rule, ListRulesPage> {
 
     private ListRulesPage(
-        PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
-        ListRulesResponse response) {
+        @Nullable PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
+        @Nullable ListRulesResponse response) {
       super(context, response);
     }
 
@@ -7997,14 +8710,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListRulesPage createPage(
-        PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
-        ListRulesResponse response) {
+        @Nullable PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
+        @Nullable ListRulesResponse response) {
       return new ListRulesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRulesPage> createPageAsync(
-        PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
+        @Nullable PageContext<ListRulesRequest, ListRulesResponse, Rule> context,
         ApiFuture<ListRulesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8014,7 +8727,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListRulesRequest, ListRulesResponse, Rule, ListRulesPage, ListRulesFixedSizeCollection> {
 
-    private ListRulesFixedSizeCollection(List<ListRulesPage> pages, int collectionSize) {
+    private ListRulesFixedSizeCollection(@Nullable List<ListRulesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8024,7 +8737,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListRulesFixedSizeCollection createCollection(
-        List<ListRulesPage> pages, int collectionSize) {
+        @Nullable List<ListRulesPage> pages, int collectionSize) {
       return new ListRulesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8058,8 +8771,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListAttachmentsRequest, ListAttachmentsResponse, Attachment, ListAttachmentsPage> {
 
     private ListAttachmentsPage(
-        PageContext<ListAttachmentsRequest, ListAttachmentsResponse, Attachment> context,
-        ListAttachmentsResponse response) {
+        @Nullable PageContext<ListAttachmentsRequest, ListAttachmentsResponse, Attachment> context,
+        @Nullable ListAttachmentsResponse response) {
       super(context, response);
     }
 
@@ -8069,14 +8782,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListAttachmentsPage createPage(
-        PageContext<ListAttachmentsRequest, ListAttachmentsResponse, Attachment> context,
-        ListAttachmentsResponse response) {
+        @Nullable PageContext<ListAttachmentsRequest, ListAttachmentsResponse, Attachment> context,
+        @Nullable ListAttachmentsResponse response) {
       return new ListAttachmentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAttachmentsPage> createPageAsync(
-        PageContext<ListAttachmentsRequest, ListAttachmentsResponse, Attachment> context,
+        @Nullable PageContext<ListAttachmentsRequest, ListAttachmentsResponse, Attachment> context,
         ApiFuture<ListAttachmentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8091,7 +8804,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListAttachmentsFixedSizeCollection> {
 
     private ListAttachmentsFixedSizeCollection(
-        List<ListAttachmentsPage> pages, int collectionSize) {
+        @Nullable List<ListAttachmentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8101,7 +8814,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListAttachmentsFixedSizeCollection createCollection(
-        List<ListAttachmentsPage> pages, int collectionSize) {
+        @Nullable List<ListAttachmentsPage> pages, int collectionSize) {
       return new ListAttachmentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -8135,8 +8848,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -8146,14 +8859,14 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -8167,7 +8880,8 @@ public class ArtifactRegistryClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -8177,7 +8891,7 @@ public class ArtifactRegistryClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

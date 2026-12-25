@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -48,7 +49,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PredictionServiceClient predictionServiceClient = PredictionServiceClient.create()) {
  *   PlacementName name =
  *       PlacementName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[EVENT_STORE]", "[PLACEMENT]");
@@ -96,8 +97,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PredictionServiceSettings to
  * create(). For example:
@@ -109,13 +111,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PredictionServiceSettings predictionServiceSettings =
  *     PredictionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PredictionServiceClient predictionServiceClient =
  *     PredictionServiceClient.create(predictionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * predictionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -125,11 +130,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PredictionServiceSettings predictionServiceSettings =
  *     PredictionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PredictionServiceClient predictionServiceClient =
  *     PredictionServiceClient.create(predictionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * predictionServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -140,11 +148,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PredictionServiceSettings predictionServiceSettings =
  *     PredictionServiceSettings.newHttpJsonBuilder().build();
  * PredictionServiceClient predictionServiceClient =
  *     PredictionServiceClient.create(predictionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * predictionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -153,7 +163,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class PredictionServiceClient implements BackgroundResource {
-  private final PredictionServiceSettings settings;
+  private final @Nullable PredictionServiceSettings settings;
   private final PredictionServiceStub stub;
 
   /** Constructs an instance of PredictionServiceClient with default settings. */
@@ -193,7 +203,7 @@ public class PredictionServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PredictionServiceSettings getSettings() {
+  public final @Nullable PredictionServiceSettings getSettings() {
     return settings;
   }
 
@@ -215,7 +225,7 @@ public class PredictionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionServiceClient predictionServiceClient = PredictionServiceClient.create()) {
    *   PlacementName name =
    *       PlacementName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[EVENT_STORE]", "[PLACEMENT]");
@@ -261,7 +271,7 @@ public class PredictionServiceClient implements BackgroundResource {
    *     logging.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PredictPagedResponse predict(PlacementName name, UserEvent userEvent) {
+  public final PredictPagedResponse predict(@Nullable PlacementName name, UserEvent userEvent) {
     PredictRequest request =
         PredictRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -284,7 +294,7 @@ public class PredictionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionServiceClient predictionServiceClient = PredictionServiceClient.create()) {
    *   String name =
    *       PlacementName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[EVENT_STORE]", "[PLACEMENT]")
@@ -351,7 +361,7 @@ public class PredictionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionServiceClient predictionServiceClient = PredictionServiceClient.create()) {
    *   PredictRequest request =
    *       PredictRequest.newBuilder()
@@ -395,7 +405,7 @@ public class PredictionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionServiceClient predictionServiceClient = PredictionServiceClient.create()) {
    *   PredictRequest request =
    *       PredictRequest.newBuilder()
@@ -426,8 +436,15 @@ public class PredictionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Makes a recommendation prediction. If using API Key based authentication, the API Key must be
-   * registered using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code predict(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionServiceSettings}.
+   *
+   * <p>Makes a recommendation prediction. If using API Key based authentication, the API Key must
+   * be registered using the
    * [PredictionApiKeyRegistry][google.cloud.recommendationengine.v1beta1.PredictionApiKeyRegistry]
    * service. [Learn more](/recommendations-ai/docs/setting-up#register-key).
    *
@@ -438,7 +455,7 @@ public class PredictionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PredictionServiceClient predictionServiceClient = PredictionServiceClient.create()) {
    *   PredictRequest request =
    *       PredictRequest.newBuilder()
@@ -529,8 +546,8 @@ public class PredictionServiceClient implements BackgroundResource {
       extends AbstractPage<PredictRequest, PredictResponse, Map.Entry<String, Value>, PredictPage> {
 
     private PredictPage(
-        PageContext<PredictRequest, PredictResponse, Map.Entry<String, Value>> context,
-        PredictResponse response) {
+        @Nullable PageContext<PredictRequest, PredictResponse, Map.Entry<String, Value>> context,
+        @Nullable PredictResponse response) {
       super(context, response);
     }
 
@@ -540,14 +557,14 @@ public class PredictionServiceClient implements BackgroundResource {
 
     @Override
     protected PredictPage createPage(
-        PageContext<PredictRequest, PredictResponse, Map.Entry<String, Value>> context,
-        PredictResponse response) {
+        @Nullable PageContext<PredictRequest, PredictResponse, Map.Entry<String, Value>> context,
+        @Nullable PredictResponse response) {
       return new PredictPage(context, response);
     }
 
     @Override
     public ApiFuture<PredictPage> createPageAsync(
-        PageContext<PredictRequest, PredictResponse, Map.Entry<String, Value>> context,
+        @Nullable PageContext<PredictRequest, PredictResponse, Map.Entry<String, Value>> context,
         ApiFuture<PredictResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -561,7 +578,7 @@ public class PredictionServiceClient implements BackgroundResource {
           PredictPage,
           PredictFixedSizeCollection> {
 
-    private PredictFixedSizeCollection(List<PredictPage> pages, int collectionSize) {
+    private PredictFixedSizeCollection(@Nullable List<PredictPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -571,7 +588,7 @@ public class PredictionServiceClient implements BackgroundResource {
 
     @Override
     protected PredictFixedSizeCollection createCollection(
-        List<PredictPage> pages, int collectionSize) {
+        @Nullable List<PredictPage> pages, int collectionSize) {
       return new PredictFixedSizeCollection(pages, collectionSize);
     }
   }

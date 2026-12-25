@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The PublicDelegatedPrefixes API.
+ *
+ * <p>This client uses PublicDelegatedPrefixes version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
  *     PublicDelegatedPrefixesClient.create()) {
  *   String project = "project-309310695";
@@ -98,7 +101,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> announceAsync(AnnouncePublicDelegatedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> announceAsync(String project, String region, String publicDelegatedPrefix)
  *      </ul>
@@ -117,7 +120,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeletePublicDelegatedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String publicDelegatedPrefix)
  *      </ul>
@@ -154,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertPublicDelegatedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, PublicDelegatedPrefix publicDelegatedPrefixResource)
  *      </ul>
@@ -192,7 +195,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchPublicDelegatedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String publicDelegatedPrefix, PublicDelegatedPrefix publicDelegatedPrefixResource)
  *      </ul>
@@ -211,7 +214,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> withdrawAsync(WithdrawPublicDelegatedPrefixeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> withdrawAsync(String project, String region, String publicDelegatedPrefix)
  *      </ul>
@@ -227,8 +230,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PublicDelegatedPrefixesSettings to create(). For example:
@@ -240,13 +244,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PublicDelegatedPrefixesSettings publicDelegatedPrefixesSettings =
  *     PublicDelegatedPrefixesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
  *     PublicDelegatedPrefixesClient.create(publicDelegatedPrefixesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicDelegatedPrefixesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -256,11 +263,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PublicDelegatedPrefixesSettings publicDelegatedPrefixesSettings =
  *     PublicDelegatedPrefixesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
  *     PublicDelegatedPrefixesClient.create(publicDelegatedPrefixesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicDelegatedPrefixesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -268,7 +278,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PublicDelegatedPrefixesClient implements BackgroundResource {
-  private final PublicDelegatedPrefixesSettings settings;
+  private final @Nullable PublicDelegatedPrefixesSettings settings;
   private final PublicDelegatedPrefixesStub stub;
 
   /** Constructs an instance of PublicDelegatedPrefixesClient with default settings. */
@@ -309,7 +319,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PublicDelegatedPrefixesSettings getSettings() {
+  public final @Nullable PublicDelegatedPrefixesSettings getSettings() {
     return settings;
   }
 
@@ -331,7 +341,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -365,7 +375,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   AggregatedListPublicDelegatedPrefixesRequest request =
@@ -376,7 +386,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, PublicDelegatedPrefixesScopedList> element :
@@ -408,7 +417,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   AggregatedListPublicDelegatedPrefixesRequest request =
@@ -419,7 +428,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, PublicDelegatedPrefixesScopedList>> future =
@@ -440,7 +448,14 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all PublicDelegatedPrefix resources owned by the specific project across all scopes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Lists all PublicDelegatedPrefix resources owned by the specific project across all scopes.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -452,7 +467,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   AggregatedListPublicDelegatedPrefixesRequest request =
@@ -463,7 +478,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -493,6 +507,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
   /**
    * Announces the specified PublicDelegatedPrefix in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -500,7 +524,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -516,7 +540,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *     comply with RFC1035.
    * @param publicDelegatedPrefix The name of the public delegated prefix. It should comply with
    *     RFC1035.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> announceAsync(
       String project, String region, String publicDelegatedPrefix) {
@@ -533,6 +556,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
   /**
    * Announces the specified PublicDelegatedPrefix in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -540,7 +573,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   AnnouncePublicDelegatedPrefixeRequest request =
@@ -555,7 +588,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> announceAsync(
       AnnouncePublicDelegatedPrefixeRequest request) {
@@ -564,7 +596,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Announces the specified PublicDelegatedPrefix in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code announceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Announces the specified PublicDelegatedPrefix in the given region.
    *
    * <p>Sample code:
    *
@@ -573,7 +614,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   AnnouncePublicDelegatedPrefixeRequest request =
@@ -597,7 +638,15 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Announces the specified PublicDelegatedPrefix in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code announceAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Announces the specified PublicDelegatedPrefix in the given region.
    *
    * <p>Sample code:
    *
@@ -606,7 +655,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   AnnouncePublicDelegatedPrefixeRequest request =
@@ -631,6 +680,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
   /**
    * Deletes the specified PublicDelegatedPrefix in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -638,7 +697,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -652,7 +711,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region of this request.
    * @param publicDelegatedPrefix Name of the PublicDelegatedPrefix resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String publicDelegatedPrefix) {
@@ -669,6 +727,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
   /**
    * Deletes the specified PublicDelegatedPrefix in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -676,7 +744,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   DeletePublicDelegatedPrefixeRequest request =
@@ -691,7 +759,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeletePublicDelegatedPrefixeRequest request) {
@@ -700,7 +767,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified PublicDelegatedPrefix in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified PublicDelegatedPrefix in the given region.
    *
    * <p>Sample code:
    *
@@ -709,7 +785,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   DeletePublicDelegatedPrefixeRequest request =
@@ -733,7 +809,15 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified PublicDelegatedPrefix in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Deletes the specified PublicDelegatedPrefix in the given region.
    *
    * <p>Sample code:
    *
@@ -742,7 +826,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   DeletePublicDelegatedPrefixeRequest request =
@@ -774,7 +858,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -812,7 +896,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   GetPublicDelegatedPrefixeRequest request =
@@ -834,7 +918,13 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified PublicDelegatedPrefix resource in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Returns the specified PublicDelegatedPrefix resource in the given region.
    *
    * <p>Sample code:
    *
@@ -843,7 +933,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   GetPublicDelegatedPrefixeRequest request =
@@ -869,6 +959,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * Creates a PublicDelegatedPrefix in the specified project in the given region using the
    * parameters that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -876,7 +976,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -893,7 +993,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region of this request.
    * @param publicDelegatedPrefixResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, PublicDelegatedPrefix publicDelegatedPrefixResource) {
@@ -911,6 +1010,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * Creates a PublicDelegatedPrefix in the specified project in the given region using the
    * parameters that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -918,7 +1027,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   InsertPublicDelegatedPrefixeRequest request =
@@ -933,7 +1042,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertPublicDelegatedPrefixeRequest request) {
@@ -942,7 +1050,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PublicDelegatedPrefix in the specified project in the given region using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a PublicDelegatedPrefix in the specified project in the given region using the
    * parameters that are included in the request.
    *
    * <p>Sample code:
@@ -952,7 +1069,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   InsertPublicDelegatedPrefixeRequest request =
@@ -976,7 +1093,15 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a PublicDelegatedPrefix in the specified project in the given region using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Creates a PublicDelegatedPrefix in the specified project in the given region using the
    * parameters that are included in the request.
    *
    * <p>Sample code:
@@ -986,7 +1111,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   InsertPublicDelegatedPrefixeRequest request =
@@ -1018,7 +1143,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -1054,7 +1179,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   ListPublicDelegatedPrefixesRequest request =
@@ -1065,7 +1190,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (PublicDelegatedPrefix element :
    *       publicDelegatedPrefixesClient.list(request).iterateAll()) {
@@ -1092,7 +1216,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   ListPublicDelegatedPrefixesRequest request =
@@ -1103,7 +1227,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<PublicDelegatedPrefix> future =
    *       publicDelegatedPrefixesClient.listPagedCallable().futureCall(request);
@@ -1121,7 +1244,14 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the PublicDelegatedPrefixes for a project in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Lists the PublicDelegatedPrefixes for a project in the given region.
    *
    * <p>Sample code:
    *
@@ -1130,7 +1260,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   ListPublicDelegatedPrefixesRequest request =
@@ -1141,7 +1271,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     PublicDelegatedPrefixList response =
@@ -1169,6 +1298,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * Patches the specified PublicDelegatedPrefix resource with the data included in the request.
    * This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1176,7 +1315,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -1195,7 +1334,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * @param region Name of the region for this request.
    * @param publicDelegatedPrefix Name of the PublicDelegatedPrefix resource to patch.
    * @param publicDelegatedPrefixResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1217,6 +1355,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * Patches the specified PublicDelegatedPrefix resource with the data included in the request.
    * This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1224,7 +1372,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   PatchPublicDelegatedPrefixeRequest request =
@@ -1240,7 +1388,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchPublicDelegatedPrefixeRequest request) {
@@ -1249,7 +1396,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified PublicDelegatedPrefix resource with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified PublicDelegatedPrefix resource with the data included in the request.
    * This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1259,7 +1415,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   PatchPublicDelegatedPrefixeRequest request =
@@ -1284,7 +1440,15 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified PublicDelegatedPrefix resource with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Patches the specified PublicDelegatedPrefix resource with the data included in the request.
    * This method supportsPATCH semantics and usesJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1294,7 +1458,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   PatchPublicDelegatedPrefixeRequest request =
@@ -1320,6 +1484,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
   /**
    * Withdraws the specified PublicDelegatedPrefix in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1327,7 +1501,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   String project = "project-309310695";
@@ -1343,7 +1517,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    *     comply with RFC1035.
    * @param publicDelegatedPrefix The name of the public delegated prefix. It should comply with
    *     RFC1035.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> withdrawAsync(
       String project, String region, String publicDelegatedPrefix) {
@@ -1360,6 +1533,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
   /**
    * Withdraws the specified PublicDelegatedPrefix in the given region.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1367,7 +1550,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   WithdrawPublicDelegatedPrefixeRequest request =
@@ -1382,7 +1565,6 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> withdrawAsync(
       WithdrawPublicDelegatedPrefixeRequest request) {
@@ -1391,7 +1573,16 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Withdraws the specified PublicDelegatedPrefix in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code withdrawAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Withdraws the specified PublicDelegatedPrefix in the given region.
    *
    * <p>Sample code:
    *
@@ -1400,7 +1591,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   WithdrawPublicDelegatedPrefixeRequest request =
@@ -1424,7 +1615,15 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Withdraws the specified PublicDelegatedPrefix in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code withdrawAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PublicDelegatedPrefixesSettings}.
+   *
+   * <p>Withdraws the specified PublicDelegatedPrefix in the given region.
    *
    * <p>Sample code:
    *
@@ -1433,7 +1632,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicDelegatedPrefixesClient publicDelegatedPrefixesClient =
    *     PublicDelegatedPrefixesClient.create()) {
    *   WithdrawPublicDelegatedPrefixeRequest request =
@@ -1520,12 +1719,13 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListPublicDelegatedPrefixesRequest,
                 PublicDelegatedPrefixAggregatedList,
                 Map.Entry<String, PublicDelegatedPrefixesScopedList>>
             context,
-        PublicDelegatedPrefixAggregatedList response) {
+        @Nullable PublicDelegatedPrefixAggregatedList response) {
       super(context, response);
     }
 
@@ -1535,18 +1735,20 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListPublicDelegatedPrefixesRequest,
                 PublicDelegatedPrefixAggregatedList,
                 Map.Entry<String, PublicDelegatedPrefixesScopedList>>
             context,
-        PublicDelegatedPrefixAggregatedList response) {
+        @Nullable PublicDelegatedPrefixAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListPublicDelegatedPrefixesRequest,
                 PublicDelegatedPrefixAggregatedList,
                 Map.Entry<String, PublicDelegatedPrefixesScopedList>>
@@ -1564,7 +1766,8 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1574,7 +1777,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1613,12 +1816,13 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPublicDelegatedPrefixesRequest,
                 PublicDelegatedPrefixList,
                 PublicDelegatedPrefix>
             context,
-        PublicDelegatedPrefixList response) {
+        @Nullable PublicDelegatedPrefixList response) {
       super(context, response);
     }
 
@@ -1628,18 +1832,20 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPublicDelegatedPrefixesRequest,
                 PublicDelegatedPrefixList,
                 PublicDelegatedPrefix>
             context,
-        PublicDelegatedPrefixList response) {
+        @Nullable PublicDelegatedPrefixList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListPublicDelegatedPrefixesRequest,
                 PublicDelegatedPrefixList,
                 PublicDelegatedPrefix>
@@ -1657,7 +1863,7 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1666,7 +1872,8 @@ public class PublicDelegatedPrefixesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

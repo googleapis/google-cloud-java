@@ -19,14 +19,18 @@ package com.google.cloud.spanner.jdbc;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.spanner.DatabaseClient;
 import com.google.cloud.spanner.Dialect;
 import com.google.cloud.spanner.connection.ConnectionOptions;
 import com.google.cloud.spanner.connection.ConnectionOptionsTest;
+import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
@@ -64,6 +68,10 @@ public class JdbcDatabaseMetaDataTest {
   public void testTrivialMethods() throws SQLException {
     JdbcConnection connection = mock(JdbcConnection.class);
     when(connection.getDialect()).thenReturn(dialect);
+    DatabaseClient databaseClient = mock(DatabaseClient.class);
+    when(databaseClient.getDatabaseDefaultIsolationLevel())
+        .thenReturn(IsolationLevel.ISOLATION_LEVEL_UNSPECIFIED);
+    when(connection.getDatabaseClient()).thenReturn(databaseClient);
     DatabaseMetaData meta = new JdbcDatabaseMetaData(connection);
     assertTrue(meta.allProceduresAreCallable());
     assertTrue(meta.allTablesAreSelectable());
@@ -573,5 +581,22 @@ public class JdbcDatabaseMetaDataTest {
     when(connection.getConnectionOptions()).thenReturn(options);
     DatabaseMetaData meta = new JdbcDatabaseMetaData(connection);
     assertEquals("test@test-project.iam.gserviceaccount.com", meta.getUserName());
+  }
+
+  @Test
+  public void testReadSqlFromFileCaching() throws SQLException {
+    String sql1 = JdbcDatabaseMetaData.readSqlFromFile("DatabaseMetaData_GetTables.sql", dialect);
+    String sql2 = JdbcDatabaseMetaData.readSqlFromFile("DatabaseMetaData_GetTables.sql", dialect);
+    assertNotNull(sql1);
+    assertSame(sql1, sql2);
+  }
+
+  @Test
+  public void testReadSqlFromFileNotFound() {
+    SQLException exception =
+        assertThrows(
+            SQLException.class,
+            () -> JdbcDatabaseMetaData.readSqlFromFile("NonExistent.sql", dialect));
+    assertTrue(exception.getMessage().contains("Resource not found"));
   }
 }

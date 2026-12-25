@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -261,8 +262,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AdaptationSettings to
  * create(). For example:
@@ -274,12 +276,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdaptationSettings adaptationSettings =
  *     AdaptationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdaptationClient adaptationClient = AdaptationClient.create(adaptationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adaptationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -289,10 +294,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdaptationSettings adaptationSettings =
  *     AdaptationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdaptationClient adaptationClient = AdaptationClient.create(adaptationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adaptationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -303,9 +311,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AdaptationSettings adaptationSettings = AdaptationSettings.newHttpJsonBuilder().build();
  * AdaptationClient adaptationClient = AdaptationClient.create(adaptationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adaptationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -313,7 +323,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AdaptationClient implements BackgroundResource {
-  private final AdaptationSettings settings;
+  private final @Nullable AdaptationSettings settings;
   private final AdaptationStub stub;
 
   /** Constructs an instance of AdaptationClient with default settings. */
@@ -351,7 +361,7 @@ public class AdaptationClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AdaptationSettings getSettings() {
+  public final @Nullable AdaptationSettings getSettings() {
     return settings;
   }
 
@@ -372,7 +382,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -396,7 +406,7 @@ public class AdaptationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final PhraseSet createPhraseSet(
-      LocationName parent, PhraseSet phraseSet, String phraseSetId) {
+      @Nullable LocationName parent, PhraseSet phraseSet, String phraseSetId) {
     CreatePhraseSetRequest request =
         CreatePhraseSetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -419,7 +429,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -465,7 +475,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -486,9 +496,15 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a set of phrase hints. Each item in the set can be a single word or a multi-word phrase.
-   * The items in the PhraseSet are favored by the recognition model when you send a call that
-   * includes the PhraseSet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPhraseSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdaptationSettings}.
+   *
+   * <p>Create a set of phrase hints. Each item in the set can be a single word or a multi-word
+   * phrase. The items in the PhraseSet are favored by the recognition model when you send a call
+   * that includes the PhraseSet.
    *
    * <p>Sample code:
    *
@@ -497,7 +513,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -526,7 +542,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = adaptationClient.getPhraseSet(name);
@@ -542,7 +558,7 @@ public class AdaptationClient implements BackgroundResource {
    *     `eu` location value.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PhraseSet getPhraseSet(PhraseSetName name) {
+  public final PhraseSet getPhraseSet(@Nullable PhraseSetName name) {
     GetPhraseSetRequest request =
         GetPhraseSetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPhraseSet(request);
@@ -559,7 +575,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = adaptationClient.getPhraseSet(name);
@@ -591,7 +607,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -610,7 +626,13 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a phrase set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPhraseSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdaptationSettings}.
+   *
+   * <p>Get a phrase set.
    *
    * <p>Sample code:
    *
@@ -619,7 +641,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -646,7 +668,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PhraseSet element : adaptationClient.listPhraseSet(parent).iterateAll()) {
@@ -664,7 +686,7 @@ public class AdaptationClient implements BackgroundResource {
    *     `eu` location value.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListPhraseSetPagedResponse listPhraseSet(LocationName parent) {
+  public final ListPhraseSetPagedResponse listPhraseSet(@Nullable LocationName parent) {
     ListPhraseSetRequest request =
         ListPhraseSetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -683,7 +705,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PhraseSet element : adaptationClient.listPhraseSet(parent).iterateAll()) {
@@ -717,7 +739,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListPhraseSetRequest request =
    *       ListPhraseSetRequest.newBuilder()
@@ -749,7 +771,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListPhraseSetRequest request =
    *       ListPhraseSetRequest.newBuilder()
@@ -773,7 +795,14 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List phrase sets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPhraseSet(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdaptationSettings}.
+   *
+   * <p>List phrase sets.
    *
    * <p>Sample code:
    *
@@ -782,7 +811,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListPhraseSetRequest request =
    *       ListPhraseSetRequest.newBuilder()
@@ -820,7 +849,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -859,7 +888,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -879,7 +908,13 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a phrase set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePhraseSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdaptationSettings}.
+   *
+   * <p>Update a phrase set.
    *
    * <p>Sample code:
    *
@@ -888,7 +923,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -916,7 +951,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   adaptationClient.deletePhraseSet(name);
@@ -927,7 +962,7 @@ public class AdaptationClient implements BackgroundResource {
    *     <p>`projects/{project}/locations/{location}/phraseSets/{phrase_set}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deletePhraseSet(PhraseSetName name) {
+  public final void deletePhraseSet(@Nullable PhraseSetName name) {
     DeletePhraseSetRequest request =
         DeletePhraseSetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deletePhraseSet(request);
@@ -944,7 +979,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   adaptationClient.deletePhraseSet(name);
@@ -971,7 +1006,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -990,7 +1025,13 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a phrase set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePhraseSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdaptationSettings}.
+   *
+   * <p>Delete a phrase set.
    *
    * <p>Sample code:
    *
@@ -999,7 +1040,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -1026,7 +1067,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -1050,7 +1091,7 @@ public class AdaptationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CustomClass createCustomClass(
-      LocationName parent, CustomClass customClass, String customClassId) {
+      @Nullable LocationName parent, CustomClass customClass, String customClassId) {
     CreateCustomClassRequest request =
         CreateCustomClassRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1071,7 +1112,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -1116,7 +1157,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -1137,7 +1178,14 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a custom class.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomClass(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdaptationSettings}.
+   *
+   * <p>Create a custom class.
    *
    * <p>Sample code:
    *
@@ -1146,7 +1194,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -1176,7 +1224,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = adaptationClient.getCustomClass(name);
@@ -1187,7 +1235,7 @@ public class AdaptationClient implements BackgroundResource {
    *     <p>`projects/{project}/locations/{location}/customClasses/{custom_class}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CustomClass getCustomClass(CustomClassName name) {
+  public final CustomClass getCustomClass(@Nullable CustomClassName name) {
     GetCustomClassRequest request =
         GetCustomClassRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomClass(request);
@@ -1204,7 +1252,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = adaptationClient.getCustomClass(name);
@@ -1231,7 +1279,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -1250,7 +1298,13 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a custom class.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomClass(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdaptationSettings}.
+   *
+   * <p>Get a custom class.
    *
    * <p>Sample code:
    *
@@ -1259,7 +1313,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -1286,7 +1340,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CustomClass element : adaptationClient.listCustomClasses(parent).iterateAll()) {
@@ -1304,7 +1358,7 @@ public class AdaptationClient implements BackgroundResource {
    *     `eu` location value.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCustomClassesPagedResponse listCustomClasses(LocationName parent) {
+  public final ListCustomClassesPagedResponse listCustomClasses(@Nullable LocationName parent) {
     ListCustomClassesRequest request =
         ListCustomClassesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1323,7 +1377,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CustomClass element : adaptationClient.listCustomClasses(parent).iterateAll()) {
@@ -1358,7 +1412,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -1390,7 +1444,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -1414,7 +1468,14 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List custom classes.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomClasses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdaptationSettings}.
+   *
+   * <p>List custom classes.
    *
    * <p>Sample code:
    *
@@ -1423,7 +1484,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -1463,7 +1524,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CustomClass customClass = CustomClass.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1503,7 +1564,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -1523,7 +1584,14 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a custom class.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomClass(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdaptationSettings}.
+   *
+   * <p>Update a custom class.
    *
    * <p>Sample code:
    *
@@ -1532,7 +1600,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -1561,7 +1629,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   adaptationClient.deleteCustomClass(name);
@@ -1577,7 +1645,7 @@ public class AdaptationClient implements BackgroundResource {
    *     `eu` location value.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCustomClass(CustomClassName name) {
+  public final void deleteCustomClass(@Nullable CustomClassName name) {
     DeleteCustomClassRequest request =
         DeleteCustomClassRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1596,7 +1664,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   adaptationClient.deleteCustomClass(name);
@@ -1628,7 +1696,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -1647,7 +1715,14 @@ public class AdaptationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a custom class.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCustomClass(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdaptationSettings}.
+   *
+   * <p>Delete a custom class.
    *
    * <p>Sample code:
    *
@@ -1656,7 +1731,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -1731,8 +1806,8 @@ public class AdaptationClient implements BackgroundResource {
           ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet, ListPhraseSetPage> {
 
     private ListPhraseSetPage(
-        PageContext<ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet> context,
-        ListPhraseSetResponse response) {
+        @Nullable PageContext<ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet> context,
+        @Nullable ListPhraseSetResponse response) {
       super(context, response);
     }
 
@@ -1742,14 +1817,14 @@ public class AdaptationClient implements BackgroundResource {
 
     @Override
     protected ListPhraseSetPage createPage(
-        PageContext<ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet> context,
-        ListPhraseSetResponse response) {
+        @Nullable PageContext<ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet> context,
+        @Nullable ListPhraseSetResponse response) {
       return new ListPhraseSetPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPhraseSetPage> createPageAsync(
-        PageContext<ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet> context,
+        @Nullable PageContext<ListPhraseSetRequest, ListPhraseSetResponse, PhraseSet> context,
         ApiFuture<ListPhraseSetResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1763,7 +1838,8 @@ public class AdaptationClient implements BackgroundResource {
           ListPhraseSetPage,
           ListPhraseSetFixedSizeCollection> {
 
-    private ListPhraseSetFixedSizeCollection(List<ListPhraseSetPage> pages, int collectionSize) {
+    private ListPhraseSetFixedSizeCollection(
+        @Nullable List<ListPhraseSetPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1773,7 +1849,7 @@ public class AdaptationClient implements BackgroundResource {
 
     @Override
     protected ListPhraseSetFixedSizeCollection createCollection(
-        List<ListPhraseSetPage> pages, int collectionSize) {
+        @Nullable List<ListPhraseSetPage> pages, int collectionSize) {
       return new ListPhraseSetFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1807,8 +1883,9 @@ public class AdaptationClient implements BackgroundResource {
           ListCustomClassesRequest, ListCustomClassesResponse, CustomClass, ListCustomClassesPage> {
 
     private ListCustomClassesPage(
-        PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass> context,
-        ListCustomClassesResponse response) {
+        @Nullable PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass>
+            context,
+        @Nullable ListCustomClassesResponse response) {
       super(context, response);
     }
 
@@ -1818,14 +1895,16 @@ public class AdaptationClient implements BackgroundResource {
 
     @Override
     protected ListCustomClassesPage createPage(
-        PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass> context,
-        ListCustomClassesResponse response) {
+        @Nullable PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass>
+            context,
+        @Nullable ListCustomClassesResponse response) {
       return new ListCustomClassesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomClassesPage> createPageAsync(
-        PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass> context,
+        @Nullable PageContext<ListCustomClassesRequest, ListCustomClassesResponse, CustomClass>
+            context,
         ApiFuture<ListCustomClassesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1840,7 +1919,7 @@ public class AdaptationClient implements BackgroundResource {
           ListCustomClassesFixedSizeCollection> {
 
     private ListCustomClassesFixedSizeCollection(
-        List<ListCustomClassesPage> pages, int collectionSize) {
+        @Nullable List<ListCustomClassesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1850,7 +1929,7 @@ public class AdaptationClient implements BackgroundResource {
 
     @Override
     protected ListCustomClassesFixedSizeCollection createCollection(
-        List<ListCustomClassesPage> pages, int collectionSize) {
+        @Nullable List<ListCustomClassesPage> pages, int collectionSize) {
       return new ListCustomClassesFixedSizeCollection(pages, collectionSize);
     }
   }

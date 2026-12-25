@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -40,7 +41,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PlacesClient placesClient = PlacesClient.create()) {
  *   SearchNearbyRequest request =
  *       SearchNearbyRequest.newBuilder()
@@ -154,8 +155,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PlacesSettings to create().
  * For example:
@@ -167,12 +169,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PlacesSettings placesSettings =
  *     PlacesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PlacesClient placesClient = PlacesClient.create(placesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -182,9 +187,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PlacesSettings placesSettings = PlacesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PlacesClient placesClient = PlacesClient.create(placesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -195,9 +203,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PlacesSettings placesSettings = PlacesSettings.newHttpJsonBuilder().build();
  * PlacesClient placesClient = PlacesClient.create(placesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -205,7 +215,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PlacesClient implements BackgroundResource {
-  private final PlacesSettings settings;
+  private final @Nullable PlacesSettings settings;
   private final PlacesStub stub;
 
   /** Constructs an instance of PlacesClient with default settings. */
@@ -243,7 +253,7 @@ public class PlacesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final PlacesSettings getSettings() {
+  public final @Nullable PlacesSettings getSettings() {
     return settings;
   }
 
@@ -262,7 +272,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchNearbyRequest request =
    *       SearchNearbyRequest.newBuilder()
@@ -290,7 +300,13 @@ public class PlacesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search for places near locations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchNearby(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlacesSettings}.
+   *
+   * <p>Search for places near locations.
    *
    * <p>Sample code:
    *
@@ -299,7 +315,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchNearbyRequest request =
    *       SearchNearbyRequest.newBuilder()
@@ -336,7 +352,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchTextRequest request =
    *       SearchTextRequest.newBuilder()
@@ -371,7 +387,13 @@ public class PlacesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Text query based place search.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchText(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlacesSettings}.
+   *
+   * <p>Text query based place search.
    *
    * <p>Sample code:
    *
@@ -380,7 +402,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchTextRequest request =
    *       SearchTextRequest.newBuilder()
@@ -423,7 +445,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   PhotoMediaName name = PhotoMediaName.of("[PLACE_ID]", "[PHOTO_REFERENCE]");
    *   PhotoMedia response = placesClient.getPhotoMedia(name);
@@ -437,7 +459,7 @@ public class PlacesClient implements BackgroundResource {
    *     at the end of the photo resource to get the photo media resource name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final PhotoMedia getPhotoMedia(PhotoMediaName name) {
+  public final PhotoMedia getPhotoMedia(@Nullable PhotoMediaName name) {
     GetPhotoMediaRequest request =
         GetPhotoMediaRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPhotoMedia(request);
@@ -454,7 +476,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   String name = PhotoMediaName.of("[PLACE_ID]", "[PHOTO_REFERENCE]").toString();
    *   PhotoMedia response = placesClient.getPhotoMedia(name);
@@ -484,7 +506,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPhotoMediaRequest request =
    *       GetPhotoMediaRequest.newBuilder()
@@ -506,7 +528,13 @@ public class PlacesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a photo media with a photo reference string.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPhotoMedia(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PlacesSettings}.
+   *
+   * <p>Get a photo media with a photo reference string.
    *
    * <p>Sample code:
    *
@@ -515,7 +543,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPhotoMediaRequest request =
    *       GetPhotoMediaRequest.newBuilder()
@@ -546,7 +574,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   PlaceName name = PlaceName.of("[PLACE_ID]");
    *   Place response = placesClient.getPlace(name);
@@ -556,7 +584,7 @@ public class PlacesClient implements BackgroundResource {
    * @param name Required. The resource name of a place, in the `places/{place_id}` format.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Place getPlace(PlaceName name) {
+  public final Place getPlace(@Nullable PlaceName name) {
     GetPlaceRequest request =
         GetPlaceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getPlace(request);
@@ -574,7 +602,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   String name = PlaceName.of("[PLACE_ID]").toString();
    *   Place response = placesClient.getPlace(name);
@@ -601,7 +629,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPlaceRequest request =
    *       GetPlaceRequest.newBuilder()
@@ -623,7 +651,13 @@ public class PlacesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the details of a place based on its resource name, which is a string in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPlace(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link PlacesSettings}.
+   *
+   * <p>Get the details of a place based on its resource name, which is a string in the
    * `places/{place_id}` format.
    *
    * <p>Sample code:
@@ -633,7 +667,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPlaceRequest request =
    *       GetPlaceRequest.newBuilder()
@@ -663,7 +697,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   AutocompletePlacesRequest request =
    *       AutocompletePlacesRequest.newBuilder()
@@ -695,7 +729,14 @@ public class PlacesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns predictions for the given input.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code autocompletePlaces(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PlacesSettings}.
+   *
+   * <p>Returns predictions for the given input.
    *
    * <p>Sample code:
    *
@@ -704,7 +745,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   AutocompletePlacesRequest request =
    *       AutocompletePlacesRequest.newBuilder()

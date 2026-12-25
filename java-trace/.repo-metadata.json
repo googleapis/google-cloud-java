@@ -12,5 +12,5 @@
   "distribution_name": "com.google.cloud:google-cloud-trace",
   "api_id": "cloudtrace.googleapis.com",
   "library_type": "GAPIC_AUTO",
-  "requires_billing": false
+  "issue_tracker": "https://issuetracker.google.com/savedsearches/559776"
 }

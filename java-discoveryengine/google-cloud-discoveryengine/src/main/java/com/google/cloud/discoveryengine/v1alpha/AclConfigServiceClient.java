@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -38,7 +39,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
  *   UpdateAclConfigRequest request =
  *       UpdateAclConfigRequest.newBuilder().setAclConfig(AclConfig.newBuilder().build()).build();
@@ -95,8 +96,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AclConfigServiceSettings to
  * create(). For example:
@@ -108,13 +110,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AclConfigServiceSettings aclConfigServiceSettings =
  *     AclConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AclConfigServiceClient aclConfigServiceClient =
  *     AclConfigServiceClient.create(aclConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * aclConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -124,11 +129,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AclConfigServiceSettings aclConfigServiceSettings =
  *     AclConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AclConfigServiceClient aclConfigServiceClient =
  *     AclConfigServiceClient.create(aclConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * aclConfigServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -139,11 +147,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AclConfigServiceSettings aclConfigServiceSettings =
  *     AclConfigServiceSettings.newHttpJsonBuilder().build();
  * AclConfigServiceClient aclConfigServiceClient =
  *     AclConfigServiceClient.create(aclConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * aclConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -152,7 +162,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class AclConfigServiceClient implements BackgroundResource {
-  private final AclConfigServiceSettings settings;
+  private final @Nullable AclConfigServiceSettings settings;
   private final AclConfigServiceStub stub;
 
   /** Constructs an instance of AclConfigServiceClient with default settings. */
@@ -192,7 +202,7 @@ public class AclConfigServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AclConfigServiceSettings getSettings() {
+  public final @Nullable AclConfigServiceSettings getSettings() {
     return settings;
   }
 
@@ -212,7 +222,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
    *   UpdateAclConfigRequest request =
    *       UpdateAclConfigRequest.newBuilder().setAclConfig(AclConfig.newBuilder().build()).build();
@@ -229,7 +239,13 @@ public class AclConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Default ACL configuration for use in a location of a customer's project. Updates will only
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAclConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AclConfigServiceSettings}.
+   *
+   * <p>Default ACL configuration for use in a location of a customer's project. Updates will only
    * reflect to new data stores. Existing data stores will still use the old value.
    *
    * <p>Sample code:
@@ -239,7 +255,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
    *   UpdateAclConfigRequest request =
    *       UpdateAclConfigRequest.newBuilder().setAclConfig(AclConfig.newBuilder().build()).build();
@@ -265,7 +281,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
    *   AclConfigName name = AclConfigName.of("[PROJECT]", "[LOCATION]");
    *   AclConfig response = aclConfigServiceClient.getAclConfig(name);
@@ -280,7 +296,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    *     it exists, a PERMISSION_DENIED error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AclConfig getAclConfig(AclConfigName name) {
+  public final AclConfig getAclConfig(@Nullable AclConfigName name) {
     GetAclConfigRequest request =
         GetAclConfigRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAclConfig(request);
@@ -297,7 +313,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
    *   String name = AclConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AclConfig response = aclConfigServiceClient.getAclConfig(name);
@@ -328,7 +344,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
    *   GetAclConfigRequest request =
    *       GetAclConfigRequest.newBuilder()
@@ -347,7 +363,13 @@ public class AclConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [AclConfig][google.cloud.discoveryengine.v1alpha.AclConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAclConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AclConfigServiceSettings}.
+   *
+   * <p>Gets the [AclConfig][google.cloud.discoveryengine.v1alpha.AclConfig].
    *
    * <p>Sample code:
    *
@@ -356,7 +378,7 @@ public class AclConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AclConfigServiceClient aclConfigServiceClient = AclConfigServiceClient.create()) {
    *   GetAclConfigRequest request =
    *       GetAclConfigRequest.newBuilder()

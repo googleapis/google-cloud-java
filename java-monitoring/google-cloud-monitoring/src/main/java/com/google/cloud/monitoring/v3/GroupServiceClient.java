@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -68,7 +69,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
  *   GroupName name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]");
  *   Group response = groupServiceClient.getGroup(name);
@@ -209,8 +210,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GroupServiceSettings to
  * create(). For example:
@@ -222,12 +224,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GroupServiceSettings groupServiceSettings =
  *     GroupServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GroupServiceClient groupServiceClient = GroupServiceClient.create(groupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * groupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -237,10 +242,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GroupServiceSettings groupServiceSettings =
  *     GroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GroupServiceClient groupServiceClient = GroupServiceClient.create(groupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * groupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -248,7 +256,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GroupServiceClient implements BackgroundResource {
-  private final GroupServiceSettings settings;
+  private final @Nullable GroupServiceSettings settings;
   private final GroupServiceStub stub;
 
   /** Constructs an instance of GroupServiceClient with default settings. */
@@ -287,7 +295,7 @@ public class GroupServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GroupServiceSettings getSettings() {
+  public final @Nullable GroupServiceSettings getSettings() {
     return settings;
   }
 
@@ -306,7 +314,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
    *   for (Group element : groupServiceClient.listGroups(name).iterateAll()) {
@@ -320,7 +328,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGroupsPagedResponse listGroups(ResourceName name) {
+  public final ListGroupsPagedResponse listGroups(@Nullable ResourceName name) {
     ListGroupsRequest request =
         ListGroupsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return listGroups(request);
@@ -337,7 +345,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   for (Group element : groupServiceClient.listGroups(name).iterateAll()) {
@@ -351,7 +359,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGroupsPagedResponse listGroups(OrganizationName name) {
+  public final ListGroupsPagedResponse listGroups(@Nullable OrganizationName name) {
     ListGroupsRequest request =
         ListGroupsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return listGroups(request);
@@ -368,7 +376,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   for (Group element : groupServiceClient.listGroups(name).iterateAll()) {
@@ -382,7 +390,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGroupsPagedResponse listGroups(ProjectName name) {
+  public final ListGroupsPagedResponse listGroups(@Nullable ProjectName name) {
     ListGroupsRequest request =
         ListGroupsRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return listGroups(request);
@@ -399,7 +407,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   for (Group element : groupServiceClient.listGroups(name).iterateAll()) {
@@ -429,7 +437,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -461,7 +469,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -483,7 +491,14 @@ public class GroupServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing groups.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GroupServiceSettings}.
+   *
+   * <p>Lists the existing groups.
    *
    * <p>Sample code:
    *
@@ -492,7 +507,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -530,7 +545,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   GroupName name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]");
    *   Group response = groupServiceClient.getGroup(name);
@@ -541,7 +556,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]/groups/[GROUP_ID]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Group getGroup(GroupName name) {
+  public final Group getGroup(@Nullable GroupName name) {
     GetGroupRequest request =
         GetGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getGroup(request);
@@ -558,7 +573,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   String name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]").toString();
    *   Group response = groupServiceClient.getGroup(name);
@@ -585,7 +600,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -604,7 +619,13 @@ public class GroupServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGroup(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GroupServiceSettings}.
+   *
+   * <p>Gets a single group.
    *
    * <p>Sample code:
    *
@@ -613,7 +634,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -640,7 +661,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ResourceName name = ResourceName.of("[FOLDER]");
    *   Group group = Group.newBuilder().build();
@@ -655,7 +676,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     the system assigns the name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Group createGroup(ResourceName name, Group group) {
+  public final Group createGroup(@Nullable ResourceName name, Group group) {
     CreateGroupRequest request =
         CreateGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -675,7 +696,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   OrganizationName name = OrganizationName.of("[ORGANIZATION]");
    *   Group group = Group.newBuilder().build();
@@ -690,7 +711,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     the system assigns the name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Group createGroup(OrganizationName name, Group group) {
+  public final Group createGroup(@Nullable OrganizationName name, Group group) {
     CreateGroupRequest request =
         CreateGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -710,7 +731,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ProjectName name = ProjectName.of("[PROJECT]");
    *   Group group = Group.newBuilder().build();
@@ -725,7 +746,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     the system assigns the name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Group createGroup(ProjectName name, Group group) {
+  public final Group createGroup(@Nullable ProjectName name, Group group) {
     CreateGroupRequest request =
         CreateGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -745,7 +766,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   String name = ProjectName.of("[PROJECT]").toString();
    *   Group group = Group.newBuilder().build();
@@ -777,7 +798,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -798,7 +819,13 @@ public class GroupServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GroupServiceSettings}.
+   *
+   * <p>Creates a new group.
    *
    * <p>Sample code:
    *
@@ -807,7 +834,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -836,7 +863,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   Group group = Group.newBuilder().build();
    *   Group response = groupServiceClient.updateGroup(group);
@@ -863,7 +890,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -883,7 +910,13 @@ public class GroupServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing group. You can change any group attributes except `name`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GroupServiceSettings}.
+   *
+   * <p>Updates an existing group. You can change any group attributes except `name`.
    *
    * <p>Sample code:
    *
@@ -892,7 +925,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -920,7 +953,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   GroupName name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]");
    *   groupServiceClient.deleteGroup(name);
@@ -931,7 +964,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]/groups/[GROUP_ID]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteGroup(GroupName name) {
+  public final void deleteGroup(@Nullable GroupName name) {
     DeleteGroupRequest request =
         DeleteGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteGroup(request);
@@ -948,7 +981,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   String name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]").toString();
    *   groupServiceClient.deleteGroup(name);
@@ -975,7 +1008,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -995,7 +1028,13 @@ public class GroupServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GroupServiceSettings}.
+   *
+   * <p>Deletes an existing group.
    *
    * <p>Sample code:
    *
@@ -1004,7 +1043,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -1032,7 +1071,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   GroupName name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]");
    *   for (MonitoredResource element : groupServiceClient.listGroupMembers(name).iterateAll()) {
@@ -1045,7 +1084,7 @@ public class GroupServiceClient implements BackgroundResource {
    *     <p>projects/[PROJECT_ID_OR_NUMBER]/groups/[GROUP_ID]
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGroupMembersPagedResponse listGroupMembers(GroupName name) {
+  public final ListGroupMembersPagedResponse listGroupMembers(@Nullable GroupName name) {
     ListGroupMembersRequest request =
         ListGroupMembersRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return listGroupMembers(request);
@@ -1062,7 +1101,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   String name = GroupName.ofProjectGroupName("[PROJECT]", "[GROUP]").toString();
    *   for (MonitoredResource element : groupServiceClient.listGroupMembers(name).iterateAll()) {
@@ -1091,7 +1130,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ListGroupMembersRequest request =
    *       ListGroupMembersRequest.newBuilder()
@@ -1125,7 +1164,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ListGroupMembersRequest request =
    *       ListGroupMembersRequest.newBuilder()
@@ -1151,7 +1190,14 @@ public class GroupServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the monitored resources that are members of a group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGroupMembers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GroupServiceSettings}.
+   *
+   * <p>Lists the monitored resources that are members of a group.
    *
    * <p>Sample code:
    *
@@ -1160,7 +1206,7 @@ public class GroupServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GroupServiceClient groupServiceClient = GroupServiceClient.create()) {
    *   ListGroupMembersRequest request =
    *       ListGroupMembersRequest.newBuilder()
@@ -1247,8 +1293,8 @@ public class GroupServiceClient implements BackgroundResource {
       extends AbstractPage<ListGroupsRequest, ListGroupsResponse, Group, ListGroupsPage> {
 
     private ListGroupsPage(
-        PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
-        ListGroupsResponse response) {
+        @Nullable PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
+        @Nullable ListGroupsResponse response) {
       super(context, response);
     }
 
@@ -1258,14 +1304,14 @@ public class GroupServiceClient implements BackgroundResource {
 
     @Override
     protected ListGroupsPage createPage(
-        PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
-        ListGroupsResponse response) {
+        @Nullable PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
+        @Nullable ListGroupsResponse response) {
       return new ListGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGroupsPage> createPageAsync(
-        PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
+        @Nullable PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
         ApiFuture<ListGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1279,7 +1325,8 @@ public class GroupServiceClient implements BackgroundResource {
           ListGroupsPage,
           ListGroupsFixedSizeCollection> {
 
-    private ListGroupsFixedSizeCollection(List<ListGroupsPage> pages, int collectionSize) {
+    private ListGroupsFixedSizeCollection(
+        @Nullable List<ListGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1289,7 +1336,7 @@ public class GroupServiceClient implements BackgroundResource {
 
     @Override
     protected ListGroupsFixedSizeCollection createCollection(
-        List<ListGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListGroupsPage> pages, int collectionSize) {
       return new ListGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1326,8 +1373,9 @@ public class GroupServiceClient implements BackgroundResource {
           ListGroupMembersPage> {
 
     private ListGroupMembersPage(
-        PageContext<ListGroupMembersRequest, ListGroupMembersResponse, MonitoredResource> context,
-        ListGroupMembersResponse response) {
+        @Nullable PageContext<ListGroupMembersRequest, ListGroupMembersResponse, MonitoredResource>
+            context,
+        @Nullable ListGroupMembersResponse response) {
       super(context, response);
     }
 
@@ -1337,14 +1385,16 @@ public class GroupServiceClient implements BackgroundResource {
 
     @Override
     protected ListGroupMembersPage createPage(
-        PageContext<ListGroupMembersRequest, ListGroupMembersResponse, MonitoredResource> context,
-        ListGroupMembersResponse response) {
+        @Nullable PageContext<ListGroupMembersRequest, ListGroupMembersResponse, MonitoredResource>
+            context,
+        @Nullable ListGroupMembersResponse response) {
       return new ListGroupMembersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGroupMembersPage> createPageAsync(
-        PageContext<ListGroupMembersRequest, ListGroupMembersResponse, MonitoredResource> context,
+        @Nullable PageContext<ListGroupMembersRequest, ListGroupMembersResponse, MonitoredResource>
+            context,
         ApiFuture<ListGroupMembersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1359,7 +1409,7 @@ public class GroupServiceClient implements BackgroundResource {
           ListGroupMembersFixedSizeCollection> {
 
     private ListGroupMembersFixedSizeCollection(
-        List<ListGroupMembersPage> pages, int collectionSize) {
+        @Nullable List<ListGroupMembersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1369,7 +1419,7 @@ public class GroupServiceClient implements BackgroundResource {
 
     @Override
     protected ListGroupMembersFixedSizeCollection createCollection(
-        List<ListGroupMembersPage> pages, int collectionSize) {
+        @Nullable List<ListGroupMembersPage> pages, int collectionSize) {
       return new ListGroupMembersFixedSizeCollection(pages, collectionSize);
     }
   }

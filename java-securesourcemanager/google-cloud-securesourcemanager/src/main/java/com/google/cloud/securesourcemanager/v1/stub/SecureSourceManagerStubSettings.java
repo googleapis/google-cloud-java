@@ -16,6 +16,7 @@
 
 package com.google.cloud.securesourcemanager.v1.stub;
 
+import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.FetchRefsPagedResponse;
 import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.FetchTreePagedResponse;
 import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.ListBranchRulesPagedResponse;
 import static com.google.cloud.securesourcemanager.v1.SecureSourceManagerClient.ListHooksPagedResponse;
@@ -85,6 +86,8 @@ import com.google.cloud.securesourcemanager.v1.DeletePullRequestCommentRequest;
 import com.google.cloud.securesourcemanager.v1.DeleteRepositoryRequest;
 import com.google.cloud.securesourcemanager.v1.FetchBlobRequest;
 import com.google.cloud.securesourcemanager.v1.FetchBlobResponse;
+import com.google.cloud.securesourcemanager.v1.FetchRefsRequest;
+import com.google.cloud.securesourcemanager.v1.FetchRefsResponse;
 import com.google.cloud.securesourcemanager.v1.FetchTreeRequest;
 import com.google.cloud.securesourcemanager.v1.FetchTreeResponse;
 import com.google.cloud.securesourcemanager.v1.FileDiff;
@@ -124,6 +127,7 @@ import com.google.cloud.securesourcemanager.v1.OpenPullRequestRequest;
 import com.google.cloud.securesourcemanager.v1.OperationMetadata;
 import com.google.cloud.securesourcemanager.v1.PullRequest;
 import com.google.cloud.securesourcemanager.v1.PullRequestComment;
+import com.google.cloud.securesourcemanager.v1.Ref;
 import com.google.cloud.securesourcemanager.v1.Repository;
 import com.google.cloud.securesourcemanager.v1.ResolvePullRequestCommentsRequest;
 import com.google.cloud.securesourcemanager.v1.ResolvePullRequestCommentsResponse;
@@ -153,6 +157,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -170,8 +175,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getInstance:
  *
  * <pre>{@code
@@ -179,7 +184,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecureSourceManagerStubSettings.Builder secureSourceManagerSettingsBuilder =
  *     SecureSourceManagerStubSettings.newBuilder();
  * secureSourceManagerSettingsBuilder
@@ -202,20 +207,22 @@ import org.jspecify.annotations.NullMarked;
  *     secureSourceManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createInstance:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createInstance:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecureSourceManagerStubSettings.Builder secureSourceManagerSettingsBuilder =
  *     SecureSourceManagerStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -238,7 +245,10 @@ import org.jspecify.annotations.NullMarked;
 public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceManagerStubSettings> {
   /** The default scopes of the service. */
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
-      ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
+      ImmutableList.<String>builder()
+          .add("https://www.googleapis.com/auth/cloud-platform")
+          .add("https://www.googleapis.com/auth/securesourcemanager.read-write")
+          .build();
 
   private final PagedCallSettings<
           ListInstancesRequest, ListInstancesResponse, ListInstancesPagedResponse>
@@ -319,6 +329,8 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
   private final PagedCallSettings<FetchTreeRequest, FetchTreeResponse, FetchTreePagedResponse>
       fetchTreeSettings;
   private final UnaryCallSettings<FetchBlobRequest, FetchBlobResponse> fetchBlobSettings;
+  private final PagedCallSettings<FetchRefsRequest, FetchRefsResponse, FetchRefsPagedResponse>
+      fetchRefsSettings;
   private final UnaryCallSettings<CreateIssueRequest, Operation> createIssueSettings;
   private final OperationCallSettings<CreateIssueRequest, Issue, OperationMetadata>
       createIssueOperationSettings;
@@ -655,6 +667,40 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
             }
           };
 
+  private static final PagedListDescriptor<FetchRefsRequest, FetchRefsResponse, Ref>
+      FETCH_REFS_PAGE_STR_DESC =
+          new PagedListDescriptor<FetchRefsRequest, FetchRefsResponse, Ref>() {
+            @Override
+            public String emptyToken() {
+              return "";
+            }
+
+            @Override
+            public FetchRefsRequest injectToken(FetchRefsRequest payload, String token) {
+              return FetchRefsRequest.newBuilder(payload).setPageToken(token).build();
+            }
+
+            @Override
+            public FetchRefsRequest injectPageSize(FetchRefsRequest payload, int pageSize) {
+              return FetchRefsRequest.newBuilder(payload).setPageSize(pageSize).build();
+            }
+
+            @Override
+            public Integer extractPageSize(FetchRefsRequest payload) {
+              return payload.getPageSize();
+            }
+
+            @Override
+            public String extractNextToken(FetchRefsResponse payload) {
+              return payload.getNextPageToken();
+            }
+
+            @Override
+            public Iterable<Ref> extractResources(FetchRefsResponse payload) {
+              return payload.getRefsList();
+            }
+          };
+
   private static final PagedListDescriptor<ListIssuesRequest, ListIssuesResponse, Issue>
       LIST_ISSUES_PAGE_STR_DESC =
           new PagedListDescriptor<ListIssuesRequest, ListIssuesResponse, Issue>() {
@@ -932,6 +978,23 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
               PageContext<FetchTreeRequest, FetchTreeResponse, TreeEntry> pageContext =
                   PageContext.create(callable, FETCH_TREE_PAGE_STR_DESC, request, context);
               return FetchTreePagedResponse.createAsync(pageContext, futureResponse);
+            }
+          };
+
+  private static final PagedListResponseFactory<
+          FetchRefsRequest, FetchRefsResponse, FetchRefsPagedResponse>
+      FETCH_REFS_PAGE_STR_FACT =
+          new PagedListResponseFactory<
+              FetchRefsRequest, FetchRefsResponse, FetchRefsPagedResponse>() {
+            @Override
+            public ApiFuture<FetchRefsPagedResponse> getFuturePagedResponse(
+                UnaryCallable<FetchRefsRequest, FetchRefsResponse> callable,
+                FetchRefsRequest request,
+                ApiCallContext context,
+                ApiFuture<FetchRefsResponse> futureResponse) {
+              PageContext<FetchRefsRequest, FetchRefsResponse, Ref> pageContext =
+                  PageContext.create(callable, FETCH_REFS_PAGE_STR_DESC, request, context);
+              return FetchRefsPagedResponse.createAsync(pageContext, futureResponse);
             }
           };
 
@@ -1287,6 +1350,12 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
     return fetchBlobSettings;
   }
 
+  /** Returns the object with the settings used for calls to fetchRefs. */
+  public PagedCallSettings<FetchRefsRequest, FetchRefsResponse, FetchRefsPagedResponse>
+      fetchRefsSettings() {
+    return fetchRefsSettings;
+  }
+
   /** Returns the object with the settings used for calls to createIssue. */
   public UnaryCallSettings<CreateIssueRequest, Operation> createIssueSettings() {
     return createIssueSettings;
@@ -1620,7 +1689,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -1682,6 +1751,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
     listPullRequestFileDiffsSettings = settingsBuilder.listPullRequestFileDiffsSettings().build();
     fetchTreeSettings = settingsBuilder.fetchTreeSettings().build();
     fetchBlobSettings = settingsBuilder.fetchBlobSettings().build();
+    fetchRefsSettings = settingsBuilder.fetchRefsSettings().build();
     createIssueSettings = settingsBuilder.createIssueSettings().build();
     createIssueOperationSettings = settingsBuilder.createIssueOperationSettings().build();
     getIssueSettings = settingsBuilder.getIssueSettings().build();
@@ -1852,6 +1922,9 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
             FetchTreeRequest, FetchTreeResponse, FetchTreePagedResponse>
         fetchTreeSettings;
     private final UnaryCallSettings.Builder<FetchBlobRequest, FetchBlobResponse> fetchBlobSettings;
+    private final PagedCallSettings.Builder<
+            FetchRefsRequest, FetchRefsResponse, FetchRefsPagedResponse>
+        fetchRefsSettings;
     private final UnaryCallSettings.Builder<CreateIssueRequest, Operation> createIssueSettings;
     private final OperationCallSettings.Builder<CreateIssueRequest, Issue, OperationMetadata>
         createIssueOperationSettings;
@@ -1979,7 +2052,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listInstancesSettings = PagedCallSettings.newBuilder(LIST_INSTANCES_PAGE_STR_FACT);
@@ -2031,6 +2104,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
           PagedCallSettings.newBuilder(LIST_PULL_REQUEST_FILE_DIFFS_PAGE_STR_FACT);
       fetchTreeSettings = PagedCallSettings.newBuilder(FETCH_TREE_PAGE_STR_FACT);
       fetchBlobSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      fetchRefsSettings = PagedCallSettings.newBuilder(FETCH_REFS_PAGE_STR_FACT);
       createIssueSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       createIssueOperationSettings = OperationCallSettings.newBuilder();
       getIssueSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -2106,6 +2180,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
               listPullRequestFileDiffsSettings,
               fetchTreeSettings,
               fetchBlobSettings,
+              fetchRefsSettings,
               createIssueSettings,
               getIssueSettings,
               listIssuesSettings,
@@ -2185,6 +2260,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
       listPullRequestFileDiffsSettings = settings.listPullRequestFileDiffsSettings.toBuilder();
       fetchTreeSettings = settings.fetchTreeSettings.toBuilder();
       fetchBlobSettings = settings.fetchBlobSettings.toBuilder();
+      fetchRefsSettings = settings.fetchRefsSettings.toBuilder();
       createIssueSettings = settings.createIssueSettings.toBuilder();
       createIssueOperationSettings = settings.createIssueOperationSettings.toBuilder();
       getIssueSettings = settings.getIssueSettings.toBuilder();
@@ -2270,6 +2346,7 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
               listPullRequestFileDiffsSettings,
               fetchTreeSettings,
               fetchBlobSettings,
+              fetchRefsSettings,
               createIssueSettings,
               getIssueSettings,
               listIssuesSettings,
@@ -2479,6 +2556,11 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
 
       builder
           .fetchBlobSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .fetchRefsSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -3620,6 +3702,12 @@ public class SecureSourceManagerStubSettings extends StubSettings<SecureSourceMa
     /** Returns the builder for the settings used for calls to fetchBlob. */
     public UnaryCallSettings.Builder<FetchBlobRequest, FetchBlobResponse> fetchBlobSettings() {
       return fetchBlobSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to fetchRefs. */
+    public PagedCallSettings.Builder<FetchRefsRequest, FetchRefsResponse, FetchRefsPagedResponse>
+        fetchRefsSettings() {
+      return fetchRefsSettings;
     }
 
     /** Returns the builder for the settings used for calls to createIssue. */

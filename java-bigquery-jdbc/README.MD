@@ -7,6 +7,9 @@ Java idiomatic client for [BigQuery JDBC][product-docs].
 
 - [Product Documentation][product-docs]
 - [Client Library Documentation][javadocs]
+- [Driver User Guide](docs/USER_GUIDE.md)
+- [Storage APIs Deep-Dive Guide](docs/STORAGE_APIS.md)
+- [Release Notes](RELEASE_NOTES.md)
 
 
 ## Quickstart
@@ -38,9 +41,81 @@ libraryDependencies += "com.google.cloud" % "google-cloud-bigquery-jdbc" % "LATE
 
 See the [Authentication][authentication] section in the base directory's README.
 
+For custom universe domain deployments, configure the target universe domain via the `universeDomain=<domain>` JDBC connection URL property, `DataSource.setUniverseDomain("<domain>")`, or the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable (`GOOGLE_CLOUD_UNIVERSE_DOMAIN` configures client endpoints only and does not override credentials). Self-describing JSON credentials (Service Account JSON keys, External Account JSON files, and Application Default Credentials) always retain their own embedded `universe_domain`. When inline External Account / Workload Identity Federation (`OAuthType=4` with `BYOID_*` properties) is used without an explicit `BYOID_TokenUri`, the driver derives `https://sts.<universeDomain>/v1/token` when `universeDomain` is explicitly set (otherwise defaulting to `https://sts.googleapis.com/v1/token`).
+
 ## Authorization
 
 The client application making API calls must be granted [authorization scopes][auth-scopes] required for the desired BigQuery JDBC APIs, and the authenticated principal must have the [IAM role(s)][predefined-iam-roles] required to access GCP resources using the BigQuery JDBC API calls.
+
+## Client-side usage telemetry
+
+The JDBC driver for BigQuery includes client-side telemetry that
+automatically collects anonymous usage and diagnostic metrics to help Google
+improve driver stability and features. Client-side usage telemetry collection is
+designed to run in the background without affecting driver performance or JDBC
+functionality. Any telemetry transmission failures fail silently and don't
+surface errors to the application or incur any cost.
+
+Client-side usage telemetry never collects SQL query text, parameter values,
+database schema information, or data contents. Telemetry collection doesn't work
+in environments using custom endpoint URLs or restricted network access that
+blocks outbound connections to Google's public logging services.
+
+### Collected diagnostics
+
+The driver collects the following information:
+
+* Environment information: The Driver version, JVM major version, operating
+system platform and version, and an anonymous device correlation ID stored
+locally in the `~/.bigquery-jdbc/telemetry-tag` folder.
+* Connection metrics: Connection outcome status (success, failure, or
+cancellation) and authentication method used (such as service account, ADC,
+or token).
+* Execution metrics: High-level query operation types (such as `SELECT`,
+INSERT, and CREATE TABLE), execution engine substrate used (standard REST API
+or high-throughput API), and duration latency distributions.
+* Error and feature metrics: Internal exception codes, origin methods, and
+feature usage counters (such as prepared statements, batching, and connection
+pooling).
+
+<a id="telemetry-configuration"></a>
+### Client-side usage telemetry configuration
+
+Client-side usage telemetry behaves as a global background service for
+the application's JVM. Settings can be configured using JDBC connection
+properties, environment variables, or Java system properties. The driver
+resolves settings in the following priority: system property > environment
+variable > JDBC connection property.
+
+Due to its global nature, client-side usage telemetry connection properties
+exhibit the following lifecycle behaviors:
+
+* Opt-Out Control: Once the effective telemetry setting (resolved with the
+priority above; within connection-level sources—URL, `Properties`, and
+`DataSource` setters—an explicit opt-out takes precedence) evaluates to
+disabled, the service immediately shuts down without flushing buffered metrics
+and remains permanently off for the remainder of the JVM lifecycle. It will
+only restart when the JVM restarts.
+* Automatic Suppression: Diagnostic telemetry is automatically and permanently
+disabled for the remainder of the JVM lifecycle if any connection configures a
+non-default `universeDomain` (via connection property, `DataSource` setter,
+`GOOGLE_CLOUD_UNIVERSE_DOMAIN`, or credential universe), `EndpointOverrides`,
+or `PrivateServiceConnectUris`.
+* Proxy and SSL TrustStore Propagation: Diagnostic telemetry reuses the
+connection's HTTP proxy (`ProxyHost`/`ProxyPort`/`ProxyUid`/`ProxyPwd`) and
+`SSLTrustStore` transport profile. If a subsequent established connection in
+the same JVM uses a conflicting proxy or SSL TrustStore profile, telemetry
+shuts down without flushing and remains permanently off for the remainder of
+the JVM lifecycle.
+
+#### Configuration Keys
+
+To configure these properties, you can use the following keys:
+
+* Opt-Out Control:
+  * Connection Property: `EnableDiagnosticTelemetry=0;`
+  * Environment Variable: `BIGQUERY_JDBC_TELEMETRY_ENABLED=false`
+  * System Property: `-DBIGQUERY_JDBC_TELEMETRY_ENABLED=false`
 
 ## Developer Guide
 
@@ -267,8 +342,8 @@ Apache 2.0 - See [LICENSE][license] for more information.
 
 Java is a registered trademark of Oracle and/or its affiliates.
 
-[product-docs]: https://cloud.google.com/bigquery
-[javadocs]: https://cloud.google.com/java/docs/reference/google-cloud-bigquery/latest/history
+[product-docs]: https://cloud.google.com/bigquery/docs/jdbc-for-bigquery
+[javadocs]: https://cloud.google.com/java/docs/reference/google-cloud-bigquery-jdbc/latest/overview
 [stability-image]: https://img.shields.io/badge/stability-unknown-red
 [maven-version-image]: https://img.shields.io/maven-central/v/com.google.cloud/google-cloud-bigquery-jdbc.svg
 [maven-version-link]: https://central.sonatype.com/artifact/com.google.cloud/google-cloud-bigquery-jdbc

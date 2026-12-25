@@ -49,6 +49,8 @@ import com.google.api.gax.rpc.UnaryCallSettings;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.cloud.dialogflow.v2.AnalyzeContentRequest;
 import com.google.cloud.dialogflow.v2.AnalyzeContentResponse;
+import com.google.cloud.dialogflow.v2.BidiStreamingAnalyzeContentRequest;
+import com.google.cloud.dialogflow.v2.BidiStreamingAnalyzeContentResponse;
 import com.google.cloud.dialogflow.v2.CreateParticipantRequest;
 import com.google.cloud.dialogflow.v2.GetParticipantRequest;
 import com.google.cloud.dialogflow.v2.ListParticipantsRequest;
@@ -56,6 +58,8 @@ import com.google.cloud.dialogflow.v2.ListParticipantsResponse;
 import com.google.cloud.dialogflow.v2.Participant;
 import com.google.cloud.dialogflow.v2.StreamingAnalyzeContentRequest;
 import com.google.cloud.dialogflow.v2.StreamingAnalyzeContentResponse;
+import com.google.cloud.dialogflow.v2.StreamingReactiveCompanionSuggestionsRequest;
+import com.google.cloud.dialogflow.v2.StreamingReactiveCompanionSuggestionsResponse;
 import com.google.cloud.dialogflow.v2.SuggestArticlesRequest;
 import com.google.cloud.dialogflow.v2.SuggestArticlesResponse;
 import com.google.cloud.dialogflow.v2.SuggestFaqAnswersRequest;
@@ -78,6 +82,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -94,8 +99,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createParticipant:
  *
  * <pre>{@code
@@ -103,7 +108,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ParticipantsStubSettings.Builder participantsSettingsBuilder =
  *     ParticipantsStubSettings.newBuilder();
  * participantsSettingsBuilder
@@ -125,9 +130,8 @@ import org.jspecify.annotations.NullMarked;
  * ParticipantsStubSettings participantsSettings = participantsSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -151,6 +155,13 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
   private final StreamingCallSettings<
           StreamingAnalyzeContentRequest, StreamingAnalyzeContentResponse>
       streamingAnalyzeContentSettings;
+  private final StreamingCallSettings<
+          BidiStreamingAnalyzeContentRequest, BidiStreamingAnalyzeContentResponse>
+      bidiStreamingAnalyzeContentSettings;
+  private final StreamingCallSettings<
+          StreamingReactiveCompanionSuggestionsRequest,
+          StreamingReactiveCompanionSuggestionsResponse>
+      streamingReactiveCompanionSuggestionsSettings;
   private final UnaryCallSettings<SuggestArticlesRequest, SuggestArticlesResponse>
       suggestArticlesSettings;
   private final UnaryCallSettings<SuggestFaqAnswersRequest, SuggestFaqAnswersResponse>
@@ -305,6 +316,23 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
     return streamingAnalyzeContentSettings;
   }
 
+  /** Returns the object with the settings used for calls to bidiStreamingAnalyzeContent. */
+  public StreamingCallSettings<
+          BidiStreamingAnalyzeContentRequest, BidiStreamingAnalyzeContentResponse>
+      bidiStreamingAnalyzeContentSettings() {
+    return bidiStreamingAnalyzeContentSettings;
+  }
+
+  /**
+   * Returns the object with the settings used for calls to streamingReactiveCompanionSuggestions.
+   */
+  public StreamingCallSettings<
+          StreamingReactiveCompanionSuggestionsRequest,
+          StreamingReactiveCompanionSuggestionsResponse>
+      streamingReactiveCompanionSuggestionsSettings() {
+    return streamingReactiveCompanionSuggestionsSettings;
+  }
+
   /** Returns the object with the settings used for calls to suggestArticles. */
   public UnaryCallSettings<SuggestArticlesRequest, SuggestArticlesResponse>
       suggestArticlesSettings() {
@@ -439,7 +467,7 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -457,6 +485,10 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
     updateParticipantSettings = settingsBuilder.updateParticipantSettings().build();
     analyzeContentSettings = settingsBuilder.analyzeContentSettings().build();
     streamingAnalyzeContentSettings = settingsBuilder.streamingAnalyzeContentSettings().build();
+    bidiStreamingAnalyzeContentSettings =
+        settingsBuilder.bidiStreamingAnalyzeContentSettings().build();
+    streamingReactiveCompanionSuggestionsSettings =
+        settingsBuilder.streamingReactiveCompanionSuggestionsSettings().build();
     suggestArticlesSettings = settingsBuilder.suggestArticlesSettings().build();
     suggestFaqAnswersSettings = settingsBuilder.suggestFaqAnswersSettings().build();
     suggestSmartRepliesSettings = settingsBuilder.suggestSmartRepliesSettings().build();
@@ -491,6 +523,13 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
     private final StreamingCallSettings.Builder<
             StreamingAnalyzeContentRequest, StreamingAnalyzeContentResponse>
         streamingAnalyzeContentSettings;
+    private final StreamingCallSettings.Builder<
+            BidiStreamingAnalyzeContentRequest, BidiStreamingAnalyzeContentResponse>
+        bidiStreamingAnalyzeContentSettings;
+    private final StreamingCallSettings.Builder<
+            StreamingReactiveCompanionSuggestionsRequest,
+            StreamingReactiveCompanionSuggestionsResponse>
+        streamingReactiveCompanionSuggestionsSettings;
     private final UnaryCallSettings.Builder<SuggestArticlesRequest, SuggestArticlesResponse>
         suggestArticlesSettings;
     private final UnaryCallSettings.Builder<SuggestFaqAnswersRequest, SuggestFaqAnswersResponse>
@@ -518,6 +557,10 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
           ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList(StatusCode.Code.UNAVAILABLE)));
       definitions.put(
           "no_retry_2_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
+      definitions.put(
+          "no_retry_3_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
+      definitions.put(
+          "no_retry_4_codes", ImmutableSet.copyOf(Lists.<StatusCode.Code>newArrayList()));
       RETRYABLE_CODE_DEFINITIONS = definitions.build();
     }
 
@@ -556,6 +599,22 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
               .setTotalTimeoutDuration(Duration.ofMillis(220000L))
               .build();
       definitions.put("no_retry_2_params", settings);
+      settings =
+          RetrySettings.newBuilder()
+              .setInitialRpcTimeoutDuration(Duration.ofMillis(1800000L))
+              .setRpcTimeoutMultiplier(1.0)
+              .setMaxRpcTimeoutDuration(Duration.ofMillis(1800000L))
+              .setTotalTimeoutDuration(Duration.ofMillis(1800000L))
+              .build();
+      definitions.put("no_retry_3_params", settings);
+      settings =
+          RetrySettings.newBuilder()
+              .setInitialRpcTimeoutDuration(Duration.ofMillis(5400000L))
+              .setRpcTimeoutMultiplier(1.0)
+              .setMaxRpcTimeoutDuration(Duration.ofMillis(5400000L))
+              .setTotalTimeoutDuration(Duration.ofMillis(5400000L))
+              .build();
+      definitions.put("no_retry_4_params", settings);
       RETRY_PARAM_DEFINITIONS = definitions.build();
     }
 
@@ -563,7 +622,7 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       createParticipantSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -572,6 +631,8 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
       updateParticipantSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       analyzeContentSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       streamingAnalyzeContentSettings = StreamingCallSettings.newBuilder();
+      bidiStreamingAnalyzeContentSettings = StreamingCallSettings.newBuilder();
+      streamingReactiveCompanionSuggestionsSettings = StreamingCallSettings.newBuilder();
       suggestArticlesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       suggestFaqAnswersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       suggestSmartRepliesSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -604,6 +665,10 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
       updateParticipantSettings = settings.updateParticipantSettings.toBuilder();
       analyzeContentSettings = settings.analyzeContentSettings.toBuilder();
       streamingAnalyzeContentSettings = settings.streamingAnalyzeContentSettings.toBuilder();
+      bidiStreamingAnalyzeContentSettings =
+          settings.bidiStreamingAnalyzeContentSettings.toBuilder();
+      streamingReactiveCompanionSuggestionsSettings =
+          settings.streamingReactiveCompanionSuggestionsSettings.toBuilder();
       suggestArticlesSettings = settings.suggestArticlesSettings.toBuilder();
       suggestFaqAnswersSettings = settings.suggestFaqAnswersSettings.toBuilder();
       suggestSmartRepliesSettings = settings.suggestSmartRepliesSettings.toBuilder();
@@ -759,6 +824,23 @@ public class ParticipantsStubSettings extends StubSettings<ParticipantsStubSetti
             StreamingAnalyzeContentRequest, StreamingAnalyzeContentResponse>
         streamingAnalyzeContentSettings() {
       return streamingAnalyzeContentSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to bidiStreamingAnalyzeContent. */
+    public StreamingCallSettings.Builder<
+            BidiStreamingAnalyzeContentRequest, BidiStreamingAnalyzeContentResponse>
+        bidiStreamingAnalyzeContentSettings() {
+      return bidiStreamingAnalyzeContentSettings;
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to streamingReactiveCompanionSuggestions.
+     */
+    public StreamingCallSettings.Builder<
+            StreamingReactiveCompanionSuggestionsRequest,
+            StreamingReactiveCompanionSuggestionsResponse>
+        streamingReactiveCompanionSuggestionsSettings() {
+      return streamingReactiveCompanionSuggestionsSettings;
     }
 
     /** Returns the builder for the settings used for calls to suggestArticles. */

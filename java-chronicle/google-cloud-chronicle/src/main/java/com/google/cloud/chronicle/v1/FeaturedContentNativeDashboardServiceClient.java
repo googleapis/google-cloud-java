@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
  *     FeaturedContentNativeDashboardServiceClient.create()) {
  *   FeaturedContentNativeDashboardName name =
@@ -131,8 +132,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * FeaturedContentNativeDashboardServiceSettings to create(). For example:
@@ -144,7 +146,8 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FeaturedContentNativeDashboardServiceSettings featuredContentNativeDashboardServiceSettings =
  *     FeaturedContentNativeDashboardServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
@@ -152,6 +155,8 @@ import org.jspecify.annotations.NullMarked;
  * FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
  *     FeaturedContentNativeDashboardServiceClient.create(
  *         featuredContentNativeDashboardServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featuredContentNativeDashboardServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -161,12 +166,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FeaturedContentNativeDashboardServiceSettings featuredContentNativeDashboardServiceSettings =
  *     FeaturedContentNativeDashboardServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
  *     FeaturedContentNativeDashboardServiceClient.create(
  *         featuredContentNativeDashboardServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featuredContentNativeDashboardServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -177,12 +185,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FeaturedContentNativeDashboardServiceSettings featuredContentNativeDashboardServiceSettings =
  *     FeaturedContentNativeDashboardServiceSettings.newHttpJsonBuilder().build();
  * FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
  *     FeaturedContentNativeDashboardServiceClient.create(
  *         featuredContentNativeDashboardServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featuredContentNativeDashboardServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -190,7 +200,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class FeaturedContentNativeDashboardServiceClient implements BackgroundResource {
-  private final FeaturedContentNativeDashboardServiceSettings settings;
+  private final @Nullable FeaturedContentNativeDashboardServiceSettings settings;
   private final FeaturedContentNativeDashboardServiceStub stub;
 
   /**
@@ -239,7 +249,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
     this.stub = stub;
   }
 
-  public final FeaturedContentNativeDashboardServiceSettings getSettings() {
+  public final @Nullable FeaturedContentNativeDashboardServiceSettings getSettings() {
     return settings;
   }
 
@@ -258,7 +268,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   FeaturedContentNativeDashboardName name =
@@ -275,7 +285,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FeaturedContentNativeDashboard getFeaturedContentNativeDashboard(
-      FeaturedContentNativeDashboardName name) {
+      @Nullable FeaturedContentNativeDashboardName name) {
     GetFeaturedContentNativeDashboardRequest request =
         GetFeaturedContentNativeDashboardRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -294,7 +304,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   String name =
@@ -328,7 +338,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   GetFeaturedContentNativeDashboardRequest request =
@@ -356,7 +366,14 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a native dashboard featured content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getFeaturedContentNativeDashboard(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeaturedContentNativeDashboardServiceSettings}.
+   *
+   * <p>Get a native dashboard featured content.
    *
    * <p>Sample code:
    *
@@ -365,7 +382,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   GetFeaturedContentNativeDashboardRequest request =
@@ -404,7 +421,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   ContentHubName parent = ContentHubName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -423,7 +440,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFeaturedContentNativeDashboardsPagedResponse listFeaturedContentNativeDashboards(
-      ContentHubName parent) {
+      @Nullable ContentHubName parent) {
     ListFeaturedContentNativeDashboardsRequest request =
         ListFeaturedContentNativeDashboardsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -442,7 +459,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   String parent = ContentHubName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -478,7 +495,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   ListFeaturedContentNativeDashboardsRequest request =
@@ -516,7 +533,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   ListFeaturedContentNativeDashboardsRequest request =
@@ -546,7 +563,14 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all native dashboards featured content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeaturedContentNativeDashboards(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeaturedContentNativeDashboardServiceSettings}.
+   *
+   * <p>List all native dashboards featured content.
    *
    * <p>Sample code:
    *
@@ -555,7 +579,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   ListFeaturedContentNativeDashboardsRequest request =
@@ -601,7 +625,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   FeaturedContentNativeDashboardName name =
@@ -618,7 +642,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final InstallFeaturedContentNativeDashboardResponse installFeaturedContentNativeDashboard(
-      FeaturedContentNativeDashboardName name) {
+      @Nullable FeaturedContentNativeDashboardName name) {
     InstallFeaturedContentNativeDashboardRequest request =
         InstallFeaturedContentNativeDashboardRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -637,7 +661,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   String name =
@@ -672,7 +696,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   InstallFeaturedContentNativeDashboardRequest request =
@@ -703,7 +727,14 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Install a native dashboard featured content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * installFeaturedContentNativeDashboard(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeaturedContentNativeDashboardServiceSettings}.
+   *
+   * <p>Install a native dashboard featured content.
    *
    * <p>Sample code:
    *
@@ -712,7 +743,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeaturedContentNativeDashboardServiceClient featuredContentNativeDashboardServiceClient =
    *     FeaturedContentNativeDashboardServiceClient.create()) {
    *   InstallFeaturedContentNativeDashboardRequest request =
@@ -811,12 +842,13 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
           ListFeaturedContentNativeDashboardsPage> {
 
     private ListFeaturedContentNativeDashboardsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFeaturedContentNativeDashboardsRequest,
                 ListFeaturedContentNativeDashboardsResponse,
                 FeaturedContentNativeDashboard>
             context,
-        ListFeaturedContentNativeDashboardsResponse response) {
+        @Nullable ListFeaturedContentNativeDashboardsResponse response) {
       super(context, response);
     }
 
@@ -826,18 +858,20 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
     @Override
     protected ListFeaturedContentNativeDashboardsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFeaturedContentNativeDashboardsRequest,
                 ListFeaturedContentNativeDashboardsResponse,
                 FeaturedContentNativeDashboard>
             context,
-        ListFeaturedContentNativeDashboardsResponse response) {
+        @Nullable ListFeaturedContentNativeDashboardsResponse response) {
       return new ListFeaturedContentNativeDashboardsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFeaturedContentNativeDashboardsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFeaturedContentNativeDashboardsRequest,
                 ListFeaturedContentNativeDashboardsResponse,
                 FeaturedContentNativeDashboard>
@@ -856,7 +890,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
           ListFeaturedContentNativeDashboardsFixedSizeCollection> {
 
     private ListFeaturedContentNativeDashboardsFixedSizeCollection(
-        List<ListFeaturedContentNativeDashboardsPage> pages, int collectionSize) {
+        @Nullable List<ListFeaturedContentNativeDashboardsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -866,7 +900,7 @@ public class FeaturedContentNativeDashboardServiceClient implements BackgroundRe
 
     @Override
     protected ListFeaturedContentNativeDashboardsFixedSizeCollection createCollection(
-        List<ListFeaturedContentNativeDashboardsPage> pages, int collectionSize) {
+        @Nullable List<ListFeaturedContentNativeDashboardsPage> pages, int collectionSize) {
       return new ListFeaturedContentNativeDashboardsFixedSizeCollection(pages, collectionSize);
     }
   }

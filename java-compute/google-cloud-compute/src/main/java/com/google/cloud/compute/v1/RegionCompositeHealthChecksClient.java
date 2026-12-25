@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionCompositeHealthChecks API.
+ *
+ * <p>This client uses RegionCompositeHealthChecks version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
  *     RegionCompositeHealthChecksClient.create()) {
  *   String project = "project-309310695";
@@ -98,7 +101,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionCompositeHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String compositeHealthCheck)
  *      </ul>
@@ -153,7 +156,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionCompositeHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, CompositeHealthCheck compositeHealthCheckResource)
  *      </ul>
@@ -191,7 +194,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionCompositeHealthCheckRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String compositeHealthCheck, CompositeHealthCheck compositeHealthCheckResource)
  *      </ul>
@@ -225,8 +228,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionCompositeHealthChecksSettings to create(). For example:
@@ -238,13 +242,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionCompositeHealthChecksSettings regionCompositeHealthChecksSettings =
  *     RegionCompositeHealthChecksSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
  *     RegionCompositeHealthChecksClient.create(regionCompositeHealthChecksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionCompositeHealthChecksClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -254,11 +261,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionCompositeHealthChecksSettings regionCompositeHealthChecksSettings =
  *     RegionCompositeHealthChecksSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
  *     RegionCompositeHealthChecksClient.create(regionCompositeHealthChecksSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionCompositeHealthChecksClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -266,7 +276,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionCompositeHealthChecksClient implements BackgroundResource {
-  private final RegionCompositeHealthChecksSettings settings;
+  private final @Nullable RegionCompositeHealthChecksSettings settings;
   private final RegionCompositeHealthChecksStub stub;
 
   /** Constructs an instance of RegionCompositeHealthChecksClient with default settings. */
@@ -309,7 +319,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionCompositeHealthChecksSettings getSettings() {
+  public final @Nullable RegionCompositeHealthChecksSettings getSettings() {
     return settings;
   }
 
@@ -332,7 +342,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -367,7 +377,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   AggregatedListRegionCompositeHealthChecksRequest request =
@@ -378,7 +388,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, CompositeHealthChecksScopedList> element :
@@ -411,7 +420,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   AggregatedListRegionCompositeHealthChecksRequest request =
@@ -422,7 +431,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, CompositeHealthChecksScopedList>> future =
@@ -442,7 +450,14 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all CompositeHealthCheck resources (all regional) available to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Retrieves the list of all CompositeHealthCheck resources (all regional) available to the
    * specified project.
    *
    * <p>To prevent failure, it is recommended that you set the `returnPartialSuccess` parameter to
@@ -455,7 +470,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   AggregatedListRegionCompositeHealthChecksRequest request =
@@ -466,7 +481,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -495,6 +509,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
   /**
    * Deletes the specified CompositeHealthCheck in the given region
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -502,7 +526,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -518,7 +542,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param compositeHealthCheck Name of the CompositeHealthCheck resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String compositeHealthCheck) {
@@ -535,6 +558,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
   /**
    * Deletes the specified CompositeHealthCheck in the given region
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -542,7 +575,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   DeleteRegionCompositeHealthCheckRequest request =
@@ -557,7 +590,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionCompositeHealthCheckRequest request) {
@@ -566,7 +598,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified CompositeHealthCheck in the given region
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified CompositeHealthCheck in the given region
    *
    * <p>Sample code:
    *
@@ -575,7 +616,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   DeleteRegionCompositeHealthCheckRequest request =
@@ -599,7 +640,15 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified CompositeHealthCheck in the given region
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Deletes the specified CompositeHealthCheck in the given region
    *
    * <p>Sample code:
    *
@@ -608,7 +657,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   DeleteRegionCompositeHealthCheckRequest request =
@@ -640,7 +689,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -678,7 +727,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetRegionCompositeHealthCheckRequest request =
@@ -700,7 +749,13 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified CompositeHealthCheck resource in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Returns the specified CompositeHealthCheck resource in the given region.
    *
    * <p>Sample code:
    *
@@ -709,7 +764,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetRegionCompositeHealthCheckRequest request =
@@ -741,7 +796,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -779,7 +834,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetHealthRegionCompositeHealthCheckRequest request =
@@ -802,7 +857,13 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the most recent health check results for this regional CompositeHealthCheck.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHealth(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Gets the most recent health check results for this regional CompositeHealthCheck.
    *
    * <p>Sample code:
    *
@@ -811,7 +872,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   GetHealthRegionCompositeHealthCheckRequest request =
@@ -837,6 +898,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * Create a CompositeHealthCheck in the specified project in the given region using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -844,7 +915,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -860,7 +931,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param compositeHealthCheckResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, CompositeHealthCheck compositeHealthCheckResource) {
@@ -878,6 +948,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * Create a CompositeHealthCheck in the specified project in the given region using the parameters
    * that are included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -885,7 +965,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   InsertRegionCompositeHealthCheckRequest request =
@@ -900,7 +980,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionCompositeHealthCheckRequest request) {
@@ -909,8 +988,17 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a CompositeHealthCheck in the specified project in the given region using the parameters
-   * that are included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a CompositeHealthCheck in the specified project in the given region using the
+   * parameters that are included in the request.
    *
    * <p>Sample code:
    *
@@ -919,7 +1007,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   InsertRegionCompositeHealthCheckRequest request =
@@ -943,8 +1031,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a CompositeHealthCheck in the specified project in the given region using the parameters
-   * that are included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Create a CompositeHealthCheck in the specified project in the given region using the
+   * parameters that are included in the request.
    *
    * <p>Sample code:
    *
@@ -953,7 +1049,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   InsertRegionCompositeHealthCheckRequest request =
@@ -985,7 +1081,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -1021,7 +1117,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   ListRegionCompositeHealthChecksRequest request =
@@ -1032,7 +1128,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (CompositeHealthCheck element :
    *       regionCompositeHealthChecksClient.list(request).iterateAll()) {
@@ -1059,7 +1154,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   ListRegionCompositeHealthChecksRequest request =
@@ -1070,7 +1165,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<CompositeHealthCheck> future =
    *       regionCompositeHealthChecksClient.listPagedCallable().futureCall(request);
@@ -1088,7 +1182,14 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the CompositeHealthChecks for a project in the given region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Lists the CompositeHealthChecks for a project in the given region.
    *
    * <p>Sample code:
    *
@@ -1097,7 +1198,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   ListRegionCompositeHealthChecksRequest request =
@@ -1108,7 +1209,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     CompositeHealthCheckList response =
@@ -1137,6 +1237,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1144,7 +1254,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -1163,7 +1273,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * @param compositeHealthCheck Name of the CompositeHealthCheck to update. The name must be 1-63
    *     characters long, and comply with RFC1035.
    * @param compositeHealthCheckResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -1186,6 +1295,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1193,7 +1312,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   PatchRegionCompositeHealthCheckRequest request =
@@ -1209,7 +1328,6 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchRegionCompositeHealthCheckRequest request) {
@@ -1218,7 +1336,16 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified regional CompositeHealthCheck resource with the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified regional CompositeHealthCheck resource with the data included in the
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
@@ -1229,7 +1356,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   PatchRegionCompositeHealthCheckRequest request =
@@ -1254,7 +1381,15 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified regional CompositeHealthCheck resource with the data included in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Updates the specified regional CompositeHealthCheck resource with the data included in the
    * request. This method supportsPATCH semantics and uses theJSON merge patch format and processing
    * rules.
    *
@@ -1265,7 +1400,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   PatchRegionCompositeHealthCheckRequest request =
@@ -1298,7 +1433,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   String project = "project-309310695";
@@ -1344,7 +1479,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   TestIamPermissionsRegionCompositeHealthCheckRequest request =
@@ -1369,7 +1504,14 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionCompositeHealthChecksSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1378,7 +1520,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionCompositeHealthChecksClient regionCompositeHealthChecksClient =
    *     RegionCompositeHealthChecksClient.create()) {
    *   TestIamPermissionsRegionCompositeHealthCheckRequest request =
@@ -1467,12 +1609,13 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListRegionCompositeHealthChecksRequest,
                 CompositeHealthCheckAggregatedList,
                 Map.Entry<String, CompositeHealthChecksScopedList>>
             context,
-        CompositeHealthCheckAggregatedList response) {
+        @Nullable CompositeHealthCheckAggregatedList response) {
       super(context, response);
     }
 
@@ -1482,18 +1625,20 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListRegionCompositeHealthChecksRequest,
                 CompositeHealthCheckAggregatedList,
                 Map.Entry<String, CompositeHealthChecksScopedList>>
             context,
-        CompositeHealthCheckAggregatedList response) {
+        @Nullable CompositeHealthCheckAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListRegionCompositeHealthChecksRequest,
                 CompositeHealthCheckAggregatedList,
                 Map.Entry<String, CompositeHealthChecksScopedList>>
@@ -1511,7 +1656,8 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1521,7 +1667,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1560,12 +1706,13 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRegionCompositeHealthChecksRequest,
                 CompositeHealthCheckList,
                 CompositeHealthCheck>
             context,
-        CompositeHealthCheckList response) {
+        @Nullable CompositeHealthCheckList response) {
       super(context, response);
     }
 
@@ -1575,18 +1722,20 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRegionCompositeHealthChecksRequest,
                 CompositeHealthCheckList,
                 CompositeHealthCheck>
             context,
-        CompositeHealthCheckList response) {
+        @Nullable CompositeHealthCheckList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListRegionCompositeHealthChecksRequest,
                 CompositeHealthCheckList,
                 CompositeHealthCheck>
@@ -1604,7 +1753,7 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1613,7 +1762,8 @@ public class RegionCompositeHealthChecksClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

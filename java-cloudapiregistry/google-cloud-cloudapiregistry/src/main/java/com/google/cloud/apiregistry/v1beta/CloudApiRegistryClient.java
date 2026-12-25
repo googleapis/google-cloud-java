@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -51,7 +52,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
  *   McpServerName name =
  *       McpServerName.ofProjectLocationMcpServerName("[PROJECT]", "[LOCATION]", "[MCP_SERVER]");
@@ -182,8 +183,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudApiRegistrySettings to
  * create(). For example:
@@ -195,13 +197,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudApiRegistrySettings cloudApiRegistrySettings =
  *     CloudApiRegistrySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudApiRegistryClient cloudApiRegistryClient =
  *     CloudApiRegistryClient.create(cloudApiRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudApiRegistryClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -211,11 +216,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudApiRegistrySettings cloudApiRegistrySettings =
  *     CloudApiRegistrySettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudApiRegistryClient cloudApiRegistryClient =
  *     CloudApiRegistryClient.create(cloudApiRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudApiRegistryClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -226,11 +234,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudApiRegistrySettings cloudApiRegistrySettings =
  *     CloudApiRegistrySettings.newHttpJsonBuilder().build();
  * CloudApiRegistryClient cloudApiRegistryClient =
  *     CloudApiRegistryClient.create(cloudApiRegistrySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudApiRegistryClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -239,7 +249,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class CloudApiRegistryClient implements BackgroundResource {
-  private final CloudApiRegistrySettings settings;
+  private final @Nullable CloudApiRegistrySettings settings;
   private final CloudApiRegistryStub stub;
 
   /** Constructs an instance of CloudApiRegistryClient with default settings. */
@@ -279,7 +289,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final CloudApiRegistrySettings getSettings() {
+  public final @Nullable CloudApiRegistrySettings getSettings() {
     return settings;
   }
 
@@ -298,7 +308,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   McpServerName name =
    *       McpServerName.ofProjectLocationMcpServerName("[PROJECT]", "[LOCATION]", "[MCP_SERVER]");
@@ -309,7 +319,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final McpServer getMcpServer(McpServerName name) {
+  public final McpServer getMcpServer(@Nullable McpServerName name) {
     GetMcpServerRequest request =
         GetMcpServerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMcpServer(request);
@@ -326,7 +336,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   String name =
    *       McpServerName.ofProjectLocationApiNamespaceMcpServerName(
@@ -355,7 +365,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   GetMcpServerRequest request =
    *       GetMcpServerRequest.newBuilder()
@@ -377,7 +387,13 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single McpServer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMcpServer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudApiRegistrySettings}.
+   *
+   * <p>Gets a single McpServer.
    *
    * <p>Sample code:
    *
@@ -386,7 +402,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   GetMcpServerRequest request =
    *       GetMcpServerRequest.newBuilder()
@@ -417,7 +433,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (McpServer element : cloudApiRegistryClient.listMcpServers(parent).iterateAll()) {
@@ -429,7 +445,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * @param parent Required. Parent value for ListMcpServersRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMcpServersPagedResponse listMcpServers(LocationName parent) {
+  public final ListMcpServersPagedResponse listMcpServers(@Nullable LocationName parent) {
     ListMcpServersRequest request =
         ListMcpServersRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -448,7 +464,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (McpServer element : cloudApiRegistryClient.listMcpServers(parent).iterateAll()) {
@@ -476,7 +492,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListMcpServersRequest request =
    *       ListMcpServersRequest.newBuilder()
@@ -510,7 +526,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListMcpServersRequest request =
    *       ListMcpServersRequest.newBuilder()
@@ -536,7 +552,14 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists McpServers in a given Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMcpServers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudApiRegistrySettings}.
+   *
+   * <p>Lists McpServers in a given Project.
    *
    * <p>Sample code:
    *
@@ -545,7 +568,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListMcpServersRequest request =
    *       ListMcpServersRequest.newBuilder()
@@ -587,7 +610,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   McpToolName name =
    *       McpToolName.ofProjectLocationMcpServerMcpToolName(
@@ -599,7 +622,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final McpTool getMcpTool(McpToolName name) {
+  public final McpTool getMcpTool(@Nullable McpToolName name) {
     GetMcpToolRequest request =
         GetMcpToolRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMcpTool(request);
@@ -616,7 +639,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   String name =
    *       McpToolName.ofProjectLocationApiNamespaceMcpServerMcpToolName(
@@ -645,7 +668,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   GetMcpToolRequest request =
    *       GetMcpToolRequest.newBuilder()
@@ -667,7 +690,13 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single McpTool.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMcpTool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudApiRegistrySettings}.
+   *
+   * <p>Gets a single McpTool.
    *
    * <p>Sample code:
    *
@@ -676,7 +705,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   GetMcpToolRequest request =
    *       GetMcpToolRequest.newBuilder()
@@ -706,7 +735,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   McpServerName parent =
    *       McpServerName.ofProjectLocationMcpServerName("[PROJECT]", "[LOCATION]", "[MCP_SERVER]");
@@ -719,7 +748,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * @param parent Required. Parent value for ListMcpToolsRequest
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMcpToolsPagedResponse listMcpTools(McpServerName parent) {
+  public final ListMcpToolsPagedResponse listMcpTools(@Nullable McpServerName parent) {
     ListMcpToolsRequest request =
         ListMcpToolsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -738,7 +767,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   String parent =
    *       McpServerName.ofProjectLocationApiNamespaceMcpServerName(
@@ -769,7 +798,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListMcpToolsRequest request =
    *       ListMcpToolsRequest.newBuilder()
@@ -806,7 +835,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListMcpToolsRequest request =
    *       ListMcpToolsRequest.newBuilder()
@@ -835,7 +864,14 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists McpTools in a given McpServer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMcpTools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudApiRegistrySettings}.
+   *
+   * <p>Lists McpTools in a given McpServer.
    *
    * <p>Sample code:
    *
@@ -844,7 +880,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListMcpToolsRequest request =
    *       ListMcpToolsRequest.newBuilder()
@@ -887,7 +923,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -920,7 +956,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -945,7 +981,14 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudApiRegistrySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -954,7 +997,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -994,7 +1037,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = cloudApiRegistryClient.getLocation(request);
@@ -1010,7 +1053,13 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudApiRegistrySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1019,7 +1068,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudApiRegistryClient cloudApiRegistryClient = CloudApiRegistryClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = cloudApiRegistryClient.getLocationCallable().futureCall(request);
@@ -1091,8 +1140,8 @@ public class CloudApiRegistryClient implements BackgroundResource {
           ListMcpServersRequest, ListMcpServersResponse, McpServer, ListMcpServersPage> {
 
     private ListMcpServersPage(
-        PageContext<ListMcpServersRequest, ListMcpServersResponse, McpServer> context,
-        ListMcpServersResponse response) {
+        @Nullable PageContext<ListMcpServersRequest, ListMcpServersResponse, McpServer> context,
+        @Nullable ListMcpServersResponse response) {
       super(context, response);
     }
 
@@ -1102,14 +1151,14 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
     @Override
     protected ListMcpServersPage createPage(
-        PageContext<ListMcpServersRequest, ListMcpServersResponse, McpServer> context,
-        ListMcpServersResponse response) {
+        @Nullable PageContext<ListMcpServersRequest, ListMcpServersResponse, McpServer> context,
+        @Nullable ListMcpServersResponse response) {
       return new ListMcpServersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMcpServersPage> createPageAsync(
-        PageContext<ListMcpServersRequest, ListMcpServersResponse, McpServer> context,
+        @Nullable PageContext<ListMcpServersRequest, ListMcpServersResponse, McpServer> context,
         ApiFuture<ListMcpServersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1123,7 +1172,8 @@ public class CloudApiRegistryClient implements BackgroundResource {
           ListMcpServersPage,
           ListMcpServersFixedSizeCollection> {
 
-    private ListMcpServersFixedSizeCollection(List<ListMcpServersPage> pages, int collectionSize) {
+    private ListMcpServersFixedSizeCollection(
+        @Nullable List<ListMcpServersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1133,7 +1183,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
     @Override
     protected ListMcpServersFixedSizeCollection createCollection(
-        List<ListMcpServersPage> pages, int collectionSize) {
+        @Nullable List<ListMcpServersPage> pages, int collectionSize) {
       return new ListMcpServersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1166,8 +1216,8 @@ public class CloudApiRegistryClient implements BackgroundResource {
       extends AbstractPage<ListMcpToolsRequest, ListMcpToolsResponse, McpTool, ListMcpToolsPage> {
 
     private ListMcpToolsPage(
-        PageContext<ListMcpToolsRequest, ListMcpToolsResponse, McpTool> context,
-        ListMcpToolsResponse response) {
+        @Nullable PageContext<ListMcpToolsRequest, ListMcpToolsResponse, McpTool> context,
+        @Nullable ListMcpToolsResponse response) {
       super(context, response);
     }
 
@@ -1177,14 +1227,14 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
     @Override
     protected ListMcpToolsPage createPage(
-        PageContext<ListMcpToolsRequest, ListMcpToolsResponse, McpTool> context,
-        ListMcpToolsResponse response) {
+        @Nullable PageContext<ListMcpToolsRequest, ListMcpToolsResponse, McpTool> context,
+        @Nullable ListMcpToolsResponse response) {
       return new ListMcpToolsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMcpToolsPage> createPageAsync(
-        PageContext<ListMcpToolsRequest, ListMcpToolsResponse, McpTool> context,
+        @Nullable PageContext<ListMcpToolsRequest, ListMcpToolsResponse, McpTool> context,
         ApiFuture<ListMcpToolsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1198,7 +1248,8 @@ public class CloudApiRegistryClient implements BackgroundResource {
           ListMcpToolsPage,
           ListMcpToolsFixedSizeCollection> {
 
-    private ListMcpToolsFixedSizeCollection(List<ListMcpToolsPage> pages, int collectionSize) {
+    private ListMcpToolsFixedSizeCollection(
+        @Nullable List<ListMcpToolsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1208,7 +1259,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
     @Override
     protected ListMcpToolsFixedSizeCollection createCollection(
-        List<ListMcpToolsPage> pages, int collectionSize) {
+        @Nullable List<ListMcpToolsPage> pages, int collectionSize) {
       return new ListMcpToolsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1242,8 +1293,8 @@ public class CloudApiRegistryClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1253,14 +1304,14 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1274,7 +1325,8 @@ public class CloudApiRegistryClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1284,7 +1336,7 @@ public class CloudApiRegistryClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

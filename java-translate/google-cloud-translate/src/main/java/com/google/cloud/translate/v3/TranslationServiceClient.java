@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   String targetLanguageCode = "targetLanguageCode-106414698";
@@ -190,7 +191,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> batchTranslateDocumentAsync(BatchTranslateDocumentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchTranslateDocumentAsync(LocationName parent, String sourceLanguageCode, List&lt;String&gt; targetLanguageCodes, List&lt;BatchDocumentInputConfig&gt; inputConfigs, BatchDocumentOutputConfig outputConfig)
  *           <li><p> batchTranslateDocumentAsync(String parent, String sourceLanguageCode, List&lt;String&gt; targetLanguageCodes, List&lt;BatchDocumentInputConfig&gt; inputConfigs, BatchDocumentOutputConfig outputConfig)
@@ -210,7 +211,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createGlossaryAsync(CreateGlossaryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGlossaryAsync(LocationName parent, Glossary glossary)
  *           <li><p> createGlossaryAsync(String parent, Glossary glossary)
@@ -230,7 +231,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateGlossaryAsync(UpdateGlossaryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGlossaryAsync(Glossary glossary, FieldMask updateMask)
  *      </ul>
@@ -288,7 +289,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteGlossaryAsync(DeleteGlossaryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGlossaryAsync(GlossaryName name)
  *           <li><p> deleteGlossaryAsync(String name)
@@ -403,7 +404,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDatasetAsync(CreateDatasetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatasetAsync(LocationName parent, Dataset dataset)
  *           <li><p> createDatasetAsync(String parent, Dataset dataset)
@@ -462,7 +463,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDatasetAsync(DeleteDatasetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatasetAsync(DatasetName name)
  *           <li><p> deleteDatasetAsync(String name)
@@ -675,7 +676,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> importDataAsync(ImportDataRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importDataAsync(String dataset, DatasetInputConfig inputConfig)
  *      </ul>
@@ -694,7 +695,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> exportDataAsync(ExportDataRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportDataAsync(String dataset, DatasetOutputConfig outputConfig)
  *      </ul>
@@ -733,7 +734,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createModelAsync(CreateModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createModelAsync(LocationName parent, Model model)
  *           <li><p> createModelAsync(String parent, Model model)
@@ -792,7 +793,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteModelAsync(DeleteModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteModelAsync(ModelName name)
  *           <li><p> deleteModelAsync(String name)
@@ -809,8 +810,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TranslationServiceSettings to
  * create(). For example:
@@ -822,13 +824,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TranslationServiceSettings translationServiceSettings =
  *     TranslationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TranslationServiceClient translationServiceClient =
  *     TranslationServiceClient.create(translationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * translationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -838,11 +843,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TranslationServiceSettings translationServiceSettings =
  *     TranslationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TranslationServiceClient translationServiceClient =
  *     TranslationServiceClient.create(translationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * translationServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -853,11 +861,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TranslationServiceSettings translationServiceSettings =
  *     TranslationServiceSettings.newHttpJsonBuilder().build();
  * TranslationServiceClient translationServiceClient =
  *     TranslationServiceClient.create(translationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * translationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -865,7 +875,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TranslationServiceClient implements BackgroundResource {
-  private final TranslationServiceSettings settings;
+  private final @Nullable TranslationServiceSettings settings;
   private final TranslationServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -913,7 +923,7 @@ public class TranslationServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final TranslationServiceSettings getSettings() {
+  public final @Nullable TranslationServiceSettings getSettings() {
     return settings;
   }
 
@@ -949,7 +959,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String targetLanguageCode = "targetLanguageCode-106414698";
@@ -976,7 +986,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TranslateTextResponse translateText(
-      LocationName parent, String targetLanguageCode, List<String> contents) {
+      @Nullable LocationName parent, String targetLanguageCode, List<String> contents) {
     TranslateTextRequest request =
         TranslateTextRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -997,7 +1007,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String targetLanguageCode = "targetLanguageCode-106414698";
@@ -1045,7 +1055,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String model = "model104069929";
@@ -1094,7 +1104,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TranslateTextResponse translateText(
-      LocationName parent,
+      @Nullable LocationName parent,
       String model,
       String mimeType,
       String sourceLanguageCode,
@@ -1123,7 +1133,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String model = "model104069929";
@@ -1201,7 +1211,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   TranslateTextRequest request =
    *       TranslateTextRequest.newBuilder()
@@ -1228,7 +1238,13 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates input text and returns translated text.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code translateText(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranslationServiceSettings}.
+   *
+   * <p>Translates input text and returns translated text.
    *
    * <p>Sample code:
    *
@@ -1237,7 +1253,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   TranslateTextRequest request =
    *       TranslateTextRequest.newBuilder()
@@ -1273,7 +1289,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<String> contents = new ArrayList<>();
@@ -1289,7 +1305,8 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param contents Required. The content of the input in string format.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RomanizeTextResponse romanizeText(LocationName parent, List<String> contents) {
+  public final RomanizeTextResponse romanizeText(
+      @Nullable LocationName parent, List<String> contents) {
     RomanizeTextRequest request =
         RomanizeTextRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1309,7 +1326,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> contents = new ArrayList<>();
@@ -1342,7 +1359,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   RomanizeTextRequest request =
    *       RomanizeTextRequest.newBuilder()
@@ -1363,7 +1380,13 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Romanize input text written in non-Latin scripts to Latin text.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code romanizeText(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranslationServiceSettings}.
+   *
+   * <p>Romanize input text written in non-Latin scripts to Latin text.
    *
    * <p>Sample code:
    *
@@ -1372,7 +1395,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   RomanizeTextRequest request =
    *       RomanizeTextRequest.newBuilder()
@@ -1402,7 +1425,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String model = "model104069929";
@@ -1432,7 +1455,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DetectLanguageResponse detectLanguage(
-      LocationName parent, String model, String mimeType, String content) {
+      @Nullable LocationName parent, String model, String mimeType, String content) {
     DetectLanguageRequest request =
         DetectLanguageRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1454,7 +1477,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String model = "model104069929";
@@ -1506,7 +1529,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DetectLanguageRequest request =
    *       DetectLanguageRequest.newBuilder()
@@ -1528,7 +1551,13 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Detects the language of text within a request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code detectLanguage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranslationServiceSettings}.
+   *
+   * <p>Detects the language of text within a request.
    *
    * <p>Sample code:
    *
@@ -1537,7 +1566,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DetectLanguageRequest request =
    *       DetectLanguageRequest.newBuilder()
@@ -1569,7 +1598,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String model = "model104069929";
@@ -1601,7 +1630,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SupportedLanguages getSupportedLanguages(
-      LocationName parent, String model, String displayLanguageCode) {
+      @Nullable LocationName parent, String model, String displayLanguageCode) {
     GetSupportedLanguagesRequest request =
         GetSupportedLanguagesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1622,7 +1651,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String model = "model104069929";
@@ -1675,7 +1704,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetSupportedLanguagesRequest request =
    *       GetSupportedLanguagesRequest.newBuilder()
@@ -1696,7 +1725,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of supported languages for translation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSupportedLanguages(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Returns a list of supported languages for translation.
    *
    * <p>Sample code:
    *
@@ -1705,7 +1741,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetSupportedLanguagesRequest request =
    *       GetSupportedLanguagesRequest.newBuilder()
@@ -1736,7 +1772,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   TranslateDocumentRequest request =
    *       TranslateDocumentRequest.newBuilder()
@@ -1766,7 +1802,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates documents in synchronous mode.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code translateDocument(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Translates documents in synchronous mode.
    *
    * <p>Sample code:
    *
@@ -1775,7 +1818,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   TranslateDocumentRequest request =
    *       TranslateDocumentRequest.newBuilder()
@@ -1813,6 +1856,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * <p>This call returns immediately and you can use google.longrunning.Operation.name to poll the
    * status of the call.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1820,7 +1873,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   BatchTranslateTextRequest request =
    *       BatchTranslateTextRequest.newBuilder()
@@ -1839,7 +1892,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchTranslateResponse, BatchTranslateMetadata>
       batchTranslateTextAsync(BatchTranslateTextRequest request) {
@@ -1848,9 +1900,19 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates a large volume of text in asynchronous batch mode. This function provides real-time
-   * output as the inputs are being processed. If caller cancels a request, the partial results (for
-   * an input file, it's all or nothing) may still be available on the specified output location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchTranslateTextAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Translates a large volume of text in asynchronous batch mode. This function provides
+   * real-time output as the inputs are being processed. If caller cancels a request, the partial
+   * results (for an input file, it's all or nothing) may still be available on the specified output
+   * location.
    *
    * <p>This call returns immediately and you can use google.longrunning.Operation.name to poll the
    * status of the call.
@@ -1862,7 +1924,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   BatchTranslateTextRequest request =
    *       BatchTranslateTextRequest.newBuilder()
@@ -1890,9 +1952,18 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates a large volume of text in asynchronous batch mode. This function provides real-time
-   * output as the inputs are being processed. If caller cancels a request, the partial results (for
-   * an input file, it's all or nothing) may still be available on the specified output location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchTranslateTextAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Translates a large volume of text in asynchronous batch mode. This function provides
+   * real-time output as the inputs are being processed. If caller cancels a request, the partial
+   * results (for an input file, it's all or nothing) may still be available on the specified output
+   * location.
    *
    * <p>This call returns immediately and you can use google.longrunning.Operation.name to poll the
    * status of the call.
@@ -1904,7 +1975,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   BatchTranslateTextRequest request =
    *       BatchTranslateTextRequest.newBuilder()
@@ -1938,6 +2009,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * <p>This call returns immediately and you can use google.longrunning.Operation.name to poll the
    * status of the call.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1945,7 +2026,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String sourceLanguageCode = "sourceLanguageCode1645917472";
@@ -1976,11 +2057,10 @@ public class TranslationServiceClient implements BackgroundResource {
    *     files must use UTF-8 encoding.
    * @param outputConfig Required. Output configuration. If 2 input configs match to the same file
    *     (that is, same input path), we don't generate output for duplicate inputs.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchTranslateDocumentResponse, BatchTranslateDocumentMetadata>
       batchTranslateDocumentAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           String sourceLanguageCode,
           List<String> targetLanguageCodes,
           List<BatchDocumentInputConfig> inputConfigs,
@@ -2006,6 +2086,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * <p>This call returns immediately and you can use google.longrunning.Operation.name to poll the
    * status of the call.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2013,7 +2103,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String sourceLanguageCode = "sourceLanguageCode1645917472";
@@ -2044,7 +2134,6 @@ public class TranslationServiceClient implements BackgroundResource {
    *     files must use UTF-8 encoding.
    * @param outputConfig Required. Output configuration. If 2 input configs match to the same file
    *     (that is, same input path), we don't generate output for duplicate inputs.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchTranslateDocumentResponse, BatchTranslateDocumentMetadata>
       batchTranslateDocumentAsync(
@@ -2074,6 +2163,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * <p>This call returns immediately and you can use google.longrunning.Operation.name to poll the
    * status of the call.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2081,7 +2180,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   BatchTranslateDocumentRequest request =
    *       BatchTranslateDocumentRequest.newBuilder()
@@ -2103,7 +2202,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BatchTranslateDocumentResponse, BatchTranslateDocumentMetadata>
       batchTranslateDocumentAsync(BatchTranslateDocumentRequest request) {
@@ -2112,7 +2210,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates a large volume of document in asynchronous batch mode. This function provides
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchTranslateDocumentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Translates a large volume of document in asynchronous batch mode. This function provides
    * real-time output as the inputs are being processed. If caller cancels a request, the partial
    * results (for an input file, it's all or nothing) may still be available on the specified output
    * location.
@@ -2127,7 +2234,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   BatchTranslateDocumentRequest request =
    *       BatchTranslateDocumentRequest.newBuilder()
@@ -2160,7 +2267,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translates a large volume of document in asynchronous batch mode. This function provides
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchTranslateDocumentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Translates a large volume of document in asynchronous batch mode. This function provides
    * real-time output as the inputs are being processed. If caller cancels a request, the partial
    * results (for an input file, it's all or nothing) may still be available on the specified output
    * location.
@@ -2175,7 +2290,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   BatchTranslateDocumentRequest request =
    *       BatchTranslateDocumentRequest.newBuilder()
@@ -2208,6 +2323,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
    * doesn't exist.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2215,7 +2340,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Glossary glossary = Glossary.newBuilder().build();
@@ -2225,10 +2350,9 @@ public class TranslationServiceClient implements BackgroundResource {
    *
    * @param parent Required. The project name.
    * @param glossary Required. The glossary to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Glossary, CreateGlossaryMetadata> createGlossaryAsync(
-      LocationName parent, Glossary glossary) {
+      @Nullable LocationName parent, Glossary glossary) {
     CreateGlossaryRequest request =
         CreateGlossaryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2242,6 +2366,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
    * doesn't exist.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2249,7 +2383,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Glossary glossary = Glossary.newBuilder().build();
@@ -2259,7 +2393,6 @@ public class TranslationServiceClient implements BackgroundResource {
    *
    * @param parent Required. The project name.
    * @param glossary Required. The glossary to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Glossary, CreateGlossaryMetadata> createGlossaryAsync(
       String parent, Glossary glossary) {
@@ -2273,6 +2406,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
    * doesn't exist.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2280,7 +2423,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateGlossaryRequest request =
    *       CreateGlossaryRequest.newBuilder()
@@ -2292,7 +2435,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Glossary, CreateGlossaryMetadata> createGlossaryAsync(
       CreateGlossaryRequest request) {
@@ -2301,7 +2443,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGlossaryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
    * doesn't exist.
    *
    * <p>Sample code:
@@ -2311,7 +2462,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateGlossaryRequest request =
    *       CreateGlossaryRequest.newBuilder()
@@ -2332,7 +2483,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGlossaryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project
    * doesn't exist.
    *
    * <p>Sample code:
@@ -2342,7 +2501,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateGlossaryRequest request =
    *       CreateGlossaryRequest.newBuilder()
@@ -2365,6 +2524,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Updates a glossary. A LRO is used since the update can be async if the glossary's entry file is
    * updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2372,7 +2541,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   Glossary glossary = Glossary.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2383,7 +2552,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param glossary Required. The glossary entry to update.
    * @param updateMask The list of fields to be updated. Currently only `display_name` and
    *     'input_config'
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Glossary, UpdateGlossaryMetadata> updateGlossaryAsync(
       Glossary glossary, FieldMask updateMask) {
@@ -2397,6 +2565,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Updates a glossary. A LRO is used since the update can be async if the glossary's entry file is
    * updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2404,7 +2582,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   UpdateGlossaryRequest request =
    *       UpdateGlossaryRequest.newBuilder()
@@ -2416,7 +2594,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Glossary, UpdateGlossaryMetadata> updateGlossaryAsync(
       UpdateGlossaryRequest request) {
@@ -2425,8 +2602,17 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a glossary. A LRO is used since the update can be async if the glossary's entry file is
-   * updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGlossaryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a glossary. A LRO is used since the update can be async if the glossary's entry file
+   * is updated.
    *
    * <p>Sample code:
    *
@@ -2435,7 +2621,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   UpdateGlossaryRequest request =
    *       UpdateGlossaryRequest.newBuilder()
@@ -2456,8 +2642,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a glossary. A LRO is used since the update can be async if the glossary's entry file is
-   * updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGlossaryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Updates a glossary. A LRO is used since the update can be async if the glossary's entry file
+   * is updated.
    *
    * <p>Sample code:
    *
@@ -2466,7 +2660,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   UpdateGlossaryRequest request =
    *       UpdateGlossaryRequest.newBuilder()
@@ -2495,7 +2689,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Glossary element : translationServiceClient.listGlossaries(parent).iterateAll()) {
@@ -2507,7 +2701,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param parent Required. The name of the project from which to list all of the glossaries.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGlossariesPagedResponse listGlossaries(LocationName parent) {
+  public final ListGlossariesPagedResponse listGlossaries(@Nullable LocationName parent) {
     ListGlossariesRequest request =
         ListGlossariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2526,7 +2720,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Glossary element : translationServiceClient.listGlossaries(parent).iterateAll()) {
@@ -2554,7 +2748,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListGlossariesRequest request =
    *       ListGlossariesRequest.newBuilder()
@@ -2587,7 +2781,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListGlossariesRequest request =
    *       ListGlossariesRequest.newBuilder()
@@ -2612,7 +2806,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists glossaries in a project. Returns NOT_FOUND, if the project doesn't exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGlossaries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists glossaries in a project. Returns NOT_FOUND, if the project doesn't exist.
    *
    * <p>Sample code:
    *
@@ -2621,7 +2822,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListGlossariesRequest request =
    *       ListGlossariesRequest.newBuilder()
@@ -2662,7 +2863,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryName name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
    *   Glossary response = translationServiceClient.getGlossary(name);
@@ -2672,7 +2873,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param name Required. The name of the glossary to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Glossary getGlossary(GlossaryName name) {
+  public final Glossary getGlossary(@Nullable GlossaryName name) {
     GetGlossaryRequest request =
         GetGlossaryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getGlossary(request);
@@ -2689,7 +2890,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
    *   Glossary response = translationServiceClient.getGlossary(name);
@@ -2715,7 +2916,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetGlossaryRequest request =
    *       GetGlossaryRequest.newBuilder()
@@ -2734,7 +2935,13 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a glossary. Returns NOT_FOUND, if the glossary doesn't exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGlossary(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranslationServiceSettings}.
+   *
+   * <p>Gets a glossary. Returns NOT_FOUND, if the glossary doesn't exist.
    *
    * <p>Sample code:
    *
@@ -2743,7 +2950,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetGlossaryRequest request =
    *       GetGlossaryRequest.newBuilder()
@@ -2765,6 +2972,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Deletes a glossary, or cancels glossary construction if the glossary isn't created yet. Returns
    * NOT_FOUND, if the glossary doesn't exist.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2772,7 +2989,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryName name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
    *   DeleteGlossaryResponse response = translationServiceClient.deleteGlossaryAsync(name).get();
@@ -2780,10 +2997,9 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the glossary to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeleteGlossaryResponse, DeleteGlossaryMetadata> deleteGlossaryAsync(
-      GlossaryName name) {
+      @Nullable GlossaryName name) {
     DeleteGlossaryRequest request =
         DeleteGlossaryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteGlossaryAsync(request);
@@ -2794,6 +3010,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Deletes a glossary, or cancels glossary construction if the glossary isn't created yet. Returns
    * NOT_FOUND, if the glossary doesn't exist.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2801,7 +3027,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
    *   DeleteGlossaryResponse response = translationServiceClient.deleteGlossaryAsync(name).get();
@@ -2809,7 +3035,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the glossary to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeleteGlossaryResponse, DeleteGlossaryMetadata> deleteGlossaryAsync(
       String name) {
@@ -2822,6 +3047,16 @@ public class TranslationServiceClient implements BackgroundResource {
    * Deletes a glossary, or cancels glossary construction if the glossary isn't created yet. Returns
    * NOT_FOUND, if the glossary doesn't exist.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2829,7 +3064,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteGlossaryRequest request =
    *       DeleteGlossaryRequest.newBuilder()
@@ -2840,7 +3075,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeleteGlossaryResponse, DeleteGlossaryMetadata> deleteGlossaryAsync(
       DeleteGlossaryRequest request) {
@@ -2849,8 +3083,17 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a glossary, or cancels glossary construction if the glossary isn't created yet. Returns
-   * NOT_FOUND, if the glossary doesn't exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGlossaryAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a glossary, or cancels glossary construction if the glossary isn't created yet.
+   * Returns NOT_FOUND, if the glossary doesn't exist.
    *
    * <p>Sample code:
    *
@@ -2859,7 +3102,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteGlossaryRequest request =
    *       DeleteGlossaryRequest.newBuilder()
@@ -2880,8 +3123,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a glossary, or cancels glossary construction if the glossary isn't created yet. Returns
-   * NOT_FOUND, if the glossary doesn't exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGlossaryAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Deletes a glossary, or cancels glossary construction if the glossary isn't created yet.
+   * Returns NOT_FOUND, if the glossary doesn't exist.
    *
    * <p>Sample code:
    *
@@ -2890,7 +3141,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteGlossaryRequest request =
    *       DeleteGlossaryRequest.newBuilder()
@@ -2918,7 +3169,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryEntryName name =
    *       GlossaryEntryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]", "[GLOSSARY_ENTRY]");
@@ -2929,7 +3180,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the glossary entry to get
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GlossaryEntry getGlossaryEntry(GlossaryEntryName name) {
+  public final GlossaryEntry getGlossaryEntry(@Nullable GlossaryEntryName name) {
     GetGlossaryEntryRequest request =
         GetGlossaryEntryRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getGlossaryEntry(request);
@@ -2946,7 +3197,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name =
    *       GlossaryEntryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]", "[GLOSSARY_ENTRY]")
@@ -2974,7 +3225,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetGlossaryEntryRequest request =
    *       GetGlossaryEntryRequest.newBuilder()
@@ -2995,7 +3246,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single glossary entry by the given id.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGlossaryEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Gets a single glossary entry by the given id.
    *
    * <p>Sample code:
    *
@@ -3004,7 +3262,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetGlossaryEntryRequest request =
    *       GetGlossaryEntryRequest.newBuilder()
@@ -3034,7 +3292,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryName parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
    *   for (GlossaryEntry element :
@@ -3047,7 +3305,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param parent Required. The parent glossary resource name for listing the glossary's entries.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGlossaryEntriesPagedResponse listGlossaryEntries(GlossaryName parent) {
+  public final ListGlossaryEntriesPagedResponse listGlossaryEntries(@Nullable GlossaryName parent) {
     ListGlossaryEntriesRequest request =
         ListGlossaryEntriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3066,7 +3324,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
    *   for (GlossaryEntry element :
@@ -3096,7 +3354,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListGlossaryEntriesRequest request =
    *       ListGlossaryEntriesRequest.newBuilder()
@@ -3130,7 +3388,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListGlossaryEntriesRequest request =
    *       ListGlossaryEntriesRequest.newBuilder()
@@ -3154,7 +3412,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the entries for the glossary.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGlossaryEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>List the entries for the glossary.
    *
    * <p>Sample code:
    *
@@ -3163,7 +3428,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListGlossaryEntriesRequest request =
    *       ListGlossaryEntriesRequest.newBuilder()
@@ -3203,7 +3468,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryName parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]");
    *   GlossaryEntry glossaryEntry = GlossaryEntry.newBuilder().build();
@@ -3215,7 +3480,8 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param glossaryEntry Required. The glossary entry to create
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GlossaryEntry createGlossaryEntry(GlossaryName parent, GlossaryEntry glossaryEntry) {
+  public final GlossaryEntry createGlossaryEntry(
+      @Nullable GlossaryName parent, GlossaryEntry glossaryEntry) {
     CreateGlossaryEntryRequest request =
         CreateGlossaryEntryRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3235,7 +3501,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = GlossaryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]").toString();
    *   GlossaryEntry glossaryEntry = GlossaryEntry.newBuilder().build();
@@ -3267,7 +3533,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateGlossaryEntryRequest request =
    *       CreateGlossaryEntryRequest.newBuilder()
@@ -3287,7 +3553,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a glossary entry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createGlossaryEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Creates a glossary entry.
    *
    * <p>Sample code:
    *
@@ -3296,7 +3569,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateGlossaryEntryRequest request =
    *       CreateGlossaryEntryRequest.newBuilder()
@@ -3326,7 +3599,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryEntry glossaryEntry = GlossaryEntry.newBuilder().build();
    *   GlossaryEntry response = translationServiceClient.updateGlossaryEntry(glossaryEntry);
@@ -3353,7 +3626,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   UpdateGlossaryEntryRequest request =
    *       UpdateGlossaryEntryRequest.newBuilder()
@@ -3372,7 +3645,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a glossary entry.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateGlossaryEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Updates a glossary entry.
    *
    * <p>Sample code:
    *
@@ -3381,7 +3661,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   UpdateGlossaryEntryRequest request =
    *       UpdateGlossaryEntryRequest.newBuilder()
@@ -3410,7 +3690,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GlossaryEntryName name =
    *       GlossaryEntryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]", "[GLOSSARY_ENTRY]");
@@ -3421,7 +3701,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the glossary entry to delete
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteGlossaryEntry(GlossaryEntryName name) {
+  public final void deleteGlossaryEntry(@Nullable GlossaryEntryName name) {
     DeleteGlossaryEntryRequest request =
         DeleteGlossaryEntryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3440,7 +3720,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name =
    *       GlossaryEntryName.of("[PROJECT]", "[LOCATION]", "[GLOSSARY]", "[GLOSSARY_ENTRY]")
@@ -3469,7 +3749,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteGlossaryEntryRequest request =
    *       DeleteGlossaryEntryRequest.newBuilder()
@@ -3490,7 +3770,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single entry from the glossary
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteGlossaryEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Deletes a single entry from the glossary
    *
    * <p>Sample code:
    *
@@ -3499,7 +3786,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteGlossaryEntryRequest request =
    *       DeleteGlossaryEntryRequest.newBuilder()
@@ -3522,6 +3809,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Creates a Dataset.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3529,7 +3826,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Dataset dataset = Dataset.newBuilder().build();
@@ -3539,10 +3836,9 @@ public class TranslationServiceClient implements BackgroundResource {
    *
    * @param parent Required. The project name.
    * @param dataset Required. The Dataset to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Dataset, CreateDatasetMetadata> createDatasetAsync(
-      LocationName parent, Dataset dataset) {
+      @Nullable LocationName parent, Dataset dataset) {
     CreateDatasetRequest request =
         CreateDatasetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3555,6 +3851,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Creates a Dataset.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3562,7 +3868,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Dataset dataset = Dataset.newBuilder().build();
@@ -3572,7 +3878,6 @@ public class TranslationServiceClient implements BackgroundResource {
    *
    * @param parent Required. The project name.
    * @param dataset Required. The Dataset to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Dataset, CreateDatasetMetadata> createDatasetAsync(
       String parent, Dataset dataset) {
@@ -3585,6 +3890,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Creates a Dataset.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3592,7 +3907,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateDatasetRequest request =
    *       CreateDatasetRequest.newBuilder()
@@ -3604,7 +3919,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Dataset, CreateDatasetMetadata> createDatasetAsync(
       CreateDatasetRequest request) {
@@ -3613,7 +3927,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDatasetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Dataset.
    *
    * <p>Sample code:
    *
@@ -3622,7 +3945,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateDatasetRequest request =
    *       CreateDatasetRequest.newBuilder()
@@ -3643,7 +3966,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDatasetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Creates a Dataset.
    *
    * <p>Sample code:
    *
@@ -3652,7 +3983,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateDatasetRequest request =
    *       CreateDatasetRequest.newBuilder()
@@ -3681,7 +4012,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DatasetName name = DatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
    *   Dataset response = translationServiceClient.getDataset(name);
@@ -3691,7 +4022,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the dataset to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Dataset getDataset(DatasetName name) {
+  public final Dataset getDataset(@Nullable DatasetName name) {
     GetDatasetRequest request =
         GetDatasetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataset(request);
@@ -3708,7 +4039,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = DatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   Dataset response = translationServiceClient.getDataset(name);
@@ -3734,7 +4065,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetDatasetRequest request =
    *       GetDatasetRequest.newBuilder()
@@ -3753,7 +4084,13 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TranslationServiceSettings}.
+   *
+   * <p>Gets a Dataset.
    *
    * <p>Sample code:
    *
@@ -3762,7 +4099,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetDatasetRequest request =
    *       GetDatasetRequest.newBuilder()
@@ -3789,7 +4126,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Dataset element : translationServiceClient.listDatasets(parent).iterateAll()) {
@@ -3802,7 +4139,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location-id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDatasetsPagedResponse listDatasets(LocationName parent) {
+  public final ListDatasetsPagedResponse listDatasets(@Nullable LocationName parent) {
     ListDatasetsRequest request =
         ListDatasetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3821,7 +4158,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Dataset element : translationServiceClient.listDatasets(parent).iterateAll()) {
@@ -3850,7 +4187,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListDatasetsRequest request =
    *       ListDatasetsRequest.newBuilder()
@@ -3882,7 +4219,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListDatasetsRequest request =
    *       ListDatasetsRequest.newBuilder()
@@ -3906,7 +4243,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists datasets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatasets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists datasets.
    *
    * <p>Sample code:
    *
@@ -3915,7 +4259,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListDatasetsRequest request =
    *       ListDatasetsRequest.newBuilder()
@@ -3947,6 +4291,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Deletes a dataset and all of its contents.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3954,7 +4308,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DatasetName name = DatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
    *   translationServiceClient.deleteDatasetAsync(name).get();
@@ -3962,9 +4316,9 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the dataset to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, DeleteDatasetMetadata> deleteDatasetAsync(DatasetName name) {
+  public final OperationFuture<Empty, DeleteDatasetMetadata> deleteDatasetAsync(
+      @Nullable DatasetName name) {
     DeleteDatasetRequest request =
         DeleteDatasetRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteDatasetAsync(request);
@@ -3974,6 +4328,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Deletes a dataset and all of its contents.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3981,7 +4345,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = DatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   translationServiceClient.deleteDatasetAsync(name).get();
@@ -3989,7 +4353,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the dataset to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDatasetMetadata> deleteDatasetAsync(String name) {
     DeleteDatasetRequest request = DeleteDatasetRequest.newBuilder().setName(name).build();
@@ -4000,6 +4363,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Deletes a dataset and all of its contents.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4007,7 +4380,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteDatasetRequest request =
    *       DeleteDatasetRequest.newBuilder()
@@ -4018,7 +4391,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteDatasetMetadata> deleteDatasetAsync(
       DeleteDatasetRequest request) {
@@ -4027,7 +4399,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a dataset and all of its contents.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDatasetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a dataset and all of its contents.
    *
    * <p>Sample code:
    *
@@ -4036,7 +4417,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteDatasetRequest request =
    *       DeleteDatasetRequest.newBuilder()
@@ -4056,7 +4437,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a dataset and all of its contents.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDatasetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Deletes a dataset and all of its contents.
    *
    * <p>Sample code:
    *
@@ -4065,7 +4454,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteDatasetRequest request =
    *       DeleteDatasetRequest.newBuilder()
@@ -4093,7 +4482,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AdaptiveMtDataset adaptiveMtDataset = AdaptiveMtDataset.newBuilder().build();
@@ -4108,7 +4497,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AdaptiveMtDataset createAdaptiveMtDataset(
-      LocationName parent, AdaptiveMtDataset adaptiveMtDataset) {
+      @Nullable LocationName parent, AdaptiveMtDataset adaptiveMtDataset) {
     CreateAdaptiveMtDatasetRequest request =
         CreateAdaptiveMtDatasetRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4128,7 +4517,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AdaptiveMtDataset adaptiveMtDataset = AdaptiveMtDataset.newBuilder().build();
@@ -4163,7 +4552,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateAdaptiveMtDatasetRequest request =
    *       CreateAdaptiveMtDatasetRequest.newBuilder()
@@ -4183,7 +4572,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Adaptive MT dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAdaptiveMtDataset(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Creates an Adaptive MT dataset.
    *
    * <p>Sample code:
    *
@@ -4192,7 +4588,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateAdaptiveMtDatasetRequest request =
    *       CreateAdaptiveMtDatasetRequest.newBuilder()
@@ -4222,7 +4618,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtDatasetName name = AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
    *   translationServiceClient.deleteAdaptiveMtDataset(name);
@@ -4233,7 +4629,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location-id}/adaptiveMtDatasets/{adaptive-mt-dataset-id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAdaptiveMtDataset(AdaptiveMtDatasetName name) {
+  public final void deleteAdaptiveMtDataset(@Nullable AdaptiveMtDatasetName name) {
     DeleteAdaptiveMtDatasetRequest request =
         DeleteAdaptiveMtDatasetRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4252,7 +4648,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   translationServiceClient.deleteAdaptiveMtDataset(name);
@@ -4280,7 +4676,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteAdaptiveMtDatasetRequest request =
    *       DeleteAdaptiveMtDatasetRequest.newBuilder()
@@ -4299,7 +4695,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an Adaptive MT dataset, including all its entries and associated metadata.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAdaptiveMtDataset(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Deletes an Adaptive MT dataset, including all its entries and associated metadata.
    *
    * <p>Sample code:
    *
@@ -4308,7 +4711,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteAdaptiveMtDatasetRequest request =
    *       DeleteAdaptiveMtDatasetRequest.newBuilder()
@@ -4337,7 +4740,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtDatasetName name = AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
    *   AdaptiveMtDataset response = translationServiceClient.getAdaptiveMtDataset(name);
@@ -4348,7 +4751,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location-id}/adaptiveMtDatasets/{adaptive-mt-dataset-id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AdaptiveMtDataset getAdaptiveMtDataset(AdaptiveMtDatasetName name) {
+  public final AdaptiveMtDataset getAdaptiveMtDataset(@Nullable AdaptiveMtDatasetName name) {
     GetAdaptiveMtDatasetRequest request =
         GetAdaptiveMtDatasetRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4367,7 +4770,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   AdaptiveMtDataset response = translationServiceClient.getAdaptiveMtDataset(name);
@@ -4395,7 +4798,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetAdaptiveMtDatasetRequest request =
    *       GetAdaptiveMtDatasetRequest.newBuilder()
@@ -4414,7 +4817,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Adaptive MT dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdaptiveMtDataset(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Gets the Adaptive MT dataset.
    *
    * <p>Sample code:
    *
@@ -4423,7 +4833,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetAdaptiveMtDatasetRequest request =
    *       GetAdaptiveMtDatasetRequest.newBuilder()
@@ -4452,7 +4862,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AdaptiveMtDataset element :
@@ -4466,7 +4876,8 @@ public class TranslationServiceClient implements BackgroundResource {
    *     datasets. `projects/{project-number-or-id}/locations/{location-id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAdaptiveMtDatasetsPagedResponse listAdaptiveMtDatasets(LocationName parent) {
+  public final ListAdaptiveMtDatasetsPagedResponse listAdaptiveMtDatasets(
+      @Nullable LocationName parent) {
     ListAdaptiveMtDatasetsRequest request =
         ListAdaptiveMtDatasetsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4485,7 +4896,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AdaptiveMtDataset element :
@@ -4516,7 +4927,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtDatasetsRequest request =
    *       ListAdaptiveMtDatasetsRequest.newBuilder()
@@ -4551,7 +4962,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtDatasetsRequest request =
    *       ListAdaptiveMtDatasetsRequest.newBuilder()
@@ -4576,7 +4987,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all Adaptive MT datasets for which the caller has read permission.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdaptiveMtDatasets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists all Adaptive MT datasets for which the caller has read permission.
    *
    * <p>Sample code:
    *
@@ -4585,7 +5003,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtDatasetsRequest request =
    *       ListAdaptiveMtDatasetsRequest.newBuilder()
@@ -4626,7 +5044,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<String> content = new ArrayList<>();
@@ -4641,7 +5059,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AdaptiveMtTranslateResponse adaptiveMtTranslate(
-      LocationName parent, List<String> content) {
+      @Nullable LocationName parent, List<String> content) {
     AdaptiveMtTranslateRequest request =
         AdaptiveMtTranslateRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4661,7 +5079,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> content = new ArrayList<>();
@@ -4693,7 +5111,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtTranslateRequest request =
    *       AdaptiveMtTranslateRequest.newBuilder()
@@ -4719,7 +5137,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Translate text using Adaptive MT.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code adaptiveMtTranslate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Translate text using Adaptive MT.
    *
    * <p>Sample code:
    *
@@ -4728,7 +5153,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtTranslateRequest request =
    *       AdaptiveMtTranslateRequest.newBuilder()
@@ -4764,7 +5189,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtFileName name =
    *       AdaptiveMtFileName.of("[PROJECT]", "[LOCATION]", "[DATASET]", "[FILE]");
@@ -4776,7 +5201,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AdaptiveMtFile getAdaptiveMtFile(AdaptiveMtFileName name) {
+  public final AdaptiveMtFile getAdaptiveMtFile(@Nullable AdaptiveMtFileName name) {
     GetAdaptiveMtFileRequest request =
         GetAdaptiveMtFileRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4795,7 +5220,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name =
    *       AdaptiveMtFileName.of("[PROJECT]", "[LOCATION]", "[DATASET]", "[FILE]").toString();
@@ -4823,7 +5248,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetAdaptiveMtFileRequest request =
    *       GetAdaptiveMtFileRequest.newBuilder()
@@ -4844,7 +5269,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets and AdaptiveMtFile
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdaptiveMtFile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Gets and AdaptiveMtFile
    *
    * <p>Sample code:
    *
@@ -4853,7 +5285,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetAdaptiveMtFileRequest request =
    *       GetAdaptiveMtFileRequest.newBuilder()
@@ -4883,7 +5315,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtFileName name =
    *       AdaptiveMtFileName.of("[PROJECT]", "[LOCATION]", "[DATASET]", "[FILE]");
@@ -4895,7 +5327,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}/adaptiveMtFiles/{file}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAdaptiveMtFile(AdaptiveMtFileName name) {
+  public final void deleteAdaptiveMtFile(@Nullable AdaptiveMtFileName name) {
     DeleteAdaptiveMtFileRequest request =
         DeleteAdaptiveMtFileRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4914,7 +5346,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name =
    *       AdaptiveMtFileName.of("[PROJECT]", "[LOCATION]", "[DATASET]", "[FILE]").toString();
@@ -4943,7 +5375,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteAdaptiveMtFileRequest request =
    *       DeleteAdaptiveMtFileRequest.newBuilder()
@@ -4964,7 +5396,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an AdaptiveMtFile along with its sentences.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAdaptiveMtFile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Deletes an AdaptiveMtFile along with its sentences.
    *
    * <p>Sample code:
    *
@@ -4973,7 +5412,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteAdaptiveMtFileRequest request =
    *       DeleteAdaptiveMtFileRequest.newBuilder()
@@ -5003,7 +5442,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtDatasetName parent =
    *       AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
@@ -5015,7 +5454,8 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location_id}/adaptiveMtDatasets/{dataset}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ImportAdaptiveMtFileResponse importAdaptiveMtFile(AdaptiveMtDatasetName parent) {
+  public final ImportAdaptiveMtFileResponse importAdaptiveMtFile(
+      @Nullable AdaptiveMtDatasetName parent) {
     ImportAdaptiveMtFileRequest request =
         ImportAdaptiveMtFileRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5034,7 +5474,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   ImportAdaptiveMtFileResponse response = translationServiceClient.importAdaptiveMtFile(parent);
@@ -5062,7 +5502,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ImportAdaptiveMtFileRequest request =
    *       ImportAdaptiveMtFileRequest.newBuilder()
@@ -5084,7 +5524,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports an AdaptiveMtFile and adds all of its sentences into the AdaptiveMtDataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importAdaptiveMtFile(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Imports an AdaptiveMtFile and adds all of its sentences into the AdaptiveMtDataset.
    *
    * <p>Sample code:
    *
@@ -5093,7 +5540,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ImportAdaptiveMtFileRequest request =
    *       ImportAdaptiveMtFileRequest.newBuilder()
@@ -5123,7 +5570,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtDatasetName parent =
    *       AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
@@ -5138,7 +5585,8 @@ public class TranslationServiceClient implements BackgroundResource {
    *     files. `projects/{project}/locations/{location}/adaptiveMtDatasets/{dataset}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAdaptiveMtFilesPagedResponse listAdaptiveMtFiles(AdaptiveMtDatasetName parent) {
+  public final ListAdaptiveMtFilesPagedResponse listAdaptiveMtFiles(
+      @Nullable AdaptiveMtDatasetName parent) {
     ListAdaptiveMtFilesRequest request =
         ListAdaptiveMtFilesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5157,7 +5605,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = AdaptiveMtDatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   for (AdaptiveMtFile element :
@@ -5188,7 +5636,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtFilesRequest request =
    *       ListAdaptiveMtFilesRequest.newBuilder()
@@ -5223,7 +5671,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtFilesRequest request =
    *       ListAdaptiveMtFilesRequest.newBuilder()
@@ -5248,7 +5696,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all AdaptiveMtFiles associated to an AdaptiveMtDataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdaptiveMtFiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists all AdaptiveMtFiles associated to an AdaptiveMtDataset.
    *
    * <p>Sample code:
    *
@@ -5257,7 +5712,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtFilesRequest request =
    *       ListAdaptiveMtFilesRequest.newBuilder()
@@ -5298,7 +5753,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   AdaptiveMtFileName parent =
    *       AdaptiveMtFileName.of("[PROJECT]", "[LOCATION]", "[DATASET]", "[FILE]");
@@ -5317,7 +5772,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListAdaptiveMtSentencesPagedResponse listAdaptiveMtSentences(
-      AdaptiveMtFileName parent) {
+      @Nullable AdaptiveMtFileName parent) {
     ListAdaptiveMtSentencesRequest request =
         ListAdaptiveMtSentencesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5336,7 +5791,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent =
    *       AdaptiveMtFileName.of("[PROJECT]", "[LOCATION]", "[DATASET]", "[FILE]").toString();
@@ -5371,7 +5826,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtSentencesRequest request =
    *       ListAdaptiveMtSentencesRequest.newBuilder()
@@ -5407,7 +5862,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtSentencesRequest request =
    *       ListAdaptiveMtSentencesRequest.newBuilder()
@@ -5433,7 +5888,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all AdaptiveMtSentences under a given file/dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdaptiveMtSentences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists all AdaptiveMtSentences under a given file/dataset.
    *
    * <p>Sample code:
    *
@@ -5442,7 +5904,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListAdaptiveMtSentencesRequest request =
    *       ListAdaptiveMtSentencesRequest.newBuilder()
@@ -5477,6 +5939,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Import sentence pairs into translation Dataset.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5484,7 +5956,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String dataset = "dataset1443214456";
    *   DatasetInputConfig inputConfig = DatasetInputConfig.newBuilder().build();
@@ -5495,7 +5967,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param dataset Required. Name of the dataset. In form of
    *     `projects/{project-number-or-id}/locations/{location-id}/datasets/{dataset-id}`
    * @param inputConfig Required. The config for the input content.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ImportDataMetadata> importDataAsync(
       String dataset, DatasetInputConfig inputConfig) {
@@ -5508,6 +5979,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Import sentence pairs into translation Dataset.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5515,7 +5996,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ImportDataRequest request =
    *       ImportDataRequest.newBuilder()
@@ -5527,7 +6008,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ImportDataMetadata> importDataAsync(
       ImportDataRequest request) {
@@ -5536,7 +6016,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Import sentence pairs into translation Dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importDataAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Import sentence pairs into translation Dataset.
    *
    * <p>Sample code:
    *
@@ -5545,7 +6034,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ImportDataRequest request =
    *       ImportDataRequest.newBuilder()
@@ -5566,7 +6055,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Import sentence pairs into translation Dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importDataAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Import sentence pairs into translation Dataset.
    *
    * <p>Sample code:
    *
@@ -5575,7 +6072,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ImportDataRequest request =
    *       ImportDataRequest.newBuilder()
@@ -5597,6 +6094,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Exports dataset's data to the provided output location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5604,7 +6111,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String dataset = "dataset1443214456";
    *   DatasetOutputConfig outputConfig = DatasetOutputConfig.newBuilder().build();
@@ -5615,7 +6122,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param dataset Required. Name of the dataset. In form of
    *     `projects/{project-number-or-id}/locations/{location-id}/datasets/{dataset-id}`
    * @param outputConfig Required. The config for the output content.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ExportDataMetadata> exportDataAsync(
       String dataset, DatasetOutputConfig outputConfig) {
@@ -5628,6 +6134,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Exports dataset's data to the provided output location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5635,7 +6151,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ExportDataRequest request =
    *       ExportDataRequest.newBuilder()
@@ -5647,7 +6163,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, ExportDataMetadata> exportDataAsync(
       ExportDataRequest request) {
@@ -5656,7 +6171,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports dataset's data to the provided output location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportDataAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports dataset's data to the provided output location.
    *
    * <p>Sample code:
    *
@@ -5665,7 +6189,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ExportDataRequest request =
    *       ExportDataRequest.newBuilder()
@@ -5686,7 +6210,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports dataset's data to the provided output location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportDataAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Exports dataset's data to the provided output location.
    *
    * <p>Sample code:
    *
@@ -5695,7 +6227,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ExportDataRequest request =
    *       ExportDataRequest.newBuilder()
@@ -5724,7 +6256,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DatasetName parent = DatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]");
    *   for (Example element : translationServiceClient.listExamples(parent).iterateAll()) {
@@ -5737,7 +6269,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location-id}/datasets/{dataset-id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListExamplesPagedResponse listExamples(DatasetName parent) {
+  public final ListExamplesPagedResponse listExamples(@Nullable DatasetName parent) {
     ListExamplesRequest request =
         ListExamplesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5756,7 +6288,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = DatasetName.of("[PROJECT]", "[LOCATION]", "[DATASET]").toString();
    *   for (Example element : translationServiceClient.listExamples(parent).iterateAll()) {
@@ -5785,7 +6317,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -5818,7 +6350,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -5843,7 +6375,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists sentence pairs in the dataset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExamples(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists sentence pairs in the dataset.
    *
    * <p>Sample code:
    *
@@ -5852,7 +6391,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListExamplesRequest request =
    *       ListExamplesRequest.newBuilder()
@@ -5885,6 +6424,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Creates a Model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5892,7 +6441,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Model model = Model.newBuilder().build();
@@ -5902,10 +6451,9 @@ public class TranslationServiceClient implements BackgroundResource {
    *
    * @param parent Required. The project name, in form of `projects/{project}/locations/{location}`
    * @param model Required. The Model to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Model, CreateModelMetadata> createModelAsync(
-      LocationName parent, Model model) {
+      @Nullable LocationName parent, Model model) {
     CreateModelRequest request =
         CreateModelRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5918,6 +6466,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Creates a Model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5925,7 +6483,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Model model = Model.newBuilder().build();
@@ -5935,7 +6493,6 @@ public class TranslationServiceClient implements BackgroundResource {
    *
    * @param parent Required. The project name, in form of `projects/{project}/locations/{location}`
    * @param model Required. The Model to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Model, CreateModelMetadata> createModelAsync(
       String parent, Model model) {
@@ -5948,6 +6505,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Creates a Model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5955,7 +6522,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateModelRequest request =
    *       CreateModelRequest.newBuilder()
@@ -5967,7 +6534,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Model, CreateModelMetadata> createModelAsync(
       CreateModelRequest request) {
@@ -5976,7 +6542,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Model.
    *
    * <p>Sample code:
    *
@@ -5985,7 +6560,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateModelRequest request =
    *       CreateModelRequest.newBuilder()
@@ -6006,7 +6581,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createModelAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Creates a Model.
    *
    * <p>Sample code:
    *
@@ -6015,7 +6598,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   CreateModelRequest request =
    *       CreateModelRequest.newBuilder()
@@ -6044,7 +6627,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Model element : translationServiceClient.listModels(parent).iterateAll()) {
@@ -6057,7 +6640,7 @@ public class TranslationServiceClient implements BackgroundResource {
    *     `projects/{project-number-or-id}/locations/{location-id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListModelsPagedResponse listModels(LocationName parent) {
+  public final ListModelsPagedResponse listModels(@Nullable LocationName parent) {
     ListModelsRequest request =
         ListModelsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listModels(request);
@@ -6074,7 +6657,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Model element : translationServiceClient.listModels(parent).iterateAll()) {
@@ -6103,7 +6686,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListModelsRequest request =
    *       ListModelsRequest.newBuilder()
@@ -6136,7 +6719,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListModelsRequest request =
    *       ListModelsRequest.newBuilder()
@@ -6160,7 +6743,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists models.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listModels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TranslationServiceSettings}.
+   *
+   * <p>Lists models.
    *
    * <p>Sample code:
    *
@@ -6169,7 +6759,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ListModelsRequest request =
    *       ListModelsRequest.newBuilder()
@@ -6208,7 +6798,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ModelName name = ModelName.of("[PROJECT]", "[LOCATION]", "[MODEL]");
    *   Model response = translationServiceClient.getModel(name);
@@ -6218,7 +6808,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the model to retrieve.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Model getModel(ModelName name) {
+  public final Model getModel(@Nullable ModelName name) {
     GetModelRequest request =
         GetModelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getModel(request);
@@ -6235,7 +6825,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = ModelName.of("[PROJECT]", "[LOCATION]", "[MODEL]").toString();
    *   Model response = translationServiceClient.getModel(name);
@@ -6261,7 +6851,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetModelRequest request =
    *       GetModelRequest.newBuilder()
@@ -6280,7 +6870,13 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getModel(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link TranslationServiceSettings}.
+   *
+   * <p>Gets a model.
    *
    * <p>Sample code:
    *
@@ -6289,7 +6885,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   GetModelRequest request =
    *       GetModelRequest.newBuilder()
@@ -6309,6 +6905,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Deletes a model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6316,7 +6922,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   ModelName name = ModelName.of("[PROJECT]", "[LOCATION]", "[MODEL]");
    *   translationServiceClient.deleteModelAsync(name).get();
@@ -6324,9 +6930,9 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the model to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, DeleteModelMetadata> deleteModelAsync(ModelName name) {
+  public final OperationFuture<Empty, DeleteModelMetadata> deleteModelAsync(
+      @Nullable ModelName name) {
     DeleteModelRequest request =
         DeleteModelRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteModelAsync(request);
@@ -6336,6 +6942,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Deletes a model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6343,7 +6959,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   String name = ModelName.of("[PROJECT]", "[LOCATION]", "[MODEL]").toString();
    *   translationServiceClient.deleteModelAsync(name).get();
@@ -6351,7 +6967,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the model to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteModelMetadata> deleteModelAsync(String name) {
     DeleteModelRequest request = DeleteModelRequest.newBuilder().setName(name).build();
@@ -6362,6 +6977,16 @@ public class TranslationServiceClient implements BackgroundResource {
   /**
    * Deletes a model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6369,7 +6994,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteModelRequest request =
    *       DeleteModelRequest.newBuilder()
@@ -6380,7 +7005,6 @@ public class TranslationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteModelMetadata> deleteModelAsync(
       DeleteModelRequest request) {
@@ -6389,7 +7013,16 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a model.
    *
    * <p>Sample code:
    *
@@ -6398,7 +7031,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteModelRequest request =
    *       DeleteModelRequest.newBuilder()
@@ -6418,7 +7051,15 @@ public class TranslationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteModelAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * TranslationServiceSettings}.
+   *
+   * <p>Deletes a model.
    *
    * <p>Sample code:
    *
@@ -6427,7 +7068,7 @@ public class TranslationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TranslationServiceClient translationServiceClient = TranslationServiceClient.create()) {
    *   DeleteModelRequest request =
    *       DeleteModelRequest.newBuilder()
@@ -6503,8 +7144,8 @@ public class TranslationServiceClient implements BackgroundResource {
           ListGlossariesRequest, ListGlossariesResponse, Glossary, ListGlossariesPage> {
 
     private ListGlossariesPage(
-        PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> context,
-        ListGlossariesResponse response) {
+        @Nullable PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> context,
+        @Nullable ListGlossariesResponse response) {
       super(context, response);
     }
 
@@ -6514,14 +7155,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListGlossariesPage createPage(
-        PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> context,
-        ListGlossariesResponse response) {
+        @Nullable PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> context,
+        @Nullable ListGlossariesResponse response) {
       return new ListGlossariesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGlossariesPage> createPageAsync(
-        PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> context,
+        @Nullable PageContext<ListGlossariesRequest, ListGlossariesResponse, Glossary> context,
         ApiFuture<ListGlossariesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6535,7 +7176,8 @@ public class TranslationServiceClient implements BackgroundResource {
           ListGlossariesPage,
           ListGlossariesFixedSizeCollection> {
 
-    private ListGlossariesFixedSizeCollection(List<ListGlossariesPage> pages, int collectionSize) {
+    private ListGlossariesFixedSizeCollection(
+        @Nullable List<ListGlossariesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6545,7 +7187,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListGlossariesFixedSizeCollection createCollection(
-        List<ListGlossariesPage> pages, int collectionSize) {
+        @Nullable List<ListGlossariesPage> pages, int collectionSize) {
       return new ListGlossariesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6582,8 +7224,10 @@ public class TranslationServiceClient implements BackgroundResource {
           ListGlossaryEntriesPage> {
 
     private ListGlossaryEntriesPage(
-        PageContext<ListGlossaryEntriesRequest, ListGlossaryEntriesResponse, GlossaryEntry> context,
-        ListGlossaryEntriesResponse response) {
+        @Nullable
+            PageContext<ListGlossaryEntriesRequest, ListGlossaryEntriesResponse, GlossaryEntry>
+            context,
+        @Nullable ListGlossaryEntriesResponse response) {
       super(context, response);
     }
 
@@ -6593,14 +7237,18 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListGlossaryEntriesPage createPage(
-        PageContext<ListGlossaryEntriesRequest, ListGlossaryEntriesResponse, GlossaryEntry> context,
-        ListGlossaryEntriesResponse response) {
+        @Nullable
+            PageContext<ListGlossaryEntriesRequest, ListGlossaryEntriesResponse, GlossaryEntry>
+            context,
+        @Nullable ListGlossaryEntriesResponse response) {
       return new ListGlossaryEntriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGlossaryEntriesPage> createPageAsync(
-        PageContext<ListGlossaryEntriesRequest, ListGlossaryEntriesResponse, GlossaryEntry> context,
+        @Nullable
+            PageContext<ListGlossaryEntriesRequest, ListGlossaryEntriesResponse, GlossaryEntry>
+            context,
         ApiFuture<ListGlossaryEntriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6615,7 +7263,7 @@ public class TranslationServiceClient implements BackgroundResource {
           ListGlossaryEntriesFixedSizeCollection> {
 
     private ListGlossaryEntriesFixedSizeCollection(
-        List<ListGlossaryEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListGlossaryEntriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6625,7 +7273,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListGlossaryEntriesFixedSizeCollection createCollection(
-        List<ListGlossaryEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListGlossaryEntriesPage> pages, int collectionSize) {
       return new ListGlossaryEntriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6658,8 +7306,8 @@ public class TranslationServiceClient implements BackgroundResource {
       extends AbstractPage<ListDatasetsRequest, ListDatasetsResponse, Dataset, ListDatasetsPage> {
 
     private ListDatasetsPage(
-        PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
-        ListDatasetsResponse response) {
+        @Nullable PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
+        @Nullable ListDatasetsResponse response) {
       super(context, response);
     }
 
@@ -6669,14 +7317,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListDatasetsPage createPage(
-        PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
-        ListDatasetsResponse response) {
+        @Nullable PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
+        @Nullable ListDatasetsResponse response) {
       return new ListDatasetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDatasetsPage> createPageAsync(
-        PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
+        @Nullable PageContext<ListDatasetsRequest, ListDatasetsResponse, Dataset> context,
         ApiFuture<ListDatasetsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6690,7 +7338,8 @@ public class TranslationServiceClient implements BackgroundResource {
           ListDatasetsPage,
           ListDatasetsFixedSizeCollection> {
 
-    private ListDatasetsFixedSizeCollection(List<ListDatasetsPage> pages, int collectionSize) {
+    private ListDatasetsFixedSizeCollection(
+        @Nullable List<ListDatasetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6700,7 +7349,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListDatasetsFixedSizeCollection createCollection(
-        List<ListDatasetsPage> pages, int collectionSize) {
+        @Nullable List<ListDatasetsPage> pages, int collectionSize) {
       return new ListDatasetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6739,10 +7388,11 @@ public class TranslationServiceClient implements BackgroundResource {
           ListAdaptiveMtDatasetsPage> {
 
     private ListAdaptiveMtDatasetsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAdaptiveMtDatasetsRequest, ListAdaptiveMtDatasetsResponse, AdaptiveMtDataset>
             context,
-        ListAdaptiveMtDatasetsResponse response) {
+        @Nullable ListAdaptiveMtDatasetsResponse response) {
       super(context, response);
     }
 
@@ -6752,16 +7402,18 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdaptiveMtDatasetsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAdaptiveMtDatasetsRequest, ListAdaptiveMtDatasetsResponse, AdaptiveMtDataset>
             context,
-        ListAdaptiveMtDatasetsResponse response) {
+        @Nullable ListAdaptiveMtDatasetsResponse response) {
       return new ListAdaptiveMtDatasetsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAdaptiveMtDatasetsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAdaptiveMtDatasetsRequest, ListAdaptiveMtDatasetsResponse, AdaptiveMtDataset>
             context,
         ApiFuture<ListAdaptiveMtDatasetsResponse> futureResponse) {
@@ -6778,7 +7430,7 @@ public class TranslationServiceClient implements BackgroundResource {
           ListAdaptiveMtDatasetsFixedSizeCollection> {
 
     private ListAdaptiveMtDatasetsFixedSizeCollection(
-        List<ListAdaptiveMtDatasetsPage> pages, int collectionSize) {
+        @Nullable List<ListAdaptiveMtDatasetsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6788,7 +7440,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdaptiveMtDatasetsFixedSizeCollection createCollection(
-        List<ListAdaptiveMtDatasetsPage> pages, int collectionSize) {
+        @Nullable List<ListAdaptiveMtDatasetsPage> pages, int collectionSize) {
       return new ListAdaptiveMtDatasetsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6826,9 +7478,10 @@ public class TranslationServiceClient implements BackgroundResource {
           ListAdaptiveMtFilesPage> {
 
     private ListAdaptiveMtFilesPage(
-        PageContext<ListAdaptiveMtFilesRequest, ListAdaptiveMtFilesResponse, AdaptiveMtFile>
+        @Nullable
+            PageContext<ListAdaptiveMtFilesRequest, ListAdaptiveMtFilesResponse, AdaptiveMtFile>
             context,
-        ListAdaptiveMtFilesResponse response) {
+        @Nullable ListAdaptiveMtFilesResponse response) {
       super(context, response);
     }
 
@@ -6838,15 +7491,17 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdaptiveMtFilesPage createPage(
-        PageContext<ListAdaptiveMtFilesRequest, ListAdaptiveMtFilesResponse, AdaptiveMtFile>
+        @Nullable
+            PageContext<ListAdaptiveMtFilesRequest, ListAdaptiveMtFilesResponse, AdaptiveMtFile>
             context,
-        ListAdaptiveMtFilesResponse response) {
+        @Nullable ListAdaptiveMtFilesResponse response) {
       return new ListAdaptiveMtFilesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAdaptiveMtFilesPage> createPageAsync(
-        PageContext<ListAdaptiveMtFilesRequest, ListAdaptiveMtFilesResponse, AdaptiveMtFile>
+        @Nullable
+            PageContext<ListAdaptiveMtFilesRequest, ListAdaptiveMtFilesResponse, AdaptiveMtFile>
             context,
         ApiFuture<ListAdaptiveMtFilesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -6862,7 +7517,7 @@ public class TranslationServiceClient implements BackgroundResource {
           ListAdaptiveMtFilesFixedSizeCollection> {
 
     private ListAdaptiveMtFilesFixedSizeCollection(
-        List<ListAdaptiveMtFilesPage> pages, int collectionSize) {
+        @Nullable List<ListAdaptiveMtFilesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6872,7 +7527,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdaptiveMtFilesFixedSizeCollection createCollection(
-        List<ListAdaptiveMtFilesPage> pages, int collectionSize) {
+        @Nullable List<ListAdaptiveMtFilesPage> pages, int collectionSize) {
       return new ListAdaptiveMtFilesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6911,10 +7566,11 @@ public class TranslationServiceClient implements BackgroundResource {
           ListAdaptiveMtSentencesPage> {
 
     private ListAdaptiveMtSentencesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAdaptiveMtSentencesRequest, ListAdaptiveMtSentencesResponse, AdaptiveMtSentence>
             context,
-        ListAdaptiveMtSentencesResponse response) {
+        @Nullable ListAdaptiveMtSentencesResponse response) {
       super(context, response);
     }
 
@@ -6924,16 +7580,18 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdaptiveMtSentencesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAdaptiveMtSentencesRequest, ListAdaptiveMtSentencesResponse, AdaptiveMtSentence>
             context,
-        ListAdaptiveMtSentencesResponse response) {
+        @Nullable ListAdaptiveMtSentencesResponse response) {
       return new ListAdaptiveMtSentencesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAdaptiveMtSentencesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListAdaptiveMtSentencesRequest, ListAdaptiveMtSentencesResponse, AdaptiveMtSentence>
             context,
         ApiFuture<ListAdaptiveMtSentencesResponse> futureResponse) {
@@ -6950,7 +7608,7 @@ public class TranslationServiceClient implements BackgroundResource {
           ListAdaptiveMtSentencesFixedSizeCollection> {
 
     private ListAdaptiveMtSentencesFixedSizeCollection(
-        List<ListAdaptiveMtSentencesPage> pages, int collectionSize) {
+        @Nullable List<ListAdaptiveMtSentencesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6960,7 +7618,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdaptiveMtSentencesFixedSizeCollection createCollection(
-        List<ListAdaptiveMtSentencesPage> pages, int collectionSize) {
+        @Nullable List<ListAdaptiveMtSentencesPage> pages, int collectionSize) {
       return new ListAdaptiveMtSentencesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6993,8 +7651,8 @@ public class TranslationServiceClient implements BackgroundResource {
       extends AbstractPage<ListExamplesRequest, ListExamplesResponse, Example, ListExamplesPage> {
 
     private ListExamplesPage(
-        PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
-        ListExamplesResponse response) {
+        @Nullable PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
+        @Nullable ListExamplesResponse response) {
       super(context, response);
     }
 
@@ -7004,14 +7662,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListExamplesPage createPage(
-        PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
-        ListExamplesResponse response) {
+        @Nullable PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
+        @Nullable ListExamplesResponse response) {
       return new ListExamplesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExamplesPage> createPageAsync(
-        PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
+        @Nullable PageContext<ListExamplesRequest, ListExamplesResponse, Example> context,
         ApiFuture<ListExamplesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7025,7 +7683,8 @@ public class TranslationServiceClient implements BackgroundResource {
           ListExamplesPage,
           ListExamplesFixedSizeCollection> {
 
-    private ListExamplesFixedSizeCollection(List<ListExamplesPage> pages, int collectionSize) {
+    private ListExamplesFixedSizeCollection(
+        @Nullable List<ListExamplesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7035,7 +7694,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListExamplesFixedSizeCollection createCollection(
-        List<ListExamplesPage> pages, int collectionSize) {
+        @Nullable List<ListExamplesPage> pages, int collectionSize) {
       return new ListExamplesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7066,8 +7725,8 @@ public class TranslationServiceClient implements BackgroundResource {
       extends AbstractPage<ListModelsRequest, ListModelsResponse, Model, ListModelsPage> {
 
     private ListModelsPage(
-        PageContext<ListModelsRequest, ListModelsResponse, Model> context,
-        ListModelsResponse response) {
+        @Nullable PageContext<ListModelsRequest, ListModelsResponse, Model> context,
+        @Nullable ListModelsResponse response) {
       super(context, response);
     }
 
@@ -7077,14 +7736,14 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelsPage createPage(
-        PageContext<ListModelsRequest, ListModelsResponse, Model> context,
-        ListModelsResponse response) {
+        @Nullable PageContext<ListModelsRequest, ListModelsResponse, Model> context,
+        @Nullable ListModelsResponse response) {
       return new ListModelsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListModelsPage> createPageAsync(
-        PageContext<ListModelsRequest, ListModelsResponse, Model> context,
+        @Nullable PageContext<ListModelsRequest, ListModelsResponse, Model> context,
         ApiFuture<ListModelsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7098,7 +7757,8 @@ public class TranslationServiceClient implements BackgroundResource {
           ListModelsPage,
           ListModelsFixedSizeCollection> {
 
-    private ListModelsFixedSizeCollection(List<ListModelsPage> pages, int collectionSize) {
+    private ListModelsFixedSizeCollection(
+        @Nullable List<ListModelsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7108,7 +7768,7 @@ public class TranslationServiceClient implements BackgroundResource {
 
     @Override
     protected ListModelsFixedSizeCollection createCollection(
-        List<ListModelsPage> pages, int collectionSize) {
+        @Nullable List<ListModelsPage> pages, int collectionSize) {
       return new ListModelsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
  *   AdUnitName name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]");
  *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -65,7 +66,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetAdUnit</td>
- *      <td><p> API to retrieve an AdUnit object.</td>
+ *      <td><p> Retrieves an `AdUnit` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -84,7 +85,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListAdUnits</td>
- *      <td><p> API to retrieve a list of AdUnit objects.</td>
+ *      <td><p> Lists `AdUnit` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -104,7 +105,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListAdUnitSizes</td>
- *      <td><p> API to retrieve a list of AdUnitSize objects.</td>
+ *      <td><p> Lists `AdUnitSize` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -124,7 +125,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateAdUnit</td>
- *      <td><p> API to create an `AdUnit` object.</td>
+ *      <td><p> Creates an `AdUnit` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -143,7 +144,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateAdUnit</td>
- *      <td><p> API to update an `AdUnit` object.</td>
+ *      <td><p> Updates an `AdUnit` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -161,7 +162,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateAdUnits</td>
- *      <td><p> API to batch create `AdUnit` objects.</td>
+ *      <td><p> Creates `AdUnit` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -177,7 +178,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateAdUnits</td>
- *      <td><p> API to batch update `AdUnit` objects.</td>
+ *      <td><p> Batch updates `AdUnit` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -193,7 +194,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchActivateAdUnits</td>
- *      <td><p> API to batch activate `AdUnit` objects.</td>
+ *      <td><p> Batch activates `AdUnit` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -253,8 +254,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AdUnitServiceSettings to
  * create(). For example:
@@ -266,12 +268,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdUnitServiceSettings adUnitServiceSettings =
  *     AdUnitServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create(adUnitServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adUnitServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -281,10 +286,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdUnitServiceSettings adUnitServiceSettings =
  *     AdUnitServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create(adUnitServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adUnitServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -292,7 +300,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AdUnitServiceClient implements BackgroundResource {
-  private final AdUnitServiceSettings settings;
+  private final @Nullable AdUnitServiceSettings settings;
   private final AdUnitServiceStub stub;
 
   /** Constructs an instance of AdUnitServiceClient with default settings. */
@@ -332,7 +340,7 @@ public class AdUnitServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AdUnitServiceSettings getSettings() {
+  public final @Nullable AdUnitServiceSettings getSettings() {
     return settings;
   }
 
@@ -342,7 +350,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an AdUnit object.
+   * Retrieves an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -351,7 +359,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   AdUnitName name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]");
    *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -362,7 +370,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    *     `networks/{network_code}/adUnits/{ad_unit_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AdUnit getAdUnit(AdUnitName name) {
+  public final AdUnit getAdUnit(@Nullable AdUnitName name) {
     GetAdUnitRequest request =
         GetAdUnitRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAdUnit(request);
@@ -370,7 +378,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an AdUnit object.
+   * Retrieves an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -379,7 +387,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]").toString();
    *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -397,7 +405,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an AdUnit object.
+   * Retrieves an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -406,7 +414,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   GetAdUnitRequest request =
    *       GetAdUnitRequest.newBuilder()
@@ -425,7 +433,13 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve an AdUnit object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdUnit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdUnitServiceSettings}.
+   *
+   * <p>Retrieves an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -434,7 +448,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   GetAdUnitRequest request =
    *       GetAdUnitRequest.newBuilder()
@@ -452,7 +466,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnit objects.
+   * Lists `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -461,7 +475,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (AdUnit element : adUnitServiceClient.listAdUnits(parent).iterateAll()) {
@@ -474,7 +488,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAdUnitsPagedResponse listAdUnits(NetworkName parent) {
+  public final ListAdUnitsPagedResponse listAdUnits(@Nullable NetworkName parent) {
     ListAdUnitsRequest request =
         ListAdUnitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -484,7 +498,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnit objects.
+   * Lists `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -493,7 +507,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (AdUnit element : adUnitServiceClient.listAdUnits(parent).iterateAll()) {
@@ -513,7 +527,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnit objects.
+   * Lists `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -522,7 +536,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitsRequest request =
    *       ListAdUnitsRequest.newBuilder()
@@ -548,7 +562,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnit objects.
+   * Lists `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -557,7 +571,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitsRequest request =
    *       ListAdUnitsRequest.newBuilder()
@@ -583,7 +597,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnit objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdUnits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Lists `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -592,7 +613,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitsRequest request =
    *       ListAdUnitsRequest.newBuilder()
@@ -624,7 +645,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnitSize objects.
+   * Lists `AdUnitSize` objects.
    *
    * <p>Sample code:
    *
@@ -633,7 +654,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (AdUnitSize element : adUnitServiceClient.listAdUnitSizes(parent).iterateAll()) {
@@ -646,7 +667,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAdUnitSizesPagedResponse listAdUnitSizes(NetworkName parent) {
+  public final ListAdUnitSizesPagedResponse listAdUnitSizes(@Nullable NetworkName parent) {
     ListAdUnitSizesRequest request =
         ListAdUnitSizesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -656,7 +677,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnitSize objects.
+   * Lists `AdUnitSize` objects.
    *
    * <p>Sample code:
    *
@@ -665,7 +686,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (AdUnitSize element : adUnitServiceClient.listAdUnitSizes(parent).iterateAll()) {
@@ -685,7 +706,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnitSize objects.
+   * Lists `AdUnitSize` objects.
    *
    * <p>Sample code:
    *
@@ -694,7 +715,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitSizesRequest request =
    *       ListAdUnitSizesRequest.newBuilder()
@@ -720,7 +741,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnitSize objects.
+   * Lists `AdUnitSize` objects.
    *
    * <p>Sample code:
    *
@@ -729,7 +750,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitSizesRequest request =
    *       ListAdUnitSizesRequest.newBuilder()
@@ -756,7 +777,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of AdUnitSize objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdUnitSizes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Lists `AdUnitSize` objects.
    *
    * <p>Sample code:
    *
@@ -765,7 +793,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   ListAdUnitSizesRequest request =
    *       ListAdUnitSizesRequest.newBuilder()
@@ -799,7 +827,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create an `AdUnit` object.
+   * Creates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -808,7 +836,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   AdUnit adUnit = AdUnit.newBuilder().build();
@@ -821,7 +849,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * @param adUnit Required. The `AdUnit` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final AdUnit createAdUnit(NetworkName parent, AdUnit adUnit) {
+  public final AdUnit createAdUnit(@Nullable NetworkName parent, AdUnit adUnit) {
     CreateAdUnitRequest request =
         CreateAdUnitRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -832,7 +860,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create an `AdUnit` object.
+   * Creates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -841,7 +869,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   AdUnit adUnit = AdUnit.newBuilder().build();
@@ -862,7 +890,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create an `AdUnit` object.
+   * Creates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -871,7 +899,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   CreateAdUnitRequest request =
    *       CreateAdUnitRequest.newBuilder()
@@ -891,7 +919,13 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create an `AdUnit` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAdUnit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdUnitServiceSettings}.
+   *
+   * <p>Creates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -900,7 +934,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   CreateAdUnitRequest request =
    *       CreateAdUnitRequest.newBuilder()
@@ -919,7 +953,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update an `AdUnit` object.
+   * Updates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -928,7 +962,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   AdUnit adUnit = AdUnit.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -950,7 +984,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update an `AdUnit` object.
+   * Updates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -959,7 +993,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   UpdateAdUnitRequest request =
    *       UpdateAdUnitRequest.newBuilder()
@@ -979,7 +1013,13 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update an `AdUnit` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAdUnit(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdUnitServiceSettings}.
+   *
+   * <p>Updates an `AdUnit` object.
    *
    * <p>Sample code:
    *
@@ -988,7 +1028,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   UpdateAdUnitRequest request =
    *       UpdateAdUnitRequest.newBuilder()
@@ -1007,7 +1047,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `AdUnit` objects.
+   * Creates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1016,7 +1056,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateAdUnitRequest> requests = new ArrayList<>();
@@ -1033,7 +1073,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateAdUnitsResponse batchCreateAdUnits(
-      NetworkName parent, List<CreateAdUnitRequest> requests) {
+      @Nullable NetworkName parent, List<CreateAdUnitRequest> requests) {
     BatchCreateAdUnitsRequest request =
         BatchCreateAdUnitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1044,7 +1084,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `AdUnit` objects.
+   * Creates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1053,7 +1093,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateAdUnitRequest> requests = new ArrayList<>();
@@ -1078,7 +1118,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `AdUnit` objects.
+   * Creates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1087,7 +1127,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchCreateAdUnitsRequest request =
    *       BatchCreateAdUnitsRequest.newBuilder()
@@ -1107,7 +1147,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `AdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateAdUnits(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Creates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1116,7 +1163,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchCreateAdUnitsRequest request =
    *       BatchCreateAdUnitsRequest.newBuilder()
@@ -1137,7 +1184,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `AdUnit` objects.
+   * Batch updates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1146,7 +1193,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateAdUnitRequest> requests = new ArrayList<>();
@@ -1163,7 +1210,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateAdUnitsResponse batchUpdateAdUnits(
-      NetworkName parent, List<UpdateAdUnitRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateAdUnitRequest> requests) {
     BatchUpdateAdUnitsRequest request =
         BatchUpdateAdUnitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1174,7 +1221,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `AdUnit` objects.
+   * Batch updates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1183,7 +1230,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateAdUnitRequest> requests = new ArrayList<>();
@@ -1208,7 +1255,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `AdUnit` objects.
+   * Batch updates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1217,7 +1264,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchUpdateAdUnitsRequest request =
    *       BatchUpdateAdUnitsRequest.newBuilder()
@@ -1237,7 +1284,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `AdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateAdUnits(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Batch updates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1246,7 +1300,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchUpdateAdUnitsRequest request =
    *       BatchUpdateAdUnitsRequest.newBuilder()
@@ -1267,7 +1321,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `AdUnit` objects.
+   * Batch activates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1276,7 +1330,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1291,7 +1345,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchActivateAdUnitsResponse batchActivateAdUnits(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchActivateAdUnitsRequest request =
         BatchActivateAdUnitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1302,7 +1356,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `AdUnit` objects.
+   * Batch activates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1311,7 +1365,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1334,7 +1388,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `AdUnit` objects.
+   * Batch activates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1343,7 +1397,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchActivateAdUnitsRequest request =
    *       BatchActivateAdUnitsRequest.newBuilder()
@@ -1364,7 +1418,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch activate `AdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchActivateAdUnits(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Batch activates `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1373,7 +1434,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchActivateAdUnitsRequest request =
    *       BatchActivateAdUnitsRequest.newBuilder()
@@ -1403,7 +1464,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1418,7 +1479,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateAdUnitsResponse batchDeactivateAdUnits(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchDeactivateAdUnitsRequest request =
         BatchDeactivateAdUnitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1438,7 +1499,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1470,7 +1531,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchDeactivateAdUnitsRequest request =
    *       BatchDeactivateAdUnitsRequest.newBuilder()
@@ -1491,7 +1552,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `AdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeactivateAdUnits(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Deactivates a list of `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1500,7 +1568,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchDeactivateAdUnitsRequest request =
    *       BatchDeactivateAdUnitsRequest.newBuilder()
@@ -1530,7 +1598,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1544,7 +1612,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchArchiveAdUnitsResponse batchArchiveAdUnits(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchArchiveAdUnitsRequest request =
         BatchArchiveAdUnitsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1564,7 +1632,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1594,7 +1662,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchArchiveAdUnitsRequest request =
    *       BatchArchiveAdUnitsRequest.newBuilder()
@@ -1614,7 +1682,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a list of `AdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchArchiveAdUnits(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdUnitServiceSettings}.
+   *
+   * <p>Archives a list of `AdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -1623,7 +1698,7 @@ public class AdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
    *   BatchArchiveAdUnitsRequest request =
    *       BatchArchiveAdUnitsRequest.newBuilder()
@@ -1698,8 +1773,8 @@ public class AdUnitServiceClient implements BackgroundResource {
       extends AbstractPage<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit, ListAdUnitsPage> {
 
     private ListAdUnitsPage(
-        PageContext<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit> context,
-        ListAdUnitsResponse response) {
+        @Nullable PageContext<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit> context,
+        @Nullable ListAdUnitsResponse response) {
       super(context, response);
     }
 
@@ -1709,14 +1784,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdUnitsPage createPage(
-        PageContext<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit> context,
-        ListAdUnitsResponse response) {
+        @Nullable PageContext<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit> context,
+        @Nullable ListAdUnitsResponse response) {
       return new ListAdUnitsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAdUnitsPage> createPageAsync(
-        PageContext<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit> context,
+        @Nullable PageContext<ListAdUnitsRequest, ListAdUnitsResponse, AdUnit> context,
         ApiFuture<ListAdUnitsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1730,7 +1805,8 @@ public class AdUnitServiceClient implements BackgroundResource {
           ListAdUnitsPage,
           ListAdUnitsFixedSizeCollection> {
 
-    private ListAdUnitsFixedSizeCollection(List<ListAdUnitsPage> pages, int collectionSize) {
+    private ListAdUnitsFixedSizeCollection(
+        @Nullable List<ListAdUnitsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1740,7 +1816,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdUnitsFixedSizeCollection createCollection(
-        List<ListAdUnitsPage> pages, int collectionSize) {
+        @Nullable List<ListAdUnitsPage> pages, int collectionSize) {
       return new ListAdUnitsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1774,8 +1850,8 @@ public class AdUnitServiceClient implements BackgroundResource {
           ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize, ListAdUnitSizesPage> {
 
     private ListAdUnitSizesPage(
-        PageContext<ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize> context,
-        ListAdUnitSizesResponse response) {
+        @Nullable PageContext<ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize> context,
+        @Nullable ListAdUnitSizesResponse response) {
       super(context, response);
     }
 
@@ -1785,14 +1861,14 @@ public class AdUnitServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdUnitSizesPage createPage(
-        PageContext<ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize> context,
-        ListAdUnitSizesResponse response) {
+        @Nullable PageContext<ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize> context,
+        @Nullable ListAdUnitSizesResponse response) {
       return new ListAdUnitSizesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAdUnitSizesPage> createPageAsync(
-        PageContext<ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize> context,
+        @Nullable PageContext<ListAdUnitSizesRequest, ListAdUnitSizesResponse, AdUnitSize> context,
         ApiFuture<ListAdUnitSizesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1807,7 +1883,7 @@ public class AdUnitServiceClient implements BackgroundResource {
           ListAdUnitSizesFixedSizeCollection> {
 
     private ListAdUnitSizesFixedSizeCollection(
-        List<ListAdUnitSizesPage> pages, int collectionSize) {
+        @Nullable List<ListAdUnitSizesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1817,7 +1893,7 @@ public class AdUnitServiceClient implements BackgroundResource {
 
     @Override
     protected ListAdUnitSizesFixedSizeCollection createCollection(
-        List<ListAdUnitSizesPage> pages, int collectionSize) {
+        @Nullable List<ListAdUnitSizesPage> pages, int collectionSize) {
       return new ListAdUnitSizesFixedSizeCollection(pages, collectionSize);
     }
   }

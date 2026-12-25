@@ -35,11 +35,12 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Represents an OAuth 2.0 token exchange request, as defined in <a
- * href="https://tools.ietf.org/html/rfc8693#section-2.1">RFC 8693, Section 2.1</a>.
+ * href="https://datatracker.ietf.org/doc/html/rfc8693#section-2.1">RFC 8693, Section 2.1</a>.
  *
  * <p>This class encapsulates the parameters necessary for making a token exchange request to Google
  * Security Token Service (STS). It includes the subject token, subject token type, optional
@@ -49,6 +50,7 @@ import javax.annotation.Nullable;
  * <p>Instances of this class are immutable. Use the {@link #newBuilder(String, String)} method to
  * create a new builder.
  */
+@NullMarked
 public final class StsTokenExchangeRequest {
   private static final String GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange";
 

@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -49,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
  *   FrameworkComplianceReportName name =
  *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -206,8 +207,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MonitoringSettings to
  * create(). For example:
@@ -219,12 +221,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MonitoringSettings monitoringSettings =
  *     MonitoringSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * monitoringClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -234,10 +239,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MonitoringSettings monitoringSettings =
  *     MonitoringSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * monitoringClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -248,9 +256,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MonitoringSettings monitoringSettings = MonitoringSettings.newHttpJsonBuilder().build();
  * MonitoringClient monitoringClient = MonitoringClient.create(monitoringSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * monitoringClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -258,7 +268,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MonitoringClient implements BackgroundResource {
-  private final MonitoringSettings settings;
+  private final @Nullable MonitoringSettings settings;
   private final MonitoringStub stub;
 
   /** Constructs an instance of MonitoringClient with default settings. */
@@ -296,7 +306,7 @@ public class MonitoringClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MonitoringSettings getSettings() {
+  public final @Nullable MonitoringSettings getSettings() {
     return settings;
   }
 
@@ -315,7 +325,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (FrameworkComplianceSummary element :
@@ -329,7 +339,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFrameworkComplianceSummariesPagedResponse listFrameworkComplianceSummaries(
-      FolderLocationName parent) {
+      @Nullable FolderLocationName parent) {
     ListFrameworkComplianceSummariesRequest request =
         ListFrameworkComplianceSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -348,7 +358,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FrameworkComplianceSummary element :
@@ -362,7 +372,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFrameworkComplianceSummariesPagedResponse listFrameworkComplianceSummaries(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListFrameworkComplianceSummariesRequest request =
         ListFrameworkComplianceSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -381,7 +391,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FrameworkComplianceSummary element :
@@ -395,7 +405,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFrameworkComplianceSummariesPagedResponse listFrameworkComplianceSummaries(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListFrameworkComplianceSummariesRequest request =
         ListFrameworkComplianceSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -414,7 +424,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FrameworkComplianceSummary element :
@@ -445,7 +455,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFrameworkComplianceSummariesRequest request =
    *       ListFrameworkComplianceSummariesRequest.newBuilder()
@@ -481,7 +491,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFrameworkComplianceSummariesRequest request =
    *       ListFrameworkComplianceSummariesRequest.newBuilder()
@@ -508,7 +518,14 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the framework compliance summary for a given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFrameworkComplianceSummaries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MonitoringSettings}.
+   *
+   * <p>Lists the framework compliance summary for a given scope.
    *
    * <p>Sample code:
    *
@@ -517,7 +534,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFrameworkComplianceSummariesRequest request =
    *       ListFrameworkComplianceSummariesRequest.newBuilder()
@@ -560,7 +577,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -572,7 +589,8 @@ public class MonitoringClient implements BackgroundResource {
    * @param parent Required. The parent scope for the framework overview page.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFindingSummariesPagedResponse listFindingSummaries(FolderLocationName parent) {
+  public final ListFindingSummariesPagedResponse listFindingSummaries(
+      @Nullable FolderLocationName parent) {
     ListFindingSummariesRequest request =
         ListFindingSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -591,7 +609,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -603,7 +621,8 @@ public class MonitoringClient implements BackgroundResource {
    * @param parent Required. The parent scope for the framework overview page.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFindingSummariesPagedResponse listFindingSummaries(LocationName parent) {
+  public final ListFindingSummariesPagedResponse listFindingSummaries(
+      @Nullable LocationName parent) {
     ListFindingSummariesRequest request =
         ListFindingSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -622,7 +641,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -635,7 +654,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFindingSummariesPagedResponse listFindingSummaries(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListFindingSummariesRequest request =
         ListFindingSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -654,7 +673,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FindingSummary element : monitoringClient.listFindingSummaries(parent).iterateAll()) {
@@ -683,7 +702,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFindingSummariesRequest request =
    *       ListFindingSummariesRequest.newBuilder()
@@ -718,7 +737,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFindingSummariesRequest request =
    *       ListFindingSummariesRequest.newBuilder()
@@ -744,7 +763,14 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the finding summary by category for a given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFindingSummaries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MonitoringSettings}.
+   *
+   * <p>Lists the finding summary by category for a given scope.
    *
    * <p>Sample code:
    *
@@ -753,7 +779,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListFindingSummariesRequest request =
    *       ListFindingSummariesRequest.newBuilder()
@@ -795,7 +821,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FrameworkComplianceReportName name =
    *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -808,7 +834,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FrameworkComplianceReport fetchFrameworkComplianceReport(
-      FrameworkComplianceReportName name) {
+      @Nullable FrameworkComplianceReportName name) {
     FetchFrameworkComplianceReportRequest request =
         FetchFrameworkComplianceReportRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -827,7 +853,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String name =
    *       FrameworkComplianceReportName.ofProjectLocationFrameworkComplianceReportName(
@@ -857,7 +883,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FetchFrameworkComplianceReportRequest request =
    *       FetchFrameworkComplianceReportRequest.newBuilder()
@@ -882,7 +908,14 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches the framework compliance report for a given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchFrameworkComplianceReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MonitoringSettings}.
+   *
+   * <p>Fetches the framework compliance report for a given scope.
    *
    * <p>Sample code:
    *
@@ -891,7 +924,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FetchFrameworkComplianceReportRequest request =
    *       FetchFrameworkComplianceReportRequest.newBuilder()
@@ -925,7 +958,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FrameworkComplianceReportName parent =
    *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -941,7 +974,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListControlComplianceSummariesPagedResponse listControlComplianceSummaries(
-      FrameworkComplianceReportName parent) {
+      @Nullable FrameworkComplianceReportName parent) {
     ListControlComplianceSummariesRequest request =
         ListControlComplianceSummariesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -960,7 +993,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String parent =
    *       FrameworkComplianceReportName.ofProjectLocationFrameworkComplianceReportName(
@@ -994,7 +1027,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListControlComplianceSummariesRequest request =
    *       ListControlComplianceSummariesRequest.newBuilder()
@@ -1033,7 +1066,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListControlComplianceSummariesRequest request =
    *       ListControlComplianceSummariesRequest.newBuilder()
@@ -1063,7 +1096,14 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the control compliance summary for a given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listControlComplianceSummaries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MonitoringSettings}.
+   *
+   * <p>Lists the control compliance summary for a given scope.
    *
    * <p>Sample code:
    *
@@ -1072,7 +1112,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListControlComplianceSummariesRequest request =
    *       ListControlComplianceSummariesRequest.newBuilder()
@@ -1118,7 +1158,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   FrameworkComplianceReportName name =
    *       FrameworkComplianceReportName.ofOrganizationLocationFrameworkComplianceReportName(
@@ -1134,7 +1174,7 @@ public class MonitoringClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final AggregateFrameworkComplianceReportResponse aggregateFrameworkComplianceReport(
-      FrameworkComplianceReportName name) {
+      @Nullable FrameworkComplianceReportName name) {
     AggregateFrameworkComplianceReportRequest request =
         AggregateFrameworkComplianceReportRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1153,7 +1193,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   String name =
    *       FrameworkComplianceReportName.ofProjectLocationFrameworkComplianceReportName(
@@ -1187,7 +1227,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   AggregateFrameworkComplianceReportRequest request =
    *       AggregateFrameworkComplianceReportRequest.newBuilder()
@@ -1213,7 +1253,14 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the aggregated compliance report over time for a given scope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * aggregateFrameworkComplianceReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MonitoringSettings}.
+   *
+   * <p>Gets the aggregated compliance report over time for a given scope.
    *
    * <p>Sample code:
    *
@@ -1222,7 +1269,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   AggregateFrameworkComplianceReportRequest request =
    *       AggregateFrameworkComplianceReportRequest.newBuilder()
@@ -1269,7 +1316,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1314,7 +1361,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1339,7 +1386,14 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MonitoringSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1360,7 +1414,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1399,7 +1453,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = monitoringClient.getLocation(request);
@@ -1415,7 +1469,13 @@ public class MonitoringClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MonitoringSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1424,7 +1484,7 @@ public class MonitoringClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MonitoringClient monitoringClient = MonitoringClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = monitoringClient.getLocationCallable().futureCall(request);
@@ -1505,12 +1565,13 @@ public class MonitoringClient implements BackgroundResource {
           ListFrameworkComplianceSummariesPage> {
 
     private ListFrameworkComplianceSummariesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFrameworkComplianceSummariesRequest,
                 ListFrameworkComplianceSummariesResponse,
                 FrameworkComplianceSummary>
             context,
-        ListFrameworkComplianceSummariesResponse response) {
+        @Nullable ListFrameworkComplianceSummariesResponse response) {
       super(context, response);
     }
 
@@ -1520,18 +1581,20 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListFrameworkComplianceSummariesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFrameworkComplianceSummariesRequest,
                 ListFrameworkComplianceSummariesResponse,
                 FrameworkComplianceSummary>
             context,
-        ListFrameworkComplianceSummariesResponse response) {
+        @Nullable ListFrameworkComplianceSummariesResponse response) {
       return new ListFrameworkComplianceSummariesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFrameworkComplianceSummariesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListFrameworkComplianceSummariesRequest,
                 ListFrameworkComplianceSummariesResponse,
                 FrameworkComplianceSummary>
@@ -1550,7 +1613,7 @@ public class MonitoringClient implements BackgroundResource {
           ListFrameworkComplianceSummariesFixedSizeCollection> {
 
     private ListFrameworkComplianceSummariesFixedSizeCollection(
-        List<ListFrameworkComplianceSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListFrameworkComplianceSummariesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1560,7 +1623,7 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListFrameworkComplianceSummariesFixedSizeCollection createCollection(
-        List<ListFrameworkComplianceSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListFrameworkComplianceSummariesPage> pages, int collectionSize) {
       return new ListFrameworkComplianceSummariesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1598,9 +1661,10 @@ public class MonitoringClient implements BackgroundResource {
           ListFindingSummariesPage> {
 
     private ListFindingSummariesPage(
-        PageContext<ListFindingSummariesRequest, ListFindingSummariesResponse, FindingSummary>
+        @Nullable
+            PageContext<ListFindingSummariesRequest, ListFindingSummariesResponse, FindingSummary>
             context,
-        ListFindingSummariesResponse response) {
+        @Nullable ListFindingSummariesResponse response) {
       super(context, response);
     }
 
@@ -1610,15 +1674,17 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListFindingSummariesPage createPage(
-        PageContext<ListFindingSummariesRequest, ListFindingSummariesResponse, FindingSummary>
+        @Nullable
+            PageContext<ListFindingSummariesRequest, ListFindingSummariesResponse, FindingSummary>
             context,
-        ListFindingSummariesResponse response) {
+        @Nullable ListFindingSummariesResponse response) {
       return new ListFindingSummariesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFindingSummariesPage> createPageAsync(
-        PageContext<ListFindingSummariesRequest, ListFindingSummariesResponse, FindingSummary>
+        @Nullable
+            PageContext<ListFindingSummariesRequest, ListFindingSummariesResponse, FindingSummary>
             context,
         ApiFuture<ListFindingSummariesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1634,7 +1700,7 @@ public class MonitoringClient implements BackgroundResource {
           ListFindingSummariesFixedSizeCollection> {
 
     private ListFindingSummariesFixedSizeCollection(
-        List<ListFindingSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListFindingSummariesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1644,7 +1710,7 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListFindingSummariesFixedSizeCollection createCollection(
-        List<ListFindingSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListFindingSummariesPage> pages, int collectionSize) {
       return new ListFindingSummariesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1686,12 +1752,13 @@ public class MonitoringClient implements BackgroundResource {
           ListControlComplianceSummariesPage> {
 
     private ListControlComplianceSummariesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListControlComplianceSummariesRequest,
                 ListControlComplianceSummariesResponse,
                 ControlComplianceSummary>
             context,
-        ListControlComplianceSummariesResponse response) {
+        @Nullable ListControlComplianceSummariesResponse response) {
       super(context, response);
     }
 
@@ -1701,18 +1768,20 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListControlComplianceSummariesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListControlComplianceSummariesRequest,
                 ListControlComplianceSummariesResponse,
                 ControlComplianceSummary>
             context,
-        ListControlComplianceSummariesResponse response) {
+        @Nullable ListControlComplianceSummariesResponse response) {
       return new ListControlComplianceSummariesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListControlComplianceSummariesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListControlComplianceSummariesRequest,
                 ListControlComplianceSummariesResponse,
                 ControlComplianceSummary>
@@ -1731,7 +1800,7 @@ public class MonitoringClient implements BackgroundResource {
           ListControlComplianceSummariesFixedSizeCollection> {
 
     private ListControlComplianceSummariesFixedSizeCollection(
-        List<ListControlComplianceSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListControlComplianceSummariesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1741,7 +1810,7 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListControlComplianceSummariesFixedSizeCollection createCollection(
-        List<ListControlComplianceSummariesPage> pages, int collectionSize) {
+        @Nullable List<ListControlComplianceSummariesPage> pages, int collectionSize) {
       return new ListControlComplianceSummariesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1775,8 +1844,8 @@ public class MonitoringClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1786,14 +1855,14 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1807,7 +1876,8 @@ public class MonitoringClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1817,7 +1887,7 @@ public class MonitoringClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

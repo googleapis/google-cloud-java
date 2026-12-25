@@ -36,10 +36,11 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
- * Service Description: Provides methods for handling AdReviewCenterAd objects.
+ * Service Description: Provides methods for handling `AdReviewCenterAd` objects.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -49,14 +50,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create()) {
  *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
- *   for (AdReviewCenterAd element :
- *       adReviewCenterAdServiceClient.searchAdReviewCenterAds(parent).iterateAll()) {
- *     // doThingsWith(element);
- *   }
+ *   FetchAdReviewCenterCustomLabelsResponse response =
+ *       adReviewCenterAdServiceClient.fetchAdReviewCenterCustomLabels(parent);
  * }
  * }</pre>
  *
@@ -73,7 +72,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> SearchAdReviewCenterAds</td>
- *      <td><p> API to search for AdReviewCenterAds.</td>
+ *      <td><p> Searches for AdReviewCenterAds.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -93,13 +92,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchAllowAdReviewCenterAds</td>
- *      <td><p> API to batch allow AdReviewCenterAds. This method supports partial success. Some operations may succeed while others fail. Callers should check the failedRequests field in the response to determine which operations failed.</td>
+ *      <td><p> Batch allows AdReviewCenterAds. This method supports partial success. Some operations may succeed while others fail. Callers should check the failedRequests field in the response to determine which operations failed.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> batchAllowAdReviewCenterAdsAsync(BatchAllowAdReviewCenterAdsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchAllowAdReviewCenterAdsAsync(WebPropertyName parent)
  *           <li><p> batchAllowAdReviewCenterAdsAsync(String parent)
@@ -113,13 +112,13 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchBlockAdReviewCenterAds</td>
- *      <td><p> API to batch block AdReviewCenterAds. This method supports partial success. Some operations may succeed while others fail. Callers should check the failedRequests field in the response to determine which operations failed.</td>
+ *      <td><p> Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may succeed while others fail. Callers should check the failedRequests field in the response to determine which operations failed.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> batchBlockAdReviewCenterAdsAsync(BatchBlockAdReviewCenterAdsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchBlockAdReviewCenterAdsAsync(WebPropertyName parent)
  *           <li><p> batchBlockAdReviewCenterAdsAsync(String parent)
@@ -131,13 +130,52 @@ import org.jspecify.annotations.NullMarked;
  *      </ul>
  *       </td>
  *    </tr>
+ *    <tr>
+ *      <td><p> FetchAdReviewCenterCustomLabels</td>
+ *      <td><p> Fetches all custom labels for a publisher. Custom labels can help you filter and find creatives with the associated label. For more information, see https://support.google.com/admanager/answer/13812863.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchAdReviewCenterCustomLabels(FetchAdReviewCenterCustomLabelsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchAdReviewCenterCustomLabels(WebPropertyName parent)
+ *           <li><p> fetchAdReviewCenterCustomLabels(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchAdReviewCenterCustomLabelsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchApplyAdReviewCenterCustomLabels</td>
+ *      <td><p> Performs batch apply on custom labels associated with Ad review center ads. Custom labels can help you filter and find creatives with the associated label. For more information, see https://support.google.com/admanager/answer/13812863.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchApplyAdReviewCenterCustomLabels(BatchApplyAdReviewCenterCustomLabelsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> batchApplyAdReviewCenterCustomLabels(WebPropertyName parent)
+ *           <li><p> batchApplyAdReviewCenterCustomLabels(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchApplyAdReviewCenterCustomLabelsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
  *  </table>
  *
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AdReviewCenterAdServiceSettings to create(). For example:
@@ -149,13 +187,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdReviewCenterAdServiceSettings adReviewCenterAdServiceSettings =
  *     AdReviewCenterAdServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create(adReviewCenterAdServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adReviewCenterAdServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -165,11 +206,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdReviewCenterAdServiceSettings adReviewCenterAdServiceSettings =
  *     AdReviewCenterAdServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create(adReviewCenterAdServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adReviewCenterAdServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -177,7 +221,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AdReviewCenterAdServiceClient implements BackgroundResource {
-  private final AdReviewCenterAdServiceSettings settings;
+  private final @Nullable AdReviewCenterAdServiceSettings settings;
   private final AdReviewCenterAdServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
 
@@ -221,7 +265,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AdReviewCenterAdServiceSettings getSettings() {
+  public final @Nullable AdReviewCenterAdServiceSettings getSettings() {
     return settings;
   }
 
@@ -239,7 +283,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to search for AdReviewCenterAds.
+   * Searches for AdReviewCenterAds.
    *
    * <p>Sample code:
    *
@@ -248,7 +292,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -271,7 +315,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final SearchAdReviewCenterAdsPagedResponse searchAdReviewCenterAds(
-      WebPropertyName parent) {
+      @Nullable WebPropertyName parent) {
     SearchAdReviewCenterAdsRequest request =
         SearchAdReviewCenterAdsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -281,7 +325,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to search for AdReviewCenterAds.
+   * Searches for AdReviewCenterAds.
    *
    * <p>Sample code:
    *
@@ -290,7 +334,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -320,7 +364,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to search for AdReviewCenterAds.
+   * Searches for AdReviewCenterAds.
    *
    * <p>Sample code:
    *
@@ -329,7 +373,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   SearchAdReviewCenterAdsRequest request =
@@ -338,9 +382,20 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
+   *           .addAllAdResponseId(new ArrayList<String>())
+   *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
+   *           .addAllLanguageCodes(new ArrayList<String>())
+   *           .addAllRegionCodes(new ArrayList<String>())
+   *           .addAllAdTypes(new ArrayList<ArcCreativeFormatEnum.ArcCreativeFormat>())
+   *           .addAllAdvertiserApps(new ArrayList<String>())
+   *           .addAllPublisherDomains(new ArrayList<String>())
+   *           .setNewInLastDays(575817221)
+   *           .addAllLabelIds(new ArrayList<String>())
    *           .build();
    *   for (AdReviewCenterAd element :
    *       adReviewCenterAdServiceClient.searchAdReviewCenterAds(request).iterateAll()) {
@@ -359,7 +414,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to search for AdReviewCenterAds.
+   * Searches for AdReviewCenterAds.
    *
    * <p>Sample code:
    *
@@ -368,7 +423,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   SearchAdReviewCenterAdsRequest request =
@@ -377,9 +432,20 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
+   *           .addAllAdResponseId(new ArrayList<String>())
+   *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
+   *           .addAllLanguageCodes(new ArrayList<String>())
+   *           .addAllRegionCodes(new ArrayList<String>())
+   *           .addAllAdTypes(new ArrayList<ArcCreativeFormatEnum.ArcCreativeFormat>())
+   *           .addAllAdvertiserApps(new ArrayList<String>())
+   *           .addAllPublisherDomains(new ArrayList<String>())
+   *           .setNewInLastDays(575817221)
+   *           .addAllLabelIds(new ArrayList<String>())
    *           .build();
    *   ApiFuture<AdReviewCenterAd> future =
    *       adReviewCenterAdServiceClient.searchAdReviewCenterAdsPagedCallable().futureCall(request);
@@ -397,7 +463,14 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to search for AdReviewCenterAds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAdReviewCenterAds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Searches for AdReviewCenterAds.
    *
    * <p>Sample code:
    *
@@ -406,7 +479,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   SearchAdReviewCenterAdsRequest request =
@@ -415,9 +488,20 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .addAllAdReviewCenterAdId(new ArrayList<String>())
+   *           .addAllAdReviewCenterAds(new ArrayList<String>())
    *           .setDateTimeRange(Interval.newBuilder().build())
    *           .addAllSearchText(new ArrayList<String>())
    *           .addAllBuyerAccountId(new ArrayList<Long>())
+   *           .addAllProgrammaticBuyers(new ArrayList<String>())
+   *           .addAllAdResponseId(new ArrayList<String>())
+   *           .addAllAdvertiserDisplayNames(new ArrayList<String>())
+   *           .addAllLanguageCodes(new ArrayList<String>())
+   *           .addAllRegionCodes(new ArrayList<String>())
+   *           .addAllAdTypes(new ArrayList<ArcCreativeFormatEnum.ArcCreativeFormat>())
+   *           .addAllAdvertiserApps(new ArrayList<String>())
+   *           .addAllPublisherDomains(new ArrayList<String>())
+   *           .setNewInLastDays(575817221)
+   *           .addAllLabelIds(new ArrayList<String>())
    *           .build();
    *   while (true) {
    *     SearchAdReviewCenterAdsResponse response =
@@ -442,9 +526,19 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch allow AdReviewCenterAds. This method supports partial success. Some operations may
+   * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -453,7 +547,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -471,11 +565,10 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchAllowAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
-      batchAllowAdReviewCenterAdsAsync(WebPropertyName parent) {
+      batchAllowAdReviewCenterAdsAsync(@Nullable WebPropertyName parent) {
     BatchAllowAdReviewCenterAdsRequest request =
         BatchAllowAdReviewCenterAdsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -485,9 +578,19 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch allow AdReviewCenterAds. This method supports partial success. Some operations may
+   * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -496,7 +599,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -514,7 +617,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchAllowAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -526,9 +628,19 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch allow AdReviewCenterAds. This method supports partial success. Some operations may
+   * Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -537,7 +649,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchAllowAdReviewCenterAdsRequest request =
@@ -551,7 +663,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchAllowAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -561,7 +672,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch allow AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchAllowAdReviewCenterAdsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -572,7 +692,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchAllowAdReviewCenterAdsRequest request =
@@ -600,7 +720,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch allow AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchAllowAdReviewCenterAdsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Batch allows AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -611,7 +740,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchAllowAdReviewCenterAdsRequest request =
@@ -633,9 +762,19 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch block AdReviewCenterAds. This method supports partial success. Some operations may
+   * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -644,7 +783,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -662,11 +801,10 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchBlockAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
-      batchBlockAdReviewCenterAdsAsync(WebPropertyName parent) {
+      batchBlockAdReviewCenterAdsAsync(@Nullable WebPropertyName parent) {
     BatchBlockAdReviewCenterAdsRequest request =
         BatchBlockAdReviewCenterAdsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -676,9 +814,19 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch block AdReviewCenterAds. This method supports partial success. Some operations may
+   * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -687,7 +835,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
@@ -705,7 +853,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    *     <p>`networks/{network_code}/webProperties/videoAndAudio`
    *     <p>`networks/{network_code}/webProperties/mobileApp`
    *     <p>`networks/{network_code}/webProperties/games`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchBlockAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -717,9 +864,19 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch block AdReviewCenterAds. This method supports partial success. Some operations may
+   * Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -728,7 +885,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchBlockAdReviewCenterAdsRequest request =
@@ -742,7 +899,6 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchBlockAdReviewCenterAdsResponse, BatchAdReviewCenterAdsOperationMetadata>
@@ -752,7 +908,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch block AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchBlockAdReviewCenterAdsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -763,7 +928,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchBlockAdReviewCenterAdsRequest request =
@@ -791,7 +956,16 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch block AdReviewCenterAds. This method supports partial success. Some operations may
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchBlockAdReviewCenterAdsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Batch blocks AdReviewCenterAds. This method supports partial success. Some operations may
    * succeed while others fail. Callers should check the failedRequests field in the response to
    * determine which operations failed.
    *
@@ -802,7 +976,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
    *     AdReviewCenterAdServiceClient.create()) {
    *   BatchBlockAdReviewCenterAdsRequest request =
@@ -820,6 +994,328 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
   public final UnaryCallable<BatchBlockAdReviewCenterAdsRequest, Operation>
       batchBlockAdReviewCenterAdsCallable() {
     return stub.batchBlockAdReviewCenterAdsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches all custom labels for a publisher. Custom labels can help you filter and find creatives
+   * with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
+   *   FetchAdReviewCenterCustomLabelsResponse response =
+   *       adReviewCenterAdServiceClient.fetchAdReviewCenterCustomLabels(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of AdReviewCenterAds custom
+   *     labels. Format: networks/{network_code}/webProperties/{web_property_code}
+   *     <p>Since a network can only have a single web property of each
+   *     `ExchangeSyndicationProduct`, you can use the `ExchangeSyndicationProduct` as an alias for
+   *     the web property code:
+   *     <p>`networks/{network_code}/webProperties/display`
+   *     <p>`networks/{network_code}/webProperties/videoAndAudio`
+   *     <p>`networks/{network_code}/webProperties/mobileApp`
+   *     <p>`networks/{network_code}/webProperties/games`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchAdReviewCenterCustomLabelsResponse fetchAdReviewCenterCustomLabels(
+      @Nullable WebPropertyName parent) {
+    FetchAdReviewCenterCustomLabelsRequest request =
+        FetchAdReviewCenterCustomLabelsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return fetchAdReviewCenterCustomLabels(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches all custom labels for a publisher. Custom labels can help you filter and find creatives
+   * with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
+   *   FetchAdReviewCenterCustomLabelsResponse response =
+   *       adReviewCenterAdServiceClient.fetchAdReviewCenterCustomLabels(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of AdReviewCenterAds custom
+   *     labels. Format: networks/{network_code}/webProperties/{web_property_code}
+   *     <p>Since a network can only have a single web property of each
+   *     `ExchangeSyndicationProduct`, you can use the `ExchangeSyndicationProduct` as an alias for
+   *     the web property code:
+   *     <p>`networks/{network_code}/webProperties/display`
+   *     <p>`networks/{network_code}/webProperties/videoAndAudio`
+   *     <p>`networks/{network_code}/webProperties/mobileApp`
+   *     <p>`networks/{network_code}/webProperties/games`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchAdReviewCenterCustomLabelsResponse fetchAdReviewCenterCustomLabels(
+      String parent) {
+    FetchAdReviewCenterCustomLabelsRequest request =
+        FetchAdReviewCenterCustomLabelsRequest.newBuilder().setParent(parent).build();
+    return fetchAdReviewCenterCustomLabels(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches all custom labels for a publisher. Custom labels can help you filter and find creatives
+   * with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   FetchAdReviewCenterCustomLabelsRequest request =
+   *       FetchAdReviewCenterCustomLabelsRequest.newBuilder()
+   *           .setParent(WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString())
+   *           .build();
+   *   FetchAdReviewCenterCustomLabelsResponse response =
+   *       adReviewCenterAdServiceClient.fetchAdReviewCenterCustomLabels(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchAdReviewCenterCustomLabelsResponse fetchAdReviewCenterCustomLabels(
+      FetchAdReviewCenterCustomLabelsRequest request) {
+    return fetchAdReviewCenterCustomLabelsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchAdReviewCenterCustomLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Fetches all custom labels for a publisher. Custom labels can help you filter and find
+   * creatives with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   FetchAdReviewCenterCustomLabelsRequest request =
+   *       FetchAdReviewCenterCustomLabelsRequest.newBuilder()
+   *           .setParent(WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString())
+   *           .build();
+   *   ApiFuture<FetchAdReviewCenterCustomLabelsResponse> future =
+   *       adReviewCenterAdServiceClient
+   *           .fetchAdReviewCenterCustomLabelsCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchAdReviewCenterCustomLabelsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchAdReviewCenterCustomLabelsRequest, FetchAdReviewCenterCustomLabelsResponse>
+      fetchAdReviewCenterCustomLabelsCallable() {
+    return stub.fetchAdReviewCenterCustomLabelsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Performs batch apply on custom labels associated with Ad review center ads. Custom labels can
+   * help you filter and find creatives with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
+   *   BatchApplyAdReviewCenterCustomLabelsResponse response =
+   *       adReviewCenterAdServiceClient.batchApplyAdReviewCenterCustomLabels(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of AdReviewCenterAds. Format:
+   *     networks/{network_code}/webProperties/{web_property_code}
+   *     <p>Since a network can only have a single web property of each
+   *     `ExchangeSyndicationProduct`, you can use the `ExchangeSyndicationProduct` as an alias for
+   *     the web property code:
+   *     <p>`networks/{network_code}/webProperties/display`
+   *     <p>`networks/{network_code}/webProperties/videoAndAudio`
+   *     <p>`networks/{network_code}/webProperties/mobileApp`
+   *     <p>`networks/{network_code}/webProperties/games`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApplyAdReviewCenterCustomLabelsResponse batchApplyAdReviewCenterCustomLabels(
+      @Nullable WebPropertyName parent) {
+    BatchApplyAdReviewCenterCustomLabelsRequest request =
+        BatchApplyAdReviewCenterCustomLabelsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return batchApplyAdReviewCenterCustomLabels(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Performs batch apply on custom labels associated with Ad review center ads. Custom labels can
+   * help you filter and find creatives with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   String parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString();
+   *   BatchApplyAdReviewCenterCustomLabelsResponse response =
+   *       adReviewCenterAdServiceClient.batchApplyAdReviewCenterCustomLabels(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The parent, which owns this collection of AdReviewCenterAds. Format:
+   *     networks/{network_code}/webProperties/{web_property_code}
+   *     <p>Since a network can only have a single web property of each
+   *     `ExchangeSyndicationProduct`, you can use the `ExchangeSyndicationProduct` as an alias for
+   *     the web property code:
+   *     <p>`networks/{network_code}/webProperties/display`
+   *     <p>`networks/{network_code}/webProperties/videoAndAudio`
+   *     <p>`networks/{network_code}/webProperties/mobileApp`
+   *     <p>`networks/{network_code}/webProperties/games`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApplyAdReviewCenterCustomLabelsResponse batchApplyAdReviewCenterCustomLabels(
+      String parent) {
+    BatchApplyAdReviewCenterCustomLabelsRequest request =
+        BatchApplyAdReviewCenterCustomLabelsRequest.newBuilder().setParent(parent).build();
+    return batchApplyAdReviewCenterCustomLabels(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Performs batch apply on custom labels associated with Ad review center ads. Custom labels can
+   * help you filter and find creatives with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   BatchApplyAdReviewCenterCustomLabelsRequest request =
+   *       BatchApplyAdReviewCenterCustomLabelsRequest.newBuilder()
+   *           .setParent(WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString())
+   *           .setAddLabels(
+   *               BatchApplyAdReviewCenterCustomLabelsRequest.BatchLabelAction.newBuilder().build())
+   *           .setRemoveLabels(
+   *               BatchApplyAdReviewCenterCustomLabelsRequest.BatchLabelAction.newBuilder().build())
+   *           .build();
+   *   BatchApplyAdReviewCenterCustomLabelsResponse response =
+   *       adReviewCenterAdServiceClient.batchApplyAdReviewCenterCustomLabels(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BatchApplyAdReviewCenterCustomLabelsResponse batchApplyAdReviewCenterCustomLabels(
+      BatchApplyAdReviewCenterCustomLabelsRequest request) {
+    return batchApplyAdReviewCenterCustomLabelsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchApplyAdReviewCenterCustomLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdReviewCenterAdServiceSettings}.
+   *
+   * <p>Performs batch apply on custom labels associated with Ad review center ads. Custom labels
+   * can help you filter and find creatives with the associated label. For more information, see
+   * https://support.google.com/admanager/answer/13812863.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
+   *     AdReviewCenterAdServiceClient.create()) {
+   *   BatchApplyAdReviewCenterCustomLabelsRequest request =
+   *       BatchApplyAdReviewCenterCustomLabelsRequest.newBuilder()
+   *           .setParent(WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]").toString())
+   *           .setAddLabels(
+   *               BatchApplyAdReviewCenterCustomLabelsRequest.BatchLabelAction.newBuilder().build())
+   *           .setRemoveLabels(
+   *               BatchApplyAdReviewCenterCustomLabelsRequest.BatchLabelAction.newBuilder().build())
+   *           .build();
+   *   ApiFuture<BatchApplyAdReviewCenterCustomLabelsResponse> future =
+   *       adReviewCenterAdServiceClient
+   *           .batchApplyAdReviewCenterCustomLabelsCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   BatchApplyAdReviewCenterCustomLabelsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          BatchApplyAdReviewCenterCustomLabelsRequest, BatchApplyAdReviewCenterCustomLabelsResponse>
+      batchApplyAdReviewCenterCustomLabelsCallable() {
+    return stub.batchApplyAdReviewCenterCustomLabelsCallable();
   }
 
   @Override
@@ -886,10 +1382,11 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
           SearchAdReviewCenterAdsPage> {
 
     private SearchAdReviewCenterAdsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchAdReviewCenterAdsRequest, SearchAdReviewCenterAdsResponse, AdReviewCenterAd>
             context,
-        SearchAdReviewCenterAdsResponse response) {
+        @Nullable SearchAdReviewCenterAdsResponse response) {
       super(context, response);
     }
 
@@ -899,16 +1396,18 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
     @Override
     protected SearchAdReviewCenterAdsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchAdReviewCenterAdsRequest, SearchAdReviewCenterAdsResponse, AdReviewCenterAd>
             context,
-        SearchAdReviewCenterAdsResponse response) {
+        @Nullable SearchAdReviewCenterAdsResponse response) {
       return new SearchAdReviewCenterAdsPage(context, response);
     }
 
     @Override
     public ApiFuture<SearchAdReviewCenterAdsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 SearchAdReviewCenterAdsRequest, SearchAdReviewCenterAdsResponse, AdReviewCenterAd>
             context,
         ApiFuture<SearchAdReviewCenterAdsResponse> futureResponse) {
@@ -925,7 +1424,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
           SearchAdReviewCenterAdsFixedSizeCollection> {
 
     private SearchAdReviewCenterAdsFixedSizeCollection(
-        List<SearchAdReviewCenterAdsPage> pages, int collectionSize) {
+        @Nullable List<SearchAdReviewCenterAdsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -935,7 +1434,7 @@ public class AdReviewCenterAdServiceClient implements BackgroundResource {
 
     @Override
     protected SearchAdReviewCenterAdsFixedSizeCollection createCollection(
-        List<SearchAdReviewCenterAdsPage> pages, int collectionSize) {
+        @Nullable List<SearchAdReviewCenterAdsPage> pages, int collectionSize) {
       return new SearchAdReviewCenterAdsFixedSizeCollection(pages, collectionSize);
     }
   }

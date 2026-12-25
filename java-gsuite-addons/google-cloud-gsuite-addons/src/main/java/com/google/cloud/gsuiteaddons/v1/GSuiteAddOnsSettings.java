@@ -36,6 +36,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,8 +53,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getAuthorization:
  *
  * <pre>{@code
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GSuiteAddOnsSettings.Builder gSuiteAddOnsSettingsBuilder = GSuiteAddOnsSettings.newBuilder();
  * gSuiteAddOnsSettingsBuilder
  *     .getAuthorizationSettings()
@@ -82,9 +83,8 @@ import org.jspecify.annotations.NullMarked;
  * GSuiteAddOnsSettings gSuiteAddOnsSettings = gSuiteAddOnsSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -135,6 +135,17 @@ public class GSuiteAddOnsSettings extends ClientSettings<GSuiteAddOnsSettings> {
   /** Returns the object with the settings used for calls to getInstallStatus. */
   public UnaryCallSettings<GetInstallStatusRequest, InstallStatus> getInstallStatusSettings() {
     return ((GSuiteAddOnsStubSettings) getStubSettings()).getInstallStatusSettings();
+  }
+
+  /** Returns the object with the settings used for calls to getChatAppConfig. */
+  public UnaryCallSettings<GetChatAppConfigRequest, ChatAppConfig> getChatAppConfigSettings() {
+    return ((GSuiteAddOnsStubSettings) getStubSettings()).getChatAppConfigSettings();
+  }
+
+  /** Returns the object with the settings used for calls to updateChatAppConfig. */
+  public UnaryCallSettings<UpdateChatAppConfigRequest, ChatAppConfig>
+      updateChatAppConfigSettings() {
+    return ((GSuiteAddOnsStubSettings) getStubSettings()).updateChatAppConfigSettings();
   }
 
   public static final GSuiteAddOnsSettings create(GSuiteAddOnsStubSettings stub)
@@ -193,7 +204,7 @@ public class GSuiteAddOnsSettings extends ClientSettings<GSuiteAddOnsSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -213,7 +224,7 @@ public class GSuiteAddOnsSettings extends ClientSettings<GSuiteAddOnsSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(GSuiteAddOnsStubSettings.newBuilder(clientContext));
     }
 
@@ -299,6 +310,18 @@ public class GSuiteAddOnsSettings extends ClientSettings<GSuiteAddOnsSettings> {
     public UnaryCallSettings.Builder<GetInstallStatusRequest, InstallStatus>
         getInstallStatusSettings() {
       return getStubSettingsBuilder().getInstallStatusSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to getChatAppConfig. */
+    public UnaryCallSettings.Builder<GetChatAppConfigRequest, ChatAppConfig>
+        getChatAppConfigSettings() {
+      return getStubSettingsBuilder().getChatAppConfigSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to updateChatAppConfig. */
+    public UnaryCallSettings.Builder<UpdateChatAppConfigRequest, ChatAppConfig>
+        updateChatAppConfigSettings() {
+      return getStubSettingsBuilder().updateChatAppConfigSettings();
     }
 
     @Override

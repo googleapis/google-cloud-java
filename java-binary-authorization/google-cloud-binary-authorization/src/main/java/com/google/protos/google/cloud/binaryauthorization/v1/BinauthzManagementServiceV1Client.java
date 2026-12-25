@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -54,7 +55,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
  *     BinauthzManagementServiceV1Client.create()) {
  *   PolicyName name = PolicyName.ofProjectName("[PROJECT]");
@@ -95,7 +96,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdatePolicy</td>
- *      <td><p> Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and returns a copy of the new [policy][google.cloud.binaryauthorization.v1.Policy]. A policy is always updated as a whole, to avoid race conditions with concurrent policy enforcement (or management!) requests. Returns NOT_FOUND if the project does not exist, INVALID_ARGUMENT if the request is malformed.</td>
+ *      <td><p> Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and returns a copy of the new [policy][google.cloud.binaryauthorization.v1.Policy]. A policy is always updated as a whole, to avoid race conditions with concurrent policy enforcement (or management!) requests. Returns `NOT_FOUND` if the project does not exist, `INVALID_ARGUMENT` if the request is malformed.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -113,7 +114,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateAttestor</td>
- *      <td><p> Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the project does not exist, INVALID_ARGUMENT if the request is malformed, ALREADY_EXISTS if the [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.</td>
+ *      <td><p> Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the project does not exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -132,7 +133,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetAttestor</td>
- *      <td><p> Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.</td>
+ *      <td><p> Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -151,7 +152,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateAttestor</td>
- *      <td><p> Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.</td>
+ *      <td><p> Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -169,7 +170,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListAttestors</td>
- *      <td><p> Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns INVALID_ARGUMENT if the project does not exist.</td>
+ *      <td><p> Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT` if the project does not exist.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -189,7 +190,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> DeleteAttestor</td>
- *      <td><p> Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.</td>
+ *      <td><p> Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -211,8 +212,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * BinauthzManagementServiceV1Settings to create(). For example:
@@ -224,13 +226,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BinauthzManagementServiceV1Settings binauthzManagementServiceV1Settings =
  *     BinauthzManagementServiceV1Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
  *     BinauthzManagementServiceV1Client.create(binauthzManagementServiceV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * binauthzManagementServiceV1Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -240,11 +245,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BinauthzManagementServiceV1Settings binauthzManagementServiceV1Settings =
  *     BinauthzManagementServiceV1Settings.newBuilder().setEndpoint(myEndpoint).build();
  * BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
  *     BinauthzManagementServiceV1Client.create(binauthzManagementServiceV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * binauthzManagementServiceV1Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -255,11 +263,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BinauthzManagementServiceV1Settings binauthzManagementServiceV1Settings =
  *     BinauthzManagementServiceV1Settings.newHttpJsonBuilder().build();
  * BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
  *     BinauthzManagementServiceV1Client.create(binauthzManagementServiceV1Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * binauthzManagementServiceV1Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -267,7 +277,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BinauthzManagementServiceV1Client implements BackgroundResource {
-  private final BinauthzManagementServiceV1Settings settings;
+  private final @Nullable BinauthzManagementServiceV1Settings settings;
   private final BinauthzManagementServiceV1Stub stub;
 
   /** Constructs an instance of BinauthzManagementServiceV1Client with default settings. */
@@ -310,7 +320,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BinauthzManagementServiceV1Settings getSettings() {
+  public final @Nullable BinauthzManagementServiceV1Settings getSettings() {
     return settings;
   }
 
@@ -335,7 +345,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   PolicyName name = PolicyName.ofProjectName("[PROJECT]");
@@ -348,7 +358,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    *     `projects/&#42;/policy`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Resources.Policy getPolicy(PolicyName name) {
+  public final Resources.Policy getPolicy(@Nullable PolicyName name) {
     Service.GetPolicyRequest request =
         Service.GetPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -373,7 +383,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   String name = PolicyName.ofProjectName("[PROJECT]").toString();
@@ -408,7 +418,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.GetPolicyRequest request =
@@ -428,7 +438,13 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * A [policy][google.cloud.binaryauthorization.v1.Policy] specifies the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>A [policy][google.cloud.binaryauthorization.v1.Policy] specifies the
    * [attestors][google.cloud.binaryauthorization.v1.Attestor] that must attest to a container
    * image, before the project is allowed to deploy that image. There is at most one policy per
    * project. All image admission requests are permitted if a project has no policy.
@@ -443,7 +459,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.GetPolicyRequest request =
@@ -466,8 +482,8 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and
    * returns a copy of the new [policy][google.cloud.binaryauthorization.v1.Policy]. A policy is
    * always updated as a whole, to avoid race conditions with concurrent policy enforcement (or
-   * management!) requests. Returns NOT_FOUND if the project does not exist, INVALID_ARGUMENT if the
-   * request is malformed.
+   * management!) requests. Returns `NOT_FOUND` if the project does not exist, `INVALID_ARGUMENT` if
+   * the request is malformed.
    *
    * <p>Sample code:
    *
@@ -476,7 +492,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Resources.Policy policy = Resources.Policy.newBuilder().build();
@@ -501,8 +517,8 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and
    * returns a copy of the new [policy][google.cloud.binaryauthorization.v1.Policy]. A policy is
    * always updated as a whole, to avoid race conditions with concurrent policy enforcement (or
-   * management!) requests. Returns NOT_FOUND if the project does not exist, INVALID_ARGUMENT if the
-   * request is malformed.
+   * management!) requests. Returns `NOT_FOUND` if the project does not exist, `INVALID_ARGUMENT` if
+   * the request is malformed.
    *
    * <p>Sample code:
    *
@@ -511,7 +527,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.UpdatePolicyRequest request =
@@ -531,11 +547,17 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Creates or updates a project's [policy][google.cloud.binaryauthorization.v1.Policy], and
    * returns a copy of the new [policy][google.cloud.binaryauthorization.v1.Policy]. A policy is
    * always updated as a whole, to avoid race conditions with concurrent policy enforcement (or
-   * management!) requests. Returns NOT_FOUND if the project does not exist, INVALID_ARGUMENT if the
-   * request is malformed.
+   * management!) requests. Returns `NOT_FOUND` if the project does not exist, `INVALID_ARGUMENT` if
+   * the request is malformed.
    *
    * <p>Sample code:
    *
@@ -544,7 +566,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.UpdatePolicyRequest request =
@@ -565,8 +587,8 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the
-   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the project
-   * does not exist, INVALID_ARGUMENT if the request is malformed, ALREADY_EXISTS if the
+   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
+   * project does not exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.
    *
    * <p>Sample code:
@@ -576,7 +598,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -597,7 +619,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Resources.Attestor createAttestor(
-      ProjectName parent, String attestorId, Resources.Attestor attestor) {
+      @Nullable ProjectName parent, String attestorId, Resources.Attestor attestor) {
     Service.CreateAttestorRequest request =
         Service.CreateAttestorRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -610,8 +632,8 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the
-   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the project
-   * does not exist, INVALID_ARGUMENT if the request is malformed, ALREADY_EXISTS if the
+   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
+   * project does not exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.
    *
    * <p>Sample code:
@@ -621,7 +643,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -655,8 +677,8 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the
-   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the project
-   * does not exist, INVALID_ARGUMENT if the request is malformed, ALREADY_EXISTS if the
+   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
+   * project does not exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.
    *
    * <p>Sample code:
@@ -666,7 +688,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.CreateAttestorRequest request =
@@ -688,9 +710,15 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of the
-   * new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the project
-   * does not exist, INVALID_ARGUMENT if the request is malformed, ALREADY_EXISTS if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Creates an [attestor][google.cloud.binaryauthorization.v1.Attestor], and returns a copy of
+   * the new [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
+   * project does not exist, `INVALID_ARGUMENT` if the request is malformed, `ALREADY_EXISTS` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] already exists.
    *
    * <p>Sample code:
@@ -700,7 +728,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.CreateAttestorRequest request =
@@ -723,7 +751,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -733,7 +761,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   AttestorName name = AttestorName.of("[PROJECT]", "[ATTESTOR]");
@@ -745,7 +773,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    *     to retrieve, in the format `projects/&#42;/attestors/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Resources.Attestor getAttestor(AttestorName name) {
+  public final Resources.Attestor getAttestor(@Nullable AttestorName name) {
     Service.GetAttestorRequest request =
         Service.GetAttestorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -755,7 +783,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -765,7 +793,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   String name = AttestorName.of("[PROJECT]", "[ATTESTOR]").toString();
@@ -785,7 +813,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -795,7 +823,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.GetAttestorRequest request =
@@ -815,7 +843,13 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Gets an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -825,7 +859,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.GetAttestorRequest request =
@@ -845,7 +879,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -855,7 +889,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Resources.Attestor attestor = Resources.Attestor.newBuilder().build();
@@ -877,7 +911,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -887,7 +921,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.UpdateAttestorRequest request =
@@ -907,8 +941,14 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
-   * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Updates an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if
+   * the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
    *
@@ -917,7 +957,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.UpdateAttestorRequest request =
@@ -938,7 +978,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns INVALID_ARGUMENT if
+   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT` if
    * the project does not exist.
    *
    * <p>Sample code:
@@ -948,7 +988,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -963,7 +1003,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    *     [attestors][google.cloud.binaryauthorization.v1.Attestor], in the format `projects/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAttestorsPagedResponse listAttestors(ProjectName parent) {
+  public final ListAttestorsPagedResponse listAttestors(@Nullable ProjectName parent) {
     Service.ListAttestorsRequest request =
         Service.ListAttestorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -973,7 +1013,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns INVALID_ARGUMENT if
+   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT` if
    * the project does not exist.
    *
    * <p>Sample code:
@@ -983,7 +1023,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -1006,7 +1046,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns INVALID_ARGUMENT if
+   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT` if
    * the project does not exist.
    *
    * <p>Sample code:
@@ -1016,7 +1056,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.ListAttestorsRequest request =
@@ -1041,7 +1081,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns INVALID_ARGUMENT if
+   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT` if
    * the project does not exist.
    *
    * <p>Sample code:
@@ -1051,7 +1091,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.ListAttestorsRequest request =
@@ -1076,8 +1116,15 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns INVALID_ARGUMENT if
-   * the project does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAttestors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Lists [attestors][google.cloud.binaryauthorization.v1.Attestor]. Returns `INVALID_ARGUMENT`
+   * if the project does not exist.
    *
    * <p>Sample code:
    *
@@ -1086,7 +1133,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.ListAttestorsRequest request =
@@ -1118,7 +1165,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -1128,7 +1175,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   AttestorName name = AttestorName.of("[PROJECT]", "[ATTESTOR]");
@@ -1140,7 +1187,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    *     to delete, in the format `projects/&#42;/attestors/&#42;`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAttestor(AttestorName name) {
+  public final void deleteAttestor(@Nullable AttestorName name) {
     Service.DeleteAttestorRequest request =
         Service.DeleteAttestorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1150,7 +1197,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -1160,7 +1207,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   String name = AttestorName.of("[PROJECT]", "[ATTESTOR]").toString();
@@ -1180,7 +1227,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
+   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if the
    * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
@@ -1190,7 +1237,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.DeleteAttestorRequest request =
@@ -1210,8 +1257,14 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns NOT_FOUND if the
-   * [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAttestor(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BinauthzManagementServiceV1Settings}.
+   *
+   * <p>Deletes an [attestor][google.cloud.binaryauthorization.v1.Attestor]. Returns `NOT_FOUND` if
+   * the [attestor][google.cloud.binaryauthorization.v1.Attestor] does not exist.
    *
    * <p>Sample code:
    *
@@ -1220,7 +1273,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
    *     BinauthzManagementServiceV1Client.create()) {
    *   Service.DeleteAttestorRequest request =
@@ -1301,9 +1354,11 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
           ListAttestorsPage> {
 
     private ListAttestorsPage(
-        PageContext<Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
+        @Nullable
+            PageContext<
+                Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
             context,
-        Service.ListAttestorsResponse response) {
+        Service.@Nullable ListAttestorsResponse response) {
       super(context, response);
     }
 
@@ -1313,15 +1368,19 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
     @Override
     protected ListAttestorsPage createPage(
-        PageContext<Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
+        @Nullable
+            PageContext<
+                Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
             context,
-        Service.ListAttestorsResponse response) {
+        Service.@Nullable ListAttestorsResponse response) {
       return new ListAttestorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAttestorsPage> createPageAsync(
-        PageContext<Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
+        @Nullable
+            PageContext<
+                Service.ListAttestorsRequest, Service.ListAttestorsResponse, Resources.Attestor>
             context,
         ApiFuture<Service.ListAttestorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1336,7 +1395,8 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
           ListAttestorsPage,
           ListAttestorsFixedSizeCollection> {
 
-    private ListAttestorsFixedSizeCollection(List<ListAttestorsPage> pages, int collectionSize) {
+    private ListAttestorsFixedSizeCollection(
+        @Nullable List<ListAttestorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1346,7 +1406,7 @@ public class BinauthzManagementServiceV1Client implements BackgroundResource {
 
     @Override
     protected ListAttestorsFixedSizeCollection createCollection(
-        List<ListAttestorsPage> pages, int collectionSize) {
+        @Nullable List<ListAttestorsPage> pages, int collectionSize) {
       return new ListAttestorsFixedSizeCollection(pages, collectionSize);
     }
   }

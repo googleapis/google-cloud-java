@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -39,7 +40,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
  *     PublicCertificateAuthorityServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -85,8 +86,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PublicCertificateAuthorityServiceSettings to create(). For example:
@@ -98,13 +100,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PublicCertificateAuthorityServiceSettings publicCertificateAuthorityServiceSettings =
  *     PublicCertificateAuthorityServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
  *     PublicCertificateAuthorityServiceClient.create(publicCertificateAuthorityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicCertificateAuthorityServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -114,11 +119,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PublicCertificateAuthorityServiceSettings publicCertificateAuthorityServiceSettings =
  *     PublicCertificateAuthorityServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
  *     PublicCertificateAuthorityServiceClient.create(publicCertificateAuthorityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicCertificateAuthorityServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -129,11 +137,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PublicCertificateAuthorityServiceSettings publicCertificateAuthorityServiceSettings =
  *     PublicCertificateAuthorityServiceSettings.newHttpJsonBuilder().build();
  * PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
  *     PublicCertificateAuthorityServiceClient.create(publicCertificateAuthorityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * publicCertificateAuthorityServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -141,7 +151,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class PublicCertificateAuthorityServiceClient implements BackgroundResource {
-  private final PublicCertificateAuthorityServiceSettings settings;
+  private final @Nullable PublicCertificateAuthorityServiceSettings settings;
   private final PublicCertificateAuthorityServiceStub stub;
 
   /** Constructs an instance of PublicCertificateAuthorityServiceClient with default settings. */
@@ -186,7 +196,7 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
     this.stub = stub;
   }
 
-  public final PublicCertificateAuthorityServiceSettings getSettings() {
+  public final @Nullable PublicCertificateAuthorityServiceSettings getSettings() {
     return settings;
   }
 
@@ -206,7 +216,7 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
    *     PublicCertificateAuthorityServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -227,7 +237,7 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ExternalAccountKey createExternalAccountKey(
-      LocationName parent, ExternalAccountKey externalAccountKey) {
+      @Nullable LocationName parent, ExternalAccountKey externalAccountKey) {
     CreateExternalAccountKeyRequest request =
         CreateExternalAccountKeyRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -248,7 +258,7 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
    *     PublicCertificateAuthorityServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -290,7 +300,7 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
    *     PublicCertificateAuthorityServiceClient.create()) {
    *   CreateExternalAccountKeyRequest request =
@@ -313,8 +323,15 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [ExternalAccountKey][google.cloud.security.publicca.v1.ExternalAccountKey] bound
-   * to the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createExternalAccountKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PublicCertificateAuthorityServiceSettings}.
+   *
+   * <p>Creates a new [ExternalAccountKey][google.cloud.security.publicca.v1.ExternalAccountKey]
+   * bound to the project.
    *
    * <p>Sample code:
    *
@@ -323,7 +340,7 @@ public class PublicCertificateAuthorityServiceClient implements BackgroundResour
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PublicCertificateAuthorityServiceClient publicCertificateAuthorityServiceClient =
    *     PublicCertificateAuthorityServiceClient.create()) {
    *   CreateExternalAccountKeyRequest request =

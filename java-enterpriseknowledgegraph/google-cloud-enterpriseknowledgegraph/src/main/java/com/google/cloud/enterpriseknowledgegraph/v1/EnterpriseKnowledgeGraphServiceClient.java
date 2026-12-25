@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -246,8 +247,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * EnterpriseKnowledgeGraphServiceSettings to create(). For example:
@@ -259,13 +261,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EnterpriseKnowledgeGraphServiceSettings enterpriseKnowledgeGraphServiceSettings =
  *     EnterpriseKnowledgeGraphServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create(enterpriseKnowledgeGraphServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * enterpriseKnowledgeGraphServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -275,11 +280,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EnterpriseKnowledgeGraphServiceSettings enterpriseKnowledgeGraphServiceSettings =
  *     EnterpriseKnowledgeGraphServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create(enterpriseKnowledgeGraphServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * enterpriseKnowledgeGraphServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -290,11 +298,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EnterpriseKnowledgeGraphServiceSettings enterpriseKnowledgeGraphServiceSettings =
  *     EnterpriseKnowledgeGraphServiceSettings.newHttpJsonBuilder().build();
  * EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create(enterpriseKnowledgeGraphServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * enterpriseKnowledgeGraphServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -302,7 +312,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource {
-  private final EnterpriseKnowledgeGraphServiceSettings settings;
+  private final @Nullable EnterpriseKnowledgeGraphServiceSettings settings;
   private final EnterpriseKnowledgeGraphServiceStub stub;
 
   /** Constructs an instance of EnterpriseKnowledgeGraphServiceClient with default settings. */
@@ -347,7 +357,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
     this.stub = stub;
   }
 
-  public final EnterpriseKnowledgeGraphServiceSettings getSettings() {
+  public final @Nullable EnterpriseKnowledgeGraphServiceSettings getSettings() {
     return settings;
   }
 
@@ -367,7 +377,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -385,7 +395,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EntityReconciliationJob createEntityReconciliationJob(
-      LocationName parent, EntityReconciliationJob entityReconciliationJob) {
+      @Nullable LocationName parent, EntityReconciliationJob entityReconciliationJob) {
     CreateEntityReconciliationJobRequest request =
         CreateEntityReconciliationJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -406,7 +416,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -445,7 +455,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CreateEntityReconciliationJobRequest request =
@@ -468,7 +478,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a EntityReconciliationJob. A EntityReconciliationJob once created will right away be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Creates a EntityReconciliationJob. A EntityReconciliationJob once created will right away be
    * attempted to start.
    *
    * <p>Sample code:
@@ -478,7 +495,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CreateEntityReconciliationJobRequest request =
@@ -511,7 +528,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   EntityReconciliationJobName name =
@@ -526,7 +543,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final EntityReconciliationJob getEntityReconciliationJob(
-      EntityReconciliationJobName name) {
+      @Nullable EntityReconciliationJobName name) {
     GetEntityReconciliationJobRequest request =
         GetEntityReconciliationJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -545,7 +562,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String name =
@@ -577,7 +594,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   GetEntityReconciliationJobRequest request =
@@ -602,7 +619,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a EntityReconciliationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Gets a EntityReconciliationJob.
    *
    * <p>Sample code:
    *
@@ -611,7 +635,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   GetEntityReconciliationJobRequest request =
@@ -646,7 +670,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -662,7 +686,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListEntityReconciliationJobsPagedResponse listEntityReconciliationJobs(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListEntityReconciliationJobsRequest request =
         ListEntityReconciliationJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -681,7 +705,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -714,7 +738,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   ListEntityReconciliationJobsRequest request =
@@ -752,7 +776,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   ListEntityReconciliationJobsRequest request =
@@ -781,7 +805,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Entity Reconciliation Jobs.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntityReconciliationJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Lists Entity Reconciliation Jobs.
    *
    * <p>Sample code:
    *
@@ -790,7 +821,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   ListEntityReconciliationJobsRequest request =
@@ -835,7 +866,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   EntityReconciliationJobName name =
@@ -848,7 +879,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    *     `projects/{project}/locations/{location}/entityReconciliationJobs/{entity_reconciliation_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void cancelEntityReconciliationJob(EntityReconciliationJobName name) {
+  public final void cancelEntityReconciliationJob(@Nullable EntityReconciliationJobName name) {
     CancelEntityReconciliationJobRequest request =
         CancelEntityReconciliationJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -867,7 +898,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String name =
@@ -898,7 +929,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CancelEntityReconciliationJobRequest request =
@@ -921,7 +952,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a EntityReconciliationJob. Success of cancellation is not guaranteed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * cancelEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Cancels a EntityReconciliationJob. Success of cancellation is not guaranteed.
    *
    * <p>Sample code:
    *
@@ -930,7 +968,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CancelEntityReconciliationJobRequest request =
@@ -966,7 +1004,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   EntityReconciliationJobName name =
@@ -979,7 +1017,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    *     `projects/{project}/locations/{location}/entityReconciliationJobs/{entity_reconciliation_job}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteEntityReconciliationJob(EntityReconciliationJobName name) {
+  public final void deleteEntityReconciliationJob(@Nullable EntityReconciliationJobName name) {
     DeleteEntityReconciliationJobRequest request =
         DeleteEntityReconciliationJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -999,7 +1037,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String name =
@@ -1031,7 +1069,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   DeleteEntityReconciliationJobRequest request =
@@ -1054,7 +1092,14 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a EntityReconciliationJob. It only deletes the job when the job state is in FAILED,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteEntityReconciliationJob(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Deletes a EntityReconciliationJob. It only deletes the job when the job state is in FAILED,
    * SUCCEEDED, and CANCELLED.
    *
    * <p>Sample code:
@@ -1064,7 +1109,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   DeleteEntityReconciliationJobRequest request =
@@ -1099,7 +1144,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1113,7 +1158,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @param ids Required. The list of entity ids to be used for lookup.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LookupResponse lookup(LocationName parent, List<String> ids) {
+  public final LookupResponse lookup(@Nullable LocationName parent, List<String> ids) {
     LookupRequest request =
         LookupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1133,7 +1178,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1163,7 +1208,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupRequest request =
@@ -1185,7 +1230,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finds the Cloud KG entities with CKG ID(s).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookup(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Finds the Cloud KG entities with CKG ID(s).
    *
    * <p>Sample code:
    *
@@ -1194,7 +1245,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupRequest request =
@@ -1225,7 +1276,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1239,7 +1290,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @param query Required. The literal query string for search.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SearchResponse search(LocationName parent, String query) {
+  public final SearchResponse search(@Nullable LocationName parent, String query) {
     SearchRequest request =
         SearchRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1259,7 +1310,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1289,7 +1340,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchRequest request =
@@ -1313,7 +1364,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches the Cloud KG entities with entity name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code search(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Searches the Cloud KG entities with entity name.
    *
    * <p>Sample code:
    *
@@ -1322,7 +1379,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchRequest request =
@@ -1355,7 +1412,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1370,7 +1427,8 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @param ids Required. The list of entity ids to be used for lookup.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final LookupPublicKgResponse lookupPublicKg(LocationName parent, List<String> ids) {
+  public final LookupPublicKgResponse lookupPublicKg(
+      @Nullable LocationName parent, List<String> ids) {
     LookupPublicKgRequest request =
         LookupPublicKgRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1390,7 +1448,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1422,7 +1480,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupPublicKgRequest request =
@@ -1445,7 +1503,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finds the public KG entities with public KG ID(s).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupPublicKg(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Finds the public KG entities with public KG ID(s).
    *
    * <p>Sample code:
    *
@@ -1454,7 +1518,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupPublicKgRequest request =
@@ -1486,7 +1550,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1501,7 +1565,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * @param query Required. The literal query string for search.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final SearchPublicKgResponse searchPublicKg(LocationName parent, String query) {
+  public final SearchPublicKgResponse searchPublicKg(@Nullable LocationName parent, String query) {
     SearchPublicKgRequest request =
         SearchPublicKgRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1521,7 +1585,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1553,7 +1617,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchPublicKgRequest request =
@@ -1578,7 +1642,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches the public KG entities with entity name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchPublicKg(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EnterpriseKnowledgeGraphServiceSettings}.
+   *
+   * <p>Searches the public KG entities with entity name.
    *
    * <p>Sample code:
    *
@@ -1587,7 +1657,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchPublicKgRequest request =
@@ -1677,12 +1747,13 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
           ListEntityReconciliationJobsPage> {
 
     private ListEntityReconciliationJobsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEntityReconciliationJobsRequest,
                 ListEntityReconciliationJobsResponse,
                 EntityReconciliationJob>
             context,
-        ListEntityReconciliationJobsResponse response) {
+        @Nullable ListEntityReconciliationJobsResponse response) {
       super(context, response);
     }
 
@@ -1692,18 +1763,20 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
     @Override
     protected ListEntityReconciliationJobsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEntityReconciliationJobsRequest,
                 ListEntityReconciliationJobsResponse,
                 EntityReconciliationJob>
             context,
-        ListEntityReconciliationJobsResponse response) {
+        @Nullable ListEntityReconciliationJobsResponse response) {
       return new ListEntityReconciliationJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEntityReconciliationJobsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEntityReconciliationJobsRequest,
                 ListEntityReconciliationJobsResponse,
                 EntityReconciliationJob>
@@ -1722,7 +1795,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
           ListEntityReconciliationJobsFixedSizeCollection> {
 
     private ListEntityReconciliationJobsFixedSizeCollection(
-        List<ListEntityReconciliationJobsPage> pages, int collectionSize) {
+        @Nullable List<ListEntityReconciliationJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1732,7 +1805,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
 
     @Override
     protected ListEntityReconciliationJobsFixedSizeCollection createCollection(
-        List<ListEntityReconciliationJobsPage> pages, int collectionSize) {
+        @Nullable List<ListEntityReconciliationJobsPage> pages, int collectionSize) {
       return new ListEntityReconciliationJobsFixedSizeCollection(pages, collectionSize);
     }
   }

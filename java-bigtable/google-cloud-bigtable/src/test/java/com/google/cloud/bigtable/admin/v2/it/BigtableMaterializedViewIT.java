@@ -32,9 +32,11 @@ import com.google.cloud.bigtable.admin.v2.models.UpdateMaterializedViewRequest;
 import com.google.cloud.bigtable.test_helpers.env.EmulatorEnv;
 import com.google.cloud.bigtable.test_helpers.env.PrefixGenerator;
 import com.google.cloud.bigtable.test_helpers.env.TestEnvRule;
+import com.google.common.truth.Correspondence;
 import io.grpc.StatusRuntimeException;
 import java.io.IOException;
 import java.util.List;
+import java.util.Objects;
 import java.util.logging.Logger;
 import org.junit.After;
 import org.junit.Before;
@@ -51,7 +53,21 @@ public class BigtableMaterializedViewIT {
   @ClassRule public static final TestEnvRule testEnvRule = new TestEnvRule();
   @Rule public final PrefixGenerator prefixGenerator = new PrefixGenerator();
   private static final Logger LOGGER = Logger.getLogger(BigtableMaterializedViewIT.class.getName());
-  private static final long[] BACKOFF_DURATION = {2, 4, 8, 16, 32, 64, 128, 256, 512, 1024};
+  // Poll for the delete to propagate. A fixed short interval rather than a doubling backoff:
+  // the resource normally disappears within seconds, and a doubling backoff would keep
+  // sleeping for minutes past that point.
+  private static final long DELETE_POLL_INTERVAL_SECONDS = 2;
+  private static final int DELETE_POLL_ATTEMPTS = 60;
+  private static final Correspondence<MaterializedView, MaterializedView>
+      MATERIALIZED_VIEW_CORRESPONDENCE =
+          Correspondence.from(
+              (MaterializedView actual, MaterializedView expected) ->
+                  actual != null
+                      && expected != null
+                      && Objects.equals(actual.getId(), expected.getId())
+                      && actual.isDeletionProtected() == expected.isDeletionProtected()
+                      && Objects.equals(actual.getQuery(), expected.getQuery()),
+              "has same id, deletionProtection, and query as");
 
   private BigtableInstanceAdminClient client;
   private Table testTable;
@@ -126,6 +142,7 @@ public class BigtableMaterializedViewIT {
       List<MaterializedView> response = client.listMaterializedViews(instanceId);
       assertWithMessage("Got wrong materialized view Ids in listMaterializedViews")
           .that(response)
+          .comparingElementsUsing(MATERIALIZED_VIEW_CORRESPONDENCE)
           .contains(materializedView);
     } finally {
       client.deleteMaterializedView(instanceId, materializedViewId);
@@ -166,15 +183,11 @@ public class BigtableMaterializedViewIT {
     // Now we should be able to successfully delete the MaterializedView.
     client.deleteMaterializedView(instanceId, materializedViewId);
     try {
-      for (int i = 0; i < BACKOFF_DURATION.length; i++) {
+      for (int i = 0; i < DELETE_POLL_ATTEMPTS; i++) {
         client.getMaterializedView(instanceId, materializedViewId);
 
-        LOGGER.info(
-            "Wait for "
-                + BACKOFF_DURATION[i]
-                + " seconds for deleting materialized view "
-                + materializedViewId);
-        Thread.sleep(BACKOFF_DURATION[i] * 1000);
+        LOGGER.info("Waiting for materialized view " + materializedViewId + " to be deleted");
+        Thread.sleep(DELETE_POLL_INTERVAL_SECONDS * 1000);
       }
       fail("MaterializedView was not deleted.");
     } catch (NotFoundException e) {

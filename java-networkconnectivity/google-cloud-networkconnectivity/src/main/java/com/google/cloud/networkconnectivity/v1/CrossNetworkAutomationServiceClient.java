@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
  *     CrossNetworkAutomationServiceClient.create()) {
  *   ServiceConnectionMapName name =
@@ -128,7 +129,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createServiceConnectionMapAsync(CreateServiceConnectionMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceConnectionMapAsync(LocationName parent, ServiceConnectionMap serviceConnectionMap, String serviceConnectionMapId)
  *           <li><p> createServiceConnectionMapAsync(String parent, ServiceConnectionMap serviceConnectionMap, String serviceConnectionMapId)
@@ -148,7 +149,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateServiceConnectionMapAsync(UpdateServiceConnectionMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceConnectionMapAsync(ServiceConnectionMap serviceConnectionMap, FieldMask updateMask)
  *      </ul>
@@ -167,7 +168,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteServiceConnectionMapAsync(DeleteServiceConnectionMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceConnectionMapAsync(ServiceConnectionMapName name)
  *           <li><p> deleteServiceConnectionMapAsync(String name)
@@ -226,7 +227,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createServiceConnectionPolicyAsync(CreateServiceConnectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceConnectionPolicyAsync(LocationName parent, ServiceConnectionPolicy serviceConnectionPolicy, String serviceConnectionPolicyId)
  *           <li><p> createServiceConnectionPolicyAsync(String parent, ServiceConnectionPolicy serviceConnectionPolicy, String serviceConnectionPolicyId)
@@ -246,7 +247,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateServiceConnectionPolicyAsync(UpdateServiceConnectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceConnectionPolicyAsync(ServiceConnectionPolicy serviceConnectionPolicy, FieldMask updateMask)
  *      </ul>
@@ -265,7 +266,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteServiceConnectionPolicyAsync(DeleteServiceConnectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceConnectionPolicyAsync(ServiceConnectionPolicyName name)
  *           <li><p> deleteServiceConnectionPolicyAsync(String name)
@@ -324,7 +325,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateServiceClassAsync(UpdateServiceClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateServiceClassAsync(ServiceClass serviceClass, FieldMask updateMask)
  *      </ul>
@@ -343,7 +344,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteServiceClassAsync(DeleteServiceClassRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceClassAsync(ServiceClassName name)
  *           <li><p> deleteServiceClassAsync(String name)
@@ -402,7 +403,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createServiceConnectionTokenAsync(CreateServiceConnectionTokenRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceConnectionTokenAsync(LocationName parent, ServiceConnectionToken serviceConnectionToken, String serviceConnectionTokenId)
  *           <li><p> createServiceConnectionTokenAsync(String parent, ServiceConnectionToken serviceConnectionToken, String serviceConnectionTokenId)
@@ -422,7 +423,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteServiceConnectionTokenAsync(DeleteServiceConnectionTokenRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceConnectionTokenAsync(ServiceConnectionTokenName name)
  *           <li><p> deleteServiceConnectionTokenAsync(String name)
@@ -512,8 +513,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CrossNetworkAutomationServiceSettings to create(). For example:
@@ -525,13 +527,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CrossNetworkAutomationServiceSettings crossNetworkAutomationServiceSettings =
  *     CrossNetworkAutomationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
  *     CrossNetworkAutomationServiceClient.create(crossNetworkAutomationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * crossNetworkAutomationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -541,11 +546,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CrossNetworkAutomationServiceSettings crossNetworkAutomationServiceSettings =
  *     CrossNetworkAutomationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
  *     CrossNetworkAutomationServiceClient.create(crossNetworkAutomationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * crossNetworkAutomationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -553,7 +561,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CrossNetworkAutomationServiceClient implements BackgroundResource {
-  private final CrossNetworkAutomationServiceSettings settings;
+  private final @Nullable CrossNetworkAutomationServiceSettings settings;
   private final CrossNetworkAutomationServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -600,7 +608,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final CrossNetworkAutomationServiceSettings getSettings() {
+  public final @Nullable CrossNetworkAutomationServiceSettings getSettings() {
     return settings;
   }
 
@@ -627,7 +635,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -642,7 +650,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListServiceConnectionMapsPagedResponse listServiceConnectionMaps(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListServiceConnectionMapsRequest request =
         ListServiceConnectionMapsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -661,7 +669,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -692,7 +700,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionMapsRequest request =
@@ -729,7 +737,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionMapsRequest request =
@@ -759,7 +767,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ServiceConnectionMaps in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServiceConnectionMaps(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Lists ServiceConnectionMaps in a given project and location.
    *
    * <p>Sample code:
    *
@@ -768,7 +783,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionMapsRequest request =
@@ -811,7 +826,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionMapName name =
@@ -824,7 +839,8 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @param name Required. Name of the ServiceConnectionMap to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ServiceConnectionMap getServiceConnectionMap(ServiceConnectionMapName name) {
+  public final ServiceConnectionMap getServiceConnectionMap(
+      @Nullable ServiceConnectionMapName name) {
     GetServiceConnectionMapRequest request =
         GetServiceConnectionMapRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -843,7 +859,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -874,7 +890,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionMapRequest request =
@@ -898,7 +914,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ServiceConnectionMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceConnectionMap(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Gets details of a single ServiceConnectionMap.
    *
    * <p>Sample code:
    *
@@ -907,7 +930,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionMapRequest request =
@@ -932,6 +955,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionMap in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -939,7 +972,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -959,11 +992,10 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     '[...]/projects/p/locations/l/serviceConnectionMaps/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location. If one is not
    *     provided, one will be generated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionMap, OperationMetadata>
       createServiceConnectionMapAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           ServiceConnectionMap serviceConnectionMap,
           String serviceConnectionMapId) {
     CreateServiceConnectionMapRequest request =
@@ -979,6 +1011,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionMap in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -986,7 +1028,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1006,7 +1048,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     '[...]/projects/p/locations/l/serviceConnectionMaps/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location. If one is not
    *     provided, one will be generated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionMap, OperationMetadata>
       createServiceConnectionMapAsync(
@@ -1024,6 +1065,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionMap in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1031,7 +1082,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionMapRequest request =
@@ -1047,7 +1098,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionMap, OperationMetadata>
       createServiceConnectionMapAsync(CreateServiceConnectionMapRequest request) {
@@ -1056,7 +1106,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ServiceConnectionMap in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createServiceConnectionMapAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new ServiceConnectionMap in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1065,7 +1125,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionMapRequest request =
@@ -1092,7 +1152,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ServiceConnectionMap in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createServiceConnectionMapAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Creates a new ServiceConnectionMap in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1101,7 +1170,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionMapRequest request =
@@ -1129,6 +1198,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single ServiceConnectionMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1136,7 +1215,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionMap serviceConnectionMap = ServiceConnectionMap.newBuilder().build();
@@ -1153,7 +1232,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     ServiceConnectionMap resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionMap, OperationMetadata>
       updateServiceConnectionMapAsync(
@@ -1170,6 +1248,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single ServiceConnectionMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1177,7 +1265,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionMapRequest request =
@@ -1192,7 +1280,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionMap, OperationMetadata>
       updateServiceConnectionMapAsync(UpdateServiceConnectionMapRequest request) {
@@ -1201,7 +1288,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ServiceConnectionMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateServiceConnectionMapAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single ServiceConnectionMap.
    *
    * <p>Sample code:
    *
@@ -1210,7 +1307,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionMapRequest request =
@@ -1236,7 +1333,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ServiceConnectionMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateServiceConnectionMapAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Updates the parameters of a single ServiceConnectionMap.
    *
    * <p>Sample code:
    *
@@ -1245,7 +1351,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionMapRequest request =
@@ -1272,6 +1378,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1279,7 +1395,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionMapName name =
@@ -1289,10 +1405,9 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceConnectionMap to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionMapAsync(
-      ServiceConnectionMapName name) {
+      @Nullable ServiceConnectionMapName name) {
     DeleteServiceConnectionMapRequest request =
         DeleteServiceConnectionMapRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1304,6 +1419,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1311,7 +1436,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -1322,7 +1447,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceConnectionMap to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionMapAsync(
       String name) {
@@ -1335,6 +1459,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionMap.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1342,7 +1476,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionMapRequest request =
@@ -1358,7 +1492,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionMapAsync(
       DeleteServiceConnectionMapRequest request) {
@@ -1367,7 +1500,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceConnectionMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteServiceConnectionMapAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single ServiceConnectionMap.
    *
    * <p>Sample code:
    *
@@ -1376,7 +1519,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionMapRequest request =
@@ -1403,7 +1546,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceConnectionMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteServiceConnectionMapAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Deletes a single ServiceConnectionMap.
    *
    * <p>Sample code:
    *
@@ -1412,7 +1564,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionMapRequest request =
@@ -1448,7 +1600,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1463,7 +1615,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListServiceConnectionPoliciesPagedResponse listServiceConnectionPolicies(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListServiceConnectionPoliciesRequest request =
         ListServiceConnectionPoliciesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1482,7 +1634,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1514,7 +1666,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionPoliciesRequest request =
@@ -1551,7 +1703,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionPoliciesRequest request =
@@ -1581,7 +1733,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ServiceConnectionPolicies in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServiceConnectionPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Lists ServiceConnectionPolicies in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1590,7 +1749,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionPoliciesRequest request =
@@ -1636,7 +1795,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionPolicyName name =
@@ -1650,7 +1809,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ServiceConnectionPolicy getServiceConnectionPolicy(
-      ServiceConnectionPolicyName name) {
+      @Nullable ServiceConnectionPolicyName name) {
     GetServiceConnectionPolicyRequest request =
         GetServiceConnectionPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1669,7 +1828,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -1700,7 +1859,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionPolicyRequest request =
@@ -1725,7 +1884,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ServiceConnectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getServiceConnectionPolicy(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Gets details of a single ServiceConnectionPolicy.
    *
    * <p>Sample code:
    *
@@ -1734,7 +1900,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionPolicyRequest request =
@@ -1762,6 +1928,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionPolicy in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1769,7 +1945,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1790,11 +1966,10 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @param serviceConnectionPolicyId Optional. Resource ID (i.e. 'foo' in
    *     '[...]/projects/p/locations/l/serviceConnectionPolicies/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionPolicy, OperationMetadata>
       createServiceConnectionPolicyAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           ServiceConnectionPolicy serviceConnectionPolicy,
           String serviceConnectionPolicyId) {
     CreateServiceConnectionPolicyRequest request =
@@ -1810,6 +1985,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionPolicy in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1817,7 +2002,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1838,7 +2023,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @param serviceConnectionPolicyId Optional. Resource ID (i.e. 'foo' in
    *     '[...]/projects/p/locations/l/serviceConnectionPolicies/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionPolicy, OperationMetadata>
       createServiceConnectionPolicyAsync(
@@ -1858,6 +2042,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionPolicy in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1865,7 +2059,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionPolicyRequest request =
@@ -1881,7 +2075,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionPolicy, OperationMetadata>
       createServiceConnectionPolicyAsync(CreateServiceConnectionPolicyRequest request) {
@@ -1890,7 +2083,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ServiceConnectionPolicy in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createServiceConnectionPolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new ServiceConnectionPolicy in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1899,7 +2102,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionPolicyRequest request =
@@ -1926,7 +2129,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ServiceConnectionPolicy in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createServiceConnectionPolicyAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Creates a new ServiceConnectionPolicy in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1935,7 +2147,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionPolicyRequest request =
@@ -1963,6 +2175,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single ServiceConnectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1970,7 +2192,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionPolicy serviceConnectionPolicy =
@@ -1988,7 +2210,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     ServiceConnectionPolicy resource by the update. The fields specified in the update_mask are
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionPolicy, OperationMetadata>
       updateServiceConnectionPolicyAsync(
@@ -2005,6 +2226,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single ServiceConnectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2012,7 +2243,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionPolicyRequest request =
@@ -2027,7 +2258,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionPolicy, OperationMetadata>
       updateServiceConnectionPolicyAsync(UpdateServiceConnectionPolicyRequest request) {
@@ -2036,7 +2266,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ServiceConnectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateServiceConnectionPolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single ServiceConnectionPolicy.
    *
    * <p>Sample code:
    *
@@ -2045,7 +2285,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionPolicyRequest request =
@@ -2071,7 +2311,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ServiceConnectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateServiceConnectionPolicyAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Updates the parameters of a single ServiceConnectionPolicy.
    *
    * <p>Sample code:
    *
@@ -2080,7 +2329,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceConnectionPolicyRequest request =
@@ -2107,6 +2356,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2114,7 +2373,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionPolicyName name =
@@ -2124,10 +2383,9 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceConnectionPolicy to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionPolicyAsync(
-      ServiceConnectionPolicyName name) {
+      @Nullable ServiceConnectionPolicyName name) {
     DeleteServiceConnectionPolicyRequest request =
         DeleteServiceConnectionPolicyRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2139,6 +2397,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2146,7 +2414,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -2157,7 +2425,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceConnectionPolicy to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionPolicyAsync(
       String name) {
@@ -2170,6 +2437,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2177,7 +2454,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionPolicyRequest request =
@@ -2194,7 +2471,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionPolicyAsync(
       DeleteServiceConnectionPolicyRequest request) {
@@ -2203,7 +2479,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceConnectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteServiceConnectionPolicyAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single ServiceConnectionPolicy.
    *
    * <p>Sample code:
    *
@@ -2212,7 +2498,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionPolicyRequest request =
@@ -2240,7 +2526,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceConnectionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteServiceConnectionPolicyAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Deletes a single ServiceConnectionPolicy.
    *
    * <p>Sample code:
    *
@@ -2249,7 +2544,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionPolicyRequest request =
@@ -2286,7 +2581,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2300,7 +2595,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource's name. ex. projects/123/locations/us-east1
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListServiceClassesPagedResponse listServiceClasses(LocationName parent) {
+  public final ListServiceClassesPagedResponse listServiceClasses(@Nullable LocationName parent) {
     ListServiceClassesRequest request =
         ListServiceClassesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2319,7 +2614,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2350,7 +2645,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceClassesRequest request =
@@ -2387,7 +2682,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceClassesRequest request =
@@ -2414,7 +2709,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ServiceClasses in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServiceClasses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Lists ServiceClasses in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2423,7 +2725,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceClassesRequest request =
@@ -2466,7 +2768,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceClassName name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]");
@@ -2477,7 +2779,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @param name Required. Name of the ServiceClass to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ServiceClass getServiceClass(ServiceClassName name) {
+  public final ServiceClass getServiceClass(@Nullable ServiceClassName name) {
     GetServiceClassRequest request =
         GetServiceClassRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getServiceClass(request);
@@ -2494,7 +2796,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]").toString();
@@ -2521,7 +2823,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceClassRequest request =
@@ -2541,7 +2843,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ServiceClass.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServiceClass(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Gets details of a single ServiceClass.
    *
    * <p>Sample code:
    *
@@ -2550,7 +2858,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceClassRequest request =
@@ -2572,6 +2880,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single ServiceClass.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2579,7 +2897,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceClass serviceClass = ServiceClass.newBuilder().build();
@@ -2596,7 +2914,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     ServiceClass resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceClass, OperationMetadata> updateServiceClassAsync(
       ServiceClass serviceClass, FieldMask updateMask) {
@@ -2612,6 +2929,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single ServiceClass.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2619,7 +2946,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceClassRequest request =
@@ -2634,7 +2961,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceClass, OperationMetadata> updateServiceClassAsync(
       UpdateServiceClassRequest request) {
@@ -2643,7 +2969,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ServiceClass.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateServiceClassAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single ServiceClass.
    *
    * <p>Sample code:
    *
@@ -2652,7 +2988,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceClassRequest request =
@@ -2677,7 +3013,15 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single ServiceClass.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateServiceClassAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Updates the parameters of a single ServiceClass.
    *
    * <p>Sample code:
    *
@@ -2686,7 +3030,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   UpdateServiceClassRequest request =
@@ -2710,6 +3054,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceClass.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2717,7 +3071,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceClassName name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]");
@@ -2726,10 +3080,9 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceClass to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceClassAsync(
-      ServiceClassName name) {
+      @Nullable ServiceClassName name) {
     DeleteServiceClassRequest request =
         DeleteServiceClassRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2741,6 +3094,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceClass.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2748,7 +3111,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name = ServiceClassName.of("[PROJECT]", "[LOCATION]", "[SERVICE_CLASS]").toString();
@@ -2757,7 +3120,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceClass to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceClassAsync(String name) {
     DeleteServiceClassRequest request =
@@ -2769,6 +3131,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceClass.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2776,7 +3148,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceClassRequest request =
@@ -2790,7 +3162,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceClassAsync(
       DeleteServiceClassRequest request) {
@@ -2799,7 +3170,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceClass.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteServiceClassAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single ServiceClass.
    *
    * <p>Sample code:
    *
@@ -2808,7 +3189,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceClassRequest request =
@@ -2833,7 +3214,15 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceClass.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteServiceClassAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Deletes a single ServiceClass.
    *
    * <p>Sample code:
    *
@@ -2842,7 +3231,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceClassRequest request =
@@ -2873,7 +3262,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionTokenName name =
@@ -2886,7 +3275,8 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @param name Required. Name of the ServiceConnectionToken to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ServiceConnectionToken getServiceConnectionToken(ServiceConnectionTokenName name) {
+  public final ServiceConnectionToken getServiceConnectionToken(
+      @Nullable ServiceConnectionTokenName name) {
     GetServiceConnectionTokenRequest request =
         GetServiceConnectionTokenRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2905,7 +3295,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -2936,7 +3326,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionTokenRequest request =
@@ -2961,7 +3351,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ServiceConnectionToken.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getServiceConnectionToken(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Gets details of a single ServiceConnectionToken.
    *
    * <p>Sample code:
    *
@@ -2970,7 +3367,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetServiceConnectionTokenRequest request =
@@ -3005,7 +3402,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3020,7 +3417,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListServiceConnectionTokensPagedResponse listServiceConnectionTokens(
-      LocationName parent) {
+      @Nullable LocationName parent) {
     ListServiceConnectionTokensRequest request =
         ListServiceConnectionTokensRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3039,7 +3436,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3070,7 +3467,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionTokensRequest request =
@@ -3107,7 +3504,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionTokensRequest request =
@@ -3137,7 +3534,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ServiceConnectionTokens in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServiceConnectionTokens(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Lists ServiceConnectionTokens in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3146,7 +3550,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListServiceConnectionTokensRequest request =
@@ -3183,6 +3587,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionToken in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3190,7 +3604,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3211,11 +3625,10 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     '[...]/projects/p/locations/l/ServiceConnectionTokens/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location. If one is not
    *     provided, one will be generated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionToken, OperationMetadata>
       createServiceConnectionTokenAsync(
-          LocationName parent,
+          @Nullable LocationName parent,
           ServiceConnectionToken serviceConnectionToken,
           String serviceConnectionTokenId) {
     CreateServiceConnectionTokenRequest request =
@@ -3231,6 +3644,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionToken in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3238,7 +3661,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3259,7 +3682,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    *     '[...]/projects/p/locations/l/ServiceConnectionTokens/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location. If one is not
    *     provided, one will be generated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionToken, OperationMetadata>
       createServiceConnectionTokenAsync(
@@ -3279,6 +3701,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Creates a new ServiceConnectionToken in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3286,7 +3718,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionTokenRequest request =
@@ -3302,7 +3734,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ServiceConnectionToken, OperationMetadata>
       createServiceConnectionTokenAsync(CreateServiceConnectionTokenRequest request) {
@@ -3311,7 +3742,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ServiceConnectionToken in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createServiceConnectionTokenAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new ServiceConnectionToken in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3320,7 +3761,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionTokenRequest request =
@@ -3347,7 +3788,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ServiceConnectionToken in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createServiceConnectionTokenAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Creates a new ServiceConnectionToken in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3356,7 +3806,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   CreateServiceConnectionTokenRequest request =
@@ -3384,6 +3834,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionToken.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3391,7 +3851,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ServiceConnectionTokenName name =
@@ -3401,10 +3861,9 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceConnectionToken to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionTokenAsync(
-      ServiceConnectionTokenName name) {
+      @Nullable ServiceConnectionTokenName name) {
     DeleteServiceConnectionTokenRequest request =
         DeleteServiceConnectionTokenRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3416,6 +3875,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionToken.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3423,7 +3892,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   String name =
@@ -3434,7 +3903,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the ServiceConnectionToken to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionTokenAsync(
       String name) {
@@ -3447,6 +3915,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
   /**
    * Deletes a single ServiceConnectionToken.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3454,7 +3932,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionTokenRequest request =
@@ -3471,7 +3949,6 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteServiceConnectionTokenAsync(
       DeleteServiceConnectionTokenRequest request) {
@@ -3480,7 +3957,17 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceConnectionToken.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteServiceConnectionTokenAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single ServiceConnectionToken.
    *
    * <p>Sample code:
    *
@@ -3489,7 +3976,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionTokenRequest request =
@@ -3517,7 +4004,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ServiceConnectionToken.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteServiceConnectionTokenAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Deletes a single ServiceConnectionToken.
    *
    * <p>Sample code:
    *
@@ -3526,7 +4022,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   DeleteServiceConnectionTokenRequest request =
@@ -3563,7 +4059,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3598,7 +4094,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3624,7 +4120,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -3633,7 +4136,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3674,7 +4177,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3691,7 +4194,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -3700,7 +4209,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3728,7 +4237,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3750,7 +4259,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -3761,7 +4276,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3793,7 +4308,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3814,7 +4329,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -3824,7 +4345,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3859,7 +4380,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -3881,8 +4402,15 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CrossNetworkAutomationServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -3895,7 +4423,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CrossNetworkAutomationServiceClient crossNetworkAutomationServiceClient =
    *     CrossNetworkAutomationServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -3981,12 +4509,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceConnectionMapsPage> {
 
     private ListServiceConnectionMapsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionMapsRequest,
                 ListServiceConnectionMapsResponse,
                 ServiceConnectionMap>
             context,
-        ListServiceConnectionMapsResponse response) {
+        @Nullable ListServiceConnectionMapsResponse response) {
       super(context, response);
     }
 
@@ -3996,18 +4525,20 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceConnectionMapsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionMapsRequest,
                 ListServiceConnectionMapsResponse,
                 ServiceConnectionMap>
             context,
-        ListServiceConnectionMapsResponse response) {
+        @Nullable ListServiceConnectionMapsResponse response) {
       return new ListServiceConnectionMapsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServiceConnectionMapsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionMapsRequest,
                 ListServiceConnectionMapsResponse,
                 ServiceConnectionMap>
@@ -4026,7 +4557,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceConnectionMapsFixedSizeCollection> {
 
     private ListServiceConnectionMapsFixedSizeCollection(
-        List<ListServiceConnectionMapsPage> pages, int collectionSize) {
+        @Nullable List<ListServiceConnectionMapsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4036,7 +4567,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceConnectionMapsFixedSizeCollection createCollection(
-        List<ListServiceConnectionMapsPage> pages, int collectionSize) {
+        @Nullable List<ListServiceConnectionMapsPage> pages, int collectionSize) {
       return new ListServiceConnectionMapsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4078,12 +4609,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceConnectionPoliciesPage> {
 
     private ListServiceConnectionPoliciesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionPoliciesRequest,
                 ListServiceConnectionPoliciesResponse,
                 ServiceConnectionPolicy>
             context,
-        ListServiceConnectionPoliciesResponse response) {
+        @Nullable ListServiceConnectionPoliciesResponse response) {
       super(context, response);
     }
 
@@ -4093,18 +4625,20 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceConnectionPoliciesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionPoliciesRequest,
                 ListServiceConnectionPoliciesResponse,
                 ServiceConnectionPolicy>
             context,
-        ListServiceConnectionPoliciesResponse response) {
+        @Nullable ListServiceConnectionPoliciesResponse response) {
       return new ListServiceConnectionPoliciesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServiceConnectionPoliciesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionPoliciesRequest,
                 ListServiceConnectionPoliciesResponse,
                 ServiceConnectionPolicy>
@@ -4123,7 +4657,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceConnectionPoliciesFixedSizeCollection> {
 
     private ListServiceConnectionPoliciesFixedSizeCollection(
-        List<ListServiceConnectionPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListServiceConnectionPoliciesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4133,7 +4667,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceConnectionPoliciesFixedSizeCollection createCollection(
-        List<ListServiceConnectionPoliciesPage> pages, int collectionSize) {
+        @Nullable List<ListServiceConnectionPoliciesPage> pages, int collectionSize) {
       return new ListServiceConnectionPoliciesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4170,8 +4704,9 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceClassesPage> {
 
     private ListServiceClassesPage(
-        PageContext<ListServiceClassesRequest, ListServiceClassesResponse, ServiceClass> context,
-        ListServiceClassesResponse response) {
+        @Nullable PageContext<ListServiceClassesRequest, ListServiceClassesResponse, ServiceClass>
+            context,
+        @Nullable ListServiceClassesResponse response) {
       super(context, response);
     }
 
@@ -4181,14 +4716,16 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceClassesPage createPage(
-        PageContext<ListServiceClassesRequest, ListServiceClassesResponse, ServiceClass> context,
-        ListServiceClassesResponse response) {
+        @Nullable PageContext<ListServiceClassesRequest, ListServiceClassesResponse, ServiceClass>
+            context,
+        @Nullable ListServiceClassesResponse response) {
       return new ListServiceClassesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServiceClassesPage> createPageAsync(
-        PageContext<ListServiceClassesRequest, ListServiceClassesResponse, ServiceClass> context,
+        @Nullable PageContext<ListServiceClassesRequest, ListServiceClassesResponse, ServiceClass>
+            context,
         ApiFuture<ListServiceClassesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4203,7 +4740,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceClassesFixedSizeCollection> {
 
     private ListServiceClassesFixedSizeCollection(
-        List<ListServiceClassesPage> pages, int collectionSize) {
+        @Nullable List<ListServiceClassesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4213,7 +4750,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceClassesFixedSizeCollection createCollection(
-        List<ListServiceClassesPage> pages, int collectionSize) {
+        @Nullable List<ListServiceClassesPage> pages, int collectionSize) {
       return new ListServiceClassesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4255,12 +4792,13 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceConnectionTokensPage> {
 
     private ListServiceConnectionTokensPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionTokensRequest,
                 ListServiceConnectionTokensResponse,
                 ServiceConnectionToken>
             context,
-        ListServiceConnectionTokensResponse response) {
+        @Nullable ListServiceConnectionTokensResponse response) {
       super(context, response);
     }
 
@@ -4270,18 +4808,20 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceConnectionTokensPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionTokensRequest,
                 ListServiceConnectionTokensResponse,
                 ServiceConnectionToken>
             context,
-        ListServiceConnectionTokensResponse response) {
+        @Nullable ListServiceConnectionTokensResponse response) {
       return new ListServiceConnectionTokensPage(context, response);
     }
 
     @Override
     public ApiFuture<ListServiceConnectionTokensPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListServiceConnectionTokensRequest,
                 ListServiceConnectionTokensResponse,
                 ServiceConnectionToken>
@@ -4300,7 +4840,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListServiceConnectionTokensFixedSizeCollection> {
 
     private ListServiceConnectionTokensFixedSizeCollection(
-        List<ListServiceConnectionTokensPage> pages, int collectionSize) {
+        @Nullable List<ListServiceConnectionTokensPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4310,7 +4850,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListServiceConnectionTokensFixedSizeCollection createCollection(
-        List<ListServiceConnectionTokensPage> pages, int collectionSize) {
+        @Nullable List<ListServiceConnectionTokensPage> pages, int collectionSize) {
       return new ListServiceConnectionTokensFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -4344,8 +4884,8 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -4355,14 +4895,14 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -4376,7 +4916,8 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -4386,7 +4927,7 @@ public class CrossNetworkAutomationServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -33,6 +33,7 @@ import java.io.IOException;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -49,8 +50,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getOrder:
  *
  * <pre>{@code
@@ -58,7 +59,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OrderServiceSettings.Builder orderServiceSettingsBuilder = OrderServiceSettings.newBuilder();
  * orderServiceSettingsBuilder
  *     .getOrderSettings()
@@ -79,9 +80,8 @@ import org.jspecify.annotations.NullMarked;
  * OrderServiceSettings orderServiceSettings = orderServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -96,6 +96,119 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
   public PagedCallSettings<ListOrdersRequest, ListOrdersResponse, ListOrdersPagedResponse>
       listOrdersSettings() {
     return ((OrderServiceStubSettings) getStubSettings()).listOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchCreateOrders. */
+  public UnaryCallSettings<BatchCreateOrdersRequest, BatchCreateOrdersResponse>
+      batchCreateOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchCreateOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchUpdateOrders. */
+  public UnaryCallSettings<BatchUpdateOrdersRequest, BatchUpdateOrdersResponse>
+      batchUpdateOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchUpdateOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchApproveOrders. */
+  public UnaryCallSettings<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
+      batchApproveOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchApproveOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchSubmitOrdersForApproval. */
+  public UnaryCallSettings<
+          BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
+      batchSubmitOrdersForApprovalSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchSubmitOrdersForApprovalSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchSubmitOrdersForApprovalWithoutReservationChanges.
+   */
+  public UnaryCallSettings<
+          BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
+          BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
+      batchSubmitOrdersForApprovalWithoutReservationChangesSettings() {
+    return ((OrderServiceStubSettings) getStubSettings())
+        .batchSubmitOrdersForApprovalWithoutReservationChangesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchPauseOrders. */
+  public UnaryCallSettings<BatchPauseOrdersRequest, BatchPauseOrdersResponse>
+      batchPauseOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchPauseOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchResumeOrders. */
+  public UnaryCallSettings<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
+      batchResumeOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchResumeOrdersSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to batchApproveOrdersWithoutReservation.
+   */
+  public UnaryCallSettings<
+          BatchApproveOrdersWithoutReservationRequest, BatchApproveOrdersWithoutReservationResponse>
+      batchApproveOrdersWithoutReservationSettings() {
+    return ((OrderServiceStubSettings) getStubSettings())
+        .batchApproveOrdersWithoutReservationSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchArchiveOrders. */
+  public UnaryCallSettings<BatchArchiveOrdersRequest, BatchArchiveOrdersResponse>
+      batchArchiveOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchArchiveOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchUnarchiveOrders. */
+  public UnaryCallSettings<BatchUnarchiveOrdersRequest, BatchUnarchiveOrdersResponse>
+      batchUnarchiveOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchUnarchiveOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchDeleteOrders. */
+  public UnaryCallSettings<BatchDeleteOrdersRequest, BatchDeleteOrdersResponse>
+      batchDeleteOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchDeleteOrdersSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchDisapproveOrders. */
+  public UnaryCallSettings<BatchDisapproveOrdersRequest, BatchDisapproveOrdersResponse>
+      batchDisapproveOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchDisapproveOrdersSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchDisapproveOrdersWithoutReservationChanges.
+   */
+  public UnaryCallSettings<
+          BatchDisapproveOrdersWithoutReservationChangesRequest,
+          BatchDisapproveOrdersWithoutReservationChangesResponse>
+      batchDisapproveOrdersWithoutReservationChangesSettings() {
+    return ((OrderServiceStubSettings) getStubSettings())
+        .batchDisapproveOrdersWithoutReservationChangesSettings();
+  }
+
+  /** Returns the object with the settings used for calls to batchRetractOrders. */
+  public UnaryCallSettings<BatchRetractOrdersRequest, BatchRetractOrdersResponse>
+      batchRetractOrdersSettings() {
+    return ((OrderServiceStubSettings) getStubSettings()).batchRetractOrdersSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * batchRetractOrdersWithoutReservationChanges.
+   */
+  public UnaryCallSettings<
+          BatchRetractOrdersWithoutReservationChangesRequest,
+          BatchRetractOrdersWithoutReservationChangesResponse>
+      batchRetractOrdersWithoutReservationChangesSettings() {
+    return ((OrderServiceStubSettings) getStubSettings())
+        .batchRetractOrdersWithoutReservationChangesSettings();
   }
 
   public static final OrderServiceSettings create(OrderServiceStubSettings stub)
@@ -143,7 +256,7 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -163,7 +276,7 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(OrderServiceStubSettings.newBuilder(clientContext));
     }
 
@@ -204,6 +317,117 @@ public class OrderServiceSettings extends ClientSettings<OrderServiceSettings> {
     public PagedCallSettings.Builder<ListOrdersRequest, ListOrdersResponse, ListOrdersPagedResponse>
         listOrdersSettings() {
       return getStubSettingsBuilder().listOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchCreateOrders. */
+    public UnaryCallSettings.Builder<BatchCreateOrdersRequest, BatchCreateOrdersResponse>
+        batchCreateOrdersSettings() {
+      return getStubSettingsBuilder().batchCreateOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchUpdateOrders. */
+    public UnaryCallSettings.Builder<BatchUpdateOrdersRequest, BatchUpdateOrdersResponse>
+        batchUpdateOrdersSettings() {
+      return getStubSettingsBuilder().batchUpdateOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchApproveOrders. */
+    public UnaryCallSettings.Builder<BatchApproveOrdersRequest, BatchApproveOrdersResponse>
+        batchApproveOrdersSettings() {
+      return getStubSettingsBuilder().batchApproveOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchSubmitOrdersForApproval. */
+    public UnaryCallSettings.Builder<
+            BatchSubmitOrdersForApprovalRequest, BatchSubmitOrdersForApprovalResponse>
+        batchSubmitOrdersForApprovalSettings() {
+      return getStubSettingsBuilder().batchSubmitOrdersForApprovalSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchSubmitOrdersForApprovalWithoutReservationChanges.
+     */
+    public UnaryCallSettings.Builder<
+            BatchSubmitOrdersForApprovalWithoutReservationChangesRequest,
+            BatchSubmitOrdersForApprovalWithoutReservationChangesResponse>
+        batchSubmitOrdersForApprovalWithoutReservationChangesSettings() {
+      return getStubSettingsBuilder()
+          .batchSubmitOrdersForApprovalWithoutReservationChangesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchPauseOrders. */
+    public UnaryCallSettings.Builder<BatchPauseOrdersRequest, BatchPauseOrdersResponse>
+        batchPauseOrdersSettings() {
+      return getStubSettingsBuilder().batchPauseOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchResumeOrders. */
+    public UnaryCallSettings.Builder<BatchResumeOrdersRequest, BatchResumeOrdersResponse>
+        batchResumeOrdersSettings() {
+      return getStubSettingsBuilder().batchResumeOrdersSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to batchApproveOrdersWithoutReservation.
+     */
+    public UnaryCallSettings.Builder<
+            BatchApproveOrdersWithoutReservationRequest,
+            BatchApproveOrdersWithoutReservationResponse>
+        batchApproveOrdersWithoutReservationSettings() {
+      return getStubSettingsBuilder().batchApproveOrdersWithoutReservationSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchArchiveOrders. */
+    public UnaryCallSettings.Builder<BatchArchiveOrdersRequest, BatchArchiveOrdersResponse>
+        batchArchiveOrdersSettings() {
+      return getStubSettingsBuilder().batchArchiveOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchUnarchiveOrders. */
+    public UnaryCallSettings.Builder<BatchUnarchiveOrdersRequest, BatchUnarchiveOrdersResponse>
+        batchUnarchiveOrdersSettings() {
+      return getStubSettingsBuilder().batchUnarchiveOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchDeleteOrders. */
+    public UnaryCallSettings.Builder<BatchDeleteOrdersRequest, BatchDeleteOrdersResponse>
+        batchDeleteOrdersSettings() {
+      return getStubSettingsBuilder().batchDeleteOrdersSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchDisapproveOrders. */
+    public UnaryCallSettings.Builder<BatchDisapproveOrdersRequest, BatchDisapproveOrdersResponse>
+        batchDisapproveOrdersSettings() {
+      return getStubSettingsBuilder().batchDisapproveOrdersSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchDisapproveOrdersWithoutReservationChanges.
+     */
+    public UnaryCallSettings.Builder<
+            BatchDisapproveOrdersWithoutReservationChangesRequest,
+            BatchDisapproveOrdersWithoutReservationChangesResponse>
+        batchDisapproveOrdersWithoutReservationChangesSettings() {
+      return getStubSettingsBuilder().batchDisapproveOrdersWithoutReservationChangesSettings();
+    }
+
+    /** Returns the builder for the settings used for calls to batchRetractOrders. */
+    public UnaryCallSettings.Builder<BatchRetractOrdersRequest, BatchRetractOrdersResponse>
+        batchRetractOrdersSettings() {
+      return getStubSettingsBuilder().batchRetractOrdersSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * batchRetractOrdersWithoutReservationChanges.
+     */
+    public UnaryCallSettings.Builder<
+            BatchRetractOrdersWithoutReservationChangesRequest,
+            BatchRetractOrdersWithoutReservationChangesResponse>
+        batchRetractOrdersWithoutReservationChangesSettings() {
+      return getStubSettingsBuilder().batchRetractOrdersWithoutReservationChangesSettings();
     }
 
     @Override

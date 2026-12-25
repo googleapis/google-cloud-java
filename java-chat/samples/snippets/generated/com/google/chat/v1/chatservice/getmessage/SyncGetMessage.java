@@ -19,6 +19,7 @@ package com.google.chat.v1.samples;
 // [START chat_v1_generated_ChatService_GetMessage_sync]
 import com.google.chat.v1.ChatServiceClient;
 import com.google.chat.v1.GetMessageRequest;
+import com.google.chat.v1.MarkupSyntax;
 import com.google.chat.v1.Message;
 import com.google.chat.v1.MessageName;
 
@@ -33,11 +34,12 @@ public class SyncGetMessage {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ChatServiceClient chatServiceClient = ChatServiceClient.create()) {
       GetMessageRequest request =
           GetMessageRequest.newBuilder()
               .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+              .setMarkupSyntax(MarkupSyntax.forNumber(0))
               .build();
       Message response = chatServiceClient.getMessage(request);
     }

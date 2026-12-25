@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -38,7 +39,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BigQueryExportServiceClient bigQueryExportServiceClient =
  *     BigQueryExportServiceClient.create()) {
  *   BigQueryExportName name = BigQueryExportName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -118,8 +119,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BigQueryExportServiceSettings
  * to create(). For example:
@@ -131,13 +133,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BigQueryExportServiceSettings bigQueryExportServiceSettings =
  *     BigQueryExportServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BigQueryExportServiceClient bigQueryExportServiceClient =
  *     BigQueryExportServiceClient.create(bigQueryExportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bigQueryExportServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -147,11 +152,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BigQueryExportServiceSettings bigQueryExportServiceSettings =
  *     BigQueryExportServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BigQueryExportServiceClient bigQueryExportServiceClient =
  *     BigQueryExportServiceClient.create(bigQueryExportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bigQueryExportServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -162,11 +170,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BigQueryExportServiceSettings bigQueryExportServiceSettings =
  *     BigQueryExportServiceSettings.newHttpJsonBuilder().build();
  * BigQueryExportServiceClient bigQueryExportServiceClient =
  *     BigQueryExportServiceClient.create(bigQueryExportServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bigQueryExportServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -174,7 +184,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BigQueryExportServiceClient implements BackgroundResource {
-  private final BigQueryExportServiceSettings settings;
+  private final @Nullable BigQueryExportServiceSettings settings;
   private final BigQueryExportServiceStub stub;
 
   /** Constructs an instance of BigQueryExportServiceClient with default settings. */
@@ -214,7 +224,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BigQueryExportServiceSettings getSettings() {
+  public final @Nullable BigQueryExportServiceSettings getSettings() {
     return settings;
   }
 
@@ -233,7 +243,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   BigQueryExportName name = BigQueryExportName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -245,7 +255,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}/bigQueryExport
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BigQueryExport getBigQueryExport(BigQueryExportName name) {
+  public final BigQueryExport getBigQueryExport(@Nullable BigQueryExportName name) {
     GetBigQueryExportRequest request =
         GetBigQueryExportRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -264,7 +274,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   String name = BigQueryExportName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -292,7 +302,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   GetBigQueryExportRequest request =
@@ -312,7 +322,14 @@ public class BigQueryExportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the BigQuery export configuration for a Chronicle instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryExportServiceSettings}.
+   *
+   * <p>Get the BigQuery export configuration for a Chronicle instance.
    *
    * <p>Sample code:
    *
@@ -321,7 +338,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   GetBigQueryExportRequest request =
@@ -350,7 +367,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   BigQueryExport bigQueryExport = BigQueryExport.newBuilder().build();
@@ -386,7 +403,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   UpdateBigQueryExportRequest request =
@@ -407,7 +424,14 @@ public class BigQueryExportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update the BigQuery export configuration for a Chronicle instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBigQueryExport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryExportServiceSettings}.
+   *
+   * <p>Update the BigQuery export configuration for a Chronicle instance.
    *
    * <p>Sample code:
    *
@@ -416,7 +440,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   UpdateBigQueryExportRequest request =
@@ -449,7 +473,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -461,7 +485,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/instances/{instance}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BigQueryExport provisionBigQueryExport(InstanceName parent) {
+  public final BigQueryExport provisionBigQueryExport(@Nullable InstanceName parent) {
     ProvisionBigQueryExportRequest request =
         ProvisionBigQueryExportRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -482,7 +506,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -513,7 +537,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   ProvisionBigQueryExportRequest request =
@@ -533,9 +557,16 @@ public class BigQueryExportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Provision the BigQuery export for a Chronicle instance. This will create {{gcp_name}} resources
-   * like {{storage_name}} buckets, BigQuery datasets and set default export settings for each data
-   * source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code provisionBigQueryExport(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryExportServiceSettings}.
+   *
+   * <p>Provision the BigQuery export for a Chronicle instance. This will create {{gcp_name}}
+   * resources like {{storage_name}} buckets, BigQuery datasets and set default export settings for
+   * each data source.
    *
    * <p>Sample code:
    *
@@ -544,7 +575,7 @@ public class BigQueryExportServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BigQueryExportServiceClient bigQueryExportServiceClient =
    *     BigQueryExportServiceClient.create()) {
    *   ProvisionBigQueryExportRequest request =

@@ -63,6 +63,8 @@ import com.google.cloud.networkconnectivity.v1beta.ListRemoteTransportProfilesRe
 import com.google.cloud.networkconnectivity.v1beta.ListTransportsRequest;
 import com.google.cloud.networkconnectivity.v1beta.ListTransportsResponse;
 import com.google.cloud.networkconnectivity.v1beta.OperationMetadata;
+import com.google.cloud.networkconnectivity.v1beta.ParseFromActivationKeyRequest;
+import com.google.cloud.networkconnectivity.v1beta.ParseFromActivationKeyResponse;
 import com.google.cloud.networkconnectivity.v1beta.RemoteTransportProfile;
 import com.google.cloud.networkconnectivity.v1beta.Transport;
 import com.google.cloud.networkconnectivity.v1beta.UpdateTransportRequest;
@@ -82,6 +84,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -99,8 +102,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getRemoteTransportProfile:
  *
  * <pre>{@code
@@ -108,7 +111,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TransportManagerStubSettings.Builder transportManagerSettingsBuilder =
  *     TransportManagerStubSettings.newBuilder();
  * transportManagerSettingsBuilder
@@ -130,20 +133,22 @@ import org.jspecify.annotations.NullMarked;
  * TransportManagerStubSettings transportManagerSettings = transportManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createTransport:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createTransport:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TransportManagerStubSettings.Builder transportManagerSettingsBuilder =
  *     TransportManagerStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -176,6 +181,8 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
       listRemoteTransportProfilesSettings;
   private final UnaryCallSettings<GetRemoteTransportProfileRequest, RemoteTransportProfile>
       getRemoteTransportProfileSettings;
+  private final UnaryCallSettings<ParseFromActivationKeyRequest, ParseFromActivationKeyResponse>
+      parseFromActivationKeySettings;
   private final PagedCallSettings<
           ListTransportsRequest, ListTransportsResponse, ListTransportsPagedResponse>
       listTransportsSettings;
@@ -393,6 +400,12 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
     return getRemoteTransportProfileSettings;
   }
 
+  /** Returns the object with the settings used for calls to parseFromActivationKey. */
+  public UnaryCallSettings<ParseFromActivationKeyRequest, ParseFromActivationKeyResponse>
+      parseFromActivationKeySettings() {
+    return parseFromActivationKeySettings;
+  }
+
   /** Returns the object with the settings used for calls to listTransports. */
   public PagedCallSettings<
           ListTransportsRequest, ListTransportsResponse, ListTransportsPagedResponse>
@@ -539,7 +552,7 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -554,6 +567,7 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
     listRemoteTransportProfilesSettings =
         settingsBuilder.listRemoteTransportProfilesSettings().build();
     getRemoteTransportProfileSettings = settingsBuilder.getRemoteTransportProfileSettings().build();
+    parseFromActivationKeySettings = settingsBuilder.parseFromActivationKeySettings().build();
     listTransportsSettings = settingsBuilder.listTransportsSettings().build();
     getTransportSettings = settingsBuilder.getTransportSettings().build();
     getStatusSettings = settingsBuilder.getStatusSettings().build();
@@ -590,6 +604,9 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
     private final UnaryCallSettings.Builder<
             GetRemoteTransportProfileRequest, RemoteTransportProfile>
         getRemoteTransportProfileSettings;
+    private final UnaryCallSettings.Builder<
+            ParseFromActivationKeyRequest, ParseFromActivationKeyResponse>
+        parseFromActivationKeySettings;
     private final PagedCallSettings.Builder<
             ListTransportsRequest, ListTransportsResponse, ListTransportsPagedResponse>
         listTransportsSettings;
@@ -662,12 +679,13 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listRemoteTransportProfilesSettings =
           PagedCallSettings.newBuilder(LIST_REMOTE_TRANSPORT_PROFILES_PAGE_STR_FACT);
       getRemoteTransportProfileSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      parseFromActivationKeySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listTransportsSettings = PagedCallSettings.newBuilder(LIST_TRANSPORTS_PAGE_STR_FACT);
       getTransportSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getStatusSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -687,6 +705,7 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               listRemoteTransportProfilesSettings,
               getRemoteTransportProfileSettings,
+              parseFromActivationKeySettings,
               listTransportsSettings,
               getTransportSettings,
               getStatusSettings,
@@ -707,6 +726,7 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
       listRemoteTransportProfilesSettings =
           settings.listRemoteTransportProfilesSettings.toBuilder();
       getRemoteTransportProfileSettings = settings.getRemoteTransportProfileSettings.toBuilder();
+      parseFromActivationKeySettings = settings.parseFromActivationKeySettings.toBuilder();
       listTransportsSettings = settings.listTransportsSettings.toBuilder();
       getTransportSettings = settings.getTransportSettings.toBuilder();
       getStatusSettings = settings.getStatusSettings.toBuilder();
@@ -726,6 +746,7 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
               listRemoteTransportProfilesSettings,
               getRemoteTransportProfileSettings,
+              parseFromActivationKeySettings,
               listTransportsSettings,
               getTransportSettings,
               getStatusSettings,
@@ -759,6 +780,11 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
 
       builder
           .getRemoteTransportProfileSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .parseFromActivationKeySettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -920,6 +946,12 @@ public class TransportManagerStubSettings extends StubSettings<TransportManagerS
     public UnaryCallSettings.Builder<GetRemoteTransportProfileRequest, RemoteTransportProfile>
         getRemoteTransportProfileSettings() {
       return getRemoteTransportProfileSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to parseFromActivationKey. */
+    public UnaryCallSettings.Builder<ParseFromActivationKeyRequest, ParseFromActivationKeyResponse>
+        parseFromActivationKeySettings() {
+      return parseFromActivationKeySettings;
     }
 
     /** Returns the builder for the settings used for calls to listTransports. */

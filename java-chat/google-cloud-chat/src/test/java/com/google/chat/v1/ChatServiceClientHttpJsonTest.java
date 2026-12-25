@@ -19,12 +19,15 @@ package com.google.chat.v1;
 import static com.google.chat.v1.ChatServiceClient.FindGroupChatsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListCustomEmojisPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMembershipsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListMessagePinsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListReactionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionItemsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSectionsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpaceEventsPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.ListSpacesPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.ListThreadsPagedResponse;
+import static com.google.chat.v1.ChatServiceClient.SearchMessagesPagedResponse;
 import static com.google.chat.v1.ChatServiceClient.SearchSpacesPagedResponse;
 
 import com.google.api.gax.core.NoCredentialsProvider;
@@ -119,6 +122,8 @@ public class ChatServiceClientHttpJsonTest {
             .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
             .addAllAttachedGifs(new ArrayList<AttachedGif>())
             .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+            .setElements(Elements.newBuilder().build())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -193,6 +198,8 @@ public class ChatServiceClientHttpJsonTest {
             .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
             .addAllAttachedGifs(new ArrayList<AttachedGif>())
             .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+            .setElements(Elements.newBuilder().build())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -559,6 +566,8 @@ public class ChatServiceClientHttpJsonTest {
             .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
             .addAllAttachedGifs(new ArrayList<AttachedGif>())
             .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+            .setElements(Elements.newBuilder().build())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -629,6 +638,8 @@ public class ChatServiceClientHttpJsonTest {
             .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
             .addAllAttachedGifs(new ArrayList<AttachedGif>())
             .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+            .setElements(Elements.newBuilder().build())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -699,6 +710,8 @@ public class ChatServiceClientHttpJsonTest {
             .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
             .addAllAttachedGifs(new ArrayList<AttachedGif>())
             .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+            .setElements(Elements.newBuilder().build())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -731,6 +744,8 @@ public class ChatServiceClientHttpJsonTest {
             .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
             .addAllAttachedGifs(new ArrayList<AttachedGif>())
             .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+            .setElements(Elements.newBuilder().build())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -789,6 +804,8 @@ public class ChatServiceClientHttpJsonTest {
               .setQuotedMessageMetadata(QuotedMessageMetadata.newBuilder().build())
               .addAllAttachedGifs(new ArrayList<AttachedGif>())
               .addAllAccessoryWidgets(new ArrayList<AccessoryWidget>())
+              .setElements(Elements.newBuilder().build())
+              .setMarkupSyntax(MarkupSyntax.forNumber(0))
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateMessage(message, updateMask);
@@ -872,6 +889,466 @@ public class ChatServiceClientHttpJsonTest {
     try {
       String name = "spaces/space-765/messages/message-765";
       client.deleteMessage(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchMessagesTest() throws Exception {
+    SearchMessageResult responsesElement = SearchMessageResult.newBuilder().build();
+    SearchMessagesResponse expectedResponse =
+        SearchMessagesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllResults(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+    String filter = "filter-1274492040";
+
+    SearchMessagesPagedResponse pagedListResponse = client.searchMessages(parent, filter);
+
+    List<SearchMessageResult> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getResultsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchMessagesExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      String filter = "filter-1274492040";
+      client.searchMessages(parent, filter);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void searchMessagesTest2() throws Exception {
+    SearchMessageResult responsesElement = SearchMessageResult.newBuilder().build();
+    SearchMessagesResponse expectedResponse =
+        SearchMessagesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllResults(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "spaces/space-3870";
+    String filter = "filter-1274492040";
+
+    SearchMessagesPagedResponse pagedListResponse = client.searchMessages(parent, filter);
+
+    List<SearchMessageResult> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getResultsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void searchMessagesExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "spaces/space-3870";
+      String filter = "filter-1274492040";
+      client.searchMessages(parent, filter);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createStreamMessageTest() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+    StreamMessage streamMessage = StreamMessage.newBuilder().build();
+
+    StreamMessage actualResponse = client.createStreamMessage(parent, streamMessage);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createStreamMessageExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      StreamMessage streamMessage = StreamMessage.newBuilder().build();
+      client.createStreamMessage(parent, streamMessage);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createStreamMessageTest2() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "spaces/space-3870";
+    StreamMessage streamMessage = StreamMessage.newBuilder().build();
+
+    StreamMessage actualResponse = client.createStreamMessage(parent, streamMessage);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createStreamMessageExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "spaces/space-3870";
+      StreamMessage streamMessage = StreamMessage.newBuilder().build();
+      client.createStreamMessage(parent, streamMessage);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void appendStreamMessageContentTest() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    AppendStreamMessageContentRequest request =
+        AppendStreamMessageContentRequest.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setChunkToken("chunkToken-1535827060")
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .build();
+
+    StreamMessage actualResponse = client.appendStreamMessageContent(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void appendStreamMessageContentExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      AppendStreamMessageContentRequest request =
+          AppendStreamMessageContentRequest.newBuilder()
+              .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+              .setChunkToken("chunkToken-1535827060")
+              .setProgressText("progressText717593850")
+              .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+              .build();
+      client.appendStreamMessageContent(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void updateStreamMessageTest() throws Exception {
+    StreamMessage expectedResponse =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    StreamMessage streamMessage =
+        StreamMessage.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setProgressText("progressText717593850")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .setMarkupSyntax(MarkupSyntax.forNumber(0))
+            .setNextChunkToken("nextChunkToken1428928223")
+            .build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    StreamMessage actualResponse = client.updateStreamMessage(streamMessage, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void updateStreamMessageExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      StreamMessage streamMessage =
+          StreamMessage.newBuilder()
+              .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+              .setProgressText("progressText717593850")
+              .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+              .setMarkupSyntax(MarkupSyntax.forNumber(0))
+              .setNextChunkToken("nextChunkToken1428928223")
+              .build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateStreamMessage(streamMessage, updateMask);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void commitStreamMessageTest() throws Exception {
+    CommitStreamMessageResponse expectedResponse =
+        CommitStreamMessageResponse.newBuilder().setMessage(Message.newBuilder().build()).build();
+    mockService.addResponse(expectedResponse);
+
+    CommitStreamMessageRequest request =
+        CommitStreamMessageRequest.newBuilder()
+            .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+            .setChunkToken("chunkToken-1535827060")
+            .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+            .build();
+
+    CommitStreamMessageResponse actualResponse = client.commitStreamMessage(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void commitStreamMessageExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      CommitStreamMessageRequest request =
+          CommitStreamMessageRequest.newBuilder()
+              .setName(StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]").toString())
+              .setChunkToken("chunkToken-1535827060")
+              .addAllStreamContentChunks(new ArrayList<StreamContentChunk>())
+              .build();
+      client.commitStreamMessage(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteStreamMessageTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    StreamMessageName name = StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]");
+
+    client.deleteStreamMessage(name);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteStreamMessageExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      StreamMessageName name = StreamMessageName.of("[SPACE]", "[STREAM_MESSAGE]");
+      client.deleteStreamMessage(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteStreamMessageTest2() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    String name = "spaces/space-4925/streamMessages/streamMessage-4925";
+
+    client.deleteStreamMessage(name);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteStreamMessageExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "spaces/space-4925/streamMessages/streamMessage-4925";
+      client.deleteStreamMessage(name);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
@@ -1153,6 +1630,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
@@ -1212,6 +1690,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
@@ -1271,6 +1750,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
@@ -1330,6 +1810,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
@@ -1399,6 +1880,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
@@ -1420,6 +1902,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1467,6 +1950,7 @@ public class ChatServiceClientHttpJsonTest {
               .setAccessSettings(Space.AccessSettings.newBuilder().build())
               .setCustomer("customer606175198")
               .setSpaceUri("spaceUri2047440518")
+              .setSessionEnableTime(Timestamp.newBuilder().build())
               .setImportModeExpireTime(Timestamp.newBuilder().build())
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1622,6 +2106,7 @@ public class ChatServiceClientHttpJsonTest {
             .setAccessSettings(Space.AccessSettings.newBuilder().build())
             .setCustomer("customer606175198")
             .setSpaceUri("spaceUri2047440518")
+            .setSessionEnableTime(Timestamp.newBuilder().build())
             .setImportModeExpireTime(Timestamp.newBuilder().build())
             .build();
     mockService.addResponse(expectedResponse);
@@ -2249,6 +2734,280 @@ public class ChatServiceClientHttpJsonTest {
   }
 
   @Test
+  public void listMessagePinsTest() throws Exception {
+    MessagePin responsesElement = MessagePin.newBuilder().build();
+    ListMessagePinsResponse expectedResponse =
+        ListMessagePinsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllMessagePins(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+
+    ListMessagePinsPagedResponse pagedListResponse = client.listMessagePins(parent);
+
+    List<MessagePin> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getMessagePinsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listMessagePinsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      client.listMessagePins(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listMessagePinsTest2() throws Exception {
+    MessagePin responsesElement = MessagePin.newBuilder().build();
+    ListMessagePinsResponse expectedResponse =
+        ListMessagePinsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllMessagePins(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "spaces/space-3870";
+
+    ListMessagePinsPagedResponse pagedListResponse = client.listMessagePins(parent);
+
+    List<MessagePin> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getMessagePinsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listMessagePinsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "spaces/space-3870";
+      client.listMessagePins(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createMessagePinTest() throws Exception {
+    MessagePin expectedResponse =
+        MessagePin.newBuilder()
+            .setName(MessagePinName.of("[SPACE]", "[MESSAGE_PIN]").toString())
+            .setMessage(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+    MessagePin messagePin = MessagePin.newBuilder().build();
+
+    MessagePin actualResponse = client.createMessagePin(parent, messagePin);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createMessagePinExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      MessagePin messagePin = MessagePin.newBuilder().build();
+      client.createMessagePin(parent, messagePin);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void createMessagePinTest2() throws Exception {
+    MessagePin expectedResponse =
+        MessagePin.newBuilder()
+            .setName(MessagePinName.of("[SPACE]", "[MESSAGE_PIN]").toString())
+            .setMessage(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "spaces/space-3870";
+    MessagePin messagePin = MessagePin.newBuilder().build();
+
+    MessagePin actualResponse = client.createMessagePin(parent, messagePin);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void createMessagePinExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "spaces/space-3870";
+      MessagePin messagePin = MessagePin.newBuilder().build();
+      client.createMessagePin(parent, messagePin);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteMessagePinTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    MessagePinName name = MessagePinName.of("[SPACE]", "[MESSAGE_PIN]");
+
+    client.deleteMessagePin(name);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteMessagePinExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      MessagePinName name = MessagePinName.of("[SPACE]", "[MESSAGE_PIN]");
+      client.deleteMessagePin(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteMessagePinTest2() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    String name = "spaces/space-4524/messagePins/messagePin-4524";
+
+    client.deleteMessagePin(name);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void deleteMessagePinExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "spaces/space-4524/messagePins/messagePin-4524";
+      client.deleteMessagePin(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void createCustomEmojiTest() throws Exception {
     CustomEmoji expectedResponse =
         CustomEmoji.newBuilder()
@@ -2671,6 +3430,61 @@ public class ChatServiceClientHttpJsonTest {
   }
 
   @Test
+  public void updateThreadReadStateTest() throws Exception {
+    ThreadReadState expectedResponse =
+        ThreadReadState.newBuilder()
+            .setName(ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]").toString())
+            .setLastReadTime(Timestamp.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    ThreadReadState threadReadState =
+        ThreadReadState.newBuilder()
+            .setName(ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]").toString())
+            .setLastReadTime(Timestamp.newBuilder().build())
+            .build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    ThreadReadState actualResponse = client.updateThreadReadState(threadReadState, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void updateThreadReadStateExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      ThreadReadState threadReadState =
+          ThreadReadState.newBuilder()
+              .setName(ThreadReadStateName.of("[USER]", "[SPACE]", "[THREAD]").toString())
+              .setLastReadTime(Timestamp.newBuilder().build())
+              .build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateThreadReadState(threadReadState, updateMask);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
   public void getThreadReadStateTest() throws Exception {
     ThreadReadState expectedResponse =
         ThreadReadState.newBuilder()
@@ -2754,6 +3568,548 @@ public class ChatServiceClientHttpJsonTest {
     try {
       String name = "users/user-8554/spaces/space-8554/threads/thread-8554/threadReadState";
       client.getThreadReadState(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getThreadTest() throws Exception {
+    Thread expectedResponse =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    ThreadName name = ThreadName.of("[SPACE]", "[THREAD]");
+
+    Thread actualResponse = client.getThread(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getThreadExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      ThreadName name = ThreadName.of("[SPACE]", "[THREAD]");
+      client.getThread(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getThreadTest2() throws Exception {
+    Thread expectedResponse =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name = "spaces/space-9080/threads/thread-9080";
+
+    Thread actualResponse = client.getThread(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getThreadExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "spaces/space-9080/threads/thread-9080";
+      client.getThread(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void updateThreadTest() throws Exception {
+    Thread expectedResponse =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    Thread thread =
+        Thread.newBuilder()
+            .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+            .setThreadKey("threadKey-1562254347")
+            .setThreadMetadata(ThreadMetadata.newBuilder().build())
+            .build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    Thread actualResponse = client.updateThread(thread, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void updateThreadExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      Thread thread =
+          Thread.newBuilder()
+              .setName(ThreadName.of("[SPACE]", "[THREAD]").toString())
+              .setThreadKey("threadKey-1562254347")
+              .setThreadMetadata(ThreadMetadata.newBuilder().build())
+              .build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateThread(thread, updateMask);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listThreadsTest() throws Exception {
+    Thread responsesElement = Thread.newBuilder().build();
+    ListThreadsResponse expectedResponse =
+        ListThreadsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllThreads(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    SpaceName parent = SpaceName.of("[SPACE]");
+
+    ListThreadsPagedResponse pagedListResponse = client.listThreads(parent);
+
+    List<Thread> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getThreadsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listThreadsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      SpaceName parent = SpaceName.of("[SPACE]");
+      client.listThreads(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void listThreadsTest2() throws Exception {
+    Thread responsesElement = Thread.newBuilder().build();
+    ListThreadsResponse expectedResponse =
+        ListThreadsResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllThreads(Arrays.asList(responsesElement))
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String parent = "spaces/space-3870";
+
+    ListThreadsPagedResponse pagedListResponse = client.listThreads(parent);
+
+    List<Thread> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getThreadsList().get(0), resources.get(0));
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void listThreadsExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String parent = "spaces/space-3870";
+      client.listThreads(parent);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getAvailabilityTest() throws Exception {
+    Availability expectedResponse =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    AvailabilityName name = AvailabilityName.of("[USER]");
+
+    Availability actualResponse = client.getAvailability(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getAvailabilityExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      AvailabilityName name = AvailabilityName.of("[USER]");
+      client.getAvailability(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void getAvailabilityTest2() throws Exception {
+    Availability expectedResponse =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    String name = "users/user-3694/availability";
+
+    Availability actualResponse = client.getAvailability(name);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void getAvailabilityExceptionTest2() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      String name = "users/user-3694/availability";
+      client.getAvailability(name);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void markAsActiveTest() throws Exception {
+    Availability expectedResponse =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    MarkAsActiveRequest request =
+        MarkAsActiveRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
+
+    Availability actualResponse = client.markAsActive(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void markAsActiveExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      MarkAsActiveRequest request =
+          MarkAsActiveRequest.newBuilder()
+              .setName(AvailabilityName.of("[USER]").toString())
+              .build();
+      client.markAsActive(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void markAsAwayTest() throws Exception {
+    Availability expectedResponse =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    MarkAsAwayRequest request =
+        MarkAsAwayRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
+
+    Availability actualResponse = client.markAsAway(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void markAsAwayExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      MarkAsAwayRequest request =
+          MarkAsAwayRequest.newBuilder().setName(AvailabilityName.of("[USER]").toString()).build();
+      client.markAsAway(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void markAsDoNotDisturbTest() throws Exception {
+    Availability expectedResponse =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    MarkAsDoNotDisturbRequest request =
+        MarkAsDoNotDisturbRequest.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .build();
+
+    Availability actualResponse = client.markAsDoNotDisturb(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void markAsDoNotDisturbExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      MarkAsDoNotDisturbRequest request =
+          MarkAsDoNotDisturbRequest.newBuilder()
+              .setName(AvailabilityName.of("[USER]").toString())
+              .build();
+      client.markAsDoNotDisturb(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void updateAvailabilityTest() throws Exception {
+    Availability expectedResponse =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    mockService.addResponse(expectedResponse);
+
+    Availability availability =
+        Availability.newBuilder()
+            .setName(AvailabilityName.of("[USER]").toString())
+            .setCustomStatus(CustomStatus.newBuilder().build())
+            .build();
+    FieldMask updateMask = FieldMask.newBuilder().build();
+
+    Availability actualResponse = client.updateAvailability(availability, updateMask);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void updateAvailabilityExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      Availability availability =
+          Availability.newBuilder()
+              .setName(AvailabilityName.of("[USER]").toString())
+              .setCustomStatus(CustomStatus.newBuilder().build())
+              .build();
+      FieldMask updateMask = FieldMask.newBuilder().build();
+      client.updateAvailability(availability, updateMask);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
@@ -3757,6 +5113,55 @@ public class ChatServiceClientHttpJsonTest {
       String name = "users/user-3436/sections/section-3436/items/item-3436";
       String targetSection = "targetSection-20778988";
       client.moveSectionItem(name, targetSection);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void replaceMessageCardsTest() throws Exception {
+    ReplaceMessageCardsResponse expectedResponse = ReplaceMessageCardsResponse.newBuilder().build();
+    mockService.addResponse(expectedResponse);
+
+    ReplaceMessageCardsRequest request =
+        ReplaceMessageCardsRequest.newBuilder()
+            .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+            .addAllCardsV2(new ArrayList<CardWithId>())
+            .build();
+
+    ReplaceMessageCardsResponse actualResponse = client.replaceMessageCards(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<String> actualRequests = mockService.getRequestPaths();
+    Assert.assertEquals(1, actualRequests.size());
+
+    String apiClientHeaderKey =
+        mockService
+            .getRequestHeaders()
+            .get(ApiClientHeaderProvider.getDefaultApiClientHeaderKey())
+            .iterator()
+            .next();
+    Assert.assertTrue(
+        GaxHttpJsonProperties.getDefaultApiClientHeaderPattern()
+            .matcher(apiClientHeaderKey)
+            .matches());
+  }
+
+  @Test
+  public void replaceMessageCardsExceptionTest() throws Exception {
+    ApiException exception =
+        ApiExceptionFactory.createException(
+            new Exception(), FakeStatusCode.of(StatusCode.Code.INVALID_ARGUMENT), false);
+    mockService.addException(exception);
+
+    try {
+      ReplaceMessageCardsRequest request =
+          ReplaceMessageCardsRequest.newBuilder()
+              .setName(MessageName.of("[SPACE]", "[MESSAGE]").toString())
+              .addAllCardsV2(new ArrayList<CardWithId>())
+              .build();
+      client.replaceMessageCards(request);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.

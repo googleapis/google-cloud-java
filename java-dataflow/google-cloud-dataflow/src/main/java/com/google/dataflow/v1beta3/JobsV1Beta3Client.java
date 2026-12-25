@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
  *   CreateJobRequest request =
  *       CreateJobRequest.newBuilder()
@@ -183,8 +184,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of JobsV1Beta3Settings to
  * create(). For example:
@@ -196,12 +198,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * JobsV1Beta3Settings jobsV1Beta3Settings =
  *     JobsV1Beta3Settings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create(jobsV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * jobsV1Beta3Client.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -211,10 +216,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * JobsV1Beta3Settings jobsV1Beta3Settings =
  *     JobsV1Beta3Settings.newBuilder().setEndpoint(myEndpoint).build();
  * JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create(jobsV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * jobsV1Beta3Client.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -225,9 +233,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * JobsV1Beta3Settings jobsV1Beta3Settings = JobsV1Beta3Settings.newHttpJsonBuilder().build();
  * JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create(jobsV1Beta3Settings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * jobsV1Beta3Client.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -236,7 +246,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class JobsV1Beta3Client implements BackgroundResource {
-  private final JobsV1Beta3Settings settings;
+  private final @Nullable JobsV1Beta3Settings settings;
   private final JobsV1Beta3Stub stub;
 
   /** Constructs an instance of JobsV1Beta3Client with default settings. */
@@ -275,7 +285,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final JobsV1Beta3Settings getSettings() {
+  public final @Nullable JobsV1Beta3Settings getSettings() {
     return settings;
   }
 
@@ -300,7 +310,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   CreateJobRequest request =
    *       CreateJobRequest.newBuilder()
@@ -323,7 +333,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Dataflow job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Creates a Dataflow job.
    *
    * <p>To create a job, we recommend using `projects.locations.jobs.create` with a [regional
    * endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -338,7 +354,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   CreateJobRequest request =
    *       CreateJobRequest.newBuilder()
@@ -374,7 +390,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   GetJobRequest request =
    *       GetJobRequest.newBuilder()
@@ -396,7 +412,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the state of the specified Cloud Dataflow job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Gets the state of the specified Cloud Dataflow job.
    *
    * <p>To get the state of a job, we recommend using `projects.locations.jobs.get` with a [regional
    * endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -410,7 +432,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   GetJobRequest request =
    *       GetJobRequest.newBuilder()
@@ -446,7 +468,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   UpdateJobRequest request =
    *       UpdateJobRequest.newBuilder()
@@ -469,7 +491,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the state of an existing Cloud Dataflow job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Updates the state of an existing Cloud Dataflow job.
    *
    * <p>To update the state of an existing job, we recommend using `projects.locations.jobs.update`
    * with a [regional endpoint]
@@ -484,7 +512,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   UpdateJobRequest request =
    *       UpdateJobRequest.newBuilder()
@@ -524,7 +552,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -568,7 +596,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -593,7 +621,14 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the jobs of a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobsV1Beta3Settings}.
+   *
+   * <p>List the jobs of a project.
    *
    * <p>To list the jobs of a project in a region, we recommend using `projects.locations.jobs.list`
    * with a [regional endpoint]
@@ -611,7 +646,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -654,7 +689,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -691,7 +726,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -718,7 +753,14 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the jobs of a project across all regions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedListJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobsV1Beta3Settings}.
+   *
+   * <p>List the jobs of a project across all regions.
    *
    * <p>&#42;&#42;Note:&#42;&#42; This method doesn't support filtering the list of jobs by name.
    *
@@ -729,7 +771,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   ListJobsRequest request =
    *       ListJobsRequest.newBuilder()
@@ -770,7 +812,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   CheckActiveJobsRequest request =
    *       CheckActiveJobsRequest.newBuilder().setProjectId("projectId-894832108").build();
@@ -787,7 +829,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Check for existence of active jobs in the given project across all regions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code checkActiveJobs(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Check for existence of active jobs in the given project across all regions.
    *
    * <p>Sample code:
    *
@@ -796,7 +844,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   CheckActiveJobsRequest request =
    *       CheckActiveJobsRequest.newBuilder().setProjectId("projectId-894832108").build();
@@ -823,7 +871,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   SnapshotJobRequest request =
    *       SnapshotJobRequest.newBuilder()
@@ -847,7 +895,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Snapshot the state of a streaming job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code snapshotJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Snapshot the state of a streaming job.
    *
    * <p>Sample code:
    *
@@ -856,7 +910,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create()) {
    *   SnapshotJobRequest request =
    *       SnapshotJobRequest.newBuilder()
@@ -929,7 +983,8 @@ public class JobsV1Beta3Client implements BackgroundResource {
       extends AbstractPage<ListJobsRequest, ListJobsResponse, Job, ListJobsPage> {
 
     private ListJobsPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       super(context, response);
     }
 
@@ -939,13 +994,14 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected ListJobsPage createPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       return new ListJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListJobsPage> createPageAsync(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
         ApiFuture<ListJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -955,7 +1011,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListJobsRequest, ListJobsResponse, Job, ListJobsPage, ListJobsFixedSizeCollection> {
 
-    private ListJobsFixedSizeCollection(List<ListJobsPage> pages, int collectionSize) {
+    private ListJobsFixedSizeCollection(@Nullable List<ListJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -965,7 +1021,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected ListJobsFixedSizeCollection createCollection(
-        List<ListJobsPage> pages, int collectionSize) {
+        @Nullable List<ListJobsPage> pages, int collectionSize) {
       return new ListJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -998,7 +1054,8 @@ public class JobsV1Beta3Client implements BackgroundResource {
       extends AbstractPage<ListJobsRequest, ListJobsResponse, Job, AggregatedListJobsPage> {
 
     private AggregatedListJobsPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       super(context, response);
     }
 
@@ -1008,13 +1065,14 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected AggregatedListJobsPage createPage(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context, ListJobsResponse response) {
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable ListJobsResponse response) {
       return new AggregatedListJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListJobsPage> createPageAsync(
-        PageContext<ListJobsRequest, ListJobsResponse, Job> context,
+        @Nullable PageContext<ListJobsRequest, ListJobsResponse, Job> context,
         ApiFuture<ListJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1029,7 +1087,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
           AggregatedListJobsFixedSizeCollection> {
 
     private AggregatedListJobsFixedSizeCollection(
-        List<AggregatedListJobsPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1039,7 +1097,7 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
     @Override
     protected AggregatedListJobsFixedSizeCollection createCollection(
-        List<AggregatedListJobsPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListJobsPage> pages, int collectionSize) {
       return new AggregatedListJobsFixedSizeCollection(pages, collectionSize);
     }
   }

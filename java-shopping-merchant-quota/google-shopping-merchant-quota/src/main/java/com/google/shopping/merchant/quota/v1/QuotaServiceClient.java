@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
  *   for (QuotaGroup element : quotaServiceClient.listQuotaGroups(parent).iterateAll()) {
@@ -89,8 +90,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of QuotaServiceSettings to
  * create(). For example:
@@ -102,12 +104,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * QuotaServiceSettings quotaServiceSettings =
  *     QuotaServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * QuotaServiceClient quotaServiceClient = QuotaServiceClient.create(quotaServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * quotaServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -117,10 +122,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * QuotaServiceSettings quotaServiceSettings =
  *     QuotaServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * QuotaServiceClient quotaServiceClient = QuotaServiceClient.create(quotaServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * quotaServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -131,9 +139,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * QuotaServiceSettings quotaServiceSettings = QuotaServiceSettings.newHttpJsonBuilder().build();
  * QuotaServiceClient quotaServiceClient = QuotaServiceClient.create(quotaServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * quotaServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -141,7 +151,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class QuotaServiceClient implements BackgroundResource {
-  private final QuotaServiceSettings settings;
+  private final @Nullable QuotaServiceSettings settings;
   private final QuotaServiceStub stub;
 
   /** Constructs an instance of QuotaServiceClient with default settings. */
@@ -180,7 +190,7 @@ public class QuotaServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final QuotaServiceSettings getSettings() {
+  public final @Nullable QuotaServiceSettings getSettings() {
     return settings;
   }
 
@@ -199,7 +209,7 @@ public class QuotaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (QuotaGroup element : quotaServiceClient.listQuotaGroups(parent).iterateAll()) {
@@ -212,7 +222,7 @@ public class QuotaServiceClient implements BackgroundResource {
    *     accounts/{account}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListQuotaGroupsPagedResponse listQuotaGroups(AccountName parent) {
+  public final ListQuotaGroupsPagedResponse listQuotaGroups(@Nullable AccountName parent) {
     ListQuotaGroupsRequest request =
         ListQuotaGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -231,7 +241,7 @@ public class QuotaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (QuotaGroup element : quotaServiceClient.listQuotaGroups(parent).iterateAll()) {
@@ -260,7 +270,7 @@ public class QuotaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
    *   ListQuotaGroupsRequest request =
    *       ListQuotaGroupsRequest.newBuilder()
@@ -292,7 +302,7 @@ public class QuotaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
    *   ListQuotaGroupsRequest request =
    *       ListQuotaGroupsRequest.newBuilder()
@@ -316,7 +326,14 @@ public class QuotaServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the daily call quota and usage per group for your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQuotaGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link QuotaServiceSettings}.
+   *
+   * <p>Lists the daily call quota and usage per group for your Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -325,7 +342,7 @@ public class QuotaServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (QuotaServiceClient quotaServiceClient = QuotaServiceClient.create()) {
    *   ListQuotaGroupsRequest request =
    *       ListQuotaGroupsRequest.newBuilder()
@@ -413,8 +430,8 @@ public class QuotaServiceClient implements BackgroundResource {
           ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup, ListQuotaGroupsPage> {
 
     private ListQuotaGroupsPage(
-        PageContext<ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup> context,
-        ListQuotaGroupsResponse response) {
+        @Nullable PageContext<ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup> context,
+        @Nullable ListQuotaGroupsResponse response) {
       super(context, response);
     }
 
@@ -424,14 +441,14 @@ public class QuotaServiceClient implements BackgroundResource {
 
     @Override
     protected ListQuotaGroupsPage createPage(
-        PageContext<ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup> context,
-        ListQuotaGroupsResponse response) {
+        @Nullable PageContext<ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup> context,
+        @Nullable ListQuotaGroupsResponse response) {
       return new ListQuotaGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListQuotaGroupsPage> createPageAsync(
-        PageContext<ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup> context,
+        @Nullable PageContext<ListQuotaGroupsRequest, ListQuotaGroupsResponse, QuotaGroup> context,
         ApiFuture<ListQuotaGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -446,7 +463,7 @@ public class QuotaServiceClient implements BackgroundResource {
           ListQuotaGroupsFixedSizeCollection> {
 
     private ListQuotaGroupsFixedSizeCollection(
-        List<ListQuotaGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListQuotaGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -456,7 +473,7 @@ public class QuotaServiceClient implements BackgroundResource {
 
     @Override
     protected ListQuotaGroupsFixedSizeCollection createCollection(
-        List<ListQuotaGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListQuotaGroupsPage> pages, int collectionSize) {
       return new ListQuotaGroupsFixedSizeCollection(pages, collectionSize);
     }
   }

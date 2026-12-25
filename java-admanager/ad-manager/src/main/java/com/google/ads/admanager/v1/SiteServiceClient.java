@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
  *   SiteName name = SiteName.of("[NETWORK_CODE]", "[SITE]");
  *   Site response = siteServiceClient.getSite(name);
@@ -65,7 +66,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetSite</td>
- *      <td><p> API to retrieve a `Site` object.</td>
+ *      <td><p> Retrieves a `Site` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -84,7 +85,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListSites</td>
- *      <td><p> API to retrieve a list of `Site` objects.</td>
+ *      <td><p> Lists `Site` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -104,7 +105,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateSite</td>
- *      <td><p> API to create a `Site` object.</td>
+ *      <td><p> Creates a `Site` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -123,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateSites</td>
- *      <td><p> API to batch create `Site` objects.</td>
+ *      <td><p> Creates `Site` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -139,7 +140,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateSite</td>
- *      <td><p> API to update a `Site` object.</td>
+ *      <td><p> Updates a `Site` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -157,7 +158,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateSites</td>
- *      <td><p> API to batch update `Site` objects.</td>
+ *      <td><p> Batch updates `Site` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -214,8 +215,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SiteServiceSettings to
  * create(). For example:
@@ -227,12 +229,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SiteServiceSettings siteServiceSettings =
  *     SiteServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SiteServiceClient siteServiceClient = SiteServiceClient.create(siteServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,10 +247,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SiteServiceSettings siteServiceSettings =
  *     SiteServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SiteServiceClient siteServiceClient = SiteServiceClient.create(siteServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -253,7 +261,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SiteServiceClient implements BackgroundResource {
-  private final SiteServiceSettings settings;
+  private final @Nullable SiteServiceSettings settings;
   private final SiteServiceStub stub;
 
   /** Constructs an instance of SiteServiceClient with default settings. */
@@ -292,7 +300,7 @@ public class SiteServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SiteServiceSettings getSettings() {
+  public final @Nullable SiteServiceSettings getSettings() {
     return settings;
   }
 
@@ -302,7 +310,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Site` object.
+   * Retrieves a `Site` object.
    *
    * <p>Sample code:
    *
@@ -311,7 +319,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   SiteName name = SiteName.of("[NETWORK_CODE]", "[SITE]");
    *   Site response = siteServiceClient.getSite(name);
@@ -322,7 +330,7 @@ public class SiteServiceClient implements BackgroundResource {
    *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Site getSite(SiteName name) {
+  public final Site getSite(@Nullable SiteName name) {
     GetSiteRequest request =
         GetSiteRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSite(request);
@@ -330,7 +338,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Site` object.
+   * Retrieves a `Site` object.
    *
    * <p>Sample code:
    *
@@ -339,7 +347,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String name = SiteName.of("[NETWORK_CODE]", "[SITE]").toString();
    *   Site response = siteServiceClient.getSite(name);
@@ -357,7 +365,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Site` object.
+   * Retrieves a `Site` object.
    *
    * <p>Sample code:
    *
@@ -366,7 +374,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   GetSiteRequest request =
    *       GetSiteRequest.newBuilder()
@@ -385,7 +393,13 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Site` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSite(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SiteServiceSettings}.
+   *
+   * <p>Retrieves a `Site` object.
    *
    * <p>Sample code:
    *
@@ -394,7 +408,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   GetSiteRequest request =
    *       GetSiteRequest.newBuilder()
@@ -412,7 +426,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Site` objects.
+   * Lists `Site` objects.
    *
    * <p>Sample code:
    *
@@ -421,7 +435,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Site element : siteServiceClient.listSites(parent).iterateAll()) {
@@ -434,7 +448,7 @@ public class SiteServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSitesPagedResponse listSites(NetworkName parent) {
+  public final ListSitesPagedResponse listSites(@Nullable NetworkName parent) {
     ListSitesRequest request =
         ListSitesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSites(request);
@@ -442,7 +456,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Site` objects.
+   * Lists `Site` objects.
    *
    * <p>Sample code:
    *
@@ -451,7 +465,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Site element : siteServiceClient.listSites(parent).iterateAll()) {
@@ -471,7 +485,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Site` objects.
+   * Lists `Site` objects.
    *
    * <p>Sample code:
    *
@@ -480,7 +494,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   ListSitesRequest request =
    *       ListSitesRequest.newBuilder()
@@ -506,7 +520,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Site` objects.
+   * Lists `Site` objects.
    *
    * <p>Sample code:
    *
@@ -515,7 +529,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   ListSitesRequest request =
    *       ListSitesRequest.newBuilder()
@@ -540,7 +554,14 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Site` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSites(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteServiceSettings}.
+   *
+   * <p>Lists `Site` objects.
    *
    * <p>Sample code:
    *
@@ -549,7 +570,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   ListSitesRequest request =
    *       ListSitesRequest.newBuilder()
@@ -581,7 +602,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Site` object.
+   * Creates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -590,7 +611,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Site site = Site.newBuilder().build();
@@ -603,7 +624,7 @@ public class SiteServiceClient implements BackgroundResource {
    * @param site Required. The `Site` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Site createSite(NetworkName parent, Site site) {
+  public final Site createSite(@Nullable NetworkName parent, Site site) {
     CreateSiteRequest request =
         CreateSiteRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -614,7 +635,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Site` object.
+   * Creates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -623,7 +644,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Site site = Site.newBuilder().build();
@@ -644,7 +665,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Site` object.
+   * Creates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -653,7 +674,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   CreateSiteRequest request =
    *       CreateSiteRequest.newBuilder()
@@ -673,7 +694,13 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Site` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSite(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SiteServiceSettings}.
+   *
+   * <p>Creates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -682,7 +709,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   CreateSiteRequest request =
    *       CreateSiteRequest.newBuilder()
@@ -701,7 +728,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Site` objects.
+   * Creates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -710,7 +737,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateSiteRequest> requests = new ArrayList<>();
@@ -725,7 +752,7 @@ public class SiteServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateSitesResponse batchCreateSites(
-      NetworkName parent, List<CreateSiteRequest> requests) {
+      @Nullable NetworkName parent, List<CreateSiteRequest> requests) {
     BatchCreateSitesRequest request =
         BatchCreateSitesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -736,7 +763,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Site` objects.
+   * Creates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -745,7 +772,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateSiteRequest> requests = new ArrayList<>();
@@ -768,7 +795,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Site` objects.
+   * Creates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -777,7 +804,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchCreateSitesRequest request =
    *       BatchCreateSitesRequest.newBuilder()
@@ -797,7 +824,14 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Site` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateSites(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteServiceSettings}.
+   *
+   * <p>Creates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -806,7 +840,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchCreateSitesRequest request =
    *       BatchCreateSitesRequest.newBuilder()
@@ -827,7 +861,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Site` object.
+   * Updates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -836,7 +870,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   Site site = Site.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -857,7 +891,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Site` object.
+   * Updates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -866,7 +900,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   UpdateSiteRequest request =
    *       UpdateSiteRequest.newBuilder()
@@ -886,7 +920,13 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Site` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSite(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SiteServiceSettings}.
+   *
+   * <p>Updates a `Site` object.
    *
    * <p>Sample code:
    *
@@ -895,7 +935,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   UpdateSiteRequest request =
    *       UpdateSiteRequest.newBuilder()
@@ -914,7 +954,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Site` objects.
+   * Batch updates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -923,7 +963,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateSiteRequest> requests = new ArrayList<>();
@@ -938,7 +978,7 @@ public class SiteServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateSitesResponse batchUpdateSites(
-      NetworkName parent, List<UpdateSiteRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateSiteRequest> requests) {
     BatchUpdateSitesRequest request =
         BatchUpdateSitesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -949,7 +989,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Site` objects.
+   * Batch updates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -958,7 +998,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateSiteRequest> requests = new ArrayList<>();
@@ -981,7 +1021,7 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Site` objects.
+   * Batch updates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -990,7 +1030,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchUpdateSitesRequest request =
    *       BatchUpdateSitesRequest.newBuilder()
@@ -1010,7 +1050,14 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Site` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateSites(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteServiceSettings}.
+   *
+   * <p>Batch updates `Site` objects.
    *
    * <p>Sample code:
    *
@@ -1019,7 +1066,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchUpdateSitesRequest request =
    *       BatchUpdateSitesRequest.newBuilder()
@@ -1049,7 +1096,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1058,11 +1105,12 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to deactivate.
+   * @param names Required. The resource names of the `Site` objects to deactivate. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateSitesResponse batchDeactivateSites(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchDeactivateSitesRequest request =
         BatchDeactivateSitesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1082,7 +1130,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1091,7 +1139,8 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to deactivate.
+   * @param names Required. The resource names of the `Site` objects to deactivate. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateSitesResponse batchDeactivateSites(
@@ -1112,7 +1161,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchDeactivateSitesRequest request =
    *       BatchDeactivateSitesRequest.newBuilder()
@@ -1133,7 +1182,14 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `Site` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeactivateSites(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteServiceSettings}.
+   *
+   * <p>Deactivates a list of `Site` objects.
    *
    * <p>Sample code:
    *
@@ -1142,7 +1198,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchDeactivateSitesRequest request =
    *       BatchDeactivateSitesRequest.newBuilder()
@@ -1172,7 +1228,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1182,11 +1238,12 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to submit for approval.
+   * @param names Required. The resource names of the `Site` objects to submit for approval. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchSubmitSitesForApprovalResponse batchSubmitSitesForApproval(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchSubmitSitesForApprovalRequest request =
         BatchSubmitSitesForApprovalRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1206,7 +1263,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1216,7 +1273,8 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to submit for approval.
+   * @param names Required. The resource names of the `Site` objects to submit for approval. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchSubmitSitesForApprovalResponse batchSubmitSitesForApproval(
@@ -1240,7 +1298,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchSubmitSitesForApprovalRequest request =
    *       BatchSubmitSitesForApprovalRequest.newBuilder()
@@ -1262,7 +1320,14 @@ public class SiteServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits a list of `Site` objects for approval.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchSubmitSitesForApproval(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SiteServiceSettings}.
+   *
+   * <p>Submits a list of `Site` objects for approval.
    *
    * <p>Sample code:
    *
@@ -1271,7 +1336,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchSubmitSitesForApprovalRequest request =
    *       BatchSubmitSitesForApprovalRequest.newBuilder()
@@ -1343,8 +1408,8 @@ public class SiteServiceClient implements BackgroundResource {
       extends AbstractPage<ListSitesRequest, ListSitesResponse, Site, ListSitesPage> {
 
     private ListSitesPage(
-        PageContext<ListSitesRequest, ListSitesResponse, Site> context,
-        ListSitesResponse response) {
+        @Nullable PageContext<ListSitesRequest, ListSitesResponse, Site> context,
+        @Nullable ListSitesResponse response) {
       super(context, response);
     }
 
@@ -1354,14 +1419,14 @@ public class SiteServiceClient implements BackgroundResource {
 
     @Override
     protected ListSitesPage createPage(
-        PageContext<ListSitesRequest, ListSitesResponse, Site> context,
-        ListSitesResponse response) {
+        @Nullable PageContext<ListSitesRequest, ListSitesResponse, Site> context,
+        @Nullable ListSitesResponse response) {
       return new ListSitesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSitesPage> createPageAsync(
-        PageContext<ListSitesRequest, ListSitesResponse, Site> context,
+        @Nullable PageContext<ListSitesRequest, ListSitesResponse, Site> context,
         ApiFuture<ListSitesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1371,7 +1436,7 @@ public class SiteServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSitesRequest, ListSitesResponse, Site, ListSitesPage, ListSitesFixedSizeCollection> {
 
-    private ListSitesFixedSizeCollection(List<ListSitesPage> pages, int collectionSize) {
+    private ListSitesFixedSizeCollection(@Nullable List<ListSitesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1381,7 +1446,7 @@ public class SiteServiceClient implements BackgroundResource {
 
     @Override
     protected ListSitesFixedSizeCollection createCollection(
-        List<ListSitesPage> pages, int collectionSize) {
+        @Nullable List<ListSitesPage> pages, int collectionSize) {
       return new ListSitesFixedSizeCollection(pages, collectionSize);
     }
   }

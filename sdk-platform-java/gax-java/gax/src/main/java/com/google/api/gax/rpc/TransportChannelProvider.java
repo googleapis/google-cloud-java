@@ -36,7 +36,8 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.Executor;
 import java.util.concurrent.ScheduledExecutorService;
-import javax.annotation.Nullable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Provides an interface to either build a TransportChannel or provide a fixed TransportChannel that
@@ -58,6 +59,7 @@ import javax.annotation.Nullable;
  * TransportChannel transportChannel = transportChannelProvider.getTransportChannel();
  * </code></pre>
  */
+@NullMarked
 @InternalExtensionOnly
 public interface TransportChannelProvider {
   /** Indicates whether the TransportChannel should be closed by the containing client class. */
@@ -138,7 +140,8 @@ public interface TransportChannelProvider {
 
   /** Sets whether to use S2A when constructing a new {@link TransportChannel}. */
   @BetaApi(
-      "The S2A feature is not stable yet and may change in the future. https://github.com/grpc/grpc-java/issues/11533.")
+      "The S2A feature is not stable yet and may change in the future."
+          + " https://github.com/grpc/grpc-java/issues/11533.")
   default TransportChannelProvider withUseS2A(boolean useS2A) {
     return this;
   }

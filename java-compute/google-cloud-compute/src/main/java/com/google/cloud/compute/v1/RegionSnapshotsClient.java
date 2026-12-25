@@ -34,10 +34,13 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The RegionSnapshots API.
+ *
+ * <p>This client uses RegionSnapshots version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -47,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
  *   String project = "project-309310695";
  *   String region = "region-934795532";
@@ -76,7 +79,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String snapshot)
  *      </ul>
@@ -131,7 +134,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, Snapshot snapshotResource)
  *      </ul>
@@ -187,7 +190,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> setLabelsAsync(SetLabelsRegionSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setLabelsAsync(String project, String region, String resource, RegionSetLabelsRequest regionSetLabelsRequestResource)
  *      </ul>
@@ -224,7 +227,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateKmsKeyAsync(UpdateKmsKeyRegionSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateKmsKeyAsync(String project, String region, String snapshot, RegionSnapshotUpdateKmsKeyRequest regionSnapshotUpdateKmsKeyRequestResource)
  *      </ul>
@@ -240,8 +243,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionSnapshotsSettings to
  * create(). For example:
@@ -253,13 +257,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionSnapshotsSettings regionSnapshotsSettings =
  *     RegionSnapshotsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionSnapshotsClient regionSnapshotsClient =
  *     RegionSnapshotsClient.create(regionSnapshotsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionSnapshotsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -269,11 +276,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionSnapshotsSettings regionSnapshotsSettings =
  *     RegionSnapshotsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionSnapshotsClient regionSnapshotsClient =
  *     RegionSnapshotsClient.create(regionSnapshotsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionSnapshotsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -281,7 +291,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class RegionSnapshotsClient implements BackgroundResource {
-  private final RegionSnapshotsSettings settings;
+  private final @Nullable RegionSnapshotsSettings settings;
   private final RegionSnapshotsStub stub;
 
   /** Constructs an instance of RegionSnapshotsClient with default settings. */
@@ -321,7 +331,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final RegionSnapshotsSettings getSettings() {
+  public final @Nullable RegionSnapshotsSettings getSettings() {
     return settings;
   }
 
@@ -338,6 +348,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
    *
    * <p>For more information, seeDeleting snapshots.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -345,7 +365,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -357,7 +377,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region The name of the region for this request.
    * @param snapshot Name of the snapshot resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String snapshot) {
@@ -379,6 +398,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
    *
    * <p>For more information, seeDeleting snapshots.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -386,7 +415,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   DeleteRegionSnapshotRequest request =
    *       DeleteRegionSnapshotRequest.newBuilder()
@@ -400,7 +429,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionSnapshotRequest request) {
@@ -409,9 +437,18 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified Snapshot resource. Keep in mind that deleting a single snapshot might not
-   * necessarily delete all the data on that snapshot. If any data on the snapshot that is marked
-   * for deletion is needed for subsequent snapshots, the data will be moved to the next
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified Snapshot resource. Keep in mind that deleting a single snapshot might
+   * not necessarily delete all the data on that snapshot. If any data on the snapshot that is
+   * marked for deletion is needed for subsequent snapshots, the data will be moved to the next
    * corresponding snapshot.
    *
    * <p>For more information, seeDeleting snapshots.
@@ -423,7 +460,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   DeleteRegionSnapshotRequest request =
    *       DeleteRegionSnapshotRequest.newBuilder()
@@ -446,9 +483,17 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified Snapshot resource. Keep in mind that deleting a single snapshot might not
-   * necessarily delete all the data on that snapshot. If any data on the snapshot that is marked
-   * for deletion is needed for subsequent snapshots, the data will be moved to the next
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}.
+   *
+   * <p>Deletes the specified Snapshot resource. Keep in mind that deleting a single snapshot might
+   * not necessarily delete all the data on that snapshot. If any data on the snapshot that is
+   * marked for deletion is needed for subsequent snapshots, the data will be moved to the next
    * corresponding snapshot.
    *
    * <p>For more information, seeDeleting snapshots.
@@ -460,7 +505,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   DeleteRegionSnapshotRequest request =
    *       DeleteRegionSnapshotRequest.newBuilder()
@@ -490,7 +535,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -525,7 +570,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   GetRegionSnapshotRequest request =
    *       GetRegionSnapshotRequest.newBuilder()
@@ -546,7 +591,13 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified Snapshot resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionSnapshotsSettings}.
+   *
+   * <p>Returns the specified Snapshot resource.
    *
    * <p>Sample code:
    *
@@ -555,7 +606,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   GetRegionSnapshotRequest request =
    *       GetRegionSnapshotRequest.newBuilder()
@@ -585,7 +636,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -621,7 +672,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   GetIamPolicyRegionSnapshotRequest request =
    *       GetIamPolicyRegionSnapshotRequest.newBuilder()
@@ -643,7 +694,13 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. May be empty if no such policy or resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionSnapshotsSettings}.
+   *
+   * <p>Gets the access control policy for a resource. May be empty if no such policy or resource
    * exists.
    *
    * <p>Sample code:
@@ -653,7 +710,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   GetIamPolicyRegionSnapshotRequest request =
    *       GetIamPolicyRegionSnapshotRequest.newBuilder()
@@ -676,6 +733,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
   /**
    * Creates a snapshot in the specified region using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -683,7 +750,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -696,7 +763,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region for this request.
    * @param snapshotResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, String region, Snapshot snapshotResource) {
@@ -713,6 +779,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
   /**
    * Creates a snapshot in the specified region using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -720,7 +796,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   InsertRegionSnapshotRequest request =
    *       InsertRegionSnapshotRequest.newBuilder()
@@ -734,7 +810,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionSnapshotRequest request) {
@@ -743,7 +818,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a snapshot in the specified region using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a snapshot in the specified region using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -752,7 +836,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   InsertRegionSnapshotRequest request =
    *       InsertRegionSnapshotRequest.newBuilder()
@@ -775,7 +859,15 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a snapshot in the specified region using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}.
+   *
+   * <p>Creates a snapshot in the specified region using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -784,7 +876,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   InsertRegionSnapshotRequest request =
    *       InsertRegionSnapshotRequest.newBuilder()
@@ -814,7 +906,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -845,7 +937,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   ListRegionSnapshotsRequest request =
    *       ListRegionSnapshotsRequest.newBuilder()
@@ -855,7 +947,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (Snapshot element : regionSnapshotsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -881,7 +972,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   ListRegionSnapshotsRequest request =
    *       ListRegionSnapshotsRequest.newBuilder()
@@ -891,7 +982,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<Snapshot> future = regionSnapshotsClient.listPagedCallable().futureCall(request);
    *   // Do something.
@@ -907,7 +997,14 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of Snapshot resources contained within the specified region.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionSnapshotsSettings}.
+   *
+   * <p>Retrieves the list of Snapshot resources contained within the specified region.
    *
    * <p>Sample code:
    *
@@ -916,7 +1013,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   ListRegionSnapshotsRequest request =
    *       ListRegionSnapshotsRequest.newBuilder()
@@ -926,7 +1023,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
    *           .setRegion("region-934795532")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     SnapshotList response = regionSnapshotsClient.listCallable().call(request);
@@ -958,7 +1054,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1003,7 +1099,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   SetIamPolicyRegionSnapshotRequest request =
    *       SetIamPolicyRegionSnapshotRequest.newBuilder()
@@ -1025,7 +1121,13 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionSnapshotsSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replaces any existing policy.
    *
    * <p>Sample code:
    *
@@ -1034,7 +1136,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   SetIamPolicyRegionSnapshotRequest request =
    *       SetIamPolicyRegionSnapshotRequest.newBuilder()
@@ -1058,6 +1160,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * Sets the labels on a regional snapshot. To learn more about labels, read the Labeling Resources
    * documentation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1065,7 +1177,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1083,7 +1195,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * @param region The region for this request.
    * @param resource Name or id of the resource for this request.
    * @param regionSetLabelsRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setLabelsAsync(
       String project,
@@ -1105,6 +1216,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * Sets the labels on a regional snapshot. To learn more about labels, read the Labeling Resources
    * documentation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1112,7 +1233,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   SetLabelsRegionSnapshotRequest request =
    *       SetLabelsRegionSnapshotRequest.newBuilder()
@@ -1127,7 +1248,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> setLabelsAsync(
       SetLabelsRegionSnapshotRequest request) {
@@ -1136,8 +1256,17 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the labels on a regional snapshot. To learn more about labels, read the Labeling Resources
-   * documentation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setLabelsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Sets the labels on a regional snapshot. To learn more about labels, read the Labeling
+   * Resources documentation.
    *
    * <p>Sample code:
    *
@@ -1146,7 +1275,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   SetLabelsRegionSnapshotRequest request =
    *       SetLabelsRegionSnapshotRequest.newBuilder()
@@ -1170,8 +1299,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the labels on a regional snapshot. To learn more about labels, read the Labeling Resources
-   * documentation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setLabelsAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}.
+   *
+   * <p>Sets the labels on a regional snapshot. To learn more about labels, read the Labeling
+   * Resources documentation.
    *
    * <p>Sample code:
    *
@@ -1180,7 +1317,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   SetLabelsRegionSnapshotRequest request =
    *       SetLabelsRegionSnapshotRequest.newBuilder()
@@ -1211,7 +1348,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1256,7 +1393,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   TestIamPermissionsRegionSnapshotRequest request =
    *       TestIamPermissionsRegionSnapshotRequest.newBuilder()
@@ -1279,7 +1416,14 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionSnapshotsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1288,7 +1432,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   TestIamPermissionsRegionSnapshotRequest request =
    *       TestIamPermissionsRegionSnapshotRequest.newBuilder()
@@ -1313,6 +1457,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
   /**
    * Rotates the customer-managed encryption key to the latest version for the specified snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1320,7 +1474,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   String project = "project-309310695";
    *   String region = "region-934795532";
@@ -1339,7 +1493,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * @param region Name of the region for this request.
    * @param snapshot Name of the snapshot resource to update. Should conform to RFC1035.
    * @param regionSnapshotUpdateKmsKeyRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateKmsKeyAsync(
       String project,
@@ -1360,6 +1513,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
   /**
    * Rotates the customer-managed encryption key to the latest version for the specified snapshot.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1367,7 +1530,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   UpdateKmsKeyRegionSnapshotRequest request =
    *       UpdateKmsKeyRegionSnapshotRequest.newBuilder()
@@ -1383,7 +1546,6 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateKmsKeyAsync(
       UpdateKmsKeyRegionSnapshotRequest request) {
@@ -1392,7 +1554,17 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rotates the customer-managed encryption key to the latest version for the specified snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateKmsKeyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Rotates the customer-managed encryption key to the latest version for the specified
+   * snapshot.
    *
    * <p>Sample code:
    *
@@ -1401,7 +1573,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   UpdateKmsKeyRegionSnapshotRequest request =
    *       UpdateKmsKeyRegionSnapshotRequest.newBuilder()
@@ -1426,7 +1598,16 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rotates the customer-managed encryption key to the latest version for the specified snapshot.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateKmsKeyAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionSnapshotsSettings}.
+   *
+   * <p>Rotates the customer-managed encryption key to the latest version for the specified
+   * snapshot.
    *
    * <p>Sample code:
    *
@@ -1435,7 +1616,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionSnapshotsClient regionSnapshotsClient = RegionSnapshotsClient.create()) {
    *   UpdateKmsKeyRegionSnapshotRequest request =
    *       UpdateKmsKeyRegionSnapshotRequest.newBuilder()
@@ -1509,8 +1690,8 @@ public class RegionSnapshotsClient implements BackgroundResource {
       extends AbstractPage<ListRegionSnapshotsRequest, SnapshotList, Snapshot, ListPage> {
 
     private ListPage(
-        PageContext<ListRegionSnapshotsRequest, SnapshotList, Snapshot> context,
-        SnapshotList response) {
+        @Nullable PageContext<ListRegionSnapshotsRequest, SnapshotList, Snapshot> context,
+        @Nullable SnapshotList response) {
       super(context, response);
     }
 
@@ -1520,14 +1701,14 @@ public class RegionSnapshotsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListRegionSnapshotsRequest, SnapshotList, Snapshot> context,
-        SnapshotList response) {
+        @Nullable PageContext<ListRegionSnapshotsRequest, SnapshotList, Snapshot> context,
+        @Nullable SnapshotList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListRegionSnapshotsRequest, SnapshotList, Snapshot> context,
+        @Nullable PageContext<ListRegionSnapshotsRequest, SnapshotList, Snapshot> context,
         ApiFuture<SnapshotList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1537,7 +1718,7 @@ public class RegionSnapshotsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListRegionSnapshotsRequest, SnapshotList, Snapshot, ListPage, ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1546,7 +1727,8 @@ public class RegionSnapshotsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

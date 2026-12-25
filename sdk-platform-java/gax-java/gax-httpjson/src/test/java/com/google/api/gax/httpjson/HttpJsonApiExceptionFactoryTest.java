@@ -37,7 +37,11 @@ import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.ErrorDetails;
 import com.google.api.gax.rpc.StatusCode.Code;
 import com.google.common.collect.ImmutableSet;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestFactory;
 
 class HttpJsonApiExceptionFactoryTest {
 
@@ -147,5 +151,97 @@ class HttpJsonApiExceptionFactoryTest {
     // Plain text error parsing will still generate an empty ErrorDetails
     assertThat(apiException.getErrorDetails()).isNotNull();
     assertThat(apiException.getErrorDetails().getErrorInfo()).isNull();
+  }
+
+  @Test
+  void testCreate_unrecognizedProtoInDetails_preservesMessageAndOtherDetails() {
+    String payload =
+        "{\n"
+            + "  \"error\": {\n"
+            + "    \"code\": 400,\n"
+            + "    \"message\": \"Request contains an invalid argument.\",\n"
+            + "    \"details\": [\n"
+            + "      {\n"
+            + "        \"@type\": \"type.googleapis.com/custom.UnrecognizedDetail\",\n"
+            + "        \"detailMessage\": \"'123-invalid' is not a valid customer ID.\"\n"
+            + "      },\n"
+            + "      {\n"
+            + "        \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n"
+            + "        \"reason\": \"INVALID_CUSTOMER_ID\",\n"
+            + "        \"domain\": \"googleapis.com\"\n"
+            + "      }\n"
+            + "    ]\n"
+            + "  }\n"
+            + "}";
+
+    // HttpResponseException(HttpResponse) populates message with the status line + content.
+    HttpResponseException exception =
+        new HttpResponseException.Builder(400, "Bad Request", new HttpHeaders())
+            .setContent(payload)
+            .setMessage("400 Bad Request\n" + payload)
+            .build();
+
+    HttpJsonApiExceptionFactory factory =
+        new HttpJsonApiExceptionFactory(ImmutableSet.of(Code.UNAVAILABLE));
+    ApiException apiException = factory.create(exception);
+
+    assertThat(apiException.getStatusCode().getCode()).isEqualTo(Code.INVALID_ARGUMENT);
+    assertThat(apiException.getMessage()).contains("Request contains an invalid argument.");
+    assertThat(apiException.getReason()).isEqualTo("INVALID_CUSTOMER_ID");
+    assertThat(((HttpResponseException) apiException.getCause()).getContent())
+        .contains("'123-invalid' is not a valid customer ID.");
+  }
+
+  @TestFactory
+  Stream<DynamicTest> testCreate_httpResponseRedirectIsNeverRetryableEvenWhenUnknownIsRetryable() {
+    HttpJsonApiExceptionFactory factory =
+        new HttpJsonApiExceptionFactory(ImmutableSet.of(Code.UNKNOWN));
+    return IntStream.of(301, 302, 303, 307, 308)
+        .mapToObj(
+            statusCode ->
+                DynamicTest.dynamicTest(
+                    "status " + statusCode,
+                    () -> {
+                      ApiException exception =
+                          factory.create(
+                              new HttpResponseException.Builder(
+                                      statusCode, "Redirect", new HttpHeaders())
+                                  .build());
+                      assertThat(exception.isRetryable()).isFalse();
+                      assertThat(exception.getStatusCode().getTransportCode())
+                          .isEqualTo(statusCode);
+                    }));
+  }
+
+  @TestFactory
+  Stream<DynamicTest> testCreate_statusRuntimeRedirectIsNeverRetryableEvenWhenUnknownIsRetryable() {
+    HttpJsonApiExceptionFactory factory =
+        new HttpJsonApiExceptionFactory(ImmutableSet.of(Code.UNKNOWN));
+    return IntStream.of(301, 302, 303, 307, 308)
+        .mapToObj(
+            statusCode ->
+                DynamicTest.dynamicTest(
+                    "status " + statusCode,
+                    () -> {
+                      ApiException exception =
+                          factory.create(
+                              new HttpJsonStatusRuntimeException(statusCode, "Redirect", null));
+                      assertThat(exception.isRetryable()).isFalse();
+                      assertThat(exception.getStatusCode().getTransportCode())
+                          .isEqualTo(statusCode);
+                    }));
+  }
+
+  @Test
+  void testCreate_notModified304IsNotTreatedAsRedirect() {
+    HttpJsonApiExceptionFactory factory =
+        new HttpJsonApiExceptionFactory(ImmutableSet.of(Code.UNKNOWN));
+
+    ApiException exception =
+        factory.create(
+            new HttpResponseException.Builder(304, "Not Modified", new HttpHeaders()).build());
+
+    assertThat(exception.isRetryable()).isTrue();
+    assertThat(exception.getStatusCode().getTransportCode()).isEqualTo(304);
   }
 }

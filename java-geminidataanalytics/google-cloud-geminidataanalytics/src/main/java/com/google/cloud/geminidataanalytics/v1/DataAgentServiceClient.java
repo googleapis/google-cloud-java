@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
  *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
  *   DataAgent response = dataAgentServiceClient.getDataAgent(name);
@@ -145,7 +146,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDataAgentAsync(CreateDataAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataAgentAsync(LocationName parent, DataAgent dataAgent, String dataAgentId)
  *           <li><p> createDataAgentAsync(String parent, DataAgent dataAgent, String dataAgentId)
@@ -184,7 +185,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDataAgentAsync(UpdateDataAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataAgentAsync(DataAgent dataAgent, FieldMask updateMask)
  *      </ul>
@@ -221,7 +222,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDataAgentAsync(DeleteDataAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataAgentAsync(DataAgentName name)
  *           <li><p> deleteDataAgentAsync(String name)
@@ -291,6 +292,45 @@ import org.jspecify.annotations.NullMarked;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> SetAgentOpsObservability</td>
+ *      <td><p> Enables or disables required Google Cloud services and configures agent observability settings.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> setAgentOpsObservabilityAsync(SetAgentOpsObservabilityRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> setAgentOpsObservabilityAsync(LocationName parent, boolean telemetryEnabled, String dataSourceType)
+ *           <li><p> setAgentOpsObservabilityAsync(String parent, boolean telemetryEnabled, String dataSourceType)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> setAgentOpsObservabilityOperationCallable()
+ *           <li><p> setAgentOpsObservabilityCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> RetrieveAgentOpsObservability</td>
+ *      <td><p> Gets agent observability settings and the status of required services.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> retrieveAgentOpsObservability(RetrieveAgentOpsObservabilityRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> retrieveAgentOpsObservability(LocationName parent, String dataSourceType)
+ *           <li><p> retrieveAgentOpsObservability(String parent, String dataSourceType)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> retrieveAgentOpsObservabilityCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> ListLocations</td>
  *      <td><p> Lists information about the supported locations for this service.
  * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
@@ -326,8 +366,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataAgentServiceSettings to
  * create(). For example:
@@ -339,13 +380,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataAgentServiceSettings dataAgentServiceSettings =
  *     DataAgentServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataAgentServiceClient dataAgentServiceClient =
  *     DataAgentServiceClient.create(dataAgentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAgentServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -355,11 +399,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataAgentServiceSettings dataAgentServiceSettings =
  *     DataAgentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataAgentServiceClient dataAgentServiceClient =
  *     DataAgentServiceClient.create(dataAgentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAgentServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -370,11 +417,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataAgentServiceSettings dataAgentServiceSettings =
  *     DataAgentServiceSettings.newHttpJsonBuilder().build();
  * DataAgentServiceClient dataAgentServiceClient =
  *     DataAgentServiceClient.create(dataAgentServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataAgentServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -382,7 +431,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class DataAgentServiceClient implements BackgroundResource {
-  private final DataAgentServiceSettings settings;
+  private final @Nullable DataAgentServiceSettings settings;
   private final DataAgentServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -430,7 +479,7 @@ public class DataAgentServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final DataAgentServiceSettings getSettings() {
+  public final @Nullable DataAgentServiceSettings getSettings() {
     return settings;
   }
 
@@ -466,7 +515,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataAgent element : dataAgentServiceClient.listDataAgents(parent).iterateAll()) {
@@ -478,7 +527,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param parent Required. Parent value for ListDataAgentsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDataAgentsPagedResponse listDataAgents(LocationName parent) {
+  public final ListDataAgentsPagedResponse listDataAgents(@Nullable LocationName parent) {
     ListDataAgentsRequest request =
         ListDataAgentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -497,7 +546,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataAgent element : dataAgentServiceClient.listDataAgents(parent).iterateAll()) {
@@ -525,7 +574,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListDataAgentsRequest request =
    *       ListDataAgentsRequest.newBuilder()
@@ -560,7 +609,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListDataAgentsRequest request =
    *       ListDataAgentsRequest.newBuilder()
@@ -587,7 +636,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataAgents in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataAgents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Lists DataAgents in a given project and location.
    *
    * <p>Sample code:
    *
@@ -596,7 +652,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListDataAgentsRequest request =
    *       ListDataAgentsRequest.newBuilder()
@@ -639,7 +695,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataAgent element :
@@ -652,7 +708,8 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param parent Required. Parent value for ListAccessibleDataAgentsRequest.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAccessibleDataAgentsPagedResponse listAccessibleDataAgents(LocationName parent) {
+  public final ListAccessibleDataAgentsPagedResponse listAccessibleDataAgents(
+      @Nullable LocationName parent) {
     ListAccessibleDataAgentsRequest request =
         ListAccessibleDataAgentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -671,7 +728,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataAgent element :
@@ -701,7 +758,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListAccessibleDataAgentsRequest request =
    *       ListAccessibleDataAgentsRequest.newBuilder()
@@ -738,7 +795,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListAccessibleDataAgentsRequest request =
    *       ListAccessibleDataAgentsRequest.newBuilder()
@@ -765,7 +822,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DataAgents that are accessible to the caller in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessibleDataAgents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Lists DataAgents that are accessible to the caller in a given project and location.
    *
    * <p>Sample code:
    *
@@ -774,7 +838,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListAccessibleDataAgentsRequest request =
    *       ListAccessibleDataAgentsRequest.newBuilder()
@@ -817,7 +881,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   DataAgent response = dataAgentServiceClient.getDataAgent(name);
@@ -827,7 +891,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DataAgent getDataAgent(DataAgentName name) {
+  public final DataAgent getDataAgent(@Nullable DataAgentName name) {
     GetDataAgentRequest request =
         GetDataAgentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getDataAgent(request);
@@ -844,7 +908,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]").toString();
    *   DataAgent response = dataAgentServiceClient.getDataAgent(name);
@@ -870,7 +934,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetDataAgentRequest request =
    *       GetDataAgentRequest.newBuilder()
@@ -889,7 +953,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataAgent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets details of a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -898,7 +968,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetDataAgentRequest request =
    *       GetDataAgentRequest.newBuilder()
@@ -919,6 +989,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Creates a new DataAgent in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -926,7 +1006,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -941,10 +1021,9 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param dataAgentId Optional. Id of the requesting object. Must be unique within the parent. The
    *     allowed format is: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If not provided, the server will
    *     auto-generate a value for the id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> createDataAgentAsync(
-      LocationName parent, DataAgent dataAgent, String dataAgentId) {
+      @Nullable LocationName parent, DataAgent dataAgent, String dataAgentId) {
     CreateDataAgentRequest request =
         CreateDataAgentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -958,6 +1037,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Creates a new DataAgent in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -965,7 +1054,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -980,7 +1069,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param dataAgentId Optional. Id of the requesting object. Must be unique within the parent. The
    *     allowed format is: `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. If not provided, the server will
    *     auto-generate a value for the id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> createDataAgentAsync(
       String parent, DataAgent dataAgent, String dataAgentId) {
@@ -997,6 +1085,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Creates a new DataAgent in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1004,7 +1102,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1018,7 +1116,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> createDataAgentAsync(
       CreateDataAgentRequest request) {
@@ -1027,7 +1124,16 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DataAgent in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDataAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new DataAgent in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1036,7 +1142,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1059,7 +1165,15 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DataAgent in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDataAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Creates a new DataAgent in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1068,7 +1182,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1099,7 +1213,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -1117,7 +1231,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataAgent createDataAgentSync(
-      LocationName parent, DataAgent dataAgent, String dataAgentId) {
+      @Nullable LocationName parent, DataAgent dataAgent, String dataAgentId) {
     CreateDataAgentRequest request =
         CreateDataAgentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1138,7 +1252,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
@@ -1177,7 +1291,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1199,7 +1313,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DataAgent in a given project and location synchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataAgentSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Creates a new DataAgent in a given project and location synchronously.
    *
    * <p>Sample code:
    *
@@ -1208,7 +1329,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   CreateDataAgentRequest request =
    *       CreateDataAgentRequest.newBuilder()
@@ -1232,6 +1353,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1239,7 +1370,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1249,12 +1380,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    *
    * @param dataAgent Required. The resource being updated.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
-   *     DataAgent resource by the update. The fields specified in the update_mask are relative to
-   *     the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields with non-default values present in the
-   *     request will be overwritten. If a wildcard mask is provided, all fields will be
-   *     overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     `DataAgent` resource by the update. The fields specified in `update_mask` are relative to
+   *     the resource, not the full request (for example, `display_name`, `description`, or
+   *     `data_analytics_agent.staging_context`). A field is overwritten if it is in the mask.
+   *     Currently, `update_mask` must specify at least one valid field path; omitting
+   *     `update_mask`, passing an empty mask, or passing a wildcard mask such as `&#42;` returns
+   *     `INVALID_ARGUMENT`.
    */
   public final OperationFuture<DataAgent, OperationMetadata> updateDataAgentAsync(
       DataAgent dataAgent, FieldMask updateMask) {
@@ -1270,6 +1401,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1277,7 +1418,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1290,7 +1431,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataAgent, OperationMetadata> updateDataAgentAsync(
       UpdateDataAgentRequest request) {
@@ -1299,7 +1439,16 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDataAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1308,7 +1457,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1330,7 +1479,15 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDataAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Updates the parameters of a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1339,7 +1496,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1369,7 +1526,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgent dataAgent = DataAgent.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1379,11 +1536,12 @@ public class DataAgentServiceClient implements BackgroundResource {
    *
    * @param dataAgent Required. The resource being updated.
    * @param updateMask Optional. Field mask is used to specify the fields to be overwritten in the
-   *     DataAgent resource by the update. The fields specified in the update_mask are relative to
-   *     the resource, not the full request. A field will be overwritten if it is in the mask. If
-   *     the user does not provide a mask then all fields with non-default values present in the
-   *     request will be overwritten. If a wildcard mask is provided, all fields will be
-   *     overwritten.
+   *     `DataAgent` resource by the update. The fields specified in `update_mask` are relative to
+   *     the resource, not the full request (for example, `display_name`, `description`, or
+   *     `data_analytics_agent.staging_context`). A field is overwritten if it is in the mask.
+   *     Currently, `update_mask` must specify at least one valid field path; omitting
+   *     `update_mask`, passing an empty mask, or passing a wildcard mask such as `&#42;` returns
+   *     `INVALID_ARGUMENT`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final DataAgent updateDataAgentSync(DataAgent dataAgent, FieldMask updateMask) {
@@ -1406,7 +1564,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1427,7 +1585,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DataAgent synchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataAgentSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Updates the parameters of a single DataAgent synchronously.
    *
    * <p>Sample code:
    *
@@ -1436,7 +1601,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   UpdateDataAgentRequest request =
    *       UpdateDataAgentRequest.newBuilder()
@@ -1459,6 +1624,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Deletes a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1466,7 +1641,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   dataAgentServiceClient.deleteDataAgentAsync(name).get();
@@ -1474,9 +1649,9 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(DataAgentName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(
+      @Nullable DataAgentName name) {
     DeleteDataAgentRequest request =
         DeleteDataAgentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteDataAgentAsync(request);
@@ -1486,6 +1661,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Deletes a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1493,7 +1678,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]").toString();
    *   dataAgentServiceClient.deleteDataAgentAsync(name).get();
@@ -1501,7 +1686,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(String name) {
     DeleteDataAgentRequest request = DeleteDataAgentRequest.newBuilder().setName(name).build();
@@ -1512,6 +1696,16 @@ public class DataAgentServiceClient implements BackgroundResource {
   /**
    * Deletes a single DataAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1519,7 +1713,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1531,7 +1725,6 @@ public class DataAgentServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDataAgentAsync(
       DeleteDataAgentRequest request) {
@@ -1540,7 +1733,16 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDataAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1549,7 +1751,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1570,7 +1772,15 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDataAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Deletes a single DataAgent.
    *
    * <p>Sample code:
    *
@@ -1579,7 +1789,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1608,7 +1818,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DataAgentName name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   dataAgentServiceClient.deleteDataAgentSync(name);
@@ -1618,7 +1828,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * @param name Required. Name of the resource.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteDataAgentSync(DataAgentName name) {
+  public final void deleteDataAgentSync(@Nullable DataAgentName name) {
     DeleteDataAgentRequest request =
         DeleteDataAgentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteDataAgentSync(request);
@@ -1635,7 +1845,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String name = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]").toString();
    *   dataAgentServiceClient.deleteDataAgentSync(name);
@@ -1661,7 +1871,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1681,7 +1891,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DataAgent synchronously.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataAgentSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Deletes a single DataAgent synchronously.
    *
    * <p>Sample code:
    *
@@ -1690,7 +1907,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   DeleteDataAgentRequest request =
    *       DeleteDataAgentRequest.newBuilder()
@@ -1719,7 +1936,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ResourceName resource = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   Policy response = dataAgentServiceClient.getIamPolicy(resource);
@@ -1730,7 +1947,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -1749,7 +1966,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String resource = ConversationName.of("[PROJECT]", "[LOCATION]", "[CONVERSATION]").toString();
    *   Policy response = dataAgentServiceClient.getIamPolicy(resource);
@@ -1776,7 +1993,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1796,7 +2013,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy for DataAgent
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets the IAM policy for DataAgent
    *
    * <p>Sample code:
    *
@@ -1805,7 +2028,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1833,7 +2056,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ResourceName resource = DataAgentName.of("[PROJECT]", "[LOCATION]", "[DATA_AGENT]");
    *   Policy response = dataAgentServiceClient.setIamPolicy(resource);
@@ -1844,7 +2067,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -1863,7 +2086,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   String resource = ConversationName.of("[PROJECT]", "[LOCATION]", "[CONVERSATION]").toString();
    *   Policy response = dataAgentServiceClient.setIamPolicy(resource);
@@ -1890,7 +2113,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1911,7 +2134,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM policy for a DataAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Sets the IAM policy for a DataAgent.
    *
    * <p>Sample code:
    *
@@ -1920,7 +2149,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1936,6 +2165,383 @@ public class DataAgentServiceClient implements BackgroundResource {
    */
   public final UnaryCallable<SetIamPolicyRequest, Policy> setIamPolicyCallable() {
     return stub.setIamPolicyCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Enables or disables required Google Cloud services and configures agent observability settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   boolean telemetryEnabled = true;
+   *   String dataSourceType = "dataSourceType-1241406145";
+   *   SetAgentOpsObservabilityResponse response =
+   *       dataAgentServiceClient
+   *           .setAgentOpsObservabilityAsync(parent, telemetryEnabled, dataSourceType)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The project and location for which to set agent observability settings.
+   *     Format: `projects/{project}/locations/{location}`
+   * @param telemetryEnabled Optional. Whether to enable or disable agent observability. If you
+   *     provide `update_mask`, this field is ignored unless the mask includes `telemetry_enabled`.
+   * @param dataSourceType Required. The data source type for which to set observability settings.
+   *     The only supported value is `bigquery`.
+   */
+  public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityAsync(
+          @Nullable LocationName parent, boolean telemetryEnabled, String dataSourceType) {
+    SetAgentOpsObservabilityRequest request =
+        SetAgentOpsObservabilityRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setTelemetryEnabled(telemetryEnabled)
+            .setDataSourceType(dataSourceType)
+            .build();
+    return setAgentOpsObservabilityAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Enables or disables required Google Cloud services and configures agent observability settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   boolean telemetryEnabled = true;
+   *   String dataSourceType = "dataSourceType-1241406145";
+   *   SetAgentOpsObservabilityResponse response =
+   *       dataAgentServiceClient
+   *           .setAgentOpsObservabilityAsync(parent, telemetryEnabled, dataSourceType)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The project and location for which to set agent observability settings.
+   *     Format: `projects/{project}/locations/{location}`
+   * @param telemetryEnabled Optional. Whether to enable or disable agent observability. If you
+   *     provide `update_mask`, this field is ignored unless the mask includes `telemetry_enabled`.
+   * @param dataSourceType Required. The data source type for which to set observability settings.
+   *     The only supported value is `bigquery`.
+   */
+  public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityAsync(
+          String parent, boolean telemetryEnabled, String dataSourceType) {
+    SetAgentOpsObservabilityRequest request =
+        SetAgentOpsObservabilityRequest.newBuilder()
+            .setParent(parent)
+            .setTelemetryEnabled(telemetryEnabled)
+            .setDataSourceType(dataSourceType)
+            .build();
+    return setAgentOpsObservabilityAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Enables or disables required Google Cloud services and configures agent observability settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   SetAgentOpsObservabilityRequest request =
+   *       SetAgentOpsObservabilityRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setTelemetryEnabled(true)
+   *           .setDataSourceType("dataSourceType-1241406145")
+   *           .setBqaaEnabled(true)
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   SetAgentOpsObservabilityResponse response =
+   *       dataAgentServiceClient.setAgentOpsObservabilityAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   */
+  public final OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityAsync(SetAgentOpsObservabilityRequest request) {
+    return setAgentOpsObservabilityOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setAgentOpsObservabilityAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables or disables required Google Cloud services and configures agent observability
+   * settings.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   SetAgentOpsObservabilityRequest request =
+   *       SetAgentOpsObservabilityRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setTelemetryEnabled(true)
+   *           .setDataSourceType("dataSourceType-1241406145")
+   *           .setBqaaEnabled(true)
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   OperationFuture<SetAgentOpsObservabilityResponse, SetAgentOpsObservabilityMetadata> future =
+   *       dataAgentServiceClient.setAgentOpsObservabilityOperationCallable().futureCall(request);
+   *   // Do something.
+   *   SetAgentOpsObservabilityResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          SetAgentOpsObservabilityRequest,
+          SetAgentOpsObservabilityResponse,
+          SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityOperationCallable() {
+    return stub.setAgentOpsObservabilityOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setAgentOpsObservabilityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataAgentServiceSettings}.
+   *
+   * <p>Enables or disables required Google Cloud services and configures agent observability
+   * settings.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   SetAgentOpsObservabilityRequest request =
+   *       SetAgentOpsObservabilityRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setTelemetryEnabled(true)
+   *           .setDataSourceType("dataSourceType-1241406145")
+   *           .setBqaaEnabled(true)
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       dataAgentServiceClient.setAgentOpsObservabilityCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<SetAgentOpsObservabilityRequest, Operation>
+      setAgentOpsObservabilityCallable() {
+    return stub.setAgentOpsObservabilityCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets agent observability settings and the status of required services.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   String dataSourceType = "dataSourceType-1241406145";
+   *   RetrieveAgentOpsObservabilityResponse response =
+   *       dataAgentServiceClient.retrieveAgentOpsObservability(parent, dataSourceType);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The project and location for which to retrieve agent observability
+   *     settings. Format: `projects/{project}/locations/{location}`
+   * @param dataSourceType Required. The data source type for which to retrieve observability
+   *     settings. The only supported value is `bigquery`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
+      @Nullable LocationName parent, String dataSourceType) {
+    RetrieveAgentOpsObservabilityRequest request =
+        RetrieveAgentOpsObservabilityRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setDataSourceType(dataSourceType)
+            .build();
+    return retrieveAgentOpsObservability(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets agent observability settings and the status of required services.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   String dataSourceType = "dataSourceType-1241406145";
+   *   RetrieveAgentOpsObservabilityResponse response =
+   *       dataAgentServiceClient.retrieveAgentOpsObservability(parent, dataSourceType);
+   * }
+   * }</pre>
+   *
+   * @param parent Required. The project and location for which to retrieve agent observability
+   *     settings. Format: `projects/{project}/locations/{location}`
+   * @param dataSourceType Required. The data source type for which to retrieve observability
+   *     settings. The only supported value is `bigquery`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
+      String parent, String dataSourceType) {
+    RetrieveAgentOpsObservabilityRequest request =
+        RetrieveAgentOpsObservabilityRequest.newBuilder()
+            .setParent(parent)
+            .setDataSourceType(dataSourceType)
+            .build();
+    return retrieveAgentOpsObservability(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Gets agent observability settings and the status of required services.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   RetrieveAgentOpsObservabilityRequest request =
+   *       RetrieveAgentOpsObservabilityRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setDataSourceType("dataSourceType-1241406145")
+   *           .build();
+   *   RetrieveAgentOpsObservabilityResponse response =
+   *       dataAgentServiceClient.retrieveAgentOpsObservability(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final RetrieveAgentOpsObservabilityResponse retrieveAgentOpsObservability(
+      RetrieveAgentOpsObservabilityRequest request) {
+    return retrieveAgentOpsObservabilityCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveAgentOpsObservability(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets agent observability settings and the status of required services.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
+   *   RetrieveAgentOpsObservabilityRequest request =
+   *       RetrieveAgentOpsObservabilityRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setDataSourceType("dataSourceType-1241406145")
+   *           .build();
+   *   ApiFuture<RetrieveAgentOpsObservabilityResponse> future =
+   *       dataAgentServiceClient.retrieveAgentOpsObservabilityCallable().futureCall(request);
+   *   // Do something.
+   *   RetrieveAgentOpsObservabilityResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          RetrieveAgentOpsObservabilityRequest, RetrieveAgentOpsObservabilityResponse>
+      retrieveAgentOpsObservabilityCallable() {
+    return stub.retrieveAgentOpsObservabilityCallable();
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -1961,7 +2567,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2006,7 +2612,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2031,7 +2637,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataAgentServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2052,7 +2665,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2092,7 +2705,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataAgentServiceClient.getLocation(request);
@@ -2108,7 +2721,13 @@ public class DataAgentServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataAgentServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2117,7 +2736,7 @@ public class DataAgentServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataAgentServiceClient dataAgentServiceClient = DataAgentServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = dataAgentServiceClient.getLocationCallable().futureCall(request);
@@ -2189,8 +2808,8 @@ public class DataAgentServiceClient implements BackgroundResource {
           ListDataAgentsRequest, ListDataAgentsResponse, DataAgent, ListDataAgentsPage> {
 
     private ListDataAgentsPage(
-        PageContext<ListDataAgentsRequest, ListDataAgentsResponse, DataAgent> context,
-        ListDataAgentsResponse response) {
+        @Nullable PageContext<ListDataAgentsRequest, ListDataAgentsResponse, DataAgent> context,
+        @Nullable ListDataAgentsResponse response) {
       super(context, response);
     }
 
@@ -2200,14 +2819,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataAgentsPage createPage(
-        PageContext<ListDataAgentsRequest, ListDataAgentsResponse, DataAgent> context,
-        ListDataAgentsResponse response) {
+        @Nullable PageContext<ListDataAgentsRequest, ListDataAgentsResponse, DataAgent> context,
+        @Nullable ListDataAgentsResponse response) {
       return new ListDataAgentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDataAgentsPage> createPageAsync(
-        PageContext<ListDataAgentsRequest, ListDataAgentsResponse, DataAgent> context,
+        @Nullable PageContext<ListDataAgentsRequest, ListDataAgentsResponse, DataAgent> context,
         ApiFuture<ListDataAgentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2221,7 +2840,8 @@ public class DataAgentServiceClient implements BackgroundResource {
           ListDataAgentsPage,
           ListDataAgentsFixedSizeCollection> {
 
-    private ListDataAgentsFixedSizeCollection(List<ListDataAgentsPage> pages, int collectionSize) {
+    private ListDataAgentsFixedSizeCollection(
+        @Nullable List<ListDataAgentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2231,7 +2851,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
     @Override
     protected ListDataAgentsFixedSizeCollection createCollection(
-        List<ListDataAgentsPage> pages, int collectionSize) {
+        @Nullable List<ListDataAgentsPage> pages, int collectionSize) {
       return new ListDataAgentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2269,9 +2889,11 @@ public class DataAgentServiceClient implements BackgroundResource {
           ListAccessibleDataAgentsPage> {
 
     private ListAccessibleDataAgentsPage(
-        PageContext<ListAccessibleDataAgentsRequest, ListAccessibleDataAgentsResponse, DataAgent>
+        @Nullable
+            PageContext<
+                ListAccessibleDataAgentsRequest, ListAccessibleDataAgentsResponse, DataAgent>
             context,
-        ListAccessibleDataAgentsResponse response) {
+        @Nullable ListAccessibleDataAgentsResponse response) {
       super(context, response);
     }
 
@@ -2281,15 +2903,19 @@ public class DataAgentServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccessibleDataAgentsPage createPage(
-        PageContext<ListAccessibleDataAgentsRequest, ListAccessibleDataAgentsResponse, DataAgent>
+        @Nullable
+            PageContext<
+                ListAccessibleDataAgentsRequest, ListAccessibleDataAgentsResponse, DataAgent>
             context,
-        ListAccessibleDataAgentsResponse response) {
+        @Nullable ListAccessibleDataAgentsResponse response) {
       return new ListAccessibleDataAgentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAccessibleDataAgentsPage> createPageAsync(
-        PageContext<ListAccessibleDataAgentsRequest, ListAccessibleDataAgentsResponse, DataAgent>
+        @Nullable
+            PageContext<
+                ListAccessibleDataAgentsRequest, ListAccessibleDataAgentsResponse, DataAgent>
             context,
         ApiFuture<ListAccessibleDataAgentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -2305,7 +2931,7 @@ public class DataAgentServiceClient implements BackgroundResource {
           ListAccessibleDataAgentsFixedSizeCollection> {
 
     private ListAccessibleDataAgentsFixedSizeCollection(
-        List<ListAccessibleDataAgentsPage> pages, int collectionSize) {
+        @Nullable List<ListAccessibleDataAgentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2315,7 +2941,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
     @Override
     protected ListAccessibleDataAgentsFixedSizeCollection createCollection(
-        List<ListAccessibleDataAgentsPage> pages, int collectionSize) {
+        @Nullable List<ListAccessibleDataAgentsPage> pages, int collectionSize) {
       return new ListAccessibleDataAgentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2349,8 +2975,8 @@ public class DataAgentServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2360,14 +2986,14 @@ public class DataAgentServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2381,7 +3007,8 @@ public class DataAgentServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2391,7 +3018,7 @@ public class DataAgentServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The GlobalVmExtensionPolicies API.
+ *
+ * <p>This client uses GlobalVmExtensionPolicies version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
  *     GlobalVmExtensionPoliciesClient.create()) {
  *   String project = "project-309310695";
@@ -97,7 +100,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteGlobalVmExtensionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String globalVmExtensionPolicy, GlobalVmExtensionPolicyRolloutOperationRolloutInput globalVmExtensionPolicyRolloutOperationRolloutInputResource)
  *      </ul>
@@ -134,7 +137,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertGlobalVmExtensionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, GlobalVmExtensionPolicy globalVmExtensionPolicyResource)
  *      </ul>
@@ -172,7 +175,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAsync(UpdateGlobalVmExtensionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String globalVmExtensionPolicy, GlobalVmExtensionPolicy globalVmExtensionPolicyResource)
  *      </ul>
@@ -188,8 +191,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * GlobalVmExtensionPoliciesSettings to create(). For example:
@@ -201,13 +205,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GlobalVmExtensionPoliciesSettings globalVmExtensionPoliciesSettings =
  *     GlobalVmExtensionPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
  *     GlobalVmExtensionPoliciesClient.create(globalVmExtensionPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * globalVmExtensionPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -217,11 +224,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GlobalVmExtensionPoliciesSettings globalVmExtensionPoliciesSettings =
  *     GlobalVmExtensionPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
  *     GlobalVmExtensionPoliciesClient.create(globalVmExtensionPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * globalVmExtensionPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -229,7 +239,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
-  private final GlobalVmExtensionPoliciesSettings settings;
+  private final @Nullable GlobalVmExtensionPoliciesSettings settings;
   private final GlobalVmExtensionPoliciesStub stub;
 
   /** Constructs an instance of GlobalVmExtensionPoliciesClient with default settings. */
@@ -271,7 +281,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GlobalVmExtensionPoliciesSettings getSettings() {
+  public final @Nullable GlobalVmExtensionPoliciesSettings getSettings() {
     return settings;
   }
 
@@ -293,7 +303,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -327,7 +337,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   AggregatedListGlobalVmExtensionPoliciesRequest request =
@@ -338,7 +348,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, VmExtensionPoliciesScopedList> element :
@@ -370,7 +379,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   AggregatedListGlobalVmExtensionPoliciesRequest request =
@@ -381,7 +390,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, VmExtensionPoliciesScopedList>> future =
@@ -401,7 +409,14 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all VM Extension Policy resources available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GlobalVmExtensionPoliciesSettings}.
+   *
+   * <p>Retrieves the list of all VM Extension Policy resources available to the specified project.
    *
    * <p>To prevent failure, it's recommended that you set the `returnPartialSuccess` parameter to
    * `true`.
@@ -413,7 +428,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   AggregatedListGlobalVmExtensionPoliciesRequest request =
@@ -424,7 +439,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -457,6 +471,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * purge rollout is done, so it's not a part of the LRO. It's an automatic process that triggers
    * in the backend.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -464,7 +488,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -487,7 +511,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *     for.
    * @param globalVmExtensionPolicyRolloutOperationRolloutInputResource The body resource for this
    *     request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project,
@@ -512,6 +535,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * purge rollout is done, so it's not a part of the LRO. It's an automatic process that triggers
    * in the backend.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -519,7 +552,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   DeleteGlobalVmExtensionPolicyRequest request =
@@ -535,7 +568,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteGlobalVmExtensionPolicyRequest request) {
@@ -544,9 +576,18 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Purge scoped resources (zonal policies) from a global VM extension policy, and then delete the
-   * global VM extension policy. Purge of the scoped resources is a pre-condition of the global VM
-   * extension policy deletion. The deletion of the global VM extension policy happens after the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GlobalVmExtensionPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Purge scoped resources (zonal policies) from a global VM extension policy, and then delete
+   * the global VM extension policy. Purge of the scoped resources is a pre-condition of the global
+   * VM extension policy deletion. The deletion of the global VM extension policy happens after the
    * purge rollout is done, so it's not a part of the LRO. It's an automatic process that triggers
    * in the backend.
    *
@@ -557,7 +598,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   DeleteGlobalVmExtensionPolicyRequest request =
@@ -582,9 +623,17 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Purge scoped resources (zonal policies) from a global VM extension policy, and then delete the
-   * global VM extension policy. Purge of the scoped resources is a pre-condition of the global VM
-   * extension policy deletion. The deletion of the global VM extension policy happens after the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GlobalVmExtensionPoliciesSettings}.
+   *
+   * <p>Purge scoped resources (zonal policies) from a global VM extension policy, and then delete
+   * the global VM extension policy. Purge of the scoped resources is a pre-condition of the global
+   * VM extension policy deletion. The deletion of the global VM extension policy happens after the
    * purge rollout is done, so it's not a part of the LRO. It's an automatic process that triggers
    * in the backend.
    *
@@ -595,7 +644,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   DeleteGlobalVmExtensionPolicyRequest request =
@@ -628,7 +677,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -662,7 +711,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   GetGlobalVmExtensionPolicyRequest request =
@@ -683,7 +732,13 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a global VM extension policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GlobalVmExtensionPoliciesSettings}.
+   *
+   * <p>Gets details of a global VM extension policy.
    *
    * <p>Sample code:
    *
@@ -692,7 +747,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   GetGlobalVmExtensionPolicyRequest request =
@@ -716,6 +771,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
   /**
    * Creates a new project level GlobalVmExtensionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -723,7 +788,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -738,7 +803,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param globalVmExtensionPolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, GlobalVmExtensionPolicy globalVmExtensionPolicyResource) {
@@ -754,6 +818,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
   /**
    * Creates a new project level GlobalVmExtensionPolicy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -761,7 +835,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   InsertGlobalVmExtensionPolicyRequest request =
@@ -775,7 +849,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertGlobalVmExtensionPolicyRequest request) {
@@ -784,7 +857,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new project level GlobalVmExtensionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GlobalVmExtensionPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new project level GlobalVmExtensionPolicy.
    *
    * <p>Sample code:
    *
@@ -793,7 +875,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   InsertGlobalVmExtensionPolicyRequest request =
@@ -816,7 +898,15 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new project level GlobalVmExtensionPolicy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GlobalVmExtensionPoliciesSettings}.
+   *
+   * <p>Creates a new project level GlobalVmExtensionPolicy.
    *
    * <p>Sample code:
    *
@@ -825,7 +915,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   InsertGlobalVmExtensionPolicyRequest request =
@@ -856,7 +946,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -887,7 +977,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   ListGlobalVmExtensionPoliciesRequest request =
@@ -897,7 +987,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (GlobalVmExtensionPolicy element :
    *       globalVmExtensionPoliciesClient.list(request).iterateAll()) {
@@ -924,7 +1013,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   ListGlobalVmExtensionPoliciesRequest request =
@@ -934,7 +1023,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<GlobalVmExtensionPolicy> future =
    *       globalVmExtensionPoliciesClient.listPagedCallable().futureCall(request);
@@ -952,7 +1040,14 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists global VM extension policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GlobalVmExtensionPoliciesSettings}.
+   *
+   * <p>Lists global VM extension policies.
    *
    * <p>Sample code:
    *
@@ -961,7 +1056,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   ListGlobalVmExtensionPoliciesRequest request =
@@ -971,7 +1066,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     GlobalVmExtensionPolicyList response =
@@ -998,6 +1092,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
   /**
    * Updates a global VM extension policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1005,7 +1109,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   String project = "project-309310695";
@@ -1022,7 +1126,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param globalVmExtensionPolicy Name of the global VM extension policy to update.
    * @param globalVmExtensionPolicyResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateAsync(
       String project,
@@ -1041,6 +1144,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
   /**
    * Updates a global VM extension policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1048,7 +1161,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   UpdateGlobalVmExtensionPolicyRequest request =
@@ -1063,7 +1176,6 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateAsync(
       UpdateGlobalVmExtensionPolicyRequest request) {
@@ -1072,7 +1184,16 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a global VM extension policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GlobalVmExtensionPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a global VM extension policy.
    *
    * <p>Sample code:
    *
@@ -1081,7 +1202,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   UpdateGlobalVmExtensionPolicyRequest request =
@@ -1105,7 +1226,15 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a global VM extension policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GlobalVmExtensionPoliciesSettings}.
+   *
+   * <p>Updates a global VM extension policy.
    *
    * <p>Sample code:
    *
@@ -1114,7 +1243,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GlobalVmExtensionPoliciesClient globalVmExtensionPoliciesClient =
    *     GlobalVmExtensionPoliciesClient.create()) {
    *   UpdateGlobalVmExtensionPolicyRequest request =
@@ -1201,12 +1330,13 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListGlobalVmExtensionPoliciesRequest,
                 VmExtensionPolicyAggregatedListResponse,
                 Map.Entry<String, VmExtensionPoliciesScopedList>>
             context,
-        VmExtensionPolicyAggregatedListResponse response) {
+        @Nullable VmExtensionPolicyAggregatedListResponse response) {
       super(context, response);
     }
 
@@ -1216,18 +1346,20 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListGlobalVmExtensionPoliciesRequest,
                 VmExtensionPolicyAggregatedListResponse,
                 Map.Entry<String, VmExtensionPoliciesScopedList>>
             context,
-        VmExtensionPolicyAggregatedListResponse response) {
+        @Nullable VmExtensionPolicyAggregatedListResponse response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListGlobalVmExtensionPoliciesRequest,
                 VmExtensionPolicyAggregatedListResponse,
                 Map.Entry<String, VmExtensionPoliciesScopedList>>
@@ -1245,7 +1377,8 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1255,7 +1388,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1294,12 +1427,13 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
           ListPage> {
 
     private ListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGlobalVmExtensionPoliciesRequest,
                 GlobalVmExtensionPolicyList,
                 GlobalVmExtensionPolicy>
             context,
-        GlobalVmExtensionPolicyList response) {
+        @Nullable GlobalVmExtensionPolicyList response) {
       super(context, response);
     }
 
@@ -1309,18 +1443,20 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGlobalVmExtensionPoliciesRequest,
                 GlobalVmExtensionPolicyList,
                 GlobalVmExtensionPolicy>
             context,
-        GlobalVmExtensionPolicyList response) {
+        @Nullable GlobalVmExtensionPolicyList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGlobalVmExtensionPoliciesRequest,
                 GlobalVmExtensionPolicyList,
                 GlobalVmExtensionPolicy>
@@ -1338,7 +1474,7 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
           ListPage,
           ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1347,7 +1483,8 @@ public class GlobalVmExtensionPoliciesClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

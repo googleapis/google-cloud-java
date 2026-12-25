@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -45,7 +46,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
  *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
  *   for (McmEarnings element : mcmEarningsServiceClient.fetchMcmEarnings(parent).iterateAll()) {
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> FetchMcmEarnings</td>
- *      <td><p> API to retrieve a list of `McmEarnings` objects.</td>
+ *      <td><p> Lists `McmEarnings` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -90,8 +91,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of McmEarningsServiceSettings to
  * create(). For example:
@@ -103,13 +105,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * McmEarningsServiceSettings mcmEarningsServiceSettings =
  *     McmEarningsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * McmEarningsServiceClient mcmEarningsServiceClient =
  *     McmEarningsServiceClient.create(mcmEarningsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mcmEarningsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -119,11 +124,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * McmEarningsServiceSettings mcmEarningsServiceSettings =
  *     McmEarningsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * McmEarningsServiceClient mcmEarningsServiceClient =
  *     McmEarningsServiceClient.create(mcmEarningsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * mcmEarningsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -131,7 +139,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class McmEarningsServiceClient implements BackgroundResource {
-  private final McmEarningsServiceSettings settings;
+  private final @Nullable McmEarningsServiceSettings settings;
   private final McmEarningsServiceStub stub;
 
   /** Constructs an instance of McmEarningsServiceClient with default settings. */
@@ -171,7 +179,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final McmEarningsServiceSettings getSettings() {
+  public final @Nullable McmEarningsServiceSettings getSettings() {
     return settings;
   }
 
@@ -181,7 +189,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `McmEarnings` objects.
+   * Lists `McmEarnings` objects.
    *
    * <p>Sample code:
    *
@@ -190,7 +198,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (McmEarnings element : mcmEarningsServiceClient.fetchMcmEarnings(parent).iterateAll()) {
@@ -203,7 +211,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FetchMcmEarningsPagedResponse fetchMcmEarnings(NetworkName parent) {
+  public final FetchMcmEarningsPagedResponse fetchMcmEarnings(@Nullable NetworkName parent) {
     FetchMcmEarningsRequest request =
         FetchMcmEarningsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -213,7 +221,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `McmEarnings` objects.
+   * Lists `McmEarnings` objects.
    *
    * <p>Sample code:
    *
@@ -222,7 +230,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (McmEarnings element : mcmEarningsServiceClient.fetchMcmEarnings(parent).iterateAll()) {
@@ -243,7 +251,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `McmEarnings` objects.
+   * Lists `McmEarnings` objects.
    *
    * <p>Sample code:
    *
@@ -252,7 +260,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
    *   FetchMcmEarningsRequest request =
    *       FetchMcmEarningsRequest.newBuilder()
@@ -279,7 +287,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `McmEarnings` objects.
+   * Lists `McmEarnings` objects.
    *
    * <p>Sample code:
    *
@@ -288,7 +296,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
    *   FetchMcmEarningsRequest request =
    *       FetchMcmEarningsRequest.newBuilder()
@@ -316,7 +324,14 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `McmEarnings` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchMcmEarnings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link McmEarningsServiceSettings}.
+   *
+   * <p>Lists `McmEarnings` objects.
    *
    * <p>Sample code:
    *
@@ -325,7 +340,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
    *   FetchMcmEarningsRequest request =
    *       FetchMcmEarningsRequest.newBuilder()
@@ -417,8 +432,9 @@ public class McmEarningsServiceClient implements BackgroundResource {
           FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings, FetchMcmEarningsPage> {
 
     private FetchMcmEarningsPage(
-        PageContext<FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings> context,
-        FetchMcmEarningsResponse response) {
+        @Nullable PageContext<FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings>
+            context,
+        @Nullable FetchMcmEarningsResponse response) {
       super(context, response);
     }
 
@@ -428,14 +444,16 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
     @Override
     protected FetchMcmEarningsPage createPage(
-        PageContext<FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings> context,
-        FetchMcmEarningsResponse response) {
+        @Nullable PageContext<FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings>
+            context,
+        @Nullable FetchMcmEarningsResponse response) {
       return new FetchMcmEarningsPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchMcmEarningsPage> createPageAsync(
-        PageContext<FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings> context,
+        @Nullable PageContext<FetchMcmEarningsRequest, FetchMcmEarningsResponse, McmEarnings>
+            context,
         ApiFuture<FetchMcmEarningsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -450,7 +468,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
           FetchMcmEarningsFixedSizeCollection> {
 
     private FetchMcmEarningsFixedSizeCollection(
-        List<FetchMcmEarningsPage> pages, int collectionSize) {
+        @Nullable List<FetchMcmEarningsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -460,7 +478,7 @@ public class McmEarningsServiceClient implements BackgroundResource {
 
     @Override
     protected FetchMcmEarningsFixedSizeCollection createCollection(
-        List<FetchMcmEarningsPage> pages, int collectionSize) {
+        @Nullable List<FetchMcmEarningsPage> pages, int collectionSize) {
       return new FetchMcmEarningsFixedSizeCollection(pages, collectionSize);
     }
   }

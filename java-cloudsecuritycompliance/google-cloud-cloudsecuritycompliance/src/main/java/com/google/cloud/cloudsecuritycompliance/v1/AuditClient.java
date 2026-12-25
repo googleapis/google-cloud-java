@@ -41,6 +41,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -54,7 +55,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AuditClient auditClient = AuditClient.create()) {
  *   String scope = "scope109264468";
  *   GenerateFrameworkAuditScopeReportRequest.Format reportFormat =
@@ -101,7 +102,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createFrameworkAuditAsync(CreateFrameworkAuditRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFrameworkAuditAsync(LocationName parent, FrameworkAudit frameworkAudit, String frameworkAuditId)
  *           <li><p> createFrameworkAuditAsync(OrganizationLocationName parent, FrameworkAudit frameworkAudit, String frameworkAuditId)
@@ -190,8 +191,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AuditSettings to create(). For
  * example:
@@ -203,12 +205,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AuditSettings auditSettings =
  *     AuditSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AuditClient auditClient = AuditClient.create(auditSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -218,9 +223,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AuditSettings auditSettings = AuditSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AuditClient auditClient = AuditClient.create(auditSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -231,9 +239,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditSettings auditSettings = AuditSettings.newHttpJsonBuilder().build();
  * AuditClient auditClient = AuditClient.create(auditSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -241,7 +251,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class AuditClient implements BackgroundResource {
-  private final AuditSettings settings;
+  private final @Nullable AuditSettings settings;
   private final AuditStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -287,7 +297,7 @@ public class AuditClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final AuditSettings getSettings() {
+  public final @Nullable AuditSettings getSettings() {
     return settings;
   }
 
@@ -323,7 +333,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   String scope = "scope109264468";
    *   GenerateFrameworkAuditScopeReportRequest.Format reportFormat =
@@ -371,7 +381,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   GenerateFrameworkAuditScopeReportRequest request =
    *       GenerateFrameworkAuditScopeReportRequest.newBuilder()
@@ -393,7 +403,14 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an audit scope report for a framework.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateFrameworkAuditScopeReport(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditSettings}.
+   *
+   * <p>Generates an audit scope report for a framework.
    *
    * <p>Sample code:
    *
@@ -402,7 +419,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   GenerateFrameworkAuditScopeReportRequest request =
    *       GenerateFrameworkAuditScopeReportRequest.newBuilder()
@@ -426,6 +443,16 @@ public class AuditClient implements BackgroundResource {
   /**
    * Creates an audit scope report for a framework.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -433,7 +460,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FrameworkAudit frameworkAudit = FrameworkAudit.newBuilder().build();
@@ -455,10 +482,9 @@ public class AuditClient implements BackgroundResource {
    * @param frameworkAuditId Optional. The ID to use for the framework audit. The ID becomes the
    *     final component of the framework audit's full resource name.
    *     <p>The ID must be between 4-63 characters, and valid characters are `\\[a-z][0-9]-\\`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FrameworkAudit, OperationMetadata> createFrameworkAuditAsync(
-      LocationName parent, FrameworkAudit frameworkAudit, String frameworkAuditId) {
+      @Nullable LocationName parent, FrameworkAudit frameworkAudit, String frameworkAuditId) {
     CreateFrameworkAuditRequest request =
         CreateFrameworkAuditRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -472,6 +498,16 @@ public class AuditClient implements BackgroundResource {
   /**
    * Creates an audit scope report for a framework.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -479,7 +515,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   FrameworkAudit frameworkAudit = FrameworkAudit.newBuilder().build();
@@ -501,10 +537,11 @@ public class AuditClient implements BackgroundResource {
    * @param frameworkAuditId Optional. The ID to use for the framework audit. The ID becomes the
    *     final component of the framework audit's full resource name.
    *     <p>The ID must be between 4-63 characters, and valid characters are `\\[a-z][0-9]-\\`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FrameworkAudit, OperationMetadata> createFrameworkAuditAsync(
-      OrganizationLocationName parent, FrameworkAudit frameworkAudit, String frameworkAuditId) {
+      @Nullable OrganizationLocationName parent,
+      FrameworkAudit frameworkAudit,
+      String frameworkAuditId) {
     CreateFrameworkAuditRequest request =
         CreateFrameworkAuditRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -518,6 +555,16 @@ public class AuditClient implements BackgroundResource {
   /**
    * Creates an audit scope report for a framework.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -525,7 +572,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   FrameworkAudit frameworkAudit = FrameworkAudit.newBuilder().build();
@@ -547,7 +594,6 @@ public class AuditClient implements BackgroundResource {
    * @param frameworkAuditId Optional. The ID to use for the framework audit. The ID becomes the
    *     final component of the framework audit's full resource name.
    *     <p>The ID must be between 4-63 characters, and valid characters are `\\[a-z][0-9]-\\`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FrameworkAudit, OperationMetadata> createFrameworkAuditAsync(
       String parent, FrameworkAudit frameworkAudit, String frameworkAuditId) {
@@ -564,6 +610,16 @@ public class AuditClient implements BackgroundResource {
   /**
    * Creates an audit scope report for a framework.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -571,7 +627,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   CreateFrameworkAuditRequest request =
    *       CreateFrameworkAuditRequest.newBuilder()
@@ -584,7 +640,6 @@ public class AuditClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FrameworkAudit, OperationMetadata> createFrameworkAuditAsync(
       CreateFrameworkAuditRequest request) {
@@ -593,7 +648,16 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an audit scope report for a framework.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFrameworkAuditAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AuditSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an audit scope report for a framework.
    *
    * <p>Sample code:
    *
@@ -602,7 +666,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   CreateFrameworkAuditRequest request =
    *       CreateFrameworkAuditRequest.newBuilder()
@@ -624,7 +688,15 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an audit scope report for a framework.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFrameworkAuditAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AuditSettings}.
+   *
+   * <p>Creates an audit scope report for a framework.
    *
    * <p>Sample code:
    *
@@ -633,7 +705,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   CreateFrameworkAuditRequest request =
    *       CreateFrameworkAuditRequest.newBuilder()
@@ -663,7 +735,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FrameworkAudit element : auditClient.listFrameworkAudits(parent).iterateAll()) {
@@ -682,7 +754,7 @@ public class AuditClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListFrameworkAuditsPagedResponse listFrameworkAudits(LocationName parent) {
+  public final ListFrameworkAuditsPagedResponse listFrameworkAudits(@Nullable LocationName parent) {
     ListFrameworkAuditsRequest request =
         ListFrameworkAuditsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -701,7 +773,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FrameworkAudit element : auditClient.listFrameworkAudits(parent).iterateAll()) {
@@ -721,7 +793,7 @@ public class AuditClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListFrameworkAuditsPagedResponse listFrameworkAudits(
-      OrganizationLocationName parent) {
+      @Nullable OrganizationLocationName parent) {
     ListFrameworkAuditsRequest request =
         ListFrameworkAuditsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -740,7 +812,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FrameworkAudit element : auditClient.listFrameworkAudits(parent).iterateAll()) {
@@ -776,7 +848,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   ListFrameworkAuditsRequest request =
    *       ListFrameworkAuditsRequest.newBuilder()
@@ -810,7 +882,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   ListFrameworkAuditsRequest request =
    *       ListFrameworkAuditsRequest.newBuilder()
@@ -835,7 +907,14 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the framework audits for a given organization, folder, or project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFrameworkAudits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditSettings}.
+   *
+   * <p>Lists the framework audits for a given organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -844,7 +923,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   ListFrameworkAuditsRequest request =
    *       ListFrameworkAuditsRequest.newBuilder()
@@ -885,7 +964,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   FrameworkAuditName name =
    *       FrameworkAuditName.ofOrganizationLocationFrameworkAuditName(
@@ -904,7 +983,7 @@ public class AuditClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FrameworkAudit getFrameworkAudit(FrameworkAuditName name) {
+  public final FrameworkAudit getFrameworkAudit(@Nullable FrameworkAuditName name) {
     GetFrameworkAuditRequest request =
         GetFrameworkAuditRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -923,7 +1002,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   String name =
    *       FrameworkAuditName.ofProjectLocationFrameworkAuditName(
@@ -959,7 +1038,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   GetFrameworkAuditRequest request =
    *       GetFrameworkAuditRequest.newBuilder()
@@ -981,7 +1060,14 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details for a framework audit.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFrameworkAudit(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditSettings}.
+   *
+   * <p>Gets the details for a framework audit.
    *
    * <p>Sample code:
    *
@@ -990,7 +1076,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   GetFrameworkAuditRequest request =
    *       GetFrameworkAuditRequest.newBuilder()
@@ -1033,7 +1119,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1078,7 +1164,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1102,7 +1188,14 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AuditSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1123,7 +1216,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1162,7 +1255,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = auditClient.getLocation(request);
@@ -1178,7 +1271,13 @@ public class AuditClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AuditSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1187,7 +1286,7 @@ public class AuditClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditClient auditClient = AuditClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = auditClient.getLocationCallable().futureCall(request);
@@ -1263,9 +1362,10 @@ public class AuditClient implements BackgroundResource {
           ListFrameworkAuditsPage> {
 
     private ListFrameworkAuditsPage(
-        PageContext<ListFrameworkAuditsRequest, ListFrameworkAuditsResponse, FrameworkAudit>
+        @Nullable
+            PageContext<ListFrameworkAuditsRequest, ListFrameworkAuditsResponse, FrameworkAudit>
             context,
-        ListFrameworkAuditsResponse response) {
+        @Nullable ListFrameworkAuditsResponse response) {
       super(context, response);
     }
 
@@ -1275,15 +1375,17 @@ public class AuditClient implements BackgroundResource {
 
     @Override
     protected ListFrameworkAuditsPage createPage(
-        PageContext<ListFrameworkAuditsRequest, ListFrameworkAuditsResponse, FrameworkAudit>
+        @Nullable
+            PageContext<ListFrameworkAuditsRequest, ListFrameworkAuditsResponse, FrameworkAudit>
             context,
-        ListFrameworkAuditsResponse response) {
+        @Nullable ListFrameworkAuditsResponse response) {
       return new ListFrameworkAuditsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListFrameworkAuditsPage> createPageAsync(
-        PageContext<ListFrameworkAuditsRequest, ListFrameworkAuditsResponse, FrameworkAudit>
+        @Nullable
+            PageContext<ListFrameworkAuditsRequest, ListFrameworkAuditsResponse, FrameworkAudit>
             context,
         ApiFuture<ListFrameworkAuditsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1299,7 +1401,7 @@ public class AuditClient implements BackgroundResource {
           ListFrameworkAuditsFixedSizeCollection> {
 
     private ListFrameworkAuditsFixedSizeCollection(
-        List<ListFrameworkAuditsPage> pages, int collectionSize) {
+        @Nullable List<ListFrameworkAuditsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1309,7 +1411,7 @@ public class AuditClient implements BackgroundResource {
 
     @Override
     protected ListFrameworkAuditsFixedSizeCollection createCollection(
-        List<ListFrameworkAuditsPage> pages, int collectionSize) {
+        @Nullable List<ListFrameworkAuditsPage> pages, int collectionSize) {
       return new ListFrameworkAuditsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1343,8 +1445,8 @@ public class AuditClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1354,14 +1456,14 @@ public class AuditClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1375,7 +1477,8 @@ public class AuditClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1385,7 +1488,7 @@ public class AuditClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

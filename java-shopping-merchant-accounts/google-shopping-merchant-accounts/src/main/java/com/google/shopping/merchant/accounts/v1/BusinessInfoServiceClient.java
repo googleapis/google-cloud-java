@@ -25,10 +25,16 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support business info API.
+ *
+ * <p>For more information, see [Add your business
+ * information](https://support.google.com/merchants/answer/14286818#add_bus_info) and [Update your
+ * business
+ * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -38,7 +44,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
  *   BusinessInfoName name = BusinessInfoName.of("[ACCOUNT]");
  *   BusinessInfo response = businessInfoServiceClient.getBusinessInfo(name);
@@ -98,8 +104,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BusinessInfoServiceSettings to
  * create(). For example:
@@ -111,13 +118,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BusinessInfoServiceSettings businessInfoServiceSettings =
  *     BusinessInfoServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BusinessInfoServiceClient businessInfoServiceClient =
  *     BusinessInfoServiceClient.create(businessInfoServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessInfoServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -127,11 +137,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BusinessInfoServiceSettings businessInfoServiceSettings =
  *     BusinessInfoServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BusinessInfoServiceClient businessInfoServiceClient =
  *     BusinessInfoServiceClient.create(businessInfoServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessInfoServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -142,11 +155,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BusinessInfoServiceSettings businessInfoServiceSettings =
  *     BusinessInfoServiceSettings.newHttpJsonBuilder().build();
  * BusinessInfoServiceClient businessInfoServiceClient =
  *     BusinessInfoServiceClient.create(businessInfoServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * businessInfoServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -154,7 +169,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class BusinessInfoServiceClient implements BackgroundResource {
-  private final BusinessInfoServiceSettings settings;
+  private final @Nullable BusinessInfoServiceSettings settings;
   private final BusinessInfoServiceStub stub;
 
   /** Constructs an instance of BusinessInfoServiceClient with default settings. */
@@ -194,7 +209,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final BusinessInfoServiceSettings getSettings() {
+  public final @Nullable BusinessInfoServiceSettings getSettings() {
     return settings;
   }
 
@@ -213,7 +228,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   BusinessInfoName name = BusinessInfoName.of("[ACCOUNT]");
    *   BusinessInfo response = businessInfoServiceClient.getBusinessInfo(name);
@@ -224,7 +239,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    *     `accounts/{account}/businessInfo`. For example, `accounts/123456/businessInfo`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final BusinessInfo getBusinessInfo(BusinessInfoName name) {
+  public final BusinessInfo getBusinessInfo(@Nullable BusinessInfoName name) {
     GetBusinessInfoRequest request =
         GetBusinessInfoRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getBusinessInfo(request);
@@ -241,7 +256,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   String name = BusinessInfoName.of("[ACCOUNT]").toString();
    *   BusinessInfo response = businessInfoServiceClient.getBusinessInfo(name);
@@ -268,7 +283,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   GetBusinessInfoRequest request =
    *       GetBusinessInfoRequest.newBuilder()
@@ -287,7 +302,13 @@ public class BusinessInfoServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the business info of an account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBusinessInfo(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BusinessInfoServiceSettings}.
+   *
+   * <p>Retrieves the business info of an account.
    *
    * <p>Sample code:
    *
@@ -296,7 +317,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   GetBusinessInfoRequest request =
    *       GetBusinessInfoRequest.newBuilder()
@@ -324,7 +345,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   BusinessInfo businessInfo = BusinessInfo.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -359,7 +380,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   UpdateBusinessInfoRequest request =
    *       UpdateBusinessInfoRequest.newBuilder()
@@ -379,7 +400,14 @@ public class BusinessInfoServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the business info of an account. Executing this method requires admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBusinessInfo(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BusinessInfoServiceSettings}.
+   *
+   * <p>Updates the business info of an account. Executing this method requires admin access.
    *
    * <p>Sample code:
    *
@@ -388,7 +416,7 @@ public class BusinessInfoServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
    *   UpdateBusinessInfoRequest request =
    *       UpdateBusinessInfoRequest.newBuilder()

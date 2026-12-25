@@ -54,7 +54,7 @@ import javax.annotation.concurrent.NotThreadSafe;
  * }
  * }</pre>
  *
- * @see <a href="https://cloud.google.com/datastore/docs/concepts/transactions">Google Cloud
+ * @see <a href="https://docs.cloud.google.com/datastore/docs/concepts/transactions">Google Cloud
  *     Datastore transactions</a>
  *     <p><b> WARNING: This class maintains an internal state in terms of {@link
  *     java.util.LinkedHashMap} and {@link java.util.LinkedHashSet} which gets updated on every
@@ -185,7 +185,7 @@ public interface Transaction extends DatastoreBatchWriter, DatastoreReaderWriter
 
   /**
    * Datastore add operation. This method will also allocate id for any entity with an incomplete
-   * key. As opposed to {@link #add(FullEntity)} and {@link #add(FullEntity...)}, this method will
+   * key. As opposed to {@link #add(FullEntity)} and {@link #add(FullEntity[])}, this method will
    * defer any necessary id allocation to commit time.
    *
    * <p>Example of adding multiple entities with deferred id allocation.
@@ -312,7 +312,7 @@ public interface Transaction extends DatastoreBatchWriter, DatastoreReaderWriter
 
   /**
    * Datastore put operation. This method will also allocate id for any entity with an incomplete
-   * key. As opposed to {@link #put(FullEntity)} and {@link #put(FullEntity...)}, this method will
+   * key. As opposed to {@link #put(FullEntity)} and {@link #put(FullEntity[])}, this method will
    * defer any necessary id allocation to commit time.
    *
    * <p>Example of putting multiple entities with deferred id allocation.
@@ -389,6 +389,14 @@ public interface Transaction extends DatastoreBatchWriter, DatastoreReaderWriter
   List<Entity> put(FullEntity<?>... entities);
 
   /**
+   * Commit the transaction with specified {@link DatastoreExecutionOptions}.
+   *
+   * @throws DatastoreException if could not commit the transaction or if no longer active
+   */
+  @BetaApi
+  Response commit(DatastoreExecutionOptions executionOptions);
+
+  /**
    * Commit the transaction.
    *
    * <p>Example of committing a transaction.
@@ -411,6 +419,14 @@ public interface Transaction extends DatastoreBatchWriter, DatastoreReaderWriter
    * @throws DatastoreException if could not commit the transaction or if no longer active
    */
   Response commit();
+
+  /**
+   * Rollback the transaction with specified {@link DatastoreExecutionOptions}.
+   *
+   * @throws DatastoreException if transaction was already committed
+   */
+  @BetaApi
+  void rollback(DatastoreExecutionOptions executionOptions);
 
   /**
    * Rollback the transaction.

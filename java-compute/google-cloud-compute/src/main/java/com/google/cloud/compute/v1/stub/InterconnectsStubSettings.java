@@ -58,6 +58,7 @@ import com.google.cloud.compute.v1.ListInterconnectsRequest;
 import com.google.cloud.compute.v1.Operation;
 import com.google.cloud.compute.v1.PatchInterconnectRequest;
 import com.google.cloud.compute.v1.SetLabelsInterconnectRequest;
+import com.google.cloud.compute.v1.SetNameInterconnectRequest;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.ImmutableSet;
@@ -67,6 +68,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -83,8 +85,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of get:
  *
  * <pre>{@code
@@ -92,7 +94,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * InterconnectsStubSettings.Builder interconnectsSettingsBuilder =
  *     InterconnectsStubSettings.newBuilder();
  * interconnectsSettingsBuilder
@@ -114,20 +116,22 @@ import org.jspecify.annotations.NullMarked;
  * InterconnectsStubSettings interconnectsSettings = interconnectsSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for delete:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * delete:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * InterconnectsStubSettings.Builder interconnectsSettingsBuilder =
  *     InterconnectsStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -176,6 +180,9 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
   private final UnaryCallSettings<SetLabelsInterconnectRequest, Operation> setLabelsSettings;
   private final OperationCallSettings<SetLabelsInterconnectRequest, Operation, Operation>
       setLabelsOperationSettings;
+  private final UnaryCallSettings<SetNameInterconnectRequest, Operation> setNameSettings;
+  private final OperationCallSettings<SetNameInterconnectRequest, Operation, Operation>
+      setNameOperationSettings;
 
   private static final PagedListDescriptor<ListInterconnectsRequest, InterconnectList, Interconnect>
       LIST_PAGE_STR_DESC =
@@ -297,6 +304,17 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
     return setLabelsOperationSettings;
   }
 
+  /** Returns the object with the settings used for calls to setName. */
+  public UnaryCallSettings<SetNameInterconnectRequest, Operation> setNameSettings() {
+    return setNameSettings;
+  }
+
+  /** Returns the object with the settings used for calls to setName. */
+  public OperationCallSettings<SetNameInterconnectRequest, Operation, Operation>
+      setNameOperationSettings() {
+    return setNameOperationSettings;
+  }
+
   public InterconnectsStub createStub() throws IOException {
     if (getTransportChannelProvider()
         .getTransportName()
@@ -358,7 +376,8 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
             "gapic", GaxProperties.getLibraryVersion(InterconnectsStubSettings.class))
         .setTransportToken(
             GaxHttpJsonProperties.getHttpJsonTokenName(),
-            GaxHttpJsonProperties.getHttpJsonVersion());
+            GaxHttpJsonProperties.getHttpJsonVersion())
+        .setApiVersionToken("2026-11-01");
   }
 
   /** Returns a new builder for this class. */
@@ -367,7 +386,7 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -391,6 +410,8 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
     patchOperationSettings = settingsBuilder.patchOperationSettings().build();
     setLabelsSettings = settingsBuilder.setLabelsSettings().build();
     setLabelsOperationSettings = settingsBuilder.setLabelsOperationSettings().build();
+    setNameSettings = settingsBuilder.setNameSettings().build();
+    setNameOperationSettings = settingsBuilder.setNameOperationSettings().build();
   }
 
   @Override
@@ -428,6 +449,9 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
         setLabelsSettings;
     private final OperationCallSettings.Builder<SetLabelsInterconnectRequest, Operation, Operation>
         setLabelsOperationSettings;
+    private final UnaryCallSettings.Builder<SetNameInterconnectRequest, Operation> setNameSettings;
+    private final OperationCallSettings.Builder<SetNameInterconnectRequest, Operation, Operation>
+        setNameOperationSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -475,7 +499,7 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       deleteSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -490,6 +514,8 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
       patchOperationSettings = OperationCallSettings.newBuilder();
       setLabelsSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       setLabelsOperationSettings = OperationCallSettings.newBuilder();
+      setNameSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      setNameOperationSettings = OperationCallSettings.newBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -500,7 +526,8 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
               insertSettings,
               listSettings,
               patchSettings,
-              setLabelsSettings);
+              setLabelsSettings,
+              setNameSettings);
       initDefaults(this);
     }
 
@@ -519,6 +546,8 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
       patchOperationSettings = settings.patchOperationSettings.toBuilder();
       setLabelsSettings = settings.setLabelsSettings.toBuilder();
       setLabelsOperationSettings = settings.setLabelsOperationSettings.toBuilder();
+      setNameSettings = settings.setNameSettings.toBuilder();
+      setNameOperationSettings = settings.setNameOperationSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -529,7 +558,8 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
               insertSettings,
               listSettings,
               patchSettings,
-              setLabelsSettings);
+              setLabelsSettings,
+              setNameSettings);
     }
 
     private static Builder createDefault() {
@@ -582,6 +612,11 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
 
       builder
           .setLabelsSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
+
+      builder
+          .setNameSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
 
@@ -662,6 +697,30 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
           .setInitialCallSettings(
               UnaryCallSettings
                   .<SetLabelsInterconnectRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(Operation.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(Operation.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(500L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(20000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(600000L))
+                      .build()));
+
+      builder
+          .setNameOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<SetNameInterconnectRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
                   .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
                   .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"))
                   .build())
@@ -766,6 +825,17 @@ public class InterconnectsStubSettings extends StubSettings<InterconnectsStubSet
     public OperationCallSettings.Builder<SetLabelsInterconnectRequest, Operation, Operation>
         setLabelsOperationSettings() {
       return setLabelsOperationSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setName. */
+    public UnaryCallSettings.Builder<SetNameInterconnectRequest, Operation> setNameSettings() {
+      return setNameSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to setName. */
+    public OperationCallSettings.Builder<SetNameInterconnectRequest, Operation, Operation>
+        setNameOperationSettings() {
+      return setNameOperationSettings;
     }
 
     @Override

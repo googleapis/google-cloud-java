@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The UrlMaps API.
+ *
+ * <p>This client uses UrlMaps version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
  *   String project = "project-309310695";
  *   String urlMap = "urlMap-836780691";
@@ -94,7 +97,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteUrlMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String urlMap)
  *      </ul>
@@ -131,7 +134,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertUrlMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, UrlMap urlMapResource)
  *      </ul>
@@ -151,7 +154,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> invalidateCacheAsync(InvalidateCacheUrlMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> invalidateCacheAsync(String project, String urlMap, CacheInvalidationRule cacheInvalidationRuleResource)
  *      </ul>
@@ -189,7 +192,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchUrlMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String urlMap, UrlMap urlMapResource)
  *      </ul>
@@ -226,7 +229,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateAsync(UpdateUrlMapRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String urlMap, UrlMap urlMapResource)
  *      </ul>
@@ -260,8 +263,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of UrlMapsSettings to create().
  * For example:
@@ -273,12 +277,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UrlMapsSettings urlMapsSettings =
  *     UrlMapsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UrlMapsClient urlMapsClient = UrlMapsClient.create(urlMapsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * urlMapsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -288,9 +295,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UrlMapsSettings urlMapsSettings = UrlMapsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UrlMapsClient urlMapsClient = UrlMapsClient.create(urlMapsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * urlMapsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -298,7 +308,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class UrlMapsClient implements BackgroundResource {
-  private final UrlMapsSettings settings;
+  private final @Nullable UrlMapsSettings settings;
   private final UrlMapsStub stub;
 
   /** Constructs an instance of UrlMapsClient with default settings. */
@@ -336,7 +346,7 @@ public class UrlMapsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final UrlMapsSettings getSettings() {
+  public final @Nullable UrlMapsSettings getSettings() {
     return settings;
   }
 
@@ -359,7 +369,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, UrlMapsScopedList> element :
@@ -393,7 +403,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   AggregatedListUrlMapsRequest request =
    *       AggregatedListUrlMapsRequest.newBuilder()
@@ -403,7 +413,6 @@ public class UrlMapsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, UrlMapsScopedList> element :
@@ -435,7 +444,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   AggregatedListUrlMapsRequest request =
    *       AggregatedListUrlMapsRequest.newBuilder()
@@ -445,7 +454,6 @@ public class UrlMapsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, UrlMapsScopedList>> future =
@@ -464,7 +472,14 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all UrlMap resources, regional and global, available to the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UrlMapsSettings}.
+   *
+   * <p>Retrieves the list of all UrlMap resources, regional and global, available to the specified
    * project.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
@@ -477,7 +492,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   AggregatedListUrlMapsRequest request =
    *       AggregatedListUrlMapsRequest.newBuilder()
@@ -487,7 +502,6 @@ public class UrlMapsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -514,6 +528,16 @@ public class UrlMapsClient implements BackgroundResource {
   /**
    * Deletes the specified UrlMap resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -521,7 +545,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String urlMap = "urlMap-836780691";
@@ -531,7 +555,6 @@ public class UrlMapsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param urlMap Name of the UrlMap resource to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(String project, String urlMap) {
     DeleteUrlMapRequest request =
@@ -543,6 +566,16 @@ public class UrlMapsClient implements BackgroundResource {
   /**
    * Deletes the specified UrlMap resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -550,7 +583,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   DeleteUrlMapRequest request =
    *       DeleteUrlMapRequest.newBuilder()
@@ -563,7 +596,6 @@ public class UrlMapsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(DeleteUrlMapRequest request) {
     return deleteOperationCallable().futureCall(request);
@@ -571,7 +603,16 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified UrlMap resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified UrlMap resource.
    *
    * <p>Sample code:
    *
@@ -580,7 +621,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   DeleteUrlMapRequest request =
    *       DeleteUrlMapRequest.newBuilder()
@@ -602,7 +643,15 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified UrlMap resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}.
+   *
+   * <p>Deletes the specified UrlMap resource.
    *
    * <p>Sample code:
    *
@@ -611,7 +660,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   DeleteUrlMapRequest request =
    *       DeleteUrlMapRequest.newBuilder()
@@ -640,7 +689,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String urlMap = "urlMap-836780691";
@@ -669,7 +718,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   GetUrlMapRequest request =
    *       GetUrlMapRequest.newBuilder()
@@ -689,7 +738,13 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified UrlMap resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link UrlMapsSettings}.
+   *
+   * <p>Returns the specified UrlMap resource.
    *
    * <p>Sample code:
    *
@@ -698,7 +753,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   GetUrlMapRequest request =
    *       GetUrlMapRequest.newBuilder()
@@ -719,6 +774,16 @@ public class UrlMapsClient implements BackgroundResource {
   /**
    * Creates a UrlMap resource in the specified project using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -726,7 +791,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   UrlMap urlMapResource = UrlMap.newBuilder().build();
@@ -736,7 +801,6 @@ public class UrlMapsClient implements BackgroundResource {
    *
    * @param project Project ID for this request.
    * @param urlMapResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project, UrlMap urlMapResource) {
@@ -752,6 +816,16 @@ public class UrlMapsClient implements BackgroundResource {
   /**
    * Creates a UrlMap resource in the specified project using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -759,7 +833,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   InsertUrlMapRequest request =
    *       InsertUrlMapRequest.newBuilder()
@@ -772,7 +846,6 @@ public class UrlMapsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(InsertUrlMapRequest request) {
     return insertOperationCallable().futureCall(request);
@@ -780,7 +853,16 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a UrlMap resource in the specified project using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a UrlMap resource in the specified project using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -789,7 +871,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   InsertUrlMapRequest request =
    *       InsertUrlMapRequest.newBuilder()
@@ -811,7 +893,15 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a UrlMap resource in the specified project using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}.
+   *
+   * <p>Creates a UrlMap resource in the specified project using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -820,7 +910,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   InsertUrlMapRequest request =
    *       InsertUrlMapRequest.newBuilder()
@@ -846,6 +936,16 @@ public class UrlMapsClient implements BackgroundResource {
    * <p>For more information, see [Invalidating cached
    * content](/cdn/docs/invalidating-cached-content).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -853,7 +953,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String urlMap = "urlMap-836780691";
@@ -867,7 +967,6 @@ public class UrlMapsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param urlMap Name of the UrlMap scoping this request.
    * @param cacheInvalidationRuleResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> invalidateCacheAsync(
       String project, String urlMap, CacheInvalidationRule cacheInvalidationRuleResource) {
@@ -888,6 +987,16 @@ public class UrlMapsClient implements BackgroundResource {
    * <p>For more information, see [Invalidating cached
    * content](/cdn/docs/invalidating-cached-content).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -895,7 +1004,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   InvalidateCacheUrlMapRequest request =
    *       InvalidateCacheUrlMapRequest.newBuilder()
@@ -909,7 +1018,6 @@ public class UrlMapsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> invalidateCacheAsync(
       InvalidateCacheUrlMapRequest request) {
@@ -918,7 +1026,16 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a cache invalidation operation, invalidating the specified path, scoped to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code invalidateCacheAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates a cache invalidation operation, invalidating the specified path, scoped to the
    * specified UrlMap.
    *
    * <p>For more information, see [Invalidating cached
@@ -931,7 +1048,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   InvalidateCacheUrlMapRequest request =
    *       InvalidateCacheUrlMapRequest.newBuilder()
@@ -954,7 +1071,15 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a cache invalidation operation, invalidating the specified path, scoped to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code invalidateCacheAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}.
+   *
+   * <p>Initiates a cache invalidation operation, invalidating the specified path, scoped to the
    * specified UrlMap.
    *
    * <p>For more information, see [Invalidating cached
@@ -967,7 +1092,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   InvalidateCacheUrlMapRequest request =
    *       InvalidateCacheUrlMapRequest.newBuilder()
@@ -997,7 +1122,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   for (UrlMap element : urlMapsClient.list(project).iterateAll()) {
@@ -1025,7 +1150,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   ListUrlMapsRequest request =
    *       ListUrlMapsRequest.newBuilder()
@@ -1034,7 +1159,6 @@ public class UrlMapsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   for (UrlMap element : urlMapsClient.list(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -1060,7 +1184,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   ListUrlMapsRequest request =
    *       ListUrlMapsRequest.newBuilder()
@@ -1069,7 +1193,6 @@ public class UrlMapsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   ApiFuture<UrlMap> future = urlMapsClient.listPagedCallable().futureCall(request);
    *   // Do something.
@@ -1085,7 +1208,14 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of UrlMap resources available to the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UrlMapsSettings}.
+   *
+   * <p>Retrieves the list of UrlMap resources available to the specified project.
    *
    * <p>Sample code:
    *
@@ -1094,7 +1224,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   ListUrlMapsRequest request =
    *       ListUrlMapsRequest.newBuilder()
@@ -1103,7 +1233,6 @@ public class UrlMapsClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .build();
    *   while (true) {
    *     UrlMapList response = urlMapsClient.listCallable().call(request);
@@ -1129,6 +1258,16 @@ public class UrlMapsClient implements BackgroundResource {
    * Patches the specified UrlMap resource with the data included in the request. This method
    * supportsPATCH semantics and uses theJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1136,7 +1275,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String urlMap = "urlMap-836780691";
@@ -1148,7 +1287,6 @@ public class UrlMapsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param urlMap Name of the UrlMap resource to patch.
    * @param urlMapResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project, String urlMap, UrlMap urlMapResource) {
@@ -1166,6 +1304,16 @@ public class UrlMapsClient implements BackgroundResource {
    * Patches the specified UrlMap resource with the data included in the request. This method
    * supportsPATCH semantics and uses theJSON merge patch format and processing rules.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1173,7 +1321,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   PatchUrlMapRequest request =
    *       PatchUrlMapRequest.newBuilder()
@@ -1187,7 +1335,6 @@ public class UrlMapsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(PatchUrlMapRequest request) {
     return patchOperationCallable().futureCall(request);
@@ -1195,7 +1342,16 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified UrlMap resource with the data included in the request. This method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified UrlMap resource with the data included in the request. This method
    * supportsPATCH semantics and uses theJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1205,7 +1361,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   PatchUrlMapRequest request =
    *       PatchUrlMapRequest.newBuilder()
@@ -1228,7 +1384,15 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified UrlMap resource with the data included in the request. This method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}.
+   *
+   * <p>Patches the specified UrlMap resource with the data included in the request. This method
    * supportsPATCH semantics and uses theJSON merge patch format and processing rules.
    *
    * <p>Sample code:
@@ -1238,7 +1402,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   PatchUrlMapRequest request =
    *       PatchUrlMapRequest.newBuilder()
@@ -1268,7 +1432,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String resource = "resource-341064690";
@@ -1306,7 +1470,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   TestIamPermissionsUrlMapRequest request =
    *       TestIamPermissionsUrlMapRequest.newBuilder()
@@ -1327,7 +1491,14 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UrlMapsSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource.
    *
    * <p>Sample code:
    *
@@ -1336,7 +1507,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   TestIamPermissionsUrlMapRequest request =
    *       TestIamPermissionsUrlMapRequest.newBuilder()
@@ -1360,6 +1531,16 @@ public class UrlMapsClient implements BackgroundResource {
   /**
    * Updates the specified UrlMap resource with the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1367,7 +1548,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String urlMap = "urlMap-836780691";
@@ -1379,7 +1560,6 @@ public class UrlMapsClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param urlMap Name of the UrlMap resource to update.
    * @param urlMapResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateAsync(
       String project, String urlMap, UrlMap urlMapResource) {
@@ -1396,6 +1576,16 @@ public class UrlMapsClient implements BackgroundResource {
   /**
    * Updates the specified UrlMap resource with the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1403,7 +1593,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   UpdateUrlMapRequest request =
    *       UpdateUrlMapRequest.newBuilder()
@@ -1417,7 +1607,6 @@ public class UrlMapsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> updateAsync(UpdateUrlMapRequest request) {
     return updateOperationCallable().futureCall(request);
@@ -1425,7 +1614,16 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified UrlMap resource with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the specified UrlMap resource with the data included in the request.
    *
    * <p>Sample code:
    *
@@ -1434,7 +1632,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   UpdateUrlMapRequest request =
    *       UpdateUrlMapRequest.newBuilder()
@@ -1457,7 +1655,15 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified UrlMap resource with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * UrlMapsSettings}.
+   *
+   * <p>Updates the specified UrlMap resource with the data included in the request.
    *
    * <p>Sample code:
    *
@@ -1466,7 +1672,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   UpdateUrlMapRequest request =
    *       UpdateUrlMapRequest.newBuilder()
@@ -1497,7 +1703,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   String project = "project-309310695";
    *   String urlMap = "urlMap-836780691";
@@ -1536,7 +1742,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   ValidateUrlMapRequest request =
    *       ValidateUrlMapRequest.newBuilder()
@@ -1557,8 +1763,14 @@ public class UrlMapsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs static validation for the UrlMap. In particular, the tests of the provided UrlMap will be
-   * run. Calling this method does NOT create the UrlMap.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code validate(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link UrlMapsSettings}.
+   *
+   * <p>Runs static validation for the UrlMap. In particular, the tests of the provided UrlMap will
+   * be run. Calling this method does NOT create the UrlMap.
    *
    * <p>Sample code:
    *
@@ -1567,7 +1779,7 @@ public class UrlMapsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UrlMapsClient urlMapsClient = UrlMapsClient.create()) {
    *   ValidateUrlMapRequest request =
    *       ValidateUrlMapRequest.newBuilder()
@@ -1652,12 +1864,13 @@ public class UrlMapsClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListUrlMapsRequest,
                 UrlMapsAggregatedList,
                 Map.Entry<String, UrlMapsScopedList>>
             context,
-        UrlMapsAggregatedList response) {
+        @Nullable UrlMapsAggregatedList response) {
       super(context, response);
     }
 
@@ -1667,18 +1880,20 @@ public class UrlMapsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListUrlMapsRequest,
                 UrlMapsAggregatedList,
                 Map.Entry<String, UrlMapsScopedList>>
             context,
-        UrlMapsAggregatedList response) {
+        @Nullable UrlMapsAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListUrlMapsRequest,
                 UrlMapsAggregatedList,
                 Map.Entry<String, UrlMapsScopedList>>
@@ -1696,7 +1911,8 @@ public class UrlMapsClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1706,7 +1922,7 @@ public class UrlMapsClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1733,7 +1949,8 @@ public class UrlMapsClient implements BackgroundResource {
       extends AbstractPage<ListUrlMapsRequest, UrlMapList, UrlMap, ListPage> {
 
     private ListPage(
-        PageContext<ListUrlMapsRequest, UrlMapList, UrlMap> context, UrlMapList response) {
+        @Nullable PageContext<ListUrlMapsRequest, UrlMapList, UrlMap> context,
+        @Nullable UrlMapList response) {
       super(context, response);
     }
 
@@ -1743,13 +1960,14 @@ public class UrlMapsClient implements BackgroundResource {
 
     @Override
     protected ListPage createPage(
-        PageContext<ListUrlMapsRequest, UrlMapList, UrlMap> context, UrlMapList response) {
+        @Nullable PageContext<ListUrlMapsRequest, UrlMapList, UrlMap> context,
+        @Nullable UrlMapList response) {
       return new ListPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPage> createPageAsync(
-        PageContext<ListUrlMapsRequest, UrlMapList, UrlMap> context,
+        @Nullable PageContext<ListUrlMapsRequest, UrlMapList, UrlMap> context,
         ApiFuture<UrlMapList> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1759,7 +1977,7 @@ public class UrlMapsClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListUrlMapsRequest, UrlMapList, UrlMap, ListPage, ListFixedSizeCollection> {
 
-    private ListFixedSizeCollection(List<ListPage> pages, int collectionSize) {
+    private ListFixedSizeCollection(@Nullable List<ListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1768,7 +1986,8 @@ public class UrlMapsClient implements BackgroundResource {
     }
 
     @Override
-    protected ListFixedSizeCollection createCollection(List<ListPage> pages, int collectionSize) {
+    protected ListFixedSizeCollection createCollection(
+        @Nullable List<ListPage> pages, int collectionSize) {
       return new ListFixedSizeCollection(pages, collectionSize);
     }
   }

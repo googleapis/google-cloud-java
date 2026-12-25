@@ -38,6 +38,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
  *   CustomerName name = CustomerName.of("[ACCOUNT]", "[CUSTOMER]");
  *   Customer response = cloudChannelServiceClient.getCustomer(name);
@@ -1320,8 +1321,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudChannelServiceSettings to
  * create(). For example:
@@ -1333,13 +1335,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudChannelServiceSettings cloudChannelServiceSettings =
  *     CloudChannelServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudChannelServiceClient cloudChannelServiceClient =
  *     CloudChannelServiceClient.create(cloudChannelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudChannelServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1349,11 +1354,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudChannelServiceSettings cloudChannelServiceSettings =
  *     CloudChannelServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudChannelServiceClient cloudChannelServiceClient =
  *     CloudChannelServiceClient.create(cloudChannelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudChannelServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1364,11 +1372,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudChannelServiceSettings cloudChannelServiceSettings =
  *     CloudChannelServiceSettings.newHttpJsonBuilder().build();
  * CloudChannelServiceClient cloudChannelServiceClient =
  *     CloudChannelServiceClient.create(cloudChannelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudChannelServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1376,7 +1386,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class CloudChannelServiceClient implements BackgroundResource {
-  private final CloudChannelServiceSettings settings;
+  private final @Nullable CloudChannelServiceSettings settings;
   private final CloudChannelServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1424,7 +1434,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final CloudChannelServiceSettings getSettings() {
+  public final @Nullable CloudChannelServiceSettings getSettings() {
     return settings;
   }
 
@@ -1471,7 +1481,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListCustomersRequest request =
    *       ListCustomersRequest.newBuilder()
@@ -1515,7 +1525,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListCustomersRequest request =
    *       ListCustomersRequest.newBuilder()
@@ -1540,7 +1550,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List [Customer][google.cloud.channel.v1.Customer]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>List [Customer][google.cloud.channel.v1.Customer]s.
    *
    * <p>Possible error codes:
    *
@@ -1560,7 +1577,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListCustomersRequest request =
    *       ListCustomersRequest.newBuilder()
@@ -1612,7 +1629,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerName name = CustomerName.of("[ACCOUNT]", "[CUSTOMER]");
    *   Customer response = cloudChannelServiceClient.getCustomer(name);
@@ -1623,7 +1640,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    *     accounts/{account_id}/customers/{customer_id}
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Customer getCustomer(CustomerName name) {
+  public final Customer getCustomer(@Nullable CustomerName name) {
     GetCustomerRequest request =
         GetCustomerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCustomer(request);
@@ -1652,7 +1669,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String name = CustomerName.of("[ACCOUNT]", "[CUSTOMER]").toString();
    *   Customer response = cloudChannelServiceClient.getCustomer(name);
@@ -1691,7 +1708,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetCustomerRequest request =
    *       GetCustomerRequest.newBuilder()
@@ -1710,7 +1727,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [Customer][google.cloud.channel.v1.Customer] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Returns the requested [Customer][google.cloud.channel.v1.Customer] resource.
    *
    * <p>Possible error codes:
    *
@@ -1731,7 +1754,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetCustomerRequest request =
    *       GetCustomerRequest.newBuilder()
@@ -1777,7 +1800,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CheckCloudIdentityAccountsExistRequest request =
    *       CheckCloudIdentityAccountsExistRequest.newBuilder()
@@ -1800,8 +1823,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Confirms the existence of Cloud Identity accounts based on the domain and if the Cloud Identity
-   * accounts are owned by the reseller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * checkCloudIdentityAccountsExist(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Confirms the existence of Cloud Identity accounts based on the domain and if the Cloud
+   * Identity accounts are owned by the reseller.
    *
    * <p>Possible error codes:
    *
@@ -1827,7 +1857,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CheckCloudIdentityAccountsExistRequest request =
    *       CheckCloudIdentityAccountsExistRequest.newBuilder()
@@ -1872,7 +1902,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateCustomerRequest request =
    *       CreateCustomerRequest.newBuilder()
@@ -1892,7 +1922,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new [Customer][google.cloud.channel.v1.Customer] resource under the reseller or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Creates a new [Customer][google.cloud.channel.v1.Customer] resource under the reseller or
    * distributor account.
    *
    * <p>Possible error codes:
@@ -1914,7 +1950,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateCustomerRequest request =
    *       CreateCustomerRequest.newBuilder()
@@ -1956,7 +1992,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateCustomerRequest request =
    *       UpdateCustomerRequest.newBuilder()
@@ -1976,8 +2012,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing [Customer][google.cloud.channel.v1.Customer] resource for the reseller or
-   * distributor.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Updates an existing [Customer][google.cloud.channel.v1.Customer] resource for the reseller
+   * or distributor.
    *
    * <p>Possible error codes:
    *
@@ -1998,7 +2040,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateCustomerRequest request =
    *       UpdateCustomerRequest.newBuilder()
@@ -2037,7 +2079,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerName name = CustomerName.of("[ACCOUNT]", "[CUSTOMER]");
    *   cloudChannelServiceClient.deleteCustomer(name);
@@ -2047,7 +2089,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the customer to delete.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCustomer(CustomerName name) {
+  public final void deleteCustomer(@Nullable CustomerName name) {
     DeleteCustomerRequest request =
         DeleteCustomerRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteCustomer(request);
@@ -2074,7 +2116,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String name = CustomerName.of("[ACCOUNT]", "[CUSTOMER]").toString();
    *   cloudChannelServiceClient.deleteCustomer(name);
@@ -2110,7 +2152,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   DeleteCustomerRequest request =
    *       DeleteCustomerRequest.newBuilder()
@@ -2129,7 +2171,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the given [Customer][google.cloud.channel.v1.Customer] permanently.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Deletes the given [Customer][google.cloud.channel.v1.Customer] permanently.
    *
    * <p>Possible error codes:
    *
@@ -2148,7 +2196,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   DeleteCustomerRequest request =
    *       DeleteCustomerRequest.newBuilder()
@@ -2193,7 +2241,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ImportCustomerRequest request =
    *       ImportCustomerRequest.newBuilder()
@@ -2216,8 +2264,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports a [Customer][google.cloud.channel.v1.Customer] from the Cloud Identity associated with
-   * the provided Cloud Identity ID or domain before a TransferEntitlements call. If a linked
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importCustomer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Imports a [Customer][google.cloud.channel.v1.Customer] from the Cloud Identity associated
+   * with the provided Cloud Identity ID or domain before a TransferEntitlements call. If a linked
    * Customer already exists and overwrite_if_exists is true, it will update that Customer's data.
    *
    * <p>Possible error codes:
@@ -2242,7 +2296,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ImportCustomerRequest request =
    *       ImportCustomerRequest.newBuilder()
@@ -2290,6 +2344,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata contains an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2297,7 +2361,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ProvisionCloudIdentityRequest request =
    *       ProvisionCloudIdentityRequest.newBuilder()
@@ -2311,7 +2375,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Customer, OperationMetadata> provisionCloudIdentityAsync(
       ProvisionCloudIdentityRequest request) {
@@ -2320,7 +2383,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Cloud Identity for the given customer using the customer's information, or the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code provisionCloudIdentityAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Cloud Identity for the given customer using the customer's information, or the
    * information provided here.
    *
    * <p>Possible error codes:
@@ -2352,7 +2424,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ProvisionCloudIdentityRequest request =
    *       ProvisionCloudIdentityRequest.newBuilder()
@@ -2375,7 +2447,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Cloud Identity for the given customer using the customer's information, or the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code provisionCloudIdentityAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Creates a Cloud Identity for the given customer using the customer's information, or the
    * information provided here.
    *
    * <p>Possible error codes:
@@ -2407,7 +2487,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ProvisionCloudIdentityRequest request =
    *       ProvisionCloudIdentityRequest.newBuilder()
@@ -2448,7 +2528,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -2489,7 +2569,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -2513,7 +2593,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Entitlement][google.cloud.channel.v1.Entitlement]s belonging to a customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitlements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists [Entitlement][google.cloud.channel.v1.Entitlement]s belonging to a customer.
    *
    * <p>Possible error codes:
    *
@@ -2531,7 +2618,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -2587,7 +2674,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListTransferableSkusRequest request =
    *       ListTransferableSkusRequest.newBuilder()
@@ -2639,7 +2726,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListTransferableSkusRequest request =
    *       ListTransferableSkusRequest.newBuilder()
@@ -2665,7 +2752,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List [TransferableSku][google.cloud.channel.v1.TransferableSku]s of a customer based on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTransferableSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>List [TransferableSku][google.cloud.channel.v1.TransferableSku]s of a customer based on the
    * Cloud Identity ID or Customer Name in the request.
    *
    * <p>Use this method to list the entitlements information of an unowned customer. You should
@@ -2690,7 +2784,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListTransferableSkusRequest request =
    *       ListTransferableSkusRequest.newBuilder()
@@ -2750,7 +2844,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListTransferableOffersRequest request =
    *       ListTransferableOffersRequest.newBuilder()
@@ -2805,7 +2899,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListTransferableOffersRequest request =
    *       ListTransferableOffersRequest.newBuilder()
@@ -2832,7 +2926,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List [TransferableOffer][google.cloud.channel.v1.TransferableOffer]s of a customer based on
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTransferableOffers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>List [TransferableOffer][google.cloud.channel.v1.TransferableOffer]s of a customer based on
    * Cloud Identity ID or Customer Name in the request.
    *
    * <p>Use this method when a reseller gets the entitlement information of an unowned customer. The
@@ -2859,7 +2960,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListTransferableOffersRequest request =
    *       ListTransferableOffersRequest.newBuilder()
@@ -2912,7 +3013,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetEntitlementRequest request =
    *       GetEntitlementRequest.newBuilder()
@@ -2931,7 +3032,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [Entitlement][google.cloud.channel.v1.Entitlement] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEntitlement(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Returns the requested [Entitlement][google.cloud.channel.v1.Entitlement] resource.
    *
    * <p>Possible error codes:
    *
@@ -2950,7 +3057,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetEntitlementRequest request =
    *       GetEntitlementRequest.newBuilder()
@@ -3003,6 +3110,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3010,7 +3127,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateEntitlementRequest request =
    *       CreateEntitlementRequest.newBuilder()
@@ -3023,7 +3140,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> createEntitlementAsync(
       CreateEntitlementRequest request) {
@@ -3032,7 +3148,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an entitlement for a customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an entitlement for a customer.
    *
    * <p>Possible error codes:
    *
@@ -3073,7 +3198,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateEntitlementRequest request =
    *       CreateEntitlementRequest.newBuilder()
@@ -3095,7 +3220,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an entitlement for a customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Creates an entitlement for a customer.
    *
    * <p>Possible error codes:
    *
@@ -3136,7 +3269,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateEntitlementRequest request =
    *       CreateEntitlementRequest.newBuilder()
@@ -3182,6 +3315,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3189,7 +3332,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeParametersRequest request =
    *       ChangeParametersRequest.newBuilder()
@@ -3203,7 +3346,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> changeParametersAsync(
       ChangeParametersRequest request) {
@@ -3212,7 +3354,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Change parameters of the entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code changeParametersAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Change parameters of the entitlement.
    *
    * <p>An entitlement update is a long-running operation and it updates the entitlement as a result
    * of fulfillment.
@@ -3244,7 +3395,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeParametersRequest request =
    *       ChangeParametersRequest.newBuilder()
@@ -3267,7 +3418,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Change parameters of the entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code changeParametersAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Change parameters of the entitlement.
    *
    * <p>An entitlement update is a long-running operation and it updates the entitlement as a result
    * of fulfillment.
@@ -3299,7 +3458,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeParametersRequest request =
    *       ChangeParametersRequest.newBuilder()
@@ -3346,6 +3505,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3353,7 +3522,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeRenewalSettingsRequest request =
    *       ChangeRenewalSettingsRequest.newBuilder()
@@ -3366,7 +3535,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> changeRenewalSettingsAsync(
       ChangeRenewalSettingsRequest request) {
@@ -3375,7 +3543,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the renewal settings for an existing customer entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code changeRenewalSettingsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the renewal settings for an existing customer entitlement.
    *
    * <p>An entitlement update is a long-running operation and it updates the entitlement as a result
    * of fulfillment.
@@ -3407,7 +3584,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeRenewalSettingsRequest request =
    *       ChangeRenewalSettingsRequest.newBuilder()
@@ -3429,7 +3606,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the renewal settings for an existing customer entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code changeRenewalSettingsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Updates the renewal settings for an existing customer entitlement.
    *
    * <p>An entitlement update is a long-running operation and it updates the entitlement as a result
    * of fulfillment.
@@ -3461,7 +3646,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeRenewalSettingsRequest request =
    *       ChangeRenewalSettingsRequest.newBuilder()
@@ -3506,6 +3691,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3513,7 +3708,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeOfferRequest request =
    *       ChangeOfferRequest.newBuilder()
@@ -3530,7 +3725,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> changeOfferAsync(
       ChangeOfferRequest request) {
@@ -3539,7 +3733,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Offer for an existing customer entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code changeOfferAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the Offer for an existing customer entitlement.
    *
    * <p>An entitlement update is a long-running operation and it updates the entitlement as a result
    * of fulfillment.
@@ -3569,7 +3772,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeOfferRequest request =
    *       ChangeOfferRequest.newBuilder()
@@ -3595,7 +3798,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Offer for an existing customer entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code changeOfferAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Updates the Offer for an existing customer entitlement.
    *
    * <p>An entitlement update is a long-running operation and it updates the entitlement as a result
    * of fulfillment.
@@ -3625,7 +3836,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChangeOfferRequest request =
    *       ChangeOfferRequest.newBuilder()
@@ -3674,6 +3885,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3681,7 +3902,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   StartPaidServiceRequest request =
    *       StartPaidServiceRequest.newBuilder()
@@ -3693,7 +3914,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> startPaidServiceAsync(
       StartPaidServiceRequest request) {
@@ -3702,7 +3922,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts paid service for a trial entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startPaidServiceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts paid service for a trial entitlement.
    *
    * <p>Starts paid service for a trial entitlement immediately. This method is only applicable if a
    * plan is set up for a trial entitlement but has some trial days remaining.
@@ -3733,7 +3962,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   StartPaidServiceRequest request =
    *       StartPaidServiceRequest.newBuilder()
@@ -3754,7 +3983,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts paid service for a trial entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startPaidServiceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Starts paid service for a trial entitlement.
    *
    * <p>Starts paid service for a trial entitlement immediately. This method is only applicable if a
    * plan is set up for a trial entitlement but has some trial days remaining.
@@ -3785,7 +4022,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   StartPaidServiceRequest request =
    *       StartPaidServiceRequest.newBuilder()
@@ -3828,6 +4065,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3835,7 +4082,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   SuspendEntitlementRequest request =
    *       SuspendEntitlementRequest.newBuilder()
@@ -3847,7 +4094,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> suspendEntitlementAsync(
       SuspendEntitlementRequest request) {
@@ -3856,7 +4102,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Suspends a previously fulfilled entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code suspendEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Suspends a previously fulfilled entitlement.
    *
    * <p>An entitlement suspension is a long-running operation.
    *
@@ -3886,7 +4141,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   SuspendEntitlementRequest request =
    *       SuspendEntitlementRequest.newBuilder()
@@ -3907,7 +4162,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Suspends a previously fulfilled entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code suspendEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Suspends a previously fulfilled entitlement.
    *
    * <p>An entitlement suspension is a long-running operation.
    *
@@ -3937,7 +4200,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   SuspendEntitlementRequest request =
    *       SuspendEntitlementRequest.newBuilder()
@@ -3985,6 +4248,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3992,7 +4265,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CancelEntitlementRequest request =
    *       CancelEntitlementRequest.newBuilder()
@@ -4004,7 +4277,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> cancelEntitlementAsync(
       CancelEntitlementRequest request) {
@@ -4013,7 +4285,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a previously fulfilled entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Cancels a previously fulfilled entitlement.
    *
    * <p>An entitlement cancellation is a long-running operation.
    *
@@ -4048,7 +4329,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CancelEntitlementRequest request =
    *       CancelEntitlementRequest.newBuilder()
@@ -4069,7 +4350,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a previously fulfilled entitlement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Cancels a previously fulfilled entitlement.
    *
    * <p>An entitlement cancellation is a long-running operation.
    *
@@ -4104,7 +4393,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CancelEntitlementRequest request =
    *       CancelEntitlementRequest.newBuilder()
@@ -4152,6 +4441,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4159,7 +4458,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ActivateEntitlementRequest request =
    *       ActivateEntitlementRequest.newBuilder()
@@ -4171,7 +4470,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Entitlement, OperationMetadata> activateEntitlementAsync(
       ActivateEntitlementRequest request) {
@@ -4180,8 +4478,17 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a previously suspended entitlement. Entitlements suspended for pending ToS acceptance
-   * can't be activated using this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code activateEntitlementAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Activates a previously suspended entitlement. Entitlements suspended for pending ToS
+   * acceptance can't be activated using this method.
    *
    * <p>An entitlement activation is a long-running operation and it updates the state of the
    * customer entitlement.
@@ -4215,7 +4522,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ActivateEntitlementRequest request =
    *       ActivateEntitlementRequest.newBuilder()
@@ -4236,8 +4543,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a previously suspended entitlement. Entitlements suspended for pending ToS acceptance
-   * can't be activated using this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code activateEntitlementAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Activates a previously suspended entitlement. Entitlements suspended for pending ToS
+   * acceptance can't be activated using this method.
    *
    * <p>An entitlement activation is a long-running operation and it updates the state of the
    * customer entitlement.
@@ -4271,7 +4586,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ActivateEntitlementRequest request =
    *       ActivateEntitlementRequest.newBuilder()
@@ -4320,6 +4635,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * CloudChannelOperationsService. The Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4327,7 +4652,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   TransferEntitlementsRequest request =
    *       TransferEntitlementsRequest.newBuilder()
@@ -4342,7 +4667,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TransferEntitlementsResponse, OperationMetadata>
       transferEntitlementsAsync(TransferEntitlementsRequest request) {
@@ -4351,7 +4675,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Transfers customer entitlements to new reseller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code transferEntitlementsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Transfers customer entitlements to new reseller.
    *
    * <p>Possible error codes:
    *
@@ -4387,7 +4720,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   TransferEntitlementsRequest request =
    *       TransferEntitlementsRequest.newBuilder()
@@ -4411,7 +4744,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Transfers customer entitlements to new reseller.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code transferEntitlementsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Transfers customer entitlements to new reseller.
    *
    * <p>Possible error codes:
    *
@@ -4447,7 +4788,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   TransferEntitlementsRequest request =
    *       TransferEntitlementsRequest.newBuilder()
@@ -4498,6 +4839,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * Operation metadata will contain an instance of
    * [OperationMetadata][google.cloud.channel.v1.OperationMetadata].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4505,7 +4856,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   TransferEntitlementsToGoogleRequest request =
    *       TransferEntitlementsToGoogleRequest.newBuilder()
@@ -4518,7 +4869,6 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> transferEntitlementsToGoogleAsync(
       TransferEntitlementsToGoogleRequest request) {
@@ -4527,7 +4877,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Transfers customer entitlements from their current reseller to Google.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code transferEntitlementsToGoogleAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Transfers customer entitlements from their current reseller to Google.
    *
    * <p>Possible error codes:
    *
@@ -4562,7 +4921,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   TransferEntitlementsToGoogleRequest request =
    *       TransferEntitlementsToGoogleRequest.newBuilder()
@@ -4586,7 +4945,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Transfers customer entitlements from their current reseller to Google.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code transferEntitlementsToGoogleAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudChannelServiceSettings}.
+   *
+   * <p>Transfers customer entitlements from their current reseller to Google.
    *
    * <p>Possible error codes:
    *
@@ -4621,7 +4989,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   TransferEntitlementsToGoogleRequest request =
    *       TransferEntitlementsToGoogleRequest.newBuilder()
@@ -4664,7 +5032,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListChannelPartnerLinksRequest request =
    *       ListChannelPartnerLinksRequest.newBuilder()
@@ -4711,7 +5079,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListChannelPartnerLinksRequest request =
    *       ListChannelPartnerLinksRequest.newBuilder()
@@ -4736,7 +5104,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List [ChannelPartnerLink][google.cloud.channel.v1.ChannelPartnerLink]s belonging to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChannelPartnerLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>List [ChannelPartnerLink][google.cloud.channel.v1.ChannelPartnerLink]s belonging to a
    * distributor. You must be a distributor to call this method.
    *
    * <p>Possible error codes:
@@ -4757,7 +5132,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListChannelPartnerLinksRequest request =
    *       ListChannelPartnerLinksRequest.newBuilder()
@@ -4811,7 +5186,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetChannelPartnerLinkRequest request =
    *       GetChannelPartnerLinkRequest.newBuilder()
@@ -4831,7 +5206,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [ChannelPartnerLink][google.cloud.channel.v1.ChannelPartnerLink]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChannelPartnerLink(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Returns the requested [ChannelPartnerLink][google.cloud.channel.v1.ChannelPartnerLink]
    * resource. You must be a distributor to call this method.
    *
    * <p>Possible error codes:
@@ -4853,7 +5235,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetChannelPartnerLinkRequest request =
    *       GetChannelPartnerLinkRequest.newBuilder()
@@ -4903,7 +5285,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateChannelPartnerLinkRequest request =
    *       CreateChannelPartnerLinkRequest.newBuilder()
@@ -4924,10 +5306,17 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a channel partner link between a distributor and a reseller, or between resellers in
-   * an n-tier reseller channel. Invited partners need to follow the invite_link_uri provided in the
-   * response to accept. After accepting the invitation, a link is set up between the two parties.
-   * You must be a distributor to call this method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createChannelPartnerLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Initiates a channel partner link between a distributor and a reseller, or between resellers
+   * in an n-tier reseller channel. Invited partners need to follow the invite_link_uri provided in
+   * the response to accept. After accepting the invitation, a link is set up between the two
+   * parties. You must be a distributor to call this method.
    *
    * <p>Possible error codes:
    *
@@ -4953,7 +5342,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateChannelPartnerLinkRequest request =
    *       CreateChannelPartnerLinkRequest.newBuilder()
@@ -5002,7 +5391,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateChannelPartnerLinkRequest request =
    *       UpdateChannelPartnerLinkRequest.newBuilder()
@@ -5024,7 +5413,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a channel partner link. Distributors call this method to change a link's status. For
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateChannelPartnerLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Updates a channel partner link. Distributors call this method to change a link's status. For
    * example, to suspend a partner link. You must be a distributor to call this method.
    *
    * <p>Possible error codes:
@@ -5052,7 +5448,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateChannelPartnerLinkRequest request =
    *       UpdateChannelPartnerLinkRequest.newBuilder()
@@ -5098,7 +5494,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerRepricingConfigName name =
    *       CustomerRepricingConfigName.of("[ACCOUNT]", "[CUSTOMER]", "[CUSTOMER_REPRICING_CONFIG]");
@@ -5111,7 +5507,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CustomerRepricingConfig getCustomerRepricingConfig(
-      CustomerRepricingConfigName name) {
+      @Nullable CustomerRepricingConfigName name) {
     GetCustomerRepricingConfigRequest request =
         GetCustomerRepricingConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5145,7 +5541,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String name =
    *       CustomerRepricingConfigName.of("[ACCOUNT]", "[CUSTOMER]", "[CUSTOMER_REPRICING_CONFIG]")
@@ -5190,7 +5586,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetCustomerRepricingConfigRequest request =
    *       GetCustomerRepricingConfigRequest.newBuilder()
@@ -5214,7 +5610,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about how a Reseller modifies their bill before sending it to a Customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getCustomerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Gets information about how a Reseller modifies their bill before sending it to a Customer.
    *
    * <p>Possible Error Codes:
    *
@@ -5238,7 +5641,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetCustomerRepricingConfigRequest request =
    *       GetCustomerRepricingConfigRequest.newBuilder()
@@ -5294,7 +5697,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerName parent = CustomerName.of("[ACCOUNT]", "[CUSTOMER]");
    *   for (CustomerRepricingConfig element :
@@ -5310,7 +5713,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListCustomerRepricingConfigsPagedResponse listCustomerRepricingConfigs(
-      CustomerName parent) {
+      @Nullable CustomerName parent) {
     ListCustomerRepricingConfigsRequest request =
         ListCustomerRepricingConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5353,7 +5756,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = CustomerName.of("[ACCOUNT]", "[CUSTOMER]").toString();
    *   for (CustomerRepricingConfig element :
@@ -5410,7 +5813,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListCustomerRepricingConfigsRequest request =
    *       ListCustomerRepricingConfigsRequest.newBuilder()
@@ -5469,7 +5872,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListCustomerRepricingConfigsRequest request =
    *       ListCustomerRepricingConfigsRequest.newBuilder()
@@ -5495,7 +5898,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about how a Reseller modifies their bill before sending it to a Customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomerRepricingConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists information about how a Reseller modifies their bill before sending it to a Customer.
    *
    * <p>Possible Error Codes:
    *
@@ -5528,7 +5938,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListCustomerRepricingConfigsRequest request =
    *       ListCustomerRepricingConfigsRequest.newBuilder()
@@ -5611,7 +6021,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerName parent = CustomerName.of("[ACCOUNT]", "[CUSTOMER]");
    *   CustomerRepricingConfig customerRepricingConfig =
@@ -5627,7 +6037,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final CustomerRepricingConfig createCustomerRepricingConfig(
-      CustomerName parent, CustomerRepricingConfig customerRepricingConfig) {
+      @Nullable CustomerName parent, CustomerRepricingConfig customerRepricingConfig) {
     CreateCustomerRepricingConfigRequest request =
         CreateCustomerRepricingConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5688,7 +6098,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = CustomerName.of("[ACCOUNT]", "[CUSTOMER]").toString();
    *   CustomerRepricingConfig customerRepricingConfig =
@@ -5765,7 +6175,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateCustomerRepricingConfigRequest request =
    *       CreateCustomerRepricingConfigRequest.newBuilder()
@@ -5787,7 +6197,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a CustomerRepricingConfig. Call this method to set modifications for a specific
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createCustomerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Creates a CustomerRepricingConfig. Call this method to set modifications for a specific
    * customer's bill. You can only create configs if the
    * [RepricingConfig.effective_invoice_month][google.cloud.channel.v1.RepricingConfig.effective_invoice_month]
    * is a future month. If needed, you can create a config for the current month, with some
@@ -5837,7 +6254,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateCustomerRepricingConfigRequest request =
    *       CreateCustomerRepricingConfigRequest.newBuilder()
@@ -5898,7 +6315,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerRepricingConfig customerRepricingConfig =
    *       CustomerRepricingConfig.newBuilder().build();
@@ -5961,7 +6378,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateCustomerRepricingConfigRequest request =
    *       UpdateCustomerRepricingConfigRequest.newBuilder()
@@ -5982,7 +6399,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a CustomerRepricingConfig. Call this method to set modifications for a specific
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCustomerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Updates a CustomerRepricingConfig. Call this method to set modifications for a specific
    * customer's bill. This method overwrites the existing CustomerRepricingConfig.
    *
    * <p>You can only update configs if the
@@ -6022,7 +6446,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateCustomerRepricingConfigRequest request =
    *       UpdateCustomerRepricingConfigRequest.newBuilder()
@@ -6066,7 +6490,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CustomerRepricingConfigName name =
    *       CustomerRepricingConfigName.of("[ACCOUNT]", "[CUSTOMER]", "[CUSTOMER_REPRICING_CONFIG]");
@@ -6078,7 +6502,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    *     Format: accounts/{account_id}/customers/{customer_id}/customerRepricingConfigs/{id}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteCustomerRepricingConfig(CustomerRepricingConfigName name) {
+  public final void deleteCustomerRepricingConfig(@Nullable CustomerRepricingConfigName name) {
     DeleteCustomerRepricingConfigRequest request =
         DeleteCustomerRepricingConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6112,7 +6536,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String name =
    *       CustomerRepricingConfigName.of("[ACCOUNT]", "[CUSTOMER]", "[CUSTOMER_REPRICING_CONFIG]")
@@ -6157,7 +6581,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   DeleteCustomerRepricingConfigRequest request =
    *       DeleteCustomerRepricingConfigRequest.newBuilder()
@@ -6179,7 +6603,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the given [CustomerRepricingConfig][google.cloud.channel.v1.CustomerRepricingConfig]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteCustomerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Deletes the given [CustomerRepricingConfig][google.cloud.channel.v1.CustomerRepricingConfig]
    * permanently. You can only delete configs if their
    * [RepricingConfig.effective_invoice_month][google.cloud.channel.v1.RepricingConfig.effective_invoice_month]
    * is set to a date after the current month.
@@ -6203,7 +6634,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   DeleteCustomerRepricingConfigRequest request =
    *       DeleteCustomerRepricingConfigRequest.newBuilder()
@@ -6252,7 +6683,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChannelPartnerRepricingConfigName name =
    *       ChannelPartnerRepricingConfigName.of(
@@ -6267,7 +6698,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ChannelPartnerRepricingConfig getChannelPartnerRepricingConfig(
-      ChannelPartnerRepricingConfigName name) {
+      @Nullable ChannelPartnerRepricingConfigName name) {
     GetChannelPartnerRepricingConfigRequest request =
         GetChannelPartnerRepricingConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6303,7 +6734,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String name =
    *       ChannelPartnerRepricingConfigName.of(
@@ -6352,7 +6783,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetChannelPartnerRepricingConfigRequest request =
    *       GetChannelPartnerRepricingConfigRequest.newBuilder()
@@ -6376,7 +6807,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about how a Distributor modifies their bill before sending it to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getChannelPartnerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Gets information about how a Distributor modifies their bill before sending it to a
    * ChannelPartner.
    *
    * <p>Possible Error Codes:
@@ -6402,7 +6840,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   GetChannelPartnerRepricingConfigRequest request =
    *       GetChannelPartnerRepricingConfigRequest.newBuilder()
@@ -6459,7 +6897,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChannelPartnerLinkName parent =
    *       ChannelPartnerLinkName.of("[ACCOUNT]", "[CHANNEL_PARTNER_LINK]");
@@ -6477,7 +6915,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListChannelPartnerRepricingConfigsPagedResponse listChannelPartnerRepricingConfigs(
-      ChannelPartnerLinkName parent) {
+      @Nullable ChannelPartnerLinkName parent) {
     ListChannelPartnerRepricingConfigsRequest request =
         ListChannelPartnerRepricingConfigsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6521,7 +6959,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = ChannelPartnerLinkName.of("[ACCOUNT]", "[CHANNEL_PARTNER_LINK]").toString();
    *   for (ChannelPartnerRepricingConfig element :
@@ -6580,7 +7018,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListChannelPartnerRepricingConfigsRequest request =
    *       ListChannelPartnerRepricingConfigsRequest.newBuilder()
@@ -6641,7 +7079,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListChannelPartnerRepricingConfigsRequest request =
    *       ListChannelPartnerRepricingConfigsRequest.newBuilder()
@@ -6671,7 +7109,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about how a Reseller modifies their bill before sending it to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChannelPartnerRepricingConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists information about how a Reseller modifies their bill before sending it to a
    * ChannelPartner.
    *
    * <p>Possible Error Codes:
@@ -6705,7 +7150,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListChannelPartnerRepricingConfigsRequest request =
    *       ListChannelPartnerRepricingConfigsRequest.newBuilder()
@@ -6790,7 +7235,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChannelPartnerLinkName parent =
    *       ChannelPartnerLinkName.of("[ACCOUNT]", "[CHANNEL_PARTNER_LINK]");
@@ -6810,7 +7255,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ChannelPartnerRepricingConfig createChannelPartnerRepricingConfig(
-      ChannelPartnerLinkName parent, ChannelPartnerRepricingConfig channelPartnerRepricingConfig) {
+      @Nullable ChannelPartnerLinkName parent,
+      ChannelPartnerRepricingConfig channelPartnerRepricingConfig) {
     CreateChannelPartnerRepricingConfigRequest request =
         CreateChannelPartnerRepricingConfigRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6871,7 +7317,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = ChannelPartnerLinkName.of("[ACCOUNT]", "[CHANNEL_PARTNER_LINK]").toString();
    *   ChannelPartnerRepricingConfig channelPartnerRepricingConfig =
@@ -6951,7 +7397,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateChannelPartnerRepricingConfigRequest request =
    *       CreateChannelPartnerRepricingConfigRequest.newBuilder()
@@ -6974,8 +7420,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ChannelPartnerRepricingConfig. Call this method to set modifications for a specific
-   * ChannelPartner's bill. You can only create configs if the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createChannelPartnerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Creates a ChannelPartnerRepricingConfig. Call this method to set modifications for a
+   * specific ChannelPartner's bill. You can only create configs if the
    * [RepricingConfig.effective_invoice_month][google.cloud.channel.v1.RepricingConfig.effective_invoice_month]
    * is a future month. If needed, you can create a config for the current month, with some
    * restrictions.
@@ -7024,7 +7477,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   CreateChannelPartnerRepricingConfigRequest request =
    *       CreateChannelPartnerRepricingConfigRequest.newBuilder()
@@ -7090,7 +7543,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChannelPartnerRepricingConfig channelPartnerRepricingConfig =
    *       ChannelPartnerRepricingConfig.newBuilder().build();
@@ -7156,7 +7609,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateChannelPartnerRepricingConfigRequest request =
    *       UpdateChannelPartnerRepricingConfigRequest.newBuilder()
@@ -7177,8 +7630,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ChannelPartnerRepricingConfig. Call this method to set modifications for a specific
-   * ChannelPartner's bill. This method overwrites the existing CustomerRepricingConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateChannelPartnerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Updates a ChannelPartnerRepricingConfig. Call this method to set modifications for a
+   * specific ChannelPartner's bill. This method overwrites the existing CustomerRepricingConfig.
    *
    * <p>You can only update configs if the
    * [RepricingConfig.effective_invoice_month][google.cloud.channel.v1.RepricingConfig.effective_invoice_month]
@@ -7218,7 +7678,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UpdateChannelPartnerRepricingConfigRequest request =
    *       UpdateChannelPartnerRepricingConfigRequest.newBuilder()
@@ -7267,7 +7727,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ChannelPartnerRepricingConfigName name =
    *       ChannelPartnerRepricingConfigName.of(
@@ -7279,7 +7739,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the channel partner repricing config rule to delete.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteChannelPartnerRepricingConfig(ChannelPartnerRepricingConfigName name) {
+  public final void deleteChannelPartnerRepricingConfig(
+      @Nullable ChannelPartnerRepricingConfigName name) {
     DeleteChannelPartnerRepricingConfigRequest request =
         DeleteChannelPartnerRepricingConfigRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -7315,7 +7776,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String name =
    *       ChannelPartnerRepricingConfigName.of(
@@ -7362,7 +7823,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   DeleteChannelPartnerRepricingConfigRequest request =
    *       DeleteChannelPartnerRepricingConfigRequest.newBuilder()
@@ -7385,7 +7846,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteChannelPartnerRepricingConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Deletes the given
    * [ChannelPartnerRepricingConfig][google.cloud.channel.v1.ChannelPartnerRepricingConfig]
    * permanently. You can only delete configs if their
    * [RepricingConfig.effective_invoice_month][google.cloud.channel.v1.RepricingConfig.effective_invoice_month]
@@ -7411,7 +7879,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   DeleteChannelPartnerRepricingConfigRequest request =
    *       DeleteChannelPartnerRepricingConfigRequest.newBuilder()
@@ -7462,7 +7930,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = "parent-995424086";
    *   for (SkuGroup element : cloudChannelServiceClient.listSkuGroups(parent).iterateAll()) {
@@ -7508,7 +7976,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkuGroupsRequest request =
    *       ListSkuGroupsRequest.newBuilder()
@@ -7557,7 +8025,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkuGroupsRequest request =
    *       ListSkuGroupsRequest.newBuilder()
@@ -7581,7 +8049,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Rebilling supported SKU groups the account is authorized to sell. Reference:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkuGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the Rebilling supported SKU groups the account is authorized to sell. Reference:
    * https://cloud.google.com/skus/sku-groups
    *
    * <p>Possible Error Codes:
@@ -7607,7 +8082,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkuGroupsRequest request =
    *       ListSkuGroupsRequest.newBuilder()
@@ -7661,7 +8136,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   SkuGroupName parent = SkuGroupName.of("[ACCOUNT]", "[SKU_GROUP]");
    *   for (BillableSku element :
@@ -7675,7 +8150,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
    *     accounts/{account}/skuGroups/{sku_group}.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSkuGroupBillableSkusPagedResponse listSkuGroupBillableSkus(SkuGroupName parent) {
+  public final ListSkuGroupBillableSkusPagedResponse listSkuGroupBillableSkus(
+      @Nullable SkuGroupName parent) {
     ListSkuGroupBillableSkusRequest request =
         ListSkuGroupBillableSkusRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7709,7 +8185,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = SkuGroupName.of("[ACCOUNT]", "[SKU_GROUP]").toString();
    *   for (BillableSku element :
@@ -7755,7 +8231,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkuGroupBillableSkusRequest request =
    *       ListSkuGroupBillableSkusRequest.newBuilder()
@@ -7804,7 +8280,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkuGroupBillableSkusRequest request =
    *       ListSkuGroupBillableSkusRequest.newBuilder()
@@ -7828,7 +8304,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Billable SKUs in a given SKU group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkuGroupBillableSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the Billable SKUs in a given SKU group.
    *
    * <p>Possible error codes: PERMISSION_DENIED: If the account making the request and the account
    * being queried for are different, or the account doesn't exist. INVALID_ARGUMENT: Missing or
@@ -7852,7 +8335,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkuGroupBillableSkusRequest request =
    *       ListSkuGroupBillableSkusRequest.newBuilder()
@@ -7902,7 +8385,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   LookupOfferRequest request =
    *       LookupOfferRequest.newBuilder()
@@ -7922,7 +8405,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the requested [Offer][google.cloud.channel.v1.Offer] resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code lookupOffer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudChannelServiceSettings}.
+   *
+   * <p>Returns the requested [Offer][google.cloud.channel.v1.Offer] resource.
    *
    * <p>Possible error codes:
    *
@@ -7941,7 +8430,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   LookupOfferRequest request =
    *       LookupOfferRequest.newBuilder()
@@ -7975,7 +8464,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListProductsRequest request =
    *       ListProductsRequest.newBuilder()
@@ -8014,7 +8503,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListProductsRequest request =
    *       ListProductsRequest.newBuilder()
@@ -8039,7 +8528,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Products the reseller is authorized to sell.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the Products the reseller is authorized to sell.
    *
    * <p>Possible error codes:
    *
@@ -8054,7 +8550,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListProductsRequest request =
    *       ListProductsRequest.newBuilder()
@@ -8100,7 +8596,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -8140,7 +8636,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -8164,7 +8660,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the SKUs for a product the reseller is authorized to sell.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the SKUs for a product the reseller is authorized to sell.
    *
    * <p>Possible error codes:
    *
@@ -8179,7 +8682,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -8225,7 +8728,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListOffersRequest request =
    *       ListOffersRequest.newBuilder()
@@ -8266,7 +8769,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListOffersRequest request =
    *       ListOffersRequest.newBuilder()
@@ -8292,7 +8795,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Offers the reseller can sell.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOffers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the Offers the reseller can sell.
    *
    * <p>Possible error codes:
    *
@@ -8307,7 +8817,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListOffersRequest request =
    *       ListOffersRequest.newBuilder()
@@ -8360,7 +8870,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListPurchasableSkusRequest request =
    *       ListPurchasableSkusRequest.newBuilder()
@@ -8407,7 +8917,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListPurchasableSkusRequest request =
    *       ListPurchasableSkusRequest.newBuilder()
@@ -8432,7 +8942,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the following:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPurchasableSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the following:
    *
    * <ul>
    *   <li>SKUs that you can purchase for a customer
@@ -8453,7 +8970,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListPurchasableSkusRequest request =
    *       ListPurchasableSkusRequest.newBuilder()
@@ -8508,7 +9025,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListPurchasableOffersRequest request =
    *       ListPurchasableOffersRequest.newBuilder()
@@ -8557,7 +9074,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListPurchasableOffersRequest request =
    *       ListPurchasableOffersRequest.newBuilder()
@@ -8582,7 +9099,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the following:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPurchasableOffers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the following:
    *
    * <ul>
    *   <li>Offers that you can purchase for a customer.
@@ -8605,7 +9129,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListPurchasableOffersRequest request =
    *       ListPurchasableOffersRequest.newBuilder()
@@ -8657,7 +9181,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   QueryEligibleBillingAccountsRequest request =
    *       QueryEligibleBillingAccountsRequest.newBuilder()
@@ -8679,7 +9203,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the billing accounts that are eligible to purchase particular SKUs for a given customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * queryEligibleBillingAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists the billing accounts that are eligible to purchase particular SKUs for a given
+   * customer.
    *
    * <p>Possible error codes:
    *
@@ -8699,7 +9231,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   QueryEligibleBillingAccountsRequest request =
    *       QueryEligibleBillingAccountsRequest.newBuilder()
@@ -8746,7 +9278,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   RegisterSubscriberRequest request =
    *       RegisterSubscriberRequest.newBuilder()
@@ -8767,7 +9299,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a service account with subscriber privileges on the Pub/Sub topic for this Channel
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code registerSubscriber(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Registers a service account with subscriber privileges on the Pub/Sub topic for this Channel
    * Services account or integrator. After you create a subscriber, you get the events through
    * [SubscriberEvent][google.cloud.channel.v1.SubscriberEvent]
    *
@@ -8792,7 +9331,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   RegisterSubscriberRequest request =
    *       RegisterSubscriberRequest.newBuilder()
@@ -8841,7 +9380,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UnregisterSubscriberRequest request =
    *       UnregisterSubscriberRequest.newBuilder()
@@ -8864,9 +9403,17 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unregisters a service account with subscriber privileges on the Pub/Sub topic created for this
-   * Channel Services account or integrator. If there are no service accounts left with subscriber
-   * privileges, this deletes the topic. You can call ListSubscribers to check for these accounts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code unregisterSubscriber(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Unregisters a service account with subscriber privileges on the Pub/Sub topic created for
+   * this Channel Services account or integrator. If there are no service accounts left with
+   * subscriber privileges, this deletes the topic. You can call ListSubscribers to check for these
+   * accounts.
    *
    * <p>Possible error codes:
    *
@@ -8891,7 +9438,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   UnregisterSubscriberRequest request =
    *       UnregisterSubscriberRequest.newBuilder()
@@ -8938,7 +9485,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSubscribersRequest request =
    *       ListSubscribersRequest.newBuilder()
@@ -8987,7 +9534,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSubscribersRequest request =
    *       ListSubscribersRequest.newBuilder()
@@ -9012,8 +9559,15 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists service accounts with subscriber privileges on the Pub/Sub topic created for this Channel
-   * Services account or integrator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscribers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>Lists service accounts with subscriber privileges on the Pub/Sub topic created for this
+   * Channel Services account or integrator.
    *
    * <p>Possible error codes:
    *
@@ -9037,7 +9591,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListSubscribersRequest request =
    *       ListSubscribersRequest.newBuilder()
@@ -9094,7 +9648,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   EntitlementName parent = EntitlementName.of("[ACCOUNT]", "[CUSTOMER]", "[ENTITLEMENT]");
    *   for (EntitlementChange element :
@@ -9110,7 +9664,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
    *     accounts/{account_id}/customers/{customer_id}/entitlements/-
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEntitlementChangesPagedResponse listEntitlementChanges(EntitlementName parent) {
+  public final ListEntitlementChangesPagedResponse listEntitlementChanges(
+      @Nullable EntitlementName parent) {
     ListEntitlementChangesRequest request =
         ListEntitlementChangesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9145,7 +9700,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   String parent = EntitlementName.of("[ACCOUNT]", "[CUSTOMER]", "[ENTITLEMENT]").toString();
    *   for (EntitlementChange element :
@@ -9194,7 +9749,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListEntitlementChangesRequest request =
    *       ListEntitlementChangesRequest.newBuilder()
@@ -9245,7 +9800,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListEntitlementChangesRequest request =
    *       ListEntitlementChangesRequest.newBuilder()
@@ -9270,7 +9825,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List entitlement history.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitlementChanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudChannelServiceSettings}.
+   *
+   * <p>List entitlement history.
    *
    * <p>Possible error codes:
    *
@@ -9295,7 +9857,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudChannelServiceClient cloudChannelServiceClient = CloudChannelServiceClient.create()) {
    *   ListEntitlementChangesRequest request =
    *       ListEntitlementChangesRequest.newBuilder()
@@ -9384,8 +9946,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListCustomersRequest, ListCustomersResponse, Customer, ListCustomersPage> {
 
     private ListCustomersPage(
-        PageContext<ListCustomersRequest, ListCustomersResponse, Customer> context,
-        ListCustomersResponse response) {
+        @Nullable PageContext<ListCustomersRequest, ListCustomersResponse, Customer> context,
+        @Nullable ListCustomersResponse response) {
       super(context, response);
     }
 
@@ -9395,14 +9957,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomersPage createPage(
-        PageContext<ListCustomersRequest, ListCustomersResponse, Customer> context,
-        ListCustomersResponse response) {
+        @Nullable PageContext<ListCustomersRequest, ListCustomersResponse, Customer> context,
+        @Nullable ListCustomersResponse response) {
       return new ListCustomersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomersPage> createPageAsync(
-        PageContext<ListCustomersRequest, ListCustomersResponse, Customer> context,
+        @Nullable PageContext<ListCustomersRequest, ListCustomersResponse, Customer> context,
         ApiFuture<ListCustomersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9416,7 +9978,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListCustomersPage,
           ListCustomersFixedSizeCollection> {
 
-    private ListCustomersFixedSizeCollection(List<ListCustomersPage> pages, int collectionSize) {
+    private ListCustomersFixedSizeCollection(
+        @Nullable List<ListCustomersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9426,7 +9989,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomersFixedSizeCollection createCollection(
-        List<ListCustomersPage> pages, int collectionSize) {
+        @Nullable List<ListCustomersPage> pages, int collectionSize) {
       return new ListCustomersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9460,8 +10023,9 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListEntitlementsRequest, ListEntitlementsResponse, Entitlement, ListEntitlementsPage> {
 
     private ListEntitlementsPage(
-        PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement> context,
-        ListEntitlementsResponse response) {
+        @Nullable PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement>
+            context,
+        @Nullable ListEntitlementsResponse response) {
       super(context, response);
     }
 
@@ -9471,14 +10035,16 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListEntitlementsPage createPage(
-        PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement> context,
-        ListEntitlementsResponse response) {
+        @Nullable PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement>
+            context,
+        @Nullable ListEntitlementsResponse response) {
       return new ListEntitlementsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEntitlementsPage> createPageAsync(
-        PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement> context,
+        @Nullable PageContext<ListEntitlementsRequest, ListEntitlementsResponse, Entitlement>
+            context,
         ApiFuture<ListEntitlementsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -9493,7 +10059,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListEntitlementsFixedSizeCollection> {
 
     private ListEntitlementsFixedSizeCollection(
-        List<ListEntitlementsPage> pages, int collectionSize) {
+        @Nullable List<ListEntitlementsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9503,7 +10069,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListEntitlementsFixedSizeCollection createCollection(
-        List<ListEntitlementsPage> pages, int collectionSize) {
+        @Nullable List<ListEntitlementsPage> pages, int collectionSize) {
       return new ListEntitlementsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9541,9 +10107,10 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListTransferableSkusPage> {
 
     private ListTransferableSkusPage(
-        PageContext<ListTransferableSkusRequest, ListTransferableSkusResponse, TransferableSku>
+        @Nullable
+            PageContext<ListTransferableSkusRequest, ListTransferableSkusResponse, TransferableSku>
             context,
-        ListTransferableSkusResponse response) {
+        @Nullable ListTransferableSkusResponse response) {
       super(context, response);
     }
 
@@ -9553,15 +10120,17 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListTransferableSkusPage createPage(
-        PageContext<ListTransferableSkusRequest, ListTransferableSkusResponse, TransferableSku>
+        @Nullable
+            PageContext<ListTransferableSkusRequest, ListTransferableSkusResponse, TransferableSku>
             context,
-        ListTransferableSkusResponse response) {
+        @Nullable ListTransferableSkusResponse response) {
       return new ListTransferableSkusPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTransferableSkusPage> createPageAsync(
-        PageContext<ListTransferableSkusRequest, ListTransferableSkusResponse, TransferableSku>
+        @Nullable
+            PageContext<ListTransferableSkusRequest, ListTransferableSkusResponse, TransferableSku>
             context,
         ApiFuture<ListTransferableSkusResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -9577,7 +10146,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListTransferableSkusFixedSizeCollection> {
 
     private ListTransferableSkusFixedSizeCollection(
-        List<ListTransferableSkusPage> pages, int collectionSize) {
+        @Nullable List<ListTransferableSkusPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9587,7 +10156,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListTransferableSkusFixedSizeCollection createCollection(
-        List<ListTransferableSkusPage> pages, int collectionSize) {
+        @Nullable List<ListTransferableSkusPage> pages, int collectionSize) {
       return new ListTransferableSkusFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9626,10 +10195,11 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListTransferableOffersPage> {
 
     private ListTransferableOffersPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListTransferableOffersRequest, ListTransferableOffersResponse, TransferableOffer>
             context,
-        ListTransferableOffersResponse response) {
+        @Nullable ListTransferableOffersResponse response) {
       super(context, response);
     }
 
@@ -9639,16 +10209,18 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListTransferableOffersPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListTransferableOffersRequest, ListTransferableOffersResponse, TransferableOffer>
             context,
-        ListTransferableOffersResponse response) {
+        @Nullable ListTransferableOffersResponse response) {
       return new ListTransferableOffersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTransferableOffersPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListTransferableOffersRequest, ListTransferableOffersResponse, TransferableOffer>
             context,
         ApiFuture<ListTransferableOffersResponse> futureResponse) {
@@ -9665,7 +10237,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListTransferableOffersFixedSizeCollection> {
 
     private ListTransferableOffersFixedSizeCollection(
-        List<ListTransferableOffersPage> pages, int collectionSize) {
+        @Nullable List<ListTransferableOffersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9675,7 +10247,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListTransferableOffersFixedSizeCollection createCollection(
-        List<ListTransferableOffersPage> pages, int collectionSize) {
+        @Nullable List<ListTransferableOffersPage> pages, int collectionSize) {
       return new ListTransferableOffersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9714,10 +10286,11 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListChannelPartnerLinksPage> {
 
     private ListChannelPartnerLinksPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelPartnerLinksRequest, ListChannelPartnerLinksResponse, ChannelPartnerLink>
             context,
-        ListChannelPartnerLinksResponse response) {
+        @Nullable ListChannelPartnerLinksResponse response) {
       super(context, response);
     }
 
@@ -9727,16 +10300,18 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelPartnerLinksPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelPartnerLinksRequest, ListChannelPartnerLinksResponse, ChannelPartnerLink>
             context,
-        ListChannelPartnerLinksResponse response) {
+        @Nullable ListChannelPartnerLinksResponse response) {
       return new ListChannelPartnerLinksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChannelPartnerLinksPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelPartnerLinksRequest, ListChannelPartnerLinksResponse, ChannelPartnerLink>
             context,
         ApiFuture<ListChannelPartnerLinksResponse> futureResponse) {
@@ -9753,7 +10328,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListChannelPartnerLinksFixedSizeCollection> {
 
     private ListChannelPartnerLinksFixedSizeCollection(
-        List<ListChannelPartnerLinksPage> pages, int collectionSize) {
+        @Nullable List<ListChannelPartnerLinksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9763,7 +10338,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelPartnerLinksFixedSizeCollection createCollection(
-        List<ListChannelPartnerLinksPage> pages, int collectionSize) {
+        @Nullable List<ListChannelPartnerLinksPage> pages, int collectionSize) {
       return new ListChannelPartnerLinksFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9805,12 +10380,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListCustomerRepricingConfigsPage> {
 
     private ListCustomerRepricingConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCustomerRepricingConfigsRequest,
                 ListCustomerRepricingConfigsResponse,
                 CustomerRepricingConfig>
             context,
-        ListCustomerRepricingConfigsResponse response) {
+        @Nullable ListCustomerRepricingConfigsResponse response) {
       super(context, response);
     }
 
@@ -9820,18 +10396,20 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomerRepricingConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCustomerRepricingConfigsRequest,
                 ListCustomerRepricingConfigsResponse,
                 CustomerRepricingConfig>
             context,
-        ListCustomerRepricingConfigsResponse response) {
+        @Nullable ListCustomerRepricingConfigsResponse response) {
       return new ListCustomerRepricingConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCustomerRepricingConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListCustomerRepricingConfigsRequest,
                 ListCustomerRepricingConfigsResponse,
                 CustomerRepricingConfig>
@@ -9850,7 +10428,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListCustomerRepricingConfigsFixedSizeCollection> {
 
     private ListCustomerRepricingConfigsFixedSizeCollection(
-        List<ListCustomerRepricingConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomerRepricingConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9860,7 +10438,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListCustomerRepricingConfigsFixedSizeCollection createCollection(
-        List<ListCustomerRepricingConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListCustomerRepricingConfigsPage> pages, int collectionSize) {
       return new ListCustomerRepricingConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9903,12 +10481,13 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListChannelPartnerRepricingConfigsPage> {
 
     private ListChannelPartnerRepricingConfigsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelPartnerRepricingConfigsRequest,
                 ListChannelPartnerRepricingConfigsResponse,
                 ChannelPartnerRepricingConfig>
             context,
-        ListChannelPartnerRepricingConfigsResponse response) {
+        @Nullable ListChannelPartnerRepricingConfigsResponse response) {
       super(context, response);
     }
 
@@ -9918,18 +10497,20 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelPartnerRepricingConfigsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelPartnerRepricingConfigsRequest,
                 ListChannelPartnerRepricingConfigsResponse,
                 ChannelPartnerRepricingConfig>
             context,
-        ListChannelPartnerRepricingConfigsResponse response) {
+        @Nullable ListChannelPartnerRepricingConfigsResponse response) {
       return new ListChannelPartnerRepricingConfigsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChannelPartnerRepricingConfigsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListChannelPartnerRepricingConfigsRequest,
                 ListChannelPartnerRepricingConfigsResponse,
                 ChannelPartnerRepricingConfig>
@@ -9948,7 +10529,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListChannelPartnerRepricingConfigsFixedSizeCollection> {
 
     private ListChannelPartnerRepricingConfigsFixedSizeCollection(
-        List<ListChannelPartnerRepricingConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelPartnerRepricingConfigsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -9958,7 +10539,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListChannelPartnerRepricingConfigsFixedSizeCollection createCollection(
-        List<ListChannelPartnerRepricingConfigsPage> pages, int collectionSize) {
+        @Nullable List<ListChannelPartnerRepricingConfigsPage> pages, int collectionSize) {
       return new ListChannelPartnerRepricingConfigsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -9992,8 +10573,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup, ListSkuGroupsPage> {
 
     private ListSkuGroupsPage(
-        PageContext<ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup> context,
-        ListSkuGroupsResponse response) {
+        @Nullable PageContext<ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup> context,
+        @Nullable ListSkuGroupsResponse response) {
       super(context, response);
     }
 
@@ -10003,14 +10584,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSkuGroupsPage createPage(
-        PageContext<ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup> context,
-        ListSkuGroupsResponse response) {
+        @Nullable PageContext<ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup> context,
+        @Nullable ListSkuGroupsResponse response) {
       return new ListSkuGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSkuGroupsPage> createPageAsync(
-        PageContext<ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup> context,
+        @Nullable PageContext<ListSkuGroupsRequest, ListSkuGroupsResponse, SkuGroup> context,
         ApiFuture<ListSkuGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10024,7 +10605,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListSkuGroupsPage,
           ListSkuGroupsFixedSizeCollection> {
 
-    private ListSkuGroupsFixedSizeCollection(List<ListSkuGroupsPage> pages, int collectionSize) {
+    private ListSkuGroupsFixedSizeCollection(
+        @Nullable List<ListSkuGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10034,7 +10616,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSkuGroupsFixedSizeCollection createCollection(
-        List<ListSkuGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListSkuGroupsPage> pages, int collectionSize) {
       return new ListSkuGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10072,9 +10654,11 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListSkuGroupBillableSkusPage> {
 
     private ListSkuGroupBillableSkusPage(
-        PageContext<ListSkuGroupBillableSkusRequest, ListSkuGroupBillableSkusResponse, BillableSku>
+        @Nullable
+            PageContext<
+                ListSkuGroupBillableSkusRequest, ListSkuGroupBillableSkusResponse, BillableSku>
             context,
-        ListSkuGroupBillableSkusResponse response) {
+        @Nullable ListSkuGroupBillableSkusResponse response) {
       super(context, response);
     }
 
@@ -10084,15 +10668,19 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSkuGroupBillableSkusPage createPage(
-        PageContext<ListSkuGroupBillableSkusRequest, ListSkuGroupBillableSkusResponse, BillableSku>
+        @Nullable
+            PageContext<
+                ListSkuGroupBillableSkusRequest, ListSkuGroupBillableSkusResponse, BillableSku>
             context,
-        ListSkuGroupBillableSkusResponse response) {
+        @Nullable ListSkuGroupBillableSkusResponse response) {
       return new ListSkuGroupBillableSkusPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSkuGroupBillableSkusPage> createPageAsync(
-        PageContext<ListSkuGroupBillableSkusRequest, ListSkuGroupBillableSkusResponse, BillableSku>
+        @Nullable
+            PageContext<
+                ListSkuGroupBillableSkusRequest, ListSkuGroupBillableSkusResponse, BillableSku>
             context,
         ApiFuture<ListSkuGroupBillableSkusResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -10108,7 +10696,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListSkuGroupBillableSkusFixedSizeCollection> {
 
     private ListSkuGroupBillableSkusFixedSizeCollection(
-        List<ListSkuGroupBillableSkusPage> pages, int collectionSize) {
+        @Nullable List<ListSkuGroupBillableSkusPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10118,7 +10706,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSkuGroupBillableSkusFixedSizeCollection createCollection(
-        List<ListSkuGroupBillableSkusPage> pages, int collectionSize) {
+        @Nullable List<ListSkuGroupBillableSkusPage> pages, int collectionSize) {
       return new ListSkuGroupBillableSkusFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10151,8 +10739,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
       extends AbstractPage<ListProductsRequest, ListProductsResponse, Product, ListProductsPage> {
 
     private ListProductsPage(
-        PageContext<ListProductsRequest, ListProductsResponse, Product> context,
-        ListProductsResponse response) {
+        @Nullable PageContext<ListProductsRequest, ListProductsResponse, Product> context,
+        @Nullable ListProductsResponse response) {
       super(context, response);
     }
 
@@ -10162,14 +10750,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListProductsPage createPage(
-        PageContext<ListProductsRequest, ListProductsResponse, Product> context,
-        ListProductsResponse response) {
+        @Nullable PageContext<ListProductsRequest, ListProductsResponse, Product> context,
+        @Nullable ListProductsResponse response) {
       return new ListProductsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListProductsPage> createPageAsync(
-        PageContext<ListProductsRequest, ListProductsResponse, Product> context,
+        @Nullable PageContext<ListProductsRequest, ListProductsResponse, Product> context,
         ApiFuture<ListProductsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10183,7 +10771,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListProductsPage,
           ListProductsFixedSizeCollection> {
 
-    private ListProductsFixedSizeCollection(List<ListProductsPage> pages, int collectionSize) {
+    private ListProductsFixedSizeCollection(
+        @Nullable List<ListProductsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10193,7 +10782,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListProductsFixedSizeCollection createCollection(
-        List<ListProductsPage> pages, int collectionSize) {
+        @Nullable List<ListProductsPage> pages, int collectionSize) {
       return new ListProductsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10220,7 +10809,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
       extends AbstractPage<ListSkusRequest, ListSkusResponse, Sku, ListSkusPage> {
 
     private ListSkusPage(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context, ListSkusResponse response) {
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable ListSkusResponse response) {
       super(context, response);
     }
 
@@ -10230,13 +10820,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSkusPage createPage(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context, ListSkusResponse response) {
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable ListSkusResponse response) {
       return new ListSkusPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSkusPage> createPageAsync(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
         ApiFuture<ListSkusResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10246,7 +10837,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSkusRequest, ListSkusResponse, Sku, ListSkusPage, ListSkusFixedSizeCollection> {
 
-    private ListSkusFixedSizeCollection(List<ListSkusPage> pages, int collectionSize) {
+    private ListSkusFixedSizeCollection(@Nullable List<ListSkusPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10256,7 +10847,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSkusFixedSizeCollection createCollection(
-        List<ListSkusPage> pages, int collectionSize) {
+        @Nullable List<ListSkusPage> pages, int collectionSize) {
       return new ListSkusFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10287,8 +10878,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
       extends AbstractPage<ListOffersRequest, ListOffersResponse, Offer, ListOffersPage> {
 
     private ListOffersPage(
-        PageContext<ListOffersRequest, ListOffersResponse, Offer> context,
-        ListOffersResponse response) {
+        @Nullable PageContext<ListOffersRequest, ListOffersResponse, Offer> context,
+        @Nullable ListOffersResponse response) {
       super(context, response);
     }
 
@@ -10298,14 +10889,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListOffersPage createPage(
-        PageContext<ListOffersRequest, ListOffersResponse, Offer> context,
-        ListOffersResponse response) {
+        @Nullable PageContext<ListOffersRequest, ListOffersResponse, Offer> context,
+        @Nullable ListOffersResponse response) {
       return new ListOffersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOffersPage> createPageAsync(
-        PageContext<ListOffersRequest, ListOffersResponse, Offer> context,
+        @Nullable PageContext<ListOffersRequest, ListOffersResponse, Offer> context,
         ApiFuture<ListOffersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10319,7 +10910,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListOffersPage,
           ListOffersFixedSizeCollection> {
 
-    private ListOffersFixedSizeCollection(List<ListOffersPage> pages, int collectionSize) {
+    private ListOffersFixedSizeCollection(
+        @Nullable List<ListOffersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10329,7 +10921,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListOffersFixedSizeCollection createCollection(
-        List<ListOffersPage> pages, int collectionSize) {
+        @Nullable List<ListOffersPage> pages, int collectionSize) {
       return new ListOffersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10367,9 +10959,10 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListPurchasableSkusPage> {
 
     private ListPurchasableSkusPage(
-        PageContext<ListPurchasableSkusRequest, ListPurchasableSkusResponse, PurchasableSku>
+        @Nullable
+            PageContext<ListPurchasableSkusRequest, ListPurchasableSkusResponse, PurchasableSku>
             context,
-        ListPurchasableSkusResponse response) {
+        @Nullable ListPurchasableSkusResponse response) {
       super(context, response);
     }
 
@@ -10379,15 +10972,17 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListPurchasableSkusPage createPage(
-        PageContext<ListPurchasableSkusRequest, ListPurchasableSkusResponse, PurchasableSku>
+        @Nullable
+            PageContext<ListPurchasableSkusRequest, ListPurchasableSkusResponse, PurchasableSku>
             context,
-        ListPurchasableSkusResponse response) {
+        @Nullable ListPurchasableSkusResponse response) {
       return new ListPurchasableSkusPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPurchasableSkusPage> createPageAsync(
-        PageContext<ListPurchasableSkusRequest, ListPurchasableSkusResponse, PurchasableSku>
+        @Nullable
+            PageContext<ListPurchasableSkusRequest, ListPurchasableSkusResponse, PurchasableSku>
             context,
         ApiFuture<ListPurchasableSkusResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -10403,7 +10998,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListPurchasableSkusFixedSizeCollection> {
 
     private ListPurchasableSkusFixedSizeCollection(
-        List<ListPurchasableSkusPage> pages, int collectionSize) {
+        @Nullable List<ListPurchasableSkusPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10413,7 +11008,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListPurchasableSkusFixedSizeCollection createCollection(
-        List<ListPurchasableSkusPage> pages, int collectionSize) {
+        @Nullable List<ListPurchasableSkusPage> pages, int collectionSize) {
       return new ListPurchasableSkusFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10451,9 +11046,11 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListPurchasableOffersPage> {
 
     private ListPurchasableOffersPage(
-        PageContext<ListPurchasableOffersRequest, ListPurchasableOffersResponse, PurchasableOffer>
+        @Nullable
+            PageContext<
+                ListPurchasableOffersRequest, ListPurchasableOffersResponse, PurchasableOffer>
             context,
-        ListPurchasableOffersResponse response) {
+        @Nullable ListPurchasableOffersResponse response) {
       super(context, response);
     }
 
@@ -10463,15 +11060,19 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListPurchasableOffersPage createPage(
-        PageContext<ListPurchasableOffersRequest, ListPurchasableOffersResponse, PurchasableOffer>
+        @Nullable
+            PageContext<
+                ListPurchasableOffersRequest, ListPurchasableOffersResponse, PurchasableOffer>
             context,
-        ListPurchasableOffersResponse response) {
+        @Nullable ListPurchasableOffersResponse response) {
       return new ListPurchasableOffersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListPurchasableOffersPage> createPageAsync(
-        PageContext<ListPurchasableOffersRequest, ListPurchasableOffersResponse, PurchasableOffer>
+        @Nullable
+            PageContext<
+                ListPurchasableOffersRequest, ListPurchasableOffersResponse, PurchasableOffer>
             context,
         ApiFuture<ListPurchasableOffersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -10487,7 +11088,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListPurchasableOffersFixedSizeCollection> {
 
     private ListPurchasableOffersFixedSizeCollection(
-        List<ListPurchasableOffersPage> pages, int collectionSize) {
+        @Nullable List<ListPurchasableOffersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10497,7 +11098,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListPurchasableOffersFixedSizeCollection createCollection(
-        List<ListPurchasableOffersPage> pages, int collectionSize) {
+        @Nullable List<ListPurchasableOffersPage> pages, int collectionSize) {
       return new ListPurchasableOffersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10531,8 +11132,8 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListSubscribersRequest, ListSubscribersResponse, String, ListSubscribersPage> {
 
     private ListSubscribersPage(
-        PageContext<ListSubscribersRequest, ListSubscribersResponse, String> context,
-        ListSubscribersResponse response) {
+        @Nullable PageContext<ListSubscribersRequest, ListSubscribersResponse, String> context,
+        @Nullable ListSubscribersResponse response) {
       super(context, response);
     }
 
@@ -10542,14 +11143,14 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubscribersPage createPage(
-        PageContext<ListSubscribersRequest, ListSubscribersResponse, String> context,
-        ListSubscribersResponse response) {
+        @Nullable PageContext<ListSubscribersRequest, ListSubscribersResponse, String> context,
+        @Nullable ListSubscribersResponse response) {
       return new ListSubscribersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSubscribersPage> createPageAsync(
-        PageContext<ListSubscribersRequest, ListSubscribersResponse, String> context,
+        @Nullable PageContext<ListSubscribersRequest, ListSubscribersResponse, String> context,
         ApiFuture<ListSubscribersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10564,7 +11165,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListSubscribersFixedSizeCollection> {
 
     private ListSubscribersFixedSizeCollection(
-        List<ListSubscribersPage> pages, int collectionSize) {
+        @Nullable List<ListSubscribersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10574,7 +11175,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListSubscribersFixedSizeCollection createCollection(
-        List<ListSubscribersPage> pages, int collectionSize) {
+        @Nullable List<ListSubscribersPage> pages, int collectionSize) {
       return new ListSubscribersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10613,10 +11214,11 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListEntitlementChangesPage> {
 
     private ListEntitlementChangesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEntitlementChangesRequest, ListEntitlementChangesResponse, EntitlementChange>
             context,
-        ListEntitlementChangesResponse response) {
+        @Nullable ListEntitlementChangesResponse response) {
       super(context, response);
     }
 
@@ -10626,16 +11228,18 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListEntitlementChangesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEntitlementChangesRequest, ListEntitlementChangesResponse, EntitlementChange>
             context,
-        ListEntitlementChangesResponse response) {
+        @Nullable ListEntitlementChangesResponse response) {
       return new ListEntitlementChangesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEntitlementChangesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListEntitlementChangesRequest, ListEntitlementChangesResponse, EntitlementChange>
             context,
         ApiFuture<ListEntitlementChangesResponse> futureResponse) {
@@ -10652,7 +11256,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
           ListEntitlementChangesFixedSizeCollection> {
 
     private ListEntitlementChangesFixedSizeCollection(
-        List<ListEntitlementChangesPage> pages, int collectionSize) {
+        @Nullable List<ListEntitlementChangesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10662,7 +11266,7 @@ public class CloudChannelServiceClient implements BackgroundResource {
 
     @Override
     protected ListEntitlementChangesFixedSizeCollection createCollection(
-        List<ListEntitlementChangesPage> pages, int collectionSize) {
+        @Nullable List<ListEntitlementChangesPage> pages, int collectionSize) {
       return new ListEntitlementChangesFixedSizeCollection(pages, collectionSize);
     }
   }

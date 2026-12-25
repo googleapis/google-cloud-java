@@ -47,6 +47,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (InternalRangeServiceClient internalRangeServiceClient =
  *     InternalRangeServiceClient.create()) {
  *   InternalRangeName name = InternalRangeName.of("[PROJECT]", "[LOCATION]", "[INTERNAL_RANGE]");
@@ -127,7 +128,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createInternalRangeAsync(CreateInternalRangeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInternalRangeAsync(LocationName parent, InternalRange internalRange, String internalRangeId)
  *           <li><p> createInternalRangeAsync(String parent, InternalRange internalRange, String internalRangeId)
@@ -147,7 +148,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateInternalRangeAsync(UpdateInternalRangeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInternalRangeAsync(InternalRange internalRange, FieldMask updateMask)
  *      </ul>
@@ -166,7 +167,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteInternalRangeAsync(DeleteInternalRangeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInternalRangeAsync(InternalRangeName name)
  *           <li><p> deleteInternalRangeAsync(String name)
@@ -256,8 +257,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of InternalRangeServiceSettings
  * to create(). For example:
@@ -269,13 +271,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * InternalRangeServiceSettings internalRangeServiceSettings =
  *     InternalRangeServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * InternalRangeServiceClient internalRangeServiceClient =
  *     InternalRangeServiceClient.create(internalRangeServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * internalRangeServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -285,11 +290,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * InternalRangeServiceSettings internalRangeServiceSettings =
  *     InternalRangeServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * InternalRangeServiceClient internalRangeServiceClient =
  *     InternalRangeServiceClient.create(internalRangeServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * internalRangeServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -297,7 +305,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class InternalRangeServiceClient implements BackgroundResource {
-  private final InternalRangeServiceSettings settings;
+  private final @Nullable InternalRangeServiceSettings settings;
   private final InternalRangeServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -340,7 +348,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final InternalRangeServiceSettings getSettings() {
+  public final @Nullable InternalRangeServiceSettings getSettings() {
     return settings;
   }
 
@@ -367,7 +375,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -381,7 +389,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * @param parent Required. The parent resource's name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListInternalRangesPagedResponse listInternalRanges(LocationName parent) {
+  public final ListInternalRangesPagedResponse listInternalRanges(@Nullable LocationName parent) {
     ListInternalRangesRequest request =
         ListInternalRangesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -400,7 +408,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -431,7 +439,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   ListInternalRangesRequest request =
@@ -468,7 +476,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   ListInternalRangesRequest request =
@@ -495,7 +503,14 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists internal ranges in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInternalRanges(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InternalRangeServiceSettings}.
+   *
+   * <p>Lists internal ranges in a given project and location.
    *
    * <p>Sample code:
    *
@@ -504,7 +519,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   ListInternalRangesRequest request =
@@ -547,7 +562,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   InternalRangeName name = InternalRangeName.of("[PROJECT]", "[LOCATION]", "[INTERNAL_RANGE]");
@@ -558,7 +573,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * @param name Required. Name of the InternalRange to get.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final InternalRange getInternalRange(InternalRangeName name) {
+  public final InternalRange getInternalRange(@Nullable InternalRangeName name) {
     GetInternalRangeRequest request =
         GetInternalRangeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getInternalRange(request);
@@ -575,7 +590,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   String name = InternalRangeName.of("[PROJECT]", "[LOCATION]", "[INTERNAL_RANGE]").toString();
@@ -602,7 +617,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   GetInternalRangeRequest request =
@@ -623,7 +638,14 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single internal range.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInternalRange(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InternalRangeServiceSettings}.
+   *
+   * <p>Gets details of a single internal range.
    *
    * <p>Sample code:
    *
@@ -632,7 +654,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   GetInternalRangeRequest request =
@@ -655,6 +677,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Creates a new internal range in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -662,7 +694,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -680,10 +712,9 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * @param internalRangeId Optional. Resource ID (i.e. 'foo' in
    *     '[...]/projects/p/locations/l/internalRanges/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InternalRange, OperationMetadata> createInternalRangeAsync(
-      LocationName parent, InternalRange internalRange, String internalRangeId) {
+      @Nullable LocationName parent, InternalRange internalRange, String internalRangeId) {
     CreateInternalRangeRequest request =
         CreateInternalRangeRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -697,6 +728,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Creates a new internal range in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -704,7 +745,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -722,7 +763,6 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * @param internalRangeId Optional. Resource ID (i.e. 'foo' in
    *     '[...]/projects/p/locations/l/internalRanges/foo') See
    *     https://google.aip.dev/122#resource-id-segments Unique per location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InternalRange, OperationMetadata> createInternalRangeAsync(
       String parent, InternalRange internalRange, String internalRangeId) {
@@ -739,6 +779,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Creates a new internal range in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -746,7 +796,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   CreateInternalRangeRequest request =
@@ -761,7 +811,6 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InternalRange, OperationMetadata> createInternalRangeAsync(
       CreateInternalRangeRequest request) {
@@ -770,7 +819,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new internal range in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInternalRangeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InternalRangeServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new internal range in a given project and location.
    *
    * <p>Sample code:
    *
@@ -779,7 +837,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   CreateInternalRangeRequest request =
@@ -803,7 +861,15 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new internal range in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInternalRangeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InternalRangeServiceSettings}.
+   *
+   * <p>Creates a new internal range in a given project and location.
    *
    * <p>Sample code:
    *
@@ -812,7 +878,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   CreateInternalRangeRequest request =
@@ -837,6 +903,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single internal range.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -844,7 +920,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   InternalRange internalRange = InternalRange.newBuilder().build();
@@ -859,7 +935,6 @@ public class InternalRangeServiceClient implements BackgroundResource {
    *     InternalRange resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InternalRange, OperationMetadata> updateInternalRangeAsync(
       InternalRange internalRange, FieldMask updateMask) {
@@ -875,6 +950,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Updates the parameters of a single internal range.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -882,7 +967,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   UpdateInternalRangeRequest request =
@@ -896,7 +981,6 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InternalRange, OperationMetadata> updateInternalRangeAsync(
       UpdateInternalRangeRequest request) {
@@ -905,7 +989,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single internal range.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInternalRangeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InternalRangeServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single internal range.
    *
    * <p>Sample code:
    *
@@ -914,7 +1007,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   UpdateInternalRangeRequest request =
@@ -937,7 +1030,15 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single internal range.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInternalRangeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InternalRangeServiceSettings}.
+   *
+   * <p>Updates the parameters of a single internal range.
    *
    * <p>Sample code:
    *
@@ -946,7 +1047,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   UpdateInternalRangeRequest request =
@@ -970,6 +1071,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Deletes a single internal range.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -977,7 +1088,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   InternalRangeName name = InternalRangeName.of("[PROJECT]", "[LOCATION]", "[INTERNAL_RANGE]");
@@ -986,10 +1097,9 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the internal range to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInternalRangeAsync(
-      InternalRangeName name) {
+      @Nullable InternalRangeName name) {
     DeleteInternalRangeRequest request =
         DeleteInternalRangeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1001,6 +1111,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Deletes a single internal range.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1008,7 +1128,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   String name = InternalRangeName.of("[PROJECT]", "[LOCATION]", "[INTERNAL_RANGE]").toString();
@@ -1017,7 +1137,6 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the internal range to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInternalRangeAsync(String name) {
     DeleteInternalRangeRequest request =
@@ -1029,6 +1148,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
   /**
    * Deletes a single internal range.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1036,7 +1165,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   DeleteInternalRangeRequest request =
@@ -1050,7 +1179,6 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteInternalRangeAsync(
       DeleteInternalRangeRequest request) {
@@ -1059,7 +1187,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single internal range.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteInternalRangeAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InternalRangeServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single internal range.
    *
    * <p>Sample code:
    *
@@ -1068,7 +1205,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   DeleteInternalRangeRequest request =
@@ -1091,7 +1228,15 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single internal range.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteInternalRangeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InternalRangeServiceSettings}.
+   *
+   * <p>Deletes a single internal range.
    *
    * <p>Sample code:
    *
@@ -1100,7 +1245,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   DeleteInternalRangeRequest request =
@@ -1131,7 +1276,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1165,7 +1310,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1191,7 +1336,14 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InternalRangeServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1200,7 +1352,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1241,7 +1393,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1258,7 +1410,13 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InternalRangeServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1267,7 +1425,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1295,7 +1453,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1317,7 +1475,13 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InternalRangeServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1328,7 +1492,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1360,7 +1524,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1381,7 +1545,13 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InternalRangeServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1391,7 +1561,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1426,7 +1596,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1447,8 +1617,15 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InternalRangeServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1461,7 +1638,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (InternalRangeServiceClient internalRangeServiceClient =
    *     InternalRangeServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1543,8 +1720,9 @@ public class InternalRangeServiceClient implements BackgroundResource {
           ListInternalRangesPage> {
 
     private ListInternalRangesPage(
-        PageContext<ListInternalRangesRequest, ListInternalRangesResponse, InternalRange> context,
-        ListInternalRangesResponse response) {
+        @Nullable PageContext<ListInternalRangesRequest, ListInternalRangesResponse, InternalRange>
+            context,
+        @Nullable ListInternalRangesResponse response) {
       super(context, response);
     }
 
@@ -1554,14 +1732,16 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
     @Override
     protected ListInternalRangesPage createPage(
-        PageContext<ListInternalRangesRequest, ListInternalRangesResponse, InternalRange> context,
-        ListInternalRangesResponse response) {
+        @Nullable PageContext<ListInternalRangesRequest, ListInternalRangesResponse, InternalRange>
+            context,
+        @Nullable ListInternalRangesResponse response) {
       return new ListInternalRangesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListInternalRangesPage> createPageAsync(
-        PageContext<ListInternalRangesRequest, ListInternalRangesResponse, InternalRange> context,
+        @Nullable PageContext<ListInternalRangesRequest, ListInternalRangesResponse, InternalRange>
+            context,
         ApiFuture<ListInternalRangesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1576,7 +1756,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
           ListInternalRangesFixedSizeCollection> {
 
     private ListInternalRangesFixedSizeCollection(
-        List<ListInternalRangesPage> pages, int collectionSize) {
+        @Nullable List<ListInternalRangesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1586,7 +1766,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
     @Override
     protected ListInternalRangesFixedSizeCollection createCollection(
-        List<ListInternalRangesPage> pages, int collectionSize) {
+        @Nullable List<ListInternalRangesPage> pages, int collectionSize) {
       return new ListInternalRangesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1620,8 +1800,8 @@ public class InternalRangeServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1631,14 +1811,14 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1652,7 +1832,8 @@ public class InternalRangeServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1662,7 +1843,7 @@ public class InternalRangeServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

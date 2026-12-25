@@ -24,10 +24,14 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: Service to support `TermsOfServiceAgreementState` API.
+ *
+ * <p>For more information, see [Manage Terms of
+ * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -37,7 +41,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
  *     TermsOfServiceAgreementStateServiceClient.create()) {
  *   TermsOfServiceAgreementStateName name =
@@ -102,8 +106,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * TermsOfServiceAgreementStateServiceSettings to create(). For example:
@@ -115,7 +120,8 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TermsOfServiceAgreementStateServiceSettings termsOfServiceAgreementStateServiceSettings =
  *     TermsOfServiceAgreementStateServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
@@ -123,6 +129,8 @@ import org.jspecify.annotations.NullMarked;
  * TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
  *     TermsOfServiceAgreementStateServiceClient.create(
  *         termsOfServiceAgreementStateServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * termsOfServiceAgreementStateServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -132,12 +140,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TermsOfServiceAgreementStateServiceSettings termsOfServiceAgreementStateServiceSettings =
  *     TermsOfServiceAgreementStateServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
  *     TermsOfServiceAgreementStateServiceClient.create(
  *         termsOfServiceAgreementStateServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * termsOfServiceAgreementStateServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -148,12 +159,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TermsOfServiceAgreementStateServiceSettings termsOfServiceAgreementStateServiceSettings =
  *     TermsOfServiceAgreementStateServiceSettings.newHttpJsonBuilder().build();
  * TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
  *     TermsOfServiceAgreementStateServiceClient.create(
  *         termsOfServiceAgreementStateServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * termsOfServiceAgreementStateServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -161,7 +174,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class TermsOfServiceAgreementStateServiceClient implements BackgroundResource {
-  private final TermsOfServiceAgreementStateServiceSettings settings;
+  private final @Nullable TermsOfServiceAgreementStateServiceSettings settings;
   private final TermsOfServiceAgreementStateServiceStub stub;
 
   /** Constructs an instance of TermsOfServiceAgreementStateServiceClient with default settings. */
@@ -207,7 +220,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
     this.stub = stub;
   }
 
-  public final TermsOfServiceAgreementStateServiceSettings getSettings() {
+  public final @Nullable TermsOfServiceAgreementStateServiceSettings getSettings() {
     return settings;
   }
 
@@ -226,7 +239,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   TermsOfServiceAgreementStateName name =
@@ -242,7 +255,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TermsOfServiceAgreementState getTermsOfServiceAgreementState(
-      TermsOfServiceAgreementStateName name) {
+      @Nullable TermsOfServiceAgreementStateName name) {
     GetTermsOfServiceAgreementStateRequest request =
         GetTermsOfServiceAgreementStateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -261,7 +274,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   String name = TermsOfServiceAgreementStateName.of("[ACCOUNT]", "[IDENTIFIER]").toString();
@@ -292,7 +305,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   GetTermsOfServiceAgreementStateRequest request =
@@ -314,7 +327,14 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the state of a terms of service agreement.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getTermsOfServiceAgreementState(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceAgreementStateServiceSettings}.
+   *
+   * <p>Returns the state of a terms of service agreement.
    *
    * <p>Sample code:
    *
@@ -323,7 +343,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   GetTermsOfServiceAgreementStateRequest request =
@@ -358,7 +378,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -373,7 +393,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final TermsOfServiceAgreementState retrieveForApplicationTermsOfServiceAgreementState(
-      AccountName parent) {
+      @Nullable AccountName parent) {
     RetrieveForApplicationTermsOfServiceAgreementStateRequest request =
         RetrieveForApplicationTermsOfServiceAgreementStateRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -395,7 +415,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -432,7 +452,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   RetrieveForApplicationTermsOfServiceAgreementStateRequest request =
@@ -455,7 +475,14 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the state of the agreement for the application terms of service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveForApplicationTermsOfServiceAgreementState(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TermsOfServiceAgreementStateServiceSettings}.
+   *
+   * <p>Retrieves the state of the agreement for the application terms of service.
    *
    * <p>Application terms of service covers permissions related to the usage of data provided
    * through Merchant Center, CSS Center, Manufacturer Center, and more.
@@ -467,7 +494,7 @@ public class TermsOfServiceAgreementStateServiceClient implements BackgroundReso
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
    *     TermsOfServiceAgreementStateServiceClient.create()) {
    *   RetrieveForApplicationTermsOfServiceAgreementStateRequest request =

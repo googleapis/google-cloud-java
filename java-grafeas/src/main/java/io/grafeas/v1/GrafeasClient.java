@@ -35,6 +35,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -59,7 +60,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
  *   OccurrenceName name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]");
  *   Occurrence response = grafeasClient.getOccurrence(name);
@@ -350,8 +351,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GrafeasSettings to create().
  * For example:
@@ -363,12 +365,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GrafeasSettings grafeasSettings =
  *     GrafeasSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GrafeasClient grafeasClient = GrafeasClient.create(grafeasSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * grafeasClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -378,9 +383,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GrafeasSettings grafeasSettings = GrafeasSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GrafeasClient grafeasClient = GrafeasClient.create(grafeasSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * grafeasClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -388,7 +396,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GrafeasClient implements BackgroundResource {
-  private final GrafeasSettings settings;
+  private final @Nullable GrafeasSettings settings;
   private final GrafeasStub stub;
 
   /** Constructs an instance of GrafeasClient with default settings. */
@@ -426,7 +434,7 @@ public class GrafeasClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GrafeasSettings getSettings() {
+  public final @Nullable GrafeasSettings getSettings() {
     return settings;
   }
 
@@ -445,7 +453,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   OccurrenceName name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]");
    *   Occurrence response = grafeasClient.getOccurrence(name);
@@ -456,7 +464,7 @@ public class GrafeasClient implements BackgroundResource {
    *     `projects/[PROJECT_ID]/occurrences/[OCCURRENCE_ID]`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Occurrence getOccurrence(OccurrenceName name) {
+  public final Occurrence getOccurrence(@Nullable OccurrenceName name) {
     GetOccurrenceRequest request =
         GetOccurrenceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getOccurrence(request);
@@ -473,7 +481,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]").toString();
    *   Occurrence response = grafeasClient.getOccurrence(name);
@@ -500,7 +508,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   GetOccurrenceRequest request =
    *       GetOccurrenceRequest.newBuilder()
@@ -519,7 +527,13 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the specified occurrence.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOccurrence(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GrafeasSettings}.
+   *
+   * <p>Gets the specified occurrence.
    *
    * <p>Sample code:
    *
@@ -528,7 +542,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   GetOccurrenceRequest request =
    *       GetOccurrenceRequest.newBuilder()
@@ -555,7 +569,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   String filter = "filter-1274492040";
@@ -570,7 +584,8 @@ public class GrafeasClient implements BackgroundResource {
    * @param filter The filter expression.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOccurrencesPagedResponse listOccurrences(ProjectName parent, String filter) {
+  public final ListOccurrencesPagedResponse listOccurrences(
+      @Nullable ProjectName parent, String filter) {
     ListOccurrencesRequest request =
         ListOccurrencesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -590,7 +605,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   String filter = "filter-1274492040";
@@ -622,7 +637,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListOccurrencesRequest request =
    *       ListOccurrencesRequest.newBuilder()
@@ -656,7 +671,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListOccurrencesRequest request =
    *       ListOccurrencesRequest.newBuilder()
@@ -682,7 +697,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists occurrences for the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOccurrences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Lists occurrences for the specified project.
    *
    * <p>Sample code:
    *
@@ -691,7 +713,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListOccurrencesRequest request =
    *       ListOccurrencesRequest.newBuilder()
@@ -733,7 +755,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   OccurrenceName name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]");
    *   grafeasClient.deleteOccurrence(name);
@@ -744,7 +766,7 @@ public class GrafeasClient implements BackgroundResource {
    *     `projects/[PROJECT_ID]/occurrences/[OCCURRENCE_ID]`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteOccurrence(OccurrenceName name) {
+  public final void deleteOccurrence(@Nullable OccurrenceName name) {
     DeleteOccurrenceRequest request =
         DeleteOccurrenceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteOccurrence(request);
@@ -762,7 +784,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]").toString();
    *   grafeasClient.deleteOccurrence(name);
@@ -790,7 +812,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   DeleteOccurrenceRequest request =
    *       DeleteOccurrenceRequest.newBuilder()
@@ -809,8 +831,15 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified occurrence. For example, use this method to delete an occurrence when the
-   * occurrence is no longer applicable for the given resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteOccurrence(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Deletes the specified occurrence. For example, use this method to delete an occurrence when
+   * the occurrence is no longer applicable for the given resource.
    *
    * <p>Sample code:
    *
@@ -819,7 +848,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   DeleteOccurrenceRequest request =
    *       DeleteOccurrenceRequest.newBuilder()
@@ -846,7 +875,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Occurrence occurrence = Occurrence.newBuilder().build();
@@ -859,7 +888,7 @@ public class GrafeasClient implements BackgroundResource {
    * @param occurrence The occurrence to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Occurrence createOccurrence(ProjectName parent, Occurrence occurrence) {
+  public final Occurrence createOccurrence(@Nullable ProjectName parent, Occurrence occurrence) {
     CreateOccurrenceRequest request =
         CreateOccurrenceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -879,7 +908,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Occurrence occurrence = Occurrence.newBuilder().build();
@@ -909,7 +938,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   CreateOccurrenceRequest request =
    *       CreateOccurrenceRequest.newBuilder()
@@ -929,7 +958,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new occurrence.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createOccurrence(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Creates a new occurrence.
    *
    * <p>Sample code:
    *
@@ -938,7 +974,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   CreateOccurrenceRequest request =
    *       CreateOccurrenceRequest.newBuilder()
@@ -966,7 +1002,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   List<Occurrence> occurrences = new ArrayList<>();
@@ -981,7 +1017,7 @@ public class GrafeasClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateOccurrencesResponse batchCreateOccurrences(
-      ProjectName parent, List<Occurrence> occurrences) {
+      @Nullable ProjectName parent, List<Occurrence> occurrences) {
     BatchCreateOccurrencesRequest request =
         BatchCreateOccurrencesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1001,7 +1037,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   List<Occurrence> occurrences = new ArrayList<>();
@@ -1036,7 +1072,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   BatchCreateOccurrencesRequest request =
    *       BatchCreateOccurrencesRequest.newBuilder()
@@ -1057,7 +1093,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new occurrences in batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateOccurrences(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Creates new occurrences in batch.
    *
    * <p>Sample code:
    *
@@ -1066,7 +1109,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   BatchCreateOccurrencesRequest request =
    *       BatchCreateOccurrencesRequest.newBuilder()
@@ -1096,7 +1139,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   OccurrenceName name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]");
    *   Occurrence occurrence = Occurrence.newBuilder().build();
@@ -1112,7 +1155,7 @@ public class GrafeasClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Occurrence updateOccurrence(
-      OccurrenceName name, Occurrence occurrence, FieldMask updateMask) {
+      @Nullable OccurrenceName name, Occurrence occurrence, FieldMask updateMask) {
     UpdateOccurrenceRequest request =
         UpdateOccurrenceRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1133,7 +1176,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]").toString();
    *   Occurrence occurrence = Occurrence.newBuilder().build();
@@ -1170,7 +1213,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   UpdateOccurrenceRequest request =
    *       UpdateOccurrenceRequest.newBuilder()
@@ -1191,7 +1234,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified occurrence.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateOccurrence(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Updates the specified occurrence.
    *
    * <p>Sample code:
    *
@@ -1200,7 +1250,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   UpdateOccurrenceRequest request =
    *       UpdateOccurrenceRequest.newBuilder()
@@ -1230,7 +1280,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   OccurrenceName name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]");
    *   Note response = grafeasClient.getOccurrenceNote(name);
@@ -1241,7 +1291,7 @@ public class GrafeasClient implements BackgroundResource {
    *     `projects/[PROJECT_ID]/occurrences/[OCCURRENCE_ID]`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Note getOccurrenceNote(OccurrenceName name) {
+  public final Note getOccurrenceNote(@Nullable OccurrenceName name) {
     GetOccurrenceNoteRequest request =
         GetOccurrenceNoteRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1261,7 +1311,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = OccurrenceName.of("[PROJECT]", "[OCCURRENCE]").toString();
    *   Note response = grafeasClient.getOccurrenceNote(name);
@@ -1289,7 +1339,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   GetOccurrenceNoteRequest request =
    *       GetOccurrenceNoteRequest.newBuilder()
@@ -1308,7 +1358,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the note attached to the specified occurrence. Consumer projects can use this method to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOccurrenceNote(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Gets the note attached to the specified occurrence. Consumer projects can use this method to
    * get a note that belongs to a provider project.
    *
    * <p>Sample code:
@@ -1318,7 +1375,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   GetOccurrenceNoteRequest request =
    *       GetOccurrenceNoteRequest.newBuilder()
@@ -1345,7 +1402,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   NoteName name = NoteName.of("[PROJECT]", "[NOTE]");
    *   Note response = grafeasClient.getNote(name);
@@ -1355,7 +1412,7 @@ public class GrafeasClient implements BackgroundResource {
    * @param name The name of the note in the form of `projects/[PROVIDER_ID]/notes/[NOTE_ID]`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Note getNote(NoteName name) {
+  public final Note getNote(@Nullable NoteName name) {
     GetNoteRequest request =
         GetNoteRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getNote(request);
@@ -1372,7 +1429,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = NoteName.of("[PROJECT]", "[NOTE]").toString();
    *   Note response = grafeasClient.getNote(name);
@@ -1398,7 +1455,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   GetNoteRequest request =
    *       GetNoteRequest.newBuilder()
@@ -1417,7 +1474,13 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the specified note.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNote(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GrafeasSettings}.
+   *
+   * <p>Gets the specified note.
    *
    * <p>Sample code:
    *
@@ -1426,7 +1489,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   GetNoteRequest request =
    *       GetNoteRequest.newBuilder()
@@ -1453,7 +1516,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   String filter = "filter-1274492040";
@@ -1467,7 +1530,7 @@ public class GrafeasClient implements BackgroundResource {
    * @param filter The filter expression.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNotesPagedResponse listNotes(ProjectName parent, String filter) {
+  public final ListNotesPagedResponse listNotes(@Nullable ProjectName parent, String filter) {
     ListNotesRequest request =
         ListNotesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1487,7 +1550,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   String filter = "filter-1274492040";
@@ -1518,7 +1581,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListNotesRequest request =
    *       ListNotesRequest.newBuilder()
@@ -1552,7 +1615,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListNotesRequest request =
    *       ListNotesRequest.newBuilder()
@@ -1576,7 +1639,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists notes for the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNotes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Lists notes for the specified project.
    *
    * <p>Sample code:
    *
@@ -1585,7 +1655,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListNotesRequest request =
    *       ListNotesRequest.newBuilder()
@@ -1625,7 +1695,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   NoteName name = NoteName.of("[PROJECT]", "[NOTE]");
    *   grafeasClient.deleteNote(name);
@@ -1635,7 +1705,7 @@ public class GrafeasClient implements BackgroundResource {
    * @param name The name of the note in the form of `projects/[PROVIDER_ID]/notes/[NOTE_ID]`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteNote(NoteName name) {
+  public final void deleteNote(@Nullable NoteName name) {
     DeleteNoteRequest request =
         DeleteNoteRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteNote(request);
@@ -1652,7 +1722,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = NoteName.of("[PROJECT]", "[NOTE]").toString();
    *   grafeasClient.deleteNote(name);
@@ -1678,7 +1748,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   DeleteNoteRequest request =
    *       DeleteNoteRequest.newBuilder()
@@ -1697,7 +1767,13 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified note.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteNote(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GrafeasSettings}.
+   *
+   * <p>Deletes the specified note.
    *
    * <p>Sample code:
    *
@@ -1706,7 +1782,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   DeleteNoteRequest request =
    *       DeleteNoteRequest.newBuilder()
@@ -1733,7 +1809,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   String noteId = "noteId-1039694675";
@@ -1748,7 +1824,7 @@ public class GrafeasClient implements BackgroundResource {
    * @param note The note to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Note createNote(ProjectName parent, String noteId, Note note) {
+  public final Note createNote(@Nullable ProjectName parent, String noteId, Note note) {
     CreateNoteRequest request =
         CreateNoteRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1769,7 +1845,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   String noteId = "noteId-1039694675";
@@ -1801,7 +1877,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   CreateNoteRequest request =
    *       CreateNoteRequest.newBuilder()
@@ -1822,7 +1898,13 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new note.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createNote(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GrafeasSettings}.
+   *
+   * <p>Creates a new note.
    *
    * <p>Sample code:
    *
@@ -1831,7 +1913,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   CreateNoteRequest request =
    *       CreateNoteRequest.newBuilder()
@@ -1860,7 +1942,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Map<String, Note> notes = new HashMap<>();
@@ -1874,7 +1956,7 @@ public class GrafeasClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateNotesResponse batchCreateNotes(
-      ProjectName parent, Map<String, Note> notes) {
+      @Nullable ProjectName parent, Map<String, Note> notes) {
     BatchCreateNotesRequest request =
         BatchCreateNotesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1894,7 +1976,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Map<String, Note> notes = new HashMap<>();
@@ -1924,7 +2006,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   BatchCreateNotesRequest request =
    *       BatchCreateNotesRequest.newBuilder()
@@ -1944,7 +2026,14 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new notes in batch.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateNotes(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Creates new notes in batch.
    *
    * <p>Sample code:
    *
@@ -1953,7 +2042,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   BatchCreateNotesRequest request =
    *       BatchCreateNotesRequest.newBuilder()
@@ -1983,7 +2072,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   NoteName name = NoteName.of("[PROJECT]", "[NOTE]");
    *   Note note = Note.newBuilder().build();
@@ -1997,7 +2086,7 @@ public class GrafeasClient implements BackgroundResource {
    * @param updateMask The fields to update.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Note updateNote(NoteName name, Note note, FieldMask updateMask) {
+  public final Note updateNote(@Nullable NoteName name, Note note, FieldMask updateMask) {
     UpdateNoteRequest request =
         UpdateNoteRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2018,7 +2107,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = NoteName.of("[PROJECT]", "[NOTE]").toString();
    *   Note note = Note.newBuilder().build();
@@ -2053,7 +2142,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   UpdateNoteRequest request =
    *       UpdateNoteRequest.newBuilder()
@@ -2074,7 +2163,13 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified note.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateNote(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GrafeasSettings}.
+   *
+   * <p>Updates the specified note.
    *
    * <p>Sample code:
    *
@@ -2083,7 +2178,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   UpdateNoteRequest request =
    *       UpdateNoteRequest.newBuilder()
@@ -2113,7 +2208,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   NoteName name = NoteName.of("[PROJECT]", "[NOTE]");
    *   String filter = "filter-1274492040";
@@ -2128,7 +2223,8 @@ public class GrafeasClient implements BackgroundResource {
    * @param filter The filter expression.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListNoteOccurrencesPagedResponse listNoteOccurrences(NoteName name, String filter) {
+  public final ListNoteOccurrencesPagedResponse listNoteOccurrences(
+      @Nullable NoteName name, String filter) {
     ListNoteOccurrencesRequest request =
         ListNoteOccurrencesRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2149,7 +2245,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   String name = NoteName.of("[PROJECT]", "[NOTE]").toString();
    *   String filter = "filter-1274492040";
@@ -2182,7 +2278,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListNoteOccurrencesRequest request =
    *       ListNoteOccurrencesRequest.newBuilder()
@@ -2217,7 +2313,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListNoteOccurrencesRequest request =
    *       ListNoteOccurrencesRequest.newBuilder()
@@ -2242,8 +2338,15 @@ public class GrafeasClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists occurrences referencing the specified note. Provider projects can use this method to get
-   * all occurrences across consumer projects referencing the specified note.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNoteOccurrences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GrafeasSettings}.
+   *
+   * <p>Lists occurrences referencing the specified note. Provider projects can use this method to
+   * get all occurrences across consumer projects referencing the specified note.
    *
    * <p>Sample code:
    *
@@ -2252,7 +2355,7 @@ public class GrafeasClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GrafeasClient grafeasClient = GrafeasClient.create()) {
    *   ListNoteOccurrencesRequest request =
    *       ListNoteOccurrencesRequest.newBuilder()
@@ -2341,8 +2444,8 @@ public class GrafeasClient implements BackgroundResource {
           ListOccurrencesRequest, ListOccurrencesResponse, Occurrence, ListOccurrencesPage> {
 
     private ListOccurrencesPage(
-        PageContext<ListOccurrencesRequest, ListOccurrencesResponse, Occurrence> context,
-        ListOccurrencesResponse response) {
+        @Nullable PageContext<ListOccurrencesRequest, ListOccurrencesResponse, Occurrence> context,
+        @Nullable ListOccurrencesResponse response) {
       super(context, response);
     }
 
@@ -2352,14 +2455,14 @@ public class GrafeasClient implements BackgroundResource {
 
     @Override
     protected ListOccurrencesPage createPage(
-        PageContext<ListOccurrencesRequest, ListOccurrencesResponse, Occurrence> context,
-        ListOccurrencesResponse response) {
+        @Nullable PageContext<ListOccurrencesRequest, ListOccurrencesResponse, Occurrence> context,
+        @Nullable ListOccurrencesResponse response) {
       return new ListOccurrencesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOccurrencesPage> createPageAsync(
-        PageContext<ListOccurrencesRequest, ListOccurrencesResponse, Occurrence> context,
+        @Nullable PageContext<ListOccurrencesRequest, ListOccurrencesResponse, Occurrence> context,
         ApiFuture<ListOccurrencesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2374,7 +2477,7 @@ public class GrafeasClient implements BackgroundResource {
           ListOccurrencesFixedSizeCollection> {
 
     private ListOccurrencesFixedSizeCollection(
-        List<ListOccurrencesPage> pages, int collectionSize) {
+        @Nullable List<ListOccurrencesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2384,7 +2487,7 @@ public class GrafeasClient implements BackgroundResource {
 
     @Override
     protected ListOccurrencesFixedSizeCollection createCollection(
-        List<ListOccurrencesPage> pages, int collectionSize) {
+        @Nullable List<ListOccurrencesPage> pages, int collectionSize) {
       return new ListOccurrencesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2411,8 +2514,8 @@ public class GrafeasClient implements BackgroundResource {
       extends AbstractPage<ListNotesRequest, ListNotesResponse, Note, ListNotesPage> {
 
     private ListNotesPage(
-        PageContext<ListNotesRequest, ListNotesResponse, Note> context,
-        ListNotesResponse response) {
+        @Nullable PageContext<ListNotesRequest, ListNotesResponse, Note> context,
+        @Nullable ListNotesResponse response) {
       super(context, response);
     }
 
@@ -2422,14 +2525,14 @@ public class GrafeasClient implements BackgroundResource {
 
     @Override
     protected ListNotesPage createPage(
-        PageContext<ListNotesRequest, ListNotesResponse, Note> context,
-        ListNotesResponse response) {
+        @Nullable PageContext<ListNotesRequest, ListNotesResponse, Note> context,
+        @Nullable ListNotesResponse response) {
       return new ListNotesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNotesPage> createPageAsync(
-        PageContext<ListNotesRequest, ListNotesResponse, Note> context,
+        @Nullable PageContext<ListNotesRequest, ListNotesResponse, Note> context,
         ApiFuture<ListNotesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2439,7 +2542,7 @@ public class GrafeasClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListNotesRequest, ListNotesResponse, Note, ListNotesPage, ListNotesFixedSizeCollection> {
 
-    private ListNotesFixedSizeCollection(List<ListNotesPage> pages, int collectionSize) {
+    private ListNotesFixedSizeCollection(@Nullable List<ListNotesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2449,7 +2552,7 @@ public class GrafeasClient implements BackgroundResource {
 
     @Override
     protected ListNotesFixedSizeCollection createCollection(
-        List<ListNotesPage> pages, int collectionSize) {
+        @Nullable List<ListNotesPage> pages, int collectionSize) {
       return new ListNotesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2486,8 +2589,9 @@ public class GrafeasClient implements BackgroundResource {
           ListNoteOccurrencesPage> {
 
     private ListNoteOccurrencesPage(
-        PageContext<ListNoteOccurrencesRequest, ListNoteOccurrencesResponse, Occurrence> context,
-        ListNoteOccurrencesResponse response) {
+        @Nullable PageContext<ListNoteOccurrencesRequest, ListNoteOccurrencesResponse, Occurrence>
+            context,
+        @Nullable ListNoteOccurrencesResponse response) {
       super(context, response);
     }
 
@@ -2497,14 +2601,16 @@ public class GrafeasClient implements BackgroundResource {
 
     @Override
     protected ListNoteOccurrencesPage createPage(
-        PageContext<ListNoteOccurrencesRequest, ListNoteOccurrencesResponse, Occurrence> context,
-        ListNoteOccurrencesResponse response) {
+        @Nullable PageContext<ListNoteOccurrencesRequest, ListNoteOccurrencesResponse, Occurrence>
+            context,
+        @Nullable ListNoteOccurrencesResponse response) {
       return new ListNoteOccurrencesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListNoteOccurrencesPage> createPageAsync(
-        PageContext<ListNoteOccurrencesRequest, ListNoteOccurrencesResponse, Occurrence> context,
+        @Nullable PageContext<ListNoteOccurrencesRequest, ListNoteOccurrencesResponse, Occurrence>
+            context,
         ApiFuture<ListNoteOccurrencesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2519,7 +2625,7 @@ public class GrafeasClient implements BackgroundResource {
           ListNoteOccurrencesFixedSizeCollection> {
 
     private ListNoteOccurrencesFixedSizeCollection(
-        List<ListNoteOccurrencesPage> pages, int collectionSize) {
+        @Nullable List<ListNoteOccurrencesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2529,7 +2635,7 @@ public class GrafeasClient implements BackgroundResource {
 
     @Override
     protected ListNoteOccurrencesFixedSizeCollection createCollection(
-        List<ListNoteOccurrencesPage> pages, int collectionSize) {
+        @Nullable List<ListNoteOccurrencesPage> pages, int collectionSize) {
       return new ListNoteOccurrencesFixedSizeCollection(pages, collectionSize);
     }
   }

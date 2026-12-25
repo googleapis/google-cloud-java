@@ -55,7 +55,7 @@ public class AsyncUpdateNodePool {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ClusterManagerClient clusterManagerClient = ClusterManagerClient.create()) {
       UpdateNodePoolRequest request =
           UpdateNodePoolRequest.newBuilder()
@@ -99,6 +99,7 @@ public class AsyncUpdateNodePool {
               .setNodeDrainConfig(NodePool.NodeDrainConfig.newBuilder().build())
               .setConsolidationDelay(Duration.newBuilder().build())
               .setTaintConfig(TaintConfig.newBuilder().build())
+              .setMaintenancePolicy(NodePool.NodePoolMaintenancePolicy.newBuilder().build())
               .build();
       ApiFuture<Operation> future =
           clusterManagerClient.updateNodePoolCallable().futureCall(request);

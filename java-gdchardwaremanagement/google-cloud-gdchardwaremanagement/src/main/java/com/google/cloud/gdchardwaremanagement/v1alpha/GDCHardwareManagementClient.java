@@ -44,6 +44,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create()) {
  *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -123,7 +124,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createOrderAsync(CreateOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOrderAsync(LocationName parent, Order order, String orderId)
  *           <li><p> createOrderAsync(String parent, Order order, String orderId)
@@ -143,7 +144,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateOrderAsync(UpdateOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOrderAsync(Order order, FieldMask updateMask)
  *      </ul>
@@ -162,7 +163,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteOrderAsync(DeleteOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOrderAsync(OrderName name)
  *           <li><p> deleteOrderAsync(String name)
@@ -182,7 +183,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> submitOrderAsync(SubmitOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> submitOrderAsync(OrderName name)
  *           <li><p> submitOrderAsync(String name)
@@ -202,7 +203,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> cancelOrderAsync(CancelOrderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelOrderAsync(OrderName name)
  *           <li><p> cancelOrderAsync(String name)
@@ -261,7 +262,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSiteAsync(CreateSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSiteAsync(LocationName parent, Site site, String siteId)
  *           <li><p> createSiteAsync(String parent, Site site, String siteId)
@@ -281,7 +282,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSiteAsync(UpdateSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSiteAsync(Site site, FieldMask updateMask)
  *      </ul>
@@ -300,7 +301,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSiteAsync(DeleteSiteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSiteAsync(SiteName name)
  *           <li><p> deleteSiteAsync(String name)
@@ -359,7 +360,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createHardwareGroupAsync(CreateHardwareGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHardwareGroupAsync(OrderName parent, HardwareGroup hardwareGroup, String hardwareGroupId)
  *           <li><p> createHardwareGroupAsync(String parent, HardwareGroup hardwareGroup, String hardwareGroupId)
@@ -379,7 +380,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateHardwareGroupAsync(UpdateHardwareGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHardwareGroupAsync(HardwareGroup hardwareGroup, FieldMask updateMask)
  *      </ul>
@@ -398,7 +399,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteHardwareGroupAsync(DeleteHardwareGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHardwareGroupAsync(HardwareGroupName name)
  *           <li><p> deleteHardwareGroupAsync(String name)
@@ -457,7 +458,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createHardwareAsync(CreateHardwareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHardwareAsync(LocationName parent, Hardware hardware, String hardwareId)
  *           <li><p> createHardwareAsync(String parent, Hardware hardware, String hardwareId)
@@ -477,7 +478,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateHardwareAsync(UpdateHardwareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHardwareAsync(Hardware hardware, FieldMask updateMask)
  *      </ul>
@@ -496,7 +497,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteHardwareAsync(DeleteHardwareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHardwareAsync(HardwareName name)
  *           <li><p> deleteHardwareAsync(String name)
@@ -555,7 +556,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCommentAsync(CreateCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCommentAsync(OrderName parent, Comment comment, String commentId)
  *           <li><p> createCommentAsync(String parent, Comment comment, String commentId)
@@ -711,7 +712,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createZoneAsync(CreateZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createZoneAsync(LocationName parent, Zone zone, String zoneId)
  *           <li><p> createZoneAsync(String parent, Zone zone, String zoneId)
@@ -731,7 +732,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateZoneAsync(UpdateZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateZoneAsync(Zone zone, FieldMask updateMask)
  *      </ul>
@@ -750,7 +751,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteZoneAsync(DeleteZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteZoneAsync(ZoneName name)
  *           <li><p> deleteZoneAsync(String name)
@@ -770,7 +771,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> signalZoneStateAsync(SignalZoneStateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> signalZoneStateAsync(ZoneName name, SignalZoneStateRequest.StateSignal stateSignal)
  *           <li><p> signalZoneStateAsync(String name, SignalZoneStateRequest.StateSignal stateSignal)
@@ -830,8 +831,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GDCHardwareManagementSettings
  * to create(). For example:
@@ -843,13 +845,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GDCHardwareManagementSettings gDCHardwareManagementSettings =
  *     GDCHardwareManagementSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gDCHardwareManagementClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -859,11 +864,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GDCHardwareManagementSettings gDCHardwareManagementSettings =
  *     GDCHardwareManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gDCHardwareManagementClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -874,11 +882,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GDCHardwareManagementSettings gDCHardwareManagementSettings =
  *     GDCHardwareManagementSettings.newHttpJsonBuilder().build();
  * GDCHardwareManagementClient gDCHardwareManagementClient =
  *     GDCHardwareManagementClient.create(gDCHardwareManagementSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gDCHardwareManagementClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -887,7 +897,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class GDCHardwareManagementClient implements BackgroundResource {
-  private final GDCHardwareManagementSettings settings;
+  private final @Nullable GDCHardwareManagementSettings settings;
   private final GDCHardwareManagementStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -935,7 +945,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final GDCHardwareManagementSettings getSettings() {
+  public final @Nullable GDCHardwareManagementSettings getSettings() {
     return settings;
   }
 
@@ -971,7 +981,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -987,7 +997,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     the location and check the unreachable field in the response message.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListOrdersPagedResponse listOrders(LocationName parent) {
+  public final ListOrdersPagedResponse listOrders(@Nullable LocationName parent) {
     ListOrdersRequest request =
         ListOrdersRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listOrders(request);
@@ -1004,7 +1014,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1036,7 +1046,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListOrdersRequest request =
@@ -1071,7 +1081,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListOrdersRequest request =
@@ -1097,7 +1107,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists orders in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOrders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists orders in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1106,7 +1123,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListOrdersRequest request =
@@ -1148,7 +1165,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1159,7 +1176,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * @param name Required. Name of the resource
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Order getOrder(OrderName name) {
+  public final Order getOrder(@Nullable OrderName name) {
     GetOrderRequest request =
         GetOrderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getOrder(request);
@@ -1176,7 +1193,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1203,7 +1220,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetOrderRequest request =
@@ -1223,7 +1240,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOrder(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets details of an order.
    *
    * <p>Sample code:
    *
@@ -1232,7 +1255,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetOrderRequest request =
@@ -1253,6 +1276,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new order in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1260,7 +1293,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1278,10 +1311,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     lowercase characters, numbers and `-` are accepted. The `-` character cannot be the first
    *     or the last one. A system generated ID will be used if the field is not set.
    *     <p>The order.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> createOrderAsync(
-      LocationName parent, Order order, String orderId) {
+      @Nullable LocationName parent, Order order, String orderId) {
     CreateOrderRequest request =
         CreateOrderRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1295,6 +1327,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new order in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1302,7 +1344,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1320,7 +1362,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     lowercase characters, numbers and `-` are accepted. The `-` character cannot be the first
    *     or the last one. A system generated ID will be used if the field is not set.
    *     <p>The order.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> createOrderAsync(
       String parent, Order order, String orderId) {
@@ -1337,6 +1378,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new order in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1344,7 +1395,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateOrderRequest request =
@@ -1359,7 +1410,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> createOrderAsync(
       CreateOrderRequest request) {
@@ -1368,7 +1418,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new order in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOrderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new order in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1377,7 +1436,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateOrderRequest request =
@@ -1401,7 +1460,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new order in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOrderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Creates a new order in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1410,7 +1477,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateOrderRequest request =
@@ -1435,6 +1502,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1442,7 +1519,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Order order = Order.newBuilder().build();
@@ -1456,7 +1533,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     update. The fields specified in the update_mask are relative to the order, not the full
    *     request. A field will be overwritten if it is in the mask. If you don't provide a mask then
    *     all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> updateOrderAsync(
       Order order, FieldMask updateMask) {
@@ -1469,6 +1545,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1476,7 +1562,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateOrderRequest request =
@@ -1490,7 +1576,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> updateOrderAsync(
       UpdateOrderRequest request) {
@@ -1499,7 +1584,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateOrderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of an order.
    *
    * <p>Sample code:
    *
@@ -1508,7 +1602,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateOrderRequest request =
@@ -1531,7 +1625,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateOrderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Updates the parameters of an order.
    *
    * <p>Sample code:
    *
@@ -1540,7 +1642,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateOrderRequest request =
@@ -1564,6 +1666,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1571,7 +1683,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1581,9 +1693,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the order. Format:
    *     `projects/{project}/locations/{location}/orders/{order}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteOrderAsync(OrderName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteOrderAsync(
+      @Nullable OrderName name) {
     DeleteOrderRequest request =
         DeleteOrderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteOrderAsync(request);
@@ -1593,6 +1705,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1600,7 +1722,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1610,7 +1732,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the order. Format:
    *     `projects/{project}/locations/{location}/orders/{order}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOrderAsync(String name) {
     DeleteOrderRequest request = DeleteOrderRequest.newBuilder().setName(name).build();
@@ -1621,6 +1742,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1628,7 +1759,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteOrderRequest request =
@@ -1642,7 +1773,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOrderAsync(
       DeleteOrderRequest request) {
@@ -1651,7 +1781,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOrderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an order.
    *
    * <p>Sample code:
    *
@@ -1660,7 +1799,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteOrderRequest request =
@@ -1683,7 +1822,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOrderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Deletes an order.
    *
    * <p>Sample code:
    *
@@ -1692,7 +1839,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteOrderRequest request =
@@ -1716,6 +1863,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Submits an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1723,7 +1880,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1733,9 +1890,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the order. Format:
    *     `projects/{project}/locations/{location}/orders/{order}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Order, OperationMetadata> submitOrderAsync(OrderName name) {
+  public final OperationFuture<Order, OperationMetadata> submitOrderAsync(
+      @Nullable OrderName name) {
     SubmitOrderRequest request =
         SubmitOrderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return submitOrderAsync(request);
@@ -1745,6 +1902,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Submits an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1752,7 +1919,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1762,7 +1929,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the order. Format:
    *     `projects/{project}/locations/{location}/orders/{order}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> submitOrderAsync(String name) {
     SubmitOrderRequest request = SubmitOrderRequest.newBuilder().setName(name).build();
@@ -1773,6 +1939,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Submits an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1780,7 +1956,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SubmitOrderRequest request =
@@ -1793,7 +1969,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> submitOrderAsync(
       SubmitOrderRequest request) {
@@ -1802,7 +1977,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code submitOrderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Submits an order.
    *
    * <p>Sample code:
    *
@@ -1811,7 +1995,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SubmitOrderRequest request =
@@ -1833,7 +2017,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Submits an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code submitOrderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Submits an order.
    *
    * <p>Sample code:
    *
@@ -1842,7 +2034,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SubmitOrderRequest request =
@@ -1865,6 +2057,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Cancels an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1872,7 +2074,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -1882,9 +2084,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the order. Format:
    *     `projects/{project}/locations/{location}/orders/{order}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Order, OperationMetadata> cancelOrderAsync(OrderName name) {
+  public final OperationFuture<Order, OperationMetadata> cancelOrderAsync(
+      @Nullable OrderName name) {
     CancelOrderRequest request =
         CancelOrderRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return cancelOrderAsync(request);
@@ -1894,6 +2096,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Cancels an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1901,7 +2113,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -1911,7 +2123,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the order. Format:
    *     `projects/{project}/locations/{location}/orders/{order}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> cancelOrderAsync(String name) {
     CancelOrderRequest request = CancelOrderRequest.newBuilder().setName(name).build();
@@ -1922,6 +2133,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Cancels an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1929,7 +2150,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CancelOrderRequest request =
@@ -1942,7 +2163,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> cancelOrderAsync(
       CancelOrderRequest request) {
@@ -1951,7 +2171,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelOrderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Cancels an order.
    *
    * <p>Sample code:
    *
@@ -1960,7 +2189,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CancelOrderRequest request =
@@ -1982,7 +2211,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelOrderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Cancels an order.
    *
    * <p>Sample code:
    *
@@ -1991,7 +2228,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CancelOrderRequest request =
@@ -2021,7 +2258,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2037,7 +2274,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     the location and check the unreachable field in the response message.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSitesPagedResponse listSites(LocationName parent) {
+  public final ListSitesPagedResponse listSites(@Nullable LocationName parent) {
     ListSitesRequest request =
         ListSitesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSites(request);
@@ -2054,7 +2291,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2086,7 +2323,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSitesRequest request =
@@ -2121,7 +2358,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSitesRequest request =
@@ -2147,7 +2384,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists sites in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSites(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists sites in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2156,7 +2400,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSitesRequest request =
@@ -2197,7 +2441,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SiteName name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]");
@@ -2209,7 +2453,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/sites/{site}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Site getSite(SiteName name) {
+  public final Site getSite(@Nullable SiteName name) {
     GetSiteRequest request =
         GetSiteRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSite(request);
@@ -2226,7 +2470,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]").toString();
@@ -2254,7 +2498,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSiteRequest request =
@@ -2274,7 +2518,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a site.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSite(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets details of a site.
    *
    * <p>Sample code:
    *
@@ -2283,7 +2533,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSiteRequest request =
@@ -2304,6 +2554,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new site in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2311,7 +2571,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2329,10 +2589,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     lowercase characters, numbers and `-` are accepted. The `-` character cannot be the first
    *     or the last one. A system generated ID will be used if the field is not set.
    *     <p>The site.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Site, OperationMetadata> createSiteAsync(
-      LocationName parent, Site site, String siteId) {
+      @Nullable LocationName parent, Site site, String siteId) {
     CreateSiteRequest request =
         CreateSiteRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2346,6 +2605,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new site in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2353,7 +2622,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2371,7 +2640,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     lowercase characters, numbers and `-` are accepted. The `-` character cannot be the first
    *     or the last one. A system generated ID will be used if the field is not set.
    *     <p>The site.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Site, OperationMetadata> createSiteAsync(
       String parent, Site site, String siteId) {
@@ -2384,6 +2652,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new site in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2391,7 +2669,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateSiteRequest request =
@@ -2406,7 +2684,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Site, OperationMetadata> createSiteAsync(CreateSiteRequest request) {
     return createSiteOperationCallable().futureCall(request);
@@ -2414,7 +2691,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new site in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSiteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new site in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2423,7 +2709,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateSiteRequest request =
@@ -2447,7 +2733,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new site in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSiteAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Creates a new site in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2456,7 +2750,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateSiteRequest request =
@@ -2481,6 +2775,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of a site.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2488,7 +2792,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Site site = Site.newBuilder().build();
@@ -2502,7 +2806,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     update. The fields specified in the update_mask are relative to the site, not the full
    *     request. A field will be overwritten if it is in the mask. If you don't provide a mask then
    *     all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Site, OperationMetadata> updateSiteAsync(
       Site site, FieldMask updateMask) {
@@ -2515,6 +2818,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of a site.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2522,7 +2835,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateSiteRequest request =
@@ -2536,7 +2849,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Site, OperationMetadata> updateSiteAsync(UpdateSiteRequest request) {
     return updateSiteOperationCallable().futureCall(request);
@@ -2544,7 +2856,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a site.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSiteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a site.
    *
    * <p>Sample code:
    *
@@ -2553,7 +2874,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateSiteRequest request =
@@ -2576,7 +2897,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a site.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSiteAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Updates the parameters of a site.
    *
    * <p>Sample code:
    *
@@ -2585,7 +2914,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateSiteRequest request =
@@ -2609,6 +2938,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a site.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2616,7 +2955,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SiteName name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]");
@@ -2626,9 +2965,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the site. Format:
    *     `projects/{project}/locations/{location}/sites/{site}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteSiteAsync(SiteName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteSiteAsync(@Nullable SiteName name) {
     DeleteSiteRequest request =
         DeleteSiteRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSiteAsync(request);
@@ -2638,6 +2976,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a site.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2645,7 +2993,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = SiteName.of("[PROJECT]", "[LOCATION]", "[SITE]").toString();
@@ -2655,7 +3003,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the site. Format:
    *     `projects/{project}/locations/{location}/sites/{site}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSiteAsync(String name) {
     DeleteSiteRequest request = DeleteSiteRequest.newBuilder().setName(name).build();
@@ -2666,6 +3013,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a site.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2673,7 +3030,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteSiteRequest request =
@@ -2686,7 +3043,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSiteAsync(
       DeleteSiteRequest request) {
@@ -2695,7 +3051,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a site.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSiteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a site.
    *
    * <p>Sample code:
    *
@@ -2704,7 +3069,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteSiteRequest request =
@@ -2726,7 +3091,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a site.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSiteAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Deletes a site.
    *
    * <p>Sample code:
    *
@@ -2735,7 +3108,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteSiteRequest request =
@@ -2765,7 +3138,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -2780,7 +3153,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/orders/{order}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListHardwareGroupsPagedResponse listHardwareGroups(OrderName parent) {
+  public final ListHardwareGroupsPagedResponse listHardwareGroups(@Nullable OrderName parent) {
     ListHardwareGroupsRequest request =
         ListHardwareGroupsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2799,7 +3172,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -2831,7 +3204,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareGroupsRequest request =
@@ -2868,7 +3241,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareGroupsRequest request =
@@ -2895,7 +3268,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists hardware groups in a given order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHardwareGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists hardware groups in a given order.
    *
    * <p>Sample code:
    *
@@ -2904,7 +3284,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareGroupsRequest request =
@@ -2947,7 +3327,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareGroupName name =
@@ -2960,7 +3340,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/orders/{order}/hardwareGroups/{hardware_group}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final HardwareGroup getHardwareGroup(HardwareGroupName name) {
+  public final HardwareGroup getHardwareGroup(@Nullable HardwareGroupName name) {
     GetHardwareGroupRequest request =
         GetHardwareGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getHardwareGroup(request);
@@ -2977,7 +3357,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name =
@@ -3006,7 +3386,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareGroupRequest request =
@@ -3028,7 +3408,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a hardware group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHardwareGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets details of a hardware group.
    *
    * <p>Sample code:
    *
@@ -3037,7 +3424,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareGroupRequest request =
@@ -3061,6 +3448,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new hardware group in a given order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3068,7 +3465,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -3090,10 +3487,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     cannot be the first or the last one. A system generated ID will be used if the field is not
    *     set.
    *     <p>The hardware_group.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HardwareGroup, OperationMetadata> createHardwareGroupAsync(
-      OrderName parent, HardwareGroup hardwareGroup, String hardwareGroupId) {
+      @Nullable OrderName parent, HardwareGroup hardwareGroup, String hardwareGroupId) {
     CreateHardwareGroupRequest request =
         CreateHardwareGroupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3107,6 +3503,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new hardware group in a given order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3114,7 +3520,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -3136,7 +3542,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     cannot be the first or the last one. A system generated ID will be used if the field is not
    *     set.
    *     <p>The hardware_group.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HardwareGroup, OperationMetadata> createHardwareGroupAsync(
       String parent, HardwareGroup hardwareGroup, String hardwareGroupId) {
@@ -3153,6 +3558,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new hardware group in a given order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3160,7 +3575,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareGroupRequest request =
@@ -3175,7 +3590,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HardwareGroup, OperationMetadata> createHardwareGroupAsync(
       CreateHardwareGroupRequest request) {
@@ -3184,7 +3598,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new hardware group in a given order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createHardwareGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new hardware group in a given order.
    *
    * <p>Sample code:
    *
@@ -3193,7 +3616,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareGroupRequest request =
@@ -3217,7 +3640,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new hardware group in a given order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createHardwareGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Creates a new hardware group in a given order.
    *
    * <p>Sample code:
    *
@@ -3226,7 +3657,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareGroupRequest request =
@@ -3251,6 +3682,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of a hardware group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3258,7 +3699,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareGroup hardwareGroup = HardwareGroup.newBuilder().build();
@@ -3273,7 +3714,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     this update. The fields specified in the update_mask are relative to the hardware group,
    *     not the full request. A field will be overwritten if it is in the mask. If you don't
    *     provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HardwareGroup, OperationMetadata> updateHardwareGroupAsync(
       HardwareGroup hardwareGroup, FieldMask updateMask) {
@@ -3289,6 +3729,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of a hardware group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3296,7 +3746,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareGroupRequest request =
@@ -3310,7 +3760,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<HardwareGroup, OperationMetadata> updateHardwareGroupAsync(
       UpdateHardwareGroupRequest request) {
@@ -3319,7 +3768,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a hardware group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateHardwareGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a hardware group.
    *
    * <p>Sample code:
    *
@@ -3328,7 +3786,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareGroupRequest request =
@@ -3351,7 +3809,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a hardware group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateHardwareGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Updates the parameters of a hardware group.
    *
    * <p>Sample code:
    *
@@ -3360,7 +3826,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareGroupRequest request =
@@ -3384,6 +3850,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a hardware group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3391,7 +3867,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareGroupName name =
@@ -3402,10 +3878,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the hardware group. Format:
    *     `projects/{project}/locations/{location}/orders/{order}/hardwareGroups/{hardware_group}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHardwareGroupAsync(
-      HardwareGroupName name) {
+      @Nullable HardwareGroupName name) {
     DeleteHardwareGroupRequest request =
         DeleteHardwareGroupRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3417,6 +3892,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a hardware group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3424,7 +3909,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name =
@@ -3435,7 +3920,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the hardware group. Format:
    *     `projects/{project}/locations/{location}/orders/{order}/hardwareGroups/{hardware_group}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHardwareGroupAsync(String name) {
     DeleteHardwareGroupRequest request =
@@ -3447,6 +3931,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a hardware group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3454,7 +3948,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareGroupRequest request =
@@ -3469,7 +3963,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHardwareGroupAsync(
       DeleteHardwareGroupRequest request) {
@@ -3478,7 +3971,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a hardware group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteHardwareGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a hardware group.
    *
    * <p>Sample code:
    *
@@ -3487,7 +3989,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareGroupRequest request =
@@ -3511,7 +4013,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a hardware group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteHardwareGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Deletes a hardware group.
    *
    * <p>Sample code:
    *
@@ -3520,7 +4030,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareGroupRequest request =
@@ -3552,7 +4062,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3568,7 +4078,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     the location and check the unreachable field in the response message.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListHardwarePagedResponse listHardware(LocationName parent) {
+  public final ListHardwarePagedResponse listHardware(@Nullable LocationName parent) {
     ListHardwareRequest request =
         ListHardwareRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3587,7 +4097,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3619,7 +4129,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareRequest request =
@@ -3654,7 +4164,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareRequest request =
@@ -3681,7 +4191,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists hardware in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHardware(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists hardware in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3690,7 +4207,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListHardwareRequest request =
@@ -3732,7 +4249,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareName name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]");
@@ -3744,7 +4261,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/hardware/{hardware}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Hardware getHardware(HardwareName name) {
+  public final Hardware getHardware(@Nullable HardwareName name) {
     GetHardwareRequest request =
         GetHardwareRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getHardware(request);
@@ -3761,7 +4278,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]").toString();
@@ -3789,7 +4306,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareRequest request =
@@ -3809,7 +4326,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets hardware details.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getHardware(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets hardware details.
    *
    * <p>Sample code:
    *
@@ -3818,7 +4341,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetHardwareRequest request =
@@ -3840,6 +4363,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates new hardware in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3847,7 +4380,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3866,10 +4399,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     Only lowercase characters, numbers and `-` are accepted. The `-` character cannot be the
    *     first or the last one. A system generated ID will be used if the field is not set.
    *     <p>The hardware.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hardware, OperationMetadata> createHardwareAsync(
-      LocationName parent, Hardware hardware, String hardwareId) {
+      @Nullable LocationName parent, Hardware hardware, String hardwareId) {
     CreateHardwareRequest request =
         CreateHardwareRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3883,6 +4415,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates new hardware in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3890,7 +4432,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3909,7 +4451,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     Only lowercase characters, numbers and `-` are accepted. The `-` character cannot be the
    *     first or the last one. A system generated ID will be used if the field is not set.
    *     <p>The hardware.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hardware, OperationMetadata> createHardwareAsync(
       String parent, Hardware hardware, String hardwareId) {
@@ -3926,6 +4467,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates new hardware in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3933,7 +4484,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareRequest request =
@@ -3947,7 +4498,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hardware, OperationMetadata> createHardwareAsync(
       CreateHardwareRequest request) {
@@ -3956,7 +4506,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new hardware in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createHardwareAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates new hardware in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3965,7 +4524,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareRequest request =
@@ -3988,7 +4547,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates new hardware in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createHardwareAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Creates new hardware in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3997,7 +4564,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateHardwareRequest request =
@@ -4021,6 +4588,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates hardware parameters.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4028,7 +4605,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Hardware hardware = Hardware.newBuilder().build();
@@ -4043,7 +4620,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     update. The fields specified in the update_mask are relative to the hardware, not the full
    *     request. A field will be overwritten if it is in the mask. If you don't provide a mask then
    *     all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hardware, OperationMetadata> updateHardwareAsync(
       Hardware hardware, FieldMask updateMask) {
@@ -4056,6 +4632,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates hardware parameters.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4063,7 +4649,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareRequest request =
@@ -4077,7 +4663,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Hardware, OperationMetadata> updateHardwareAsync(
       UpdateHardwareRequest request) {
@@ -4086,7 +4671,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates hardware parameters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateHardwareAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates hardware parameters.
    *
    * <p>Sample code:
    *
@@ -4095,7 +4689,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareRequest request =
@@ -4118,7 +4712,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates hardware parameters.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateHardwareAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Updates hardware parameters.
    *
    * <p>Sample code:
    *
@@ -4127,7 +4729,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateHardwareRequest request =
@@ -4151,6 +4753,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes hardware.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4158,7 +4770,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   HardwareName name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]");
@@ -4168,9 +4780,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the hardware. Format:
    *     `projects/{project}/locations/{location}/hardware/{hardware}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteHardwareAsync(HardwareName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteHardwareAsync(
+      @Nullable HardwareName name) {
     DeleteHardwareRequest request =
         DeleteHardwareRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteHardwareAsync(request);
@@ -4180,6 +4792,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes hardware.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4187,7 +4809,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = HardwareName.of("[PROJECT]", "[LOCATION]", "[HARDWARE]").toString();
@@ -4197,7 +4819,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the hardware. Format:
    *     `projects/{project}/locations/{location}/hardware/{hardware}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHardwareAsync(String name) {
     DeleteHardwareRequest request = DeleteHardwareRequest.newBuilder().setName(name).build();
@@ -4208,6 +4829,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes hardware.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4215,7 +4846,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareRequest request =
@@ -4228,7 +4859,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteHardwareAsync(
       DeleteHardwareRequest request) {
@@ -4237,7 +4867,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes hardware.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteHardwareAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes hardware.
    *
    * <p>Sample code:
    *
@@ -4246,7 +4885,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareRequest request =
@@ -4268,7 +4907,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes hardware.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteHardwareAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Deletes hardware.
    *
    * <p>Sample code:
    *
@@ -4277,7 +4924,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteHardwareRequest request =
@@ -4307,7 +4954,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -4321,7 +4968,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/orders/{order}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCommentsPagedResponse listComments(OrderName parent) {
+  public final ListCommentsPagedResponse listComments(@Nullable OrderName parent) {
     ListCommentsRequest request =
         ListCommentsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4340,7 +4987,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -4370,7 +5017,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListCommentsRequest request =
@@ -4405,7 +5052,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListCommentsRequest request =
@@ -4432,7 +5079,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the comments on an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listComments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists the comments on an order.
    *
    * <p>Sample code:
    *
@@ -4441,7 +5095,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListCommentsRequest request =
@@ -4483,7 +5137,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CommentName name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]");
@@ -4495,7 +5149,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/orders/{order}/comments/{comment}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Comment getComment(CommentName name) {
+  public final Comment getComment(@Nullable CommentName name) {
     GetCommentRequest request =
         GetCommentRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getComment(request);
@@ -4512,7 +5166,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]").toString();
@@ -4540,7 +5194,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetCommentRequest request =
@@ -4560,7 +5214,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the content of a comment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getComment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets the content of a comment.
    *
    * <p>Sample code:
    *
@@ -4569,7 +5229,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetCommentRequest request =
@@ -4591,6 +5251,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new comment on an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4598,7 +5268,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -4617,10 +5287,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     Only lowercase characters, numbers and `-` are accepted. The `-` character cannot be the
    *     first or the last one. A system generated ID will be used if the field is not set.
    *     <p>The comment.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Comment, OperationMetadata> createCommentAsync(
-      OrderName parent, Comment comment, String commentId) {
+      @Nullable OrderName parent, Comment comment, String commentId) {
     CreateCommentRequest request =
         CreateCommentRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4634,6 +5303,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new comment on an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4641,7 +5320,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -4660,7 +5339,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     Only lowercase characters, numbers and `-` are accepted. The `-` character cannot be the
    *     first or the last one. A system generated ID will be used if the field is not set.
    *     <p>The comment.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Comment, OperationMetadata> createCommentAsync(
       String parent, Comment comment, String commentId) {
@@ -4677,6 +5355,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new comment on an order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4684,7 +5372,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateCommentRequest request =
@@ -4699,7 +5387,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Comment, OperationMetadata> createCommentAsync(
       CreateCommentRequest request) {
@@ -4708,7 +5395,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new comment on an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCommentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new comment on an order.
    *
    * <p>Sample code:
    *
@@ -4717,7 +5413,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateCommentRequest request =
@@ -4741,7 +5437,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new comment on an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCommentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Creates a new comment on an order.
    *
    * <p>Sample code:
    *
@@ -4750,7 +5454,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateCommentRequest request =
@@ -4785,7 +5489,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CommentName name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]");
@@ -4801,7 +5505,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final Comment recordActionOnComment(
-      CommentName name, RecordActionOnCommentRequest.ActionType actionType) {
+      @Nullable CommentName name, RecordActionOnCommentRequest.ActionType actionType) {
     RecordActionOnCommentRequest request =
         RecordActionOnCommentRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4824,7 +5528,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = CommentName.of("[PROJECT]", "[LOCATION]", "[ORDER]", "[COMMENT]").toString();
@@ -4860,7 +5564,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RecordActionOnCommentRequest request =
@@ -4880,8 +5584,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Record Action on a Comment. If the Action specified in the request is READ, the viewed time in
-   * the comment is set to the time the request was received. If the comment is already marked as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code recordActionOnComment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Record Action on a Comment. If the Action specified in the request is READ, the viewed time
+   * in the comment is set to the time the request was received. If the comment is already marked as
    * read, subsequent calls will be ignored. If the Action is UNREAD, the viewed time is cleared
    * from the comment.
    *
@@ -4892,7 +5603,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RecordActionOnCommentRequest request =
@@ -4922,7 +5633,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -4937,7 +5648,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/orders/{order}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListChangeLogEntriesPagedResponse listChangeLogEntries(OrderName parent) {
+  public final ListChangeLogEntriesPagedResponse listChangeLogEntries(@Nullable OrderName parent) {
     ListChangeLogEntriesRequest request =
         ListChangeLogEntriesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4956,7 +5667,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -4988,7 +5699,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListChangeLogEntriesRequest request =
@@ -5025,7 +5736,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListChangeLogEntriesRequest request =
@@ -5052,7 +5763,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the changes made to an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChangeLogEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists the changes made to an order.
    *
    * <p>Sample code:
    *
@@ -5061,7 +5779,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListChangeLogEntriesRequest request =
@@ -5104,7 +5822,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ChangeLogEntryName name =
@@ -5117,7 +5835,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/orders/{order}/changeLogEntries/{change_log_entry}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ChangeLogEntry getChangeLogEntry(ChangeLogEntryName name) {
+  public final ChangeLogEntry getChangeLogEntry(@Nullable ChangeLogEntryName name) {
     GetChangeLogEntryRequest request =
         GetChangeLogEntryRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -5136,7 +5854,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name =
@@ -5166,7 +5884,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetChangeLogEntryRequest request =
@@ -5188,7 +5906,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a change to an order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChangeLogEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets details of a change to an order.
    *
    * <p>Sample code:
    *
@@ -5197,7 +5922,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetChangeLogEntryRequest request =
@@ -5228,7 +5953,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5244,7 +5969,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     location and check the unreachable field in the response message.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSkusPagedResponse listSkus(LocationName parent) {
+  public final ListSkusPagedResponse listSkus(@Nullable LocationName parent) {
     ListSkusRequest request =
         ListSkusRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listSkus(request);
@@ -5261,7 +5986,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5293,7 +6018,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSkusRequest request =
@@ -5328,7 +6053,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSkusRequest request =
@@ -5354,7 +6079,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SKUs for a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists SKUs for a given project and location.
    *
    * <p>Sample code:
    *
@@ -5363,7 +6095,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListSkusRequest request =
@@ -5404,7 +6136,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SkuName name = SkuName.of("[PROJECT]", "[LOCATION]", "[SKU]");
@@ -5416,7 +6148,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/skus/{sku}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Sku getSku(SkuName name) {
+  public final Sku getSku(@Nullable SkuName name) {
     GetSkuRequest request =
         GetSkuRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSku(request);
@@ -5433,7 +6165,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = SkuName.of("[PROJECT]", "[LOCATION]", "[SKU]").toString();
@@ -5461,7 +6193,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSkuRequest request =
@@ -5481,7 +6213,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of an SKU.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSku(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets details of an SKU.
    *
    * <p>Sample code:
    *
@@ -5490,7 +6228,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetSkuRequest request =
@@ -5518,7 +6256,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5534,7 +6272,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     the location and check the unreachable field in the response message.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListZonesPagedResponse listZones(LocationName parent) {
+  public final ListZonesPagedResponse listZones(@Nullable LocationName parent) {
     ListZonesRequest request =
         ListZonesRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listZones(request);
@@ -5551,7 +6289,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5583,7 +6321,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListZonesRequest request =
@@ -5618,7 +6356,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListZonesRequest request =
@@ -5644,7 +6382,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists zones in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listZones(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists zones in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5653,7 +6398,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListZonesRequest request =
@@ -5694,7 +6439,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
@@ -5706,7 +6451,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/zones/{zone}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Zone getZone(ZoneName name) {
+  public final Zone getZone(@Nullable ZoneName name) {
     GetZoneRequest request =
         GetZoneRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getZone(request);
@@ -5723,7 +6468,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
@@ -5751,7 +6496,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetZoneRequest request =
@@ -5771,7 +6516,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getZone(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets details of a zone.
    *
    * <p>Sample code:
    *
@@ -5780,7 +6531,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetZoneRequest request =
@@ -5801,6 +6552,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new zone in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5808,7 +6569,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5826,10 +6587,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     lowercase characters, numbers and `-` are accepted. The `-` character cannot be the first
    *     or the last one. A system generated ID will be used if the field is not set.
    *     <p>The zone.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> createZoneAsync(
-      LocationName parent, Zone zone, String zoneId) {
+      @Nullable LocationName parent, Zone zone, String zoneId) {
     CreateZoneRequest request =
         CreateZoneRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5843,6 +6603,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new zone in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5850,7 +6620,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5868,7 +6638,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     lowercase characters, numbers and `-` are accepted. The `-` character cannot be the first
    *     or the last one. A system generated ID will be used if the field is not set.
    *     <p>The zone.name field in the request will be ignored.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> createZoneAsync(
       String parent, Zone zone, String zoneId) {
@@ -5881,6 +6650,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Creates a new zone in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5888,7 +6667,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateZoneRequest request =
@@ -5903,7 +6682,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> createZoneAsync(CreateZoneRequest request) {
     return createZoneOperationCallable().futureCall(request);
@@ -5911,7 +6689,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new zone in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createZoneAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new zone in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5920,7 +6707,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateZoneRequest request =
@@ -5944,7 +6731,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new zone in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createZoneAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Creates a new zone in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5953,7 +6748,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   CreateZoneRequest request =
@@ -5978,6 +6773,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5985,7 +6790,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   Zone zone = Zone.newBuilder().build();
@@ -5999,7 +6804,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     update. The fields specified in the update_mask are relative to the zone, not the full
    *     request. A field will be overwritten if it is in the mask. If you don't provide a mask then
    *     all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> updateZoneAsync(
       Zone zone, FieldMask updateMask) {
@@ -6012,6 +6816,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the parameters of a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6019,7 +6833,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateZoneRequest request =
@@ -6033,7 +6847,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> updateZoneAsync(UpdateZoneRequest request) {
     return updateZoneOperationCallable().futureCall(request);
@@ -6041,7 +6854,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateZoneAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a zone.
    *
    * <p>Sample code:
    *
@@ -6050,7 +6872,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateZoneRequest request =
@@ -6073,7 +6895,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateZoneAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Updates the parameters of a zone.
    *
    * <p>Sample code:
    *
@@ -6082,7 +6912,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   UpdateZoneRequest request =
@@ -6106,6 +6936,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6113,7 +6953,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
@@ -6123,9 +6963,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the zone. Format:
    *     `projects/{project}/locations/{location}/zones/{zone}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteZoneAsync(ZoneName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteZoneAsync(@Nullable ZoneName name) {
     DeleteZoneRequest request =
         DeleteZoneRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteZoneAsync(request);
@@ -6135,6 +6974,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6142,7 +6991,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
@@ -6152,7 +7001,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *
    * @param name Required. The name of the zone. Format:
    *     `projects/{project}/locations/{location}/zones/{zone}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteZoneAsync(String name) {
     DeleteZoneRequest request = DeleteZoneRequest.newBuilder().setName(name).build();
@@ -6163,6 +7011,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Deletes a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6170,7 +7028,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteZoneRequest request =
@@ -6183,7 +7041,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteZoneAsync(
       DeleteZoneRequest request) {
@@ -6192,7 +7049,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteZoneAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a zone.
    *
    * <p>Sample code:
    *
@@ -6201,7 +7067,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteZoneRequest request =
@@ -6223,7 +7089,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteZoneAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Deletes a zone.
    *
    * <p>Sample code:
    *
@@ -6232,7 +7106,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   DeleteZoneRequest request =
@@ -6255,6 +7129,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Signals the state of a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6262,7 +7146,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ZoneName name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]");
@@ -6276,10 +7160,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/zones/{zone}`
    * @param stateSignal Optional. The state signal to send for this zone. Either state_signal or
    *     provisioning_state_signal must be set, but not both.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> signalZoneStateAsync(
-      ZoneName name, SignalZoneStateRequest.StateSignal stateSignal) {
+      @Nullable ZoneName name, SignalZoneStateRequest.StateSignal stateSignal) {
     SignalZoneStateRequest request =
         SignalZoneStateRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6292,6 +7175,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Signals the state of a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6299,7 +7192,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = ZoneName.of("[PROJECT]", "[LOCATION]", "[ZONE]").toString();
@@ -6313,7 +7206,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/zones/{zone}`
    * @param stateSignal Optional. The state signal to send for this zone. Either state_signal or
    *     provisioning_state_signal must be set, but not both.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> signalZoneStateAsync(
       String name, SignalZoneStateRequest.StateSignal stateSignal) {
@@ -6326,6 +7218,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Signals the state of a zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6333,7 +7235,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SignalZoneStateRequest request =
@@ -6348,7 +7250,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Zone, OperationMetadata> signalZoneStateAsync(
       SignalZoneStateRequest request) {
@@ -6357,7 +7258,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Signals the state of a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code signalZoneStateAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Signals the state of a zone.
    *
    * <p>Sample code:
    *
@@ -6366,7 +7276,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SignalZoneStateRequest request =
@@ -6390,7 +7300,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Signals the state of a zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code signalZoneStateAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Signals the state of a zone.
    *
    * <p>Sample code:
    *
@@ -6399,7 +7317,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   SignalZoneStateRequest request =
@@ -6424,6 +7342,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the requested date change of a single Order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6431,7 +7359,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   OrderName name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]");
@@ -6445,10 +7373,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/orders/{order}
    * @param requestedDate Required. The date to which the customer or Google wants to set the
    *     scheduled installation date.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> requestOrderDateChangeAsync(
-      OrderName name, Date requestedDate) {
+      @Nullable OrderName name, Date requestedDate) {
     RequestOrderDateChangeRequest request =
         RequestOrderDateChangeRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -6461,6 +7388,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the requested date change of a single Order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6468,7 +7405,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   String name = OrderName.of("[PROJECT]", "[LOCATION]", "[ORDER]").toString();
@@ -6482,7 +7419,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/orders/{order}
    * @param requestedDate Required. The date to which the customer or Google wants to set the
    *     scheduled installation date.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> requestOrderDateChangeAsync(
       String name, Date requestedDate) {
@@ -6498,6 +7434,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
   /**
    * Updates the requested date change of a single Order.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6505,7 +7451,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RequestOrderDateChangeRequest request =
@@ -6518,7 +7464,6 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Order, OperationMetadata> requestOrderDateChangeAsync(
       RequestOrderDateChangeRequest request) {
@@ -6527,7 +7472,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the requested date change of a single Order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code requestOrderDateChangeAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the requested date change of a single Order.
    *
    * <p>Sample code:
    *
@@ -6536,7 +7490,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RequestOrderDateChangeRequest request =
@@ -6558,7 +7512,15 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the requested date change of a single Order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code requestOrderDateChangeAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GDCHardwareManagementSettings}.
+   *
+   * <p>Updates the requested date change of a single Order.
    *
    * <p>Sample code:
    *
@@ -6567,7 +7529,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   RequestOrderDateChangeRequest request =
@@ -6598,7 +7560,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -6632,7 +7594,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -6658,7 +7620,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -6667,7 +7636,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   ListLocationsRequest request =
@@ -6708,7 +7677,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -6725,7 +7694,13 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GDCHardwareManagementSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -6734,7 +7709,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GDCHardwareManagementClient gDCHardwareManagementClient =
    *     GDCHardwareManagementClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -6805,8 +7780,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractPage<ListOrdersRequest, ListOrdersResponse, Order, ListOrdersPage> {
 
     private ListOrdersPage(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
-        ListOrdersResponse response) {
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable ListOrdersResponse response) {
       super(context, response);
     }
 
@@ -6816,14 +7791,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListOrdersPage createPage(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
-        ListOrdersResponse response) {
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable ListOrdersResponse response) {
       return new ListOrdersPage(context, response);
     }
 
     @Override
     public ApiFuture<ListOrdersPage> createPageAsync(
-        PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
+        @Nullable PageContext<ListOrdersRequest, ListOrdersResponse, Order> context,
         ApiFuture<ListOrdersResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6837,7 +7812,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListOrdersPage,
           ListOrdersFixedSizeCollection> {
 
-    private ListOrdersFixedSizeCollection(List<ListOrdersPage> pages, int collectionSize) {
+    private ListOrdersFixedSizeCollection(
+        @Nullable List<ListOrdersPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6847,7 +7823,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListOrdersFixedSizeCollection createCollection(
-        List<ListOrdersPage> pages, int collectionSize) {
+        @Nullable List<ListOrdersPage> pages, int collectionSize) {
       return new ListOrdersFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6874,8 +7850,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractPage<ListSitesRequest, ListSitesResponse, Site, ListSitesPage> {
 
     private ListSitesPage(
-        PageContext<ListSitesRequest, ListSitesResponse, Site> context,
-        ListSitesResponse response) {
+        @Nullable PageContext<ListSitesRequest, ListSitesResponse, Site> context,
+        @Nullable ListSitesResponse response) {
       super(context, response);
     }
 
@@ -6885,14 +7861,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListSitesPage createPage(
-        PageContext<ListSitesRequest, ListSitesResponse, Site> context,
-        ListSitesResponse response) {
+        @Nullable PageContext<ListSitesRequest, ListSitesResponse, Site> context,
+        @Nullable ListSitesResponse response) {
       return new ListSitesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSitesPage> createPageAsync(
-        PageContext<ListSitesRequest, ListSitesResponse, Site> context,
+        @Nullable PageContext<ListSitesRequest, ListSitesResponse, Site> context,
         ApiFuture<ListSitesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6902,7 +7878,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSitesRequest, ListSitesResponse, Site, ListSitesPage, ListSitesFixedSizeCollection> {
 
-    private ListSitesFixedSizeCollection(List<ListSitesPage> pages, int collectionSize) {
+    private ListSitesFixedSizeCollection(@Nullable List<ListSitesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6912,7 +7888,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListSitesFixedSizeCollection createCollection(
-        List<ListSitesPage> pages, int collectionSize) {
+        @Nullable List<ListSitesPage> pages, int collectionSize) {
       return new ListSitesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -6949,8 +7925,9 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListHardwareGroupsPage> {
 
     private ListHardwareGroupsPage(
-        PageContext<ListHardwareGroupsRequest, ListHardwareGroupsResponse, HardwareGroup> context,
-        ListHardwareGroupsResponse response) {
+        @Nullable PageContext<ListHardwareGroupsRequest, ListHardwareGroupsResponse, HardwareGroup>
+            context,
+        @Nullable ListHardwareGroupsResponse response) {
       super(context, response);
     }
 
@@ -6960,14 +7937,16 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListHardwareGroupsPage createPage(
-        PageContext<ListHardwareGroupsRequest, ListHardwareGroupsResponse, HardwareGroup> context,
-        ListHardwareGroupsResponse response) {
+        @Nullable PageContext<ListHardwareGroupsRequest, ListHardwareGroupsResponse, HardwareGroup>
+            context,
+        @Nullable ListHardwareGroupsResponse response) {
       return new ListHardwareGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListHardwareGroupsPage> createPageAsync(
-        PageContext<ListHardwareGroupsRequest, ListHardwareGroupsResponse, HardwareGroup> context,
+        @Nullable PageContext<ListHardwareGroupsRequest, ListHardwareGroupsResponse, HardwareGroup>
+            context,
         ApiFuture<ListHardwareGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -6982,7 +7961,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListHardwareGroupsFixedSizeCollection> {
 
     private ListHardwareGroupsFixedSizeCollection(
-        List<ListHardwareGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListHardwareGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -6992,7 +7971,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListHardwareGroupsFixedSizeCollection createCollection(
-        List<ListHardwareGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListHardwareGroupsPage> pages, int collectionSize) {
       return new ListHardwareGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7025,8 +8004,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractPage<ListHardwareRequest, ListHardwareResponse, Hardware, ListHardwarePage> {
 
     private ListHardwarePage(
-        PageContext<ListHardwareRequest, ListHardwareResponse, Hardware> context,
-        ListHardwareResponse response) {
+        @Nullable PageContext<ListHardwareRequest, ListHardwareResponse, Hardware> context,
+        @Nullable ListHardwareResponse response) {
       super(context, response);
     }
 
@@ -7036,14 +8015,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListHardwarePage createPage(
-        PageContext<ListHardwareRequest, ListHardwareResponse, Hardware> context,
-        ListHardwareResponse response) {
+        @Nullable PageContext<ListHardwareRequest, ListHardwareResponse, Hardware> context,
+        @Nullable ListHardwareResponse response) {
       return new ListHardwarePage(context, response);
     }
 
     @Override
     public ApiFuture<ListHardwarePage> createPageAsync(
-        PageContext<ListHardwareRequest, ListHardwareResponse, Hardware> context,
+        @Nullable PageContext<ListHardwareRequest, ListHardwareResponse, Hardware> context,
         ApiFuture<ListHardwareResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7057,7 +8036,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListHardwarePage,
           ListHardwareFixedSizeCollection> {
 
-    private ListHardwareFixedSizeCollection(List<ListHardwarePage> pages, int collectionSize) {
+    private ListHardwareFixedSizeCollection(
+        @Nullable List<ListHardwarePage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7067,7 +8047,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListHardwareFixedSizeCollection createCollection(
-        List<ListHardwarePage> pages, int collectionSize) {
+        @Nullable List<ListHardwarePage> pages, int collectionSize) {
       return new ListHardwareFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7100,8 +8080,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractPage<ListCommentsRequest, ListCommentsResponse, Comment, ListCommentsPage> {
 
     private ListCommentsPage(
-        PageContext<ListCommentsRequest, ListCommentsResponse, Comment> context,
-        ListCommentsResponse response) {
+        @Nullable PageContext<ListCommentsRequest, ListCommentsResponse, Comment> context,
+        @Nullable ListCommentsResponse response) {
       super(context, response);
     }
 
@@ -7111,14 +8091,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListCommentsPage createPage(
-        PageContext<ListCommentsRequest, ListCommentsResponse, Comment> context,
-        ListCommentsResponse response) {
+        @Nullable PageContext<ListCommentsRequest, ListCommentsResponse, Comment> context,
+        @Nullable ListCommentsResponse response) {
       return new ListCommentsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCommentsPage> createPageAsync(
-        PageContext<ListCommentsRequest, ListCommentsResponse, Comment> context,
+        @Nullable PageContext<ListCommentsRequest, ListCommentsResponse, Comment> context,
         ApiFuture<ListCommentsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7132,7 +8112,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListCommentsPage,
           ListCommentsFixedSizeCollection> {
 
-    private ListCommentsFixedSizeCollection(List<ListCommentsPage> pages, int collectionSize) {
+    private ListCommentsFixedSizeCollection(
+        @Nullable List<ListCommentsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7142,7 +8123,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListCommentsFixedSizeCollection createCollection(
-        List<ListCommentsPage> pages, int collectionSize) {
+        @Nullable List<ListCommentsPage> pages, int collectionSize) {
       return new ListCommentsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7180,9 +8161,10 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListChangeLogEntriesPage> {
 
     private ListChangeLogEntriesPage(
-        PageContext<ListChangeLogEntriesRequest, ListChangeLogEntriesResponse, ChangeLogEntry>
+        @Nullable
+            PageContext<ListChangeLogEntriesRequest, ListChangeLogEntriesResponse, ChangeLogEntry>
             context,
-        ListChangeLogEntriesResponse response) {
+        @Nullable ListChangeLogEntriesResponse response) {
       super(context, response);
     }
 
@@ -7192,15 +8174,17 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListChangeLogEntriesPage createPage(
-        PageContext<ListChangeLogEntriesRequest, ListChangeLogEntriesResponse, ChangeLogEntry>
+        @Nullable
+            PageContext<ListChangeLogEntriesRequest, ListChangeLogEntriesResponse, ChangeLogEntry>
             context,
-        ListChangeLogEntriesResponse response) {
+        @Nullable ListChangeLogEntriesResponse response) {
       return new ListChangeLogEntriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListChangeLogEntriesPage> createPageAsync(
-        PageContext<ListChangeLogEntriesRequest, ListChangeLogEntriesResponse, ChangeLogEntry>
+        @Nullable
+            PageContext<ListChangeLogEntriesRequest, ListChangeLogEntriesResponse, ChangeLogEntry>
             context,
         ApiFuture<ListChangeLogEntriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -7216,7 +8200,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListChangeLogEntriesFixedSizeCollection> {
 
     private ListChangeLogEntriesFixedSizeCollection(
-        List<ListChangeLogEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListChangeLogEntriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7226,7 +8210,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListChangeLogEntriesFixedSizeCollection createCollection(
-        List<ListChangeLogEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListChangeLogEntriesPage> pages, int collectionSize) {
       return new ListChangeLogEntriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7253,7 +8237,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractPage<ListSkusRequest, ListSkusResponse, Sku, ListSkusPage> {
 
     private ListSkusPage(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context, ListSkusResponse response) {
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable ListSkusResponse response) {
       super(context, response);
     }
 
@@ -7263,13 +8248,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListSkusPage createPage(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context, ListSkusResponse response) {
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable ListSkusResponse response) {
       return new ListSkusPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSkusPage> createPageAsync(
-        PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
+        @Nullable PageContext<ListSkusRequest, ListSkusResponse, Sku> context,
         ApiFuture<ListSkusResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7279,7 +8265,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListSkusRequest, ListSkusResponse, Sku, ListSkusPage, ListSkusFixedSizeCollection> {
 
-    private ListSkusFixedSizeCollection(List<ListSkusPage> pages, int collectionSize) {
+    private ListSkusFixedSizeCollection(@Nullable List<ListSkusPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7289,7 +8275,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListSkusFixedSizeCollection createCollection(
-        List<ListSkusPage> pages, int collectionSize) {
+        @Nullable List<ListSkusPage> pages, int collectionSize) {
       return new ListSkusFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7316,8 +8302,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractPage<ListZonesRequest, ListZonesResponse, Zone, ListZonesPage> {
 
     private ListZonesPage(
-        PageContext<ListZonesRequest, ListZonesResponse, Zone> context,
-        ListZonesResponse response) {
+        @Nullable PageContext<ListZonesRequest, ListZonesResponse, Zone> context,
+        @Nullable ListZonesResponse response) {
       super(context, response);
     }
 
@@ -7327,14 +8313,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListZonesPage createPage(
-        PageContext<ListZonesRequest, ListZonesResponse, Zone> context,
-        ListZonesResponse response) {
+        @Nullable PageContext<ListZonesRequest, ListZonesResponse, Zone> context,
+        @Nullable ListZonesResponse response) {
       return new ListZonesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListZonesPage> createPageAsync(
-        PageContext<ListZonesRequest, ListZonesResponse, Zone> context,
+        @Nullable PageContext<ListZonesRequest, ListZonesResponse, Zone> context,
         ApiFuture<ListZonesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7344,7 +8330,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListZonesRequest, ListZonesResponse, Zone, ListZonesPage, ListZonesFixedSizeCollection> {
 
-    private ListZonesFixedSizeCollection(List<ListZonesPage> pages, int collectionSize) {
+    private ListZonesFixedSizeCollection(@Nullable List<ListZonesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7354,7 +8340,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListZonesFixedSizeCollection createCollection(
-        List<ListZonesPage> pages, int collectionSize) {
+        @Nullable List<ListZonesPage> pages, int collectionSize) {
       return new ListZonesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -7388,8 +8374,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -7399,14 +8385,14 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -7420,7 +8406,8 @@ public class GDCHardwareManagementClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -7430,7 +8417,7 @@ public class GDCHardwareManagementClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

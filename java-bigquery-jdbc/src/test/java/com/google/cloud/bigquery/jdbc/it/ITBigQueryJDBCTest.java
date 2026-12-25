@@ -17,6 +17,8 @@
 package com.google.cloud.bigquery.jdbc.it;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -36,29 +38,58 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcSqlSyntaxErrorException;
 import com.google.cloud.bigquery.jdbc.BigQueryConnection;
 import com.google.cloud.bigquery.jdbc.BigQueryDriver;
 import com.google.cloud.bigquery.jdbc.DataSource;
+import com.google.cloud.bigquery.jdbc.OpenTelemetryJulHandler;
 import com.google.common.collect.ImmutableMap;
+import io.opentelemetry.sdk.OpenTelemetrySdk;
+import io.opentelemetry.sdk.logs.SdkLoggerProvider;
+import io.opentelemetry.sdk.logs.export.SimpleLogRecordProcessor;
+import io.opentelemetry.sdk.testing.exporter.InMemoryLogRecordExporter;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.Driver;
 import java.sql.DriverManager;
+import java.sql.ParameterMetaData;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Struct;
 import java.sql.Time;
 import java.sql.Timestamp;
+import java.sql.Types;
+import java.time.Instant;
+import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.time.format.DateTimeFormatter;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.List;
 import java.util.Properties;
 import java.util.Random;
+import java.util.TimeZone;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
 import java.util.function.BiFunction;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class ITBigQueryJDBCTest extends ITBase {
   static final String PROJECT_ID = ServiceOptions.getDefaultProjectId();
@@ -97,6 +128,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testValidAllDataTypesSerializationFromSelectQueryArrowDataset() throws SQLException {
     String DATASET = "JDBC_INTEGRATION_DATASET";
     String TABLE_NAME = "JDBC_INTEGRATION_ARROW_TEST_TABLE";
@@ -123,8 +155,9 @@ public class ITBigQueryJDBCTest extends ITBase {
     assertEquals(123.456789, resultSet.getDouble(5), 0.0);
     assertEquals("testString", resultSet.getString(6));
     assertEquals("Test String", new String(resultSet.getBytes(7), StandardCharsets.UTF_8));
-    assertEquals(Timestamp.valueOf("2020-04-27 18:07:25.356"), resultSet.getObject(10));
-    assertEquals(Timestamp.valueOf("2020-04-27 18:07:25.356"), resultSet.getTimestamp(10));
+    Timestamp expectedTimestamp = Timestamp.from(Instant.parse("2020-04-27T18:07:25.356Z"));
+    assertEquals(expectedTimestamp, resultSet.getObject(10));
+    assertEquals(expectedTimestamp, resultSet.getTimestamp(10));
     assertEquals(Date.valueOf("2019-1-12"), resultSet.getObject(11));
     assertEquals(Date.valueOf("2019-1-12"), resultSet.getDate(11));
     assertEquals(Time.valueOf("14:00:00"), resultSet.getObject(12));
@@ -137,7 +170,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testFastQueryPathSmall() throws SQLException {
-    String query = "SELECT DISTINCT word FROM `bigquery-public-data.samples.shakespeare` LIMIT 850";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 850))";
     ResultSet jsonResultSet = bigQueryStatement.executeQuery(query);
     assertTrue(jsonResultSet.getClass().getName().contains("BigQueryJsonResultSet"));
     assertEquals(850, resultSetRowCount(jsonResultSet));
@@ -145,20 +178,18 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testFastQueryPathEmpty() throws SQLException {
-    String query = "SELECT DISTINCT word FROM `bigquery-public-data.samples.shakespeare` LIMIT 0";
     Connection connection =
         DriverManager.getConnection(String.format(connectionUrl, DEFAULT_CATALOG));
     Statement bigQueryStatement = connection.createStatement();
-    ResultSet jsonResultSet = bigQueryStatement.executeQuery(query);
-    assertEquals(0, resultSetRowCount(jsonResultSet));
+    validateStatement(bigQueryStatement, 0);
     connection.close();
   }
 
   @Test
   public void testSmallSelectAndVerifyResults() throws SQLException {
     String query =
-        "SELECT word FROM `bigquery-public-data.samples.shakespeare` WHERE"
-            + " word LIKE 'X%' LIMIT 10";
+        "SELECT CONCAT('X', cast(word as STRING)) FROM UNNEST(GENERATE_ARRAY(1, 10)) AS word LIMIT"
+            + " 10";
 
     ResultSet resultSet = bigQueryStatement.executeQuery(query);
     int rowCount = 0;
@@ -172,6 +203,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Test
   // reads without using ReadAPI and makes sure that they are in order, which implies threads worked
   // correctly
+  @Tag("disable_universe_domain")
   public void testIterateOrderJsonMultiThread_NoReadApi() throws SQLException {
     int expectedCnt = 10000;
     String query = String.format(BASE_QUERY, expectedCnt);
@@ -190,6 +222,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Test
   // reads using ReadAPI and makes sure that they are in order, which implies threads worked
   // correctly
+  @Tag("disable_universe_domain")
   public void testIterateOrderArrowMultiThread() throws SQLException {
     int expectedCnt = 200000;
     String longQuery = String.format(BASE_QUERY, expectedCnt);
@@ -221,8 +254,9 @@ public class ITBigQueryJDBCTest extends ITBase {
         DriverManager.getConnection(String.format(connectionUrl, DEFAULT_CATALOG), withReadApi);
     Statement statement = connection.createStatement();
     int expectedCnt = 5000;
-    String longQuery = String.format(BASE_QUERY, expectedCnt);
+    String longQuery = String.format(GENERATE_ARRAY_QUERY, expectedCnt);
     ResultSet arrowResultSet = statement.executeQuery(longQuery);
+    assertArrowResultSet(arrowResultSet);
     assertEquals(expectedCnt, resultSetRowCount(arrowResultSet));
     arrowResultSet.close();
     connection.close();
@@ -239,8 +273,9 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = DriverManager.getConnection(connectionUri);
     Statement statement = connection.createStatement();
     int expectedCnt = 1000;
-    String longQuery = String.format(BASE_QUERY, expectedCnt);
+    String longQuery = String.format(GENERATE_ARRAY_QUERY, expectedCnt);
     ResultSet arrowResultSet = statement.executeQuery(longQuery);
+    assertArrowResultSet(arrowResultSet);
     assertEquals(expectedCnt, resultSetRowCount(arrowResultSet));
     arrowResultSet.close();
     connection.close();
@@ -256,10 +291,11 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = DriverManager.getConnection(connectionUri);
     Statement statement = connection.createStatement();
     int expectedCnt = 5000;
-    String longQuery = String.format(BASE_QUERY, expectedCnt);
-    ResultSet arrowResultSet = statement.executeQuery(longQuery);
-    assertEquals(expectedCnt, resultSetRowCount(arrowResultSet));
-    arrowResultSet.close();
+    String longQuery = String.format(GENERATE_ARRAY_QUERY, expectedCnt);
+    try (ResultSet jsonResultSet = statement.executeQuery(longQuery)) {
+      assertTrue(jsonResultSet.getClass().getName().contains("BigQueryJsonResultSet"));
+      assertEquals(expectedCnt, resultSetRowCount(jsonResultSet));
+    }
     connection.close();
   }
 
@@ -272,14 +308,9 @@ public class ITBigQueryJDBCTest extends ITBase {
 
     Statement statement = connectionUseStateless.createStatement();
 
-    String query = "SELECT DISTINCT word FROM `bigquery-public-data.samples.shakespeare` LIMIT 850";
-    ResultSet jsonResultSet = statement.executeQuery(query);
-    assertEquals(850, resultSetRowCount(jsonResultSet));
+    validateStatement(statement, 850);
 
-    String queryEmpty =
-        "SELECT DISTINCT word FROM `bigquery-public-data.samples.shakespeare` LIMIT 0";
-    ResultSet jsonResultSetEmpty = statement.executeQuery(queryEmpty);
-    assertEquals(0, resultSetRowCount(jsonResultSetEmpty));
+    validateStatement(statement, 0);
     connectionUseStateless.close();
   }
 
@@ -305,8 +336,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = driver.connect(connection_uri, new Properties());
     assertNotNull(connection);
     Statement st = connection.createStatement();
-    boolean rs = st.execute("Select * FROM `bigquery-public-data.samples.shakespeare` LIMIT 180");
-    assertTrue(rs);
+    validateStatement(st, 180);
     connection.close();
   }
 
@@ -337,7 +367,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Test
   public void testDefaultDatasetWithProject() throws SQLException {
     String connection_uri =
-        ITBigQueryJDBCTest.connection_uri + "DEFAULTDATASET=" + PROJECT_ID + ".testDataset";
+        ITBigQueryJDBCTest.connection_uri + "DEFAULTDATASET=" + PROJECT_ID + ":testDataset";
 
     Driver driver = BigQueryDriver.getRegisteredDriver();
     assertTrue(driver.acceptsURL(connection_uri));
@@ -351,6 +381,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testLocation() throws SQLException {
     String connection_uri = ITBigQueryJDBCTest.connection_uri + "LOCATION=EU";
 
@@ -363,10 +394,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Statement statement = connection.createStatement();
 
     // Query a dataset in the EU
-    String query =
-        "SELECT name FROM `bigquery-public-data.covid19_italy_eu.data_by_province` LIMIT 100";
-    ResultSet resultSet = statement.executeQuery(query);
-    assertEquals(100, resultSetRowCount(resultSet));
+    validateStatement(statement, 100);
 
     String connection_uri_null_location = ITBigQueryJDBCTest.connection_uri;
 
@@ -380,6 +408,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testIncorrectLocation() throws SQLException {
     String connection_uri = ITBigQueryJDBCTest.connection_uri + "LOCATION=europe-west3";
 
@@ -390,9 +419,12 @@ public class ITBigQueryJDBCTest extends ITBase {
 
     // Query a dataset in the US
     Statement statement = connection.createStatement();
-    String query = "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 180";
     BigQueryJdbcException ex =
-        assertThrows(BigQueryJdbcException.class, () -> statement.executeQuery(query));
+        assertThrows(
+            BigQueryJdbcException.class,
+            () ->
+                statement.executeQuery(
+                    "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 180"));
     BigQueryError error = ex.getBigQueryException().getError();
     assertNotNull(error);
     assertEquals("accessDenied", error.getReason());
@@ -458,7 +490,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = driver.connect(connection_uri, new Properties());
 
     connection.close();
-    assertThrows(IllegalStateException.class, connection::createStatement);
+    assertThrows(SQLException.class, connection::createStatement);
   }
 
   @Test
@@ -468,7 +500,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = driver.connect(connection_uri, new Properties());
 
     connection.close();
-    assertThrows(IllegalStateException.class, () -> connection.createStatement(1, 1, 1));
+    assertThrows(SQLException.class, () -> connection.createStatement(1, 1, 1));
   }
 
   @Test
@@ -478,7 +510,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = driver.connect(connection_uri, new Properties());
 
     connection.close();
-    assertThrows(IllegalStateException.class, () -> connection.createStatement(1, 1));
+    assertThrows(SQLException.class, () -> connection.createStatement(1, 1));
   }
 
   @Test
@@ -487,14 +519,14 @@ public class ITBigQueryJDBCTest extends ITBase {
         DriverManager.getConnection(session_enabled_connection_uri)
             .unwrap(BigQueryConnection.class);
     connection.close();
-    assertThrows(IllegalStateException.class, () -> connection.setAutoCommit(true));
+    assertThrows(SQLException.class, () -> connection.setAutoCommit(true));
   }
 
   @Test
   public void testSetCommitToFalseWithoutSessionEnabledThrowsIllegalState() throws SQLException {
     BigQueryConnection connection =
         DriverManager.getConnection(connection_uri).unwrap(BigQueryConnection.class);
-    assertThrows(IllegalStateException.class, () -> connection.setAutoCommit(false));
+    assertThrows(SQLException.class, () -> connection.setAutoCommit(false));
     connection.close();
   }
 
@@ -504,14 +536,14 @@ public class ITBigQueryJDBCTest extends ITBase {
         DriverManager.getConnection(session_enabled_connection_uri)
             .unwrap(BigQueryConnection.class);
     connection.close();
-    assertThrows(IllegalStateException.class, connection::commit);
+    assertThrows(SQLException.class, connection::commit);
   }
 
   @Test
   public void testCommitToFalseWithoutSessionEnabledThrowsIllegalState() throws SQLException {
     BigQueryConnection connection =
         DriverManager.getConnection(connection_uri).unwrap(BigQueryConnection.class);
-    assertThrows(IllegalStateException.class, connection::commit);
+    assertThrows(SQLException.class, connection::commit);
     connection.close();
   }
 
@@ -520,7 +552,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     BigQueryConnection connection =
         DriverManager.getConnection(session_enabled_connection_uri)
             .unwrap(BigQueryConnection.class);
-    assertThrows(IllegalStateException.class, connection::commit);
+    assertThrows(SQLException.class, connection::commit);
     connection.close();
   }
 
@@ -572,14 +604,14 @@ public class ITBigQueryJDBCTest extends ITBase {
         DriverManager.getConnection(session_enabled_connection_uri)
             .unwrap(BigQueryConnection.class);
     connection.close();
-    assertThrows(IllegalStateException.class, connection::rollback);
+    assertThrows(SQLException.class, connection::rollback);
   }
 
   @Test
   public void testRollbackToFalseWithoutSessionEnabledThrowsIllegalState() throws SQLException {
     BigQueryConnection connection =
         DriverManager.getConnection(connection_uri).unwrap(BigQueryConnection.class);
-    assertThrows(IllegalStateException.class, connection::rollback);
+    assertThrows(SQLException.class, connection::rollback);
     connection.close();
   }
 
@@ -588,7 +620,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     BigQueryConnection connection =
         DriverManager.getConnection(session_enabled_connection_uri)
             .unwrap(BigQueryConnection.class);
-    assertThrows(IllegalStateException.class, connection::rollback);
+    assertThrows(SQLException.class, connection::rollback);
     connection.close();
   }
 
@@ -708,8 +740,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
     connection.close();
     assertThrows(
-        IllegalStateException.class,
-        () -> connection.unwrap(BigQueryConnection.class).getLocation());
+        SQLException.class, () -> connection.unwrap(BigQueryConnection.class).getLocation());
     connection.close();
   }
 
@@ -720,8 +751,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
     connection.close();
     assertThrows(
-        IllegalStateException.class,
-        () -> connection.unwrap(BigQueryConnection.class).getDefaultDataset());
+        SQLException.class, () -> connection.unwrap(BigQueryConnection.class).getDefaultDataset());
   }
 
   @Test
@@ -730,7 +760,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = driver.connect(connection_uri, new Properties());
 
     connection.close();
-    assertThrows(IllegalStateException.class, connection::getAutoCommit);
+    assertThrows(SQLException.class, connection::getAutoCommit);
   }
 
   @Test
@@ -739,7 +769,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = driver.connect(connection_uri, new Properties());
 
     connection.close();
-    assertThrows(IllegalStateException.class, () -> connection.setAutoCommit(true));
+    assertThrows(SQLException.class, () -> connection.setAutoCommit(true));
   }
 
   @Test
@@ -926,15 +956,14 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testExecuteQueryWithMultipleReturns() throws SQLException {
-    String query = String.format("SELECT * FROM bigquery-public-data.samples.shakespeare LIMIT 1;");
+    String query = String.format("SELECT * FROM UNNEST(GENERATE_ARRAY(1, 1));");
 
     assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.executeQuery(query + query));
   }
 
   @Test
   public void testExecuteUpdateWithSelect() throws SQLException {
-    String selectQuery =
-        String.format("SELECT * FROM bigquery-public-data.samples.shakespeare LIMIT 1;");
+    String selectQuery = String.format("SELECT * FROM UNNEST(GENERATE_ARRAY(1, 1));");
 
     assertThrows(BigQueryJdbcException.class, () -> bigQueryStatement.executeUpdate(selectQuery));
   }
@@ -984,11 +1013,14 @@ public class ITBigQueryJDBCTest extends ITBase {
     String TABLE_NAME = "JDBC_PREPARED_EXECUTE_TABLE_" + randomNumber;
     String createQuery =
         String.format(
-            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER);",
+            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER,"
+                + " `ShortField` INT64, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField`"
+                + " BOOL, `NullField` STRING);",
             DATASET, TABLE_NAME);
     String insertQuery =
         String.format(
-            "INSERT INTO %s.%s (StringField, IntegerField) VALUES (?,?), (?,?), (?,?), (?,?);",
+            "INSERT INTO %s.%s (StringField, IntegerField, ShortField, BytesField, DoubleField,"
+                + " BooleanField, NullField) VALUES (?,?,?,?,?,?,?), (?,?,?,?,?,?,?);",
             DATASET, TABLE_NAME);
     String updateQuery =
         String.format("UPDATE %s.%s SET StringField=? WHERE IntegerField=?", DATASET, TABLE_NAME);
@@ -999,14 +1031,24 @@ public class ITBigQueryJDBCTest extends ITBase {
     assertFalse(createStatus);
 
     PreparedStatement insertStmt = bigQueryConnection.prepareStatement(insertQuery);
+    // Row 1: Testing setString, setInt, setShort, setBytes, setObject, setNull
     insertStmt.setString(1, "String1");
     insertStmt.setInt(2, 111);
-    insertStmt.setString(3, "String2");
-    insertStmt.setInt(4, 222);
-    insertStmt.setString(5, "String3");
-    insertStmt.setInt(6, 333);
-    insertStmt.setString(7, "String4");
-    insertStmt.setInt(8, 444);
+    insertStmt.setShort(3, (short) 12);
+    insertStmt.setBytes(4, new byte[] {0x1, 0x2});
+    insertStmt.setObject(5, 3.14d);
+    insertStmt.setObject(6, true, Types.BOOLEAN);
+    insertStmt.setNull(7, Types.VARCHAR);
+
+    // Row 2: Testing setString, setInt, setShort, setBytes, setObject, setNull with typeName
+    insertStmt.setString(8, "String2");
+    insertStmt.setInt(9, 222);
+    insertStmt.setShort(10, (short) 34);
+    insertStmt.setBytes(11, new byte[] {0x3, 0x4});
+    insertStmt.setObject(12, 6.28d);
+    // calling setObject with null value without Type should now work with inferred Types.
+    insertStmt.setObject(13, null);
+    insertStmt.setNull(14, Types.VARCHAR, "STRING");
 
     boolean insertStatus = insertStmt.execute();
     assertFalse(insertStatus);
@@ -1026,6 +1068,112 @@ public class ITBigQueryJDBCTest extends ITBase {
     updateStmt.setInt(2, 222);
     boolean updateStatus = updateStmt.execute();
     assertFalse(updateStatus);
+
+    boolean dropStatus = bigQueryStatement.execute(dropQuery);
+    assertFalse(dropStatus);
+  }
+
+  @Test
+  public void testPreparedQueryWithExtraPositionalParameterCharacter() throws SQLException {
+    String TABLE_NAME = "JDBC_PREPARED_EXTRA_PARAM_TABLE_" + randomNumber;
+    String createQuery =
+        String.format(
+            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER,"
+                + " `ShortField` INT64, `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField`"
+                + " BOOL, `NullField` STRING);",
+            DATASET, TABLE_NAME);
+    String insertQuery =
+        String.format(
+            "INSERT INTO %s.%s (StringField, IntegerField, ShortField, BytesField, DoubleField,"
+                + " BooleanField, NullField) VALUES (?,?,?,?,?,?,?), (?,?,?,?,?,?,?);",
+            DATASET, TABLE_NAME);
+    String dropQuery = String.format("DROP TABLE %s.%s", DATASET, TABLE_NAME);
+
+    // This query would report an incorrect parameter count if dryRun is not used to infer parameter
+    // count
+    String selectQuery =
+        String.format("SELECT 'Hello, ?World!' AS message, ? FROM %s.%s", DATASET, TABLE_NAME);
+
+    boolean createStatus = bigQueryStatement.execute(createQuery);
+    assertFalse(createStatus);
+
+    PreparedStatement selectStmt = bigQueryConnection.prepareStatement(selectQuery);
+
+    // Tests that parameter Metadata is populated before query execution and setter.
+    ParameterMetaData parameterMetaData = selectStmt.getParameterMetaData();
+    assertNotNull(parameterMetaData);
+    assertEquals(1, parameterMetaData.getParameterCount());
+
+    // Tests that ResultSet Schema is populated before query execution
+    ResultSetMetaData resultSetMetaData = selectStmt.getMetaData();
+    assertEquals("message", resultSetMetaData.getColumnName(1));
+    assertEquals(Types.NVARCHAR, resultSetMetaData.getColumnType(1));
+
+    selectStmt.setString(1, "StringField");
+    ResultSet selectResult2 = selectStmt.executeQuery();
+    assertNotNull(selectResult2);
+
+    // string literal with ? should pass even if there are no parameters.
+    String noParameterQuery =
+        String.format("SELECT 'Hello, ?World!' FROM %s.%s", DATASET, TABLE_NAME);
+
+    PreparedStatement noParameterStmt = bigQueryConnection.prepareStatement(noParameterQuery);
+
+    // Tests that parameter Metadata is populated before query execution and setter.
+    ParameterMetaData noParameterMetaData = noParameterStmt.getParameterMetaData();
+    assertNotNull(noParameterMetaData);
+    assertEquals(0, noParameterMetaData.getParameterCount());
+
+    ResultSet selectResult3 = noParameterStmt.executeQuery();
+
+    boolean dropStatus = bigQueryStatement.execute(dropQuery);
+    assertFalse(dropStatus);
+  }
+
+  @Test
+  public void testPreparedInferredParameterTypes() throws SQLException {
+
+    String TABLE_NAME = "JDBC_PREPARED_PARAMETER_INFER_TABLE_" + randomNumber;
+    String createQuery =
+        String.format(
+            "CREATE OR REPLACE TABLE %s.%s (`StringField` STRING, `IntegerField` INTEGER,"
+                + " `BytesField` BYTES, `DoubleField` FLOAT64, `BooleanField` BOOL, `NumericField`"
+                + " NUMERIC, `BigNumericField` BIGNUMERIC, `DateField` DATE, `TimeField` TIME,"
+                + " `DateTimeField` DATETIME, `TimestampField` TIMESTAMP, `ArrayField`"
+                + " ARRAY<STRING>, `StructField` STRUCT<subField STRING>, `JsonField` JSON,"
+                + " `GeographyField` GEOGRAPHY, `IntervalField` INTERVAL, `RangeField`"
+                + " RANGE<DATE>);",
+            DATASET, TABLE_NAME);
+    String insertQuery =
+        String.format(
+            "INSERT INTO %s.%s (StringField, IntegerField, BytesField, DoubleField, BooleanField,"
+                + " NumericField, BigNumericField, DateField, TimeField, DateTimeField,"
+                + " TimestampField, ArrayField, StructField, JsonField, GeographyField,"
+                + " IntervalField, RangeField) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?);",
+            DATASET, TABLE_NAME);
+
+    String dropQuery = String.format("DROP TABLE %s.%s", DATASET, TABLE_NAME);
+    int[] expectedValues = {
+      -9, -5, -3, 8, 16, 2, 2, 91, 92, 93, 93, 2003, 2002, 1111, 1111, 1111, 1111
+    };
+
+    boolean createStatus = bigQueryStatement.execute(createQuery);
+    assertFalse(createStatus);
+
+    PreparedStatement insertStmt = bigQueryConnection.prepareStatement(insertQuery);
+    ParameterMetaData parameterMetaData = insertStmt.getParameterMetaData();
+    for (int i = 0; i < parameterMetaData.getParameterCount(); i++) {
+      assertEquals(expectedValues[i], parameterMetaData.getParameterType(i + 1));
+    }
+
+    // Testing an Exception is thrown if not all values are set.
+    insertStmt.setString(1, "String1");
+    insertStmt.setInt(2, 111);
+    insertStmt.setObject(4, 1.5);
+    insertStmt.setObject(6, true, Types.BOOLEAN);
+    insertStmt.setNull(7, Types.VARCHAR);
+
+    assertThrows(BigQueryJdbcException.class, insertStmt::execute);
 
     boolean dropStatus = bigQueryStatement.execute(dropQuery);
     assertFalse(dropStatus);
@@ -1085,9 +1233,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   public void testExecuteBatchQueryTypeSelectThrowsUnsupported() throws SQLException {
     Driver driver = BigQueryDriver.getRegisteredDriver();
     Connection connection = driver.connect(connection_uri, new Properties());
-    String query =
-        "SELECT word FROM `bigquery-public-data.samples.shakespeare` WHERE"
-            + " word LIKE 'X%' LIMIT 10";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 10));";
     Statement statement = connection.createStatement();
 
     assertThrows(IllegalArgumentException.class, () -> statement.addBatch(query));
@@ -1258,6 +1404,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testUnsupportedHTAPIFallbacksToStandardQueriesWithRange() throws SQLException {
     String selectQuery = "select * from `DATATYPERANGETEST.RangeIntervalTestTable` LIMIT 5000;";
     String connection_uri =
@@ -1282,6 +1429,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testIntervalDataTypeWithArrowResultSet() throws SQLException {
     String selectQuery =
         "select * from `DATATYPERANGETEST.RangeIntervalTestTable` order by intColumn limit 5000;";
@@ -1298,7 +1446,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Statement statement = connection.createStatement();
 
     ResultSet resultSet = statement.executeQuery(selectQuery);
-    assertTrue(resultSet.getClass().getName().contains("BigQueryArrowResultSet"));
+    assertArrowResultSet(resultSet);
     resultSet.next();
     assertEquals("0-0 10 -12:30:0.0", resultSet.getString("intervalField"));
 
@@ -1307,6 +1455,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testIntervalDataTypeWithJsonResultSet() throws SQLException {
     String selectQuery =
         "select * from `DATATYPERANGETEST.RangeIntervalTestTable` order by intColumn limit 10 ;";
@@ -1332,6 +1481,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testValidLEPEndpointQuery() throws SQLException {
     String DATASET = "JDBC_REGIONAL_DATASET";
     String TABLE_NAME = "REGIONAL_TABLE";
@@ -1364,6 +1514,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testLEPEndpointDataNotFoundThrows() throws SQLException {
     String DATASET = "JDBC_REGIONAL_DATASET";
     String TABLE_NAME = "REGIONAL_TABLE";
@@ -1380,6 +1531,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testValidREPEndpointQuery() throws SQLException {
     String DATASET = "JDBC_REGIONAL_DATASET";
     String TABLE_NAME = "REGIONAL_TABLE";
@@ -1414,7 +1566,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testCloseStatement() throws SQLException {
-    String query = "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 10";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 10))";
     Statement statement = bigQueryConnection.createStatement();
     ResultSet jsonResultSet = statement.executeQuery(query);
     assertEquals(10, resultSetRowCount(jsonResultSet));
@@ -1424,7 +1576,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testCloseableStatementSingleResult() throws SQLException {
-    String query = "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 10";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 10))";
     Statement statement = bigQueryConnection.createStatement();
     statement.closeOnCompletion();
     assertTrue(statement.isCloseOnCompletion());
@@ -1436,7 +1588,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testCloseableStatementMultiResult() throws SQLException {
-    String query = "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 10;";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 10));";
     Statement statement = bigQueryConnection.createStatement();
     statement.closeOnCompletion();
     assertTrue(statement.isCloseOnCompletion());
@@ -1454,7 +1606,7 @@ public class ITBigQueryJDBCTest extends ITBase {
 
   @Test
   public void testCloseableStatementMultiResultExplicitClose() throws SQLException {
-    String query = "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 10;";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 10));";
     Statement statement = bigQueryConnection.createStatement();
     statement.closeOnCompletion();
     assertTrue(statement.isCloseOnCompletion());
@@ -1501,11 +1653,22 @@ public class ITBigQueryJDBCTest extends ITBase {
   @Test
   public void testPreparedStatementSmallSelect() throws SQLException {
     String query =
-        "SELECT * FROM `bigquery-public-data.samples.shakespeare` where corpus=? LIMIT 1000";
+        "SELECT num FROM UNNEST(GENERATE_ARRAY(1, 1000)) AS num WHERE CAST(? AS STRING) = 'hamlet'";
     PreparedStatement preparedStatement = bigQueryConnection.prepareStatement(query);
     preparedStatement.setString(1, "hamlet");
 
+    ParameterMetaData paramMetaData = preparedStatement.getParameterMetaData();
+    assertNotNull(paramMetaData);
+    assertEquals(1, paramMetaData.getParameterCount());
+    assertEquals(Types.NVARCHAR, paramMetaData.getParameterType(1));
+    assertEquals("STRING", paramMetaData.getParameterTypeName(1));
+
     ResultSet jsonResultSet = preparedStatement.executeQuery();
+
+    ResultSetMetaData resultSetMetaData = preparedStatement.getMetaData();
+    if (resultSetMetaData != null) {
+      assertTrue(resultSetMetaData.getColumnCount() > 0);
+    }
 
     int rowCount = resultSetRowCount(jsonResultSet);
     assertEquals(1000, rowCount);
@@ -1623,28 +1786,87 @@ public class ITBigQueryJDBCTest extends ITBase {
 
     bigQueryStatement.execute(String.format(createTableQuery, DATASET, TABLE_NAME1));
 
+    Instant moment = Instant.parse("2025-12-03T12:34:56.123Z");
+    Time noon = Time.valueOf(LocalTime.NOON);
+    Date date = Date.valueOf("2025-12-03");
+
     PreparedStatement insertPs = bigQueryConnection.prepareStatement(insertQuery);
     insertPs.setString(1, "dishwasher");
     insertPs.setInt(2, 1);
-    insertPs.setTimestamp(3, new Timestamp(System.currentTimeMillis()));
-    insertPs.setTime(4, Time.valueOf(LocalTime.NOON));
-    insertPs.setDate(5, Date.valueOf("2025-12-3"));
+    insertPs.setTimestamp(3, Timestamp.from(moment));
+    insertPs.setTime(4, noon);
+    insertPs.setDate(5, date);
 
     int insertStatus = insertPs.executeUpdate();
     assertEquals(1, insertStatus);
 
+    // Test Calendar overloads (setDate, setTime, setTimestamp with Calendar)
+    Calendar utcCal = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
+    insertPs.setString(1, "refrigerator");
+    insertPs.setInt(2, 2);
+    insertPs.setTimestamp(3, Timestamp.from(moment), utcCal);
+    insertPs.setTime(4, noon, utcCal);
+    insertPs.setDate(5, date, utcCal);
+
+    int insertStatus2 = insertPs.executeUpdate();
+    assertEquals(1, insertStatus2);
+
+    // Read the stored values server-side so no driver temporal conversion is involved.
     ResultSet rs =
         bigQueryStatement.executeQuery(
-            String.format("SELECT COUNT(*) AS row_count\n" + "FROM %s.%s", DATASET, TABLE_NAME1));
-    rs.next();
-    assertEquals(1, rs.getInt(1));
+            String.format(
+                "SELECT IntegerField, UNIX_MILLIS(TimestampField), CAST(TimeField AS STRING),"
+                    + " CAST(DateField AS STRING) FROM %s.%s ORDER BY IntegerField",
+                DATASET, TABLE_NAME1));
 
+    assertTrue(rs.next());
+    assertEquals(1, rs.getInt(1));
+    long plainTimestamp = rs.getLong(2);
+    String plainTime = rs.getString(3);
+    String plainDate = rs.getString(4);
+    assertTrue(rs.next());
+    assertEquals(2, rs.getInt(1));
+    long calTimestamp = rs.getLong(2);
+    String calTime = rs.getString(3);
+    String calDate = rs.getString(4);
+    assertFalse(rs.next());
+
+    // Drop before asserting so a failure does not leak the table.
     String dropQuery = String.format("DROP TABLE %s.%s", DATASET, TABLE_NAME1);
     int dropStatus = bigQueryStatement.executeUpdate(dropQuery);
     assertEquals(0, dropStatus);
+
+    assertAll(
+        // Row 1: plain setters.
+        () ->
+            assertEquals(
+                moment.toEpochMilli(), plainTimestamp, "setTimestamp must store the moment"),
+        () -> assertEquals("12:00:00", plainTime, "setTime must send its digits"),
+        () -> assertEquals("2025-12-03", plainDate, "setDate must send its digits"),
+        // Row 2: Calendar setters. The Calendar cannot change a TIMESTAMP moment; for TIME and DATE
+        // it is the zone the value is rendered in.
+        () ->
+            assertEquals(
+                moment.toEpochMilli(), calTimestamp, "setTimestamp(ts, cal) must store the moment"),
+        () ->
+            assertEquals(
+                Instant.ofEpochMilli(noon.getTime())
+                    .atZone(ZoneOffset.UTC)
+                    .format(DateTimeFormatter.ofPattern("HH:mm:ss")),
+                calTime,
+                "setTime(t, cal) must send the time of t in the Calendar's zone"),
+        () ->
+            assertEquals(
+                Instant.ofEpochMilli(date.getTime())
+                    .atZone(ZoneOffset.UTC)
+                    .toLocalDate()
+                    .toString(),
+                calDate,
+                "setDate(d, cal) must send the date of d in the Calendar's zone"));
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testValidDestinationTableSavesQueriesWithLegacySQL() throws SQLException {
     // setup
     String connection_uri =
@@ -1689,6 +1911,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testUseLegacySQLWithLargeResultsNotAllowedQueries() throws SQLException {
     // setup
     String connection_uri =
@@ -1707,6 +1930,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testValidDestinationTableSavesQueriesWithStandardSQL() throws SQLException {
     // setup
     String connection_uri =
@@ -1736,6 +1960,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testDestinationTableAndDestinationDatasetThatDoesNotExistsCreates()
       throws SQLException {
     // setup
@@ -1770,6 +1995,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testUseLegacySQLWithLargeResultsAllowedWithNoDestinationTableDefaults()
       throws SQLException {
     // setup
@@ -1789,6 +2015,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testDestinationTableWithMissingDestinationDatasetDefaults() throws SQLException {
     // setup
     String connection_uri =
@@ -1907,8 +2134,8 @@ public class ITBigQueryJDBCTest extends ITBase {
     }
 
     String expected_range_date = "[2020-01-01, 2020-01-31)";
-    String expected_range_datetime = "[2020-01-01T12:00:00, 2020-01-31T12:00:00)";
-    String expected_range_timestamp = "[1577851200.000000, 1580443200.000000)";
+    String expected_range_datetime = "[2020-01-01 12:00:00.000000, 2020-01-31 12:00:00.000000)";
+    String expected_range_timestamp = "[2020-01-01 04:00:00.000000, 2020-01-31 04:00:00.000000)";
 
     assertThat(numRows).isEqualTo(1);
     assertThat(actual_range_date).isEqualTo(expected_range_date);
@@ -1920,6 +2147,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testRangeDataTypeWithArrowResultSet() throws SQLException {
     String selectQuery =
         "select * from `DATATYPERANGETEST.RangeIntervalTestTable` order by intColumn limit 5000;";
@@ -1936,7 +2164,7 @@ public class ITBigQueryJDBCTest extends ITBase {
     Connection connection = DriverManager.getConnection(connection_uri);
     Statement statement = connection.createStatement();
     ResultSet resultSet = statement.executeQuery(selectQuery);
-    assertTrue(resultSet.getClass().getName().contains("BigQueryArrowResultSet"));
+    assertArrowResultSet(resultSet);
     resultSet.next();
     assertEquals("[2024-07-14, 2024-09-23)", resultSet.getString("rangeField"));
     connection.close();
@@ -2028,7 +2256,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   public void testQueryPropertyTimeZoneQueries() throws SQLException {
     String connection_uri =
         ITBigQueryJDBCTest.connection_uri + "QueryProperties=time_zone=America/New_York;";
-    String query = "SELECT * FROM `bigquery-public-data.samples.shakespeare` LIMIT 180";
+    String query = "SELECT * FROM UNNEST(GENERATE_ARRAY(1, 180))";
     Driver driver = BigQueryDriver.getRegisteredDriver();
     Connection connection = driver.connect(connection_uri, new Properties());
     Statement statement = connection.createStatement();
@@ -2043,6 +2271,22 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  public void testDataSourceEmptyMapSettersPreserveUrlTimeZoneQueryProperty() throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        ITBigQueryJDBCTest.connection_uri + "QueryProperties=time_zone=America/New_York;");
+    dataSource.setQueryProperties(Collections.emptyMap());
+
+    try (Connection connection = dataSource.getConnection();
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery("SELECT @@time_zone")) {
+      assertTrue(resultSet.next());
+      assertEquals("America/New_York", resultSet.getString(1));
+    }
+  }
+
+  @Test
+  @Tag("disable_universe_domain")
   public void testQueryPropertySessionIdSetsStatementSession()
       throws SQLException, InterruptedException {
     String sessionId = getSessionId();
@@ -2069,9 +2313,12 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testEncryptedTableWithKmsQueries() throws SQLException {
     // setup
-    String KMSKeyName = requireEnvVar("KMS_RESOURCE_PATH");
+    org.junit.jupiter.api.Assumptions.assumeTrue(
+        System.getenv("KMS_RESOURCE_PATH") != null, "KMS_RESOURCE_PATH is missing");
+    String KMSKeyName = System.getenv("KMS_RESOURCE_PATH");
     String connection_uri = ITBigQueryJDBCTest.connection_uri + "KMSKeyName=" + KMSKeyName + ";";
     String selectQuery = "SELECT * FROM `JDBC_INTEGRATION_DATASET.KMS_Test_table`;";
     Driver driver = BigQueryDriver.getRegisteredDriver();
@@ -2089,8 +2336,11 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testIncorrectKmsThrows() throws SQLException {
-    String KMSKeyName = requireEnvVar("KMS_RESOURCE_PATH");
+    org.junit.jupiter.api.Assumptions.assumeTrue(
+        System.getenv("KMS_RESOURCE_PATH") != null, "KMS_RESOURCE_PATH is missing");
+    String KMSKeyName = System.getenv("KMS_RESOURCE_PATH");
     String connection_uri = ITBigQueryJDBCTest.connection_uri + "KMSKeyName=" + KMSKeyName + ";";
     String selectQuery =
         "INSERT INTO `bigquery-devtools-drivers.JDBC_INTEGRATION_DATASET.No_KMS_Test_table` (id,"
@@ -2105,6 +2355,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testQueryPropertyServiceAccountFollowsIamPermission() throws SQLException {
     final String SERVICE_ACCOUNT_EMAIL = requireEnvVar("SA_EMAIL");
     String connection_uri =
@@ -2126,6 +2377,7 @@ public class ITBigQueryJDBCTest extends ITBase {
   }
 
   @Test
+  @Tag("disable_universe_domain")
   public void testValidLegacySQLStatement() throws SQLException {
     String legacyJoinQuery =
         "SELECT\n"
@@ -2452,8 +2704,57 @@ public class ITBigQueryJDBCTest extends ITBase {
     }
   }
 
+  private void validateNull(
+      String method,
+      BiFunction<ResultSet, Integer, Object> getter,
+      ImmutableMap<String, Object> expectedResult,
+      Object expectedDefaultValue)
+      throws Exception {
+
+    try (Connection connection = DriverManager.getConnection(connection_uri);
+        Connection connectionHTAPI =
+            DriverManager.getConnection(
+                connection_uri
+                    + ";HighThroughputMinTableSize=0;HighThroughputActivationRatio=0;EnableHighThroughputAPI=1;");
+        Statement statement = connection.createStatement();
+        Statement statementHTAPI = connectionHTAPI.createStatement()) {
+
+      String query =
+          String.format(
+              "SELECT * FROM `%s.%s.all_bq_types` WHERE stringField is null", PROJECT_ID, DATASET);
+      ResultSet resultSetRegular = statement.executeQuery(query);
+      ResultSet resultSetArrow = statementHTAPI.executeQuery(query);
+      resultSetRegular.next();
+      resultSetArrow.next();
+
+      for (int i = 1; i <= resultSetRegular.getMetaData().getColumnCount(); i++) {
+        String columnName = resultSetRegular.getMetaData().getColumnName(i);
+        if (!columnName.contains("array") && expectedResult.containsKey(columnName)) {
+          String regularApiLabel =
+              String.format(
+                  "[Method: %s] [Column: %s] [API: Regular] [Null Scenario]", method, columnName);
+          String htapiApiLabel =
+              String.format(
+                  "[Method: %s] [Column: %s] [API: HTAPI] [Null Scenario]", method, columnName);
+
+          assertEquals(expectedDefaultValue, getter.apply(resultSetRegular, i), regularApiLabel);
+          assertTrue(resultSetRegular.wasNull(), regularApiLabel + " wasNull should be true");
+
+          assertEquals(expectedDefaultValue, getter.apply(resultSetArrow, i), htapiApiLabel);
+          assertTrue(resultSetArrow.wasNull(), htapiApiLabel + " wasNull should be true");
+        }
+      }
+    }
+  }
+
   @Test
   public void validateGetString() throws Exception {
+    DateTimeFormatter timestampFormatter =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSSSSS");
+    String expectedTimestampString =
+        timestampFormatter.format(
+            Instant.parse("2023-07-28T12:30:00Z").atZone(ZoneOffset.UTC).toLocalDateTime());
+
     final ImmutableMap<String, Object> stringResults =
         new ImmutableMap.Builder<String, Object>()
             .put("stringField", "StringValue")
@@ -2463,14 +2764,15 @@ public class ITBigQueryJDBCTest extends ITBase {
             .put("numericField", "12345.67")
             .put("bigNumericField", "98765432109876543210.123456789")
             .put("booleanField", "true")
-            .put("timestampFiled", "2023-07-28 12:30:00.000000")
+            .put("timestampFiled", expectedTimestampString)
             .put("dateField", "2023-07-28")
-            .put("timeField", "12:30:00.000")
+            .put("timeField", "12:30:00")
+            .put("timeMicrosField", "12:30:00.123456")
             .put("dateTimeField", "2023-07-28 12:30:00.000000")
             .put("geographyField", "POINT(-74.006 40.7128)")
             .put(
                 "recordField",
-                "{\"name\":\"NameValue\",\"recordNested\":{\"lastName\":\"LastNameValue\"}}")
+                "{\"name\":\"NameValue\",\"timeVal\":\"12:30:00.123456\",\"recordNested\":{\"lastName\":\"LastNameValue\"}}")
             .put("rangeField", "[2023-01-01, 2023-12-01)")
             .put("jsonField", "{\"key\":\"value\"}")
             .put("arrayString", "[abc, def, ghi]")
@@ -2482,7 +2784,7 @@ public class ITBigQueryJDBCTest extends ITBase {
             .put("arrayBoolean", "[true, false]")
             .put("arrayTimestamp", "[2023-01-01 01:00:00.0, 2023-01-01 02:00:00.0]")
             .put("arrayDate", "[2023-01-01, 2023-01-02]")
-            .put("arrayTime", "[01:00:00, 02:00:00]")
+            .put("arrayTime", "[01:00:00, 02:00:00.123456]")
             .put("arrayDatetime", "[2023-01-01 01:00:00.0, 2023-01-01 02:00:00.0]")
             .put("arrayGeography", "[POINT(1 1), POINT(2 2)]")
             .put("arrayRange", "[[2023-01-01, 2023-01-03), [2023-01-04, 2023-01-06)]")
@@ -2498,6 +2800,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getString", getter, stringResults);
+    validateNull("getString", getter, stringResults, null);
   }
 
   @Test
@@ -2518,6 +2821,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getInt", getter, result);
+    validateNull("getInt", getter, result, 0);
   }
 
   @Test
@@ -2538,6 +2842,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getLong", getter, result);
+    validateNull("getLong", getter, result, 0L);
   }
 
   @Test
@@ -2560,6 +2865,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getBool", getter, result);
+    validateNull("getBool", getter, result, false);
   }
 
   @Test
@@ -2581,6 +2887,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getFloat", getter, result);
+    validateNull("getFloat", getter, result, 0.0f);
   }
 
   @Test
@@ -2602,6 +2909,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getDouble", getter, result);
+    validateNull("getDouble", getter, result, 0.0d);
   }
 
   @Test
@@ -2622,15 +2930,19 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getShort", getter, result);
+    validateNull("getShort", getter, result, (short) 0);
   }
 
   @Test
   public void validateGetTime() throws Exception {
+    LocalTime expectedTimestampLocalTime =
+        Instant.parse("2023-07-28T12:30:00Z").atZone(ZoneId.systemDefault()).toLocalTime();
     final ImmutableMap<String, Object> result =
         new ImmutableMap.Builder<String, Object>()
             .put("timeField", Time.valueOf("12:30:00"))
+            .put("timeMicrosField", new Time(Time.valueOf("12:30:00").getTime() + 123))
             .put("dateTimeField", Time.valueOf("12:30:00"))
-            .put("timestampFiled", Time.valueOf("12:30:00"))
+            .put("timestampFiled", Time.valueOf(expectedTimestampLocalTime))
             .build();
     BiFunction<ResultSet, Integer, Object> getter =
         (s, i) -> {
@@ -2641,15 +2953,18 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getTime", getter, result);
+    validateNull("getTime", getter, result, null);
   }
 
   @Test
   public void validateGetDate() throws Exception {
+    LocalDate expectedTimestampLocalDate =
+        Instant.parse("2023-07-28T12:30:00Z").atZone(ZoneId.systemDefault()).toLocalDate();
     final ImmutableMap<String, Object> result =
         new ImmutableMap.Builder<String, Object>()
             .put("dateField", Date.valueOf("2023-07-28"))
             .put("dateTimeField", Date.valueOf("2023-07-28"))
-            .put("timestampFiled", Date.valueOf("2023-07-28"))
+            .put("timestampFiled", Date.valueOf(expectedTimestampLocalDate))
             .build();
     BiFunction<ResultSet, Integer, Object> getter =
         (s, i) -> {
@@ -2660,6 +2975,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getDate", getter, result);
+    validateNull("getDate", getter, result, null);
   }
 
   @Test
@@ -2667,9 +2983,10 @@ public class ITBigQueryJDBCTest extends ITBase {
     final ImmutableMap<String, Object> result =
         new ImmutableMap.Builder<String, Object>()
             .put("timeField", Timestamp.valueOf("1970-01-01 12:30:00"))
+            .put("timeMicrosField", Timestamp.valueOf("1970-01-01 12:30:00.123"))
             .put("dateField", Timestamp.valueOf("2023-07-28 00:00:00"))
             .put("dateTimeField", Timestamp.valueOf("2023-07-28 12:30:00"))
-            .put("timestampFiled", Timestamp.valueOf("2023-07-28 12:30:00"))
+            .put("timestampFiled", Timestamp.from(Instant.parse("2023-07-28T12:30:00Z")))
             .build();
     BiFunction<ResultSet, Integer, Object> getter =
         (s, i) -> {
@@ -2680,6 +2997,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getTimestamp", getter, result);
+    validateNull("getTimestamp", getter, result, null);
   }
 
   @Test
@@ -2699,6 +3017,7 @@ public class ITBigQueryJDBCTest extends ITBase {
           }
         };
     validate("getByte", getter, result);
+    validateNull("getByte", getter, result, (byte) 0);
   }
 
   @Test
@@ -2768,8 +3087,10 @@ public class ITBigQueryJDBCTest extends ITBase {
       java.util.logging.Logger bqLogger =
           java.util.logging.Logger.getLogger("com.google.cloud.bigquery");
       for (java.util.logging.Handler h : bqLogger.getHandlers()) {
-        h.close();
-        bqLogger.removeHandler(h);
+        if (!(h instanceof OpenTelemetryJulHandler)) {
+          h.close();
+          bqLogger.removeHandler(h);
+        }
       }
 
       // Verify physical connection-specific log file creation
@@ -2805,6 +3126,184 @@ public class ITBigQueryJDBCTest extends ITBase {
           f.delete();
         }
       }
+    }
+  }
+
+  @Test
+  public void testExternalJulHandlerAndRuntimeOtelLoggingE2E(@TempDir Path tempDir)
+      throws Exception {
+    Logger parent = DriverManager.getDriver(connection_uri).getParentLogger();
+    Level originalLevel = parent.getLevel();
+    boolean originalUseParentHandlers = parent.getUseParentHandlers();
+    Path unusedLogDir = tempDir.resolve("unused-logs");
+    String urlWithLogPath = connection_uri + "LogPath=" + unusedLogDir + ";";
+
+    List<LogRecord> julRecords = new CopyOnWriteArrayList<>();
+    Handler externalHandler =
+        new Handler() {
+          @Override
+          public void publish(LogRecord record) {
+            julRecords.add(record);
+          }
+
+          @Override
+          public void flush() {}
+
+          @Override
+          public void close() {}
+        };
+    externalHandler.setLevel(Level.ALL);
+
+    InMemoryLogRecordExporter otelLogExporter = InMemoryLogRecordExporter.create();
+    try (SdkLoggerProvider loggerProvider =
+        SdkLoggerProvider.builder()
+            .addLogRecordProcessor(SimpleLogRecordProcessor.create(otelLogExporter))
+            .build()) {
+      OpenTelemetrySdk otelSdk =
+          OpenTelemetrySdk.builder().setLoggerProvider(loggerProvider).build();
+
+      // 1. External JUL handler + LogPath with omitted LogLevel must not create disk log files
+      // while still delivering driver logs to the external handler.
+      parent.setLevel(null);
+      parent.addHandler(externalHandler);
+      try (Connection conn = DriverManager.getConnection(urlWithLogPath);
+          Statement stmt = conn.createStatement();
+          ResultSet rs = stmt.executeQuery("SELECT 1")) {
+        assertTrue(rs.next());
+        assertEquals(1, rs.getInt(1));
+      }
+      assertTrue(
+          julRecords.stream()
+              .anyMatch(r -> r.getMessage() != null && r.getMessage().contains("Driver info :")),
+          "External JUL handler should receive driver logs");
+      assertFalse(Files.exists(unusedLogDir), "Omitted LogLevel must not create disk log files");
+
+      // 2. Runtime Logger.setLevel(...) with customOpenTelemetry and omitted LogLevel exports live
+      // query logs to OTel without creating disk logs, and lowering back to OFF stops export.
+      parent.removeHandler(externalHandler);
+      parent.setLevel(null);
+      DataSource ds = DataSource.fromUrl(urlWithLogPath);
+      ds.setCustomOpenTelemetry(otelSdk);
+      try (Connection conn = ds.getConnection();
+          Statement stmt = conn.createStatement()) {
+        assertTrue(otelLogExporter.getFinishedLogRecordItems().isEmpty());
+
+        parent.setLevel(Level.FINE);
+        try (ResultSet rs = stmt.executeQuery("SELECT 1")) {
+          assertTrue(rs.next());
+          assertEquals(1, rs.getInt(1));
+        }
+        assertFalse(
+            otelLogExporter.getFinishedLogRecordItems().isEmpty(),
+            "Runtime setLevel(FINE) should export query logs to OpenTelemetry");
+        assertFalse(Files.exists(unusedLogDir), "Runtime setLevel must not create disk log files");
+
+        parent.setLevel(Level.OFF);
+        int countAtOff = otelLogExporter.getFinishedLogRecordItems().size();
+        try (ResultSet rs = stmt.executeQuery("SELECT 1")) {
+          assertTrue(rs.next());
+        }
+        assertEquals(countAtOff, otelLogExporter.getFinishedLogRecordItems().size());
+      }
+    } finally {
+      parent.removeHandler(externalHandler);
+      parent.setUseParentHandlers(originalUseParentHandlers);
+      parent.setLevel(originalLevel);
+    }
+  }
+
+  @Test
+  public void testSessionAbortedOnConnectionClose() throws SQLException, InterruptedException {
+    String sessionId;
+    try (Connection connection = DriverManager.getConnection(session_enabled_connection_uri)) {
+      try (Statement statement = connection.createStatement()) {
+        statement.execute("CREATE TEMP TABLE session_temp_table (id INT64);");
+      }
+      BigQueryConnection bqConn = connection.unwrap(BigQueryConnection.class);
+      assertNotNull(bqConn.getSessionInfoConnectionProperty());
+      sessionId = bqConn.getSessionInfoConnectionProperty().getValue();
+      assertNotNull(sessionId);
+    }
+
+    // After connection is closed, the session is aborted on the BigQuery server.
+    // Attaching to the same session_id in a new connection should fail when running a query.
+    // CI has observed the first query after close() still succeeding on the session, so poll with
+    // a deadline. The test still fails if the session remains usable for the whole deadline.
+    String urlWithAbortedSession =
+        connection_uri + "EnableSession=1;QueryProperties=session_id=" + sessionId + ";";
+    long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(60);
+    boolean sessionUnusable = false;
+    try (Connection newConnection = DriverManager.getConnection(urlWithAbortedSession)) {
+      while (!sessionUnusable && System.nanoTime() < deadline) {
+        try (Statement statement = newConnection.createStatement()) {
+          statement.execute("SELECT * FROM session_temp_table;");
+        } catch (SQLException expected) {
+          sessionUnusable = true;
+        }
+        if (!sessionUnusable) {
+          Thread.sleep(2000);
+        }
+      }
+    }
+    assertTrue(sessionUnusable, "Session " + sessionId + " was still usable 60s after close()");
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"", FORCE_READ_API_PROPERTIES})
+  public void testStructWithNestedArraysValidJson(String extraProps) throws SQLException {
+    String sql =
+        "SELECT STRUCT("
+            + "1 AS id, "
+            + "['hello', 'world'] AS str_arr, "
+            + "[DATE '2026-01-01', DATE '2026-01-02'] AS date_arr, "
+            + "[TIME '12:34:56.789012'] AS time_arr, "
+            + "[TIMESTAMP '2026-01-01 00:00:00 UTC'] AS ts_arr, "
+            + "[b'abc', b'def'] AS bytes_arr"
+            + ") AS s_nested_arrays";
+
+    String expectedJson =
+        "{\"id\":1,"
+            + "\"str_arr\":[\"hello\",\"world\"],"
+            + "\"date_arr\":[\"2026-01-01\",\"2026-01-02\"],"
+            + "\"time_arr\":[\"12:34:56.789012\"],"
+            + "\"ts_arr\":[\"2026-01-01 00:00:00.0\"],"
+            + "\"bytes_arr\":[\"YWJj\",\"ZGVm\"]}";
+
+    try (Connection conn = DriverManager.getConnection(connection_uri + extraProps);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(sql)) {
+      assertTrue(rs.next());
+      assertEquals(expectedJson, rs.getString("s_nested_arrays"));
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"", FORCE_READ_API_PROPERTIES + "MaxResults=1;"})
+  public void testRangeBoundsFormatIdenticallyOnRestAndArrow(String extraProps)
+      throws SQLException {
+    String sql =
+        "SELECT"
+            + " RANGE(DATE '2026-01-01', DATE '2026-12-31') AS r_date,"
+            + " RANGE(DATETIME '2026-01-01 00:00:00', DATETIME '2026-12-31 23:59:59') AS r_dt,"
+            + " RANGE(TIMESTAMP '2026-01-01 00:00:00 UTC', CAST(NULL AS TIMESTAMP)) AS r_ts,"
+            + " [RANGE(TIMESTAMP '2026-01-01 00:00:00 UTC', TIMESTAMP '2026-12-31 23:59:59 UTC')]"
+            + " AS r_ts_arr,"
+            + " STRUCT(RANGE(DATETIME '2026-01-01 00:00:00', DATETIME '2026-12-31 23:59:59') AS r)"
+            + " AS s"
+            + " FROM UNNEST([1, 2, 3])";
+
+    try (Connection conn = DriverManager.getConnection(connection_uri + extraProps);
+        Statement stmt = conn.createStatement();
+        ResultSet rs = stmt.executeQuery(sql)) {
+      assertEquals(
+          !extraProps.isEmpty(), rs.getClass().getName().contains("BigQueryArrowResultSet"));
+      assertTrue(rs.next());
+      String fullRange = "[2026-01-01 00:00:00.000000, 2026-12-31 23:59:59.000000)";
+      assertEquals("[2026-01-01, 2026-12-31)", rs.getString("r_date"));
+      assertEquals(fullRange, rs.getString("r_dt"));
+      assertEquals("[2026-01-01 00:00:00.000000, UNBOUNDED)", rs.getString("r_ts"));
+      assertArrayEquals(new Object[] {fullRange}, (Object[]) rs.getArray("r_ts_arr").getArray());
+      assertArrayEquals(new Object[] {fullRange}, ((Struct) rs.getObject("s")).getAttributes());
     }
   }
 }

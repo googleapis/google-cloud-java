@@ -39,6 +39,7 @@ import io.opentelemetry.api.OpenTelemetry;
 import java.time.Duration;
 import java.util.Collections;
 import java.util.Map;
+import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -71,6 +72,11 @@ public final class BatchClientImplTest {
     SpannerOptions.enableOpenTelemetryTraces();
   }
 
+  @AfterClass
+  public static void resetOpenTelemetry() {
+    SpannerOptions.resetActiveTracingFramework();
+  }
+
   @SuppressWarnings("unchecked")
   @Before
   public void setUp() {
@@ -84,6 +90,7 @@ public final class BatchClientImplTest {
     when(spannerOptions.getSpannerRpcV1()).thenReturn(gapicRpc);
     when(spannerOptions.getSessionLabels()).thenReturn(Collections.emptyMap());
     when(spannerOptions.getOpenTelemetry()).thenReturn(OpenTelemetry.noop());
+    when(spannerOptions.getTracingOpenTelemetry()).thenReturn(OpenTelemetry.noop());
     GrpcTransportOptions transportOptions = mock(GrpcTransportOptions.class);
     when(transportOptions.getExecutorFactory()).thenReturn(mock(ExecutorFactory.class));
     when(spannerOptions.getTransportOptions()).thenReturn(transportOptions);

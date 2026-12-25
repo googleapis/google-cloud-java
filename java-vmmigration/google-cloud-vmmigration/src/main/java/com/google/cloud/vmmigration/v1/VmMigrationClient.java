@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,7 +57,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
  *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
  *   Source response = vmMigrationClient.getSource(name);
@@ -120,7 +121,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createSourceAsync(CreateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSourceAsync(LocationName parent, Source source, String sourceId)
  *           <li><p> createSourceAsync(String parent, Source source, String sourceId)
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateSourceAsync(UpdateSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSourceAsync(Source source, FieldMask updateMask)
  *      </ul>
@@ -159,7 +160,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteSourceAsync(DeleteSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSourceAsync(SourceName name)
  *           <li><p> deleteSourceAsync(String name)
@@ -257,7 +258,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createUtilizationReportAsync(CreateUtilizationReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createUtilizationReportAsync(SourceName parent, UtilizationReport utilizationReport, String utilizationReportId)
  *           <li><p> createUtilizationReportAsync(String parent, UtilizationReport utilizationReport, String utilizationReportId)
@@ -277,7 +278,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteUtilizationReportAsync(DeleteUtilizationReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteUtilizationReportAsync(UtilizationReportName name)
  *           <li><p> deleteUtilizationReportAsync(String name)
@@ -336,7 +337,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDatacenterConnectorAsync(CreateDatacenterConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatacenterConnectorAsync(SourceName parent, DatacenterConnector datacenterConnector, String datacenterConnectorId)
  *           <li><p> createDatacenterConnectorAsync(String parent, DatacenterConnector datacenterConnector, String datacenterConnectorId)
@@ -356,7 +357,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDatacenterConnectorAsync(DeleteDatacenterConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatacenterConnectorAsync(DatacenterConnectorName name)
  *           <li><p> deleteDatacenterConnectorAsync(String name)
@@ -391,7 +392,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMigratingVmAsync(CreateMigratingVmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMigratingVmAsync(SourceName parent, MigratingVm migratingVm, String migratingVmId)
  *           <li><p> createMigratingVmAsync(String parent, MigratingVm migratingVm, String migratingVmId)
@@ -450,7 +451,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateMigratingVmAsync(UpdateMigratingVmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateMigratingVmAsync(MigratingVm migratingVm, FieldMask updateMask)
  *      </ul>
@@ -469,7 +470,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMigratingVmAsync(DeleteMigratingVmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMigratingVmAsync(MigratingVmName name)
  *           <li><p> deleteMigratingVmAsync(String name)
@@ -489,7 +490,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> startMigrationAsync(StartMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startMigrationAsync(MigratingVmName migratingVm)
  *           <li><p> startMigrationAsync(String migratingVm)
@@ -539,7 +540,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> finalizeMigrationAsync(FinalizeMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> finalizeMigrationAsync(MigratingVmName migratingVm)
  *           <li><p> finalizeMigrationAsync(String migratingVm)
@@ -574,7 +575,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCloneJobAsync(CreateCloneJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCloneJobAsync(MigratingVmName parent, CloneJob cloneJob, String cloneJobId)
  *           <li><p> createCloneJobAsync(String parent, CloneJob cloneJob, String cloneJobId)
@@ -594,7 +595,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> cancelCloneJobAsync(CancelCloneJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelCloneJobAsync(CloneJobName name)
  *           <li><p> cancelCloneJobAsync(String name)
@@ -653,7 +654,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createCutoverJobAsync(CreateCutoverJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCutoverJobAsync(MigratingVmName parent, CutoverJob cutoverJob, String cutoverJobId)
  *           <li><p> createCutoverJobAsync(String parent, CutoverJob cutoverJob, String cutoverJobId)
@@ -673,7 +674,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> cancelCutoverJobAsync(CancelCutoverJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelCutoverJobAsync(CutoverJobName name)
  *           <li><p> cancelCutoverJobAsync(String name)
@@ -771,7 +772,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createGroupAsync(CreateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGroupAsync(LocationName parent, Group group, String groupId)
  *           <li><p> createGroupAsync(String parent, Group group, String groupId)
@@ -791,7 +792,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateGroupAsync(UpdateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGroupAsync(Group group, FieldMask updateMask)
  *      </ul>
@@ -810,7 +811,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteGroupAsync(DeleteGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGroupAsync(GroupName name)
  *           <li><p> deleteGroupAsync(String name)
@@ -830,7 +831,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> addGroupMigrationAsync(AddGroupMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addGroupMigrationAsync(GroupName group)
  *           <li><p> addGroupMigrationAsync(String group)
@@ -850,7 +851,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> removeGroupMigrationAsync(RemoveGroupMigrationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeGroupMigrationAsync(GroupName group)
  *           <li><p> removeGroupMigrationAsync(String group)
@@ -912,7 +913,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createTargetProjectAsync(CreateTargetProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createTargetProjectAsync(LocationName parent, TargetProject targetProject, String targetProjectId)
  *           <li><p> createTargetProjectAsync(String parent, TargetProject targetProject, String targetProjectId)
@@ -933,7 +934,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateTargetProjectAsync(UpdateTargetProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateTargetProjectAsync(TargetProject targetProject, FieldMask updateMask)
  *      </ul>
@@ -953,7 +954,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteTargetProjectAsync(DeleteTargetProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteTargetProjectAsync(TargetProjectName name)
  *           <li><p> deleteTargetProjectAsync(String name)
@@ -1051,7 +1052,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createImageImportAsync(CreateImageImportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createImageImportAsync(LocationName parent, ImageImport imageImport, String imageImportId)
  *           <li><p> createImageImportAsync(String parent, ImageImport imageImport, String imageImportId)
@@ -1071,7 +1072,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteImageImportAsync(DeleteImageImportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteImageImportAsync(ImageImportName name)
  *           <li><p> deleteImageImportAsync(String name)
@@ -1130,7 +1131,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> cancelImageImportJobAsync(CancelImageImportJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelImageImportJobAsync(ImageImportJobName name)
  *           <li><p> cancelImageImportJobAsync(String name)
@@ -1150,7 +1151,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createDiskMigrationJobAsync(CreateDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDiskMigrationJobAsync(SourceName parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId)
  *           <li><p> createDiskMigrationJobAsync(String parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId)
@@ -1209,7 +1210,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> updateDiskMigrationJobAsync(UpdateDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDiskMigrationJobAsync(DiskMigrationJob diskMigrationJob, FieldMask updateMask)
  *      </ul>
@@ -1228,7 +1229,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteDiskMigrationJobAsync(DeleteDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDiskMigrationJobAsync(DiskMigrationJobName name)
  *           <li><p> deleteDiskMigrationJobAsync(String name)
@@ -1248,7 +1249,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> runDiskMigrationJobAsync(RunDiskMigrationJobRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runDiskMigrationJobAsync(DiskMigrationJobName name)
  *           <li><p> runDiskMigrationJobAsync(String name)
@@ -1309,8 +1310,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VmMigrationSettings to
  * create(). For example:
@@ -1322,12 +1324,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VmMigrationSettings vmMigrationSettings =
  *     VmMigrationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmMigrationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1337,10 +1342,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VmMigrationSettings vmMigrationSettings =
  *     VmMigrationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmMigrationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1351,9 +1359,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * VmMigrationSettings vmMigrationSettings = VmMigrationSettings.newHttpJsonBuilder().build();
  * VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vmMigrationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1361,7 +1371,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class VmMigrationClient implements BackgroundResource {
-  private final VmMigrationSettings settings;
+  private final @Nullable VmMigrationSettings settings;
   private final VmMigrationStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -1408,7 +1418,7 @@ public class VmMigrationClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final VmMigrationSettings getSettings() {
+  public final @Nullable VmMigrationSettings getSettings() {
     return settings;
   }
 
@@ -1444,7 +1454,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Source element : vmMigrationClient.listSources(parent).iterateAll()) {
@@ -1456,7 +1466,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of sources.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListSourcesPagedResponse listSources(LocationName parent) {
+  public final ListSourcesPagedResponse listSources(@Nullable LocationName parent) {
     ListSourcesRequest request =
         ListSourcesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1475,7 +1485,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Source element : vmMigrationClient.listSources(parent).iterateAll()) {
@@ -1503,7 +1513,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -1537,7 +1547,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -1562,7 +1572,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Sources in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists Sources in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1571,7 +1588,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListSourcesRequest request =
    *       ListSourcesRequest.newBuilder()
@@ -1611,7 +1628,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   Source response = vmMigrationClient.getSource(name);
@@ -1621,7 +1638,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The Source name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Source getSource(SourceName name) {
+  public final Source getSource(@Nullable SourceName name) {
     GetSourceRequest request =
         GetSourceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getSource(request);
@@ -1638,7 +1655,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   Source response = vmMigrationClient.getSource(name);
@@ -1664,7 +1681,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -1683,7 +1700,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single Source.
    *
    * <p>Sample code:
    *
@@ -1692,7 +1715,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetSourceRequest request =
    *       GetSourceRequest.newBuilder()
@@ -1712,6 +1735,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new Source in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1719,7 +1752,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Source source = Source.newBuilder().build();
@@ -1731,10 +1764,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Source's parent.
    * @param source Required. The create request body.
    * @param sourceId Required. The source identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> createSourceAsync(
-      LocationName parent, Source source, String sourceId) {
+      @Nullable LocationName parent, Source source, String sourceId) {
     CreateSourceRequest request =
         CreateSourceRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1748,6 +1780,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new Source in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1755,7 +1797,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Source source = Source.newBuilder().build();
@@ -1767,7 +1809,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Source's parent.
    * @param source Required. The create request body.
    * @param sourceId Required. The source identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> createSourceAsync(
       String parent, Source source, String sourceId) {
@@ -1784,6 +1825,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new Source in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1791,7 +1842,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -1805,7 +1856,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> createSourceAsync(
       CreateSourceRequest request) {
@@ -1814,7 +1864,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Source in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Source in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1823,7 +1882,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -1846,7 +1905,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Source in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSourceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new Source in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1855,7 +1922,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateSourceRequest request =
    *       CreateSourceRequest.newBuilder()
@@ -1878,6 +1945,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1885,7 +1962,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   Source source = Source.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1898,7 +1975,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> updateSourceAsync(
       Source source, FieldMask updateMask) {
@@ -1911,6 +1987,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1918,7 +2004,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -1931,7 +2017,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Source, OperationMetadata> updateSourceAsync(
       UpdateSourceRequest request) {
@@ -1940,7 +2025,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Source.
    *
    * <p>Sample code:
    *
@@ -1949,7 +2043,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -1971,7 +2065,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSourceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Updates the parameters of a single Source.
    *
    * <p>Sample code:
    *
@@ -1980,7 +2082,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateSourceRequest request =
    *       UpdateSourceRequest.newBuilder()
@@ -2002,6 +2104,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2009,7 +2121,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   vmMigrationClient.deleteSourceAsync(name).get();
@@ -2017,9 +2129,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The Source name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(SourceName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(
+      @Nullable SourceName name) {
     DeleteSourceRequest request =
         DeleteSourceRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteSourceAsync(request);
@@ -2029,6 +2141,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2036,7 +2158,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   vmMigrationClient.deleteSourceAsync(name).get();
@@ -2044,7 +2166,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The Source name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(String name) {
     DeleteSourceRequest request = DeleteSourceRequest.newBuilder().setName(name).build();
@@ -2055,6 +2176,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2062,7 +2193,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -2074,7 +2205,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteSourceAsync(
       DeleteSourceRequest request) {
@@ -2083,7 +2213,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSourceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Source.
    *
    * <p>Sample code:
    *
@@ -2092,7 +2231,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -2113,7 +2252,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSourceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single Source.
    *
    * <p>Sample code:
    *
@@ -2122,7 +2269,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteSourceRequest request =
    *       DeleteSourceRequest.newBuilder()
@@ -2153,7 +2300,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   FetchInventoryResponse response = vmMigrationClient.fetchInventory(source);
@@ -2163,7 +2310,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param source Required. The name of the Source.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final FetchInventoryResponse fetchInventory(SourceName source) {
+  public final FetchInventoryResponse fetchInventory(@Nullable SourceName source) {
     FetchInventoryRequest request =
         FetchInventoryRequest.newBuilder()
             .setSource(source == null ? null : source.toString())
@@ -2185,7 +2332,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   FetchInventoryResponse response = vmMigrationClient.fetchInventory(source);
@@ -2214,7 +2361,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchInventoryRequest request =
    *       FetchInventoryRequest.newBuilder()
@@ -2234,8 +2381,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List remote source's inventory of VMs. The remote source is the onprem vCenter (remote in the
-   * sense it's not in Compute Engine). The inventory describes the list of existing VMs in that
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchInventory(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>List remote source's inventory of VMs. The remote source is the onprem vCenter (remote in
+   * the sense it's not in Compute Engine). The inventory describes the list of existing VMs in that
    * source. Note that this operation lists the VMs on the remote source, as opposed to listing the
    * MigratingVms resources in the vmmigration service.
    *
@@ -2246,7 +2399,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchInventoryRequest request =
    *       FetchInventoryRequest.newBuilder()
@@ -2279,7 +2432,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   FetchStorageInventoryRequest.StorageType type =
@@ -2296,7 +2449,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final FetchStorageInventoryPagedResponse fetchStorageInventory(
-      SourceName source, FetchStorageInventoryRequest.StorageType type) {
+      @Nullable SourceName source, FetchStorageInventoryRequest.StorageType type) {
     FetchStorageInventoryRequest request =
         FetchStorageInventoryRequest.newBuilder()
             .setSource(source == null ? null : source.toString())
@@ -2319,7 +2472,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String source = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   FetchStorageInventoryRequest.StorageType type =
@@ -2356,7 +2509,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchStorageInventoryRequest request =
    *       FetchStorageInventoryRequest.newBuilder()
@@ -2394,7 +2547,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchStorageInventoryRequest request =
    *       FetchStorageInventoryRequest.newBuilder()
@@ -2419,9 +2572,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List remote source's inventory of storage resources. The remote source is another cloud vendor
-   * (e.g. AWS, Azure). The inventory describes the list of existing storage resources in that
-   * source. Note that this operation lists the resources on the remote source, as opposed to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchStorageInventory(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>List remote source's inventory of storage resources. The remote source is another cloud
+   * vendor (e.g. AWS, Azure). The inventory describes the list of existing storage resources in
+   * that source. Note that this operation lists the resources on the remote source, as opposed to
    * listing the MigratingVms resources in the vmmigration service.
    *
    * <p>Sample code:
@@ -2431,7 +2591,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FetchStorageInventoryRequest request =
    *       FetchStorageInventoryRequest.newBuilder()
@@ -2472,7 +2632,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (UtilizationReport element :
@@ -2485,7 +2645,8 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Utilization Reports parent.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListUtilizationReportsPagedResponse listUtilizationReports(SourceName parent) {
+  public final ListUtilizationReportsPagedResponse listUtilizationReports(
+      @Nullable SourceName parent) {
     ListUtilizationReportsRequest request =
         ListUtilizationReportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2504,7 +2665,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (UtilizationReport element :
@@ -2534,7 +2695,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListUtilizationReportsRequest request =
    *       ListUtilizationReportsRequest.newBuilder()
@@ -2571,7 +2732,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListUtilizationReportsRequest request =
    *       ListUtilizationReportsRequest.newBuilder()
@@ -2598,7 +2759,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Utilization Reports of the given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUtilizationReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists Utilization Reports of the given Source.
    *
    * <p>Sample code:
    *
@@ -2607,7 +2775,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListUtilizationReportsRequest request =
    *       ListUtilizationReportsRequest.newBuilder()
@@ -2650,7 +2818,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UtilizationReportName name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]");
@@ -2661,7 +2829,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The Utilization Report name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UtilizationReport getUtilizationReport(UtilizationReportName name) {
+  public final UtilizationReport getUtilizationReport(@Nullable UtilizationReportName name) {
     GetUtilizationReportRequest request =
         GetUtilizationReportRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2680,7 +2848,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]")
@@ -2709,7 +2877,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetUtilizationReportRequest request =
    *       GetUtilizationReportRequest.newBuilder()
@@ -2732,7 +2900,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single Utilization Report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getUtilizationReport(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Gets a single Utilization Report.
    *
    * <p>Sample code:
    *
@@ -2741,7 +2916,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetUtilizationReportRequest request =
    *       GetUtilizationReportRequest.newBuilder()
@@ -2767,6 +2942,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new UtilizationReport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2774,7 +2959,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   UtilizationReport utilizationReport = UtilizationReport.newBuilder().build();
@@ -2792,10 +2977,11 @@ public class VmMigrationClient implements BackgroundResource {
    *     component of the reports's resource name.
    *     <p>This value maximum length is 63 characters, and valid characters are /[a-z][0-9]-/. It
    *     must start with an english letter and must not end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UtilizationReport, OperationMetadata> createUtilizationReportAsync(
-      SourceName parent, UtilizationReport utilizationReport, String utilizationReportId) {
+      @Nullable SourceName parent,
+      UtilizationReport utilizationReport,
+      String utilizationReportId) {
     CreateUtilizationReportRequest request =
         CreateUtilizationReportRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -2809,6 +2995,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new UtilizationReport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2816,7 +3012,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   UtilizationReport utilizationReport = UtilizationReport.newBuilder().build();
@@ -2834,7 +3030,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     component of the reports's resource name.
    *     <p>This value maximum length is 63 characters, and valid characters are /[a-z][0-9]-/. It
    *     must start with an english letter and must not end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UtilizationReport, OperationMetadata> createUtilizationReportAsync(
       String parent, UtilizationReport utilizationReport, String utilizationReportId) {
@@ -2851,6 +3046,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new UtilizationReport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2858,7 +3063,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateUtilizationReportRequest request =
    *       CreateUtilizationReportRequest.newBuilder()
@@ -2872,7 +3077,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UtilizationReport, OperationMetadata> createUtilizationReportAsync(
       CreateUtilizationReportRequest request) {
@@ -2881,7 +3085,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new UtilizationReport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createUtilizationReportAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new UtilizationReport.
    *
    * <p>Sample code:
    *
@@ -2890,7 +3103,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateUtilizationReportRequest request =
    *       CreateUtilizationReportRequest.newBuilder()
@@ -2914,7 +3127,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new UtilizationReport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createUtilizationReportAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new UtilizationReport.
    *
    * <p>Sample code:
    *
@@ -2923,7 +3145,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateUtilizationReportRequest request =
    *       CreateUtilizationReportRequest.newBuilder()
@@ -2948,6 +3170,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Utilization Report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2955,7 +3187,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UtilizationReportName name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]");
@@ -2964,10 +3196,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The Utilization Report name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteUtilizationReportAsync(
-      UtilizationReportName name) {
+      @Nullable UtilizationReportName name) {
     DeleteUtilizationReportRequest request =
         DeleteUtilizationReportRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -2979,6 +3210,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Utilization Report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2986,7 +3227,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       UtilizationReportName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[UTILIZATION_REPORT]")
@@ -2996,7 +3237,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The Utilization Report name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteUtilizationReportAsync(String name) {
     DeleteUtilizationReportRequest request =
@@ -3008,6 +3248,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Utilization Report.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3015,7 +3265,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteUtilizationReportRequest request =
    *       DeleteUtilizationReportRequest.newBuilder()
@@ -3030,7 +3280,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteUtilizationReportAsync(
       DeleteUtilizationReportRequest request) {
@@ -3039,7 +3288,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Utilization Report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteUtilizationReportAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Utilization Report.
    *
    * <p>Sample code:
    *
@@ -3048,7 +3306,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteUtilizationReportRequest request =
    *       DeleteUtilizationReportRequest.newBuilder()
@@ -3072,7 +3330,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Utilization Report.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteUtilizationReportAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single Utilization Report.
    *
    * <p>Sample code:
    *
@@ -3081,7 +3348,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteUtilizationReportRequest request =
    *       DeleteUtilizationReportRequest.newBuilder()
@@ -3114,7 +3381,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (DatacenterConnector element :
@@ -3127,7 +3394,8 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of connectors.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDatacenterConnectorsPagedResponse listDatacenterConnectors(SourceName parent) {
+  public final ListDatacenterConnectorsPagedResponse listDatacenterConnectors(
+      @Nullable SourceName parent) {
     ListDatacenterConnectorsRequest request =
         ListDatacenterConnectorsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3146,7 +3414,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (DatacenterConnector element :
@@ -3176,7 +3444,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDatacenterConnectorsRequest request =
    *       ListDatacenterConnectorsRequest.newBuilder()
@@ -3212,7 +3480,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDatacenterConnectorsRequest request =
    *       ListDatacenterConnectorsRequest.newBuilder()
@@ -3238,7 +3506,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DatacenterConnectors in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatacenterConnectors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists DatacenterConnectors in a given Source.
    *
    * <p>Sample code:
    *
@@ -3247,7 +3522,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDatacenterConnectorsRequest request =
    *       ListDatacenterConnectorsRequest.newBuilder()
@@ -3289,7 +3564,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DatacenterConnectorName name =
    *       DatacenterConnectorName.of(
@@ -3301,7 +3576,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The name of the DatacenterConnector.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DatacenterConnector getDatacenterConnector(DatacenterConnectorName name) {
+  public final DatacenterConnector getDatacenterConnector(@Nullable DatacenterConnectorName name) {
     GetDatacenterConnectorRequest request =
         GetDatacenterConnectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3320,7 +3595,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DatacenterConnectorName.of(
@@ -3350,7 +3625,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDatacenterConnectorRequest request =
    *       GetDatacenterConnectorRequest.newBuilder()
@@ -3372,7 +3647,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DatacenterConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDatacenterConnector(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single DatacenterConnector.
    *
    * <p>Sample code:
    *
@@ -3381,7 +3663,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDatacenterConnectorRequest request =
    *       GetDatacenterConnectorRequest.newBuilder()
@@ -3406,6 +3688,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new DatacenterConnector in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3413,7 +3705,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   DatacenterConnector datacenterConnector = DatacenterConnector.newBuilder().build();
@@ -3430,11 +3722,10 @@ public class VmMigrationClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/sources/my-source`
    * @param datacenterConnector Required. The create request body.
    * @param datacenterConnectorId Required. The datacenterConnector identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatacenterConnector, OperationMetadata>
       createDatacenterConnectorAsync(
-          SourceName parent,
+          @Nullable SourceName parent,
           DatacenterConnector datacenterConnector,
           String datacenterConnectorId) {
     CreateDatacenterConnectorRequest request =
@@ -3450,6 +3741,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new DatacenterConnector in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3457,7 +3758,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   DatacenterConnector datacenterConnector = DatacenterConnector.newBuilder().build();
@@ -3474,7 +3775,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     `projects/my-project/locations/us-central1/sources/my-source`
    * @param datacenterConnector Required. The create request body.
    * @param datacenterConnectorId Required. The datacenterConnector identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatacenterConnector, OperationMetadata>
       createDatacenterConnectorAsync(
@@ -3492,6 +3792,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new DatacenterConnector in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3499,7 +3809,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDatacenterConnectorRequest request =
    *       CreateDatacenterConnectorRequest.newBuilder()
@@ -3514,7 +3824,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatacenterConnector, OperationMetadata>
       createDatacenterConnectorAsync(CreateDatacenterConnectorRequest request) {
@@ -3523,7 +3832,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DatacenterConnector in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDatacenterConnectorAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new DatacenterConnector in a given Source.
    *
    * <p>Sample code:
    *
@@ -3532,7 +3850,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDatacenterConnectorRequest request =
    *       CreateDatacenterConnectorRequest.newBuilder()
@@ -3556,7 +3874,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DatacenterConnector in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDatacenterConnectorAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new DatacenterConnector in a given Source.
    *
    * <p>Sample code:
    *
@@ -3565,7 +3892,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDatacenterConnectorRequest request =
    *       CreateDatacenterConnectorRequest.newBuilder()
@@ -3590,6 +3917,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single DatacenterConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3597,7 +3934,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DatacenterConnectorName name =
    *       DatacenterConnectorName.of(
@@ -3607,10 +3944,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The DatacenterConnector name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDatacenterConnectorAsync(
-      DatacenterConnectorName name) {
+      @Nullable DatacenterConnectorName name) {
     DeleteDatacenterConnectorRequest request =
         DeleteDatacenterConnectorRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -3622,6 +3958,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single DatacenterConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3629,7 +3975,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DatacenterConnectorName.of(
@@ -3640,7 +3986,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The DatacenterConnector name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDatacenterConnectorAsync(
       String name) {
@@ -3653,6 +3998,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single DatacenterConnector.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3660,7 +4015,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDatacenterConnectorRequest request =
    *       DeleteDatacenterConnectorRequest.newBuilder()
@@ -3675,7 +4030,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDatacenterConnectorAsync(
       DeleteDatacenterConnectorRequest request) {
@@ -3684,7 +4038,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DatacenterConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDatacenterConnectorAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DatacenterConnector.
    *
    * <p>Sample code:
    *
@@ -3693,7 +4056,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDatacenterConnectorRequest request =
    *       DeleteDatacenterConnectorRequest.newBuilder()
@@ -3717,7 +4080,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DatacenterConnector.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDatacenterConnectorAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single DatacenterConnector.
    *
    * <p>Sample code:
    *
@@ -3726,7 +4098,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDatacenterConnectorRequest request =
    *       DeleteDatacenterConnectorRequest.newBuilder()
@@ -3752,6 +4124,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Upgrades the appliance relate to this DatacenterConnector to the in-place updateable version.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3759,7 +4141,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpgradeApplianceRequest request =
    *       UpgradeApplianceRequest.newBuilder()
@@ -3774,7 +4156,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UpgradeApplianceResponse, OperationMetadata> upgradeApplianceAsync(
       UpgradeApplianceRequest request) {
@@ -3783,7 +4164,17 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upgrades the appliance relate to this DatacenterConnector to the in-place updateable version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code upgradeApplianceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Upgrades the appliance relate to this DatacenterConnector to the in-place updateable
+   * version.
    *
    * <p>Sample code:
    *
@@ -3792,7 +4183,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpgradeApplianceRequest request =
    *       UpgradeApplianceRequest.newBuilder()
@@ -3817,7 +4208,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upgrades the appliance relate to this DatacenterConnector to the in-place updateable version.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code upgradeApplianceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Upgrades the appliance relate to this DatacenterConnector to the in-place updateable
+   * version.
    *
    * <p>Sample code:
    *
@@ -3826,7 +4226,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpgradeApplianceRequest request =
    *       UpgradeApplianceRequest.newBuilder()
@@ -3851,6 +4251,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new MigratingVm in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3858,7 +4268,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   MigratingVm migratingVm = MigratingVm.newBuilder().build();
@@ -3871,10 +4281,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The MigratingVm's parent.
    * @param migratingVm Required. The create request body.
    * @param migratingVmId Required. The migratingVm identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MigratingVm, OperationMetadata> createMigratingVmAsync(
-      SourceName parent, MigratingVm migratingVm, String migratingVmId) {
+      @Nullable SourceName parent, MigratingVm migratingVm, String migratingVmId) {
     CreateMigratingVmRequest request =
         CreateMigratingVmRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -3888,6 +4297,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new MigratingVm in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3895,7 +4314,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   MigratingVm migratingVm = MigratingVm.newBuilder().build();
@@ -3908,7 +4327,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The MigratingVm's parent.
    * @param migratingVm Required. The create request body.
    * @param migratingVmId Required. The migratingVm identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MigratingVm, OperationMetadata> createMigratingVmAsync(
       String parent, MigratingVm migratingVm, String migratingVmId) {
@@ -3925,6 +4343,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new MigratingVm in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3932,7 +4360,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateMigratingVmRequest request =
    *       CreateMigratingVmRequest.newBuilder()
@@ -3946,7 +4374,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MigratingVm, OperationMetadata> createMigratingVmAsync(
       CreateMigratingVmRequest request) {
@@ -3955,7 +4382,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new MigratingVm in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMigratingVmAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new MigratingVm in a given Source.
    *
    * <p>Sample code:
    *
@@ -3964,7 +4400,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateMigratingVmRequest request =
    *       CreateMigratingVmRequest.newBuilder()
@@ -3987,7 +4423,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new MigratingVm in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMigratingVmAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new MigratingVm in a given Source.
    *
    * <p>Sample code:
    *
@@ -3996,7 +4440,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateMigratingVmRequest request =
    *       CreateMigratingVmRequest.newBuilder()
@@ -4027,7 +4471,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (MigratingVm element : vmMigrationClient.listMigratingVms(parent).iterateAll()) {
@@ -4039,7 +4483,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of MigratingVms.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMigratingVmsPagedResponse listMigratingVms(SourceName parent) {
+  public final ListMigratingVmsPagedResponse listMigratingVms(@Nullable SourceName parent) {
     ListMigratingVmsRequest request =
         ListMigratingVmsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -4058,7 +4502,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (MigratingVm element : vmMigrationClient.listMigratingVms(parent).iterateAll()) {
@@ -4087,7 +4531,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListMigratingVmsRequest request =
    *       ListMigratingVmsRequest.newBuilder()
@@ -4122,7 +4566,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListMigratingVmsRequest request =
    *       ListMigratingVmsRequest.newBuilder()
@@ -4149,7 +4593,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists MigratingVms in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMigratingVms(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists MigratingVms in a given Source.
    *
    * <p>Sample code:
    *
@@ -4158,7 +4609,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListMigratingVmsRequest request =
    *       ListMigratingVmsRequest.newBuilder()
@@ -4201,7 +4652,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4212,7 +4663,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The name of the MigratingVm.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MigratingVm getMigratingVm(MigratingVmName name) {
+  public final MigratingVm getMigratingVm(@Nullable MigratingVmName name) {
     GetMigratingVmRequest request =
         GetMigratingVmRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMigratingVm(request);
@@ -4229,7 +4680,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4256,7 +4707,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetMigratingVmRequest request =
    *       GetMigratingVmRequest.newBuilder()
@@ -4278,7 +4729,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single MigratingVm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMigratingVm(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single MigratingVm.
    *
    * <p>Sample code:
    *
@@ -4287,7 +4744,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetMigratingVmRequest request =
    *       GetMigratingVmRequest.newBuilder()
@@ -4311,6 +4768,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single MigratingVm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4318,7 +4785,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVm migratingVm = MigratingVm.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4332,7 +4799,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MigratingVm, OperationMetadata> updateMigratingVmAsync(
       MigratingVm migratingVm, FieldMask updateMask) {
@@ -4348,6 +4814,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single MigratingVm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4355,7 +4831,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateMigratingVmRequest request =
    *       UpdateMigratingVmRequest.newBuilder()
@@ -4368,7 +4844,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MigratingVm, OperationMetadata> updateMigratingVmAsync(
       UpdateMigratingVmRequest request) {
@@ -4377,7 +4852,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single MigratingVm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateMigratingVmAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single MigratingVm.
    *
    * <p>Sample code:
    *
@@ -4386,7 +4870,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateMigratingVmRequest request =
    *       UpdateMigratingVmRequest.newBuilder()
@@ -4408,7 +4892,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single MigratingVm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateMigratingVmAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Updates the parameters of a single MigratingVm.
    *
    * <p>Sample code:
    *
@@ -4417,7 +4909,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateMigratingVmRequest request =
    *       UpdateMigratingVmRequest.newBuilder()
@@ -4440,6 +4932,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single MigratingVm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4447,7 +4949,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4456,10 +4958,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the MigratingVm.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMigratingVmAsync(
-      MigratingVmName name) {
+      @Nullable MigratingVmName name) {
     DeleteMigratingVmRequest request =
         DeleteMigratingVmRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -4471,6 +4972,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single MigratingVm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4478,7 +4989,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4487,7 +4998,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the MigratingVm.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMigratingVmAsync(String name) {
     DeleteMigratingVmRequest request = DeleteMigratingVmRequest.newBuilder().setName(name).build();
@@ -4498,6 +5008,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single MigratingVm.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4505,7 +5025,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteMigratingVmRequest request =
    *       DeleteMigratingVmRequest.newBuilder()
@@ -4518,7 +5038,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMigratingVmAsync(
       DeleteMigratingVmRequest request) {
@@ -4527,7 +5046,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single MigratingVm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMigratingVmAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single MigratingVm.
    *
    * <p>Sample code:
    *
@@ -4536,7 +5064,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteMigratingVmRequest request =
    *       DeleteMigratingVmRequest.newBuilder()
@@ -4558,7 +5086,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single MigratingVm.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMigratingVmAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single MigratingVm.
    *
    * <p>Sample code:
    *
@@ -4567,7 +5103,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteMigratingVmRequest request =
    *       DeleteMigratingVmRequest.newBuilder()
@@ -4591,6 +5127,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
    * replication cycles scheduled by the policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4598,7 +5144,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4607,10 +5153,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param migratingVm Required. The name of the MigratingVm.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StartMigrationResponse, OperationMetadata> startMigrationAsync(
-      MigratingVmName migratingVm) {
+      @Nullable MigratingVmName migratingVm) {
     StartMigrationRequest request =
         StartMigrationRequest.newBuilder()
             .setMigratingVm(migratingVm == null ? null : migratingVm.toString())
@@ -4623,6 +5168,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
    * replication cycles scheduled by the policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4630,7 +5185,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4639,7 +5194,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param migratingVm Required. The name of the MigratingVm.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StartMigrationResponse, OperationMetadata> startMigrationAsync(
       String migratingVm) {
@@ -4653,6 +5207,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
    * replication cycles scheduled by the policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4660,7 +5224,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   StartMigrationRequest request =
    *       StartMigrationRequest.newBuilder()
@@ -4673,7 +5237,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<StartMigrationResponse, OperationMetadata> startMigrationAsync(
       StartMigrationRequest request) {
@@ -4682,7 +5245,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
    * replication cycles scheduled by the policy.
    *
    * <p>Sample code:
@@ -4692,7 +5264,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   StartMigrationRequest request =
    *       StartMigrationRequest.newBuilder()
@@ -4714,7 +5286,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Starts migration for a VM. Starts the process of uploading data and creating snapshots, in
    * replication cycles scheduled by the policy.
    *
    * <p>Sample code:
@@ -4724,7 +5304,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   StartMigrationRequest request =
    *       StartMigrationRequest.newBuilder()
@@ -4749,6 +5329,16 @@ public class VmMigrationClient implements BackgroundResource {
    * update the migration to active state and start the process of uploading data and creating
    * snapshots.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4756,7 +5346,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ResumeMigrationRequest request =
    *       ResumeMigrationRequest.newBuilder()
@@ -4769,7 +5359,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ResumeMigrationResponse, OperationMetadata> resumeMigrationAsync(
       ResumeMigrationRequest request) {
@@ -4778,7 +5367,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes a migration for a VM. When called on a paused migration, will start the process of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code resumeMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Resumes a migration for a VM. When called on a paused migration, will start the process of
    * uploading data and creating snapshots; when called on a completed cut-over migration, will
    * update the migration to active state and start the process of uploading data and creating
    * snapshots.
@@ -4790,7 +5388,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ResumeMigrationRequest request =
    *       ResumeMigrationRequest.newBuilder()
@@ -4812,7 +5410,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes a migration for a VM. When called on a paused migration, will start the process of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code resumeMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Resumes a migration for a VM. When called on a paused migration, will start the process of
    * uploading data and creating snapshots; when called on a completed cut-over migration, will
    * update the migration to active state and start the process of uploading data and creating
    * snapshots.
@@ -4824,7 +5430,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ResumeMigrationRequest request =
    *       ResumeMigrationRequest.newBuilder()
@@ -4847,6 +5453,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Pauses a migration for a VM. If cycle tasks are running they will be cancelled, preserving
    * source task data. Further replication cycles will not be triggered while the VM is paused.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4854,7 +5470,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   PauseMigrationRequest request =
    *       PauseMigrationRequest.newBuilder()
@@ -4867,7 +5483,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PauseMigrationResponse, OperationMetadata> pauseMigrationAsync(
       PauseMigrationRequest request) {
@@ -4876,7 +5491,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses a migration for a VM. If cycle tasks are running they will be cancelled, preserving
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code pauseMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Pauses a migration for a VM. If cycle tasks are running they will be cancelled, preserving
    * source task data. Further replication cycles will not be triggered while the VM is paused.
    *
    * <p>Sample code:
@@ -4886,7 +5510,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   PauseMigrationRequest request =
    *       PauseMigrationRequest.newBuilder()
@@ -4908,7 +5532,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses a migration for a VM. If cycle tasks are running they will be cancelled, preserving
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code pauseMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Pauses a migration for a VM. If cycle tasks are running they will be cancelled, preserving
    * source task data. Further replication cycles will not be triggered while the VM is paused.
    *
    * <p>Sample code:
@@ -4918,7 +5550,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   PauseMigrationRequest request =
    *       PauseMigrationRequest.newBuilder()
@@ -4941,6 +5573,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Marks a migration as completed, deleting migration resources that are no longer being used.
    * Only applicable after cutover is done.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4948,7 +5590,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -4958,10 +5600,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param migratingVm Required. The name of the MigratingVm.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FinalizeMigrationResponse, OperationMetadata> finalizeMigrationAsync(
-      MigratingVmName migratingVm) {
+      @Nullable MigratingVmName migratingVm) {
     FinalizeMigrationRequest request =
         FinalizeMigrationRequest.newBuilder()
             .setMigratingVm(migratingVm == null ? null : migratingVm.toString())
@@ -4974,6 +5615,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Marks a migration as completed, deleting migration resources that are no longer being used.
    * Only applicable after cutover is done.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4981,7 +5632,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String migratingVm =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -4991,7 +5642,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param migratingVm Required. The name of the MigratingVm.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FinalizeMigrationResponse, OperationMetadata> finalizeMigrationAsync(
       String migratingVm) {
@@ -5005,6 +5655,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Marks a migration as completed, deleting migration resources that are no longer being used.
    * Only applicable after cutover is done.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5012,7 +5672,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FinalizeMigrationRequest request =
    *       FinalizeMigrationRequest.newBuilder()
@@ -5025,7 +5685,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FinalizeMigrationResponse, OperationMetadata> finalizeMigrationAsync(
       FinalizeMigrationRequest request) {
@@ -5034,7 +5693,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks a migration as completed, deleting migration resources that are no longer being used.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code finalizeMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Marks a migration as completed, deleting migration resources that are no longer being used.
    * Only applicable after cutover is done.
    *
    * <p>Sample code:
@@ -5044,7 +5712,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FinalizeMigrationRequest request =
    *       FinalizeMigrationRequest.newBuilder()
@@ -5067,7 +5735,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks a migration as completed, deleting migration resources that are no longer being used.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code finalizeMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Marks a migration as completed, deleting migration resources that are no longer being used.
    * Only applicable after cutover is done.
    *
    * <p>Sample code:
@@ -5077,7 +5753,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   FinalizeMigrationRequest request =
    *       FinalizeMigrationRequest.newBuilder()
@@ -5100,6 +5776,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Extend the migrating VM time to live.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5107,7 +5793,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ExtendMigrationRequest request =
    *       ExtendMigrationRequest.newBuilder()
@@ -5120,7 +5806,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExtendMigrationResponse, OperationMetadata> extendMigrationAsync(
       ExtendMigrationRequest request) {
@@ -5129,7 +5814,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Extend the migrating VM time to live.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code extendMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Extend the migrating VM time to live.
    *
    * <p>Sample code:
    *
@@ -5138,7 +5832,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ExtendMigrationRequest request =
    *       ExtendMigrationRequest.newBuilder()
@@ -5160,7 +5854,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Extend the migrating VM time to live.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code extendMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Extend the migrating VM time to live.
    *
    * <p>Sample code:
    *
@@ -5169,7 +5871,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ExtendMigrationRequest request =
    *       ExtendMigrationRequest.newBuilder()
@@ -5191,6 +5893,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates a Clone of a specific migrating VM.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5198,7 +5910,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -5211,10 +5923,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Clone's parent.
    * @param cloneJob Required. The clone request body.
    * @param cloneJobId Required. The clone job identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloneJob, OperationMetadata> createCloneJobAsync(
-      MigratingVmName parent, CloneJob cloneJob, String cloneJobId) {
+      @Nullable MigratingVmName parent, CloneJob cloneJob, String cloneJobId) {
     CreateCloneJobRequest request =
         CreateCloneJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5228,6 +5939,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates a Clone of a specific migrating VM.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5235,7 +5956,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5248,7 +5969,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Clone's parent.
    * @param cloneJob Required. The clone request body.
    * @param cloneJobId Required. The clone job identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloneJob, OperationMetadata> createCloneJobAsync(
       String parent, CloneJob cloneJob, String cloneJobId) {
@@ -5265,6 +5985,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates a Clone of a specific migrating VM.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5272,7 +6002,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCloneJobRequest request =
    *       CreateCloneJobRequest.newBuilder()
@@ -5288,7 +6018,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloneJob, OperationMetadata> createCloneJobAsync(
       CreateCloneJobRequest request) {
@@ -5297,7 +6026,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a Clone of a specific migrating VM.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCloneJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates a Clone of a specific migrating VM.
    *
    * <p>Sample code:
    *
@@ -5306,7 +6044,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCloneJobRequest request =
    *       CreateCloneJobRequest.newBuilder()
@@ -5331,7 +6069,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a Clone of a specific migrating VM.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCloneJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Initiates a Clone of a specific migrating VM.
    *
    * <p>Sample code:
    *
@@ -5340,7 +6086,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCloneJobRequest request =
    *       CreateCloneJobRequest.newBuilder()
@@ -5365,6 +6111,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running clone job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5372,7 +6128,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CloneJobName name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]");
@@ -5381,10 +6137,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The clone job id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelCloneJobResponse, OperationMetadata> cancelCloneJobAsync(
-      CloneJobName name) {
+      @Nullable CloneJobName name) {
     CancelCloneJobRequest request =
         CancelCloneJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return cancelCloneJobAsync(request);
@@ -5394,6 +6149,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running clone job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5401,7 +6166,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]")
@@ -5411,7 +6176,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The clone job id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelCloneJobResponse, OperationMetadata> cancelCloneJobAsync(
       String name) {
@@ -5423,6 +6187,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running clone job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5430,7 +6204,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCloneJobRequest request =
    *       CancelCloneJobRequest.newBuilder()
@@ -5444,7 +6218,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelCloneJobResponse, OperationMetadata> cancelCloneJobAsync(
       CancelCloneJobRequest request) {
@@ -5453,7 +6226,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the cancellation of a running clone job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelCloneJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates the cancellation of a running clone job.
    *
    * <p>Sample code:
    *
@@ -5462,7 +6244,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCloneJobRequest request =
    *       CancelCloneJobRequest.newBuilder()
@@ -5485,7 +6267,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the cancellation of a running clone job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelCloneJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Initiates the cancellation of a running clone job.
    *
    * <p>Sample code:
    *
@@ -5494,7 +6284,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCloneJobRequest request =
    *       CancelCloneJobRequest.newBuilder()
@@ -5524,7 +6314,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -5537,7 +6327,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of source VMs.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCloneJobsPagedResponse listCloneJobs(MigratingVmName parent) {
+  public final ListCloneJobsPagedResponse listCloneJobs(@Nullable MigratingVmName parent) {
     ListCloneJobsRequest request =
         ListCloneJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5556,7 +6346,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5585,7 +6375,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCloneJobsRequest request =
    *       ListCloneJobsRequest.newBuilder()
@@ -5621,7 +6411,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCloneJobsRequest request =
    *       ListCloneJobsRequest.newBuilder()
@@ -5649,7 +6439,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the CloneJobs of a migrating VM. Only 25 most recent CloneJobs are listed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCloneJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists the CloneJobs of a migrating VM. Only 25 most recent CloneJobs are listed.
    *
    * <p>Sample code:
    *
@@ -5658,7 +6455,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCloneJobsRequest request =
    *       ListCloneJobsRequest.newBuilder()
@@ -5700,7 +6497,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CloneJobName name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]");
@@ -5711,7 +6508,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The name of the CloneJob.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CloneJob getCloneJob(CloneJobName name) {
+  public final CloneJob getCloneJob(@Nullable CloneJobName name) {
     GetCloneJobRequest request =
         GetCloneJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCloneJob(request);
@@ -5728,7 +6525,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CloneJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]", "[CLONE_JOB]")
@@ -5756,7 +6553,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCloneJobRequest request =
    *       GetCloneJobRequest.newBuilder()
@@ -5778,7 +6575,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single CloneJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCloneJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single CloneJob.
    *
    * <p>Sample code:
    *
@@ -5787,7 +6590,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCloneJobRequest request =
    *       GetCloneJobRequest.newBuilder()
@@ -5811,6 +6614,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover
    * job resource is created and the job is initiated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5818,7 +6631,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -5832,10 +6645,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Cutover's parent.
    * @param cutoverJob Required. The cutover request body.
    * @param cutoverJobId Required. The cutover job identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CutoverJob, OperationMetadata> createCutoverJobAsync(
-      MigratingVmName parent, CutoverJob cutoverJob, String cutoverJobId) {
+      @Nullable MigratingVmName parent, CutoverJob cutoverJob, String cutoverJobId) {
     CreateCutoverJobRequest request =
         CreateCutoverJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -5850,6 +6662,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover
    * job resource is created and the job is initiated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5857,7 +6679,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -5871,7 +6693,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Cutover's parent.
    * @param cutoverJob Required. The cutover request body.
    * @param cutoverJobId Required. The cutover job identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CutoverJob, OperationMetadata> createCutoverJobAsync(
       String parent, CutoverJob cutoverJob, String cutoverJobId) {
@@ -5889,6 +6710,16 @@ public class VmMigrationClient implements BackgroundResource {
    * Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover
    * job resource is created and the job is initiated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5896,7 +6727,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCutoverJobRequest request =
    *       CreateCutoverJobRequest.newBuilder()
@@ -5912,7 +6743,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CutoverJob, OperationMetadata> createCutoverJobAsync(
       CreateCutoverJobRequest request) {
@@ -5921,8 +6751,17 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover
-   * job resource is created and the job is initiated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCutoverJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the
+   * cutover job resource is created and the job is initiated.
    *
    * <p>Sample code:
    *
@@ -5931,7 +6770,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCutoverJobRequest request =
    *       CreateCutoverJobRequest.newBuilder()
@@ -5956,8 +6795,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover
-   * job resource is created and the job is initiated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCutoverJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the
+   * cutover job resource is created and the job is initiated.
    *
    * <p>Sample code:
    *
@@ -5966,7 +6813,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateCutoverJobRequest request =
    *       CreateCutoverJobRequest.newBuilder()
@@ -5992,6 +6839,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running cutover job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5999,7 +6856,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CutoverJobName name =
    *       CutoverJobName.of(
@@ -6009,10 +6866,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The cutover job id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelCutoverJobResponse, OperationMetadata> cancelCutoverJobAsync(
-      CutoverJobName name) {
+      @Nullable CutoverJobName name) {
     CancelCutoverJobRequest request =
         CancelCutoverJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return cancelCutoverJobAsync(request);
@@ -6022,6 +6878,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running cutover job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6029,7 +6895,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CutoverJobName.of(
@@ -6040,7 +6906,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The cutover job id
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelCutoverJobResponse, OperationMetadata> cancelCutoverJobAsync(
       String name) {
@@ -6052,6 +6917,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running cutover job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6059,7 +6934,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCutoverJobRequest request =
    *       CancelCutoverJobRequest.newBuilder()
@@ -6073,7 +6948,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelCutoverJobResponse, OperationMetadata> cancelCutoverJobAsync(
       CancelCutoverJobRequest request) {
@@ -6082,7 +6956,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the cancellation of a running cutover job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelCutoverJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates the cancellation of a running cutover job.
    *
    * <p>Sample code:
    *
@@ -6091,7 +6974,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCutoverJobRequest request =
    *       CancelCutoverJobRequest.newBuilder()
@@ -6115,7 +6998,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the cancellation of a running cutover job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelCutoverJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Initiates the cancellation of a running cutover job.
    *
    * <p>Sample code:
    *
@@ -6124,7 +7015,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelCutoverJobRequest request =
    *       CancelCutoverJobRequest.newBuilder()
@@ -6155,7 +7046,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -6168,7 +7059,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of migrating VMs.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListCutoverJobsPagedResponse listCutoverJobs(MigratingVmName parent) {
+  public final ListCutoverJobsPagedResponse listCutoverJobs(@Nullable MigratingVmName parent) {
     ListCutoverJobsRequest request =
         ListCutoverJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6187,7 +7078,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -6216,7 +7107,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCutoverJobsRequest request =
    *       ListCutoverJobsRequest.newBuilder()
@@ -6252,7 +7143,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCutoverJobsRequest request =
    *       ListCutoverJobsRequest.newBuilder()
@@ -6280,7 +7171,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the CutoverJobs of a migrating VM. Only 25 most recent CutoverJobs are listed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCutoverJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists the CutoverJobs of a migrating VM. Only 25 most recent CutoverJobs are listed.
    *
    * <p>Sample code:
    *
@@ -6289,7 +7187,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListCutoverJobsRequest request =
    *       ListCutoverJobsRequest.newBuilder()
@@ -6333,7 +7231,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CutoverJobName name =
    *       CutoverJobName.of(
@@ -6345,7 +7243,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The name of the CutoverJob.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final CutoverJob getCutoverJob(CutoverJobName name) {
+  public final CutoverJob getCutoverJob(@Nullable CutoverJobName name) {
     GetCutoverJobRequest request =
         GetCutoverJobRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getCutoverJob(request);
@@ -6362,7 +7260,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       CutoverJobName.of(
@@ -6391,7 +7289,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCutoverJobRequest request =
    *       GetCutoverJobRequest.newBuilder()
@@ -6413,7 +7311,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single CutoverJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCutoverJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single CutoverJob.
    *
    * <p>Sample code:
    *
@@ -6422,7 +7326,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetCutoverJobRequest request =
    *       GetCutoverJobRequest.newBuilder()
@@ -6452,7 +7356,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Group element : vmMigrationClient.listGroups(parent).iterateAll()) {
@@ -6464,7 +7368,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of groups.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListGroupsPagedResponse listGroups(LocationName parent) {
+  public final ListGroupsPagedResponse listGroups(@Nullable LocationName parent) {
     ListGroupsRequest request =
         ListGroupsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listGroups(request);
@@ -6481,7 +7385,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Group element : vmMigrationClient.listGroups(parent).iterateAll()) {
@@ -6509,7 +7413,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -6543,7 +7447,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -6567,7 +7471,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Groups in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists Groups in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6576,7 +7487,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -6616,7 +7527,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   Group response = vmMigrationClient.getGroup(name);
@@ -6626,7 +7537,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The group name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Group getGroup(GroupName name) {
+  public final Group getGroup(@Nullable GroupName name) {
     GetGroupRequest request =
         GetGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getGroup(request);
@@ -6643,7 +7554,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   Group response = vmMigrationClient.getGroup(name);
@@ -6669,7 +7580,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -6688,7 +7599,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGroup(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single Group.
    *
    * <p>Sample code:
    *
@@ -6697,7 +7614,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -6717,6 +7634,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new Group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6724,7 +7651,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Group group = Group.newBuilder().build();
@@ -6736,10 +7663,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Group's parent.
    * @param group Required. The create request body.
    * @param groupId Required. The group identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> createGroupAsync(
-      LocationName parent, Group group, String groupId) {
+      @Nullable LocationName parent, Group group, String groupId) {
     CreateGroupRequest request =
         CreateGroupRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -6753,6 +7679,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new Group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6760,7 +7696,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Group group = Group.newBuilder().build();
@@ -6772,7 +7708,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The Group's parent.
    * @param group Required. The create request body.
    * @param groupId Required. The group identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> createGroupAsync(
       String parent, Group group, String groupId) {
@@ -6789,6 +7724,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new Group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6796,7 +7741,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -6810,7 +7755,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> createGroupAsync(
       CreateGroupRequest request) {
@@ -6819,7 +7763,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Group in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Group in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6828,7 +7781,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -6851,7 +7804,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Group in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGroupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new Group in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6860,7 +7821,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateGroupRequest request =
    *       CreateGroupRequest.newBuilder()
@@ -6883,6 +7844,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6890,7 +7861,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   Group group = Group.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6903,7 +7874,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     resource by the update. The fields specified in the update_mask are relative to the
    *     resource, not the full request. A field will be overwritten if it is in the mask. If the
    *     user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> updateGroupAsync(
       Group group, FieldMask updateMask) {
@@ -6916,6 +7886,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6923,7 +7903,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -6936,7 +7916,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Group, OperationMetadata> updateGroupAsync(
       UpdateGroupRequest request) {
@@ -6945,7 +7924,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Group.
    *
    * <p>Sample code:
    *
@@ -6954,7 +7942,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -6976,7 +7964,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGroupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Updates the parameters of a single Group.
    *
    * <p>Sample code:
    *
@@ -6985,7 +7981,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -7007,6 +8003,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7014,7 +8020,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   vmMigrationClient.deleteGroupAsync(name).get();
@@ -7022,9 +8028,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The Group name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(GroupName name) {
+  public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(
+      @Nullable GroupName name) {
     DeleteGroupRequest request =
         DeleteGroupRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteGroupAsync(request);
@@ -7034,6 +8040,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7041,7 +8057,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   vmMigrationClient.deleteGroupAsync(name).get();
@@ -7049,7 +8065,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The Group name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(String name) {
     DeleteGroupRequest request = DeleteGroupRequest.newBuilder().setName(name).build();
@@ -7060,6 +8075,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7067,7 +8092,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -7079,7 +8104,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGroupAsync(
       DeleteGroupRequest request) {
@@ -7088,7 +8112,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Group.
    *
    * <p>Sample code:
    *
@@ -7097,7 +8130,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -7118,7 +8151,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGroupAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single Group.
    *
    * <p>Sample code:
    *
@@ -7127,7 +8168,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteGroupRequest request =
    *       DeleteGroupRequest.newBuilder()
@@ -7148,6 +8189,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Adds a MigratingVm to a Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7155,7 +8206,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   AddGroupMigrationResponse response = vmMigrationClient.addGroupMigrationAsync(group).get();
@@ -7163,10 +8214,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. The full path name of the Group to add to.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddGroupMigrationResponse, OperationMetadata> addGroupMigrationAsync(
-      GroupName group) {
+      @Nullable GroupName group) {
     AddGroupMigrationRequest request =
         AddGroupMigrationRequest.newBuilder()
             .setGroup(group == null ? null : group.toString())
@@ -7178,6 +8228,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Adds a MigratingVm to a Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7185,7 +8245,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   AddGroupMigrationResponse response = vmMigrationClient.addGroupMigrationAsync(group).get();
@@ -7193,7 +8253,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. The full path name of the Group to add to.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddGroupMigrationResponse, OperationMetadata> addGroupMigrationAsync(
       String group) {
@@ -7206,6 +8265,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Adds a MigratingVm to a Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7213,7 +8282,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   AddGroupMigrationRequest request =
    *       AddGroupMigrationRequest.newBuilder()
@@ -7227,7 +8296,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddGroupMigrationResponse, OperationMetadata> addGroupMigrationAsync(
       AddGroupMigrationRequest request) {
@@ -7236,7 +8304,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a MigratingVm to a Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addGroupMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds a MigratingVm to a Group.
    *
    * <p>Sample code:
    *
@@ -7245,7 +8322,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   AddGroupMigrationRequest request =
    *       AddGroupMigrationRequest.newBuilder()
@@ -7269,7 +8346,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a MigratingVm to a Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addGroupMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Adds a MigratingVm to a Group.
    *
    * <p>Sample code:
    *
@@ -7278,7 +8363,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   AddGroupMigrationRequest request =
    *       AddGroupMigrationRequest.newBuilder()
@@ -7302,6 +8387,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Removes a MigratingVm from a Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7309,7 +8404,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GroupName group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]");
    *   RemoveGroupMigrationResponse response =
@@ -7318,10 +8413,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. The name of the Group.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RemoveGroupMigrationResponse, OperationMetadata>
-      removeGroupMigrationAsync(GroupName group) {
+      removeGroupMigrationAsync(@Nullable GroupName group) {
     RemoveGroupMigrationRequest request =
         RemoveGroupMigrationRequest.newBuilder()
             .setGroup(group == null ? null : group.toString())
@@ -7333,6 +8427,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Removes a MigratingVm from a Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7340,7 +8444,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String group = GroupName.of("[PROJECT]", "[LOCATION]", "[GROUP]").toString();
    *   RemoveGroupMigrationResponse response =
@@ -7349,7 +8453,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param group Required. The name of the Group.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RemoveGroupMigrationResponse, OperationMetadata>
       removeGroupMigrationAsync(String group) {
@@ -7362,6 +8465,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Removes a MigratingVm from a Group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7369,7 +8482,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RemoveGroupMigrationRequest request =
    *       RemoveGroupMigrationRequest.newBuilder()
@@ -7384,7 +8497,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RemoveGroupMigrationResponse, OperationMetadata>
       removeGroupMigrationAsync(RemoveGroupMigrationRequest request) {
@@ -7393,7 +8505,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a MigratingVm from a Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeGroupMigrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes a MigratingVm from a Group.
    *
    * <p>Sample code:
    *
@@ -7402,7 +8523,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RemoveGroupMigrationRequest request =
    *       RemoveGroupMigrationRequest.newBuilder()
@@ -7426,7 +8547,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes a MigratingVm from a Group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeGroupMigrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Removes a MigratingVm from a Group.
    *
    * <p>Sample code:
    *
@@ -7435,7 +8564,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RemoveGroupMigrationRequest request =
    *       RemoveGroupMigrationRequest.newBuilder()
@@ -7470,7 +8599,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (TargetProject element : vmMigrationClient.listTargetProjects(parent).iterateAll()) {
@@ -7482,7 +8611,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of targets.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListTargetProjectsPagedResponse listTargetProjects(LocationName parent) {
+  public final ListTargetProjectsPagedResponse listTargetProjects(@Nullable LocationName parent) {
     ListTargetProjectsRequest request =
         ListTargetProjectsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7504,7 +8633,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (TargetProject element : vmMigrationClient.listTargetProjects(parent).iterateAll()) {
@@ -7536,7 +8665,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListTargetProjectsRequest request =
    *       ListTargetProjectsRequest.newBuilder()
@@ -7574,7 +8703,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListTargetProjectsRequest request =
    *       ListTargetProjectsRequest.newBuilder()
@@ -7600,7 +8729,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists TargetProjects in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTargetProjects(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists TargetProjects in a given project.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -7612,7 +8748,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListTargetProjectsRequest request =
    *       ListTargetProjectsRequest.newBuilder()
@@ -7657,7 +8793,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   TargetProjectName name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]");
    *   TargetProject response = vmMigrationClient.getTargetProject(name);
@@ -7667,7 +8803,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The TargetProject name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final TargetProject getTargetProject(TargetProjectName name) {
+  public final TargetProject getTargetProject(@Nullable TargetProjectName name) {
     GetTargetProjectRequest request =
         GetTargetProjectRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getTargetProject(request);
@@ -7687,7 +8823,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]").toString();
    *   TargetProject response = vmMigrationClient.getTargetProject(name);
@@ -7716,7 +8852,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetTargetProjectRequest request =
    *       GetTargetProjectRequest.newBuilder()
@@ -7736,7 +8872,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single TargetProject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTargetProject(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single TargetProject.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -7748,7 +8891,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetTargetProjectRequest request =
    *       GetTargetProjectRequest.newBuilder()
@@ -7773,6 +8916,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7780,7 +8933,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   TargetProject targetProject = TargetProject.newBuilder().build();
@@ -7793,10 +8946,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The TargetProject's parent.
    * @param targetProject Required. The create request body.
    * @param targetProjectId Required. The target_project identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetProject, OperationMetadata> createTargetProjectAsync(
-      LocationName parent, TargetProject targetProject, String targetProjectId) {
+      @Nullable LocationName parent, TargetProject targetProject, String targetProjectId) {
     CreateTargetProjectRequest request =
         CreateTargetProjectRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -7813,6 +8965,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7820,7 +8982,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TargetProject targetProject = TargetProject.newBuilder().build();
@@ -7833,7 +8995,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The TargetProject's parent.
    * @param targetProject Required. The create request body.
    * @param targetProjectId Required. The target_project identifier.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetProject, OperationMetadata> createTargetProjectAsync(
       String parent, TargetProject targetProject, String targetProjectId) {
@@ -7853,6 +9014,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7860,7 +9031,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateTargetProjectRequest request =
    *       CreateTargetProjectRequest.newBuilder()
@@ -7874,7 +9045,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetProject, OperationMetadata> createTargetProjectAsync(
       CreateTargetProjectRequest request) {
@@ -7883,7 +9053,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TargetProject in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createTargetProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new TargetProject in a given project.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -7895,7 +9074,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateTargetProjectRequest request =
    *       CreateTargetProjectRequest.newBuilder()
@@ -7918,7 +9097,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TargetProject in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createTargetProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new TargetProject in a given project.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -7930,7 +9117,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateTargetProjectRequest request =
    *       CreateTargetProjectRequest.newBuilder()
@@ -7957,6 +9144,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7964,7 +9161,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   TargetProject targetProject = TargetProject.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7978,7 +9175,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     TargetProject resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetProject, OperationMetadata> updateTargetProjectAsync(
       TargetProject targetProject, FieldMask updateMask) {
@@ -7997,6 +9193,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8004,7 +9210,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateTargetProjectRequest request =
    *       UpdateTargetProjectRequest.newBuilder()
@@ -8017,7 +9223,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TargetProject, OperationMetadata> updateTargetProjectAsync(
       UpdateTargetProjectRequest request) {
@@ -8026,7 +9231,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single TargetProject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateTargetProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single TargetProject.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -8038,7 +9252,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateTargetProjectRequest request =
    *       UpdateTargetProjectRequest.newBuilder()
@@ -8060,7 +9274,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single TargetProject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateTargetProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Updates the parameters of a single TargetProject.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -8072,7 +9294,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateTargetProjectRequest request =
    *       UpdateTargetProjectRequest.newBuilder()
@@ -8098,6 +9320,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8105,7 +9337,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   TargetProjectName name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]");
    *   vmMigrationClient.deleteTargetProjectAsync(name).get();
@@ -8113,10 +9345,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The TargetProject name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTargetProjectAsync(
-      TargetProjectName name) {
+      @Nullable TargetProjectName name) {
     DeleteTargetProjectRequest request =
         DeleteTargetProjectRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8131,6 +9362,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8138,7 +9379,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = TargetProjectName.of("[PROJECT]", "[LOCATION]", "[TARGET_PROJECT]").toString();
    *   vmMigrationClient.deleteTargetProjectAsync(name).get();
@@ -8146,7 +9387,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The TargetProject name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTargetProjectAsync(String name) {
     DeleteTargetProjectRequest request =
@@ -8161,6 +9401,16 @@ public class VmMigrationClient implements BackgroundResource {
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8168,7 +9418,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteTargetProjectRequest request =
    *       DeleteTargetProjectRequest.newBuilder()
@@ -8181,7 +9431,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteTargetProjectAsync(
       DeleteTargetProjectRequest request) {
@@ -8190,7 +9439,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single TargetProject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteTargetProjectAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single TargetProject.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -8202,7 +9460,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteTargetProjectRequest request =
    *       DeleteTargetProjectRequest.newBuilder()
@@ -8224,7 +9482,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single TargetProject.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteTargetProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single TargetProject.
    *
    * <p>NOTE: TargetProject is a global resource; hence the only supported value for location is
    * `global`.
@@ -8236,7 +9502,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteTargetProjectRequest request =
    *       DeleteTargetProjectRequest.newBuilder()
@@ -8266,7 +9532,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   MigratingVmName parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]");
@@ -8280,7 +9546,8 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of ReplicationCycles.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReplicationCyclesPagedResponse listReplicationCycles(MigratingVmName parent) {
+  public final ListReplicationCyclesPagedResponse listReplicationCycles(
+      @Nullable MigratingVmName parent) {
     ListReplicationCyclesRequest request =
         ListReplicationCyclesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8299,7 +9566,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent =
    *       MigratingVmName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[MIGRATING_VM]").toString();
@@ -8330,7 +9597,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListReplicationCyclesRequest request =
    *       ListReplicationCyclesRequest.newBuilder()
@@ -8368,7 +9635,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListReplicationCyclesRequest request =
    *       ListReplicationCyclesRequest.newBuilder()
@@ -8396,7 +9663,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ReplicationCycles in a given MigratingVM.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReplicationCycles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists ReplicationCycles in a given MigratingVM.
    *
    * <p>Sample code:
    *
@@ -8405,7 +9679,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListReplicationCyclesRequest request =
    *       ListReplicationCyclesRequest.newBuilder()
@@ -8449,7 +9723,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ReplicationCycleName name =
    *       ReplicationCycleName.of(
@@ -8461,7 +9735,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The name of the ReplicationCycle.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ReplicationCycle getReplicationCycle(ReplicationCycleName name) {
+  public final ReplicationCycle getReplicationCycle(@Nullable ReplicationCycleName name) {
     GetReplicationCycleRequest request =
         GetReplicationCycleRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -8480,7 +9754,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       ReplicationCycleName.of(
@@ -8510,7 +9784,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetReplicationCycleRequest request =
    *       GetReplicationCycleRequest.newBuilder()
@@ -8536,7 +9810,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ReplicationCycle.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReplicationCycle(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single ReplicationCycle.
    *
    * <p>Sample code:
    *
@@ -8545,7 +9826,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetReplicationCycleRequest request =
    *       GetReplicationCycleRequest.newBuilder()
@@ -8581,7 +9862,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ImageImport element : vmMigrationClient.listImageImports(parent).iterateAll()) {
@@ -8593,7 +9874,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of targets.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListImageImportsPagedResponse listImageImports(LocationName parent) {
+  public final ListImageImportsPagedResponse listImageImports(@Nullable LocationName parent) {
     ListImageImportsRequest request =
         ListImageImportsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8612,7 +9893,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ImageImport element : vmMigrationClient.listImageImports(parent).iterateAll()) {
@@ -8641,7 +9922,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportsRequest request =
    *       ListImageImportsRequest.newBuilder()
@@ -8675,7 +9956,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportsRequest request =
    *       ListImageImportsRequest.newBuilder()
@@ -8701,7 +9982,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ImageImports in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listImageImports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists ImageImports in a given project.
    *
    * <p>Sample code:
    *
@@ -8710,7 +9998,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportsRequest request =
    *       ListImageImportsRequest.newBuilder()
@@ -8752,7 +10040,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportName name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   ImageImport response = vmMigrationClient.getImageImport(name);
@@ -8762,7 +10050,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The ImageImport name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ImageImport getImageImport(ImageImportName name) {
+  public final ImageImport getImageImport(@Nullable ImageImportName name) {
     GetImageImportRequest request =
         GetImageImportRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getImageImport(request);
@@ -8779,7 +10067,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   ImageImport response = vmMigrationClient.getImageImport(name);
@@ -8805,7 +10093,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportRequest request =
    *       GetImageImportRequest.newBuilder()
@@ -8824,7 +10112,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ImageImport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getImageImport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single ImageImport.
    *
    * <p>Sample code:
    *
@@ -8833,7 +10127,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportRequest request =
    *       GetImageImportRequest.newBuilder()
@@ -8854,6 +10148,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new ImageImport in a given project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8861,7 +10165,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ImageImport imageImport = ImageImport.newBuilder().build();
@@ -8876,10 +10180,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param imageImportId Required. The image import identifier. This value maximum length is 63
    *     characters, and valid characters are /[a-z][0-9]-/. It must start with an english letter
    *     and must not end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImageImport, OperationMetadata> createImageImportAsync(
-      LocationName parent, ImageImport imageImport, String imageImportId) {
+      @Nullable LocationName parent, ImageImport imageImport, String imageImportId) {
     CreateImageImportRequest request =
         CreateImageImportRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -8893,6 +10196,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new ImageImport in a given project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8900,7 +10213,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ImageImport imageImport = ImageImport.newBuilder().build();
@@ -8915,7 +10228,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param imageImportId Required. The image import identifier. This value maximum length is 63
    *     characters, and valid characters are /[a-z][0-9]-/. It must start with an english letter
    *     and must not end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImageImport, OperationMetadata> createImageImportAsync(
       String parent, ImageImport imageImport, String imageImportId) {
@@ -8932,6 +10244,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new ImageImport in a given project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8939,7 +10261,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateImageImportRequest request =
    *       CreateImageImportRequest.newBuilder()
@@ -8953,7 +10275,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImageImport, OperationMetadata> createImageImportAsync(
       CreateImageImportRequest request) {
@@ -8962,7 +10283,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ImageImport in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createImageImportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new ImageImport in a given project.
    *
    * <p>Sample code:
    *
@@ -8971,7 +10301,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateImageImportRequest request =
    *       CreateImageImportRequest.newBuilder()
@@ -8994,7 +10324,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ImageImport in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createImageImportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new ImageImport in a given project.
    *
    * <p>Sample code:
    *
@@ -9003,7 +10341,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateImageImportRequest request =
    *       CreateImageImportRequest.newBuilder()
@@ -9027,6 +10365,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single ImageImport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9034,7 +10382,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportName name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   vmMigrationClient.deleteImageImportAsync(name).get();
@@ -9042,10 +10390,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The ImageImport name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImageImportAsync(
-      ImageImportName name) {
+      @Nullable ImageImportName name) {
     DeleteImageImportRequest request =
         DeleteImageImportRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9057,6 +10404,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single ImageImport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9064,7 +10421,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   vmMigrationClient.deleteImageImportAsync(name).get();
@@ -9072,7 +10429,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The ImageImport name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImageImportAsync(String name) {
     DeleteImageImportRequest request = DeleteImageImportRequest.newBuilder().setName(name).build();
@@ -9083,6 +10439,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single ImageImport.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9090,7 +10456,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteImageImportRequest request =
    *       DeleteImageImportRequest.newBuilder()
@@ -9102,7 +10468,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteImageImportAsync(
       DeleteImageImportRequest request) {
@@ -9111,7 +10476,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ImageImport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteImageImportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single ImageImport.
    *
    * <p>Sample code:
    *
@@ -9120,7 +10494,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteImageImportRequest request =
    *       DeleteImageImportRequest.newBuilder()
@@ -9141,7 +10515,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ImageImport.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteImageImportAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single ImageImport.
    *
    * <p>Sample code:
    *
@@ -9150,7 +10532,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteImageImportRequest request =
    *       DeleteImageImportRequest.newBuilder()
@@ -9179,7 +10561,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportName parent = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]");
    *   for (ImageImportJob element : vmMigrationClient.listImageImportJobs(parent).iterateAll()) {
@@ -9191,7 +10573,8 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of targets.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListImageImportJobsPagedResponse listImageImportJobs(ImageImportName parent) {
+  public final ListImageImportJobsPagedResponse listImageImportJobs(
+      @Nullable ImageImportName parent) {
     ListImageImportJobsRequest request =
         ListImageImportJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9210,7 +10593,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
    *   for (ImageImportJob element : vmMigrationClient.listImageImportJobs(parent).iterateAll()) {
@@ -9239,7 +10622,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportJobsRequest request =
    *       ListImageImportJobsRequest.newBuilder()
@@ -9274,7 +10657,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportJobsRequest request =
    *       ListImageImportJobsRequest.newBuilder()
@@ -9300,7 +10683,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists ImageImportJobs in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listImageImportJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists ImageImportJobs in a given project.
    *
    * <p>Sample code:
    *
@@ -9309,7 +10699,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListImageImportJobsRequest request =
    *       ListImageImportJobsRequest.newBuilder()
@@ -9351,7 +10741,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportJobName name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]");
@@ -9362,7 +10752,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The ImageImportJob name.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ImageImportJob getImageImportJob(ImageImportJobName name) {
+  public final ImageImportJob getImageImportJob(@Nullable ImageImportJobName name) {
     GetImageImportJobRequest request =
         GetImageImportJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9381,7 +10771,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]").toString();
@@ -9408,7 +10798,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportJobRequest request =
    *       GetImageImportJobRequest.newBuilder()
@@ -9428,7 +10818,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ImageImportJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getImageImportJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single ImageImportJob.
    *
    * <p>Sample code:
    *
@@ -9437,7 +10834,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetImageImportJobRequest request =
    *       GetImageImportJobRequest.newBuilder()
@@ -9459,6 +10856,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running ImageImportJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9466,7 +10873,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ImageImportJobName name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]");
@@ -9476,10 +10883,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The image import job id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelImageImportJobResponse, OperationMetadata>
-      cancelImageImportJobAsync(ImageImportJobName name) {
+      cancelImageImportJobAsync(@Nullable ImageImportJobName name) {
     CancelImageImportJobRequest request =
         CancelImageImportJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -9491,6 +10897,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running ImageImportJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9498,7 +10914,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       ImageImportJobName.of("[PROJECT]", "[LOCATION]", "[JOB]", "[RESULT]").toString();
@@ -9508,7 +10924,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The image import job id.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelImageImportJobResponse, OperationMetadata>
       cancelImageImportJobAsync(String name) {
@@ -9521,6 +10936,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Initiates the cancellation of a running ImageImportJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9528,7 +10953,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelImageImportJobRequest request =
    *       CancelImageImportJobRequest.newBuilder()
@@ -9541,7 +10966,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelImageImportJobResponse, OperationMetadata>
       cancelImageImportJobAsync(CancelImageImportJobRequest request) {
@@ -9550,7 +10974,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the cancellation of a running ImageImportJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelImageImportJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates the cancellation of a running ImageImportJob.
    *
    * <p>Sample code:
    *
@@ -9559,7 +10992,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelImageImportJobRequest request =
    *       CancelImageImportJobRequest.newBuilder()
@@ -9581,7 +11014,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the cancellation of a running ImageImportJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelImageImportJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Initiates the cancellation of a running ImageImportJob.
    *
    * <p>Sample code:
    *
@@ -9590,7 +11031,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelImageImportJobRequest request =
    *       CancelImageImportJobRequest.newBuilder()
@@ -9613,6 +11054,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new disk migration job in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9620,7 +11071,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   DiskMigrationJob diskMigrationJob = DiskMigrationJob.newBuilder().build();
@@ -9637,10 +11088,9 @@ public class VmMigrationClient implements BackgroundResource {
    * @param diskMigrationJobId Required. The DiskMigrationJob identifier. The maximum length of this
    *     value is 63 characters. Valid characters are lower case Latin letters, digits and hyphen.
    *     It must start with a Latin letter and must not end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DiskMigrationJob, OperationMetadata> createDiskMigrationJobAsync(
-      SourceName parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId) {
+      @Nullable SourceName parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId) {
     CreateDiskMigrationJobRequest request =
         CreateDiskMigrationJobRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9654,6 +11104,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new disk migration job in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9661,7 +11121,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   DiskMigrationJob diskMigrationJob = DiskMigrationJob.newBuilder().build();
@@ -9678,7 +11138,6 @@ public class VmMigrationClient implements BackgroundResource {
    * @param diskMigrationJobId Required. The DiskMigrationJob identifier. The maximum length of this
    *     value is 63 characters. Valid characters are lower case Latin letters, digits and hyphen.
    *     It must start with a Latin letter and must not end with a hyphen.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DiskMigrationJob, OperationMetadata> createDiskMigrationJobAsync(
       String parent, DiskMigrationJob diskMigrationJob, String diskMigrationJobId) {
@@ -9695,6 +11154,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Creates a new disk migration job in a given Source.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9702,7 +11171,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDiskMigrationJobRequest request =
    *       CreateDiskMigrationJobRequest.newBuilder()
@@ -9716,7 +11185,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DiskMigrationJob, OperationMetadata> createDiskMigrationJobAsync(
       CreateDiskMigrationJobRequest request) {
@@ -9725,7 +11193,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new disk migration job in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDiskMigrationJobAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new disk migration job in a given Source.
    *
    * <p>Sample code:
    *
@@ -9734,7 +11211,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDiskMigrationJobRequest request =
    *       CreateDiskMigrationJobRequest.newBuilder()
@@ -9757,7 +11234,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new disk migration job in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDiskMigrationJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Creates a new disk migration job in a given Source.
    *
    * <p>Sample code:
    *
@@ -9766,7 +11251,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CreateDiskMigrationJobRequest request =
    *       CreateDiskMigrationJobRequest.newBuilder()
@@ -9798,7 +11283,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   SourceName parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]");
    *   for (DiskMigrationJob element :
@@ -9811,7 +11296,8 @@ public class VmMigrationClient implements BackgroundResource {
    * @param parent Required. The parent, which owns this collection of DiskMigrationJobs.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListDiskMigrationJobsPagedResponse listDiskMigrationJobs(SourceName parent) {
+  public final ListDiskMigrationJobsPagedResponse listDiskMigrationJobs(
+      @Nullable SourceName parent) {
     ListDiskMigrationJobsRequest request =
         ListDiskMigrationJobsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -9830,7 +11316,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String parent = SourceName.of("[PROJECT]", "[LOCATION]", "[SOURCE]").toString();
    *   for (DiskMigrationJob element :
@@ -9860,7 +11346,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDiskMigrationJobsRequest request =
    *       ListDiskMigrationJobsRequest.newBuilder()
@@ -9896,7 +11382,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDiskMigrationJobsRequest request =
    *       ListDiskMigrationJobsRequest.newBuilder()
@@ -9922,7 +11408,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DiskMigrationJobs in a given Source.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDiskMigrationJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists DiskMigrationJobs in a given Source.
    *
    * <p>Sample code:
    *
@@ -9931,7 +11424,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListDiskMigrationJobsRequest request =
    *       ListDiskMigrationJobsRequest.newBuilder()
@@ -9973,7 +11466,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJobName name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]");
@@ -9984,7 +11477,7 @@ public class VmMigrationClient implements BackgroundResource {
    * @param name Required. The name of the DiskMigrationJob.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DiskMigrationJob getDiskMigrationJob(DiskMigrationJobName name) {
+  public final DiskMigrationJob getDiskMigrationJob(@Nullable DiskMigrationJobName name) {
     GetDiskMigrationJobRequest request =
         GetDiskMigrationJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10003,7 +11496,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]")
@@ -10032,7 +11525,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDiskMigrationJobRequest request =
    *       GetDiskMigrationJobRequest.newBuilder()
@@ -10054,7 +11547,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DiskMigrationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDiskMigrationJob(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Gets details of a single DiskMigrationJob.
    *
    * <p>Sample code:
    *
@@ -10063,7 +11563,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetDiskMigrationJobRequest request =
    *       GetDiskMigrationJobRequest.newBuilder()
@@ -10088,6 +11588,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DiskMigrationJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10095,7 +11605,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJob diskMigrationJob = DiskMigrationJob.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10110,7 +11620,6 @@ public class VmMigrationClient implements BackgroundResource {
    *     relative to the resource, not the full request. A field will be overwritten if it is in the
    *     mask. If the user does not provide a mask, then a mask equivalent to all fields that are
    *     populated (have a non-empty value), will be implied.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DiskMigrationJob, OperationMetadata> updateDiskMigrationJobAsync(
       DiskMigrationJob diskMigrationJob, FieldMask updateMask) {
@@ -10126,6 +11635,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DiskMigrationJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10133,7 +11652,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateDiskMigrationJobRequest request =
    *       UpdateDiskMigrationJobRequest.newBuilder()
@@ -10146,7 +11665,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DiskMigrationJob, OperationMetadata> updateDiskMigrationJobAsync(
       UpdateDiskMigrationJobRequest request) {
@@ -10155,7 +11673,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DiskMigrationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDiskMigrationJobAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single DiskMigrationJob.
    *
    * <p>Sample code:
    *
@@ -10164,7 +11691,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateDiskMigrationJobRequest request =
    *       UpdateDiskMigrationJobRequest.newBuilder()
@@ -10186,7 +11713,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DiskMigrationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDiskMigrationJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Updates the parameters of a single DiskMigrationJob.
    *
    * <p>Sample code:
    *
@@ -10195,7 +11730,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   UpdateDiskMigrationJobRequest request =
    *       UpdateDiskMigrationJobRequest.newBuilder()
@@ -10219,6 +11754,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single DiskMigrationJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10226,7 +11771,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJobName name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]");
@@ -10235,10 +11780,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the DiskMigrationJob.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDiskMigrationJobAsync(
-      DiskMigrationJobName name) {
+      @Nullable DiskMigrationJobName name) {
     DeleteDiskMigrationJobRequest request =
         DeleteDiskMigrationJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10250,6 +11794,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single DiskMigrationJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10257,7 +11811,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]")
@@ -10267,7 +11821,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the DiskMigrationJob.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDiskMigrationJobAsync(String name) {
     DeleteDiskMigrationJobRequest request =
@@ -10279,6 +11832,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Deletes a single DiskMigrationJob.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10286,7 +11849,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDiskMigrationJobRequest request =
    *       DeleteDiskMigrationJobRequest.newBuilder()
@@ -10300,7 +11863,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDiskMigrationJobAsync(
       DeleteDiskMigrationJobRequest request) {
@@ -10309,7 +11871,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DiskMigrationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDiskMigrationJobAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DiskMigrationJob.
    *
    * <p>Sample code:
    *
@@ -10318,7 +11889,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDiskMigrationJobRequest request =
    *       DeleteDiskMigrationJobRequest.newBuilder()
@@ -10341,7 +11912,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DiskMigrationJob.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDiskMigrationJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Deletes a single DiskMigrationJob.
    *
    * <p>Sample code:
    *
@@ -10350,7 +11929,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DeleteDiskMigrationJobRequest request =
    *       DeleteDiskMigrationJobRequest.newBuilder()
@@ -10375,6 +11954,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Runs the disk migration job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10382,7 +11971,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   DiskMigrationJobName name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]");
@@ -10391,10 +11980,9 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the DiskMigrationJob.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunDiskMigrationJobResponse, OperationMetadata>
-      runDiskMigrationJobAsync(DiskMigrationJobName name) {
+      runDiskMigrationJobAsync(@Nullable DiskMigrationJobName name) {
     RunDiskMigrationJobRequest request =
         RunDiskMigrationJobRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -10406,6 +11994,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Runs the disk migration job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10413,7 +12011,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   String name =
    *       DiskMigrationJobName.of("[PROJECT]", "[LOCATION]", "[SOURCE]", "[DISK_MIGRATION_JOB]")
@@ -10423,7 +12021,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the DiskMigrationJob.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunDiskMigrationJobResponse, OperationMetadata>
       runDiskMigrationJobAsync(String name) {
@@ -10436,6 +12033,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Runs the disk migration job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10443,7 +12050,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RunDiskMigrationJobRequest request =
    *       RunDiskMigrationJobRequest.newBuilder()
@@ -10458,7 +12065,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunDiskMigrationJobResponse, OperationMetadata>
       runDiskMigrationJobAsync(RunDiskMigrationJobRequest request) {
@@ -10467,7 +12073,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs the disk migration job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runDiskMigrationJobAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Runs the disk migration job.
    *
    * <p>Sample code:
    *
@@ -10476,7 +12091,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RunDiskMigrationJobRequest request =
    *       RunDiskMigrationJobRequest.newBuilder()
@@ -10500,7 +12115,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs the disk migration job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runDiskMigrationJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Runs the disk migration job.
    *
    * <p>Sample code:
    *
@@ -10509,7 +12132,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   RunDiskMigrationJobRequest request =
    *       RunDiskMigrationJobRequest.newBuilder()
@@ -10533,6 +12156,16 @@ public class VmMigrationClient implements BackgroundResource {
   /**
    * Cancels the disk migration job.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10540,7 +12173,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelDiskMigrationJobRequest request =
    *       CancelDiskMigrationJobRequest.newBuilder()
@@ -10555,7 +12188,6 @@ public class VmMigrationClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CancelDiskMigrationJobResponse, OperationMetadata>
       cancelDiskMigrationJobAsync(CancelDiskMigrationJobRequest request) {
@@ -10564,7 +12196,16 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the disk migration job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelDiskMigrationJobAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Cancels the disk migration job.
    *
    * <p>Sample code:
    *
@@ -10573,7 +12214,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelDiskMigrationJobRequest request =
    *       CancelDiskMigrationJobRequest.newBuilder()
@@ -10597,7 +12238,15 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the disk migration job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelDiskMigrationJobAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * VmMigrationSettings}.
+   *
+   * <p>Cancels the disk migration job.
    *
    * <p>Sample code:
    *
@@ -10606,7 +12255,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   CancelDiskMigrationJobRequest request =
    *       CancelDiskMigrationJobRequest.newBuilder()
@@ -10638,7 +12287,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10671,7 +12320,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10696,7 +12345,14 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link VmMigrationSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -10705,7 +12361,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -10744,7 +12400,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = vmMigrationClient.getLocation(request);
@@ -10760,7 +12416,13 @@ public class VmMigrationClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link VmMigrationSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -10769,7 +12431,7 @@ public class VmMigrationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = vmMigrationClient.getLocationCallable().futureCall(request);
@@ -10838,8 +12500,8 @@ public class VmMigrationClient implements BackgroundResource {
       extends AbstractPage<ListSourcesRequest, ListSourcesResponse, Source, ListSourcesPage> {
 
     private ListSourcesPage(
-        PageContext<ListSourcesRequest, ListSourcesResponse, Source> context,
-        ListSourcesResponse response) {
+        @Nullable PageContext<ListSourcesRequest, ListSourcesResponse, Source> context,
+        @Nullable ListSourcesResponse response) {
       super(context, response);
     }
 
@@ -10849,14 +12511,14 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListSourcesPage createPage(
-        PageContext<ListSourcesRequest, ListSourcesResponse, Source> context,
-        ListSourcesResponse response) {
+        @Nullable PageContext<ListSourcesRequest, ListSourcesResponse, Source> context,
+        @Nullable ListSourcesResponse response) {
       return new ListSourcesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListSourcesPage> createPageAsync(
-        PageContext<ListSourcesRequest, ListSourcesResponse, Source> context,
+        @Nullable PageContext<ListSourcesRequest, ListSourcesResponse, Source> context,
         ApiFuture<ListSourcesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -10870,7 +12532,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListSourcesPage,
           ListSourcesFixedSizeCollection> {
 
-    private ListSourcesFixedSizeCollection(List<ListSourcesPage> pages, int collectionSize) {
+    private ListSourcesFixedSizeCollection(
+        @Nullable List<ListSourcesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10880,7 +12543,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListSourcesFixedSizeCollection createCollection(
-        List<ListSourcesPage> pages, int collectionSize) {
+        @Nullable List<ListSourcesPage> pages, int collectionSize) {
       return new ListSourcesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -10919,10 +12582,11 @@ public class VmMigrationClient implements BackgroundResource {
           FetchStorageInventoryPage> {
 
     private FetchStorageInventoryPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchStorageInventoryRequest, FetchStorageInventoryResponse, SourceStorageResource>
             context,
-        FetchStorageInventoryResponse response) {
+        @Nullable FetchStorageInventoryResponse response) {
       super(context, response);
     }
 
@@ -10932,16 +12596,18 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected FetchStorageInventoryPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchStorageInventoryRequest, FetchStorageInventoryResponse, SourceStorageResource>
             context,
-        FetchStorageInventoryResponse response) {
+        @Nullable FetchStorageInventoryResponse response) {
       return new FetchStorageInventoryPage(context, response);
     }
 
     @Override
     public ApiFuture<FetchStorageInventoryPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 FetchStorageInventoryRequest, FetchStorageInventoryResponse, SourceStorageResource>
             context,
         ApiFuture<FetchStorageInventoryResponse> futureResponse) {
@@ -10958,7 +12624,7 @@ public class VmMigrationClient implements BackgroundResource {
           FetchStorageInventoryFixedSizeCollection> {
 
     private FetchStorageInventoryFixedSizeCollection(
-        List<FetchStorageInventoryPage> pages, int collectionSize) {
+        @Nullable List<FetchStorageInventoryPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -10968,7 +12634,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected FetchStorageInventoryFixedSizeCollection createCollection(
-        List<FetchStorageInventoryPage> pages, int collectionSize) {
+        @Nullable List<FetchStorageInventoryPage> pages, int collectionSize) {
       return new FetchStorageInventoryFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11007,10 +12673,11 @@ public class VmMigrationClient implements BackgroundResource {
           ListUtilizationReportsPage> {
 
     private ListUtilizationReportsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUtilizationReportsRequest, ListUtilizationReportsResponse, UtilizationReport>
             context,
-        ListUtilizationReportsResponse response) {
+        @Nullable ListUtilizationReportsResponse response) {
       super(context, response);
     }
 
@@ -11020,16 +12687,18 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListUtilizationReportsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUtilizationReportsRequest, ListUtilizationReportsResponse, UtilizationReport>
             context,
-        ListUtilizationReportsResponse response) {
+        @Nullable ListUtilizationReportsResponse response) {
       return new ListUtilizationReportsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUtilizationReportsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUtilizationReportsRequest, ListUtilizationReportsResponse, UtilizationReport>
             context,
         ApiFuture<ListUtilizationReportsResponse> futureResponse) {
@@ -11046,7 +12715,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListUtilizationReportsFixedSizeCollection> {
 
     private ListUtilizationReportsFixedSizeCollection(
-        List<ListUtilizationReportsPage> pages, int collectionSize) {
+        @Nullable List<ListUtilizationReportsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11056,7 +12725,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListUtilizationReportsFixedSizeCollection createCollection(
-        List<ListUtilizationReportsPage> pages, int collectionSize) {
+        @Nullable List<ListUtilizationReportsPage> pages, int collectionSize) {
       return new ListUtilizationReportsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11097,12 +12766,13 @@ public class VmMigrationClient implements BackgroundResource {
           ListDatacenterConnectorsPage> {
 
     private ListDatacenterConnectorsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDatacenterConnectorsRequest,
                 ListDatacenterConnectorsResponse,
                 DatacenterConnector>
             context,
-        ListDatacenterConnectorsResponse response) {
+        @Nullable ListDatacenterConnectorsResponse response) {
       super(context, response);
     }
 
@@ -11112,18 +12782,20 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListDatacenterConnectorsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDatacenterConnectorsRequest,
                 ListDatacenterConnectorsResponse,
                 DatacenterConnector>
             context,
-        ListDatacenterConnectorsResponse response) {
+        @Nullable ListDatacenterConnectorsResponse response) {
       return new ListDatacenterConnectorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDatacenterConnectorsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListDatacenterConnectorsRequest,
                 ListDatacenterConnectorsResponse,
                 DatacenterConnector>
@@ -11142,7 +12814,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListDatacenterConnectorsFixedSizeCollection> {
 
     private ListDatacenterConnectorsFixedSizeCollection(
-        List<ListDatacenterConnectorsPage> pages, int collectionSize) {
+        @Nullable List<ListDatacenterConnectorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11152,7 +12824,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListDatacenterConnectorsFixedSizeCollection createCollection(
-        List<ListDatacenterConnectorsPage> pages, int collectionSize) {
+        @Nullable List<ListDatacenterConnectorsPage> pages, int collectionSize) {
       return new ListDatacenterConnectorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11186,8 +12858,9 @@ public class VmMigrationClient implements BackgroundResource {
           ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm, ListMigratingVmsPage> {
 
     private ListMigratingVmsPage(
-        PageContext<ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm> context,
-        ListMigratingVmsResponse response) {
+        @Nullable PageContext<ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm>
+            context,
+        @Nullable ListMigratingVmsResponse response) {
       super(context, response);
     }
 
@@ -11197,14 +12870,16 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListMigratingVmsPage createPage(
-        PageContext<ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm> context,
-        ListMigratingVmsResponse response) {
+        @Nullable PageContext<ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm>
+            context,
+        @Nullable ListMigratingVmsResponse response) {
       return new ListMigratingVmsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMigratingVmsPage> createPageAsync(
-        PageContext<ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm> context,
+        @Nullable PageContext<ListMigratingVmsRequest, ListMigratingVmsResponse, MigratingVm>
+            context,
         ApiFuture<ListMigratingVmsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11219,7 +12894,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListMigratingVmsFixedSizeCollection> {
 
     private ListMigratingVmsFixedSizeCollection(
-        List<ListMigratingVmsPage> pages, int collectionSize) {
+        @Nullable List<ListMigratingVmsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11229,7 +12904,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListMigratingVmsFixedSizeCollection createCollection(
-        List<ListMigratingVmsPage> pages, int collectionSize) {
+        @Nullable List<ListMigratingVmsPage> pages, int collectionSize) {
       return new ListMigratingVmsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11263,8 +12938,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListCloneJobsRequest, ListCloneJobsResponse, CloneJob, ListCloneJobsPage> {
 
     private ListCloneJobsPage(
-        PageContext<ListCloneJobsRequest, ListCloneJobsResponse, CloneJob> context,
-        ListCloneJobsResponse response) {
+        @Nullable PageContext<ListCloneJobsRequest, ListCloneJobsResponse, CloneJob> context,
+        @Nullable ListCloneJobsResponse response) {
       super(context, response);
     }
 
@@ -11274,14 +12949,14 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListCloneJobsPage createPage(
-        PageContext<ListCloneJobsRequest, ListCloneJobsResponse, CloneJob> context,
-        ListCloneJobsResponse response) {
+        @Nullable PageContext<ListCloneJobsRequest, ListCloneJobsResponse, CloneJob> context,
+        @Nullable ListCloneJobsResponse response) {
       return new ListCloneJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCloneJobsPage> createPageAsync(
-        PageContext<ListCloneJobsRequest, ListCloneJobsResponse, CloneJob> context,
+        @Nullable PageContext<ListCloneJobsRequest, ListCloneJobsResponse, CloneJob> context,
         ApiFuture<ListCloneJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11295,7 +12970,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListCloneJobsPage,
           ListCloneJobsFixedSizeCollection> {
 
-    private ListCloneJobsFixedSizeCollection(List<ListCloneJobsPage> pages, int collectionSize) {
+    private ListCloneJobsFixedSizeCollection(
+        @Nullable List<ListCloneJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11305,7 +12981,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListCloneJobsFixedSizeCollection createCollection(
-        List<ListCloneJobsPage> pages, int collectionSize) {
+        @Nullable List<ListCloneJobsPage> pages, int collectionSize) {
       return new ListCloneJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11339,8 +13015,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob, ListCutoverJobsPage> {
 
     private ListCutoverJobsPage(
-        PageContext<ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob> context,
-        ListCutoverJobsResponse response) {
+        @Nullable PageContext<ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob> context,
+        @Nullable ListCutoverJobsResponse response) {
       super(context, response);
     }
 
@@ -11350,14 +13026,14 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListCutoverJobsPage createPage(
-        PageContext<ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob> context,
-        ListCutoverJobsResponse response) {
+        @Nullable PageContext<ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob> context,
+        @Nullable ListCutoverJobsResponse response) {
       return new ListCutoverJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListCutoverJobsPage> createPageAsync(
-        PageContext<ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob> context,
+        @Nullable PageContext<ListCutoverJobsRequest, ListCutoverJobsResponse, CutoverJob> context,
         ApiFuture<ListCutoverJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11372,7 +13048,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListCutoverJobsFixedSizeCollection> {
 
     private ListCutoverJobsFixedSizeCollection(
-        List<ListCutoverJobsPage> pages, int collectionSize) {
+        @Nullable List<ListCutoverJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11382,7 +13058,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListCutoverJobsFixedSizeCollection createCollection(
-        List<ListCutoverJobsPage> pages, int collectionSize) {
+        @Nullable List<ListCutoverJobsPage> pages, int collectionSize) {
       return new ListCutoverJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11413,8 +13089,8 @@ public class VmMigrationClient implements BackgroundResource {
       extends AbstractPage<ListGroupsRequest, ListGroupsResponse, Group, ListGroupsPage> {
 
     private ListGroupsPage(
-        PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
-        ListGroupsResponse response) {
+        @Nullable PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
+        @Nullable ListGroupsResponse response) {
       super(context, response);
     }
 
@@ -11424,14 +13100,14 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListGroupsPage createPage(
-        PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
-        ListGroupsResponse response) {
+        @Nullable PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
+        @Nullable ListGroupsResponse response) {
       return new ListGroupsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGroupsPage> createPageAsync(
-        PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
+        @Nullable PageContext<ListGroupsRequest, ListGroupsResponse, Group> context,
         ApiFuture<ListGroupsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11445,7 +13121,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListGroupsPage,
           ListGroupsFixedSizeCollection> {
 
-    private ListGroupsFixedSizeCollection(List<ListGroupsPage> pages, int collectionSize) {
+    private ListGroupsFixedSizeCollection(
+        @Nullable List<ListGroupsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11455,7 +13132,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListGroupsFixedSizeCollection createCollection(
-        List<ListGroupsPage> pages, int collectionSize) {
+        @Nullable List<ListGroupsPage> pages, int collectionSize) {
       return new ListGroupsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11492,8 +13169,9 @@ public class VmMigrationClient implements BackgroundResource {
           ListTargetProjectsPage> {
 
     private ListTargetProjectsPage(
-        PageContext<ListTargetProjectsRequest, ListTargetProjectsResponse, TargetProject> context,
-        ListTargetProjectsResponse response) {
+        @Nullable PageContext<ListTargetProjectsRequest, ListTargetProjectsResponse, TargetProject>
+            context,
+        @Nullable ListTargetProjectsResponse response) {
       super(context, response);
     }
 
@@ -11503,14 +13181,16 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListTargetProjectsPage createPage(
-        PageContext<ListTargetProjectsRequest, ListTargetProjectsResponse, TargetProject> context,
-        ListTargetProjectsResponse response) {
+        @Nullable PageContext<ListTargetProjectsRequest, ListTargetProjectsResponse, TargetProject>
+            context,
+        @Nullable ListTargetProjectsResponse response) {
       return new ListTargetProjectsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListTargetProjectsPage> createPageAsync(
-        PageContext<ListTargetProjectsRequest, ListTargetProjectsResponse, TargetProject> context,
+        @Nullable PageContext<ListTargetProjectsRequest, ListTargetProjectsResponse, TargetProject>
+            context,
         ApiFuture<ListTargetProjectsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11525,7 +13205,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListTargetProjectsFixedSizeCollection> {
 
     private ListTargetProjectsFixedSizeCollection(
-        List<ListTargetProjectsPage> pages, int collectionSize) {
+        @Nullable List<ListTargetProjectsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11535,7 +13215,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListTargetProjectsFixedSizeCollection createCollection(
-        List<ListTargetProjectsPage> pages, int collectionSize) {
+        @Nullable List<ListTargetProjectsPage> pages, int collectionSize) {
       return new ListTargetProjectsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11573,9 +13253,11 @@ public class VmMigrationClient implements BackgroundResource {
           ListReplicationCyclesPage> {
 
     private ListReplicationCyclesPage(
-        PageContext<ListReplicationCyclesRequest, ListReplicationCyclesResponse, ReplicationCycle>
+        @Nullable
+            PageContext<
+                ListReplicationCyclesRequest, ListReplicationCyclesResponse, ReplicationCycle>
             context,
-        ListReplicationCyclesResponse response) {
+        @Nullable ListReplicationCyclesResponse response) {
       super(context, response);
     }
 
@@ -11585,15 +13267,19 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListReplicationCyclesPage createPage(
-        PageContext<ListReplicationCyclesRequest, ListReplicationCyclesResponse, ReplicationCycle>
+        @Nullable
+            PageContext<
+                ListReplicationCyclesRequest, ListReplicationCyclesResponse, ReplicationCycle>
             context,
-        ListReplicationCyclesResponse response) {
+        @Nullable ListReplicationCyclesResponse response) {
       return new ListReplicationCyclesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReplicationCyclesPage> createPageAsync(
-        PageContext<ListReplicationCyclesRequest, ListReplicationCyclesResponse, ReplicationCycle>
+        @Nullable
+            PageContext<
+                ListReplicationCyclesRequest, ListReplicationCyclesResponse, ReplicationCycle>
             context,
         ApiFuture<ListReplicationCyclesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -11609,7 +13295,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListReplicationCyclesFixedSizeCollection> {
 
     private ListReplicationCyclesFixedSizeCollection(
-        List<ListReplicationCyclesPage> pages, int collectionSize) {
+        @Nullable List<ListReplicationCyclesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11619,7 +13305,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListReplicationCyclesFixedSizeCollection createCollection(
-        List<ListReplicationCyclesPage> pages, int collectionSize) {
+        @Nullable List<ListReplicationCyclesPage> pages, int collectionSize) {
       return new ListReplicationCyclesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11653,8 +13339,9 @@ public class VmMigrationClient implements BackgroundResource {
           ListImageImportsRequest, ListImageImportsResponse, ImageImport, ListImageImportsPage> {
 
     private ListImageImportsPage(
-        PageContext<ListImageImportsRequest, ListImageImportsResponse, ImageImport> context,
-        ListImageImportsResponse response) {
+        @Nullable PageContext<ListImageImportsRequest, ListImageImportsResponse, ImageImport>
+            context,
+        @Nullable ListImageImportsResponse response) {
       super(context, response);
     }
 
@@ -11664,14 +13351,16 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListImageImportsPage createPage(
-        PageContext<ListImageImportsRequest, ListImageImportsResponse, ImageImport> context,
-        ListImageImportsResponse response) {
+        @Nullable PageContext<ListImageImportsRequest, ListImageImportsResponse, ImageImport>
+            context,
+        @Nullable ListImageImportsResponse response) {
       return new ListImageImportsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListImageImportsPage> createPageAsync(
-        PageContext<ListImageImportsRequest, ListImageImportsResponse, ImageImport> context,
+        @Nullable PageContext<ListImageImportsRequest, ListImageImportsResponse, ImageImport>
+            context,
         ApiFuture<ListImageImportsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11686,7 +13375,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListImageImportsFixedSizeCollection> {
 
     private ListImageImportsFixedSizeCollection(
-        List<ListImageImportsPage> pages, int collectionSize) {
+        @Nullable List<ListImageImportsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11696,7 +13385,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListImageImportsFixedSizeCollection createCollection(
-        List<ListImageImportsPage> pages, int collectionSize) {
+        @Nullable List<ListImageImportsPage> pages, int collectionSize) {
       return new ListImageImportsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11734,9 +13423,10 @@ public class VmMigrationClient implements BackgroundResource {
           ListImageImportJobsPage> {
 
     private ListImageImportJobsPage(
-        PageContext<ListImageImportJobsRequest, ListImageImportJobsResponse, ImageImportJob>
+        @Nullable
+            PageContext<ListImageImportJobsRequest, ListImageImportJobsResponse, ImageImportJob>
             context,
-        ListImageImportJobsResponse response) {
+        @Nullable ListImageImportJobsResponse response) {
       super(context, response);
     }
 
@@ -11746,15 +13436,17 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListImageImportJobsPage createPage(
-        PageContext<ListImageImportJobsRequest, ListImageImportJobsResponse, ImageImportJob>
+        @Nullable
+            PageContext<ListImageImportJobsRequest, ListImageImportJobsResponse, ImageImportJob>
             context,
-        ListImageImportJobsResponse response) {
+        @Nullable ListImageImportJobsResponse response) {
       return new ListImageImportJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListImageImportJobsPage> createPageAsync(
-        PageContext<ListImageImportJobsRequest, ListImageImportJobsResponse, ImageImportJob>
+        @Nullable
+            PageContext<ListImageImportJobsRequest, ListImageImportJobsResponse, ImageImportJob>
             context,
         ApiFuture<ListImageImportJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -11770,7 +13462,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListImageImportJobsFixedSizeCollection> {
 
     private ListImageImportJobsFixedSizeCollection(
-        List<ListImageImportJobsPage> pages, int collectionSize) {
+        @Nullable List<ListImageImportJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11780,7 +13472,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListImageImportJobsFixedSizeCollection createCollection(
-        List<ListImageImportJobsPage> pages, int collectionSize) {
+        @Nullable List<ListImageImportJobsPage> pages, int collectionSize) {
       return new ListImageImportJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11818,9 +13510,11 @@ public class VmMigrationClient implements BackgroundResource {
           ListDiskMigrationJobsPage> {
 
     private ListDiskMigrationJobsPage(
-        PageContext<ListDiskMigrationJobsRequest, ListDiskMigrationJobsResponse, DiskMigrationJob>
+        @Nullable
+            PageContext<
+                ListDiskMigrationJobsRequest, ListDiskMigrationJobsResponse, DiskMigrationJob>
             context,
-        ListDiskMigrationJobsResponse response) {
+        @Nullable ListDiskMigrationJobsResponse response) {
       super(context, response);
     }
 
@@ -11830,15 +13524,19 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListDiskMigrationJobsPage createPage(
-        PageContext<ListDiskMigrationJobsRequest, ListDiskMigrationJobsResponse, DiskMigrationJob>
+        @Nullable
+            PageContext<
+                ListDiskMigrationJobsRequest, ListDiskMigrationJobsResponse, DiskMigrationJob>
             context,
-        ListDiskMigrationJobsResponse response) {
+        @Nullable ListDiskMigrationJobsResponse response) {
       return new ListDiskMigrationJobsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListDiskMigrationJobsPage> createPageAsync(
-        PageContext<ListDiskMigrationJobsRequest, ListDiskMigrationJobsResponse, DiskMigrationJob>
+        @Nullable
+            PageContext<
+                ListDiskMigrationJobsRequest, ListDiskMigrationJobsResponse, DiskMigrationJob>
             context,
         ApiFuture<ListDiskMigrationJobsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -11854,7 +13552,7 @@ public class VmMigrationClient implements BackgroundResource {
           ListDiskMigrationJobsFixedSizeCollection> {
 
     private ListDiskMigrationJobsFixedSizeCollection(
-        List<ListDiskMigrationJobsPage> pages, int collectionSize) {
+        @Nullable List<ListDiskMigrationJobsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11864,7 +13562,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListDiskMigrationJobsFixedSizeCollection createCollection(
-        List<ListDiskMigrationJobsPage> pages, int collectionSize) {
+        @Nullable List<ListDiskMigrationJobsPage> pages, int collectionSize) {
       return new ListDiskMigrationJobsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -11898,8 +13596,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -11909,14 +13607,14 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -11930,7 +13628,8 @@ public class VmMigrationClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -11940,7 +13639,7 @@ public class VmMigrationClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -32,6 +32,11 @@ import com.google.cloud.geminidataanalytics.v1.ListAccessibleDataAgentsResponse;
 import com.google.cloud.geminidataanalytics.v1.ListDataAgentsRequest;
 import com.google.cloud.geminidataanalytics.v1.ListDataAgentsResponse;
 import com.google.cloud.geminidataanalytics.v1.OperationMetadata;
+import com.google.cloud.geminidataanalytics.v1.RetrieveAgentOpsObservabilityRequest;
+import com.google.cloud.geminidataanalytics.v1.RetrieveAgentOpsObservabilityResponse;
+import com.google.cloud.geminidataanalytics.v1.SetAgentOpsObservabilityMetadata;
+import com.google.cloud.geminidataanalytics.v1.SetAgentOpsObservabilityRequest;
+import com.google.cloud.geminidataanalytics.v1.SetAgentOpsObservabilityResponse;
 import com.google.cloud.geminidataanalytics.v1.UpdateDataAgentRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
@@ -45,6 +50,7 @@ import com.google.longrunning.stub.OperationsStub;
 import com.google.protobuf.Empty;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -56,11 +62,12 @@ import org.jspecify.annotations.NullMarked;
 @Generated("by gapic-generator-java")
 public abstract class DataAgentServiceStub implements BackgroundResource {
 
-  public OperationsStub getOperationsStub() {
+  public @Nullable OperationsStub getOperationsStub() {
     return null;
   }
 
-  public com.google.api.gax.httpjson.longrunning.stub.OperationsStub getHttpJsonOperationsStub() {
+  public com.google.api.gax.httpjson.longrunning.stub.@Nullable OperationsStub
+      getHttpJsonOperationsStub() {
     return null;
   }
 
@@ -133,6 +140,26 @@ public abstract class DataAgentServiceStub implements BackgroundResource {
 
   public UnaryCallable<SetIamPolicyRequest, Policy> setIamPolicyCallable() {
     throw new UnsupportedOperationException("Not implemented: setIamPolicyCallable()");
+  }
+
+  public OperationCallable<
+          SetAgentOpsObservabilityRequest,
+          SetAgentOpsObservabilityResponse,
+          SetAgentOpsObservabilityMetadata>
+      setAgentOpsObservabilityOperationCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: setAgentOpsObservabilityOperationCallable()");
+  }
+
+  public UnaryCallable<SetAgentOpsObservabilityRequest, Operation>
+      setAgentOpsObservabilityCallable() {
+    throw new UnsupportedOperationException("Not implemented: setAgentOpsObservabilityCallable()");
+  }
+
+  public UnaryCallable<RetrieveAgentOpsObservabilityRequest, RetrieveAgentOpsObservabilityResponse>
+      retrieveAgentOpsObservabilityCallable() {
+    throw new UnsupportedOperationException(
+        "Not implemented: retrieveAgentOpsObservabilityCallable()");
   }
 
   public UnaryCallable<ListLocationsRequest, ListLocationsPagedResponse>

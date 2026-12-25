@@ -54,6 +54,7 @@ import com.google.container.v1.CheckAutopilotCompatibilityRequest;
 import com.google.container.v1.CheckAutopilotCompatibilityResponse;
 import com.google.container.v1.Cluster;
 import com.google.container.v1.ClusterUpgradeInfo;
+import com.google.container.v1.CompleteControlPlaneUpgradeRequest;
 import com.google.container.v1.CompleteIPRotationRequest;
 import com.google.container.v1.CompleteNodePoolUpgradeRequest;
 import com.google.container.v1.CreateClusterRequest;
@@ -104,6 +105,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -120,8 +122,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of listClusters:
  *
  * <pre>{@code
@@ -129,7 +131,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ClusterManagerStubSettings.Builder clusterManagerSettingsBuilder =
  *     ClusterManagerStubSettings.newBuilder();
  * clusterManagerSettingsBuilder
@@ -151,9 +153,8 @@ import org.jspecify.annotations.NullMarked;
  * ClusterManagerStubSettings clusterManagerSettings = clusterManagerSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -220,6 +221,8 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
       fetchClusterUpgradeInfoSettings;
   private final UnaryCallSettings<FetchNodePoolUpgradeInfoRequest, NodePoolUpgradeInfo>
       fetchNodePoolUpgradeInfoSettings;
+  private final UnaryCallSettings<CompleteControlPlaneUpgradeRequest, Operation>
+      completeControlPlaneUpgradeSettings;
 
   private static final PagedListDescriptor<
           ListUsableSubnetworksRequest, ListUsableSubnetworksResponse, UsableSubnetwork>
@@ -480,6 +483,12 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
     return fetchNodePoolUpgradeInfoSettings;
   }
 
+  /** Returns the object with the settings used for calls to completeControlPlaneUpgrade. */
+  public UnaryCallSettings<CompleteControlPlaneUpgradeRequest, Operation>
+      completeControlPlaneUpgradeSettings() {
+    return completeControlPlaneUpgradeSettings;
+  }
+
   public ClusterManagerStub createStub() throws IOException {
     if (getTransportChannelProvider()
         .getTransportName()
@@ -579,7 +588,7 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -628,6 +637,8 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
         settingsBuilder.checkAutopilotCompatibilitySettings().build();
     fetchClusterUpgradeInfoSettings = settingsBuilder.fetchClusterUpgradeInfoSettings().build();
     fetchNodePoolUpgradeInfoSettings = settingsBuilder.fetchNodePoolUpgradeInfoSettings().build();
+    completeControlPlaneUpgradeSettings =
+        settingsBuilder.completeControlPlaneUpgradeSettings().build();
   }
 
   @Override
@@ -706,6 +717,8 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
         fetchClusterUpgradeInfoSettings;
     private final UnaryCallSettings.Builder<FetchNodePoolUpgradeInfoRequest, NodePoolUpgradeInfo>
         fetchNodePoolUpgradeInfoSettings;
+    private final UnaryCallSettings.Builder<CompleteControlPlaneUpgradeRequest, Operation>
+        completeControlPlaneUpgradeSettings;
     private static final ImmutableMap<String, ImmutableSet<StatusCode.Code>>
         RETRYABLE_CODE_DEFINITIONS;
 
@@ -756,7 +769,7 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       listClustersSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -796,6 +809,7 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
       checkAutopilotCompatibilitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       fetchClusterUpgradeInfoSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       fetchNodePoolUpgradeInfoSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      completeControlPlaneUpgradeSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -834,7 +848,8 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
               listUsableSubnetworksSettings,
               checkAutopilotCompatibilitySettings,
               fetchClusterUpgradeInfoSettings,
-              fetchNodePoolUpgradeInfoSettings);
+              fetchNodePoolUpgradeInfoSettings,
+              completeControlPlaneUpgradeSettings);
       initDefaults(this);
     }
 
@@ -878,6 +893,8 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
           settings.checkAutopilotCompatibilitySettings.toBuilder();
       fetchClusterUpgradeInfoSettings = settings.fetchClusterUpgradeInfoSettings.toBuilder();
       fetchNodePoolUpgradeInfoSettings = settings.fetchNodePoolUpgradeInfoSettings.toBuilder();
+      completeControlPlaneUpgradeSettings =
+          settings.completeControlPlaneUpgradeSettings.toBuilder();
 
       unaryMethodSettingsBuilders =
           ImmutableList.<UnaryCallSettings.Builder<?, ?>>of(
@@ -916,7 +933,8 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
               listUsableSubnetworksSettings,
               checkAutopilotCompatibilitySettings,
               fetchClusterUpgradeInfoSettings,
-              fetchNodePoolUpgradeInfoSettings);
+              fetchNodePoolUpgradeInfoSettings,
+              completeControlPlaneUpgradeSettings);
     }
 
     private static Builder createDefault() {
@@ -1121,6 +1139,11 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
 
       builder
           .fetchNodePoolUpgradeInfoSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
+
+      builder
+          .completeControlPlaneUpgradeSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_params"));
 
@@ -1347,6 +1370,12 @@ public class ClusterManagerStubSettings extends StubSettings<ClusterManagerStubS
     public UnaryCallSettings.Builder<FetchNodePoolUpgradeInfoRequest, NodePoolUpgradeInfo>
         fetchNodePoolUpgradeInfoSettings() {
       return fetchNodePoolUpgradeInfoSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to completeControlPlaneUpgrade. */
+    public UnaryCallSettings.Builder<CompleteControlPlaneUpgradeRequest, Operation>
+        completeControlPlaneUpgradeSettings() {
+      return completeControlPlaneUpgradeSettings;
     }
 
     @Override

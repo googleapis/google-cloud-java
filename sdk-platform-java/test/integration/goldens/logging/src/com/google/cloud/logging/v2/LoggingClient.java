@@ -54,6 +54,7 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -67,7 +68,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LoggingClient loggingClient = LoggingClient.create()) {
  *   LogName logName = LogName.ofProjectLogName("[PROJECT]", "[LOG]");
  *   loggingClient.deleteLog(logName);
@@ -194,8 +195,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LoggingSettings to create().
  * For example:
@@ -207,12 +209,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LoggingSettings loggingSettings =
  *     LoggingSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LoggingClient loggingClient = LoggingClient.create(loggingSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * loggingClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -222,9 +227,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LoggingSettings loggingSettings = LoggingSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LoggingClient loggingClient = LoggingClient.create(loggingSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * loggingClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -232,7 +240,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class LoggingClient implements BackgroundResource {
-  private final LoggingSettings settings;
+  private final @Nullable LoggingSettings settings;
   private final LoggingServiceV2Stub stub;
 
   /** Constructs an instance of LoggingClient with default settings. */
@@ -270,7 +278,7 @@ public class LoggingClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final LoggingSettings getSettings() {
+  public final @Nullable LoggingSettings getSettings() {
     return settings;
   }
 
@@ -292,7 +300,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   LogName logName = LogName.ofProjectLogName("[PROJECT]", "[LOG]");
    *   loggingClient.deleteLog(logName);
@@ -311,7 +319,7 @@ public class LoggingClient implements BackgroundResource {
    *     <p>For more information about log names, see [LogEntry][google.logging.v2.LogEntry].
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteLog(LogName logName) {
+  public final void deleteLog(@Nullable LogName logName) {
     DeleteLogRequest request =
         DeleteLogRequest.newBuilder()
             .setLogName(logName == null ? null : logName.toString())
@@ -333,7 +341,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   String logName = LogName.ofProjectLogName("[PROJECT]", "[LOG]").toString();
    *   loggingClient.deleteLog(logName);
@@ -371,7 +379,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   DeleteLogRequest request =
    *       DeleteLogRequest.newBuilder()
@@ -390,7 +398,13 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes all the log entries in a log for the _Default Log Bucket. The log reappears if it
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteLog(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LoggingSettings}.
+   *
+   * <p>Deletes all the log entries in a log for the _Default Log Bucket. The log reappears if it
    * receives new entries. Log entries written shortly before the delete operation might not be
    * deleted. Entries received after the delete operation with a timestamp before the operation will
    * be deleted.
@@ -402,7 +416,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   DeleteLogRequest request =
    *       DeleteLogRequest.newBuilder()
@@ -432,7 +446,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   LogName logName = LogName.ofProjectLogName("[PROJECT]", "[LOG]");
    *   MonitoredResource resource = MonitoredResource.newBuilder().build();
@@ -488,7 +502,7 @@ public class LoggingClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final WriteLogEntriesResponse writeLogEntries(
-      LogName logName,
+      @Nullable LogName logName,
       MonitoredResource resource,
       Map<String, String> labels,
       List<LogEntry> entries) {
@@ -516,7 +530,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   String logName = LogName.ofProjectLogName("[PROJECT]", "[LOG]").toString();
    *   MonitoredResource resource = MonitoredResource.newBuilder().build();
@@ -600,7 +614,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   WriteLogEntriesRequest request =
    *       WriteLogEntriesRequest.newBuilder()
@@ -624,10 +638,16 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes log entries to Logging. This API method is the only way to send log entries to Logging.
-   * This method is used, directly or indirectly, by the Logging agent (fluentd) and all logging
-   * libraries configured to use Logging. A single request may contain log entries for a maximum of
-   * 1000 different resources (projects, organizations, billing accounts or folders)
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code writeLogEntries(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LoggingSettings}.
+   *
+   * <p>Writes log entries to Logging. This API method is the only way to send log entries to
+   * Logging. This method is used, directly or indirectly, by the Logging agent (fluentd) and all
+   * logging libraries configured to use Logging. A single request may contain log entries for a
+   * maximum of 1000 different resources (projects, organizations, billing accounts or folders)
    *
    * <p>Sample code:
    *
@@ -636,7 +656,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   WriteLogEntriesRequest request =
    *       WriteLogEntriesRequest.newBuilder()
@@ -672,7 +692,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   List<String> resourceNames = new ArrayList<>();
    *   String filter = "filter-1274492040";
@@ -737,7 +757,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListLogEntriesRequest request =
    *       ListLogEntriesRequest.newBuilder()
@@ -773,7 +793,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListLogEntriesRequest request =
    *       ListLogEntriesRequest.newBuilder()
@@ -798,7 +818,14 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists log entries. Use this method to retrieve log entries that originated from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoggingSettings}.
+   *
+   * <p>Lists log entries. Use this method to retrieve log entries that originated from a
    * project/folder/organization/billing account. For ways to export log entries, see [Exporting
    * Logs](https://cloud.google.com/logging/docs/export).
    *
@@ -809,7 +836,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListLogEntriesRequest request =
    *       ListLogEntriesRequest.newBuilder()
@@ -850,7 +877,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListMonitoredResourceDescriptorsRequest request =
    *       ListMonitoredResourceDescriptorsRequest.newBuilder()
@@ -883,7 +910,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListMonitoredResourceDescriptorsRequest request =
    *       ListMonitoredResourceDescriptorsRequest.newBuilder()
@@ -907,7 +934,14 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the descriptors for monitored resource types used by Logging.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMonitoredResourceDescriptors(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoggingSettings}.
+   *
+   * <p>Lists the descriptors for monitored resource types used by Logging.
    *
    * <p>Sample code:
    *
@@ -916,7 +950,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListMonitoredResourceDescriptorsRequest request =
    *       ListMonitoredResourceDescriptorsRequest.newBuilder()
@@ -957,7 +991,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   BillingAccountName parent = BillingAccountName.of("[BILLING_ACCOUNT]");
    *   for (String element : loggingClient.listLogs(parent).iterateAll()) {
@@ -976,7 +1010,7 @@ public class LoggingClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLogsPagedResponse listLogs(BillingAccountName parent) {
+  public final ListLogsPagedResponse listLogs(@Nullable BillingAccountName parent) {
     ListLogsRequest request =
         ListLogsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listLogs(request);
@@ -994,7 +1028,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   FolderName parent = FolderName.of("[FOLDER]");
    *   for (String element : loggingClient.listLogs(parent).iterateAll()) {
@@ -1013,7 +1047,7 @@ public class LoggingClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLogsPagedResponse listLogs(FolderName parent) {
+  public final ListLogsPagedResponse listLogs(@Nullable FolderName parent) {
     ListLogsRequest request =
         ListLogsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listLogs(request);
@@ -1031,7 +1065,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   OrganizationName parent = OrganizationName.of("[ORGANIZATION]");
    *   for (String element : loggingClient.listLogs(parent).iterateAll()) {
@@ -1050,7 +1084,7 @@ public class LoggingClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLogsPagedResponse listLogs(OrganizationName parent) {
+  public final ListLogsPagedResponse listLogs(@Nullable OrganizationName parent) {
     ListLogsRequest request =
         ListLogsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listLogs(request);
@@ -1068,7 +1102,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   for (String element : loggingClient.listLogs(parent).iterateAll()) {
@@ -1087,7 +1121,7 @@ public class LoggingClient implements BackgroundResource {
    *
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListLogsPagedResponse listLogs(ProjectName parent) {
+  public final ListLogsPagedResponse listLogs(@Nullable ProjectName parent) {
     ListLogsRequest request =
         ListLogsRequest.newBuilder().setParent(parent == null ? null : parent.toString()).build();
     return listLogs(request);
@@ -1105,7 +1139,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   for (String element : loggingClient.listLogs(parent).iterateAll()) {
@@ -1141,7 +1175,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListLogsRequest request =
    *       ListLogsRequest.newBuilder()
@@ -1175,7 +1209,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListLogsRequest request =
    *       ListLogsRequest.newBuilder()
@@ -1198,7 +1232,14 @@ public class LoggingClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LoggingSettings}.
+   *
+   * <p>Lists the logs in projects, organizations, folders, or billing accounts. Only logs that have
    * entries are listed.
    *
    * <p>Sample code:
@@ -1208,7 +1249,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   ListLogsRequest request =
    *       ListLogsRequest.newBuilder()
@@ -1248,7 +1289,7 @@ public class LoggingClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LoggingClient loggingClient = LoggingClient.create()) {
    *   BidiStream<TailLogEntriesRequest, TailLogEntriesResponse> bidiStream =
    *       loggingClient.tailLogEntriesCallable().call();
@@ -1329,8 +1370,8 @@ public class LoggingClient implements BackgroundResource {
           ListLogEntriesRequest, ListLogEntriesResponse, LogEntry, ListLogEntriesPage> {
 
     private ListLogEntriesPage(
-        PageContext<ListLogEntriesRequest, ListLogEntriesResponse, LogEntry> context,
-        ListLogEntriesResponse response) {
+        @Nullable PageContext<ListLogEntriesRequest, ListLogEntriesResponse, LogEntry> context,
+        @Nullable ListLogEntriesResponse response) {
       super(context, response);
     }
 
@@ -1340,14 +1381,14 @@ public class LoggingClient implements BackgroundResource {
 
     @Override
     protected ListLogEntriesPage createPage(
-        PageContext<ListLogEntriesRequest, ListLogEntriesResponse, LogEntry> context,
-        ListLogEntriesResponse response) {
+        @Nullable PageContext<ListLogEntriesRequest, ListLogEntriesResponse, LogEntry> context,
+        @Nullable ListLogEntriesResponse response) {
       return new ListLogEntriesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLogEntriesPage> createPageAsync(
-        PageContext<ListLogEntriesRequest, ListLogEntriesResponse, LogEntry> context,
+        @Nullable PageContext<ListLogEntriesRequest, ListLogEntriesResponse, LogEntry> context,
         ApiFuture<ListLogEntriesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1361,7 +1402,8 @@ public class LoggingClient implements BackgroundResource {
           ListLogEntriesPage,
           ListLogEntriesFixedSizeCollection> {
 
-    private ListLogEntriesFixedSizeCollection(List<ListLogEntriesPage> pages, int collectionSize) {
+    private ListLogEntriesFixedSizeCollection(
+        @Nullable List<ListLogEntriesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1371,7 +1413,7 @@ public class LoggingClient implements BackgroundResource {
 
     @Override
     protected ListLogEntriesFixedSizeCollection createCollection(
-        List<ListLogEntriesPage> pages, int collectionSize) {
+        @Nullable List<ListLogEntriesPage> pages, int collectionSize) {
       return new ListLogEntriesFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1414,12 +1456,13 @@ public class LoggingClient implements BackgroundResource {
           ListMonitoredResourceDescriptorsPage> {
 
     private ListMonitoredResourceDescriptorsPage(
-        PageContext<
-                ListMonitoredResourceDescriptorsRequest,
-                ListMonitoredResourceDescriptorsResponse,
-                MonitoredResourceDescriptor>
-            context,
-        ListMonitoredResourceDescriptorsResponse response) {
+        @Nullable
+            PageContext<
+                    ListMonitoredResourceDescriptorsRequest,
+                    ListMonitoredResourceDescriptorsResponse,
+                    MonitoredResourceDescriptor>
+                context,
+        @Nullable ListMonitoredResourceDescriptorsResponse response) {
       super(context, response);
     }
 
@@ -1429,22 +1472,24 @@ public class LoggingClient implements BackgroundResource {
 
     @Override
     protected ListMonitoredResourceDescriptorsPage createPage(
-        PageContext<
-                ListMonitoredResourceDescriptorsRequest,
-                ListMonitoredResourceDescriptorsResponse,
-                MonitoredResourceDescriptor>
-            context,
-        ListMonitoredResourceDescriptorsResponse response) {
+        @Nullable
+            PageContext<
+                    ListMonitoredResourceDescriptorsRequest,
+                    ListMonitoredResourceDescriptorsResponse,
+                    MonitoredResourceDescriptor>
+                context,
+        @Nullable ListMonitoredResourceDescriptorsResponse response) {
       return new ListMonitoredResourceDescriptorsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMonitoredResourceDescriptorsPage> createPageAsync(
-        PageContext<
-                ListMonitoredResourceDescriptorsRequest,
-                ListMonitoredResourceDescriptorsResponse,
-                MonitoredResourceDescriptor>
-            context,
+        @Nullable
+            PageContext<
+                    ListMonitoredResourceDescriptorsRequest,
+                    ListMonitoredResourceDescriptorsResponse,
+                    MonitoredResourceDescriptor>
+                context,
         ApiFuture<ListMonitoredResourceDescriptorsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1459,7 +1504,7 @@ public class LoggingClient implements BackgroundResource {
           ListMonitoredResourceDescriptorsFixedSizeCollection> {
 
     private ListMonitoredResourceDescriptorsFixedSizeCollection(
-        List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1469,7 +1514,7 @@ public class LoggingClient implements BackgroundResource {
 
     @Override
     protected ListMonitoredResourceDescriptorsFixedSizeCollection createCollection(
-        List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
+        @Nullable List<ListMonitoredResourceDescriptorsPage> pages, int collectionSize) {
       return new ListMonitoredResourceDescriptorsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1496,7 +1541,8 @@ public class LoggingClient implements BackgroundResource {
       extends AbstractPage<ListLogsRequest, ListLogsResponse, String, ListLogsPage> {
 
     private ListLogsPage(
-        PageContext<ListLogsRequest, ListLogsResponse, String> context, ListLogsResponse response) {
+        @Nullable PageContext<ListLogsRequest, ListLogsResponse, String> context,
+        @Nullable ListLogsResponse response) {
       super(context, response);
     }
 
@@ -1506,13 +1552,14 @@ public class LoggingClient implements BackgroundResource {
 
     @Override
     protected ListLogsPage createPage(
-        PageContext<ListLogsRequest, ListLogsResponse, String> context, ListLogsResponse response) {
+        @Nullable PageContext<ListLogsRequest, ListLogsResponse, String> context,
+        @Nullable ListLogsResponse response) {
       return new ListLogsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLogsPage> createPageAsync(
-        PageContext<ListLogsRequest, ListLogsResponse, String> context,
+        @Nullable PageContext<ListLogsRequest, ListLogsResponse, String> context,
         ApiFuture<ListLogsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1522,7 +1569,7 @@ public class LoggingClient implements BackgroundResource {
       extends AbstractFixedSizeCollection<
           ListLogsRequest, ListLogsResponse, String, ListLogsPage, ListLogsFixedSizeCollection> {
 
-    private ListLogsFixedSizeCollection(List<ListLogsPage> pages, int collectionSize) {
+    private ListLogsFixedSizeCollection(@Nullable List<ListLogsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1532,7 +1579,7 @@ public class LoggingClient implements BackgroundResource {
 
     @Override
     protected ListLogsFixedSizeCollection createCollection(
-        List<ListLogsPage> pages, int collectionSize) {
+        @Nullable List<ListLogsPage> pages, int collectionSize) {
       return new ListLogsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -34,6 +34,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -47,7 +48,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   MigrationWorkflow migrationWorkflow = MigrationWorkflow.newBuilder().build();
@@ -207,8 +208,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MigrationServiceSettings to
  * create(). For example:
@@ -220,13 +222,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MigrationServiceSettings migrationServiceSettings =
  *     MigrationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MigrationServiceClient migrationServiceClient =
  *     MigrationServiceClient.create(migrationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -236,11 +241,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MigrationServiceSettings migrationServiceSettings =
  *     MigrationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MigrationServiceClient migrationServiceClient =
  *     MigrationServiceClient.create(migrationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -251,11 +259,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MigrationServiceSettings migrationServiceSettings =
  *     MigrationServiceSettings.newHttpJsonBuilder().build();
  * MigrationServiceClient migrationServiceClient =
  *     MigrationServiceClient.create(migrationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * migrationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -264,7 +274,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class MigrationServiceClient implements BackgroundResource {
-  private final MigrationServiceSettings settings;
+  private final @Nullable MigrationServiceSettings settings;
   private final MigrationServiceStub stub;
 
   /** Constructs an instance of MigrationServiceClient with default settings. */
@@ -304,7 +314,7 @@ public class MigrationServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final MigrationServiceSettings getSettings() {
+  public final @Nullable MigrationServiceSettings getSettings() {
     return settings;
   }
 
@@ -323,7 +333,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   MigrationWorkflow migrationWorkflow = MigrationWorkflow.newBuilder().build();
@@ -338,7 +348,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final MigrationWorkflow createMigrationWorkflow(
-      LocationName parent, MigrationWorkflow migrationWorkflow) {
+      @Nullable LocationName parent, MigrationWorkflow migrationWorkflow) {
     CreateMigrationWorkflowRequest request =
         CreateMigrationWorkflowRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -358,7 +368,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   MigrationWorkflow migrationWorkflow = MigrationWorkflow.newBuilder().build();
@@ -393,7 +403,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   CreateMigrationWorkflowRequest request =
    *       CreateMigrationWorkflowRequest.newBuilder()
@@ -413,7 +423,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a migration workflow.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMigrationWorkflow(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Creates a migration workflow.
    *
    * <p>Sample code:
    *
@@ -422,7 +439,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   CreateMigrationWorkflowRequest request =
    *       CreateMigrationWorkflowRequest.newBuilder()
@@ -452,7 +469,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   MigrationWorkflowName name =
    *       MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]");
@@ -464,7 +481,7 @@ public class MigrationServiceClient implements BackgroundResource {
    *     `projects/123/locations/us/workflows/1234`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MigrationWorkflow getMigrationWorkflow(MigrationWorkflowName name) {
+  public final MigrationWorkflow getMigrationWorkflow(@Nullable MigrationWorkflowName name) {
     GetMigrationWorkflowRequest request =
         GetMigrationWorkflowRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -483,7 +500,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String name = MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]").toString();
    *   MigrationWorkflow response = migrationServiceClient.getMigrationWorkflow(name);
@@ -511,7 +528,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   GetMigrationWorkflowRequest request =
    *       GetMigrationWorkflowRequest.newBuilder()
@@ -531,7 +548,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a previously created migration workflow.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMigrationWorkflow(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Gets a previously created migration workflow.
    *
    * <p>Sample code:
    *
@@ -540,7 +564,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   GetMigrationWorkflowRequest request =
    *       GetMigrationWorkflowRequest.newBuilder()
@@ -570,7 +594,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (MigrationWorkflow element :
@@ -584,7 +608,8 @@ public class MigrationServiceClient implements BackgroundResource {
    *     `projects/123/locations/us`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListMigrationWorkflowsPagedResponse listMigrationWorkflows(LocationName parent) {
+  public final ListMigrationWorkflowsPagedResponse listMigrationWorkflows(
+      @Nullable LocationName parent) {
     ListMigrationWorkflowsRequest request =
         ListMigrationWorkflowsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -603,7 +628,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (MigrationWorkflow element :
@@ -634,7 +659,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   ListMigrationWorkflowsRequest request =
    *       ListMigrationWorkflowsRequest.newBuilder()
@@ -669,7 +694,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   ListMigrationWorkflowsRequest request =
    *       ListMigrationWorkflowsRequest.newBuilder()
@@ -694,7 +719,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists previously created migration workflow.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMigrationWorkflows(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Lists previously created migration workflow.
    *
    * <p>Sample code:
    *
@@ -703,7 +735,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   ListMigrationWorkflowsRequest request =
    *       ListMigrationWorkflowsRequest.newBuilder()
@@ -744,7 +776,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   MigrationWorkflowName name =
    *       MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]");
@@ -756,7 +788,7 @@ public class MigrationServiceClient implements BackgroundResource {
    *     `projects/123/locations/us/workflows/1234`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteMigrationWorkflow(MigrationWorkflowName name) {
+  public final void deleteMigrationWorkflow(@Nullable MigrationWorkflowName name) {
     DeleteMigrationWorkflowRequest request =
         DeleteMigrationWorkflowRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -775,7 +807,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String name = MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]").toString();
    *   migrationServiceClient.deleteMigrationWorkflow(name);
@@ -803,7 +835,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   DeleteMigrationWorkflowRequest request =
    *       DeleteMigrationWorkflowRequest.newBuilder()
@@ -822,7 +854,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a migration workflow by name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMigrationWorkflow(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Deletes a migration workflow by name.
    *
    * <p>Sample code:
    *
@@ -831,7 +870,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   DeleteMigrationWorkflowRequest request =
    *       DeleteMigrationWorkflowRequest.newBuilder()
@@ -862,7 +901,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   MigrationWorkflowName name =
    *       MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]");
@@ -874,7 +913,7 @@ public class MigrationServiceClient implements BackgroundResource {
    *     `projects/123/locations/us/workflows/1234`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void startMigrationWorkflow(MigrationWorkflowName name) {
+  public final void startMigrationWorkflow(@Nullable MigrationWorkflowName name) {
     StartMigrationWorkflowRequest request =
         StartMigrationWorkflowRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -895,7 +934,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String name = MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]").toString();
    *   migrationServiceClient.startMigrationWorkflow(name);
@@ -925,7 +964,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   StartMigrationWorkflowRequest request =
    *       StartMigrationWorkflowRequest.newBuilder()
@@ -944,7 +983,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a previously created migration workflow. I.e., the state transitions from DRAFT to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code startMigrationWorkflow(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Starts a previously created migration workflow. I.e., the state transitions from DRAFT to
    * RUNNING. This is a no-op if the state is already RUNNING. An error will be signaled if the
    * state is anything other than DRAFT or RUNNING.
    *
@@ -955,7 +1001,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   StartMigrationWorkflowRequest request =
    *       StartMigrationWorkflowRequest.newBuilder()
@@ -984,7 +1030,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   MigrationSubtaskName name =
    *       MigrationSubtaskName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]", "[SUBTASK]");
@@ -996,7 +1042,7 @@ public class MigrationServiceClient implements BackgroundResource {
    *     `projects/123/locations/us/workflows/1234/subtasks/543`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MigrationSubtask getMigrationSubtask(MigrationSubtaskName name) {
+  public final MigrationSubtask getMigrationSubtask(@Nullable MigrationSubtaskName name) {
     GetMigrationSubtaskRequest request =
         GetMigrationSubtaskRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1015,7 +1061,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String name =
    *       MigrationSubtaskName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]", "[SUBTASK]").toString();
@@ -1044,7 +1090,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   GetMigrationSubtaskRequest request =
    *       GetMigrationSubtaskRequest.newBuilder()
@@ -1066,7 +1112,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a previously created migration subtask.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMigrationSubtask(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Gets a previously created migration subtask.
    *
    * <p>Sample code:
    *
@@ -1075,7 +1128,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   GetMigrationSubtaskRequest request =
    *       GetMigrationSubtaskRequest.newBuilder()
@@ -1107,7 +1160,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   MigrationWorkflowName parent =
    *       MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]");
@@ -1123,7 +1176,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListMigrationSubtasksPagedResponse listMigrationSubtasks(
-      MigrationWorkflowName parent) {
+      @Nullable MigrationWorkflowName parent) {
     ListMigrationSubtasksRequest request =
         ListMigrationSubtasksRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1142,7 +1195,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   String parent = MigrationWorkflowName.of("[PROJECT]", "[LOCATION]", "[WORKFLOW]").toString();
    *   for (MigrationSubtask element :
@@ -1173,7 +1226,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   ListMigrationSubtasksRequest request =
    *       ListMigrationSubtasksRequest.newBuilder()
@@ -1210,7 +1263,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   ListMigrationSubtasksRequest request =
    *       ListMigrationSubtasksRequest.newBuilder()
@@ -1237,7 +1290,14 @@ public class MigrationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists previously created migration subtasks.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMigrationSubtasks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MigrationServiceSettings}.
+   *
+   * <p>Lists previously created migration subtasks.
    *
    * <p>Sample code:
    *
@@ -1246,7 +1306,7 @@ public class MigrationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MigrationServiceClient migrationServiceClient = MigrationServiceClient.create()) {
    *   ListMigrationSubtasksRequest request =
    *       ListMigrationSubtasksRequest.newBuilder()
@@ -1342,10 +1402,11 @@ public class MigrationServiceClient implements BackgroundResource {
           ListMigrationWorkflowsPage> {
 
     private ListMigrationWorkflowsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMigrationWorkflowsRequest, ListMigrationWorkflowsResponse, MigrationWorkflow>
             context,
-        ListMigrationWorkflowsResponse response) {
+        @Nullable ListMigrationWorkflowsResponse response) {
       super(context, response);
     }
 
@@ -1355,16 +1416,18 @@ public class MigrationServiceClient implements BackgroundResource {
 
     @Override
     protected ListMigrationWorkflowsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMigrationWorkflowsRequest, ListMigrationWorkflowsResponse, MigrationWorkflow>
             context,
-        ListMigrationWorkflowsResponse response) {
+        @Nullable ListMigrationWorkflowsResponse response) {
       return new ListMigrationWorkflowsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMigrationWorkflowsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListMigrationWorkflowsRequest, ListMigrationWorkflowsResponse, MigrationWorkflow>
             context,
         ApiFuture<ListMigrationWorkflowsResponse> futureResponse) {
@@ -1381,7 +1444,7 @@ public class MigrationServiceClient implements BackgroundResource {
           ListMigrationWorkflowsFixedSizeCollection> {
 
     private ListMigrationWorkflowsFixedSizeCollection(
-        List<ListMigrationWorkflowsPage> pages, int collectionSize) {
+        @Nullable List<ListMigrationWorkflowsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1391,7 +1454,7 @@ public class MigrationServiceClient implements BackgroundResource {
 
     @Override
     protected ListMigrationWorkflowsFixedSizeCollection createCollection(
-        List<ListMigrationWorkflowsPage> pages, int collectionSize) {
+        @Nullable List<ListMigrationWorkflowsPage> pages, int collectionSize) {
       return new ListMigrationWorkflowsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1429,9 +1492,11 @@ public class MigrationServiceClient implements BackgroundResource {
           ListMigrationSubtasksPage> {
 
     private ListMigrationSubtasksPage(
-        PageContext<ListMigrationSubtasksRequest, ListMigrationSubtasksResponse, MigrationSubtask>
+        @Nullable
+            PageContext<
+                ListMigrationSubtasksRequest, ListMigrationSubtasksResponse, MigrationSubtask>
             context,
-        ListMigrationSubtasksResponse response) {
+        @Nullable ListMigrationSubtasksResponse response) {
       super(context, response);
     }
 
@@ -1441,15 +1506,19 @@ public class MigrationServiceClient implements BackgroundResource {
 
     @Override
     protected ListMigrationSubtasksPage createPage(
-        PageContext<ListMigrationSubtasksRequest, ListMigrationSubtasksResponse, MigrationSubtask>
+        @Nullable
+            PageContext<
+                ListMigrationSubtasksRequest, ListMigrationSubtasksResponse, MigrationSubtask>
             context,
-        ListMigrationSubtasksResponse response) {
+        @Nullable ListMigrationSubtasksResponse response) {
       return new ListMigrationSubtasksPage(context, response);
     }
 
     @Override
     public ApiFuture<ListMigrationSubtasksPage> createPageAsync(
-        PageContext<ListMigrationSubtasksRequest, ListMigrationSubtasksResponse, MigrationSubtask>
+        @Nullable
+            PageContext<
+                ListMigrationSubtasksRequest, ListMigrationSubtasksResponse, MigrationSubtask>
             context,
         ApiFuture<ListMigrationSubtasksResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
@@ -1465,7 +1534,7 @@ public class MigrationServiceClient implements BackgroundResource {
           ListMigrationSubtasksFixedSizeCollection> {
 
     private ListMigrationSubtasksFixedSizeCollection(
-        List<ListMigrationSubtasksPage> pages, int collectionSize) {
+        @Nullable List<ListMigrationSubtasksPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1475,7 +1544,7 @@ public class MigrationServiceClient implements BackgroundResource {
 
     @Override
     protected ListMigrationSubtasksFixedSizeCollection createCollection(
-        List<ListMigrationSubtasksPage> pages, int collectionSize) {
+        @Nullable List<ListMigrationSubtasksPage> pages, int collectionSize) {
       return new ListMigrationSubtasksFixedSizeCollection(pages, collectionSize);
     }
   }

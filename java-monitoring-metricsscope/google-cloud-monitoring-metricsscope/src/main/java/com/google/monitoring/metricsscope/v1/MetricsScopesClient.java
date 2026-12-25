@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -43,7 +44,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
  *   MetricsScopeName name = MetricsScopeName.of("[METRICS_SCOPE]");
  *   MetricsScope response = metricsScopesClient.getMetricsScope(name);
@@ -101,7 +102,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createMonitoredProjectAsync(CreateMonitoredProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createMonitoredProjectAsync(MetricsScopeName parent, MonitoredProject monitoredProject)
  *           <li><p> createMonitoredProjectAsync(String parent, MonitoredProject monitoredProject)
@@ -121,7 +122,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteMonitoredProjectAsync(DeleteMonitoredProjectRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteMonitoredProjectAsync(MonitoredProjectName name)
  *           <li><p> deleteMonitoredProjectAsync(String name)
@@ -138,8 +139,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MetricsScopesSettings to
  * create(). For example:
@@ -151,12 +153,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MetricsScopesSettings metricsScopesSettings =
  *     MetricsScopesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MetricsScopesClient metricsScopesClient = MetricsScopesClient.create(metricsScopesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricsScopesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -166,10 +171,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MetricsScopesSettings metricsScopesSettings =
  *     MetricsScopesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MetricsScopesClient metricsScopesClient = MetricsScopesClient.create(metricsScopesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metricsScopesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -177,7 +185,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class MetricsScopesClient implements BackgroundResource {
-  private final MetricsScopesSettings settings;
+  private final @Nullable MetricsScopesSettings settings;
   private final MetricsScopesStub stub;
   private final OperationsClient operationsClient;
 
@@ -220,7 +228,7 @@ public class MetricsScopesClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final MetricsScopesSettings getSettings() {
+  public final @Nullable MetricsScopesSettings getSettings() {
     return settings;
   }
 
@@ -247,7 +255,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   MetricsScopeName name = MetricsScopeName.of("[METRICS_SCOPE]");
    *   MetricsScope response = metricsScopesClient.getMetricsScope(name);
@@ -258,7 +266,7 @@ public class MetricsScopesClient implements BackgroundResource {
    *     `locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final MetricsScope getMetricsScope(MetricsScopeName name) {
+  public final MetricsScope getMetricsScope(@Nullable MetricsScopeName name) {
     GetMetricsScopeRequest request =
         GetMetricsScopeRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getMetricsScope(request);
@@ -275,7 +283,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   String name = MetricsScopeName.of("[METRICS_SCOPE]").toString();
    *   MetricsScope response = metricsScopesClient.getMetricsScope(name);
@@ -302,7 +310,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   GetMetricsScopeRequest request =
    *       GetMetricsScopeRequest.newBuilder()
@@ -321,7 +329,13 @@ public class MetricsScopesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a specific `Metrics Scope`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMetricsScope(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link MetricsScopesSettings}.
+   *
+   * <p>Returns a specific `Metrics Scope`.
    *
    * <p>Sample code:
    *
@@ -330,7 +344,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   GetMetricsScopeRequest request =
    *       GetMetricsScopeRequest.newBuilder()
@@ -360,7 +374,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   ListMetricsScopesByMonitoredProjectRequest request =
    *       ListMetricsScopesByMonitoredProjectRequest.newBuilder()
@@ -381,9 +395,16 @@ public class MetricsScopesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of every `Metrics Scope` that a specific `MonitoredProject` has been added to.
-   * The metrics scope representing the specified monitored project will always be the first entry
-   * in the response.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listMetricsScopesByMonitoredProject(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MetricsScopesSettings}.
+   *
+   * <p>Returns a list of every `Metrics Scope` that a specific `MonitoredProject` has been added
+   * to. The metrics scope representing the specified monitored project will always be the first
+   * entry in the response.
    *
    * <p>Sample code:
    *
@@ -392,7 +413,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   ListMetricsScopesByMonitoredProjectRequest request =
    *       ListMetricsScopesByMonitoredProjectRequest.newBuilder()
@@ -415,6 +436,16 @@ public class MetricsScopesClient implements BackgroundResource {
   /**
    * Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -422,7 +453,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   MetricsScopeName parent = MetricsScopeName.of("[METRICS_SCOPE]");
    *   MonitoredProject monitoredProject = MonitoredProject.newBuilder().build();
@@ -437,10 +468,9 @@ public class MetricsScopesClient implements BackgroundResource {
    *     the `monitored_project.name` field. All other fields are ignored. The
    *     `monitored_project.name` must be in the format:
    *     `locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredProject, OperationMetadata> createMonitoredProjectAsync(
-      MetricsScopeName parent, MonitoredProject monitoredProject) {
+      @Nullable MetricsScopeName parent, MonitoredProject monitoredProject) {
     CreateMonitoredProjectRequest request =
         CreateMonitoredProjectRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -453,6 +483,16 @@ public class MetricsScopesClient implements BackgroundResource {
   /**
    * Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -460,7 +500,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   String parent = MetricsScopeName.of("[METRICS_SCOPE]").toString();
    *   MonitoredProject monitoredProject = MonitoredProject.newBuilder().build();
@@ -475,7 +515,6 @@ public class MetricsScopesClient implements BackgroundResource {
    *     the `monitored_project.name` field. All other fields are ignored. The
    *     `monitored_project.name` must be in the format:
    *     `locations/global/metricsScopes/{SCOPING_PROJECT_ID_OR_NUMBER}/projects/{MONITORED_PROJECT_ID_OR_NUMBER}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredProject, OperationMetadata> createMonitoredProjectAsync(
       String parent, MonitoredProject monitoredProject) {
@@ -491,6 +530,16 @@ public class MetricsScopesClient implements BackgroundResource {
   /**
    * Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -498,7 +547,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   CreateMonitoredProjectRequest request =
    *       CreateMonitoredProjectRequest.newBuilder()
@@ -510,7 +559,6 @@ public class MetricsScopesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredProject, OperationMetadata> createMonitoredProjectAsync(
       CreateMonitoredProjectRequest request) {
@@ -519,7 +567,16 @@ public class MetricsScopesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMonitoredProjectAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MetricsScopesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
    *
    * <p>Sample code:
    *
@@ -528,7 +585,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   CreateMonitoredProjectRequest request =
    *       CreateMonitoredProjectRequest.newBuilder()
@@ -549,7 +606,15 @@ public class MetricsScopesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMonitoredProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MetricsScopesSettings}.
+   *
+   * <p>Adds a `MonitoredProject` with the given project ID to the specified `Metrics Scope`.
    *
    * <p>Sample code:
    *
@@ -558,7 +623,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   CreateMonitoredProjectRequest request =
    *       CreateMonitoredProjectRequest.newBuilder()
@@ -581,6 +646,16 @@ public class MetricsScopesClient implements BackgroundResource {
   /**
    * Deletes a `MonitoredProject` from the specified `Metrics Scope`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -588,7 +663,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   MonitoredProjectName name = MonitoredProjectName.of("[METRICS_SCOPE]", "[PROJECT]");
    *   metricsScopesClient.deleteMonitoredProjectAsync(name).get();
@@ -600,10 +675,9 @@ public class MetricsScopesClient implements BackgroundResource {
    *     <p>Authorization requires the following [Google IAM](https://cloud.google.com/iam)
    *     permissions on both the `Metrics Scope` and on the `MonitoredProject`:
    *     `monitoring.metricsScopes.link`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMonitoredProjectAsync(
-      MonitoredProjectName name) {
+      @Nullable MonitoredProjectName name) {
     DeleteMonitoredProjectRequest request =
         DeleteMonitoredProjectRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -615,6 +689,16 @@ public class MetricsScopesClient implements BackgroundResource {
   /**
    * Deletes a `MonitoredProject` from the specified `Metrics Scope`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -622,7 +706,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   String name = MonitoredProjectName.of("[METRICS_SCOPE]", "[PROJECT]").toString();
    *   metricsScopesClient.deleteMonitoredProjectAsync(name).get();
@@ -634,7 +718,6 @@ public class MetricsScopesClient implements BackgroundResource {
    *     <p>Authorization requires the following [Google IAM](https://cloud.google.com/iam)
    *     permissions on both the `Metrics Scope` and on the `MonitoredProject`:
    *     `monitoring.metricsScopes.link`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMonitoredProjectAsync(String name) {
     DeleteMonitoredProjectRequest request =
@@ -646,6 +729,16 @@ public class MetricsScopesClient implements BackgroundResource {
   /**
    * Deletes a `MonitoredProject` from the specified `Metrics Scope`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -653,7 +746,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   DeleteMonitoredProjectRequest request =
    *       DeleteMonitoredProjectRequest.newBuilder()
@@ -664,7 +757,6 @@ public class MetricsScopesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteMonitoredProjectAsync(
       DeleteMonitoredProjectRequest request) {
@@ -673,7 +765,16 @@ public class MetricsScopesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `MonitoredProject` from the specified `Metrics Scope`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteMonitoredProjectAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MetricsScopesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `MonitoredProject` from the specified `Metrics Scope`.
    *
    * <p>Sample code:
    *
@@ -682,7 +783,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   DeleteMonitoredProjectRequest request =
    *       DeleteMonitoredProjectRequest.newBuilder()
@@ -702,7 +803,15 @@ public class MetricsScopesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `MonitoredProject` from the specified `Metrics Scope`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteMonitoredProjectAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MetricsScopesSettings}.
+   *
+   * <p>Deletes a `MonitoredProject` from the specified `Metrics Scope`.
    *
    * <p>Sample code:
    *
@@ -711,7 +820,7 @@ public class MetricsScopesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetricsScopesClient metricsScopesClient = MetricsScopesClient.create()) {
    *   DeleteMonitoredProjectRequest request =
    *       DeleteMonitoredProjectRequest.newBuilder()

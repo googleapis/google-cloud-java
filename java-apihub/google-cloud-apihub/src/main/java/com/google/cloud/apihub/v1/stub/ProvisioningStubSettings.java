@@ -52,6 +52,7 @@ import com.google.cloud.apihub.v1.GetApiHubInstanceRequest;
 import com.google.cloud.apihub.v1.LookupApiHubInstanceRequest;
 import com.google.cloud.apihub.v1.LookupApiHubInstanceResponse;
 import com.google.cloud.apihub.v1.OperationMetadata;
+import com.google.cloud.apihub.v1.UpdateApiHubInstanceRequest;
 import com.google.cloud.location.GetLocationRequest;
 import com.google.cloud.location.ListLocationsRequest;
 import com.google.cloud.location.ListLocationsResponse;
@@ -67,6 +68,7 @@ import java.time.Duration;
 import java.util.List;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -83,8 +85,8 @@ import org.jspecify.annotations.NullMarked;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getApiHubInstance:
  *
  * <pre>{@code
@@ -92,7 +94,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProvisioningStubSettings.Builder provisioningSettingsBuilder =
  *     ProvisioningStubSettings.newBuilder();
  * provisioningSettingsBuilder
@@ -114,20 +116,22 @@ import org.jspecify.annotations.NullMarked;
  * ProvisioningStubSettings provisioningSettings = provisioningSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for createApiHubInstance:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * createApiHubInstance:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProvisioningStubSettings.Builder provisioningSettingsBuilder =
  *     ProvisioningStubSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
@@ -150,7 +154,11 @@ import org.jspecify.annotations.NullMarked;
 public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSettings> {
   /** The default scopes of the service. */
   private static final ImmutableList<String> DEFAULT_SERVICE_SCOPES =
-      ImmutableList.<String>builder().add("https://www.googleapis.com/auth/cloud-platform").build();
+      ImmutableList.<String>builder()
+          .add("https://www.googleapis.com/auth/apihub.readonly")
+          .add("https://www.googleapis.com/auth/apihub.readwrite")
+          .add("https://www.googleapis.com/auth/cloud-platform")
+          .build();
 
   private final UnaryCallSettings<CreateApiHubInstanceRequest, Operation>
       createApiHubInstanceSettings;
@@ -163,6 +171,11 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
       deleteApiHubInstanceOperationSettings;
   private final UnaryCallSettings<GetApiHubInstanceRequest, ApiHubInstance>
       getApiHubInstanceSettings;
+  private final UnaryCallSettings<UpdateApiHubInstanceRequest, Operation>
+      updateApiHubInstanceSettings;
+  private final OperationCallSettings<
+          UpdateApiHubInstanceRequest, ApiHubInstance, OperationMetadata>
+      updateApiHubInstanceOperationSettings;
   private final UnaryCallSettings<LookupApiHubInstanceRequest, LookupApiHubInstanceResponse>
       lookupApiHubInstanceSettings;
   private final PagedCallSettings<
@@ -246,6 +259,17 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
   /** Returns the object with the settings used for calls to getApiHubInstance. */
   public UnaryCallSettings<GetApiHubInstanceRequest, ApiHubInstance> getApiHubInstanceSettings() {
     return getApiHubInstanceSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateApiHubInstance. */
+  public UnaryCallSettings<UpdateApiHubInstanceRequest, Operation> updateApiHubInstanceSettings() {
+    return updateApiHubInstanceSettings;
+  }
+
+  /** Returns the object with the settings used for calls to updateApiHubInstance. */
+  public OperationCallSettings<UpdateApiHubInstanceRequest, ApiHubInstance, OperationMetadata>
+      updateApiHubInstanceOperationSettings() {
+    return updateApiHubInstanceOperationSettings;
   }
 
   /** Returns the object with the settings used for calls to lookupApiHubInstance. */
@@ -335,7 +359,7 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
   }
 
   /** Returns a new builder for this class. */
-  public static Builder newBuilder(ClientContext clientContext) {
+  public static Builder newBuilder(@Nullable ClientContext clientContext) {
     return new Builder(clientContext);
   }
 
@@ -354,6 +378,9 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
     deleteApiHubInstanceOperationSettings =
         settingsBuilder.deleteApiHubInstanceOperationSettings().build();
     getApiHubInstanceSettings = settingsBuilder.getApiHubInstanceSettings().build();
+    updateApiHubInstanceSettings = settingsBuilder.updateApiHubInstanceSettings().build();
+    updateApiHubInstanceOperationSettings =
+        settingsBuilder.updateApiHubInstanceOperationSettings().build();
     lookupApiHubInstanceSettings = settingsBuilder.lookupApiHubInstanceSettings().build();
     listLocationsSettings = settingsBuilder.listLocationsSettings().build();
     getLocationSettings = settingsBuilder.getLocationSettings().build();
@@ -383,6 +410,11 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
         deleteApiHubInstanceOperationSettings;
     private final UnaryCallSettings.Builder<GetApiHubInstanceRequest, ApiHubInstance>
         getApiHubInstanceSettings;
+    private final UnaryCallSettings.Builder<UpdateApiHubInstanceRequest, Operation>
+        updateApiHubInstanceSettings;
+    private final OperationCallSettings.Builder<
+            UpdateApiHubInstanceRequest, ApiHubInstance, OperationMetadata>
+        updateApiHubInstanceOperationSettings;
     private final UnaryCallSettings.Builder<
             LookupApiHubInstanceRequest, LookupApiHubInstanceResponse>
         lookupApiHubInstanceSettings;
@@ -438,7 +470,7 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
       this(((ClientContext) null));
     }
 
-    protected Builder(ClientContext clientContext) {
+    protected Builder(@Nullable ClientContext clientContext) {
       super(clientContext);
 
       createApiHubInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -446,6 +478,8 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
       deleteApiHubInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       deleteApiHubInstanceOperationSettings = OperationCallSettings.newBuilder();
       getApiHubInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateApiHubInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateApiHubInstanceOperationSettings = OperationCallSettings.newBuilder();
       lookupApiHubInstanceSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       listLocationsSettings = PagedCallSettings.newBuilder(LIST_LOCATIONS_PAGE_STR_FACT);
       getLocationSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -455,6 +489,7 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
               createApiHubInstanceSettings,
               deleteApiHubInstanceSettings,
               getApiHubInstanceSettings,
+              updateApiHubInstanceSettings,
               lookupApiHubInstanceSettings,
               listLocationsSettings,
               getLocationSettings);
@@ -471,6 +506,9 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
       deleteApiHubInstanceOperationSettings =
           settings.deleteApiHubInstanceOperationSettings.toBuilder();
       getApiHubInstanceSettings = settings.getApiHubInstanceSettings.toBuilder();
+      updateApiHubInstanceSettings = settings.updateApiHubInstanceSettings.toBuilder();
+      updateApiHubInstanceOperationSettings =
+          settings.updateApiHubInstanceOperationSettings.toBuilder();
       lookupApiHubInstanceSettings = settings.lookupApiHubInstanceSettings.toBuilder();
       listLocationsSettings = settings.listLocationsSettings.toBuilder();
       getLocationSettings = settings.getLocationSettings.toBuilder();
@@ -480,6 +518,7 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
               createApiHubInstanceSettings,
               deleteApiHubInstanceSettings,
               getApiHubInstanceSettings,
+              updateApiHubInstanceSettings,
               lookupApiHubInstanceSettings,
               listLocationsSettings,
               getLocationSettings);
@@ -512,6 +551,11 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
           .getApiHubInstanceSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateApiHubInstanceSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"));
 
       builder
           .lookupApiHubInstanceSettings()
@@ -576,6 +620,30 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
                       .setTotalTimeoutDuration(Duration.ofMillis(300000L))
                       .build()));
 
+      builder
+          .updateApiHubInstanceOperationSettings()
+          .setInitialCallSettings(
+              UnaryCallSettings
+                  .<UpdateApiHubInstanceRequest, OperationSnapshot>newUnaryCallSettingsBuilder()
+                  .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("no_retry_1_codes"))
+                  .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("no_retry_1_params"))
+                  .build())
+          .setResponseTransformer(
+              ProtoOperationTransformers.ResponseTransformer.create(ApiHubInstance.class))
+          .setMetadataTransformer(
+              ProtoOperationTransformers.MetadataTransformer.create(OperationMetadata.class))
+          .setPollingAlgorithm(
+              OperationTimedPollAlgorithm.create(
+                  RetrySettings.newBuilder()
+                      .setInitialRetryDelayDuration(Duration.ofMillis(5000L))
+                      .setRetryDelayMultiplier(1.5)
+                      .setMaxRetryDelayDuration(Duration.ofMillis(45000L))
+                      .setInitialRpcTimeoutDuration(Duration.ZERO)
+                      .setRpcTimeoutMultiplier(1.0)
+                      .setMaxRpcTimeoutDuration(Duration.ZERO)
+                      .setTotalTimeoutDuration(Duration.ofMillis(300000L))
+                      .build()));
+
       return builder;
     }
 
@@ -623,6 +691,19 @@ public class ProvisioningStubSettings extends StubSettings<ProvisioningStubSetti
     public UnaryCallSettings.Builder<GetApiHubInstanceRequest, ApiHubInstance>
         getApiHubInstanceSettings() {
       return getApiHubInstanceSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateApiHubInstance. */
+    public UnaryCallSettings.Builder<UpdateApiHubInstanceRequest, Operation>
+        updateApiHubInstanceSettings() {
+      return updateApiHubInstanceSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateApiHubInstance. */
+    public OperationCallSettings.Builder<
+            UpdateApiHubInstanceRequest, ApiHubInstance, OperationMetadata>
+        updateApiHubInstanceOperationSettings() {
+      return updateApiHubInstanceOperationSettings;
     }
 
     /** Returns the builder for the settings used for calls to lookupApiHubInstance. */

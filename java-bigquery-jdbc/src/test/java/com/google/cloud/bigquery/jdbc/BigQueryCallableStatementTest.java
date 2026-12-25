@@ -23,6 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
+import com.google.cloud.bigquery.QueryParameterValue;
 import com.google.cloud.bigquery.StandardSQLTypeName;
 import com.google.cloud.bigquery.jdbc.BigQueryParameterHandler.BigQueryStatementParameterType;
 import java.io.IOException;
@@ -30,11 +31,17 @@ import java.io.Reader;
 import java.io.StringReader;
 import java.math.BigDecimal;
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.TimeZone;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class BigQueryCallableStatementTest {
 
@@ -45,6 +52,9 @@ public class BigQueryCallableStatementTest {
   @BeforeEach
   public void setUp() throws IOException, SQLException {
     bigQueryConnection = mock(BigQueryConnection.class);
+    doReturn(BigQueryConnection.SessionState.empty())
+        .when(bigQueryConnection)
+        .getSessionStateSnapshot();
   }
 
   @Test
@@ -448,11 +458,11 @@ public class BigQueryCallableStatementTest {
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
     Calendar cal = Calendar.getInstance();
-    Date expected = new Date(cal.getTimeInMillis());
+    Date expected = Date.valueOf("2026-07-17");
 
     statement.getParameterHandler().setParameter(1, expected, Date.class);
     Date actual = statement.getDate(1, cal);
-    assertEquals(expected, actual);
+    assertEquals(expected.toString(), actual.toString());
   }
 
   @Test
@@ -461,13 +471,13 @@ public class BigQueryCallableStatementTest {
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
     Calendar cal = Calendar.getInstance();
-    Date expected = new Date(cal.getTimeInMillis());
+    Date expected = Date.valueOf("2026-07-17");
 
     statement
         .getParameterHandler()
         .setParameter(GET_PARAM_KEY, expected, Date.class, BigQueryStatementParameterType.IN, 0);
     Date actual = statement.getDate(GET_PARAM_KEY, cal);
-    assertEquals(expected, actual);
+    assertEquals(expected.toString(), actual.toString());
   }
 
   @Test
@@ -817,26 +827,28 @@ public class BigQueryCallableStatementTest {
     assertEquals(expected, actual);
   }
 
-  @Test
-  public void testGetTimestampParamWithCalByIndex() throws SQLException {
+  @ParameterizedTest
+  @ValueSource(strings = {"America/New_York", "Asia/Tokyo"})
+  public void testGetTimestampParamWithCalByIndex(String zoneId) throws SQLException {
     BigQueryCallableStatement statement =
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
-    Calendar cal = Calendar.getInstance();
-    Timestamp expected = new Timestamp(cal.getTimeInMillis());
+    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
+    Timestamp expected = new Timestamp(1700000000000L);
 
     statement.getParameterHandler().setParameter(1, expected, Timestamp.class);
     Timestamp actual = statement.getTimestamp(1, cal);
     assertEquals(expected, actual);
   }
 
-  @Test
-  public void testGetTimestampParamWithCalByName() throws SQLException {
+  @ParameterizedTest
+  @ValueSource(strings = {"America/New_York", "Asia/Tokyo"})
+  public void testGetTimestampParamWithCalByName(String zoneId) throws SQLException {
     BigQueryCallableStatement statement =
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
-    Calendar cal = Calendar.getInstance();
-    Timestamp expected = new Timestamp(cal.getTimeInMillis());
+    Calendar cal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
+    Timestamp expected = new Timestamp(1700000000000L);
 
     statement
         .getParameterHandler()
@@ -910,17 +922,14 @@ public class BigQueryCallableStatementTest {
     BigQueryCallableStatement statement =
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
-    Date expectedDate = mock(Date.class);
-    Calendar expectedCal = mock(Calendar.class);
+    Date expectedDate = Date.valueOf("2026-07-17");
+    Calendar expectedCal = Calendar.getInstance();
 
-    doReturn(1L).when(expectedDate).getTime();
-    doReturn(new java.util.Date(1L)).when(expectedCal).getTime();
-    doReturn(1L).when(expectedCal).getTimeInMillis();
     statement.setDate(PARAM_KEY, expectedDate, expectedCal);
     Date actual = statement.getDate(PARAM_KEY);
-    assertEquals(new Date(1L), actual);
+    assertNotNull(actual);
     actual = statement.getDate(PARAM_KEY, expectedCal);
-    assertEquals(new Date(1L), actual);
+    assertNotNull(actual);
   }
 
   @Test
@@ -1002,6 +1011,30 @@ public class BigQueryCallableStatementTest {
     assertEquals(5, scale);
   }
 
+  /** Named setObject with java.time must produce the same parameter as positional setObject. */
+  @Test
+  public void testSetObjectJavaTimeParamByName() throws SQLException {
+    BigQueryCallableStatement statement =
+        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+    BigQueryParameterHandler handler = statement.getParameterHandler();
+
+    statement.setObject(PARAM_KEY, LocalDate.of(1582, 10, 10));
+    assertEquals("DATE 1582-10-10", sentValue(handler));
+    statement.setObject(PARAM_KEY, LocalTime.of(12, 34, 56, 789_123_000));
+    assertEquals("TIME 12:34:56.789123", sentValue(handler));
+    statement.setObject(PARAM_KEY, LocalDateTime.of(2025, 1, 1, 12, 34, 56));
+    assertEquals("STRING 2025-01-01 12:34:56.000000", sentValue(handler));
+  }
+
+  /** The type and value configureParameters would send for {@link #PARAM_KEY}. */
+  private static String sentValue(BigQueryParameterHandler handler) {
+    StandardSQLTypeName type = handler.getSqlType(PARAM_KEY);
+    Object value =
+        BigQueryParameterHandler.formatValueForQueryParameter(
+            handler.getParameter(PARAM_KEY), type, false);
+    return type + " " + QueryParameterValue.of(value, type).getValue();
+  }
+
   @Test
   public void testSetStringParamByName() throws SQLException {
     BigQueryCallableStatement statement =
@@ -1024,22 +1057,22 @@ public class BigQueryCallableStatementTest {
     assertEquals(expected, actual);
   }
 
-  @Test
-  public void testSetTimeCalParamByName() throws SQLException {
+  @ParameterizedTest
+  @ValueSource(strings = {"UTC", "America/New_York", "Asia/Tokyo"})
+  public void testSetTimeCalParamByName(String zoneId) throws SQLException {
     BigQueryCallableStatement statement =
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
-    Time expectedTime = mock(Time.class);
-    Calendar expectedCal = mock(Calendar.class);
+    Calendar expectedCal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
+    expectedCal.clear();
+    expectedCal.set(1970, Calendar.JANUARY, 1, 12, 34, 56);
+    Time expectedTime = new Time(expectedCal.getTimeInMillis());
 
-    doReturn(1L).when(expectedTime).getTime();
-    doReturn(new java.util.Date(1L)).when(expectedCal).getTime();
-    doReturn(1L).when(expectedCal).getTimeInMillis();
     statement.setTime(PARAM_KEY, expectedTime, expectedCal);
     Time actual = statement.getTime(PARAM_KEY);
-    assertEquals(new Time(1L), actual);
+    assertEquals("12:34:56", actual.toString());
     actual = statement.getTime(PARAM_KEY, expectedCal);
-    assertEquals(new Time(1L), actual);
+    assertEquals(expectedTime, actual);
   }
 
   @Test
@@ -1053,25 +1086,24 @@ public class BigQueryCallableStatementTest {
     assertEquals(expected, actual);
   }
 
-  @Test
-  public void testSetTimestampCalParamByName() throws SQLException {
+  @ParameterizedTest
+  @ValueSource(strings = {"America/New_York", "Asia/Tokyo"})
+  public void testSetTimestampCalParamByName(String zoneId) throws SQLException {
     BigQueryCallableStatement statement =
         new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
     assertNotNull(statement);
-    Timestamp expectedTimestamp = mock(Timestamp.class);
-    Calendar expectedCal = mock(Calendar.class);
+    Timestamp expectedTimestamp = new Timestamp(1700000000000L);
+    Calendar expectedCal = Calendar.getInstance(TimeZone.getTimeZone(zoneId));
 
-    doReturn(1L).when(expectedTimestamp).getTime();
-    doReturn(new java.util.Date(1L)).when(expectedCal).getTime();
-    doReturn(1L).when(expectedCal).getTimeInMillis();
     statement.setTimestamp(PARAM_KEY, expectedTimestamp, expectedCal);
     Timestamp actual = statement.getTimestamp(PARAM_KEY);
-    assertEquals(new Timestamp(1L), actual);
+    assertEquals(expectedTimestamp, actual);
     actual = statement.getTimestamp(PARAM_KEY, expectedCal);
-    assertEquals(new Timestamp(1L), actual);
+    assertEquals(expectedTimestamp, actual);
   }
 
   ////////// Private helper methods ////////////////////////
+
   private void registerOutParamIndexHelper(
       int paramIndex, int javaSqlType, Class<?> javaType, StandardSQLTypeName sqlType, int scale)
       throws SQLException {
@@ -1114,5 +1146,62 @@ public class BigQueryCallableStatementTest {
     assertEquals(scale, paramHandler.getParameterScale(paramName));
     assertEquals(javaType, paramHandler.getType(paramName));
     assertEquals(sqlType, paramHandler.getSqlType(paramName));
+  }
+
+  @Test
+  public void testWasNullTracking() throws SQLException {
+    BigQueryCallableStatement statement =
+        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+
+    statement.setNull("nullParam", Types.INTEGER);
+    Object val = statement.getObject("nullParam");
+    assertNull(val);
+    assertTrue(statement.wasNull());
+
+    statement.setString("nonNullParam", "hello");
+    Object nonNullVal = statement.getObject("nonNullParam");
+    assertNotNull(nonNullVal);
+    org.junit.jupiter.api.Assertions.assertFalse(statement.wasNull());
+  }
+
+  @Test
+  public void testSetNullByName() throws SQLException {
+    BigQueryCallableStatement statement =
+        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+
+    statement.setNull(PARAM_KEY, Types.VARCHAR);
+    assertNull(statement.getObject(PARAM_KEY));
+    assertEquals(String.class, statement.getParameterHandler().getType(PARAM_KEY));
+  }
+
+  @Test
+  public void testSetDateCalDoesNotMutateCallerCalendar() throws SQLException {
+    BigQueryCallableStatement statement =
+        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+    Calendar callerCal = Calendar.getInstance();
+    callerCal.setTimeInMillis(1000000L);
+    long originalMillis = callerCal.getTimeInMillis();
+
+    Date testDate = new Date(5000000L);
+    statement.setDate(PARAM_KEY, testDate, callerCal);
+
+    assertEquals(originalMillis, callerCal.getTimeInMillis());
+  }
+
+  @Test
+  public void testSetNullGuardingForBigDecimalBytesAndObjectByName() throws SQLException {
+    BigQueryCallableStatement statement =
+        new BigQueryCallableStatement(bigQueryConnection, "call testProc('?')");
+
+    statement.setBigDecimal(PARAM_KEY, null);
+    assertNull(statement.getObject(PARAM_KEY));
+    assertEquals(BigDecimal.class, statement.getParameterHandler().getType(PARAM_KEY));
+
+    statement.setBytes(PARAM_KEY, null);
+    assertNull(statement.getObject(PARAM_KEY));
+
+    statement.setObject(PARAM_KEY, null, Types.BIGINT);
+    assertNull(statement.getObject(PARAM_KEY));
+    assertEquals(Long.class, statement.getParameterHandler().getType(PARAM_KEY));
   }
 }

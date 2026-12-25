@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -49,7 +50,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
  *   CreateAssistantRequest request =
  *       CreateAssistantRequest.newBuilder()
@@ -178,8 +179,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AssistantServiceSettings to
  * create(). For example:
@@ -191,13 +193,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AssistantServiceSettings assistantServiceSettings =
  *     AssistantServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AssistantServiceClient assistantServiceClient =
  *     AssistantServiceClient.create(assistantServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * assistantServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -207,11 +212,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AssistantServiceSettings assistantServiceSettings =
  *     AssistantServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AssistantServiceClient assistantServiceClient =
  *     AssistantServiceClient.create(assistantServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * assistantServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -222,11 +230,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AssistantServiceSettings assistantServiceSettings =
  *     AssistantServiceSettings.newHttpJsonBuilder().build();
  * AssistantServiceClient assistantServiceClient =
  *     AssistantServiceClient.create(assistantServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * assistantServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -235,7 +245,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class AssistantServiceClient implements BackgroundResource {
-  private final AssistantServiceSettings settings;
+  private final @Nullable AssistantServiceSettings settings;
   private final AssistantServiceStub stub;
 
   /** Constructs an instance of AssistantServiceClient with default settings. */
@@ -275,7 +285,7 @@ public class AssistantServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final AssistantServiceSettings getSettings() {
+  public final @Nullable AssistantServiceSettings getSettings() {
     return settings;
   }
 
@@ -294,7 +304,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   StreamAssistRequest request =
    *       StreamAssistRequest.newBuilder()
@@ -308,6 +318,7 @@ public class AssistantServiceClient implements BackgroundResource {
    *                       "[PROJECT]", "[LOCATION]", "[DATA_STORE]", "[SESSION]")
    *                   .toString())
    *           .setUserMetadata(AssistUserMetadata.newBuilder().build())
+   *           .setAgentsSpec(StreamAssistRequest.AgentsSpec.newBuilder().build())
    *           .setToolsSpec(StreamAssistRequest.ToolsSpec.newBuilder().build())
    *           .setGenerationSpec(StreamAssistRequest.GenerationSpec.newBuilder().build())
    *           .build();
@@ -335,7 +346,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   CreateAssistantRequest request =
    *       CreateAssistantRequest.newBuilder()
@@ -357,7 +368,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [Assistant][google.cloud.discoveryengine.v1beta.Assistant].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Creates an [Assistant][google.cloud.discoveryengine.v1beta.Assistant].
    *
    * <p>Sample code:
    *
@@ -366,7 +383,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   CreateAssistantRequest request =
    *       CreateAssistantRequest.newBuilder()
@@ -397,7 +414,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   AssistantName name =
    *       AssistantName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]", "[ASSISTANT]");
@@ -415,7 +432,7 @@ public class AssistantServiceClient implements BackgroundResource {
    *     exist, a NOT_FOUND error is returned.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteAssistant(AssistantName name) {
+  public final void deleteAssistant(@Nullable AssistantName name) {
     DeleteAssistantRequest request =
         DeleteAssistantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteAssistant(request);
@@ -432,7 +449,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   String name =
    *       AssistantName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]", "[ASSISTANT]")
@@ -467,7 +484,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   DeleteAssistantRequest request =
    *       DeleteAssistantRequest.newBuilder()
@@ -489,7 +506,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [Assistant][google.cloud.discoveryengine.v1beta.Assistant].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Deletes an [Assistant][google.cloud.discoveryengine.v1beta.Assistant].
    *
    * <p>Sample code:
    *
@@ -498,7 +521,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   DeleteAssistantRequest request =
    *       DeleteAssistantRequest.newBuilder()
@@ -529,7 +552,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   Assistant assistant = Assistant.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -570,7 +593,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   UpdateAssistantRequest request =
    *       UpdateAssistantRequest.newBuilder()
@@ -590,7 +613,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [Assistant][google.cloud.discoveryengine.v1beta.Assistant]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Updates an [Assistant][google.cloud.discoveryengine.v1beta.Assistant]
    *
    * <p>Sample code:
    *
@@ -599,7 +628,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   UpdateAssistantRequest request =
    *       UpdateAssistantRequest.newBuilder()
@@ -628,7 +657,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   AssistantName name =
    *       AssistantName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]", "[ASSISTANT]");
@@ -641,7 +670,7 @@ public class AssistantServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/assistants/{assistant}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Assistant getAssistant(AssistantName name) {
+  public final Assistant getAssistant(@Nullable AssistantName name) {
     GetAssistantRequest request =
         GetAssistantRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getAssistant(request);
@@ -658,7 +687,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   String name =
    *       AssistantName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]", "[ASSISTANT]")
@@ -688,7 +717,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   GetAssistantRequest request =
    *       GetAssistantRequest.newBuilder()
@@ -710,7 +739,13 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [Assistant][google.cloud.discoveryengine.v1beta.Assistant].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAssistant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssistantServiceSettings}.
+   *
+   * <p>Gets an [Assistant][google.cloud.discoveryengine.v1beta.Assistant].
    *
    * <p>Sample code:
    *
@@ -719,7 +754,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   GetAssistantRequest request =
    *       GetAssistantRequest.newBuilder()
@@ -751,7 +786,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   EngineName parent = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   for (Assistant element : assistantServiceClient.listAssistants(parent).iterateAll()) {
@@ -764,7 +799,7 @@ public class AssistantServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListAssistantsPagedResponse listAssistants(EngineName parent) {
+  public final ListAssistantsPagedResponse listAssistants(@Nullable EngineName parent) {
     ListAssistantsRequest request =
         ListAssistantsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -784,7 +819,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   String parent =
    *       EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
@@ -815,7 +850,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   ListAssistantsRequest request =
    *       ListAssistantsRequest.newBuilder()
@@ -849,7 +884,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   ListAssistantsRequest request =
    *       ListAssistantsRequest.newBuilder()
@@ -874,7 +909,14 @@ public class AssistantServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [Assistant][google.cloud.discoveryengine.v1beta.Assistant]s under an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssistants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssistantServiceSettings}.
+   *
+   * <p>Lists all [Assistant][google.cloud.discoveryengine.v1beta.Assistant]s under an
    * [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
    * <p>Sample code:
@@ -884,7 +926,7 @@ public class AssistantServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssistantServiceClient assistantServiceClient = AssistantServiceClient.create()) {
    *   ListAssistantsRequest request =
    *       ListAssistantsRequest.newBuilder()
@@ -973,8 +1015,8 @@ public class AssistantServiceClient implements BackgroundResource {
           ListAssistantsRequest, ListAssistantsResponse, Assistant, ListAssistantsPage> {
 
     private ListAssistantsPage(
-        PageContext<ListAssistantsRequest, ListAssistantsResponse, Assistant> context,
-        ListAssistantsResponse response) {
+        @Nullable PageContext<ListAssistantsRequest, ListAssistantsResponse, Assistant> context,
+        @Nullable ListAssistantsResponse response) {
       super(context, response);
     }
 
@@ -984,14 +1026,14 @@ public class AssistantServiceClient implements BackgroundResource {
 
     @Override
     protected ListAssistantsPage createPage(
-        PageContext<ListAssistantsRequest, ListAssistantsResponse, Assistant> context,
-        ListAssistantsResponse response) {
+        @Nullable PageContext<ListAssistantsRequest, ListAssistantsResponse, Assistant> context,
+        @Nullable ListAssistantsResponse response) {
       return new ListAssistantsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListAssistantsPage> createPageAsync(
-        PageContext<ListAssistantsRequest, ListAssistantsResponse, Assistant> context,
+        @Nullable PageContext<ListAssistantsRequest, ListAssistantsResponse, Assistant> context,
         ApiFuture<ListAssistantsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1005,7 +1047,8 @@ public class AssistantServiceClient implements BackgroundResource {
           ListAssistantsPage,
           ListAssistantsFixedSizeCollection> {
 
-    private ListAssistantsFixedSizeCollection(List<ListAssistantsPage> pages, int collectionSize) {
+    private ListAssistantsFixedSizeCollection(
+        @Nullable List<ListAssistantsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1015,7 +1058,7 @@ public class AssistantServiceClient implements BackgroundResource {
 
     @Override
     protected ListAssistantsFixedSizeCollection createCollection(
-        List<ListAssistantsPage> pages, int collectionSize) {
+        @Nullable List<ListAssistantsPage> pages, int collectionSize) {
       return new ListAssistantsFixedSizeCollection(pages, collectionSize);
     }
   }

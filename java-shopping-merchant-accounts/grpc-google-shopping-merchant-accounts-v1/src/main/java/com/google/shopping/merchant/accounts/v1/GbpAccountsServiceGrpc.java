@@ -25,6 +25,9 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * Profile (GBP) account settings. This API defines the following resource
  * model:
  * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+ * For more information, see
+ * [Link a Google business
+ * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -192,6 +195,9 @@ public final class GbpAccountsServiceGrpc {
    * Profile (GBP) account settings. This API defines the following resource
    * model:
    * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    */
   public interface AsyncService {
@@ -239,6 +245,9 @@ public final class GbpAccountsServiceGrpc {
    * Profile (GBP) account settings. This API defines the following resource
    * model:
    * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    */
   public abstract static class GbpAccountsServiceImplBase
@@ -258,6 +267,9 @@ public final class GbpAccountsServiceGrpc {
    * Profile (GBP) account settings. This API defines the following resource
    * model:
    * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    */
   public static final class GbpAccountsServiceStub
@@ -319,6 +331,9 @@ public final class GbpAccountsServiceGrpc {
    * Profile (GBP) account settings. This API defines the following resource
    * model:
    * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    */
   public static final class GbpAccountsServiceBlockingV2Stub
@@ -374,6 +389,9 @@ public final class GbpAccountsServiceGrpc {
    * Profile (GBP) account settings. This API defines the following resource
    * model:
    * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    */
   public static final class GbpAccountsServiceBlockingStub
@@ -427,6 +445,9 @@ public final class GbpAccountsServiceGrpc {
    * Profile (GBP) account settings. This API defines the following resource
    * model:
    * - [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
+   * For more information, see
+   * [Link a Google business
+   * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
    * </pre>
    */
   public static final class GbpAccountsServiceFutureStub

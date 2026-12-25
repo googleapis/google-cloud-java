@@ -21,6 +21,7 @@ import com.google.api.core.ApiFuture;
 import com.google.cloud.ces.v1.AppName;
 import com.google.cloud.ces.v1.ExecuteToolRequest;
 import com.google.cloud.ces.v1.ExecuteToolResponse;
+import com.google.cloud.ces.v1.MockConfig;
 import com.google.cloud.ces.v1.ToolServiceClient;
 import com.google.protobuf.Struct;
 
@@ -35,12 +36,13 @@ public class AsyncExecuteTool {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ToolServiceClient toolServiceClient = ToolServiceClient.create()) {
       ExecuteToolRequest request =
           ExecuteToolRequest.newBuilder()
               .setParent(AppName.of("[PROJECT]", "[LOCATION]", "[APP]").toString())
               .setArgs(Struct.newBuilder().build())
+              .setMockConfig(MockConfig.newBuilder().build())
               .build();
       ApiFuture<ExecuteToolResponse> future =
           toolServiceClient.executeToolCallable().futureCall(request);

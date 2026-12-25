@@ -37,7 +37,7 @@ service RoleService {
       "https://www.googleapis.com/auth/admanager,"
       "https://www.googleapis.com/auth/admanager.readonly";
 
-  // API to retrieve a `Role` object.
+  // Retrieves a `Role` object.
   rpc GetRole(GetRoleRequest) returns (Role) {
     option (google.api.http) = {
       get: "/v1/{name=networks/*/roles/*}"
@@ -45,7 +45,7 @@ service RoleService {
     option (google.api.method_signature) = "name";
   }
 
-  // API to retrieve a list of `Role` objects.
+  // Lists `Role` objects.
   rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
     option (google.api.http) = {
       get: "/v1/{parent=networks/*}/roles"
@@ -92,14 +92,21 @@ message ListRolesRequest {
   //  See syntax details at
   //  https://developers.google.com/ad-manager/api/beta/filters
   //
-  // <b>Filterable fields:</b>
-  // <ul style="list-style-type:none">
-  //   <li><code>builtIn</code></li>
-  //   <li><code>description</code></li>
-  //   <li><code>displayName</code></li>
-  //   <li><code>name</code></li>
-  //   <li><code>status</code></li>
-  // </ul>
+  // Syntax summary: double-quoted `"..."` (never `'...'`) strings and RFC 3339
+  // timestamps, full resource names on reference fields (for example, `order =
+  // "networks/123/orders/456"`, not `*Id` or bare IDs), prefix or suffix `*`
+  // wildcards with `=` (`displayName = "foo*"`), `:` for substring or
+  // repeated-field matching, unquoted enums and booleans, uppercase
+  // `AND`/`OR`/`NOT`, and standalone `IN(field, SET(v1, v2))` (not `field IN
+  // (...)`).
+  //
+  // **Filterable fields:**
+  //
+  // * `builtIn`
+  // * `description`
+  // * `displayName`
+  // * `name`
+  // * `status`
   string filter = 4 [(google.api.field_behavior) = OPTIONAL];
 
   // Optional. Expression to specify sorting order.

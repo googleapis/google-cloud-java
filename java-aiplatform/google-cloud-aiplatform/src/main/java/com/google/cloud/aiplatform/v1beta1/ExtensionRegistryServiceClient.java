@@ -48,6 +48,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -61,7 +62,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
  *     ExtensionRegistryServiceClient.create()) {
  *   ExtensionName name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]");
@@ -88,7 +89,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> importExtensionAsync(ImportExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importExtensionAsync(LocationName parent, Extension extension)
  *           <li><p> importExtensionAsync(String parent, Extension extension)
@@ -165,7 +166,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteExtensionAsync(DeleteExtensionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExtensionAsync(ExtensionName name)
  *           <li><p> deleteExtensionAsync(String name)
@@ -255,8 +256,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ExtensionRegistryServiceSettings to create(). For example:
@@ -268,13 +270,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ExtensionRegistryServiceSettings extensionRegistryServiceSettings =
  *     ExtensionRegistryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ExtensionRegistryServiceClient extensionRegistryServiceClient =
  *     ExtensionRegistryServiceClient.create(extensionRegistryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * extensionRegistryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -284,11 +289,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ExtensionRegistryServiceSettings extensionRegistryServiceSettings =
  *     ExtensionRegistryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ExtensionRegistryServiceClient extensionRegistryServiceClient =
  *     ExtensionRegistryServiceClient.create(extensionRegistryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * extensionRegistryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -297,7 +305,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class ExtensionRegistryServiceClient implements BackgroundResource {
-  private final ExtensionRegistryServiceSettings settings;
+  private final @Nullable ExtensionRegistryServiceSettings settings;
   private final ExtensionRegistryServiceStub stub;
   private final OperationsClient operationsClient;
 
@@ -342,7 +350,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
     this.operationsClient = OperationsClient.create(this.stub.getOperationsStub());
   }
 
-  public final ExtensionRegistryServiceSettings getSettings() {
+  public final @Nullable ExtensionRegistryServiceSettings getSettings() {
     return settings;
   }
 
@@ -362,6 +370,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
   /**
    * Imports an Extension.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -369,7 +387,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -382,10 +400,9 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the Location to import the Extension in. Format:
    *     `projects/{project}/locations/{location}`
    * @param extension Required. The Extension to import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Extension, ImportExtensionOperationMetadata> importExtensionAsync(
-      LocationName parent, Extension extension) {
+      @Nullable LocationName parent, Extension extension) {
     ImportExtensionRequest request =
         ImportExtensionRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -398,6 +415,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
   /**
    * Imports an Extension.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -405,7 +432,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -418,7 +445,6 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the Location to import the Extension in. Format:
    *     `projects/{project}/locations/{location}`
    * @param extension Required. The Extension to import.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Extension, ImportExtensionOperationMetadata> importExtensionAsync(
       String parent, Extension extension) {
@@ -431,6 +457,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
   /**
    * Imports an Extension.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -438,7 +474,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ImportExtensionRequest request =
@@ -451,7 +487,6 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Extension, ImportExtensionOperationMetadata> importExtensionAsync(
       ImportExtensionRequest request) {
@@ -460,7 +495,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports an Extension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importExtensionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ExtensionRegistryServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports an Extension.
    *
    * <p>Sample code:
    *
@@ -469,7 +513,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ImportExtensionRequest request =
@@ -492,7 +536,15 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports an Extension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importExtensionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ExtensionRegistryServiceSettings}.
+   *
+   * <p>Imports an Extension.
    *
    * <p>Sample code:
    *
@@ -501,7 +553,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ImportExtensionRequest request =
@@ -531,7 +583,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ExtensionName name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]");
@@ -543,7 +595,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/extensions/{extension}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Extension getExtension(ExtensionName name) {
+  public final Extension getExtension(@Nullable ExtensionName name) {
     GetExtensionRequest request =
         GetExtensionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getExtension(request);
@@ -560,7 +612,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   String name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]").toString();
@@ -588,7 +640,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   GetExtensionRequest request =
@@ -608,7 +660,13 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an Extension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExtension(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Gets an Extension.
    *
    * <p>Sample code:
    *
@@ -617,7 +675,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   GetExtensionRequest request =
@@ -646,7 +704,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -660,7 +718,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListExtensionsPagedResponse listExtensions(LocationName parent) {
+  public final ListExtensionsPagedResponse listExtensions(@Nullable LocationName parent) {
     ListExtensionsRequest request =
         ListExtensionsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -679,7 +737,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -709,7 +767,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ListExtensionsRequest request =
@@ -745,7 +803,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ListExtensionsRequest request =
@@ -772,7 +830,14 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Extensions in a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExtensions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Lists Extensions in a location.
    *
    * <p>Sample code:
    *
@@ -781,7 +846,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ListExtensionsRequest request =
@@ -824,7 +889,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   Extension extension = Extension.newBuilder().build();
@@ -859,7 +924,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   UpdateExtensionRequest request =
@@ -880,7 +945,13 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Extension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateExtension(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Updates an Extension.
    *
    * <p>Sample code:
    *
@@ -889,7 +960,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   UpdateExtensionRequest request =
@@ -912,6 +983,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
   /**
    * Deletes an Extension.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -919,7 +1000,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ExtensionName name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]");
@@ -929,10 +1010,9 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the Extension resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/extensions/{extension}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteExtensionAsync(
-      ExtensionName name) {
+      @Nullable ExtensionName name) {
     DeleteExtensionRequest request =
         DeleteExtensionRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteExtensionAsync(request);
@@ -942,6 +1022,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
   /**
    * Deletes an Extension.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -949,7 +1039,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   String name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]").toString();
@@ -959,7 +1049,6 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the Extension resource to be deleted. Format:
    *     `projects/{project}/locations/{location}/extensions/{extension}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteExtensionAsync(String name) {
     DeleteExtensionRequest request = DeleteExtensionRequest.newBuilder().setName(name).build();
@@ -970,6 +1059,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
   /**
    * Deletes an Extension.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -977,7 +1076,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   DeleteExtensionRequest request =
@@ -989,7 +1088,6 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteExtensionAsync(
       DeleteExtensionRequest request) {
@@ -998,7 +1096,16 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an Extension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteExtensionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ExtensionRegistryServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an Extension.
    *
    * <p>Sample code:
    *
@@ -1007,7 +1114,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   DeleteExtensionRequest request =
@@ -1028,7 +1135,15 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an Extension.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteExtensionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ExtensionRegistryServiceSettings}.
+   *
+   * <p>Deletes an Extension.
    *
    * <p>Sample code:
    *
@@ -1037,7 +1152,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   DeleteExtensionRequest request =
@@ -1066,7 +1181,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1100,7 +1215,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1126,7 +1241,14 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -1135,7 +1257,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1176,7 +1298,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1193,7 +1315,13 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1202,7 +1330,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1230,7 +1358,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1255,7 +1383,13 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -1266,7 +1400,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1301,7 +1435,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1325,7 +1459,13 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -1335,7 +1475,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1373,7 +1513,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1398,8 +1538,15 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ExtensionRegistryServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -1412,7 +1559,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionRegistryServiceClient extensionRegistryServiceClient =
    *     ExtensionRegistryServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1494,8 +1641,8 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
           ListExtensionsRequest, ListExtensionsResponse, Extension, ListExtensionsPage> {
 
     private ListExtensionsPage(
-        PageContext<ListExtensionsRequest, ListExtensionsResponse, Extension> context,
-        ListExtensionsResponse response) {
+        @Nullable PageContext<ListExtensionsRequest, ListExtensionsResponse, Extension> context,
+        @Nullable ListExtensionsResponse response) {
       super(context, response);
     }
 
@@ -1505,14 +1652,14 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
     @Override
     protected ListExtensionsPage createPage(
-        PageContext<ListExtensionsRequest, ListExtensionsResponse, Extension> context,
-        ListExtensionsResponse response) {
+        @Nullable PageContext<ListExtensionsRequest, ListExtensionsResponse, Extension> context,
+        @Nullable ListExtensionsResponse response) {
       return new ListExtensionsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListExtensionsPage> createPageAsync(
-        PageContext<ListExtensionsRequest, ListExtensionsResponse, Extension> context,
+        @Nullable PageContext<ListExtensionsRequest, ListExtensionsResponse, Extension> context,
         ApiFuture<ListExtensionsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1526,7 +1673,8 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
           ListExtensionsPage,
           ListExtensionsFixedSizeCollection> {
 
-    private ListExtensionsFixedSizeCollection(List<ListExtensionsPage> pages, int collectionSize) {
+    private ListExtensionsFixedSizeCollection(
+        @Nullable List<ListExtensionsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1536,7 +1684,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
     @Override
     protected ListExtensionsFixedSizeCollection createCollection(
-        List<ListExtensionsPage> pages, int collectionSize) {
+        @Nullable List<ListExtensionsPage> pages, int collectionSize) {
       return new ListExtensionsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1570,8 +1718,8 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1581,14 +1729,14 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1602,7 +1750,8 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1612,7 +1761,7 @@ public class ExtensionRegistryServiceClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

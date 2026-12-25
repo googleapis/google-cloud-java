@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -50,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
  *     UserListDirectLicenseServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -157,8 +158,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * UserListDirectLicenseServiceSettings to create(). For example:
@@ -170,13 +172,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * UserListDirectLicenseServiceSettings userListDirectLicenseServiceSettings =
  *     UserListDirectLicenseServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
  *     UserListDirectLicenseServiceClient.create(userListDirectLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListDirectLicenseServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -186,11 +191,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * UserListDirectLicenseServiceSettings userListDirectLicenseServiceSettings =
  *     UserListDirectLicenseServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
  *     UserListDirectLicenseServiceClient.create(userListDirectLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListDirectLicenseServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -201,11 +209,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * UserListDirectLicenseServiceSettings userListDirectLicenseServiceSettings =
  *     UserListDirectLicenseServiceSettings.newHttpJsonBuilder().build();
  * UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
  *     UserListDirectLicenseServiceClient.create(userListDirectLicenseServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * userListDirectLicenseServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -213,7 +223,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class UserListDirectLicenseServiceClient implements BackgroundResource {
-  private final UserListDirectLicenseServiceSettings settings;
+  private final @Nullable UserListDirectLicenseServiceSettings settings;
   private final UserListDirectLicenseServiceStub stub;
 
   /** Constructs an instance of UserListDirectLicenseServiceClient with default settings. */
@@ -257,7 +267,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final UserListDirectLicenseServiceSettings getSettings() {
+  public final @Nullable UserListDirectLicenseServiceSettings getSettings() {
     return settings;
   }
 
@@ -278,7 +288,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -295,7 +305,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final UserListDirectLicense createUserListDirectLicense(
-      AccountName parent, UserListDirectLicense userListDirectLicense) {
+      @Nullable AccountName parent, UserListDirectLicense userListDirectLicense) {
     CreateUserListDirectLicenseRequest request =
         CreateUserListDirectLicenseRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -317,7 +327,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
@@ -356,7 +366,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   CreateUserListDirectLicenseRequest request =
@@ -379,7 +389,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a user list direct license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createUserListDirectLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Creates a user list direct license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -390,7 +407,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   CreateUserListDirectLicenseRequest request =
@@ -425,7 +442,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   UserListDirectLicenseName name =
@@ -438,7 +455,8 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * @param name Required. The resource name of the user list direct license.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final UserListDirectLicense getUserListDirectLicense(UserListDirectLicenseName name) {
+  public final UserListDirectLicense getUserListDirectLicense(
+      @Nullable UserListDirectLicenseName name) {
     GetUserListDirectLicenseRequest request =
         GetUserListDirectLicenseRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -459,7 +477,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   String name =
@@ -492,7 +510,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   GetUserListDirectLicenseRequest request =
@@ -517,7 +535,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a user list direct license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getUserListDirectLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Retrieves a user list direct license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -528,7 +553,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   GetUserListDirectLicenseRequest request =
@@ -563,7 +588,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   UserListDirectLicense userListDirectLicense = UserListDirectLicense.newBuilder().build();
@@ -603,7 +628,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   UpdateUserListDirectLicenseRequest request =
@@ -626,7 +651,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user list direct license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateUserListDirectLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Updates a user list direct license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -637,7 +669,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   UpdateUserListDirectLicenseRequest request =
@@ -672,7 +704,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]");
@@ -688,7 +720,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListUserListDirectLicensesPagedResponse listUserListDirectLicenses(
-      AccountName parent) {
+      @Nullable AccountName parent) {
     ListUserListDirectLicensesRequest request =
         ListUserListDirectLicensesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -709,7 +741,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT_TYPE]", "[ACCOUNT]").toString();
@@ -743,7 +775,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   ListUserListDirectLicensesRequest request =
@@ -781,7 +813,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   ListUserListDirectLicensesRequest request =
@@ -810,7 +842,14 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all user list direct licenses owned by the parent account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserListDirectLicenses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListDirectLicenseServiceSettings}.
+   *
+   * <p>Lists all user list direct licenses owned by the parent account.
    *
    * <p>This feature is only available to data partners.
    *
@@ -821,7 +860,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (UserListDirectLicenseServiceClient userListDirectLicenseServiceClient =
    *     UserListDirectLicenseServiceClient.create()) {
    *   ListUserListDirectLicensesRequest request =
@@ -918,12 +957,13 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
           ListUserListDirectLicensesPage> {
 
     private ListUserListDirectLicensesPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListDirectLicensesRequest,
                 ListUserListDirectLicensesResponse,
                 UserListDirectLicense>
             context,
-        ListUserListDirectLicensesResponse response) {
+        @Nullable ListUserListDirectLicensesResponse response) {
       super(context, response);
     }
 
@@ -933,18 +973,20 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListDirectLicensesPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListDirectLicensesRequest,
                 ListUserListDirectLicensesResponse,
                 UserListDirectLicense>
             context,
-        ListUserListDirectLicensesResponse response) {
+        @Nullable ListUserListDirectLicensesResponse response) {
       return new ListUserListDirectLicensesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListUserListDirectLicensesPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListUserListDirectLicensesRequest,
                 ListUserListDirectLicensesResponse,
                 UserListDirectLicense>
@@ -963,7 +1005,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
           ListUserListDirectLicensesFixedSizeCollection> {
 
     private ListUserListDirectLicensesFixedSizeCollection(
-        List<ListUserListDirectLicensesPage> pages, int collectionSize) {
+        @Nullable List<ListUserListDirectLicensesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -973,7 +1015,7 @@ public class UserListDirectLicenseServiceClient implements BackgroundResource {
 
     @Override
     protected ListUserListDirectLicensesFixedSizeCollection createCollection(
-        List<ListUserListDirectLicensesPage> pages, int collectionSize) {
+        @Nullable List<ListUserListDirectLicensesPage> pages, int collectionSize) {
       return new ListUserListDirectLicensesFixedSizeCollection(pages, collectionSize);
     }
   }

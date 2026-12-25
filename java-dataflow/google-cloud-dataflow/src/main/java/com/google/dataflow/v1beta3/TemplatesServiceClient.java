@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -38,7 +39,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
  *   CreateJobFromTemplateRequest request =
  *       CreateJobFromTemplateRequest.newBuilder()
@@ -113,8 +114,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TemplatesServiceSettings to
  * create(). For example:
@@ -126,13 +128,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TemplatesServiceSettings templatesServiceSettings =
  *     TemplatesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TemplatesServiceClient templatesServiceClient =
  *     TemplatesServiceClient.create(templatesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * templatesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -142,11 +147,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TemplatesServiceSettings templatesServiceSettings =
  *     TemplatesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TemplatesServiceClient templatesServiceClient =
  *     TemplatesServiceClient.create(templatesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * templatesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -157,11 +165,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * TemplatesServiceSettings templatesServiceSettings =
  *     TemplatesServiceSettings.newHttpJsonBuilder().build();
  * TemplatesServiceClient templatesServiceClient =
  *     TemplatesServiceClient.create(templatesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * templatesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -170,7 +180,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class TemplatesServiceClient implements BackgroundResource {
-  private final TemplatesServiceSettings settings;
+  private final @Nullable TemplatesServiceSettings settings;
   private final TemplatesServiceStub stub;
 
   /** Constructs an instance of TemplatesServiceClient with default settings. */
@@ -210,7 +220,7 @@ public class TemplatesServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final TemplatesServiceSettings getSettings() {
+  public final @Nullable TemplatesServiceSettings getSettings() {
     return settings;
   }
 
@@ -235,7 +245,7 @@ public class TemplatesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
    *   CreateJobFromTemplateRequest request =
    *       CreateJobFromTemplateRequest.newBuilder()
@@ -258,7 +268,14 @@ public class TemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Cloud Dataflow job from a template. Do not enter confidential information when you
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJobFromTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TemplatesServiceSettings}.
+   *
+   * <p>Creates a Cloud Dataflow job from a template. Do not enter confidential information when you
    * supply string values using the API.
    *
    * <p>To create a job, we recommend using `projects.locations.templates.create` with a [regional
@@ -273,7 +290,7 @@ public class TemplatesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
    *   CreateJobFromTemplateRequest request =
    *       CreateJobFromTemplateRequest.newBuilder()
@@ -310,7 +327,7 @@ public class TemplatesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
    *   LaunchTemplateRequest request =
    *       LaunchTemplateRequest.newBuilder()
@@ -332,7 +349,13 @@ public class TemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Launches a template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code launchTemplate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TemplatesServiceSettings}.
+   *
+   * <p>Launches a template.
    *
    * <p>To launch a template, we recommend using `projects.locations.templates.launch` with a
    * [regional endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -346,7 +369,7 @@ public class TemplatesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
    *   LaunchTemplateRequest request =
    *       LaunchTemplateRequest.newBuilder()
@@ -383,7 +406,7 @@ public class TemplatesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
    *   GetTemplateRequest request =
    *       GetTemplateRequest.newBuilder()
@@ -403,7 +426,13 @@ public class TemplatesServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get the template associated with a template.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTemplate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TemplatesServiceSettings}.
+   *
+   * <p>Get the template associated with a template.
    *
    * <p>To get the template, we recommend using `projects.locations.templates.get` with a [regional
    * endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -417,7 +446,7 @@ public class TemplatesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TemplatesServiceClient templatesServiceClient = TemplatesServiceClient.create()) {
    *   GetTemplateRequest request =
    *       GetTemplateRequest.newBuilder()

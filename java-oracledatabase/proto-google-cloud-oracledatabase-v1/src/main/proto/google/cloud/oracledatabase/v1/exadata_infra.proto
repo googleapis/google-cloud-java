@@ -47,21 +47,29 @@ message CloudExadataInfrastructure {
   // projects/{project}/locations/{region}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}
   string name = 1 [(google.api.field_behavior) = IDENTIFIER];
 
-  // Optional. User friendly name for this resource.
-  string display_name = 2 [(google.api.field_behavior) = OPTIONAL];
+  // Optional. Immutable. User friendly name for this resource.
+  string display_name = 2 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
 
-  // Optional. The GCP Oracle zone where Oracle Exadata Infrastructure is
-  // hosted. Example: us-east4-b-r2. If not specified, the system will pick a
-  // zone based on availability.
-  string gcp_oracle_zone = 8 [(google.api.field_behavior) = OPTIONAL];
+  // Optional. Immutable. The GCP Oracle zone where Oracle Exadata
+  // Infrastructure is hosted. Example: us-east4-b-r2. If not specified, the
+  // system will pick a zone based on availability.
+  string gcp_oracle_zone = 8 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
 
   // Output only. Entitlement ID of the private offer against which this
   // infrastructure resource is provisioned.
   string entitlement_id = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Optional. Various properties of the infra.
-  CloudExadataInfrastructureProperties properties = 5
-      [(google.api.field_behavior) = OPTIONAL];
+  // Optional. Immutable. Various properties of the infra.
+  CloudExadataInfrastructureProperties properties = 5 [
+    (google.api.field_behavior) = OPTIONAL,
+    (google.api.field_behavior) = IMMUTABLE
+  ];
 
   // Optional. Labels or tags associated with the resource.
   map<string, string> labels = 6 [(google.api.field_behavior) = OPTIONAL];
@@ -208,11 +216,11 @@ message CloudExadataInfrastructureProperties {
   // Output only. The compute model of the Exadata Infrastructure.
   ComputeModel compute_model = 31 [(google.api.field_behavior) = OUTPUT_ONLY];
 
-  // Output only. The database server type of the Exadata Infrastructure.
-  string database_server_type = 29 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Optional. The database server type of the Exadata Infrastructure.
+  string database_server_type = 29 [(google.api.field_behavior) = OPTIONAL];
 
-  // Output only. The storage server type of the Exadata Infrastructure.
-  string storage_server_type = 30 [(google.api.field_behavior) = OUTPUT_ONLY];
+  // Optional. The storage server type of the Exadata Infrastructure.
+  string storage_server_type = 30 [(google.api.field_behavior) = OPTIONAL];
 
   // Output only. The Exascale configuration for the Exadata Infrastructure.
   ExascaleConfig exascale_config = 32
@@ -226,6 +234,14 @@ message ExascaleConfig {
 
   // Output only. Available storage size for Exascale in GBs.
   int32 available_storage_size_gb = 2
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Storage size needed for VM storage on Exascale in GBs.
+  int32 total_vm_storage_size_gb = 3
+      [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Available storage size for VM storage on Exascale in GBs.
+  int32 available_vm_storage_size_gb = 4
       [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
@@ -318,6 +334,9 @@ message ConfigureExascaleCloudExadataInfrastructureRequest {
 
   // Required. The total storage to be allocated to Exascale in GBs.
   int32 total_storage_size_gb = 2 [(google.api.field_behavior) = REQUIRED];
+
+  // Optional. Storage size needed for VM storage on Exascale in GBs.
+  int32 total_vm_storage_size_gb = 4 [(google.api.field_behavior) = OPTIONAL];
 
   // Optional. An optional ID to identify the request.
   string request_id = 3 [

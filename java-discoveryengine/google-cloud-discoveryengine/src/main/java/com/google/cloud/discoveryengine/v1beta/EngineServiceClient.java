@@ -43,6 +43,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -57,7 +58,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
  *   Engine engine = Engine.newBuilder().build();
  *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -83,7 +84,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createEngineAsync(CreateEngineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createEngineAsync(CollectionName parent, Engine engine, String engineId)
  *           <li><p> createEngineAsync(String parent, Engine engine, String engineId)
@@ -103,7 +104,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteEngineAsync(DeleteEngineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteEngineAsync(EngineName name)
  *           <li><p> deleteEngineAsync(String name)
@@ -218,7 +219,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> tuneEngineAsync(TuneEngineRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> tuneEngineAsync(EngineName name)
  *           <li><p> tuneEngineAsync(String name)
@@ -274,8 +275,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of EngineServiceSettings to
  * create(). For example:
@@ -287,12 +289,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EngineServiceSettings engineServiceSettings =
  *     EngineServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EngineServiceClient engineServiceClient = EngineServiceClient.create(engineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * engineServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -302,10 +307,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EngineServiceSettings engineServiceSettings =
  *     EngineServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EngineServiceClient engineServiceClient = EngineServiceClient.create(engineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * engineServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -316,10 +324,12 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EngineServiceSettings engineServiceSettings =
  *     EngineServiceSettings.newHttpJsonBuilder().build();
  * EngineServiceClient engineServiceClient = EngineServiceClient.create(engineServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * engineServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -328,7 +338,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class EngineServiceClient implements BackgroundResource {
-  private final EngineServiceSettings settings;
+  private final @Nullable EngineServiceSettings settings;
   private final EngineServiceStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -376,7 +386,7 @@ public class EngineServiceClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final EngineServiceSettings getSettings() {
+  public final @Nullable EngineServiceSettings getSettings() {
     return settings;
   }
 
@@ -405,6 +415,16 @@ public class EngineServiceClient implements BackgroundResource {
   /**
    * Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -412,7 +432,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   Engine engine = Engine.newBuilder().build();
@@ -429,10 +449,9 @@ public class EngineServiceClient implements BackgroundResource {
    *     of the [Engine][google.cloud.discoveryengine.v1beta.Engine]'s resource name.
    *     <p>This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with
    *     a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Engine, CreateEngineMetadata> createEngineAsync(
-      CollectionName parent, Engine engine, String engineId) {
+      @Nullable CollectionName parent, Engine engine, String engineId) {
     CreateEngineRequest request =
         CreateEngineRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -446,6 +465,16 @@ public class EngineServiceClient implements BackgroundResource {
   /**
    * Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -453,7 +482,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   Engine engine = Engine.newBuilder().build();
@@ -470,7 +499,6 @@ public class EngineServiceClient implements BackgroundResource {
    *     of the [Engine][google.cloud.discoveryengine.v1beta.Engine]'s resource name.
    *     <p>This field must conform to [RFC-1034](https://tools.ietf.org/html/rfc1034) standard with
    *     a length limit of 63 characters. Otherwise, an INVALID_ARGUMENT error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Engine, CreateEngineMetadata> createEngineAsync(
       String parent, Engine engine, String engineId) {
@@ -487,6 +515,16 @@ public class EngineServiceClient implements BackgroundResource {
   /**
    * Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -494,7 +532,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CreateEngineRequest request =
    *       CreateEngineRequest.newBuilder()
@@ -507,7 +545,6 @@ public class EngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Engine, CreateEngineMetadata> createEngineAsync(
       CreateEngineRequest request) {
@@ -516,7 +553,16 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createEngineAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
    * <p>Sample code:
    *
@@ -525,7 +571,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CreateEngineRequest request =
    *       CreateEngineRequest.newBuilder()
@@ -547,7 +593,15 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createEngineAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EngineServiceSettings}.
+   *
+   * <p>Creates an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
    * <p>Sample code:
    *
@@ -556,7 +610,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CreateEngineRequest request =
    *       CreateEngineRequest.newBuilder()
@@ -578,6 +632,16 @@ public class EngineServiceClient implements BackgroundResource {
   /**
    * Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -585,7 +649,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   engineServiceClient.deleteEngineAsync(name).get();
@@ -600,9 +664,9 @@ public class EngineServiceClient implements BackgroundResource {
    *     exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [Engine][google.cloud.discoveryengine.v1beta.Engine] to delete does not exist, a
    *     NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final OperationFuture<Empty, DeleteEngineMetadata> deleteEngineAsync(EngineName name) {
+  public final OperationFuture<Empty, DeleteEngineMetadata> deleteEngineAsync(
+      @Nullable EngineName name) {
     DeleteEngineRequest request =
         DeleteEngineRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return deleteEngineAsync(request);
@@ -612,6 +676,16 @@ public class EngineServiceClient implements BackgroundResource {
   /**
    * Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -619,7 +693,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   engineServiceClient.deleteEngineAsync(name).get();
@@ -634,7 +708,6 @@ public class EngineServiceClient implements BackgroundResource {
    *     exists, a PERMISSION_DENIED error is returned.
    *     <p>If the [Engine][google.cloud.discoveryengine.v1beta.Engine] to delete does not exist, a
    *     NOT_FOUND error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteEngineMetadata> deleteEngineAsync(String name) {
     DeleteEngineRequest request = DeleteEngineRequest.newBuilder().setName(name).build();
@@ -645,6 +718,16 @@ public class EngineServiceClient implements BackgroundResource {
   /**
    * Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -652,7 +735,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   DeleteEngineRequest request =
    *       DeleteEngineRequest.newBuilder()
@@ -664,7 +747,6 @@ public class EngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteEngineMetadata> deleteEngineAsync(
       DeleteEngineRequest request) {
@@ -673,7 +755,16 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteEngineAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
    * <p>Sample code:
    *
@@ -682,7 +773,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   DeleteEngineRequest request =
    *       DeleteEngineRequest.newBuilder()
@@ -703,7 +794,15 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteEngineAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EngineServiceSettings}.
+   *
+   * <p>Deletes an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
    * <p>Sample code:
    *
@@ -712,7 +811,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   DeleteEngineRequest request =
    *       DeleteEngineRequest.newBuilder()
@@ -740,7 +839,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   Engine engine = Engine.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -776,7 +875,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   UpdateEngineRequest request =
    *       UpdateEngineRequest.newBuilder()
@@ -796,7 +895,13 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an [Engine][google.cloud.discoveryengine.v1beta.Engine]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateEngine(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EngineServiceSettings}.
+   *
+   * <p>Updates an [Engine][google.cloud.discoveryengine.v1beta.Engine]
    *
    * <p>Sample code:
    *
@@ -805,7 +910,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   UpdateEngineRequest request =
    *       UpdateEngineRequest.newBuilder()
@@ -833,7 +938,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Engine response = engineServiceClient.getEngine(name);
@@ -845,7 +950,7 @@ public class EngineServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Engine getEngine(EngineName name) {
+  public final Engine getEngine(@Nullable EngineName name) {
     GetEngineRequest request =
         GetEngineRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getEngine(request);
@@ -862,7 +967,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   Engine response = engineServiceClient.getEngine(name);
@@ -890,7 +995,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   GetEngineRequest request =
    *       GetEngineRequest.newBuilder()
@@ -910,7 +1015,13 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEngine(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EngineServiceSettings}.
+   *
+   * <p>Gets an [Engine][google.cloud.discoveryengine.v1beta.Engine].
    *
    * <p>Sample code:
    *
@@ -919,7 +1030,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   GetEngineRequest request =
    *       GetEngineRequest.newBuilder()
@@ -948,7 +1059,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   CollectionName parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]");
    *   for (Engine element : engineServiceClient.listEngines(parent).iterateAll()) {
@@ -961,7 +1072,7 @@ public class EngineServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection_id}`.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListEnginesPagedResponse listEngines(CollectionName parent) {
+  public final ListEnginesPagedResponse listEngines(@Nullable CollectionName parent) {
     ListEnginesRequest request =
         ListEnginesRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -981,7 +1092,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String parent = CollectionName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]").toString();
    *   for (Engine element : engineServiceClient.listEngines(parent).iterateAll()) {
@@ -1011,7 +1122,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ListEnginesRequest request =
    *       ListEnginesRequest.newBuilder()
@@ -1045,7 +1156,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ListEnginesRequest request =
    *       ListEnginesRequest.newBuilder()
@@ -1069,7 +1180,14 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [Engine][google.cloud.discoveryengine.v1beta.Engine]s associated with the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEngines(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EngineServiceSettings}.
+   *
+   * <p>Lists all the [Engine][google.cloud.discoveryengine.v1beta.Engine]s associated with the
    * project.
    *
    * <p>Sample code:
@@ -1079,7 +1197,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ListEnginesRequest request =
    *       ListEnginesRequest.newBuilder()
@@ -1120,7 +1238,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Engine response = engineServiceClient.pauseEngine(name);
@@ -1131,7 +1249,7 @@ public class EngineServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Engine pauseEngine(EngineName name) {
+  public final Engine pauseEngine(@Nullable EngineName name) {
     PauseEngineRequest request =
         PauseEngineRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return pauseEngine(request);
@@ -1150,7 +1268,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   Engine response = engineServiceClient.pauseEngine(name);
@@ -1179,7 +1297,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   PauseEngineRequest request =
    *       PauseEngineRequest.newBuilder()
@@ -1199,8 +1317,14 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses the training of an existing [Engine][google.cloud.discoveryengine.v1beta.Engine]. Only
-   * applicable if [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pauseEngine(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EngineServiceSettings}.
+   *
+   * <p>Pauses the training of an existing [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Only applicable if [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
    * <p>Sample code:
@@ -1210,7 +1334,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   PauseEngineRequest request =
    *       PauseEngineRequest.newBuilder()
@@ -1240,7 +1364,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Engine response = engineServiceClient.resumeEngine(name);
@@ -1251,7 +1375,7 @@ public class EngineServiceClient implements BackgroundResource {
    *     `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Engine resumeEngine(EngineName name) {
+  public final Engine resumeEngine(@Nullable EngineName name) {
     ResumeEngineRequest request =
         ResumeEngineRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return resumeEngine(request);
@@ -1270,7 +1394,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   Engine response = engineServiceClient.resumeEngine(name);
@@ -1299,7 +1423,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ResumeEngineRequest request =
    *       ResumeEngineRequest.newBuilder()
@@ -1319,8 +1443,14 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes the training of an existing [Engine][google.cloud.discoveryengine.v1beta.Engine]. Only
-   * applicable if [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumeEngine(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EngineServiceSettings}.
+   *
+   * <p>Resumes the training of an existing [Engine][google.cloud.discoveryengine.v1beta.Engine].
+   * Only applicable if [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
    * <p>Sample code:
@@ -1330,7 +1460,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ResumeEngineRequest request =
    *       ResumeEngineRequest.newBuilder()
@@ -1353,6 +1483,16 @@ public class EngineServiceClient implements BackgroundResource {
    * [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1360,7 +1500,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   EngineName name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   TuneEngineResponse response = engineServiceClient.tuneEngineAsync(name).get();
@@ -1369,10 +1509,9 @@ public class EngineServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the engine to tune. Format:
    *     `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TuneEngineResponse, TuneEngineMetadata> tuneEngineAsync(
-      EngineName name) {
+      @Nullable EngineName name) {
     TuneEngineRequest request =
         TuneEngineRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return tuneEngineAsync(request);
@@ -1384,6 +1523,16 @@ public class EngineServiceClient implements BackgroundResource {
    * [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1391,7 +1540,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String name = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]").toString();
    *   TuneEngineResponse response = engineServiceClient.tuneEngineAsync(name).get();
@@ -1400,7 +1549,6 @@ public class EngineServiceClient implements BackgroundResource {
    *
    * @param name Required. The resource name of the engine to tune. Format:
    *     `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TuneEngineResponse, TuneEngineMetadata> tuneEngineAsync(
       String name) {
@@ -1414,6 +1562,16 @@ public class EngineServiceClient implements BackgroundResource {
    * [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1421,7 +1579,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   TuneEngineRequest request =
    *       TuneEngineRequest.newBuilder()
@@ -1433,7 +1591,6 @@ public class EngineServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TuneEngineResponse, TuneEngineMetadata> tuneEngineAsync(
       TuneEngineRequest request) {
@@ -1442,7 +1599,16 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tunes an existing [Engine][google.cloud.discoveryengine.v1beta.Engine]. Only applicable if
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code tuneEngineAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EngineServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Tunes an existing [Engine][google.cloud.discoveryengine.v1beta.Engine]. Only applicable if
    * [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
@@ -1453,7 +1619,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   TuneEngineRequest request =
    *       TuneEngineRequest.newBuilder()
@@ -1474,7 +1640,15 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tunes an existing [Engine][google.cloud.discoveryengine.v1beta.Engine]. Only applicable if
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code tuneEngineAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * EngineServiceSettings}.
+   *
+   * <p>Tunes an existing [Engine][google.cloud.discoveryengine.v1beta.Engine]. Only applicable if
    * [SolutionType][google.cloud.discoveryengine.v1beta.SolutionType] is
    * [SOLUTION_TYPE_RECOMMENDATION][google.cloud.discoveryengine.v1beta.SolutionType.SOLUTION_TYPE_RECOMMENDATION].
    *
@@ -1485,7 +1659,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   TuneEngineRequest request =
    *       TuneEngineRequest.newBuilder()
@@ -1515,7 +1689,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ResourceName resource = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Policy response = engineServiceClient.getIamPolicy(resource);
@@ -1526,7 +1700,7 @@ public class EngineServiceClient implements BackgroundResource {
    *     operation documentation for the appropriate value for this field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy getIamPolicy(ResourceName resource) {
+  public final Policy getIamPolicy(@Nullable ResourceName resource) {
     GetIamPolicyRequest request =
         GetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -1547,7 +1721,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String resource = AclConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = engineServiceClient.getIamPolicy(resource);
@@ -1576,7 +1750,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1597,9 +1771,16 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM access control policy for an [Engine][google.cloud.discoveryengine.v1beta.Engine].
-   * A `NOT_FOUND` error is returned if the resource does not exist. An empty policy is returned if
-   * the resource exists but does not have a policy set on it.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EngineServiceSettings}.
+   *
+   * <p>Gets the IAM access control policy for an
+   * [Engine][google.cloud.discoveryengine.v1beta.Engine]. A `NOT_FOUND` error is returned if the
+   * resource does not exist. An empty policy is returned if the resource exists but does not have a
+   * policy set on it.
    *
    * <p>Sample code:
    *
@@ -1608,7 +1789,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1645,7 +1826,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   ResourceName resource = EngineName.of("[PROJECT]", "[LOCATION]", "[COLLECTION]", "[ENGINE]");
    *   Policy policy = Policy.newBuilder().build();
@@ -1660,7 +1841,7 @@ public class EngineServiceClient implements BackgroundResource {
    *     Platform services (such as Projects) might reject them.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Policy setIamPolicy(ResourceName resource, Policy policy) {
+  public final Policy setIamPolicy(@Nullable ResourceName resource, Policy policy) {
     SetIamPolicyRequest request =
         SetIamPolicyRequest.newBuilder()
             .setResource(resource == null ? null : resource.toString())
@@ -1688,7 +1869,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   String resource = AclConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -1728,7 +1909,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1750,8 +1931,15 @@ public class EngineServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the IAM access control policy for an [Engine][google.cloud.discoveryengine.v1beta.Engine].
-   * A `NOT_FOUND` error is returned if the resource does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EngineServiceSettings}.
+   *
+   * <p>Sets the IAM access control policy for an
+   * [Engine][google.cloud.discoveryengine.v1beta.Engine]. A `NOT_FOUND` error is returned if the
+   * resource does not exist.
    *
    * <p>&#42;&#42;Important:&#42;&#42; When setting a policy directly on an Engine resource, the
    * only recommended roles in the bindings are: `roles/discoveryengine.admin`,
@@ -1767,7 +1955,7 @@ public class EngineServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EngineServiceClient engineServiceClient = EngineServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1842,8 +2030,8 @@ public class EngineServiceClient implements BackgroundResource {
       extends AbstractPage<ListEnginesRequest, ListEnginesResponse, Engine, ListEnginesPage> {
 
     private ListEnginesPage(
-        PageContext<ListEnginesRequest, ListEnginesResponse, Engine> context,
-        ListEnginesResponse response) {
+        @Nullable PageContext<ListEnginesRequest, ListEnginesResponse, Engine> context,
+        @Nullable ListEnginesResponse response) {
       super(context, response);
     }
 
@@ -1853,14 +2041,14 @@ public class EngineServiceClient implements BackgroundResource {
 
     @Override
     protected ListEnginesPage createPage(
-        PageContext<ListEnginesRequest, ListEnginesResponse, Engine> context,
-        ListEnginesResponse response) {
+        @Nullable PageContext<ListEnginesRequest, ListEnginesResponse, Engine> context,
+        @Nullable ListEnginesResponse response) {
       return new ListEnginesPage(context, response);
     }
 
     @Override
     public ApiFuture<ListEnginesPage> createPageAsync(
-        PageContext<ListEnginesRequest, ListEnginesResponse, Engine> context,
+        @Nullable PageContext<ListEnginesRequest, ListEnginesResponse, Engine> context,
         ApiFuture<ListEnginesResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1874,7 +2062,8 @@ public class EngineServiceClient implements BackgroundResource {
           ListEnginesPage,
           ListEnginesFixedSizeCollection> {
 
-    private ListEnginesFixedSizeCollection(List<ListEnginesPage> pages, int collectionSize) {
+    private ListEnginesFixedSizeCollection(
+        @Nullable List<ListEnginesPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1884,7 +2073,7 @@ public class EngineServiceClient implements BackgroundResource {
 
     @Override
     protected ListEnginesFixedSizeCollection createCollection(
-        List<ListEnginesPage> pages, int collectionSize) {
+        @Nullable List<ListEnginesPage> pages, int collectionSize) {
       return new ListEnginesFixedSizeCollection(pages, collectionSize);
     }
   }

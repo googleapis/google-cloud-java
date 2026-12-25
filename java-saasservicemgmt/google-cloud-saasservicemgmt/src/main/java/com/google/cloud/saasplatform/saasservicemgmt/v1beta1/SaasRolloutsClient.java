@@ -39,6 +39,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -52,7 +53,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
  *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_ID]");
  *   Rollout response = saasRolloutsClient.getRollout(name);
@@ -295,8 +296,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SaasRolloutsSettings to
  * create(). For example:
@@ -308,12 +310,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SaasRolloutsSettings saasRolloutsSettings =
  *     SaasRolloutsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create(saasRolloutsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * saasRolloutsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -323,10 +328,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SaasRolloutsSettings saasRolloutsSettings =
  *     SaasRolloutsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create(saasRolloutsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * saasRolloutsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -337,9 +345,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SaasRolloutsSettings saasRolloutsSettings = SaasRolloutsSettings.newHttpJsonBuilder().build();
  * SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create(saasRolloutsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * saasRolloutsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -348,7 +358,7 @@ import org.jspecify.annotations.NullMarked;
 @BetaApi
 @Generated("by gapic-generator-java")
 public class SaasRolloutsClient implements BackgroundResource {
-  private final SaasRolloutsSettings settings;
+  private final @Nullable SaasRolloutsSettings settings;
   private final SaasRolloutsStub stub;
 
   /** Constructs an instance of SaasRolloutsClient with default settings. */
@@ -387,7 +397,7 @@ public class SaasRolloutsClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final SaasRolloutsSettings getSettings() {
+  public final @Nullable SaasRolloutsSettings getSettings() {
     return settings;
   }
 
@@ -406,7 +416,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Rollout element : saasRolloutsClient.listRollouts(parent).iterateAll()) {
@@ -418,7 +428,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param parent Required. The parent of the rollout.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRolloutsPagedResponse listRollouts(LocationName parent) {
+  public final ListRolloutsPagedResponse listRollouts(@Nullable LocationName parent) {
     ListRolloutsRequest request =
         ListRolloutsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -437,7 +447,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Rollout element : saasRolloutsClient.listRollouts(parent).iterateAll()) {
@@ -465,7 +475,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListRolloutsRequest request =
    *       ListRolloutsRequest.newBuilder()
@@ -499,7 +509,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListRolloutsRequest request =
    *       ListRolloutsRequest.newBuilder()
@@ -525,7 +535,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of rollouts.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRollouts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasRolloutsSettings}.
+   *
+   * <p>Retrieve a collection of rollouts.
    *
    * <p>Sample code:
    *
@@ -534,7 +551,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListRolloutsRequest request =
    *       ListRolloutsRequest.newBuilder()
@@ -574,7 +591,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_ID]");
    *   Rollout response = saasRolloutsClient.getRollout(name);
@@ -584,7 +601,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Rollout getRollout(RolloutName name) {
+  public final Rollout getRollout(@Nullable RolloutName name) {
     GetRolloutRequest request =
         GetRolloutRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRollout(request);
@@ -601,7 +618,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String name = RolloutName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_ID]").toString();
    *   Rollout response = saasRolloutsClient.getRollout(name);
@@ -627,7 +644,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   GetRolloutRequest request =
    *       GetRolloutRequest.newBuilder()
@@ -646,7 +663,13 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single rollout.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRollout(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasRolloutsSettings}.
+   *
+   * <p>Retrieve a single rollout.
    *
    * <p>Sample code:
    *
@@ -655,7 +678,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   GetRolloutRequest request =
    *       GetRolloutRequest.newBuilder()
@@ -682,7 +705,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Rollout rollout = Rollout.newBuilder().build();
@@ -696,7 +719,8 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param rolloutId Required. The ID value for the new rollout.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Rollout createRollout(LocationName parent, Rollout rollout, String rolloutId) {
+  public final Rollout createRollout(
+      @Nullable LocationName parent, Rollout rollout, String rolloutId) {
     CreateRolloutRequest request =
         CreateRolloutRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -717,7 +741,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Rollout rollout = Rollout.newBuilder().build();
@@ -752,7 +776,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   CreateRolloutRequest request =
    *       CreateRolloutRequest.newBuilder()
@@ -775,7 +799,13 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new rollout.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRollout(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasRolloutsSettings}.
+   *
+   * <p>Create a new rollout.
    *
    * <p>Sample code:
    *
@@ -784,7 +814,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   CreateRolloutRequest request =
    *       CreateRolloutRequest.newBuilder()
@@ -815,7 +845,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   Rollout rollout = Rollout.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -848,7 +878,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   UpdateRolloutRequest request =
    *       UpdateRolloutRequest.newBuilder()
@@ -870,7 +900,13 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single rollout.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRollout(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasRolloutsSettings}.
+   *
+   * <p>Update a single rollout.
    *
    * <p>Sample code:
    *
@@ -879,7 +915,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   UpdateRolloutRequest request =
    *       UpdateRolloutRequest.newBuilder()
@@ -909,7 +945,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   RolloutName name = RolloutName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_ID]");
    *   saasRolloutsClient.deleteRollout(name);
@@ -919,7 +955,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRollout(RolloutName name) {
+  public final void deleteRollout(@Nullable RolloutName name) {
     DeleteRolloutRequest request =
         DeleteRolloutRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     deleteRollout(request);
@@ -936,7 +972,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String name = RolloutName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_ID]").toString();
    *   saasRolloutsClient.deleteRollout(name);
@@ -962,7 +998,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   DeleteRolloutRequest request =
    *       DeleteRolloutRequest.newBuilder()
@@ -984,7 +1020,13 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single rollout.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRollout(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasRolloutsSettings}.
+   *
+   * <p>Delete a single rollout.
    *
    * <p>Sample code:
    *
@@ -993,7 +1035,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   DeleteRolloutRequest request =
    *       DeleteRolloutRequest.newBuilder()
@@ -1023,7 +1065,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RolloutKind element : saasRolloutsClient.listRolloutKinds(parent).iterateAll()) {
@@ -1035,7 +1077,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param parent Required. The parent of the rollout kind.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListRolloutKindsPagedResponse listRolloutKinds(LocationName parent) {
+  public final ListRolloutKindsPagedResponse listRolloutKinds(@Nullable LocationName parent) {
     ListRolloutKindsRequest request =
         ListRolloutKindsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1054,7 +1096,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RolloutKind element : saasRolloutsClient.listRolloutKinds(parent).iterateAll()) {
@@ -1083,7 +1125,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListRolloutKindsRequest request =
    *       ListRolloutKindsRequest.newBuilder()
@@ -1117,7 +1159,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListRolloutKindsRequest request =
    *       ListRolloutKindsRequest.newBuilder()
@@ -1143,7 +1185,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a collection of rollout kinds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRolloutKinds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasRolloutsSettings}.
+   *
+   * <p>Retrieve a collection of rollout kinds.
    *
    * <p>Sample code:
    *
@@ -1152,7 +1201,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListRolloutKindsRequest request =
    *       ListRolloutKindsRequest.newBuilder()
@@ -1194,7 +1243,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   RolloutKindName name = RolloutKindName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_KIND_ID]");
    *   RolloutKind response = saasRolloutsClient.getRolloutKind(name);
@@ -1204,7 +1253,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final RolloutKind getRolloutKind(RolloutKindName name) {
+  public final RolloutKind getRolloutKind(@Nullable RolloutKindName name) {
     GetRolloutKindRequest request =
         GetRolloutKindRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getRolloutKind(request);
@@ -1221,7 +1270,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String name = RolloutKindName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_KIND_ID]").toString();
    *   RolloutKind response = saasRolloutsClient.getRolloutKind(name);
@@ -1247,7 +1296,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   GetRolloutKindRequest request =
    *       GetRolloutKindRequest.newBuilder()
@@ -1267,7 +1316,13 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a single rollout kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRolloutKind(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasRolloutsSettings}.
+   *
+   * <p>Retrieve a single rollout kind.
    *
    * <p>Sample code:
    *
@@ -1276,7 +1331,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   GetRolloutKindRequest request =
    *       GetRolloutKindRequest.newBuilder()
@@ -1305,7 +1360,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RolloutKind rolloutKind = RolloutKind.newBuilder().build();
@@ -1321,7 +1376,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final RolloutKind createRolloutKind(
-      LocationName parent, RolloutKind rolloutKind, String rolloutKindId) {
+      @Nullable LocationName parent, RolloutKind rolloutKind, String rolloutKindId) {
     CreateRolloutKindRequest request =
         CreateRolloutKindRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1342,7 +1397,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RolloutKind rolloutKind = RolloutKind.newBuilder().build();
@@ -1379,7 +1434,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   CreateRolloutKindRequest request =
    *       CreateRolloutKindRequest.newBuilder()
@@ -1402,7 +1457,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new rollout kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRolloutKind(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasRolloutsSettings}.
+   *
+   * <p>Create a new rollout kind.
    *
    * <p>Sample code:
    *
@@ -1411,7 +1473,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   CreateRolloutKindRequest request =
    *       CreateRolloutKindRequest.newBuilder()
@@ -1443,7 +1505,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   RolloutKind rolloutKind = RolloutKind.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1480,7 +1542,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   UpdateRolloutKindRequest request =
    *       UpdateRolloutKindRequest.newBuilder()
@@ -1502,7 +1564,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a single rollout kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRolloutKind(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasRolloutsSettings}.
+   *
+   * <p>Update a single rollout kind.
    *
    * <p>Sample code:
    *
@@ -1511,7 +1580,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   UpdateRolloutKindRequest request =
    *       UpdateRolloutKindRequest.newBuilder()
@@ -1542,7 +1611,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   RolloutKindName name = RolloutKindName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_KIND_ID]");
    *   saasRolloutsClient.deleteRolloutKind(name);
@@ -1552,7 +1621,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * @param name Required. The resource name of the resource within a service.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteRolloutKind(RolloutKindName name) {
+  public final void deleteRolloutKind(@Nullable RolloutKindName name) {
     DeleteRolloutKindRequest request =
         DeleteRolloutKindRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -1571,7 +1640,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   String name = RolloutKindName.of("[PROJECT]", "[LOCATION]", "[ROLLOUT_KIND_ID]").toString();
    *   saasRolloutsClient.deleteRolloutKind(name);
@@ -1597,7 +1666,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   DeleteRolloutKindRequest request =
    *       DeleteRolloutKindRequest.newBuilder()
@@ -1620,7 +1689,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single rollout kind.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRolloutKind(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasRolloutsSettings}.
+   *
+   * <p>Delete a single rollout kind.
    *
    * <p>Sample code:
    *
@@ -1629,7 +1705,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   DeleteRolloutKindRequest request =
    *       DeleteRolloutKindRequest.newBuilder()
@@ -1672,7 +1748,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1717,7 +1793,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1742,7 +1818,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SaasRolloutsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1763,7 +1846,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1802,7 +1885,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = saasRolloutsClient.getLocation(request);
@@ -1818,7 +1901,13 @@ public class SaasRolloutsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SaasRolloutsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1827,7 +1916,7 @@ public class SaasRolloutsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SaasRolloutsClient saasRolloutsClient = SaasRolloutsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = saasRolloutsClient.getLocationCallable().futureCall(request);
@@ -1898,8 +1987,8 @@ public class SaasRolloutsClient implements BackgroundResource {
       extends AbstractPage<ListRolloutsRequest, ListRolloutsResponse, Rollout, ListRolloutsPage> {
 
     private ListRolloutsPage(
-        PageContext<ListRolloutsRequest, ListRolloutsResponse, Rollout> context,
-        ListRolloutsResponse response) {
+        @Nullable PageContext<ListRolloutsRequest, ListRolloutsResponse, Rollout> context,
+        @Nullable ListRolloutsResponse response) {
       super(context, response);
     }
 
@@ -1909,14 +1998,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
     @Override
     protected ListRolloutsPage createPage(
-        PageContext<ListRolloutsRequest, ListRolloutsResponse, Rollout> context,
-        ListRolloutsResponse response) {
+        @Nullable PageContext<ListRolloutsRequest, ListRolloutsResponse, Rollout> context,
+        @Nullable ListRolloutsResponse response) {
       return new ListRolloutsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRolloutsPage> createPageAsync(
-        PageContext<ListRolloutsRequest, ListRolloutsResponse, Rollout> context,
+        @Nullable PageContext<ListRolloutsRequest, ListRolloutsResponse, Rollout> context,
         ApiFuture<ListRolloutsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1930,7 +2019,8 @@ public class SaasRolloutsClient implements BackgroundResource {
           ListRolloutsPage,
           ListRolloutsFixedSizeCollection> {
 
-    private ListRolloutsFixedSizeCollection(List<ListRolloutsPage> pages, int collectionSize) {
+    private ListRolloutsFixedSizeCollection(
+        @Nullable List<ListRolloutsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1940,7 +2030,7 @@ public class SaasRolloutsClient implements BackgroundResource {
 
     @Override
     protected ListRolloutsFixedSizeCollection createCollection(
-        List<ListRolloutsPage> pages, int collectionSize) {
+        @Nullable List<ListRolloutsPage> pages, int collectionSize) {
       return new ListRolloutsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1974,8 +2064,9 @@ public class SaasRolloutsClient implements BackgroundResource {
           ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind, ListRolloutKindsPage> {
 
     private ListRolloutKindsPage(
-        PageContext<ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind> context,
-        ListRolloutKindsResponse response) {
+        @Nullable PageContext<ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind>
+            context,
+        @Nullable ListRolloutKindsResponse response) {
       super(context, response);
     }
 
@@ -1985,14 +2076,16 @@ public class SaasRolloutsClient implements BackgroundResource {
 
     @Override
     protected ListRolloutKindsPage createPage(
-        PageContext<ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind> context,
-        ListRolloutKindsResponse response) {
+        @Nullable PageContext<ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind>
+            context,
+        @Nullable ListRolloutKindsResponse response) {
       return new ListRolloutKindsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListRolloutKindsPage> createPageAsync(
-        PageContext<ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind> context,
+        @Nullable PageContext<ListRolloutKindsRequest, ListRolloutKindsResponse, RolloutKind>
+            context,
         ApiFuture<ListRolloutKindsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2007,7 +2100,7 @@ public class SaasRolloutsClient implements BackgroundResource {
           ListRolloutKindsFixedSizeCollection> {
 
     private ListRolloutKindsFixedSizeCollection(
-        List<ListRolloutKindsPage> pages, int collectionSize) {
+        @Nullable List<ListRolloutKindsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2017,7 +2110,7 @@ public class SaasRolloutsClient implements BackgroundResource {
 
     @Override
     protected ListRolloutKindsFixedSizeCollection createCollection(
-        List<ListRolloutKindsPage> pages, int collectionSize) {
+        @Nullable List<ListRolloutKindsPage> pages, int collectionSize) {
       return new ListRolloutKindsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -2051,8 +2144,8 @@ public class SaasRolloutsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -2062,14 +2155,14 @@ public class SaasRolloutsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -2083,7 +2176,8 @@ public class SaasRolloutsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -2093,7 +2187,7 @@ public class SaasRolloutsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

@@ -17,6 +17,8 @@
 package com.google.cloud.dataform.v1beta1;
 
 import static com.google.cloud.dataform.v1beta1.DataformClient.FetchRepositoryHistoryPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceBranchesPagedResponse;
+import static com.google.cloud.dataform.v1beta1.DataformClient.FetchWorkspaceHistoryPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListCompilationResultsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListLocationsPagedResponse;
 import static com.google.cloud.dataform.v1beta1.DataformClient.ListReleaseConfigsPagedResponse;
@@ -1444,6 +1446,7 @@ public class DataformClientTest {
             .setKmsKeyName("kmsKeyName412586233")
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setEndUserAuthConfig(Repository.EndUserAuthConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -1497,6 +1500,7 @@ public class DataformClientTest {
             .setKmsKeyName("kmsKeyName412586233")
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setEndUserAuthConfig(Repository.EndUserAuthConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -1550,6 +1554,7 @@ public class DataformClientTest {
             .setKmsKeyName("kmsKeyName412586233")
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setEndUserAuthConfig(Repository.EndUserAuthConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -1609,6 +1614,7 @@ public class DataformClientTest {
             .setKmsKeyName("kmsKeyName412586233")
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setEndUserAuthConfig(Repository.EndUserAuthConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -1668,6 +1674,7 @@ public class DataformClientTest {
             .setKmsKeyName("kmsKeyName412586233")
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setEndUserAuthConfig(Repository.EndUserAuthConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -2371,7 +2378,11 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setDisableMoves(true)
+            .setOriginalBranch("originalBranch1098005203")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setEnableBranchManagement(true)
+            .setDepth(95472323)
+            .setShallow(true)
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -2417,7 +2428,11 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setDisableMoves(true)
+            .setOriginalBranch("originalBranch1098005203")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setEnableBranchManagement(true)
+            .setDepth(95472323)
+            .setShallow(true)
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -2462,7 +2477,11 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setDisableMoves(true)
+            .setOriginalBranch("originalBranch1098005203")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setEnableBranchManagement(true)
+            .setDepth(95472323)
+            .setShallow(true)
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -2513,7 +2532,11 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setDisableMoves(true)
+            .setOriginalBranch("originalBranch1098005203")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setEnableBranchManagement(true)
+            .setDepth(95472323)
+            .setShallow(true)
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -2550,6 +2573,134 @@ public class DataformClientTest {
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
+    }
+  }
+
+  @Test
+  public void createWorkspaceLongRunningTest() throws Exception {
+    Workspace expectedResponse =
+        Workspace.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setDataEncryptionState(DataEncryptionState.newBuilder().build())
+            .setInternalMetadata("internalMetadata6789388")
+            .setDisableMoves(true)
+            .setOriginalBranch("originalBranch1098005203")
+            .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setEnableBranchManagement(true)
+            .setDepth(95472323)
+            .setShallow(true)
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createWorkspaceLongRunningTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockDataform.addResponse(resultOperation);
+
+    RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
+    Workspace workspace = Workspace.newBuilder().build();
+    String workspaceId = "workspaceId466560144";
+
+    Workspace actualResponse =
+        client.createWorkspaceLongRunningAsync(parent, workspace, workspaceId).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateWorkspaceRequest actualRequest = ((CreateWorkspaceRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent.toString(), actualRequest.getParent());
+    Assert.assertEquals(workspace, actualRequest.getWorkspace());
+    Assert.assertEquals(workspaceId, actualRequest.getWorkspaceId());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createWorkspaceLongRunningExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
+      Workspace workspace = Workspace.newBuilder().build();
+      String workspaceId = "workspaceId466560144";
+      client.createWorkspaceLongRunningAsync(parent, workspace, workspaceId).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+      Assert.assertEquals(InvalidArgumentException.class, e.getCause().getClass());
+      InvalidArgumentException apiException = ((InvalidArgumentException) e.getCause());
+      Assert.assertEquals(StatusCode.Code.INVALID_ARGUMENT, apiException.getStatusCode().getCode());
+    }
+  }
+
+  @Test
+  public void createWorkspaceLongRunningTest2() throws Exception {
+    Workspace expectedResponse =
+        Workspace.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setDataEncryptionState(DataEncryptionState.newBuilder().build())
+            .setInternalMetadata("internalMetadata6789388")
+            .setDisableMoves(true)
+            .setOriginalBranch("originalBranch1098005203")
+            .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setEnableBranchManagement(true)
+            .setDepth(95472323)
+            .setShallow(true)
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createWorkspaceLongRunningTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockDataform.addResponse(resultOperation);
+
+    String parent = "parent-995424086";
+    Workspace workspace = Workspace.newBuilder().build();
+    String workspaceId = "workspaceId466560144";
+
+    Workspace actualResponse =
+        client.createWorkspaceLongRunningAsync(parent, workspace, workspaceId).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateWorkspaceRequest actualRequest = ((CreateWorkspaceRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent, actualRequest.getParent());
+    Assert.assertEquals(workspace, actualRequest.getWorkspace());
+    Assert.assertEquals(workspaceId, actualRequest.getWorkspaceId());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createWorkspaceLongRunningExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      String parent = "parent-995424086";
+      Workspace workspace = Workspace.newBuilder().build();
+      String workspaceId = "workspaceId466560144";
+      client.createWorkspaceLongRunningAsync(parent, workspace, workspaceId).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+      Assert.assertEquals(InvalidArgumentException.class, e.getCause().getClass());
+      InvalidArgumentException apiException = ((InvalidArgumentException) e.getCause());
+      Assert.assertEquals(StatusCode.Code.INVALID_ARGUMENT, apiException.getStatusCode().getCode());
     }
   }
 
@@ -2632,6 +2783,7 @@ public class DataformClientTest {
             .setWorkspace(
                 WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
                     .toString())
+            .setPipelineConfig(PipelineConfig.newBuilder().build())
             .build();
 
     InstallNpmPackagesResponse actualResponse = client.installNpmPackages(request);
@@ -2642,6 +2794,7 @@ public class DataformClientTest {
     InstallNpmPackagesRequest actualRequest = ((InstallNpmPackagesRequest) actualRequests.get(0));
 
     Assert.assertEquals(request.getWorkspace(), actualRequest.getWorkspace());
+    Assert.assertEquals(request.getPipelineConfig(), actualRequest.getPipelineConfig());
     Assert.assertTrue(
         channelProvider.isHeaderSent(
             ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
@@ -2659,6 +2812,7 @@ public class DataformClientTest {
               .setWorkspace(
                   WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
                       .toString())
+              .setPipelineConfig(PipelineConfig.newBuilder().build())
               .build();
       client.installNpmPackages(request);
       Assert.fail("No exception raised");
@@ -2712,6 +2866,274 @@ public class DataformClientTest {
               .setAuthor(CommitAuthor.newBuilder().build())
               .build();
       client.pullGitCommits(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void syncWorkspaceRefsTest() throws Exception {
+    SyncWorkspaceRefsResponse expectedResponse = SyncWorkspaceRefsResponse.newBuilder().build();
+    mockDataform.addResponse(expectedResponse);
+
+    SyncWorkspaceRefsRequest request =
+        SyncWorkspaceRefsRequest.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setRemoteBranchName("remoteBranchName2129930291")
+            .setDeepen(-1335656811)
+            .build();
+
+    SyncWorkspaceRefsResponse actualResponse = client.syncWorkspaceRefs(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    SyncWorkspaceRefsRequest actualRequest = ((SyncWorkspaceRefsRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getRemoteBranchName(), actualRequest.getRemoteBranchName());
+    Assert.assertEquals(request.getDeepen(), actualRequest.getDeepen());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void syncWorkspaceRefsExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      SyncWorkspaceRefsRequest request =
+          SyncWorkspaceRefsRequest.newBuilder()
+              .setName(
+                  WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                      .toString())
+              .setRemoteBranchName("remoteBranchName2129930291")
+              .setDeepen(-1335656811)
+              .build();
+      client.syncWorkspaceRefs(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchWorkspaceBranchesTest() throws Exception {
+    BranchMetadata responsesElement = BranchMetadata.newBuilder().build();
+    FetchWorkspaceBranchesResponse expectedResponse =
+        FetchWorkspaceBranchesResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllBranches(Arrays.asList(responsesElement))
+            .build();
+    mockDataform.addResponse(expectedResponse);
+
+    FetchWorkspaceBranchesRequest request =
+        FetchWorkspaceBranchesRequest.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setPageSize(883849137)
+            .setPageToken("pageToken873572522")
+            .build();
+
+    FetchWorkspaceBranchesPagedResponse pagedListResponse = client.fetchWorkspaceBranches(request);
+
+    List<BranchMetadata> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getBranchesList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchWorkspaceBranchesRequest actualRequest =
+        ((FetchWorkspaceBranchesRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getFilter(), actualRequest.getFilter());
+    Assert.assertEquals(request.getPageSize(), actualRequest.getPageSize());
+    Assert.assertEquals(request.getPageToken(), actualRequest.getPageToken());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchWorkspaceBranchesExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      FetchWorkspaceBranchesRequest request =
+          FetchWorkspaceBranchesRequest.newBuilder()
+              .setName(
+                  WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                      .toString())
+              .setPageSize(883849137)
+              .setPageToken("pageToken873572522")
+              .build();
+      client.fetchWorkspaceBranches(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void deleteBranchTest() throws Exception {
+    DeleteBranchResponse expectedResponse = DeleteBranchResponse.newBuilder().build();
+    mockDataform.addResponse(expectedResponse);
+
+    DeleteBranchRequest request =
+        DeleteBranchRequest.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setBranch("branch-1381030494")
+            .setForce(true)
+            .build();
+
+    DeleteBranchResponse actualResponse = client.deleteBranch(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    DeleteBranchRequest actualRequest = ((DeleteBranchRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getBranch(), actualRequest.getBranch());
+    Assert.assertEquals(request.getForce(), actualRequest.getForce());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void deleteBranchExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      DeleteBranchRequest request =
+          DeleteBranchRequest.newBuilder()
+              .setName(
+                  WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                      .toString())
+              .setBranch("branch-1381030494")
+              .setForce(true)
+              .build();
+      client.deleteBranch(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void checkoutWorkspaceBranchTest() throws Exception {
+    Empty expectedResponse = Empty.newBuilder().build();
+    mockDataform.addResponse(expectedResponse);
+
+    CheckoutWorkspaceBranchRequest request =
+        CheckoutWorkspaceBranchRequest.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setBranch("branch-1381030494")
+            .setCreateIfNotExists(true)
+            .setSourceBranch("sourceBranch838777245")
+            .build();
+
+    client.checkoutWorkspaceBranch(request);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CheckoutWorkspaceBranchRequest actualRequest =
+        ((CheckoutWorkspaceBranchRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getBranch(), actualRequest.getBranch());
+    Assert.assertEquals(request.getCreateIfNotExists(), actualRequest.getCreateIfNotExists());
+    Assert.assertEquals(request.getSourceBranch(), actualRequest.getSourceBranch());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void checkoutWorkspaceBranchExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      CheckoutWorkspaceBranchRequest request =
+          CheckoutWorkspaceBranchRequest.newBuilder()
+              .setName(
+                  WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                      .toString())
+              .setBranch("branch-1381030494")
+              .setCreateIfNotExists(true)
+              .setSourceBranch("sourceBranch838777245")
+              .build();
+      client.checkoutWorkspaceBranch(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchCurrentWorkspaceBranchTest() throws Exception {
+    FetchCurrentWorkspaceBranchResponse expectedResponse =
+        FetchCurrentWorkspaceBranchResponse.newBuilder()
+            .setBranchName("branchName1352954701")
+            .build();
+    mockDataform.addResponse(expectedResponse);
+
+    FetchCurrentWorkspaceBranchRequest request =
+        FetchCurrentWorkspaceBranchRequest.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .build();
+
+    FetchCurrentWorkspaceBranchResponse actualResponse =
+        client.fetchCurrentWorkspaceBranch(request);
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchCurrentWorkspaceBranchRequest actualRequest =
+        ((FetchCurrentWorkspaceBranchRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchCurrentWorkspaceBranchExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      FetchCurrentWorkspaceBranchRequest request =
+          FetchCurrentWorkspaceBranchRequest.newBuilder()
+              .setName(
+                  WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                      .toString())
+              .build();
+      client.fetchCurrentWorkspaceBranch(request);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
@@ -2862,6 +3284,67 @@ public class DataformClientTest {
               .setRemoteBranch("remoteBranch-533119608")
               .build();
       client.fetchGitAheadBehind(request);
+      Assert.fail("No exception raised");
+    } catch (InvalidArgumentException e) {
+      // Expected exception.
+    }
+  }
+
+  @Test
+  public void fetchWorkspaceHistoryTest() throws Exception {
+    CommitLogEntry responsesElement = CommitLogEntry.newBuilder().build();
+    FetchWorkspaceHistoryResponse expectedResponse =
+        FetchWorkspaceHistoryResponse.newBuilder()
+            .setNextPageToken("")
+            .addAllCommits(Arrays.asList(responsesElement))
+            .build();
+    mockDataform.addResponse(expectedResponse);
+
+    FetchWorkspaceHistoryRequest request =
+        FetchWorkspaceHistoryRequest.newBuilder()
+            .setName(
+                WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                    .toString())
+            .setPageSize(883849137)
+            .setPageToken("pageToken873572522")
+            .build();
+
+    FetchWorkspaceHistoryPagedResponse pagedListResponse = client.fetchWorkspaceHistory(request);
+
+    List<CommitLogEntry> resources = Lists.newArrayList(pagedListResponse.iterateAll());
+
+    Assert.assertEquals(1, resources.size());
+    Assert.assertEquals(expectedResponse.getCommitsList().get(0), resources.get(0));
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    FetchWorkspaceHistoryRequest actualRequest =
+        ((FetchWorkspaceHistoryRequest) actualRequests.get(0));
+
+    Assert.assertEquals(request.getName(), actualRequest.getName());
+    Assert.assertEquals(request.getPageSize(), actualRequest.getPageSize());
+    Assert.assertEquals(request.getPageToken(), actualRequest.getPageToken());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void fetchWorkspaceHistoryExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      FetchWorkspaceHistoryRequest request =
+          FetchWorkspaceHistoryRequest.newBuilder()
+              .setName(
+                  WorkspaceName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[WORKSPACE]")
+                      .toString())
+              .setPageSize(883849137)
+              .setPageToken("pageToken873572522")
+              .build();
+      client.fetchWorkspaceHistory(request);
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
@@ -4048,6 +4531,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setGcsRepositorySnapshotMetadata(GcsRepositorySnapshotMetadata.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4101,6 +4585,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setGcsRepositorySnapshotMetadata(GcsRepositorySnapshotMetadata.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4151,6 +4636,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setGcsRepositorySnapshotMetadata(GcsRepositorySnapshotMetadata.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4204,6 +4690,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setGcsRepositorySnapshotMetadata(GcsRepositorySnapshotMetadata.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4238,6 +4725,132 @@ public class DataformClientTest {
       Assert.fail("No exception raised");
     } catch (InvalidArgumentException e) {
       // Expected exception.
+    }
+  }
+
+  @Test
+  public void createCompilationResultLongRunningTest() throws Exception {
+    CompilationResult expectedResponse =
+        CompilationResult.newBuilder()
+            .setName(
+                CompilationResultName.of(
+                        "[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[COMPILATION_RESULT]")
+                    .toString())
+            .setCodeCompilationConfig(CodeCompilationConfig.newBuilder().build())
+            .setResolvedGitCommitSha("resolvedGitCommitSha1908380763")
+            .setDataformCoreVersion("dataformCoreVersion1859535851")
+            .addAllCompilationErrors(new ArrayList<CompilationResult.CompilationError>())
+            .setDataEncryptionState(DataEncryptionState.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setInternalMetadata("internalMetadata6789388")
+            .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setGcsRepositorySnapshotMetadata(GcsRepositorySnapshotMetadata.newBuilder().build())
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createCompilationResultLongRunningTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockDataform.addResponse(resultOperation);
+
+    RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
+    CompilationResult compilationResult = CompilationResult.newBuilder().build();
+
+    CompilationResult actualResponse =
+        client.createCompilationResultLongRunningAsync(parent, compilationResult).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateCompilationResultRequest actualRequest =
+        ((CreateCompilationResultRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent.toString(), actualRequest.getParent());
+    Assert.assertEquals(compilationResult, actualRequest.getCompilationResult());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createCompilationResultLongRunningExceptionTest() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
+      CompilationResult compilationResult = CompilationResult.newBuilder().build();
+      client.createCompilationResultLongRunningAsync(parent, compilationResult).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+      Assert.assertEquals(InvalidArgumentException.class, e.getCause().getClass());
+      InvalidArgumentException apiException = ((InvalidArgumentException) e.getCause());
+      Assert.assertEquals(StatusCode.Code.INVALID_ARGUMENT, apiException.getStatusCode().getCode());
+    }
+  }
+
+  @Test
+  public void createCompilationResultLongRunningTest2() throws Exception {
+    CompilationResult expectedResponse =
+        CompilationResult.newBuilder()
+            .setName(
+                CompilationResultName.of(
+                        "[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[COMPILATION_RESULT]")
+                    .toString())
+            .setCodeCompilationConfig(CodeCompilationConfig.newBuilder().build())
+            .setResolvedGitCommitSha("resolvedGitCommitSha1908380763")
+            .setDataformCoreVersion("dataformCoreVersion1859535851")
+            .addAllCompilationErrors(new ArrayList<CompilationResult.CompilationError>())
+            .setDataEncryptionState(DataEncryptionState.newBuilder().build())
+            .setCreateTime(Timestamp.newBuilder().build())
+            .setInternalMetadata("internalMetadata6789388")
+            .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setGcsRepositorySnapshotMetadata(GcsRepositorySnapshotMetadata.newBuilder().build())
+            .build();
+    Operation resultOperation =
+        Operation.newBuilder()
+            .setName("createCompilationResultLongRunningTest")
+            .setDone(true)
+            .setResponse(Any.pack(expectedResponse))
+            .build();
+    mockDataform.addResponse(resultOperation);
+
+    String parent = "parent-995424086";
+    CompilationResult compilationResult = CompilationResult.newBuilder().build();
+
+    CompilationResult actualResponse =
+        client.createCompilationResultLongRunningAsync(parent, compilationResult).get();
+    Assert.assertEquals(expectedResponse, actualResponse);
+
+    List<AbstractMessage> actualRequests = mockDataform.getRequests();
+    Assert.assertEquals(1, actualRequests.size());
+    CreateCompilationResultRequest actualRequest =
+        ((CreateCompilationResultRequest) actualRequests.get(0));
+
+    Assert.assertEquals(parent, actualRequest.getParent());
+    Assert.assertEquals(compilationResult, actualRequest.getCompilationResult());
+    Assert.assertTrue(
+        channelProvider.isHeaderSent(
+            ApiClientHeaderProvider.getDefaultApiClientHeaderKey(),
+            GaxGrpcProperties.getDefaultApiClientHeaderPattern()));
+  }
+
+  @Test
+  public void createCompilationResultLongRunningExceptionTest2() throws Exception {
+    StatusRuntimeException exception = new StatusRuntimeException(io.grpc.Status.INVALID_ARGUMENT);
+    mockDataform.addException(exception);
+
+    try {
+      String parent = "parent-995424086";
+      CompilationResult compilationResult = CompilationResult.newBuilder().build();
+      client.createCompilationResultLongRunningAsync(parent, compilationResult).get();
+      Assert.fail("No exception raised");
+    } catch (ExecutionException e) {
+      Assert.assertEquals(InvalidArgumentException.class, e.getCause().getClass());
+      InvalidArgumentException apiException = ((InvalidArgumentException) e.getCause());
+      Assert.assertEquals(StatusCode.Code.INVALID_ARGUMENT, apiException.getStatusCode().getCode());
     }
   }
 
@@ -4417,6 +5030,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setUpdateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setWorkflowTriggerConfig(WorkflowTriggerConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4472,6 +5086,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setUpdateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setWorkflowTriggerConfig(WorkflowTriggerConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4525,6 +5140,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setUpdateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setWorkflowTriggerConfig(WorkflowTriggerConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4586,6 +5202,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setUpdateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setWorkflowTriggerConfig(WorkflowTriggerConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4647,6 +5264,7 @@ public class DataformClientTest {
             .setCreateTime(Timestamp.newBuilder().build())
             .setUpdateTime(Timestamp.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
+            .setWorkflowTriggerConfig(WorkflowTriggerConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4863,6 +5481,7 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setPipelineConfig(PipelineConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4918,6 +5537,7 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setPipelineConfig(PipelineConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -4969,6 +5589,7 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setPipelineConfig(PipelineConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 
@@ -5023,6 +5644,7 @@ public class DataformClientTest {
             .setDataEncryptionState(DataEncryptionState.newBuilder().build())
             .setInternalMetadata("internalMetadata6789388")
             .setPrivateResourceMetadata(PrivateResourceMetadata.newBuilder().build())
+            .setPipelineConfig(PipelineConfig.newBuilder().build())
             .build();
     mockDataform.addResponse(expectedResponse);
 

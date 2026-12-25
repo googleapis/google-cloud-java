@@ -33,6 +33,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -46,7 +47,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
  *   ApplicationName name = ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]");
  *   Application response = applicationServiceClient.getApplication(name);
@@ -66,7 +67,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> GetApplication</td>
- *      <td><p> API to retrieve a `Application` object.</td>
+ *      <td><p> Retrieves a `Application` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -85,7 +86,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> ListApplications</td>
- *      <td><p> API to retrieve a list of `Application` objects.</td>
+ *      <td><p> Lists `Application` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -105,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> CreateApplication</td>
- *      <td><p> API to create a `Application` object.</td>
+ *      <td><p> Creates a `Application` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -124,7 +125,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchCreateApplications</td>
- *      <td><p> API to batch create `Application` objects.</td>
+ *      <td><p> Creates `Application` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -140,7 +141,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateApplication</td>
- *      <td><p> API to update a `Application` object.</td>
+ *      <td><p> Updates a `Application` object.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -158,7 +159,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUpdateApplications</td>
- *      <td><p> API to batch update `Application` objects.</td>
+ *      <td><p> Batch updates `Application` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -174,7 +175,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchArchiveApplications</td>
- *      <td><p> / API to batch archive `Application` objects.</td>
+ *      <td><p> Batch archives `Application` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -193,7 +194,7 @@ import org.jspecify.annotations.NullMarked;
  *    </tr>
  *    <tr>
  *      <td><p> BatchUnarchiveApplications</td>
- *      <td><p> / API to batch unarchive `Application` objects.</td>
+ *      <td><p> Batch unarchives `Application` objects.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -215,8 +216,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApplicationServiceSettings to
  * create(). For example:
@@ -228,13 +230,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApplicationServiceSettings applicationServiceSettings =
  *     ApplicationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApplicationServiceClient applicationServiceClient =
  *     ApplicationServiceClient.create(applicationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * applicationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -244,11 +249,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApplicationServiceSettings applicationServiceSettings =
  *     ApplicationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApplicationServiceClient applicationServiceClient =
  *     ApplicationServiceClient.create(applicationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * applicationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -256,7 +264,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class ApplicationServiceClient implements BackgroundResource {
-  private final ApplicationServiceSettings settings;
+  private final @Nullable ApplicationServiceSettings settings;
   private final ApplicationServiceStub stub;
 
   /** Constructs an instance of ApplicationServiceClient with default settings. */
@@ -296,7 +304,7 @@ public class ApplicationServiceClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final ApplicationServiceSettings getSettings() {
+  public final @Nullable ApplicationServiceSettings getSettings() {
     return settings;
   }
 
@@ -306,7 +314,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Application` object.
+   * Retrieves a `Application` object.
    *
    * <p>Sample code:
    *
@@ -315,7 +323,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   ApplicationName name = ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]");
    *   Application response = applicationServiceClient.getApplication(name);
@@ -326,7 +334,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    *     `networks/{network_code}/applications/{application_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Application getApplication(ApplicationName name) {
+  public final Application getApplication(@Nullable ApplicationName name) {
     GetApplicationRequest request =
         GetApplicationRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getApplication(request);
@@ -334,7 +342,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Application` object.
+   * Retrieves a `Application` object.
    *
    * <p>Sample code:
    *
@@ -343,7 +351,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String name = ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]").toString();
    *   Application response = applicationServiceClient.getApplication(name);
@@ -361,7 +369,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Application` object.
+   * Retrieves a `Application` object.
    *
    * <p>Sample code:
    *
@@ -370,7 +378,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -389,7 +397,13 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a `Application` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApplication(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApplicationServiceSettings}.
+   *
+   * <p>Retrieves a `Application` object.
    *
    * <p>Sample code:
    *
@@ -398,7 +412,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -417,7 +431,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Application` objects.
+   * Lists `Application` objects.
    *
    * <p>Sample code:
    *
@@ -426,7 +440,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Application element : applicationServiceClient.listApplications(parent).iterateAll()) {
@@ -439,7 +453,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    *     `networks/{network_code}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListApplicationsPagedResponse listApplications(NetworkName parent) {
+  public final ListApplicationsPagedResponse listApplications(@Nullable NetworkName parent) {
     ListApplicationsRequest request =
         ListApplicationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -449,7 +463,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Application` objects.
+   * Lists `Application` objects.
    *
    * <p>Sample code:
    *
@@ -458,7 +472,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Application element : applicationServiceClient.listApplications(parent).iterateAll()) {
@@ -479,7 +493,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Application` objects.
+   * Lists `Application` objects.
    *
    * <p>Sample code:
    *
@@ -488,7 +502,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -514,7 +528,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Application` objects.
+   * Lists `Application` objects.
    *
    * <p>Sample code:
    *
@@ -523,7 +537,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -550,7 +564,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to retrieve a list of `Application` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApplications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Lists `Application` objects.
    *
    * <p>Sample code:
    *
@@ -559,7 +580,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -593,7 +614,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Application` object.
+   * Creates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -602,7 +623,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Application application = Application.newBuilder().build();
@@ -615,7 +636,8 @@ public class ApplicationServiceClient implements BackgroundResource {
    * @param application Required. The `Application` to create.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Application createApplication(NetworkName parent, Application application) {
+  public final Application createApplication(
+      @Nullable NetworkName parent, Application application) {
     CreateApplicationRequest request =
         CreateApplicationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -626,7 +648,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Application` object.
+   * Creates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -635,7 +657,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Application application = Application.newBuilder().build();
@@ -656,7 +678,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Application` object.
+   * Creates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -665,7 +687,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -685,7 +707,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to create a `Application` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createApplication(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Creates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -694,7 +723,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -714,7 +743,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Application` objects.
+   * Creates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -723,7 +752,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateApplicationRequest> requests = new ArrayList<>();
@@ -739,7 +768,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchCreateApplicationsResponse batchCreateApplications(
-      NetworkName parent, List<CreateApplicationRequest> requests) {
+      @Nullable NetworkName parent, List<CreateApplicationRequest> requests) {
     BatchCreateApplicationsRequest request =
         BatchCreateApplicationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -750,7 +779,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Application` objects.
+   * Creates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -759,7 +788,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateApplicationRequest> requests = new ArrayList<>();
@@ -786,7 +815,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Application` objects.
+   * Creates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -795,7 +824,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchCreateApplicationsRequest request =
    *       BatchCreateApplicationsRequest.newBuilder()
@@ -817,7 +846,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch create `Application` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateApplications(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Creates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -826,7 +862,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchCreateApplicationsRequest request =
    *       BatchCreateApplicationsRequest.newBuilder()
@@ -847,7 +883,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Application` object.
+   * Updates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -856,7 +892,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   Application application = Application.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -880,7 +916,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Application` object.
+   * Updates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -889,7 +925,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -909,7 +945,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to update a `Application` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateApplication(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Updates a `Application` object.
    *
    * <p>Sample code:
    *
@@ -918,7 +961,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -938,7 +981,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Application` objects.
+   * Batch updates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -947,7 +990,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateApplicationRequest> requests = new ArrayList<>();
@@ -963,7 +1006,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUpdateApplicationsResponse batchUpdateApplications(
-      NetworkName parent, List<UpdateApplicationRequest> requests) {
+      @Nullable NetworkName parent, List<UpdateApplicationRequest> requests) {
     BatchUpdateApplicationsRequest request =
         BatchUpdateApplicationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -974,7 +1017,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Application` objects.
+   * Batch updates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -983,7 +1026,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateApplicationRequest> requests = new ArrayList<>();
@@ -1010,7 +1053,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Application` objects.
+   * Batch updates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1019,7 +1062,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchUpdateApplicationsRequest request =
    *       BatchUpdateApplicationsRequest.newBuilder()
@@ -1041,7 +1084,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * API to batch update `Application` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateApplications(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Batch updates `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1050,7 +1100,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchUpdateApplicationsRequest request =
    *       BatchUpdateApplicationsRequest.newBuilder()
@@ -1071,7 +1121,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch archive `Application` objects.
+   * Batch archives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1080,7 +1130,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1095,7 +1145,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchArchiveApplicationsResponse batchArchiveApplications(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchArchiveApplicationsRequest request =
         BatchArchiveApplicationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1106,7 +1156,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch archive `Application` objects.
+   * Batch archives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1115,7 +1165,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1138,7 +1188,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch archive `Application` objects.
+   * Batch archives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1147,7 +1197,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchArchiveApplicationsRequest request =
    *       BatchArchiveApplicationsRequest.newBuilder()
@@ -1169,7 +1219,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch archive `Application` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchArchiveApplications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Batch archives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1178,7 +1235,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchArchiveApplicationsRequest request =
    *       BatchArchiveApplicationsRequest.newBuilder()
@@ -1199,7 +1256,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch unarchive `Application` objects.
+   * Batch unarchives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1208,7 +1265,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1223,7 +1280,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchUnarchiveApplicationsResponse batchUnarchiveApplications(
-      NetworkName parent, List<String> names) {
+      @Nullable NetworkName parent, List<String> names) {
     BatchUnarchiveApplicationsRequest request =
         BatchUnarchiveApplicationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -1234,7 +1291,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch unarchive `Application` objects.
+   * Batch unarchives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1243,7 +1300,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1266,7 +1323,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch unarchive `Application` objects.
+   * Batch unarchives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1275,7 +1332,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchUnarchiveApplicationsRequest request =
    *       BatchUnarchiveApplicationsRequest.newBuilder()
@@ -1297,7 +1354,14 @@ public class ApplicationServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * / API to batch unarchive `Application` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUnarchiveApplications(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApplicationServiceSettings}.
+   *
+   * <p>Batch unarchives `Application` objects.
    *
    * <p>Sample code:
    *
@@ -1306,7 +1370,7 @@ public class ApplicationServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
    *   BatchUnarchiveApplicationsRequest request =
    *       BatchUnarchiveApplicationsRequest.newBuilder()
@@ -1384,8 +1448,9 @@ public class ApplicationServiceClient implements BackgroundResource {
           ListApplicationsRequest, ListApplicationsResponse, Application, ListApplicationsPage> {
 
     private ListApplicationsPage(
-        PageContext<ListApplicationsRequest, ListApplicationsResponse, Application> context,
-        ListApplicationsResponse response) {
+        @Nullable PageContext<ListApplicationsRequest, ListApplicationsResponse, Application>
+            context,
+        @Nullable ListApplicationsResponse response) {
       super(context, response);
     }
 
@@ -1395,14 +1460,16 @@ public class ApplicationServiceClient implements BackgroundResource {
 
     @Override
     protected ListApplicationsPage createPage(
-        PageContext<ListApplicationsRequest, ListApplicationsResponse, Application> context,
-        ListApplicationsResponse response) {
+        @Nullable PageContext<ListApplicationsRequest, ListApplicationsResponse, Application>
+            context,
+        @Nullable ListApplicationsResponse response) {
       return new ListApplicationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListApplicationsPage> createPageAsync(
-        PageContext<ListApplicationsRequest, ListApplicationsResponse, Application> context,
+        @Nullable PageContext<ListApplicationsRequest, ListApplicationsResponse, Application>
+            context,
         ApiFuture<ListApplicationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1417,7 +1484,7 @@ public class ApplicationServiceClient implements BackgroundResource {
           ListApplicationsFixedSizeCollection> {
 
     private ListApplicationsFixedSizeCollection(
-        List<ListApplicationsPage> pages, int collectionSize) {
+        @Nullable List<ListApplicationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1427,7 +1494,7 @@ public class ApplicationServiceClient implements BackgroundResource {
 
     @Override
     protected ListApplicationsFixedSizeCollection createCollection(
-        List<ListApplicationsPage> pages, int collectionSize) {
+        @Nullable List<ListApplicationsPage> pages, int collectionSize) {
       return new ListApplicationsFixedSizeCollection(pages, collectionSize);
     }
   }

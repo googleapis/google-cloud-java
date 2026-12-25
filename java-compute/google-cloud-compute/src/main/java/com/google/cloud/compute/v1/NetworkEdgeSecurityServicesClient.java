@@ -35,10 +35,13 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
  * Service Description: The NetworkEdgeSecurityServices API.
+ *
+ * <p>This client uses NetworkEdgeSecurityServices version 2026-11-01.
  *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
@@ -48,7 +51,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
  *     NetworkEdgeSecurityServicesClient.create()) {
  *   String project = "project-309310695";
@@ -98,7 +101,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> deleteAsync(DeleteNetworkEdgeSecurityServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String networkEdgeSecurityService)
  *      </ul>
@@ -135,7 +138,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> insertAsync(InsertNetworkEdgeSecurityServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, NetworkEdgeSecurityService networkEdgeSecurityServiceResource)
  *      </ul>
@@ -154,7 +157,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> patchAsync(PatchNetworkEdgeSecurityServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String networkEdgeSecurityService, NetworkEdgeSecurityService networkEdgeSecurityServiceResource)
  *      </ul>
@@ -170,8 +173,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * NetworkEdgeSecurityServicesSettings to create(). For example:
@@ -183,13 +187,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NetworkEdgeSecurityServicesSettings networkEdgeSecurityServicesSettings =
  *     NetworkEdgeSecurityServicesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
  *     NetworkEdgeSecurityServicesClient.create(networkEdgeSecurityServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkEdgeSecurityServicesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -199,11 +206,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NetworkEdgeSecurityServicesSettings networkEdgeSecurityServicesSettings =
  *     NetworkEdgeSecurityServicesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
  *     NetworkEdgeSecurityServicesClient.create(networkEdgeSecurityServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * networkEdgeSecurityServicesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -211,7 +221,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
-  private final NetworkEdgeSecurityServicesSettings settings;
+  private final @Nullable NetworkEdgeSecurityServicesSettings settings;
   private final NetworkEdgeSecurityServicesStub stub;
 
   /** Constructs an instance of NetworkEdgeSecurityServicesClient with default settings. */
@@ -254,7 +264,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final NetworkEdgeSecurityServicesSettings getSettings() {
+  public final @Nullable NetworkEdgeSecurityServicesSettings getSettings() {
     return settings;
   }
 
@@ -277,7 +287,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   String project = "project-309310695";
@@ -312,7 +322,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   AggregatedListNetworkEdgeSecurityServicesRequest request =
@@ -323,7 +333,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   for (Map.Entry<String, NetworkEdgeSecurityServicesScopedList> element :
@@ -356,7 +365,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   AggregatedListNetworkEdgeSecurityServicesRequest request =
@@ -367,7 +376,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   ApiFuture<Map.Entry<String, NetworkEdgeSecurityServicesScopedList>> future =
@@ -388,7 +396,14 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of all NetworkEdgeSecurityService resources available to the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NetworkEdgeSecurityServicesSettings}.
+   *
+   * <p>Retrieves the list of all NetworkEdgeSecurityService resources available to the specified
    * project.
    *
    * <p>To prevent failure, Google recommends that you set the `returnPartialSuccess` parameter to
@@ -401,7 +416,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   AggregatedListNetworkEdgeSecurityServicesRequest request =
@@ -412,7 +427,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    *           .setOrderBy("orderBy-1207110587")
    *           .setPageToken("pageToken873572522")
    *           .setProject("project-309310695")
-   *           .setReturnPartialSuccess(true)
    *           .setServiceProjectNumber(-1293855239)
    *           .build();
    *   while (true) {
@@ -443,6 +457,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
   /**
    * Deletes the specified service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -450,7 +474,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   String project = "project-309310695";
@@ -466,7 +490,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param networkEdgeSecurityService Name of the network edge security service to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String networkEdgeSecurityService) {
@@ -483,6 +506,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
   /**
    * Deletes the specified service.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -490,7 +523,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   DeleteNetworkEdgeSecurityServiceRequest request =
@@ -505,7 +538,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteNetworkEdgeSecurityServiceRequest request) {
@@ -514,7 +546,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkEdgeSecurityServicesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes the specified service.
    *
    * <p>Sample code:
    *
@@ -523,7 +564,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   DeleteNetworkEdgeSecurityServiceRequest request =
@@ -547,7 +588,15 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkEdgeSecurityServicesSettings}.
+   *
+   * <p>Deletes the specified service.
    *
    * <p>Sample code:
    *
@@ -556,7 +605,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   DeleteNetworkEdgeSecurityServiceRequest request =
@@ -588,7 +637,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   String project = "project-309310695";
@@ -626,7 +675,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   GetNetworkEdgeSecurityServiceRequest request =
@@ -648,7 +697,13 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a specified NetworkEdgeSecurityService.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link NetworkEdgeSecurityServicesSettings}.
+   *
+   * <p>Gets a specified NetworkEdgeSecurityService.
    *
    * <p>Sample code:
    *
@@ -657,7 +712,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   GetNetworkEdgeSecurityServiceRequest request =
@@ -682,6 +737,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
   /**
    * Creates a new service in the specified project using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -689,7 +754,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   String project = "project-309310695";
@@ -706,7 +771,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * @param project Project ID for this request.
    * @param region Name of the region scoping this request.
    * @param networkEdgeSecurityServiceResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project,
@@ -725,6 +789,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
   /**
    * Creates a new service in the specified project using the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -732,7 +806,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   InsertNetworkEdgeSecurityServiceRequest request =
@@ -749,7 +823,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertNetworkEdgeSecurityServiceRequest request) {
@@ -758,7 +831,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new service in the specified project using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkEdgeSecurityServicesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new service in the specified project using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -767,7 +849,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   InsertNetworkEdgeSecurityServiceRequest request =
@@ -793,7 +875,15 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new service in the specified project using the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkEdgeSecurityServicesSettings}.
+   *
+   * <p>Creates a new service in the specified project using the data included in the request.
    *
    * <p>Sample code:
    *
@@ -802,7 +892,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   InsertNetworkEdgeSecurityServiceRequest request =
@@ -829,6 +919,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
   /**
    * Patches the specified policy with the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -836,7 +936,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   String project = "project-309310695";
@@ -856,7 +956,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * @param region Name of the region scoping this request.
    * @param networkEdgeSecurityService Name of the network edge security service to update.
    * @param networkEdgeSecurityServiceResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       String project,
@@ -877,6 +976,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
   /**
    * Patches the specified policy with the data included in the request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -884,7 +993,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   PatchNetworkEdgeSecurityServiceRequest request =
@@ -903,7 +1012,6 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> patchAsync(
       PatchNetworkEdgeSecurityServiceRequest request) {
@@ -912,7 +1020,16 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified policy with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code patchAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkEdgeSecurityServicesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Patches the specified policy with the data included in the request.
    *
    * <p>Sample code:
    *
@@ -921,7 +1038,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   PatchNetworkEdgeSecurityServiceRequest request =
@@ -949,7 +1066,15 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Patches the specified policy with the data included in the request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code patchAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * NetworkEdgeSecurityServicesSettings}.
+   *
+   * <p>Patches the specified policy with the data included in the request.
    *
    * <p>Sample code:
    *
@@ -958,7 +1083,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetworkEdgeSecurityServicesClient networkEdgeSecurityServicesClient =
    *     NetworkEdgeSecurityServicesClient.create()) {
    *   PatchNetworkEdgeSecurityServiceRequest request =
@@ -1049,12 +1174,13 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
           AggregatedListPage> {
 
     private AggregatedListPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListNetworkEdgeSecurityServicesRequest,
                 NetworkEdgeSecurityServiceAggregatedList,
                 Map.Entry<String, NetworkEdgeSecurityServicesScopedList>>
             context,
-        NetworkEdgeSecurityServiceAggregatedList response) {
+        @Nullable NetworkEdgeSecurityServiceAggregatedList response) {
       super(context, response);
     }
 
@@ -1064,18 +1190,20 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListNetworkEdgeSecurityServicesRequest,
                 NetworkEdgeSecurityServiceAggregatedList,
                 Map.Entry<String, NetworkEdgeSecurityServicesScopedList>>
             context,
-        NetworkEdgeSecurityServiceAggregatedList response) {
+        @Nullable NetworkEdgeSecurityServiceAggregatedList response) {
       return new AggregatedListPage(context, response);
     }
 
     @Override
     public ApiFuture<AggregatedListPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 AggregatedListNetworkEdgeSecurityServicesRequest,
                 NetworkEdgeSecurityServiceAggregatedList,
                 Map.Entry<String, NetworkEdgeSecurityServicesScopedList>>
@@ -1093,7 +1221,8 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
           AggregatedListPage,
           AggregatedListFixedSizeCollection> {
 
-    private AggregatedListFixedSizeCollection(List<AggregatedListPage> pages, int collectionSize) {
+    private AggregatedListFixedSizeCollection(
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1103,7 +1232,7 @@ public class NetworkEdgeSecurityServicesClient implements BackgroundResource {
 
     @Override
     protected AggregatedListFixedSizeCollection createCollection(
-        List<AggregatedListPage> pages, int collectionSize) {
+        @Nullable List<AggregatedListPage> pages, int collectionSize) {
       return new AggregatedListFixedSizeCollection(pages, collectionSize);
     }
   }

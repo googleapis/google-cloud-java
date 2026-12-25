@@ -11,5 +11,5 @@
   "repo_short": "java-iam",
   "distribution_name": "com.google.api.grpc:proto-google-iam-v1",
   "library_type": "OTHER",
-  "requires_billing": true
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1077618"
 }

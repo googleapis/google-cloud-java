@@ -37,25 +37,26 @@ import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.OperationCallable;
 import com.google.api.gax.tracing.ApiTracerFactory.OperationType;
 import com.google.common.util.concurrent.MoreExecutors;
-import javax.annotation.Nonnull;
+import org.jspecify.annotations.NullMarked;
 
 /**
  * This callable wraps a {@link OperationCallable} in a {@link ApiTracer}.
  *
  * <p>For internal use only.
  */
+@NullMarked
 @InternalApi("For internal use by google-cloud-java clients only")
 public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
     extends OperationCallable<RequestT, ResponseT, MetadataT> {
 
-  private @Nonnull OperationCallable<RequestT, ResponseT, MetadataT> innerCallable;
-  private @Nonnull ApiTracerFactory tracerFactory;
-  private @Nonnull SpanName spanName;
+  private OperationCallable<RequestT, ResponseT, MetadataT> innerCallable;
+  private ApiTracerFactory tracerFactory;
+  private SpanName spanName;
 
   public TracedOperationCallable(
-      @Nonnull OperationCallable<RequestT, ResponseT, MetadataT> innerCallable,
-      @Nonnull ApiTracerFactory tracerFactory,
-      @Nonnull SpanName spanName) {
+      OperationCallable<RequestT, ResponseT, MetadataT> innerCallable,
+      ApiTracerFactory tracerFactory,
+      SpanName spanName) {
     this.innerCallable = innerCallable;
     this.tracerFactory = tracerFactory;
     this.spanName = spanName;
@@ -63,7 +64,7 @@ public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
 
   /**
    * Wrap the initial start polling logical operations in a single parent trace using a {@link
-   * OperationType#LongRunning} {@link ApiTracer}.
+   * ApiTracerFactory.OperationType#LongRunning} {@link ApiTracer}.
    */
   @Override
   public OperationFuture<ResponseT, MetadataT> futureCall(
@@ -87,7 +88,7 @@ public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
 
   /**
    * Wrap the polling logical operations in a single parent trace using a {@link
-   * OperationType#LongRunning} {@link ApiTracer}.
+   * ApiTracerFactory.OperationType#LongRunning} {@link ApiTracer}.
    */
   @Override
   public OperationFuture<ResponseT, MetadataT> resumeFutureCall(
@@ -109,7 +110,7 @@ public class TracedOperationCallable<RequestT, ResponseT, MetadataT>
     }
   }
 
-  /** Wrap operation cancellation in a {@link OperationType#Unary} trace. */
+  /** Wrap operation cancellation in a {@link ApiTracerFactory.OperationType#Unary} trace. */
   @Override
   public ApiFuture<Void> cancel(String operationName, ApiCallContext context) {
     SpanName cancelSpanName =

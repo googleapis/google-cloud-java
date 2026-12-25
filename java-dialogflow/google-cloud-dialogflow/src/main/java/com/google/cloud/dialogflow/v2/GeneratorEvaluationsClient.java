@@ -42,6 +42,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -55,7 +56,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GeneratorEvaluationsClient generatorEvaluationsClient =
  *     GeneratorEvaluationsClient.create()) {
  *   GeneratorEvaluationName name =
@@ -83,7 +84,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createGeneratorEvaluationAsync(CreateGeneratorEvaluationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGeneratorEvaluationAsync(GeneratorName parent, GeneratorEvaluation generatorEvaluation)
  *           <li><p> createGeneratorEvaluationAsync(String parent, GeneratorEvaluation generatorEvaluation)
@@ -189,8 +190,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GeneratorEvaluationsSettings
  * to create(). For example:
@@ -202,13 +204,16 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GeneratorEvaluationsSettings generatorEvaluationsSettings =
  *     GeneratorEvaluationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GeneratorEvaluationsClient generatorEvaluationsClient =
  *     GeneratorEvaluationsClient.create(generatorEvaluationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * generatorEvaluationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -218,11 +223,14 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GeneratorEvaluationsSettings generatorEvaluationsSettings =
  *     GeneratorEvaluationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GeneratorEvaluationsClient generatorEvaluationsClient =
  *     GeneratorEvaluationsClient.create(generatorEvaluationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * generatorEvaluationsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -233,11 +241,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GeneratorEvaluationsSettings generatorEvaluationsSettings =
  *     GeneratorEvaluationsSettings.newHttpJsonBuilder().build();
  * GeneratorEvaluationsClient generatorEvaluationsClient =
  *     GeneratorEvaluationsClient.create(generatorEvaluationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * generatorEvaluationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -245,7 +255,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GeneratorEvaluationsClient implements BackgroundResource {
-  private final GeneratorEvaluationsSettings settings;
+  private final @Nullable GeneratorEvaluationsSettings settings;
   private final GeneratorEvaluationsStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -293,7 +303,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final GeneratorEvaluationsSettings getSettings() {
+  public final @Nullable GeneratorEvaluationsSettings getSettings() {
     return settings;
   }
 
@@ -322,6 +332,16 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
   /**
    * Creates evaluation of a generator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -329,7 +349,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GeneratorName parent = GeneratorName.of("[PROJECT]", "[LOCATION]", "[GENERATOR]");
@@ -344,11 +364,10 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * @param parent Required. The generator resource name. Format: `projects/&lt;Project
    *     ID&gt;/locations/&lt;Location ID&gt;/generators/&lt;Generator ID&gt;`
    * @param generatorEvaluation Required. The generator evaluation to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GeneratorEvaluation, GeneratorEvaluationOperationMetadata>
       createGeneratorEvaluationAsync(
-          GeneratorName parent, GeneratorEvaluation generatorEvaluation) {
+          @Nullable GeneratorName parent, GeneratorEvaluation generatorEvaluation) {
     CreateGeneratorEvaluationRequest request =
         CreateGeneratorEvaluationRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -361,6 +380,16 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
   /**
    * Creates evaluation of a generator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -368,7 +397,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   String parent = GeneratorName.of("[PROJECT]", "[LOCATION]", "[GENERATOR]").toString();
@@ -383,7 +412,6 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * @param parent Required. The generator resource name. Format: `projects/&lt;Project
    *     ID&gt;/locations/&lt;Location ID&gt;/generators/&lt;Generator ID&gt;`
    * @param generatorEvaluation Required. The generator evaluation to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GeneratorEvaluation, GeneratorEvaluationOperationMetadata>
       createGeneratorEvaluationAsync(String parent, GeneratorEvaluation generatorEvaluation) {
@@ -399,6 +427,16 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
   /**
    * Creates evaluation of a generator.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -406,7 +444,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   CreateGeneratorEvaluationRequest request =
@@ -420,7 +458,6 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GeneratorEvaluation, GeneratorEvaluationOperationMetadata>
       createGeneratorEvaluationAsync(CreateGeneratorEvaluationRequest request) {
@@ -429,7 +466,16 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates evaluation of a generator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGeneratorEvaluationAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GeneratorEvaluationsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates evaluation of a generator.
    *
    * <p>Sample code:
    *
@@ -438,7 +484,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   CreateGeneratorEvaluationRequest request =
@@ -465,7 +511,16 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates evaluation of a generator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGeneratorEvaluationAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * GeneratorEvaluationsSettings}.
+   *
+   * <p>Creates evaluation of a generator.
    *
    * <p>Sample code:
    *
@@ -474,7 +529,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   CreateGeneratorEvaluationRequest request =
@@ -505,7 +560,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GeneratorEvaluationName name =
@@ -519,7 +574,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    *     ID&gt;/evaluations/&lt;Evaluation ID&gt;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final GeneratorEvaluation getGeneratorEvaluation(GeneratorEvaluationName name) {
+  public final GeneratorEvaluation getGeneratorEvaluation(@Nullable GeneratorEvaluationName name) {
     GetGeneratorEvaluationRequest request =
         GetGeneratorEvaluationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -538,7 +593,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   String name =
@@ -570,7 +625,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GetGeneratorEvaluationRequest request =
@@ -593,7 +648,14 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an evaluation of generator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGeneratorEvaluation(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GeneratorEvaluationsSettings}.
+   *
+   * <p>Gets an evaluation of generator.
    *
    * <p>Sample code:
    *
@@ -602,7 +664,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GetGeneratorEvaluationRequest request =
@@ -635,7 +697,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GeneratorName parent = GeneratorName.of("[PROJECT]", "[LOCATION]", "[GENERATOR]");
@@ -652,7 +714,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final ListGeneratorEvaluationsPagedResponse listGeneratorEvaluations(
-      GeneratorName parent) {
+      @Nullable GeneratorName parent) {
     ListGeneratorEvaluationsRequest request =
         ListGeneratorEvaluationsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -671,7 +733,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   String parent = GeneratorName.of("[PROJECT]", "[LOCATION]", "[GENERATOR]").toString();
@@ -704,7 +766,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   ListGeneratorEvaluationsRequest request =
@@ -739,7 +801,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   ListGeneratorEvaluationsRequest request =
@@ -764,7 +826,14 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists evaluations of generator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGeneratorEvaluations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GeneratorEvaluationsSettings}.
+   *
+   * <p>Lists evaluations of generator.
    *
    * <p>Sample code:
    *
@@ -773,7 +842,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   ListGeneratorEvaluationsRequest request =
@@ -814,7 +883,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GeneratorEvaluationName name =
@@ -828,7 +897,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    *     evaluations/&lt;Evaluation ID&gt;`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final void deleteGeneratorEvaluation(GeneratorEvaluationName name) {
+  public final void deleteGeneratorEvaluation(@Nullable GeneratorEvaluationName name) {
     DeleteGeneratorEvaluationRequest request =
         DeleteGeneratorEvaluationRequest.newBuilder()
             .setName(name == null ? null : name.toString())
@@ -847,7 +916,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   String name =
@@ -879,7 +948,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   DeleteGeneratorEvaluationRequest request =
@@ -902,7 +971,14 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an evaluation of generator.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteGeneratorEvaluation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GeneratorEvaluationsSettings}.
+   *
+   * <p>Deletes an evaluation of generator.
    *
    * <p>Sample code:
    *
@@ -911,7 +987,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   DeleteGeneratorEvaluationRequest request =
@@ -956,7 +1032,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   ListLocationsRequest request =
@@ -1002,7 +1078,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   ListLocationsRequest request =
@@ -1028,7 +1104,14 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GeneratorEvaluationsSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1049,7 +1132,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   ListLocationsRequest request =
@@ -1090,7 +1173,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1107,7 +1190,13 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GeneratorEvaluationsSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1116,7 +1205,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeneratorEvaluationsClient generatorEvaluationsClient =
    *     GeneratorEvaluationsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1197,12 +1286,13 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
           ListGeneratorEvaluationsPage> {
 
     private ListGeneratorEvaluationsPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGeneratorEvaluationsRequest,
                 ListGeneratorEvaluationsResponse,
                 GeneratorEvaluation>
             context,
-        ListGeneratorEvaluationsResponse response) {
+        @Nullable ListGeneratorEvaluationsResponse response) {
       super(context, response);
     }
 
@@ -1212,18 +1302,20 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
     @Override
     protected ListGeneratorEvaluationsPage createPage(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGeneratorEvaluationsRequest,
                 ListGeneratorEvaluationsResponse,
                 GeneratorEvaluation>
             context,
-        ListGeneratorEvaluationsResponse response) {
+        @Nullable ListGeneratorEvaluationsResponse response) {
       return new ListGeneratorEvaluationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListGeneratorEvaluationsPage> createPageAsync(
-        PageContext<
+        @Nullable
+            PageContext<
                 ListGeneratorEvaluationsRequest,
                 ListGeneratorEvaluationsResponse,
                 GeneratorEvaluation>
@@ -1242,7 +1334,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
           ListGeneratorEvaluationsFixedSizeCollection> {
 
     private ListGeneratorEvaluationsFixedSizeCollection(
-        List<ListGeneratorEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListGeneratorEvaluationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1252,7 +1344,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
     @Override
     protected ListGeneratorEvaluationsFixedSizeCollection createCollection(
-        List<ListGeneratorEvaluationsPage> pages, int collectionSize) {
+        @Nullable List<ListGeneratorEvaluationsPage> pages, int collectionSize) {
       return new ListGeneratorEvaluationsFixedSizeCollection(pages, collectionSize);
     }
   }
@@ -1286,8 +1378,8 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
           ListLocationsRequest, ListLocationsResponse, Location, ListLocationsPage> {
 
     private ListLocationsPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       super(context, response);
     }
 
@@ -1297,14 +1389,14 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsPage createPage(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
-        ListLocationsResponse response) {
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable ListLocationsResponse response) {
       return new ListLocationsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListLocationsPage> createPageAsync(
-        PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
+        @Nullable PageContext<ListLocationsRequest, ListLocationsResponse, Location> context,
         ApiFuture<ListLocationsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -1318,7 +1410,8 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
           ListLocationsPage,
           ListLocationsFixedSizeCollection> {
 
-    private ListLocationsFixedSizeCollection(List<ListLocationsPage> pages, int collectionSize) {
+    private ListLocationsFixedSizeCollection(
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -1328,7 +1421,7 @@ public class GeneratorEvaluationsClient implements BackgroundResource {
 
     @Override
     protected ListLocationsFixedSizeCollection createCollection(
-        List<ListLocationsPage> pages, int collectionSize) {
+        @Nullable List<ListLocationsPage> pages, int collectionSize) {
       return new ListLocationsFixedSizeCollection(pages, collectionSize);
     }
   }

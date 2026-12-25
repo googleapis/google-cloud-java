@@ -24,6 +24,7 @@ import java.io.IOException;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -37,7 +38,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GatewayControlClient gatewayControlClient = GatewayControlClient.create()) {
  *   GenerateCredentialsRequest request =
  *       GenerateCredentialsRequest.newBuilder()
@@ -79,8 +80,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GatewayControlSettings to
  * create(). For example:
@@ -92,12 +94,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GatewayControlSettings gatewayControlSettings =
  *     GatewayControlSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GatewayControlClient gatewayControlClient = GatewayControlClient.create(gatewayControlSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gatewayControlClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -107,10 +112,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GatewayControlSettings gatewayControlSettings =
  *     GatewayControlSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GatewayControlClient gatewayControlClient = GatewayControlClient.create(gatewayControlSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gatewayControlClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -118,7 +126,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class GatewayControlClient implements BackgroundResource {
-  private final GatewayControlSettings settings;
+  private final @Nullable GatewayControlSettings settings;
   private final GatewayControlStub stub;
 
   /** Constructs an instance of GatewayControlClient with default settings. */
@@ -158,7 +166,7 @@ public class GatewayControlClient implements BackgroundResource {
     this.stub = stub;
   }
 
-  public final GatewayControlSettings getSettings() {
+  public final @Nullable GatewayControlSettings getSettings() {
     return settings;
   }
 
@@ -178,7 +186,7 @@ public class GatewayControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GatewayControlClient gatewayControlClient = GatewayControlClient.create()) {
    *   GenerateCredentialsRequest request =
    *       GenerateCredentialsRequest.newBuilder()
@@ -200,8 +208,15 @@ public class GatewayControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GenerateCredentials provides connection information that allows a user to access the specified
-   * membership using Connect Gateway.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateCredentials(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GatewayControlSettings}.
+   *
+   * <p>GenerateCredentials provides connection information that allows a user to access the
+   * specified membership using Connect Gateway.
    *
    * <p>Sample code:
    *
@@ -210,7 +225,7 @@ public class GatewayControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GatewayControlClient gatewayControlClient = GatewayControlClient.create()) {
    *   GenerateCredentialsRequest request =
    *       GenerateCredentialsRequest.newBuilder()

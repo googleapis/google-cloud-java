@@ -37,6 +37,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import javax.annotation.Generated;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 // AUTO-GENERATED DOCUMENTATION AND CLASS.
 /**
@@ -60,7 +61,7 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
  *   ReplayName name =
  *       ReplayName.ofProjectLocationReplayName("[PROJECT]", "[LOCATION]", "[REPLAY]");
@@ -105,7 +106,7 @@ import org.jspecify.annotations.NullMarked;
  *      <ul>
  *           <li><p> createReplayAsync(CreateReplayRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReplayAsync(String parent, Replay replay)
  *      </ul>
@@ -141,8 +142,9 @@ import org.jspecify.annotations.NullMarked;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SimulatorSettings to create().
  * For example:
@@ -154,12 +156,15 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SimulatorSettings simulatorSettings =
  *     SimulatorSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SimulatorClient simulatorClient = SimulatorClient.create(simulatorSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * simulatorClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -169,10 +174,13 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SimulatorSettings simulatorSettings =
  *     SimulatorSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SimulatorClient simulatorClient = SimulatorClient.create(simulatorSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * simulatorClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -183,9 +191,11 @@ import org.jspecify.annotations.NullMarked;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SimulatorSettings simulatorSettings = SimulatorSettings.newHttpJsonBuilder().build();
  * SimulatorClient simulatorClient = SimulatorClient.create(simulatorSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * simulatorClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -193,7 +203,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 @Generated("by gapic-generator-java")
 public class SimulatorClient implements BackgroundResource {
-  private final SimulatorSettings settings;
+  private final @Nullable SimulatorSettings settings;
   private final SimulatorStub stub;
   private final OperationsClient httpJsonOperationsClient;
   private final com.google.longrunning.OperationsClient operationsClient;
@@ -239,7 +249,7 @@ public class SimulatorClient implements BackgroundResource {
     this.httpJsonOperationsClient = OperationsClient.create(this.stub.getHttpJsonOperationsStub());
   }
 
-  public final SimulatorSettings getSettings() {
+  public final @Nullable SimulatorSettings getSettings() {
     return settings;
   }
 
@@ -276,7 +286,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   ReplayName name =
    *       ReplayName.ofProjectLocationReplayName("[PROJECT]", "[LOCATION]", "[REPLAY]");
@@ -293,7 +303,7 @@ public class SimulatorClient implements BackgroundResource {
    *     `projects/my-example-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final Replay getReplay(ReplayName name) {
+  public final Replay getReplay(@Nullable ReplayName name) {
     GetReplayRequest request =
         GetReplayRequest.newBuilder().setName(name == null ? null : name.toString()).build();
     return getReplay(request);
@@ -311,7 +321,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   String name =
    *       ReplayName.ofProjectLocationReplayName("[PROJECT]", "[LOCATION]", "[REPLAY]").toString();
@@ -345,7 +355,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   GetReplayRequest request =
    *       GetReplayRequest.newBuilder()
@@ -366,8 +376,14 @@ public class SimulatorClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the specified [Replay][google.cloud.policysimulator.v1.Replay]. Each `Replay` is available
-   * for at least 7 days.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReplay(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SimulatorSettings}.
+   *
+   * <p>Gets the specified [Replay][google.cloud.policysimulator.v1.Replay]. Each `Replay` is
+   * available for at least 7 days.
    *
    * <p>Sample code:
    *
@@ -376,7 +392,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   GetReplayRequest request =
    *       GetReplayRequest.newBuilder()
@@ -399,6 +415,16 @@ public class SimulatorClient implements BackgroundResource {
    * Creates and starts a [Replay][google.cloud.policysimulator.v1.Replay] using the given
    * [ReplayConfig][google.cloud.policysimulator.v1.ReplayConfig].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -406,7 +432,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   String parent = "parent-995424086";
    *   Replay replay = Replay.newBuilder().build();
@@ -420,7 +446,6 @@ public class SimulatorClient implements BackgroundResource {
    *     <p>Example: `projects/my-example-project/locations/global`
    * @param replay Required. The [Replay][google.cloud.policysimulator.v1.Replay] to create. Set
    *     `Replay.ReplayConfig` to configure the replay.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replay, ReplayOperationMetadata> createReplayAsync(
       String parent, Replay replay) {
@@ -434,6 +459,16 @@ public class SimulatorClient implements BackgroundResource {
    * Creates and starts a [Replay][google.cloud.policysimulator.v1.Replay] using the given
    * [ReplayConfig][google.cloud.policysimulator.v1.ReplayConfig].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -441,7 +476,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   CreateReplayRequest request =
    *       CreateReplayRequest.newBuilder()
@@ -453,7 +488,6 @@ public class SimulatorClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Replay, ReplayOperationMetadata> createReplayAsync(
       CreateReplayRequest request) {
@@ -462,7 +496,16 @@ public class SimulatorClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates and starts a [Replay][google.cloud.policysimulator.v1.Replay] using the given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createReplayAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SimulatorSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates and starts a [Replay][google.cloud.policysimulator.v1.Replay] using the given
    * [ReplayConfig][google.cloud.policysimulator.v1.ReplayConfig].
    *
    * <p>Sample code:
@@ -472,7 +515,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   CreateReplayRequest request =
    *       CreateReplayRequest.newBuilder()
@@ -493,7 +536,15 @@ public class SimulatorClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates and starts a [Replay][google.cloud.policysimulator.v1.Replay] using the given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createReplayAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * SimulatorSettings}.
+   *
+   * <p>Creates and starts a [Replay][google.cloud.policysimulator.v1.Replay] using the given
    * [ReplayConfig][google.cloud.policysimulator.v1.ReplayConfig].
    *
    * <p>Sample code:
@@ -503,7 +554,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   CreateReplayRequest request =
    *       CreateReplayRequest.newBuilder()
@@ -531,7 +582,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   ReplayName parent =
    *       ReplayName.ofProjectLocationReplayName("[PROJECT]", "[LOCATION]", "[REPLAY]");
@@ -548,7 +599,7 @@ public class SimulatorClient implements BackgroundResource {
    *     `projects/my-project/locations/global/replays/506a5f7f-38ce-4d7d-8e03-479ce1833c36`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final ListReplayResultsPagedResponse listReplayResults(ReplayName parent) {
+  public final ListReplayResultsPagedResponse listReplayResults(@Nullable ReplayName parent) {
     ListReplayResultsRequest request =
         ListReplayResultsRequest.newBuilder()
             .setParent(parent == null ? null : parent.toString())
@@ -567,7 +618,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   String parent =
    *       ReplayName.ofProjectLocationReplayName("[PROJECT]", "[LOCATION]", "[REPLAY]").toString();
@@ -601,7 +652,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   ListReplayResultsRequest request =
    *       ListReplayResultsRequest.newBuilder()
@@ -635,7 +686,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   ListReplayResultsRequest request =
    *       ListReplayResultsRequest.newBuilder()
@@ -661,7 +712,14 @@ public class SimulatorClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the results of running a [Replay][google.cloud.policysimulator.v1.Replay].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReplayResults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SimulatorSettings}.
+   *
+   * <p>Lists the results of running a [Replay][google.cloud.policysimulator.v1.Replay].
    *
    * <p>Sample code:
    *
@@ -670,7 +728,7 @@ public class SimulatorClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SimulatorClient simulatorClient = SimulatorClient.create()) {
    *   ListReplayResultsRequest request =
    *       ListReplayResultsRequest.newBuilder()
@@ -763,8 +821,9 @@ public class SimulatorClient implements BackgroundResource {
           ListReplayResultsPage> {
 
     private ListReplayResultsPage(
-        PageContext<ListReplayResultsRequest, ListReplayResultsResponse, ReplayResult> context,
-        ListReplayResultsResponse response) {
+        @Nullable PageContext<ListReplayResultsRequest, ListReplayResultsResponse, ReplayResult>
+            context,
+        @Nullable ListReplayResultsResponse response) {
       super(context, response);
     }
 
@@ -774,14 +833,16 @@ public class SimulatorClient implements BackgroundResource {
 
     @Override
     protected ListReplayResultsPage createPage(
-        PageContext<ListReplayResultsRequest, ListReplayResultsResponse, ReplayResult> context,
-        ListReplayResultsResponse response) {
+        @Nullable PageContext<ListReplayResultsRequest, ListReplayResultsResponse, ReplayResult>
+            context,
+        @Nullable ListReplayResultsResponse response) {
       return new ListReplayResultsPage(context, response);
     }
 
     @Override
     public ApiFuture<ListReplayResultsPage> createPageAsync(
-        PageContext<ListReplayResultsRequest, ListReplayResultsResponse, ReplayResult> context,
+        @Nullable PageContext<ListReplayResultsRequest, ListReplayResultsResponse, ReplayResult>
+            context,
         ApiFuture<ListReplayResultsResponse> futureResponse) {
       return super.createPageAsync(context, futureResponse);
     }
@@ -796,7 +857,7 @@ public class SimulatorClient implements BackgroundResource {
           ListReplayResultsFixedSizeCollection> {
 
     private ListReplayResultsFixedSizeCollection(
-        List<ListReplayResultsPage> pages, int collectionSize) {
+        @Nullable List<ListReplayResultsPage> pages, int collectionSize) {
       super(pages, collectionSize);
     }
 
@@ -806,7 +867,7 @@ public class SimulatorClient implements BackgroundResource {
 
     @Override
     protected ListReplayResultsFixedSizeCollection createCollection(
-        List<ListReplayResultsPage> pages, int collectionSize) {
+        @Nullable List<ListReplayResultsPage> pages, int collectionSize) {
       return new ListReplayResultsFixedSizeCollection(pages, collectionSize);
     }
   }
